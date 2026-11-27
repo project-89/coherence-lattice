@@ -1,0 +1,6 @@
+[submodule "coherence-compression"]
+	path = coherence-compression
+	url = https://github.com/project-89/coherence-compression.git
+[submodule "platonic-manifolds"]
+	path = platonic-manifolds
+	url = https://github.com/project-89/platonic-manifolds.git
