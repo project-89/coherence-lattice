@@ -4,7 +4,7 @@ Cross-repository index linking formal proofs, dynamical laws, empirical compress
 
 ## Unified Evidence Tier Vocabulary
 
-All five repositories use one shared epistemic grading scale:
+All six repositories use one shared epistemic grading scale:
 `PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `MEASURED (Opus-Audited)` · `PRELIMINARY / EXPLORATORY` · `HYPOTHESIS` · `FALSIFIED / RETIRED`.
 
 ## Theorem → Dynamical Law → Empirical Gate → Code Index
@@ -13,6 +13,10 @@ All five repositories use one shared epistemic grading scale:
 |---|---|---|---|
 | Hypersphere retraction & directed Lohe field | `PROVEN (Lean 4)` | `Foundation` | `NormalizedResidualRetraction.lean`, `GeneralizedDirectedLoheField.lean` (`0 sorry`) |
 | Procrustes Gram-preservation requires strictly isometric fiber transport | `PROVEN (Lean 4)` | `Foundation` | `PlatonicProcrustes.lean`, `OrthogonalHubFactorization.lean` (`0 sorry`) |
+| InfoNCE 2nd-order cumulant = Nematic Lohe, zero-drift online insertion, $K!$ GW barrier & Grassmann cross-modal bounds | `PROVEN (Lean 4)` + `ALGEBRAIC IDENTITY` | `Foundation` + `platonic-manifolds` | `ZeroNNFrontierTheorems.lean` (`26` thms, 3-round Opus PASS; `2,092` nodes), `zero_nn/` library (`\|err\| ≤ 2.2e-16`) |
+| Constructive orthogonal rotation between text embedders (7 families, `99.3%` Gemini ↔ OpenAI) | `MEASURED` | `platonic-manifolds` | `papers/00_platonic_rotation/` |
+| Zero-NN spectral-nematic causal steering of 5 live 7B–9B LLMs (`E6 v4`, `E7b`, Pareto collapse, causal prefix nematic) | `MEASURED (Opus-Audited)` | `platonic-manifolds` | `papers/01_zero_nn_platonic_manifold/` (`24.6%` vs `2.9%` `E6 v4`; `59.9%` Top-10; `0.02 ms` online; `90.8%` MQAR) |
+| Pure 2D & $E(3)$-invariant 3D molecular fields (`E7c` + `R3D v0`) → live 5-LLM steering & novel-scaffold language alignment | `MEASURED (Opus-Audited E7c)` + `PRELIMINARY (R3D v0)` | `platonic-manifolds` | `papers/02_3d_molecular_resonance/` (`E7c` `34.7%` vs `2.0%`; `R3D v0` `7/7` CI gates, PySCF DFT `r=0.9788`, `p=0.0004` vs geom-ablated, `+9.3 pp` over 2D) |
 | Dyson threefold-way ($\mathbb{R}/\mathbb{C}/\mathbb{H}$) & $S^3$ Hopf-fibration obstructions | `PROVEN (Lean 4)` + `MEASURED (Opus-Audited)` | `Foundation` | `HopfBellObstruction.lean`, `DicyclicDihedralObstruction.lean`, `FrobeniusSchurObstruction.lean`; `d395`, `d400`, `d402`, `d404` |
 | Liquid-crystal nematic repulsion = exact trap-free convex Gram-matrix solver | `ALGEBRAIC IDENTITY` | `Foundation` / `lohecore` | $F(Z) = -\frac{\gamma_n}{4N}\|ZZ^\top - \frac{N}{\gamma_n}K_{\text{centered}}\|_F^2 + \text{const}$ |
 | Paired dynamical anatomy (`||w_h||/||x||` kick + mean-bias fold) | `MEASURED (Opus-Audited)` | `coherence-compression` | `Gates 2, 7` (`AUC = 0.75–0.90`, `2.3–18.5×` over zero-ablation) |
