@@ -1,3 +1,6 @@
+[submodule "foundation"]
+	path = foundation
+	url = https://github.com/project-89/Foundation.git
 [submodule "coherence-compression"]
 	path = coherence-compression
 	url = https://github.com/project-89/coherence-compression.git
