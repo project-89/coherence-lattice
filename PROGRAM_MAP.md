@@ -1,6 +1,6 @@
 # Coherence Lattice Program Map
 
-Cross-repository index linking formal proofs, dynamical laws, empirical compression gates, and native geometric architectures.
+Cross-repository index linking formal proofs, dynamical laws, empirical compression gates, and native geometric architectures. For a plain-English, non-authoritative map of how all three converging tracks fit into the 18-organ Living Mind architecture, see [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md).
 
 ## Unified Evidence Tier Vocabulary
 
@@ -31,4 +31,5 @@ All six repositories use one shared epistemic grading scale:
 | Video DiT Block-49 exact dead-write pruning (MiniMax-H3) | `MEASURED (Custody-Verified)` | `coherence-compression` | `modalities/video_dit/` (`72/72` byte-identical, `25%` local FFN & Q/O rows removed) |
 | Knife-edge lossy-KV negative & static calibration-ranked pruning specialization | `FALSIFIED / RETIRED` | `coherence-compression` | `papers/knife_edge/` (`0/6` flips recovered), `Gates 16B, 17B` (OOD Code/ARC regression) |
 | `Pythia-410M` early transport saturation ($dK/dt = 0$) & consciousness measurement battery | `MEASURED (Opus-Audited)` / `HYPOTHESIS` | `geometry-of-consciousness` | `2026-11-ladder-armB-pythia410m`, `preregistrations/CURVE-SHAPE-2026-10-05.md` |
-| Native $S^{D/2-1} \times SU(2)^K$ `LoheCore` architecture | `IN EVALUATION (Gate 19D)` | `lohecore` *(staging)* | Pre-registered `Gate 19D` closure (`Test 2` $A_5 \hookrightarrow SO(3)$ `8/8 = 1.0000`; `Test 1` `49.15M` WikiText active) |
+| Standalone `LoheCore` & `Gate 23A` FoldCore v1 pilots (`Gates 19C–20B`, `Gate 22C Pass 11`, `Gate 23A Pass 12`) | `MEASURED (Dual-Family Audited)` / `FALSIFIED / RETIRED` *(spin-out ON HOLD)* | `coherence-compression` *(staged for `v0.2.0`)* / `lohecore` *(ON HOLD)* | `Gate 19F` & `Gate 20B` honest negative attribution closures keeping standalone `lohecore` spin-out on hold; `Gate 22C` (`Pass 11`) Anatomy-Native KV-share confirmation; `Gate 23A` (`Pass 12` Dual-Family `NO_GO_DIAGNOSE`) exposing flat-index virtual-memory collapse (`PR ≈ 1.2`) and the Abelian swap barrier |
+| **FoldCore Unified Cold-Index Coherence Capital + Non-Abelian $SO(d)$ Gauge Fold (`CONV-016`, Lean Modules 22–24 & `Gate 23B v2`)** | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` (`CALIBRATION IN FLIGHT`) | `Foundation` + `coherence-compression` *(staged for `v0.2.0`)* | `FoldCoreGaugeCapitalBridge.lean` (`M23`) + `NonAbelianGaugeFoldAndChannelCompetition.lean` (`M24`, `Foundation/main @ 03d6b9675`, `0 sorry`, unanimous Dual-Family `APPROVE_FOR_MAIN`); locked `Gate 23B v2` 7-arm 0-param-diff pilot (SHA `f6ed3f6a...`, unanimous Dual-Family R5 `APPROVE_TO_SMOKE` — Opus 5.5 + Gemini 4 Carbon `0 P0 / 0 P1`): Calibration Seed `501` running on local MPS prior to blind confirmatory Seeds `502..506` |
