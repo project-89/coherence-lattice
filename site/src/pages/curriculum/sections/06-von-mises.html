@@ -1,0 +1,129 @@
+<!-- @meta
+{
+  "title": "The von Mises Circle: Where 0.303 Comes From",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "How to average angles honestly, the bell curve on S¹, and R₀(2/π) ≈ 0.30320246",
+  "description": "Circular statistics without wrap traps: unit-vector resultants, the von Mises distribution, and the exact Bessel ratio R₀(K) = I₁(K)/I₀(K) at K_BKT = 2/π.",
+  "prev": { "label": "Graphs & Spectra", "href": "/curriculum/graphs-spectra/" },
+  "next": { "label": "07. Rotation Groups SO(D)", "href": "/curriculum/sections/07-rotation-groups.html" },
+  "prerequisites": [
+    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/curriculum/06-von-mises.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">primer 06 &middot; intermediate</span>
+</nav>
+
+<h1>The von Mises Circle: Where $0.303$ Comes From<span class="subtitle">How to average angles honestly, the bell curve of the circle, and the birth certificate of $R_0(K_{\text{BKT}})$</span></h1>
+
+<p class="lead">
+  One number threads through the entire paradigm: <dfn class="glossary-term" data-term="r0">$0.30320246$</dfn>. It marks the critical engagement threshold in <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">Core Law &sect;05</a>, gates live modes in <a href="{{ROOT}}/mind/sections/01-the-edge.html">Living Mind</a>, and serves as a building block in the exploratory $\alpha = 1/137$ hypothesis in <a href="{{ROOT}}/physics/alpha/">Track 5</a>. Here is what it is, starting from one question: <em>how do you average angles on a circle?</em>
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. Averaging Angles Is a Trap</h2>
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    Average $359^\circ$ and $1^\circ$ numerically and you get $180^\circ$ (due south!)&mdash;the exact opposite of both readings. Treat each angle instead as a unit arrow $e^{i\theta}$ and sum the arrows head-to-tail: the resultant arrow always points between the readings cleanly.
+  </p>
+</div>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-trap">
+  <canvas id="canvas-trap" width="680" height="340"></canvas>
+  <div class="controls" id="trap-controls">
+    <div class="control">
+      <label for="trap-b-slider"><span>Angle $B$</span> <span class="val" id="trap-b-val">300&deg;</span></label>
+      <input type="range" id="trap-b-slider" min="300" max="420" step="1" value="300">
+    </div>
+  </div>
+  <figcaption>
+    Angle $A = 350^\circ$; slide $B$ across the $360^\circ$ wrap. Dashed: arithmetic average jumping backward. Solid green: honest arrow-sum resultant.
+    <span id="trap-readout" class="readout">&nbsp;</span>
+  </figcaption>
+</figure>
+
+<h2>2. The Resultant &amp; The Bell Curve of the Circle</h2>
+
+<p>
+  Sum $N$ unit arrows and divide by $N$. Its length $\bar{R} = |\frac{1}{N}\sum e^{i\theta_j}| \in [0, 1]$ measures agreement (used as $\text{PAS}$ and $1 - \rho$). Under thermal noise with coupling concentration $K \ge 0$, phases follow the <strong>von Mises distribution</strong> $p(\theta; K) = e^{K\cos\theta} / (2\pi I_0(K))$.
+</p>
+
+<figure class="interactive-panel" id="fig-cloud">
+  <canvas id="canvas-cloud" width="680" height="360"></canvas>
+  <div class="controls" id="cloud-controls">
+    <div class="control">
+      <label for="cloud-k-slider"><span>$K$ (concentration)</span> <span class="val" id="cloud-k-val">0.64</span></label>
+      <input type="range" id="cloud-k-slider" min="0" max="8" step="0.02" value="0.64">
+    </div>
+  </div>
+  <figcaption>
+    80 phases sampled live from $\text{vonMises}(0, K)$ alongside their head-to-tail arrow chain. <em>Sound on: soft chord whose loudness follows sample resultant $\bar{R}$.</em>
+    <span id="cloud-readout" class="readout" data-mc-live="true">&nbsp;</span>
+  </figcaption>
+</figure>
+
+<h2>3. $R_0(K)$ and the Critical Wall $K_{\text{BKT}} = 2/\pi$</h2>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<div class="equation-block" id="eq-von-mises">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code> &rarr;</a>
+    <span class="status-pill preliminary">Assumed in Lean</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="pdf">$p(\theta; K) = \frac{e^{K\cos\theta}}{2\pi I_0(K)}$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol op" data-symbol="r0">$R_0(K) = \frac{I_1(K)}{I_0(K)}$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol param" data-symbol="kbkt">$R_0\!\left(\frac{2}{\pi}\right) \approx 0.30320246$</span>
+  </div>
+  <p class="eq-prompt">Click each colored expression to inspect its statistical meaning.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    $I_0(K)$ normalizes the circle probability; $I_1(K)$ weights by $\cos\theta$. Their ratio $R_0(K)$ is the exact expected alignment at coupling $K$. Evaluated at the 2D BKT vortex-unbinding wall $K_{\text{BKT}} = 2/\pi$, it equals $0.30320246\dots$
+  </div>
+</div>
+
+<figure class="interactive-panel" id="fig-r0">
+  <canvas id="canvas-r0" width="680" height="330"></canvas>
+  <div class="controls" id="r0-controls">
+    <div class="control">
+      <label for="r0-k-slider"><span>$K$</span> <span class="val" id="r0-k-val">0.64</span></label>
+      <input type="range" id="r0-k-slider" min="0" max="8" step="0.02" value="0.64">
+    </div>
+  </div>
+  <figcaption>
+    Exact $R_0(K) = I_1(K)/I_0(K)$ curve computed live. Purple vertical dashed line: $K_{\text{BKT}} = 2/\pi \approx 0.6366$, crossing at $R_0 \approx 0.30320246$.
+    <span id="r0-readout" class="readout">&nbsp;</span>
+  </figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Layer 4 &middot; Lean 4 &amp; Honest Scope</span>
+  <span class="status-pill proven">PROVEN (Lean 4)</span>
+  The Bessel monotonicity, derivative positivity, and bound $R_0(2/\pi) \approx 0.303$ are machine-verified via
+  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.I1_pos"><code>I1_pos</code> &rarr;</a>,
+  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_deriv_pos"><code>R0_deriv_pos</code> &rarr;</a>,
+  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>, and
+  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code> &rarr;</a>.
+  Why 2D topological unbinding sits at $2/\pi$ is built in <a href="{{ROOT}}/curriculum/bkt-transition/">the BKT Transition primer</a>, and its exploratory physics role in the $\alpha = 1/137$ hypothesis is tiered transparently in <a href="{{ROOT}}/physics/alpha/sections/13-alpha-formula.html">Track 5</a>.
+</div>

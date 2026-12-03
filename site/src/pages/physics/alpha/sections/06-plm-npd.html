@@ -1,0 +1,86 @@
+<!-- @meta {
+  "title": "06 · Phase-Locked Memory & Networked Phase Dynamics",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Associative phase basins carved directly into the coupling topology K_ij through oscillator geometry",
+  "description": "Interactive Phase-Locked Memory (PLM) and Networked Phase Dynamics (NPD) demonstrating geometric attractor basins on oscillator manifolds.",
+  "prev": { "label": "Ch 05 · The Binary Field", "href": "/physics/alpha/sections/05-binary-field.html" },
+  "next": { "label": "Ch 07 · Phase Vortices", "href": "/physics/alpha/sections/07-vortices.html" },
+  "prerequisites": [{"label":"Foundations 05 · Memory Basins","href":"/foundations/sections/05-memory-basins.html"}],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/physics/plm_npd.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 06 &middot; PLM &amp; NPD</span>
+</nav>
+
+<h1>Phase-Locked Memory &amp; Networked Phase Dynamics<span class="subtitle">Associative phase basins carved directly into the coupling tensor $K_{ij}$</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  When coupling strengths $K_{ij}$ record pairwise phase cosines $\langle \cos(\theta_i - \theta_j)\rangle$ from physical configurations, the resulting coupling tensor defines an energy landscape $V(\theta) = -\frac{1}{2}\sum_{ij} K_{ij}\cos(\theta_i - \theta_j)$. Any corrupted partial configuration relaxes directly along Kuramoto trajectories into the nearest phase-locked basin.
+  <span class="status-pill proven">PROVEN · Lean 4</span>
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.kuramoto_converges_to_PLMs"><code>kuramoto_converges_to_PLMs</code></a> &amp;
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.plmFingerprint_phase_shift"><code>plmFingerprint_phase_shift</code></a>.
+</p>
+
+<h2>1. Coupling-Carved Basins vs Uncoupled Drift</h2>
+<figure class="interactive-panel">
+  <canvas id="c-plm1" width="520" height="170" aria-label="16-oscillator associative manifold"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-p1-couple">Apply Basin K_ij</button>
+    <button type="button" id="btn-p1-scramble">Zero K_ij (Drift)</button>
+  </div>
+  <figcaption>
+    16-oscillator associative manifold settling into stored phase basins.
+    <span class="readout" id="r-plm1"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Five-Step Coupling Basin Tour ($8\times 8$ Manifold)</h2>
+<p>
+  Step through how an initially uncoupled lattice acquires an invariant associative riverbed from local phase cosines alone:
+</p>
+
+<figure class="interactive-panel">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
+    <strong id="mem-title">Step 1 of 5 · Fresh field</strong>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="filter-chip story-dot active">1</button>
+      <button type="button" class="filter-chip story-dot">2</button>
+      <button type="button" class="filter-chip story-dot">3</button>
+      <button type="button" class="filter-chip story-dot">4</button>
+      <button type="button" class="filter-chip story-dot">5</button>
+    </div>
+  </div>
+  <p id="mem-caption" class="no-indent" style="font-size:0.88rem;color:var(--text-soft);margin-bottom:10px;"></p>
+  <canvas id="c-mem" width="580" height="260" aria-label="Five-step coupling basin tour on 8x8 manifold"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-mem-prev">Prev</button>
+    <button type="button" id="btn-mem-next">Next</button>
+  </div>
+</figure>
+
+<h2>3. Multi-Basin Superposition Playground ($12\times 12$)</h2>
+<p>
+  Multiple geometric phase configurations can coexist inside the same coupling tensor $K_{ij}$. Cue any noisy initial condition below and watch the physical flow settle cleanly into its matching basin while monitoring $I_{\text{pos}}$, circular diversity $\rho$, and $C = I_{\text{pos}}\rho$:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-play" width="580" height="290" aria-label="Multi-basin attractor field on 12x12 lattice"></canvas>
+  <div class="controls">
+    <button type="button" data-cue="plus">Cue Plus</button>
+    <button type="button" data-cue="ring">Cue Ring</button>
+    <button type="button" data-cue="diag">Cue Cross (&times;)</button>
+    <button type="button" id="btn-play-rand">Scramble</button>
+    <span>Coupling gain = <span id="t-play-g">1.00</span></span>
+  </div>
+  <figcaption>
+    Multi-basin attractor field with live overlap and coherence capital metrics.
+    <span class="readout" id="r-play"></span>
+  </figcaption>
+</figure>

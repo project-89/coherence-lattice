@@ -1,0 +1,97 @@
+<!-- @meta
+{
+  "title": "Counting Loops: Winding, π₁, and H₁",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Integer invariants in a world of wiggles — winding number, fundamental group, and first homology",
+  "description": "Section 3 of Topology & Manifolds: draw custom winding numbers around a hole, wind (p,q) loops on a flat torus, walk a flag on a Möbius strip, and reconcile π₁ with H₁.",
+  "prev": { "label": "02. Manifolds", "href": "/curriculum/topology-manifolds/sections/02-manifolds.html" },
+  "next": { "label": "03. Inside a Transformer", "href": "/curriculum/inside-a-transformer/" },
+  "prerequisites": [
+    { "label": "02. Manifolds", "href": "/curriculum/topology-manifolds/sections/02-manifolds.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/curriculum/topology-manifolds/03-counting-loops.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/topology-manifolds/">Topology</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 03 / 03</span>
+</nav>
+
+<h1>Counting Loops: Winding, $\pi_1$, and $H_1$<span class="subtitle">Integers in a world of wiggles &mdash; one counting idea behind three mathematical names</span></h1>
+
+<p class="lead">
+  A loop wrapping around a hole carries an integer count that no continuous wiggle can alter. Draw winding numbers yourself, thread loops across a flat torus $T^2$, and carry a flag around a M&ouml;bius strip.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. Draw Your Own Winding Number</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-winding">
+  <canvas id="canvas-winding" width="680" height="380"></canvas>
+  <div class="controls" id="winding-controls">
+    <button type="button" id="winding-clear">Clear</button>
+  </div>
+  <figcaption>
+    Press and drag around (or away from) the central hole, closing at the green dot. Any closed loop carries an integer winding number $w \in \mathbb{Z}$.
+    <span id="winding-readout" class="readout">draw a loop&hellip;</span>
+  </figcaption>
+</figure>
+
+<h2>2. Flat Torus $T^2$: Two Independent Counters</h2>
+
+<figure class="interactive-panel" id="fig-torusdraw">
+  <canvas id="canvas-torusdraw" width="680" height="400"></canvas>
+  <div class="controls" id="torusdraw-controls">
+    <button type="button" id="torusdraw-clear">Clear</button>
+  </div>
+  <figcaption>
+    Opposite edges wrap seamlessly. Cross the right/left and top/bottom edges to record net integer pairs $(w_{\text{around}}, w_{\text{through}}) \in \mathbb{Z}^2$.
+    <span id="torusdraw-readout" class="readout">draw on the square&hellip;</span>
+  </figcaption>
+</figure>
+
+<h2>3. What a Loop Can Carry: The M&ouml;bius Twist</h2>
+
+<figure class="interactive-panel" id="fig-mobius">
+  <canvas id="canvas-mobius" width="680" height="360"></canvas>
+  <div class="controls" id="mobius-controls">
+    <button type="button" id="mobius-walk" class="primary">Walk the flag around</button>
+    <button type="button" id="mobius-reset">Reset</button>
+  </div>
+  <figcaption>
+    Carry the flag around the centerline of a M&ouml;bius band without flipping it locally: one full circuit returns it mirrored by the global twist.
+    <span id="mobius-readout" class="readout">press walk</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-counting-loops">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.windingResidual_closure"><code>windingResidual_closure</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=winding_w}{\htmlClass{eq-symbol struct}{w}} &= \htmlData{symbol=twopi}{\htmlClass{eq-symbol param}{\frac{1}{2\pi}}}\htmlData{symbol=oint}{\htmlClass{eq-symbol op}{\oint_\gamma}} \htmlData{symbol=theta}{\htmlClass{eq-symbol state}{d\theta}} \in \htmlData{symbol=Z_int}{\htmlClass{eq-symbol param}{\mathbb{Z}}}, \\
+  \htmlData{symbol=pi1}{\htmlClass{eq-symbol struct}{\pi_1(T^2)}} &\cong \htmlData{symbol=H1}{\htmlClass{eq-symbol struct}{H_1(T^2; \mathbb{Z})}} \cong \htmlData{symbol=Z_int}{\htmlClass{eq-symbol param}{\mathbb{Z}^2}}
+  \end{aligned}
+  $$
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Layer 4 &middot; Where Used Downstream</span>
+  <span class="status-pill identity">TOPOLOGY</span>
+  <strong>Winding number</strong> tracks single-loop wrapping (used for 2D BKT vortices in <a href="{{ROOT}}/curriculum/bkt-transition/">BKT Transition</a> and <a href="{{ROOT}}/physics/alpha/sections/07-vortices.html">Track 5</a>); <strong>$\pi_1(T^2) \cong \mathbb{Z}^2$</strong> classifies toroidal paths (<a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">Track 4 &sect;02</a>); and <strong>$H_1 \ne 0$</strong> supplies Criterion C1 in <a href="{{ROOT}}/mind/sections/03-criteria-c1-c4.html">Track 4 &sect;03</a>.
+</div>

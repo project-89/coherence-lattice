@@ -1,0 +1,122 @@
+<!-- @meta {
+  "title": "01 · Prelude: Coupled Oscillators to Adaptive Bonds",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Four visual experiments taking you from a single spinning clock to a living bond K(t) that strengthens through phase resonance",
+  "description": "Interactive prelude building intuition for phase oscillators, Kuramoto coupling, and adaptive Coherence-Locked Reinforcement.",
+  "prev": { "label": "Track 5 Overview", "href": "/physics/alpha/" },
+  "next": { "label": "Ch 05 · The Binary Field (after Foundations 02–03)", "href": "/physics/alpha/sections/05-binary-field.html" },
+  "prerequisites": [{"label":"Foundations 01 · Oscillators","href":"/foundations/sections/01-oscillators.html"},{"label":"Foundations 02 · Phase Capital","href":"/foundations/sections/02-capital.html"},{"label":"Foundations 03 · CLR Dynamics","href":"/foundations/sections/03-clr.html"}],
+  "layerTags": ["intuition", "interactive"],
+  "scripts": ["/js/physics/prelude.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 01 &middot; Prelude</span>
+</nav>
+
+<h1>Prelude: Coupled Oscillators to Adaptive Bonds<span class="subtitle">From a single phase angle $\theta(t)$ to an adaptive living coupling $K(t)$</span></h1>
+
+<p class="lead">
+  Before introducing QED constants or the 4-tier honesty ladder, we anchor the entire dynamical mechanism in four progressive experiments: a single phase angle $\theta(t)$, two uncoupled clocks, fixed Kuramoto coupling, and an adaptive <dfn class="glossary-term" data-term="clr">CLR</dfn> bond $K(t)$. For the full formal introduction to phase capital, see <a href="{{ROOT}}/foundations/">Track 1 · Foundations</a>.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. A Single Oscillator on the Unit Circle</h2>
+<p>
+  Every lattice site $i$ carries an angle $\theta_i(t) \in [0, 2\pi)$ spinning at natural frequency $\omega_i$. Drag the frequency value directly in the control bar below:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c1" width="520" height="220" aria-label="Single phase oscillator on unit circle and sine projection"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-p1">Pause</button>
+    <span>Natural frequency &omega; = <span id="t-omega1">0.9</span> rad/s</span>
+  </div>
+  <figcaption>
+    Phase angle $\theta(t)$ and projection $\sin\theta(t)$.
+    <span class="readout" id="r1"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Two Uncoupled Clocks Drift Independently</h2>
+<p>
+  When $K = 0$, different natural frequencies $\omega_1 \neq \omega_2$ cause the phase alignment $\cos(\theta_1 - \theta_2)$ to oscillate endlessly between $+1$ and $-1$:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c2" width="520" height="220" aria-label="Two uncoupled clocks with K = 0"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-p2">Pause</button>
+    <button type="button" id="btn-reset2">Reset</button>
+    <span>&omega;&#8321; = <span id="t-w1">1.0</span></span>
+    <span>&omega;&#8322; = <span id="t-w2">1.6</span></span>
+  </div>
+  <figcaption>
+    Uncoupled clocks ($K = 0$) drift apart continuously.
+    <span class="readout" id="r2"></span>
+  </figcaption>
+</figure>
+
+<h2>3. Fixed Kuramoto Coupling Pulls Phases into Lock</h2>
+<p>
+  Turning on a static bond $K &gt; |\omega_2 - \omega_1|/2$ pulls the oscillators together via $\dot{\theta}_1 = \omega_1 + K\sin(\theta_2 - \theta_1)$ until $\cos(\theta_1 - \theta_2)$ locks steady
+  (<span class="status-pill proven">PROVEN · Lean 4</span> <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.kuramoto_hasGradientAt"><code>kuramoto_hasGradientAt</code></a>, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.Spine.energy_unit_eq_kuramoto"><code>energy_unit_eq_kuramoto</code></a>):
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c3" width="520" height="220" aria-label="Static Kuramoto coupling pulling two phases into lock"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-p3">Pause</button>
+    <button type="button" id="btn-scatter">Scatter Phases</button>
+    <span>Coupling K = <span id="t-k3">1.5</span></span>
+  </div>
+  <figcaption>
+    Static Kuramoto coupling ($dK/dt = 0$).
+    <span class="readout" id="r3"></span>
+  </figcaption>
+</figure>
+
+<h2>4. A Living CLR Bond ($dK/dt \neq 0$)</h2>
+<p>
+  Now allow the bond itself to evolve according to resonance:
+</p>
+<div class="math-block" id="eq-alpha-prelude">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Empirical / Simulation Form</span>
+  </div>
+  $$
+  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\frac{dK}{dt}}} = \htmlData{symbol=g_gain}{\htmlClass{eq-symbol param}{g}} \htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\max(0, \cos(\theta_1 - \theta_2))}} - \htmlData{symbol=ell_decay}{\htmlClass{eq-symbol param}{\ell}} \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>clr_eq_clrDrift</code></a>
+    <span class="prov-note">Phenomenological bounded variant of the Lean-proven von Mises gradient law</span>
+  </div>
+</div>
+<p>
+  Resonant pairs thicken their shared channel; strongly detuned pairs let the bond decay. Click <em>Toggle Detune</em> to watch the channel dissolve when frequency mismatch overwhelms gain:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c4" width="520" height="220" aria-label="Adaptive Coherence-Locked Reinforcement bond dynamics"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-p4">Pause</button>
+    <button type="button" id="btn-detune">Toggle Detune</button>
+    <button type="button" id="btn-reset4">Reset</button>
+    <span>Gain g = <span id="t-g4">0.90</span></span>
+    <span>Decay &#8467; = <span id="t-l4">0.45</span></span>
+  </div>
+  <figcaption>
+    Adaptive Coherence-Locked Reinforcement ($dK/dt \neq 0$).
+    <span class="readout" id="r4"></span>
+  </figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Honesty Ladder Checkpoint (Tier 1)</span>
+  All dynamical laws in this prelude belong to Tier 1 (mathematical oscillator dynamics). Their exploratory bridge to QED coupling begins in <a href="{{ROOT}}/physics/alpha/sections/11-bkt-wall.html">Ch 11 (BKT Wall)</a> and <a href="{{ROOT}}/physics/alpha/sections/12-living-vs-static.html">Ch 12 (Living vs Static)</a>, and the non-derivable matching convention $l=1$ is isolated in Tier 3.
+</div>

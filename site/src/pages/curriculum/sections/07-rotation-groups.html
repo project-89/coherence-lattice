@@ -1,0 +1,126 @@
+<!-- @meta
+{
+  "title": "Rotation Groups: From a Turntable to 768 Dimensions",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Why order never matters in SO(2), why it does in SO(3), and how SO(D) decomposes into independent 2D planes",
+  "description": "Intermediate primer on SO(2) commutativity, SO(3) non-commutativity, and block-diagonal SO(D) turntable decomposition underlying RoPE and E(3)/Platonic alignment.",
+  "prev": { "label": "06. The von Mises Circle", "href": "/curriculum/sections/06-von-mises.html" },
+  "next": { "label": "SVD & Orthogonal Procrustes", "href": "/curriculum/sections/svd-procrustes.html" },
+  "prerequisites": [
+    { "label": "00. Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" },
+    { "label": "01. Rotations", "href": "/curriculum/sections/01-rotations.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/curriculum/07-rotation-groups.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">primer 07 &middot; intermediate</span>
+</nav>
+
+<h1>Rotation Groups: From a Turntable to 768 Dimensions<span class="subtitle">Why order suddenly matters in 3D — and how $SO(D)$ is just a stack of 2D turntables</span></h1>
+
+<p class="lead">
+  In <a href="{{ROOT}}/curriculum/sections/01-rotations.html">Primer 01</a> you rotated one 2D constellation. Now bridge from a single turntable to the rotation groups $SO(2)$, $SO(3)$, and $SO(D)$. In 3D, order changes the destination; in $D$ dimensions, any single rotation decomposes into independent 2D plane turntables.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. On a Flat Page ($SO(2)$), Order Never Matters</h2>
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    In 2D, every turn happens in one plane, so $R(\alpha)R(\beta) = R(\alpha + \beta) = R(\beta)R(\alpha)$. Mid-flight paths differ, yet both orders land identically.
+  </p>
+</div>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-commute">
+  <canvas id="canvas-commute" width="680" height="330"></canvas>
+  <div class="controls" id="commute-controls">
+    <button type="button" id="commute-run" class="primary">Run both orders</button>
+    <button type="button" id="commute-reset">Reset</button>
+  </div>
+  <figcaption>
+    Left: $40^\circ$ then $70^\circ$. Right: $70^\circ$ then $40^\circ$. They disagree mid-flight and arrive at the exact same $110^\circ$.
+    <span id="commute-readout" class="readout">both at 0&deg;</span>
+  </figcaption>
+</figure>
+
+<h2>2. In Three Dimensions ($SO(3)$), Order Changes the Answer</h2>
+
+<p>
+  Roll a die forward $90^\circ$, then spin right $90^\circ$ (Cube A) vs. spin right $90^\circ$, then roll forward $90^\circ$ (Cube B). Same two moves; the final orientations differ by a full $120^\circ$ rotation because overlapping planes tilt each other&rsquo;s axes.
+</p>
+
+<figure class="interactive-panel" id="fig-cube">
+  <canvas id="canvas-cube" width="680" height="360"></canvas>
+  <div class="controls" id="cube-controls">
+    <button type="button" id="a-roll">A: roll 90&deg;</button>
+    <button type="button" id="a-spin">A: spin 90&deg;</button>
+    <button type="button" id="b-roll">B: roll 90&deg;</button>
+    <button type="button" id="b-spin">B: spin 90&deg;</button>
+    <button type="button" id="cube-demo" class="primary">Do it for me</button>
+    <button type="button" id="cube-reset">Reset</button>
+  </div>
+  <figcaption>
+    Try A: roll&rarr;spin vs. B: spin&rarr;roll. The readout computes the exact $SO(3)$ rotation angle $\arccos((\operatorname{tr}(M_A^\top M_B) - 1)/2)$ separating the cubes.
+    <span id="cube-readout" class="readout">cubes agree</span>
+  </figcaption>
+</figure>
+
+<h2>3. A Rotation in $D$ Dimensions: A Stack of Turntables</h2>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<div class="equation-block" id="eq-sod">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.UnifiedManifold.imQuatToR3_lie_isomorphism"><code>imQuatToR3_lie_isomorphism</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="so2">$R_1 R_2 = R_2 R_1 \in SO(2)$</span>,
+    &nbsp;&nbsp;
+    <span class="eq-symbol op" data-symbol="so3">$A B \ne B A \in SO(3)$</span>,
+    &nbsp;&nbsp;
+    <span class="eq-symbol param" data-symbol="sod">$Q \operatorname{diag}\!\big(R(\theta_1),\dots,R(\theta_{\lfloor D/2\rfloor})\big) Q^\top \in SO(D)$</span>
+  </div>
+  <p class="eq-prompt">Click each colored expression to inspect the group structure.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    In some orthogonal basis $Q$, any single rotation in $SO(D)$ splits cleanly into independent $2\times 2$ plane turntables $R(\theta_m) \in SO(2) \cong U(1)$. That is literally how Rotary Position Embeddings (RoPE) transport representations along sequences.
+  </div>
+</div>
+
+<figure class="interactive-panel" id="fig-planes">
+  <canvas id="canvas-planes" width="680" height="340"></canvas>
+  <div class="controls" id="planes-controls">
+    <div class="control">
+      <label for="p12-slider">Turntable 1 (dims 1&amp;2) <span class="val" id="p12-val">0&deg;</span></label>
+      <input type="range" id="p12-slider" min="0" max="270" step="1" value="0">
+    </div>
+    <div class="control">
+      <label for="p34-slider">Turntable 2 (dims 3&amp;4) <span class="val" id="p34-val">0&deg;</span></label>
+      <input type="range" id="p34-slider" min="0" max="270" step="1" value="0">
+    </div>
+  </div>
+  <figcaption>
+    One 12-point cloud in 4D viewed through two orthogonal 2D planes. Disjoint planes commute and never disturb each other.
+  </figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Layer 4 &middot; Where $SO(D)$ Appears</span>
+  <span class="status-pill identity">GEOMETRY</span>
+  Independent semantic representations&mdash;whether from language embedders or zero-NN analytical manifolds&mdash;differ by one single element of $O(D)/SO(D)$ (<a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01</a>: 99.3% alignment), while 3D molecular electron densities require strict $E(3) = \mathbb{R}^3 \rtimes O(3)$ invariance (<a href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">Track 2 &sect;05</a>), and RoPE $U(1)^{D/2}$ / $SU(2)^{D/8}$ fibers govern <a href="{{ROOT}}/lohecore/">Track 3 (LoheCore)</a>. Next: <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">SVD &amp; Orthogonal Procrustes</a>.
+</div>

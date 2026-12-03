@@ -1,0 +1,15 @@
+{
+  "name": "coherence-lattice-e2e-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Opaque-box 4-tier E2E QA suite for Coherence Lattice unified explorable",
+  "type": "module",
+  "scripts": {
+    "test": "node run_qa.mjs",
+    "smoke": "node run_qa.mjs --smoke --tier=all",
+    "self-test": "node run_qa.mjs --smoke --self-test --tier=all"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

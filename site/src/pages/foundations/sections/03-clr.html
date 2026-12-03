@@ -1,0 +1,249 @@
+<!-- @meta
+{
+  "title": "The Coherent Learning Rule",
+  "track": "foundations",
+  "trackLabel": "Track 1 · Core Law",
+  "subtitle": "What emerges when each bond updates locally to climb coherence capital C",
+  "description": "Derivation of the Coherent Learning Rule (CLR): Shannon and Fiedler channels, potential V(K), supercritical bifurcation r·c > 4, and the four unpacked legality conditions L1–L4.",
+  "prev": { "label": "§02 Coherence Capital", "href": "/foundations/sections/02-capital.html" },
+  "next": { "label": "§04 The Arrow of Coherence", "href": "/foundations/sections/04-coherence-theorem.html" },
+  "prerequisites": [
+    { "label": "§02 Coherence Capital", "href": "/foundations/sections/02-capital.html" },
+    { "label": "Graphs & Spectra", "href": "/curriculum/graphs-spectra/" },
+    { "label": "Von Mises R₀(K)", "href": "/curriculum/sections/06-von-mises.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/foundations/03-clr.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/foundations/">Core Law</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 03 / 05</span>
+</nav>
+
+<h1>The Coherent Learning Rule<span class="subtitle">What emerges when each bond updates locally to maximize $C$</span></h1>
+
+<p class="lead">
+  Section 02 ended with a provocation: imagine the network itself had to choose its couplings $K_{ij}(t)$, and the only rule was to climb $C$. What local law falls out?
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    You do not have to invent an ad-hoc update rule. Differentiating $C = I_\phi \cdot \rho$ yields two natural jobs for every bond: strengthen pairs whose phases agree more than their coupling predicts (the <strong>Shannon channel</strong>), while protecting structural bridges where phases are forced apart by topology (the <strong>Fiedler channel</strong>).
+  </p>
+</div>
+
+<h2>Sketch of the Derivation</h2>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<p>Differentiate the product $C = I_\phi \cdot \rho$ in time:</p>
+
+<div class="math-block" id="eq-clr-product-rule">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+  </div>
+  $$
+  \htmlData{symbol=dCdt}{\htmlClass{eq-symbol struct}{\frac{dC}{dt}}} \;=\; \htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \,\htmlData{symbol=drhodt}{\htmlClass{eq-symbol op}{\frac{d\rho}{dt}}} \;+\; \htmlData{symbol=rho}{\htmlClass{eq-symbol struct}{\rho}}\,\htmlData{symbol=dIphidt}{\htmlClass{eq-symbol op}{\frac{dI_\phi}{dt}}}
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.capital_deriv"><code>Foundation.Rung0.capital_deriv</code></a>
+  </div>
+</div>
+
+<p>
+  Asking how each coupling $K_{ij}$ should evolve locally to increase $dC/dt$&mdash;subject to a quadratic regularization cost $2K_{ij}/r$ preventing runaway growth&mdash;produces the <strong>Coherent Learning Rule (CLR)</strong>:
+</p>
+
+<div class="equation-block" id="eq-clr">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="Kdot">$\dot{K}_{ij}$</span>
+    &nbsp;=&nbsp;
+    <span class="eq-symbol param" data-symbol="eta">$\eta$</span>
+    $\Big[$
+    <span class="eq-symbol op" data-symbol="R0">$R_0(K_{ij})$</span>
+    <span class="eq-symbol op" data-symbol="cosdtheta">$\cos(\Delta\theta_{ij})$</span>
+    &nbsp;&minus;&nbsp;
+    <span class="eq-symbol struct" data-symbol="regularization">$\frac{2K_{ij}}{r}$</span>
+    $\Big]$
+    &nbsp;+&nbsp;
+    <span class="eq-symbol param" data-symbol="eta">$\eta$</span>
+    &middot;
+    <span class="eq-symbol state" data-symbol="Iphase">$I_\phi$</span>
+    &middot;
+    <span class="eq-symbol struct" data-symbol="S">$S_{ij}$</span>
+  </div>
+  <p class="eq-prompt">Click any colored symbol to inspect its physical role and origin.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    The bracketed <em>Shannon channel</em> compares observed phase alignment $\cos(\Delta\theta_{ij})$ (weighted by expected thermal order $R_0(K_{ij})$) against the coupling maintenance cost $2K_{ij}/r$. The second term is the <em>Fiedler channel</em>, redirecting coupling toward structural bottlenecks detected by $S_{ij}$.
+  </div>
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Foundation.Rung0.Spine.clr_eq_clrDrift</code></a>
+  </div>
+</div>
+
+<h2>Two Channels, One Rule</h2>
+
+<p>
+  <strong>The Shannon channel</strong> is Hebbian in phase space: bonds whose endpoints cohere grow stronger; bonds whose endpoints fight decay toward zero.
+</p>
+
+<p>
+  <strong>The Fiedler channel</strong> is topological. Without it, the Shannon channel would prune bridges that sit at geometric bottlenecks where neighbors are forced out of phase by the global shape of the graph. The structural gradient $S_{ij}$ comes from the <dfn class="glossary-term" data-term="fiedler">Fiedler eigenvector</dfn> $v_2$ of the graph Laplacian $L = D - K$. If those words sound abstract, <a href="{{ROOT}}/curriculum/graphs-spectra/">the Graphs &amp; Spectra primer</a> builds $v_2$ and $\lambda_2$ directly from plucked spring modes.
+</p>
+
+<h2>The Potential Landscape</h2>
+
+<p>
+  Along a single bond with alignment $c = \cos(\Delta\theta)$, the Shannon channel is exact dissipative relaxation (gradient flow) down a scalar potential $V(K)$:
+</p>
+
+<div class="math-block" id="eq-clr-potential">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=VK}{\htmlClass{eq-symbol struct}{V(K)}} &= \frac{\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K^2}}}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}} - \htmlData{symbol=c_align}{\htmlClass{eq-symbol state}{c}}\,\htmlData{symbol=lnI0}{\htmlClass{eq-symbol op}{\ln I_0(K)}}, \\
+  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}}} &= -\htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\,\htmlData{symbol=VK}{\htmlClass{eq-symbol op}{\frac{\partial V}{\partial K}}} = \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=c_align}{\htmlClass{eq-symbol state}{c}}\,\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K)}} - \frac{2\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}}\right)
+  \end{aligned}
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential"><code>clrDrift_eq_neg_grad_vonMisesPotential</code></a>
+  </div>
+</div>
+
+<ul>
+  <li><strong>Horizontal axis ($K$):</strong> coupling strength of the bond.</li>
+  <li><strong>Vertical axis ($V(K)$):</strong> effective cost sculpted continuously by the live alignment $c = \cos(\Delta\theta)$.</li>
+  <li><strong>The marble:</strong> the bond&rsquo;s current $K(t)$ sliding down the instantaneous potential $V(K)$.</li>
+</ul>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-live-bond">
+  <canvas id="canvas-live-bond" width="680" height="480"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="bond-gap-slider"><span>Frequency gap $|\omega_A - \omega_B|$</span> <span class="val" id="bond-gap-val">0.30</span></label>
+      <input type="range" id="bond-gap-slider" min="0" max="3" step="0.01" value="0.3">
+    </div>
+    <div class="control">
+      <label for="bond-r-slider"><span>$r$ (signal-to-noise)</span> <span class="val" id="bond-r-val">5.9</span></label>
+      <input type="range" id="bond-r-slider" min="2" max="10" step="0.05" value="5.9">
+    </div>
+    <div class="control-actions">
+      <button type="button" id="bond-cold" class="primary">Cold start (K &asymp; 0)</button>
+      <button type="button" id="bond-warm">Warm start (K = 1.5)</button>
+    </div>
+  </div>
+  <figcaption>
+    <strong>Left:</strong> two oscillators $A, B$ coupled by a living bond $K(t)$. <strong>Right:</strong> potential $V(K)$ reshaped continuously by $\cos(\Delta\theta)$, with the marble sitting at $K(t)$. <strong>Bottom:</strong> $K(t)$ history vs. equilibrium $K^*$. Try gap $= 1.2$: cold start decays to zero, whereas warm start locks and survives (bistability).
+    <span id="bond-readout" class="readout">K = 0.000 · cos(Δθ) = 0.00</span>
+  </figcaption>
+</figure>
+
+<h2>The Supercritical Threshold ($r \cdot c > 4$)</h2>
+
+<p>
+  Linearizing $\dot{K} = 0$ near $K = 0^+$ using $\lim_{K \to 0^+} R_0(K)/K = R_0'(0) = \frac{1}{2}$ yields an exact pitchfork-like bifurcation: a unique positive equilibrium $K^* > 0$ exists <strong>if and only if</strong>
+</p>
+
+<div class="math-block" id="eq-clr-threshold">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}} \cdot \htmlData{symbol=c_align}{\htmlClass{eq-symbol state}{c}} &\htmlData{symbol=rc_cond}{\htmlClass{eq-symbol struct}{> 4}} \\
+  \Longleftrightarrow\quad \htmlData{symbol=c_align}{\htmlClass{eq-symbol state}{c}} &= \htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\Delta\theta)}} > \frac{4}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}}
+  \end{aligned}
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code></a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrPotential_hessian_pos_at_fixedPoint"><code>clrPotential_hessian_pos_at_fixedPoint</code></a>
+  </div>
+</div>
+
+<p>
+  For $r = 5.9$, a bond needs $\cos(\Delta\theta) &gt; 4/5.9 \approx 0.678$ (within $47.3^\circ$) to sustain a living well $K^* &gt; 0$ with positive curvature $V''(K^*) &gt; 0$. Below that wall, the only minimum sits at $K = 0$.
+</p>
+
+<figure class="interactive-panel" id="fig-threshold">
+  <canvas id="canvas-threshold" width="680" height="340"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="thresh-r-slider"><span>$r$ (regularization)</span> <span class="val" id="thresh-r-val">5.9</span></label>
+      <input type="range" id="thresh-r-slider" min="2" max="10" step="0.05" value="5.9">
+    </div>
+    <div class="control">
+      <label for="thresh-cos-slider"><span>$c = \cos(\Delta\theta)$ probe</span> <span class="val" id="thresh-cos-val">0.90</span></label>
+      <input type="range" id="thresh-cos-slider" min="-1" max="1" step="0.005" value="0.9">
+    </div>
+  </div>
+  <figcaption>
+    Equilibrium coupling $K^*$ vs. alignment $c = \cos(\Delta\theta)$. Watch the live supercritical product $r \cdot c$ cross $4$ and inspect the equilibrium Hessian curvature $V''(K^*)$ at the positive well.
+    <span id="thresh-readout" class="readout">r·c = 5.310 &gt; 4 · K* = 0.000 · V''(K*) = 0.000</span>
+  </figcaption>
+</figure>
+
+<h2 id="legality-conditions">The Four Conditions of Legality (L1&ndash;L4)</h2>
+
+<div class="pedagogy-card">
+  <span class="layer-badge formalism">Unpacked Legality &middot; L1&ndash;L4</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    The Coherence Theorem $I(t) = dC/dt \ge 0$ does not hold for arbitrary chaotic forcing; it holds inside the explicit corridor called <dfn class="glossary-term" data-term="legality">legality</dfn>:
+  </p>
+  <ul>
+    <li><strong>L1 &mdash; Coherence floor ($I_\phi(t) \ge \varepsilon_I &gt; 0$):</strong> keeps global phase order strictly positive so the Fiedler channel and structural gradient remain non-degenerate.</li>
+    <li><strong>L2 &mdash; Drift ceiling ($\|\dot{\phi} - \Omega\mathbf{1}\| \le \delta_\phi$):</strong> bounds intrinsic frequency spread around the collective frame $\Omega$, preventing runaway desynchronization.</li>
+    <li><strong>L3 &mdash; Energy descent ($dH/dt \le 0$):</strong> requires phase flow along alive bonds to dissipate the Kuramoto energy landscape toward phase-locked modes.</li>
+    <li><strong>L4 &mdash; Noise bound ($\|\xi(t)\| \le \sigma_{\max}$):</strong> keeps thermal/stochastic jitter below the critical disruption threshold (toggled interactively in Section 04).</li>
+  </ul>
+</div>
+
+<h2>The Intelligence Flux Inequality</h2>
+
+<div class="math-block" id="eq-clr-flux">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <span class="status-pill preliminary">Open / Unformalized</span>
+  </div>
+  $$
+  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} \;:=\; \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}} \;=\; \frac{d}{dt}\big(\htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \cdot \htmlData{symbol=rho}{\htmlClass{eq-symbol struct}{\rho}}\big) \;\ge\; 0
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a>
+    <span class="prov-note">Dynamic composite-$\rho$ generalization remains open</span>
+  </div>
+</div>
+
+<p>
+  Under CLR and legality conditions L1&ndash;L4, Stuart&ndash;Landau/Kuramoto joint coherence ascent is machine-verified, while the full unrestricted composite-$\rho$ dynamic-graph extension remains an open frontier bounded by L1&ndash;L4.
+</p>
+
+<div class="pedagogy-card">
+  <span class="layer-badge evidence">Layer 4 &middot; Lean 4 Verification</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code> &rarr;</a> and
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrPotential_hessian_pos_at_fixedPoint"><code>clrPotential_hessian_pos_at_fixedPoint</code> &rarr;</a> prove $K^* &gt; 0 \iff r \cdot c &gt; 4$ and $V''(K^*) &gt; 0$ with $0$ <code>sorry</code>.
+  </p>
+</div>

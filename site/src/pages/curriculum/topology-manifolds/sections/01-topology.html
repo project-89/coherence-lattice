@@ -1,0 +1,102 @@
+<!-- @meta
+{
+  "title": "Topology: The Shape That Survives Stretching",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Stretch without tearing: trapped loops on a torus, donut-to-mug homeomorphism, and genus",
+  "description": "Section 1 of Topology & Manifolds: interactive sphere-vs-torus loop contraction, donut-to-mug clay morph, and genus hole-counting game.",
+  "prev": { "label": "Topology & Manifolds", "href": "/curriculum/topology-manifolds/" },
+  "next": { "label": "02. Manifolds: Flat Up Close", "href": "/curriculum/topology-manifolds/sections/02-manifolds.html" },
+  "prerequisites": [
+    { "label": "01. Rotations", "href": "/curriculum/sections/01-rotations.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/curriculum/topology-manifolds/01-topology.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/topology-manifolds/">Topology</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 01 / 03</span>
+</nav>
+
+<h1>Topology: The Shape That Survives Stretching<span class="subtitle">Clay rules, trapped loops of string, and the hole count that names closed surfaces</span></h1>
+
+<p class="lead">
+  Stretch, dent, or squeeze clay without tearing or gluing. Size and curvature change, yet topological invariants survive. Ask whether every loop of string on the surface shrinks to a point: on a sphere ($g = 0$), yes; on a torus ($g = 1$), a loop threading the tube is trapped forever.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. The Loop-of-String Argument</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-loops">
+  <canvas id="canvas-loops" width="680" height="360"></canvas>
+  <div class="controls" id="loops-controls">
+    <button type="button" id="loops-shrink" class="primary">Try to shrink both loops</button>
+    <button type="button" id="loops-reset">Reset</button>
+  </div>
+  <figcaption>
+    On $S^2$ (left), the loop contracts smoothly to a point. On $T^2$ (right), the handle hole prevents contraction without cutting.
+  </figcaption>
+</figure>
+
+<h2>2. Donut to Coffee Mug (Continuous Homeomorphism)</h2>
+
+<figure class="interactive-panel" id="fig-morph">
+  <canvas id="canvas-morph" width="680" height="360"></canvas>
+  <div class="controls" id="morph-controls">
+    <div class="control">
+      <label for="morph-slider">Clay deformation <span class="val" id="morph-val">donut</span></label>
+      <input type="range" id="morph-slider" min="0" max="1" step="0.01" value="0">
+    </div>
+  </div>
+  <figcaption>
+    One side swells and receives a cup dent (never a through-hole) while the orange loop stays threaded through the single handle.
+  </figcaption>
+</figure>
+
+<h2>3. Name Tag: Count the Genus $g$</h2>
+
+<figure class="interactive-panel" id="fig-holes">
+  <canvas id="canvas-holes" width="680" height="340"></canvas>
+  <div class="controls" id="holes-controls">
+    <button type="button" id="holes-0">0 holes</button>
+    <button type="button" id="holes-1">1 hole</button>
+    <button type="button" id="holes-2">2 holes</button>
+    <button type="button" id="holes-3">3 holes</button>
+    <button type="button" id="holes-next" class="primary">Next blob</button>
+  </div>
+  <figcaption>
+    Ignore wiggles and asymmetry; count only the through-holes (genus $g$).
+    <span id="holes-readout" class="readout">blob 1 &mdash; how many holes?</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-topology-genus">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  <p class="no-indent" style="margin-bottom:0.5em;">
+    Closed orientable surfaces are classified up to homeomorphism by genus $g \in \mathbb{Z}_{\ge 0}$:
+  </p>
+  $$
+  \htmlData{symbol=genus_g}{\htmlClass{eq-symbol struct}{g}} \in \htmlData{symbol=Z_int}{\htmlClass{eq-symbol param}{\mathbb{Z}_{\ge 0}}}, \qquad \htmlData{symbol=euler_chi}{\htmlClass{eq-symbol struct}{\chi}} = 2 - 2\htmlData{symbol=genus_g}{\htmlClass{eq-symbol state}{g}}
+  $$
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Where Used</span>
+  Track 3 (<a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Coupling Manifold</a>) measures the intrinsic surface dimension and structure of frozen couplings, and Track 4 (<a href="{{ROOT}}/mind/sections/03-criteria-c1-c4.html">Criteria C1&ndash;C4</a>) tests $H_1 \ne 0$ loop persistence empirically.
+</div>

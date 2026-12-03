@@ -1,1 +1,6 @@
 .DS_Store
+site/dist/
+site/node_modules/
+site/qa/node_modules/
+site/qa/artifacts/
+

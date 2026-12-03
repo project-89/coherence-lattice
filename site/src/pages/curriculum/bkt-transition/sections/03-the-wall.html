@@ -1,0 +1,80 @@
+<!-- @meta
+{
+  "title": "The Wall: What Unbinding Destroys",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Correlation carried vs. scrambled across K_BKT — and the critical threshold R₀(2/π) ≈ 0.30320246",
+  "description": "Measure spatial correlation cos(Δθ) vs. distance r on thermal lattices below and above the BKT wall, zoom into R₀(2/π) live, and bridge to α and Track 4.",
+  "prev": { "label": "02 · The Argument", "href": "/curriculum/bkt-transition/sections/02-the-argument.html" },
+  "next": { "label": "Coarse-Graining & RG", "href": "/curriculum/coarse-graining/" },
+  "prerequisites": [
+    { "label": "02 · The Argument", "href": "/curriculum/bkt-transition/sections/02-the-argument.html" },
+    { "label": "06 · The von Mises Circle", "href": "/curriculum/sections/06-von-mises.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/curriculum/bkt-transition/03-the-wall.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/bkt-transition/">&larr; BKT transition</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 03 / 03 &middot; advanced</span>
+</nav>
+
+<h1>The wall<span class="subtitle">What vortex unbinding destroys &mdash; and $R_0(2/\pi) = 0.30320246$ standing at the boundary</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Below $K_{\text{BKT}} = 2/\pi$, free vortices roam and scramble long-range phase memory exponentially with distance. Above it, bound pairs cancel their far fields, allowing <dfn class="glossary-term" data-term="quasi-long-range-order">quasi-long-range order</dfn> to propagate across the system. Standing directly on the boundary is the critical resultant $R_0(2/\pi)$.</p>
+
+<h2>1. Correlation, carried or scrambled &mdash; measured live</h2>
+
+<p>Two $32 \times 32$ thermal XY lattices run side by side ($K = 0.5$ vortex gas vs. $K = 1.2$ bound pairs) while accumulating spatial correlation $C(r) = \langle \cos(\theta_{x+r} - \theta_x) \rangle$ across distances $r \in [1, 12]$:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-corr">
+  <canvas id="canvas-corr" width="680" height="440"></canvas>
+  <div class="controls" id="corr-controls">
+    <button id="corr-rescatter">Re-scatter both</button>
+  </div>
+  <figcaption>Mean spatial alignment $C(r)$ accumulated live. At $K = 0.5$ (vortex gas), correlation vanishes by $r \approx 4$. At $K = 1.2$ (bound pairs), correlation propagates cleanly across the box. <span id="corr-readout" class="readout">accumulating&hellip;</span></figcaption>
+</figure>
+
+<h2>2. The critical constant at the boundary</h2>
+
+<p>Evaluate the circular mean resultant $R_0(K) = I_1(K)/I_0(K)$ from <a href="{{ROOT}}/curriculum/sections/06-von-mises.html">Primer 06</a> directly at the topological unbinding point $K_{\text{BKT}} = 2/\pi$:</p>
+
+<figure class="interactive-panel" id="fig-const">
+  <canvas id="canvas-const" width="680" height="300"></canvas>
+  <figcaption>Zoom around $K_{\text{BKT}} = 2/\pi$ computed live from Bessel functions $I_1/I_0$. Zero free dials: topology fixes $2/\pi$, circular statistics fixes $R_0(2/\pi) \approx 0.30320246$. <span id="const-readout" class="readout">computing&hellip;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-bkt-wall">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill preliminary">Assumed in Lean</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.pi_mul_K_BKT"><code>pi_mul_K_BKT</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=KBKT}{\htmlClass{eq-symbol param}{K_{\text{BKT}}}} &= \frac{2}{\pi} \approx 0.63661977, \qquad \htmlData{symbol=Kbulk}{\htmlClass{eq-symbol param}{K_{\text{bulk}}}} = \frac{16}{\pi^2}, \\
+  \htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{\text{BKT}})}} &= \htmlData{symbol=bessel}{\htmlClass{eq-symbol op}{\frac{I_1(2/\pi)}{I_0(2/\pi)}}} \approx 0.30320246
+  \end{aligned}
+  $$
+  <p class="math-note">In <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">Foundations &sect;05</a>, $R_0(K_{\text{BKT}}) \approx 0.303$ gates phase-locked modes above the unbinding wall; in the exploratory physics track <a href="{{ROOT}}/physics/alpha/sections/11-bkt-wall.html">Physics / &alpha; &sect;11</a>, $R_0(2/\pi)^z$ with $z=4$ lattice coordination supplies the fourth-power geometric factor.</p>
+</div>
+
+<div class="layer-badge evidence">Layer 4 &middot; Evidence &amp; Bridge</div>
+<p>Continue along three bridges from here: <a href="{{ROOT}}/mind/sections/01-the-edge.html">The Physics of Mind &sect;01</a> examines why adaptive computation operates along the critical BKT band; <a href="{{ROOT}}/physics/alpha/sections/11-bkt-wall.html">Physics / &alpha; &sect;11</a> details how bare $K_{\text{bulk}} = 16/\pi^2$ renormalizes to $K_{\text{BKT}} = 2/\pi$; and <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">LoheCore &sect;02</a> analyzes the same constant across representation manifolds.</p>
+
+<div class="layer-badge boundary">Honest Frontier</div>
+<div class="pedagogy-card">
+  <strong>Textbook BKT vs. open self-pinning derivations</strong>
+  <p>Two-dimensional vortex unbinding, quasi-long-range power-law decay, and the universal stiffness jump are established textbook physics. Whether coupled lattice rules generically self-select coordination $z=4$ and pin at $K_{\text{BKT}}$ without external tuning remains an active frontier program evaluated honestly in <a href="{{ROOT}}/lean/">Formal Verification (/lean/)</a> and <a href="{{ROOT}}/physics/alpha/">Track 5 (/physics/alpha/)</a>.</p>
+</div>
+

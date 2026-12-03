@@ -1,0 +1,79 @@
+# Legacy URL Redirects — Coherence Lattice Unified Paradigm
+# Maps all 85 legacy routes from lattice.project89.org cleanly to the unified routes.
+
+# Pre-2026-04-17 root chapters -> /foundations/ (02-04) and /physics/alpha/ (rest)
+/sections/02-oscillators.html                       /foundations/sections/01-oscillators.html 301
+/sections/03-coherence.html                         /foundations/sections/02-capital.html     301
+/sections/04-clr.html                               /foundations/sections/03-clr.html         301
+/sections/*                                         /physics/alpha/sections/:splat          301
+
+# Legacy Alpha track -> /physics/alpha/ (and moved Foundations 01-03)
+/alpha/                                             /physics/alpha/                         301
+/alpha/index.html                                   /physics/alpha/                         301
+/alpha/sections/02-oscillators.html                 /foundations/sections/01-oscillators.html 301
+/alpha/sections/03-coherence.html                   /foundations/sections/02-capital.html     301
+/alpha/sections/04-clr.html                         /foundations/sections/03-clr.html         301
+/alpha/sections/01-prelude.html                     /physics/alpha/sections/01-prelude.html 301
+/alpha/sections/05-binary-field.html                /physics/alpha/sections/05-binary-field.html 301
+/alpha/sections/06-plm-npd.html                     /physics/alpha/sections/06-plm-npd.html 301
+/alpha/sections/07-vortices.html                    /physics/alpha/sections/07-vortices.html 301
+/alpha/sections/08-diamond.html                     /physics/alpha/sections/08-diamond.html 301
+/alpha/sections/09-electron.html                    /physics/alpha/sections/09-electron.html 301
+/alpha/sections/10-fermion.html                     /physics/alpha/sections/10-fermion.html 301
+/alpha/sections/11-bkt-wall.html                    /physics/alpha/sections/11-bkt-wall.html 301
+/alpha/sections/12-living-vs-static.html            /physics/alpha/sections/12-living-vs-static.html 301
+/alpha/sections/13-alpha-formula.html               /physics/alpha/sections/13-alpha-formula.html 301
+/alpha/sections/14-dimension.html                   /physics/alpha/sections/14-dimension.html 301
+/alpha/sections/15-lce.html                         /physics/alpha/sections/15-lce.html 301
+/alpha/sections/16-g-factor.html                    /physics/alpha/sections/16-g-factor.html 301
+/alpha/sections/17-coda.html                        /physics/alpha/sections/17-coda.html 301
+/alpha/sections/*                                   /physics/alpha/sections/:splat          301
+
+# Legacy Primers -> /curriculum/
+/primers/                                           /curriculum/                            301
+/primers/index.html                                 /curriculum/                            301
+/primers/sections/00-phase-and-sound.html           /curriculum/sections/00-phase-and-sound.html 301
+/primers/sections/01-rotations.html                 /curriculum/sections/01-rotations.html  301
+/primers/sections/02-topology-manifolds.html        /curriculum/topology-manifolds/         301
+/primers/sections/03-inside-a-transformer.html      /curriculum/inside-a-transformer/       301
+/primers/sections/04-gauge-holonomy.html            /curriculum/gauge-holonomy/             301
+/primers/sections/05-graphs-spectra.html            /curriculum/graphs-spectra/             301
+/primers/sections/06-von-mises.html                 /curriculum/sections/06-von-mises.html  301
+/primers/sections/07-rotation-groups.html           /curriculum/sections/07-rotation-groups.html 301
+/primers/sections/08-lohe-hypersphere.html          /curriculum/lohe-hypersphere/           301
+/primers/sound-workshop/                            /curriculum/sound-workshop/             301
+/primers/topology-manifolds/                        /curriculum/topology-manifolds/         301
+/primers/inside-a-transformer/                      /curriculum/inside-a-transformer/       301
+/primers/gauge-holonomy/                            /curriculum/gauge-holonomy/             301
+/primers/graphs-spectra/                            /curriculum/graphs-spectra/             301
+/primers/lohe-hypersphere/                          /curriculum/lohe-hypersphere/           301
+/primers/living-k/                                  /curriculum/living-k/                   301
+/primers/bkt-transition/                            /curriculum/bkt-transition/             301
+/primers/coarse-graining/                           /curriculum/coarse-graining/            301
+/primers/*                                          /curriculum/:splat                      301
+
+# Legacy Transformers -> /lohecore/
+/transformers/                                      /lohecore/                              301
+/transformers/index.html                            /lohecore/                              301
+/transformers/sections/01-coupled-oscillators.html  /lohecore/01-transformer-anatomy.html   301
+/transformers/sections/02-dead-heads.html           /lohecore/02-spectral-collapse-and-bundle.html 301
+/transformers/sections/03-manifold.html             /lohecore/02-spectral-collapse-and-bundle.html 301
+/transformers/sections/04-lossless.html             /lohecore/02-spectral-collapse-and-bundle.html 301
+/transformers/sections/05-fiber-bundle.html         /lohecore/02-spectral-collapse-and-bundle.html 301
+
+# Legacy Paradigm -> /mind/, /lohecore/, /manifold/
+/paradigm/                                          /mind/                                  301
+/paradigm/index.html                                /mind/                                  301
+/paradigm/sections/05-the-wall.html                 /mind/sections/01-the-edge.html         301
+/paradigm/sections/06-the-edge.html                 /mind/sections/01-the-edge.html         301
+/paradigm/sections/07-flux.html                     /mind/sections/01-the-edge.html         301
+/paradigm/sections/08-shape.html                    /lohecore/02-spectral-collapse-and-bundle.html 301
+/paradigm/sections/09-strange-loop.html             /mind/sections/02-holonomy-strange-loop.html 301
+/paradigm/sections/10-holonomy.html                 /mind/sections/02-holonomy-strange-loop.html 301
+/paradigm/sections/11-criteria.html                 /mind/sections/03-criteria-c1-c4.html     301
+/paradigm/sections/12-witness.html                  /mind/sections/04-living-mind-arch.html   301
+/paradigm/sections/13-scale-ladder.html             /mind/sections/04-living-mind-arch.html   301
+/paradigm/sections/14-one-constant.html             /lohecore/02-spectral-collapse-and-bundle.html 301
+/paradigm/sections/15-rotation.html                 /manifold/01-platonic-rotation.html     301
+/paradigm/sections/16-brains-language.html          /mind/sections/03-criteria-c1-c4.html     301
+/paradigm/sections/17-coda.html                     /                                       301

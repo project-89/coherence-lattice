@@ -1,0 +1,444 @@
+<!-- @meta
+{
+  "title": "Unified Paradigm Home",
+  "track": "home",
+  "trackLabel": "Overview",
+  "subtitle": "Discovering Natural Geometry Through Coupled-Oscillator Physics",
+  "description": "No AI, No Neural Networks — discovering pre-existing natural geometry through coupled-oscillator physics across representations, compression, living dynamics, Lean 4 proofs, and α = 1/137.",
+  "wide": true,
+  "noSidebar": true,
+  "landing": true,
+  "prev": null,
+  "next": { "label": "0. Mathematical Toolkit", "href": "/curriculum/" },
+  "prerequisites": [],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/home3d.js"]
+}
+@endmeta -->
+
+<section class="hero-stage interactive-panel" id="fig-home-coherence" aria-labelledby="hero-title">
+  <div class="hero-canvas-layer">
+    <canvas id="canvas-home-lattice" width="1280" height="746" aria-label="Interactive 3D spherical lattice of 144 coupled oscillators and live coherence capital C readout"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+  </div>
+  <div class="hero-content-wrap">
+    <div class="hero-editorial">
+      <div class="hero-kicker">No AI &middot; No Neural Networks &middot; All Physics, Math &amp; Geometry</div>
+      <h1 id="hero-title">Coherence Lattice<span class="subtitle">Discovering natural geometry through coupled-oscillator physics &mdash; without neural networks or training.</span></h1>
+      <p class="lead">
+        Turn the coupling dial to guide 144 phase oscillators on a sphere from scattered noise, across a living critical edge where rich patterns hold together, into a rigid crystal.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="{{ROOT}}/curriculum/">I&rsquo;m new to the math &rarr;</a>
+        <a class="btn" href="{{ROOT}}/manifold/">Explore 3D Manifolds</a>
+        <a class="btn" href="{{ROOT}}/lean/">Foundation Lean 4</a>
+        <a class="btn" href="{{ROOT}}/agents/">Orient Your Agent</a>
+      </div>
+    </div>
+
+    <div class="hero-hud" id="home-controls">
+      <div class="controls">
+        <div class="hud-top-row">
+          <div class="hud-regime-pill">
+            <span class="hud-regime-dot" id="home-regime-dot" aria-hidden="true"></span>
+            <span id="home-regime-label">Living Critical Edge</span>
+          </div>
+          <div class="hud-spark-wrap">
+            <span class="hud-spark-label">$C(t)$</span>
+            <svg class="hud-sparkline" id="home-sparkline" viewBox="0 0 132 28" aria-hidden="true">
+              <path id="home-spark-area" d="M 0 27 L 0 18 L 132 14 L 132 27 Z" fill="rgba(56, 217, 255, 0.14)" stroke="none"></path>
+              <path id="home-spark-line" d="M 0 18 L 132 14" fill="none" stroke="#38d9ff" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="hud-telemetry-strip" aria-hidden="true">
+          <svg class="hud-phase-ring" id="home-phase-ring" viewBox="0 0 58 58">
+            <circle cx="29" cy="29" r="22" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"></circle>
+            <g id="home-phase-dots"></g>
+            <line id="home-phase-vec" x1="29" y1="29" x2="29" y2="12" stroke="#f0c060" stroke-width="2.1" stroke-linecap="round"></line>
+            <circle cx="29" cy="29" r="2.2" fill="#f3f5f9"></circle>
+          </svg>
+          <div class="hud-bars">
+            <div class="hud-bar-row">
+              <span class="hud-bar-label">Alignment $I_\phi$</span>
+              <div class="hud-bar-track"><div class="hud-bar-fill hud-bar-align" id="home-bar-i" style="width: 66%;"></div></div>
+              <span class="hud-bar-val" id="home-val-i">0.66</span>
+            </div>
+            <div class="hud-bar-row">
+              <span class="hud-bar-label">Diversity $\rho$</span>
+              <div class="hud-bar-track"><div class="hud-bar-fill hud-bar-div" id="home-bar-rho" style="width: 82%;"></div></div>
+              <span class="hud-bar-val" id="home-val-rho">0.82</span>
+            </div>
+            <div class="hud-bar-row hud-bar-row-capital">
+              <span class="hud-bar-label">Capital $C$</span>
+              <div class="hud-bar-track"><div class="hud-bar-fill hud-bar-cap" id="home-bar-c" style="width: 54%;"></div></div>
+              <span class="hud-bar-val" id="home-val-c">0.54</span>
+            </div>
+          </div>
+        </div>
+        <div class="control">
+          <label for="home-k-slider"><span>Coupling $K$ (Chaos &rarr; Edge &rarr; Crystal)</span> <span class="val" id="home-k-val">0.64</span></label>
+          <input id="home-k-slider" type="range" min="0.05" max="3.20" step="0.01" value="0.64">
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="preset-chaos">Chaos</button>
+          <button type="button" id="preset-bkt" class="primary">Living Edge</button>
+          <button type="button" id="preset-unison">Crystal</button>
+          <button type="button" id="home-reseed">Reseed</button>
+        </div>
+      </div>
+      <span class="readout hud-readout" id="home-readout">K = 0.637 · I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
+      <div class="hud-hint">Drag anywhere on the sphere to orbit &middot; Scroll below for the 5 exhibits</div>
+    </div>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="beat-1-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Exhibit 01 &middot; Visual Intuition</div>
+    <h2 id="beat-1-heading">The Knife-Edge Between Noise and Crystal</h2>
+    <div class="exhibit-beat-grid">
+      <div>
+        <p class="no-indent">
+          Think of fireflies blinking in a summer field, metronomes resting on a shared wooden board, or atoms settling inside a crystal. Every coupled system faces the same two cliffs:
+        </p>
+        <p>
+          When coupling is <strong>too weak</strong>, each unit ignores its neighbors and dissolves into static noise. When coupling is <strong>too strong</strong>, every unit locks onto the exact same beat—a frozen crystal where nothing can carry distinct signals.
+        </p>
+      </div>
+      <div class="aside" style="margin: 0;">
+        <span class="label">The Living Middle</span>
+        Between chaos and unison lies a narrow critical corridor—the <strong><dfn class="glossary-term" data-term="bkt">BKT edge</dfn></strong> ($K_{\text{BKT}} = 2/\pi \approx 0.637$). Here neighbors cooperate locally in coherent patches while staying globally diverse. Coherence physics asks what happens when intelligence, memory, and physical fields live inside that corridor.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="beat-2-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Exhibit 02 &middot; The Core Law</div>
+    <h2 id="beat-2-heading">One Geometric Law on the Sphere</h2>
+    <p class="no-indent">
+      To tell noise and rigid unison apart from useful structure, we multiply neighbor alignment ($I_\phi$) by global phase diversity ($\rho$). Click any colored symbol below to see what it measures and where it is built from scratch.
+    </p>
+
+    <div class="equation-block" id="eq-home-capital">
+      <div class="eq-status-row">
+        <span class="status-pill proven">PROVEN (Lean 4)</span>
+        <span class="status-pill preliminary">K<sub>BKT</sub> Assumed in Lean</span>
+        <span class="status-pill identity">&rho; Proxy: 0 Lean Nodes</span>
+      </div>
+      <div class="eq-display">
+        <span class="eq-symbol state" data-symbol="C">$C$</span>
+        $=$
+        <span class="eq-symbol op" data-symbol="Iphi">$I_\phi$</span>
+        $\cdot$
+        <span class="eq-symbol struct" data-symbol="rho">$\rho$</span>
+        $\quad\text{with}\quad$
+        <span class="eq-symbol param" data-symbol="Kbkt">$K_{\text{BKT}} = 2/\pi$</span>
+      </div>
+      <p class="eq-prompt">Click or press Enter on any colored symbol to inspect its physical meaning and prerequisite module.</p>
+      <div class="eq-detail"></div>
+      <div class="eq-howitworks">
+        <span class="label">In words</span>
+        Alignment alone ($I_\phi = 1$) is a dead crystal where every oscillator says the exact same thing ($\rho = 0$). Diversity alone ($\rho = 1$) is thermal static where neighbors do not listen ($I_\phi \approx 0$). Coherence capital $C$ rewards systems that lock locally into distinct domains while remaining globally differentiated. Here circular diversity $\rho = 1 - |\langle e^{i\theta}\rangle|$ serves as the normalized empirical proxy (<code>0 Lean nodes</code> for $\rho$ itself), while Lean 4 formally proves the product structure and band edge.
+      </div>
+      <div class="eq-provenance">
+        <span>Lean 4:</span>
+        <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.capital_both_required"><code>capital_both_required</code></a>
+        <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a>
+        <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code></a>
+        <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code> (assumed)</a>
+      </div>
+    </div>
+
+    <details class="math-expander">
+      <summary>Go deeper: How does the same equation generalize from circles $S^1$ to higher-dimensional spheres $S^{D-1}$?</summary>
+      <div class="math-expander-body">
+        <p class="no-indent">
+          On a 1D circle ($S^1$), an oscillator's state is a single angle $\theta_i$. In $D$ dimensions, each state becomes a unit direction vector $z_i \in S^{D-1}$, and neighboring pulls project onto the local <dfn class="glossary-term" data-term="tangent-space">tangent plane</dfn> $(I - z_i z_i^\top)$. Under legal coupling updates (the <dfn class="glossary-term" data-term="clr">Coherent Learning Rule</dfn>), coherence capital climbs monotonically ($dC/dt \ge 0$), guiding systems toward a shared <dfn class="glossary-term" data-term="manifold">manifold</dfn> without any neural networks or retraining.
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="beat-3-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Exhibit 03 &middot; Platonic Rotation &amp; Zero-NN Manifold</div>
+    <h2 id="beat-3-heading">Different Systems, One Hidden Shape</h2>
+    <div class="exhibit-beat-grid">
+      <div>
+        <p class="no-indent">
+          If two completely independent encoders read the same concepts or molecules, their internal coordinates look scrambled at first. Yet across 7 independent pretrained encoders, a single rigid rotation $Q^* \in O(D)$ aligns them at <strong>99.3%</strong> held-out retrieval ($D^* = 109 / 134$).
+        </p>
+        <p>
+          Even more strikingly, second-order <dfn class="glossary-term" data-term="nematic_lohe">Nematic Lohe dynamics</dfn> on the sphere is algebraically identical to contrastive InfoNCE ($\text{CKA} = 0.9991$ with Higham NCM)—meaning pure oscillator geometry recovers the target shape analytically, without neural networks or gradient descent.
+        </p>
+        <p class="no-indent" style="font-size: 0.9em; color: var(--text-soft);">
+          Measured zero-NN experiments: causal prefix $6.9\% \to 90.8\%$, E6 v4 causal steering <strong>24.61%</strong> vs <strong>2.92%</strong> null, and E7c cross-modal chemistry <strong>34.68%</strong> vs <strong>2.03%</strong>.
+        </p>
+        <p class="no-indent"><a href="{{ROOT}}/manifold/">Explore the 3D Manifold &amp; E1&ndash;E7 Lab &rarr;</a></p>
+      </div>
+
+      <figure class="interactive-panel" id="fig-home-platonic" style="margin: 0;">
+        <canvas id="canvas-home-platonic" width="460" height="330" aria-label="Interactive 3D Orthogonal Procrustes manifold alignment exhibit"></canvas>
+        <div class="controls" id="platonic-controls">
+          <div class="control-actions">
+            <button type="button" class="primary" id="platonic-align-btn">Snap into Alignment (Procrustes)</button>
+            <button type="button" id="platonic-scramble-btn">New Random Frame</button>
+          </div>
+        </div>
+        <figcaption>
+          Click <strong>Snap into Alignment</strong> to solve the closed-form 3D Procrustes rotation $Q^* \in SO(3)$ between two independently rotated coordinate frames.
+          <span class="readout" id="platonic-readout">Mean cos = 0.000 · RMS gap = 0.000 (unaligned frames)</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="beat-4-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Exhibit 04 &middot; LoheCore &amp; Living Mind</div>
+    <h2 id="beat-4-heading">Living Geometry vs. Frozen Weights</h2>
+    <div class="exhibit-beat-grid">
+      <div>
+        <p class="no-indent">
+          Once a standard transformer stops updating, its couplings are frozen ($dK/dt = 0$). Reading its residual stream purely as coupled transport on spheres and $U(1)$ fibers yields closed-form compression without retraining: <strong>4.74&times;</strong> fewer scanned nodes via RG Semantic IVF, 64K rebasing with <strong>0.39%</strong> history, and <strong>198/200 (99.0%)</strong> cross-tokenizer transfer (Gate 18).
+        </p>
+        <p class="no-indent"><a href="{{ROOT}}/lohecore/">Inspect Transformer Anatomy &amp; LoheCore &rarr;</a></p>
+      </div>
+      <div>
+        <p class="no-indent">
+          When couplings stay alive ($dK/dt \neq 0$) via <dfn class="glossary-term" data-term="clr">Coherence-Locked Reinforcement</dfn>, the system adapts online in under a millisecond. In the 18-organ Living Mind architecture, working-context latching succeeds at <strong>87.08%</strong> vs <strong>48.33%</strong> baseline (<code>d410</code>), while delayed credit assignment (<code>d411</code>) is honestly recorded as <strong>falsified</strong>.
+        </p>
+        <p class="no-indent"><a href="{{ROOT}}/mind/">Explore Living Mind &amp; Holonomy &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="beat-5-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Exhibit 05 &middot; Machine-Checked Proof Spine</div>
+    <h2 id="beat-5-heading">Machine-Checked From 3 Standard Axioms</h2>
+    <div class="axiom-banner">
+      <div>
+        <strong>{{LEAN_PROVEN}} unified proven theorems</strong> &middot; <strong>{{LEAN_ASSUMED}} assumed constant</strong> (<code>K_BKT = 2/π</code>) &middot; <strong>{{LEAN_EDGES}}</strong> module edges across <strong>{{LEAN_FILES}}</strong> files &middot; <strong>0 sorry</strong> (<code>project-89/Foundation @ {{LEAN_SHA}}</code>).
+      </div>
+      <span class="lean-axiom-badge">propext &middot; Classical.choice &middot; Quot.sound</span>
+    </div>
+    <p class="no-indent">
+      Every foundational step—from Mother Spine primitives and oscillator energy descent to Platonic Procrustes equivalence and Living Mind homeostatic gates—is checked by the Lean 4 kernel using only Lean&rsquo;s three standard mathematical axioms, with zero custom axioms and zero unproven gaps.
+    </p>
+    <p class="no-indent">
+      <a class="btn primary" href="{{ROOT}}/lean/">Open the Interactive Lean 4 Proof Explorer &rarr;</a>
+    </p>
+  </div>
+</section>
+
+<section class="exhibit-beat" id="verified-ledger" aria-labelledby="ledger-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Ground-Truth Audit</div>
+    <h2 id="ledger-heading">Verified Results &amp; Honest Boundaries Ledger</h2>
+    <p class="no-indent">
+      Every figure below is loaded directly from the repository&rsquo;s ingested ground-truth bundles in <code>data/*.json</code>. Proven theorems, exact identities, audited measurements, and <strong>explicit falsifications / withheld checks</strong> appear side-by-side. Notice that $\alpha = 1/137$ appears here in its proper place: one exploratory physics application of the Core Law.
+    </p>
+
+    <div class="ledger" id="home-summary-ledger">
+      <div class="ledger-cell">
+        <span class="status-pill proven">PROVEN (Lean 4)</span>
+        <div class="ledger-val" id="stat-lean-nodes">{{LEAN_NODES}}</div>
+        <div class="ledger-label">Unified Lean 4 nodes (<span id="stat-lean-sorry">0</span> <code>sorry</code>, <span id="stat-lean-edges">{{LEAN_EDGES}}</span> edges, <code>{{LEAN_SHA}}</code>)</div>
+      </div>
+      <div class="ledger-cell">
+        <span class="status-pill identity">ALGEBRAIC IDENTITY</span>
+        <div class="ledger-val" id="stat-nematic-err">Analytic = 0</div>
+        <div class="ledger-label">InfoNCE identity (Float64 &le; 2.22e-16) &amp; Higham NCM (CKA <span id="stat-cka">0.9991</span>)</div>
+      </div>
+      <div class="ledger-cell">
+        <span class="status-pill measured">MEASURED (Opus-Audited)</span>
+        <div class="ledger-val" id="stat-rot-top1">99.3%</div>
+        <div class="ledger-label">Platonic Rotation top-1 &amp; Gate 18 cross-tokenizer (<span id="stat-gate18">198/200</span>)</div>
+      </div>
+      <div class="ledger-cell">
+        <span class="status-pill falsified">FALSIFIED / WITHHELD</span>
+        <div class="ledger-val" id="stat-honest-count">4 Explicit</div>
+        <div class="ledger-label"><code>d411</code>, <code>H7</code>, GPT-2 <code>C1/C4</code>, &amp; Gate 17C <code>WITHHELD</code></div>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="evidence-table" id="home-evidence-table">
+        <thead>
+          <tr>
+            <th>Pillar / Claim</th>
+            <th>Epistemic Tier</th>
+            <th>Verified Metric / Statement</th>
+            <th>Source Bundle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Foundation Lean 4 Spine</strong></td>
+            <td><span class="status-pill proven">PROVEN (Lean 4)</span></td>
+            <td id="row-lean">{{LEAN_PROVEN}} unified proven / {{LEAN_ASSUMED}} assumed / 0 <code>sorry</code> across {{LEAN_FILES}} files &amp; {{LEAN_EDGES}} edges (<code>project-89/Foundation main @ {{LEAN_SHA}}</code>)</td>
+            <td><code>lean_foundation.json</code></td>
+          </tr>
+          <tr>
+            <td><strong>Platonic Rotation &amp; Nematic Lohe</strong></td>
+            <td><span class="status-pill identity">ALGEBRAIC IDENTITY</span></td>
+            <td id="row-manifold">99.3% held-out retrieval ($D^* = 109 / 134$); InfoNCE identity (proven in Lean 4; analytic $= 0$, Float64 roundoff $\le 2.22 \times 10^{-16}$, <code>MANUSCRIPT.md §2.2</code>); Higham CKA $0.9991$</td>
+            <td><code>e1_e7_manifold.json</code></td>
+          </tr>
+          <tr>
+            <td><strong>Zero-NN Frontier (<code>E1–E7c</code>, <code>R3D v0</code>)</strong></td>
+            <td><span class="status-pill measured">MEASURED</span></td>
+            <td id="row-frontier">Causal prefix $6.9\% \to 90.8\%$; E6 v4 24.61% vs 2.92% (online retraction $1,626.6\times$); E7c $34.68\%$ vs $2.03\%$; R3D gates $T_1\text{–}T_7$ passed (408-mol benchmark available: 2D+R3D ATC kNN-10 $52.5\%$, <code>H-E7c.2</code> inconclusive)</td>
+            <td><code>e1_e7_manifold.json</code></td>
+          </tr>
+          <tr>
+            <td><strong>LoheCore &amp; Compression (<code>M7+M8</code>, <code>Gate 18–19</code>)</strong></td>
+            <td><span class="status-pill measured">MEASURED (Opus-Audited)</span></td>
+            <td id="row-lohecore">RG IVF $4.74\times$ fewer nodes; 64K rebasing $0.39\%$ history ($12/12$); Gate 18 $198/200 = 99.0\%$; Gate 19E $3/5$ Holm; Gate 17C withheld</td>
+            <td><code>lohecore_compression.json</code></td>
+          </tr>
+          <tr>
+            <td><strong>Living Mind (<code>d404–d411</code>) &amp; GoC</strong></td>
+            <td><span class="status-pill falsified">MIXED / FALSIFIED</span></td>
+            <td id="row-mind"><code>d410</code> working context $87.08\%$ vs $48.33\%$ (PASS); <strong><code>d411</code> delayed temporal credit FALSIFIED</strong>; GPT-2 <code>C1'/C5</code> FAIL; Pythia <code>own_twin</code> $0/7$ Holm</td>
+            <td><code>living_mind_alpha.json</code></td>
+          </tr>
+          <tr>
+            <td><strong>Physics Application: $\alpha = 1/137$ &amp; $g$-factor</strong></td>
+            <td><span class="status-pill preliminary">EXPLORATORY (4-TIER)</span></td>
+            <td id="row-alpha">$R_0 = 0.30320246$, $1/V = 118.323$, bare BKT living endpoint $1/\alpha_{\text{BKT}} = 137.03205$ (~29 ppm / $-28.8$ ppm; $137.03204$ in poly Bessel) vs static $143.134$; within-scheme LCE $137.035999$, $g$-factor $11.4$ digits</td>
+            <td><code>living_mind_alpha.json</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flag-callout">
+      <span class="flag-label">Honest Scope</span>
+      No result is hidden behind selective reporting: <code>H7</code> (DM detector vs oracle entropy) is retired, <code>E7b</code> documents the $K!$ permutation swap barrier, <code>d411</code> is recorded as <code>FALSIFIED</code>, <code>Gate 17 Part C</code> spectroscopy is <code>WITHHELD_OPUS_P0_2</code>, <code>LoheCore</code> spinout remains <code>HELD_PENDING_GATE19F</code>, and $\alpha = 1/137$—the most contestable, exploratory physics application in the program—separates its Lean-proven $R_0^4$ lattice skeleton from the imported/assumed $K_{\text{BKT}} = 2/\pi$ value, the unformalized QED/LCE bridge, the external $l=1$ convention (we do not claim zero free parameters), and within-scheme LCE ($1.5$ ppb).
+    </div>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="unified-map-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Layered Curriculum</div>
+    <h2 id="unified-map-heading">Explore the Unified Curriculum (Tracks 0&ndash;6)</h2>
+    <p class="no-indent">
+      Move at your own pace from zero-prerequisite auditory and visual intuition through the Core Law, the four empirical pillars, and the machine-checked Lean 4 formalization.
+    </p>
+
+    <div class="card-grid">
+      <a class="pillar-card" href="{{ROOT}}/curriculum/">
+        <div class="pillar-card-head">
+          <h3>0. Mathematical Toolkit</h3>
+          {{TRACK_PILL_curriculum}}
+        </div>
+        <p>Beginner sound workshop, rotations, topology, SVD &amp; Procrustes, free energy, Lohe hypersphere, BKT, coarse-graining, and Lean proof graphs.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/foundations/">
+        <div class="pillar-card-head">
+          <h3>1. The Core Law</h3>
+          {{TRACK_PILL_foundations}}
+        </div>
+        <p>Coupled oscillators, $C = I_\phi \cdot \rho$, the Coherent Learning Rule with unpacked legality conditions, $dC/dt \ge 0$, and memory basins.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/manifold/">
+        <div class="pillar-card-head">
+          <h3>2. Zero-NN Manifold (E1&ndash;E7, R3D)</h3>
+          {{TRACK_PILL_manifold}}
+        </div>
+        <p>Platonic rotation ($99.3\%$), Nematic Lohe equivalence, causal prefix anti-collapse, E6 v4 online retraction, E7b/E7c, and R3D electron density.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/lohecore/">
+        <div class="pillar-card-head">
+          <h3>3. Transformer &amp; LoheCore</h3>
+          {{TRACK_PILL_lohecore}}
+        </div>
+        <p>Frozen $dK/dt=0$ sphere anatomy, real ASVD spectra, fiber-bundle transport, M7+M8 Fold-KV &amp; Gate 18, and SU(2) LoheCore Gate 19.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/mind/">
+        <div class="pillar-card-head">
+          <h3>4. Living Mind &amp; GoC</h3>
+          {{TRACK_PILL_mind}}
+        </div>
+        <p>Real Kuramoto/CLR critical-edge sweep, $dK/dt \ne 0$, Levi-Civita holonomy globe, C1&ndash;C4 diagnostics, and LM-ARCH-V3 (d404&ndash;d411).</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/physics/alpha/">
+        <div class="pillar-card-head">
+          <h3>5. Physics Application: &alpha; = 1/137</h3>
+          {{TRACK_PILL_physics}}
+        </div>
+        <p>Exploratory physics application of the Core Law on the diamond lattice ($z=4$): vortices, living vs. static endpoint, and 4-tier LCE / $g$-factor.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/lean/">
+        <div class="pillar-card-head">
+          <h3>6. Foundation Lean 4</h3>
+          {{TRACK_PILL_lean}}
+        </div>
+        <p>Story-first proof spine &amp; 3-view explorer over {{LEAN_NODES}} unified nodes ({{LEAN_PROVEN}} proven), {{LEAN_EDGES}} module edges, and 0 sorry.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/glossary.html">
+        <div class="pillar-card-head">
+          <h3>Glossary &amp; Prerequisites</h3>
+          <span class="status-pill proven">Live</span>
+        </div>
+        <p>Searchable index of every mathematical term across all pillars, linking formal definitions straight back to their zero-prerequisite Layer-1 origins.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/ecosystem/">
+        <div class="pillar-card-head">
+          <h3>Ecosystem Map (6 Repos)</h3>
+          <span class="status-pill proven">Live Sync</span>
+        </div>
+        <p>Navigate all six <code>project-89/</code> submodules, pinned commits, live <code>PROGRAM_MAP.md</code> rows, and two-layer open stewardship.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/papers/">
+        <div class="pillar-card-head">
+          <h3>Papers Hub ({{PAPERS_COUNT}} Papers)</h3>
+          <span class="status-pill measured">Reproducible</span>
+        </div>
+        <p>Dedicated shareable pages for each manuscript and falsification report with interactive equations, Lean pills, reproducers, and BibTeX.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/demos/">
+        <div class="pillar-card-head">
+          <h3>Interactive Demos Gallery</h3>
+          <span class="status-pill identity">12 Live Labs</span>
+        </div>
+        <p>Jump straight into 3D WebGL exhibits, coupled-oscillator sandboxes, Chladni wave PDEs, molecular Debye viewers, and Fold-KV radar.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/contribute/">
+        <div class="pillar-card-head">
+          <h3>Contribute &amp; Open Problems</h3>
+          <span class="status-pill preliminary">{{OPEN_PROBLEMS_COUNT}} Frontiers</span>
+        </div>
+        <p>Concrete falsifiable problems synced from <code>foundation/OPEN_PROBLEMS.md</code> plus per-discipline entry guides for scientists and agents.</p>
+      </a>
+
+      <a class="pillar-card" href="{{ROOT}}/agents/">
+        <div class="pillar-card-head">
+          <h3>For Agents (llms.txt &amp; Prompts)</h3>
+          <span class="status-pill identity">Agent-First</span>
+        </div>
+        <p>Copy role-based orientation prompts with our full coherence-ascent thesis, or fetch <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/agents.txt</code>, and <code>/.well-known/agent.json</code>.</p>
+      </a>
+    </div>
+  </div>
+</section>

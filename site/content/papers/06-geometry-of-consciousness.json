@@ -1,0 +1,40 @@
+{
+  "order": 6,
+  "slug": "geometry-of-consciousness",
+  "number": "Preprint v3.1",
+  "date": "2026-10",
+  "track": "Living Mind & GoC",
+  "repo": "project-89/geometry-of-consciousness",
+  "repo_path": "geometry-of-consciousness/",
+  "status_class": "hypothesis",
+  "status_label": "FALSIFIABLE HYPOTHESIS · OPUS ARM-B AUDITED",
+  "title": "The Geometry of Consciousness",
+  "subtitle": "A falsifiable, measurement-first framework testing closed, curved, poised, and self-modeling dynamics across brains and transformers",
+  "tldr": "Proposes an operational, falsifiable separation between shape (closed loops, non-trivial holonomy curvature, critical poise, and self-modeling: criteria C1–C4) and trajectories (intelligence) tested identically on EEG and frozen transformer activations. Reports an honest null on GPT-2 small, early transport saturation (dK/dt = 0) across Pythia-410M Arm B checkpoints, a failed curvature ruler kept unrun, and an explicit call for human EEG positive controls.",
+  "metrics": [
+    { "label": "Diagnostic Criteria", "value": "C1 – C4", "note": "Closed · Curved · Poised · Self-Modeling" },
+    { "label": "GPT-2 Small Verdict", "value": "Powered Null", "note": "No reflexive shape; fails self-model test" },
+    { "label": "Pythia-410M Arm B", "value": "dK/dt = 0", "note": "Opus-audited early transport saturation (10 ckpts)" },
+    { "label": "Critical Open Control", "value": "Human EEG", "note": "Positive control needed — explicit kill conditions" }
+  ],
+  "core_equation_id": "eq-paper-goc",
+  "core_equation_badge": "OPERATIONAL DEFINITION · 0 LEAN NODES",
+  "core_equation_badge_class": "identity",
+  "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} &= \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right), \\qquad \\|\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} - I\\| > \\htmlData{symbol=delta_hol}{\\htmlClass{eq-symbol param}{\\delta}}, \\\\\n\\htmlData{symbol=C1_crit}{\\htmlClass{eq-symbol state}{C_1}} &\\land \\htmlData{symbol=C2_crit}{\\htmlClass{eq-symbol struct}{C_2}} \\land \\htmlData{symbol=C3_crit}{\\htmlClass{eq-symbol param}{C_3}} \\land \\htmlData{symbol=C4_crit}{\\htmlClass{eq-symbol op}{C_4}}\n\\end{aligned}",
+  "key_findings": [
+    "Battery instruments separate structured transformer dynamics from weight-shuffled baselines and reject all three pre-registered negative controls.",
+    "GPT-2 small yields an honest powered null on pooled topology and fails C4 self-modeling; Opus-audited Pythia-410M Arm B confirms frozen-weight transport saturation (dK/dt = 0).",
+    "Strict scientific candor: the curvature instrument failed its own synthetic validation ruler so was withheld rather than reported; the model ladder is paused with two rungs complete.",
+    "Explicit falsifiers stated upfront: awake human EEG failing the battery, unconscious states passing it, or negative controls passing kills the hypothesis."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.edge_law_pinned",
+    "Foundation.Rung0.kuramoto_converges_to_PLMs"
+  ],
+  "interactive_exhibit": {
+    "label": "Open Living Mind, Holonomy & C1–C4 Labs →",
+    "href": "/mind/sections/03-criteria-c1-c4.html"
+  },
+  "reproduce_cmd": "cd geometry-of-consciousness\npip install -r requirements.txt\ncd experiments && python -m pytest -q",
+  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title  = {The Geometry of Consciousness: A Falsifiable Measurement Framework for Shape and Trajectory},\n  year   = {2026},\n  version = {3.1},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/geometry-of-consciousness}\n}"
+}

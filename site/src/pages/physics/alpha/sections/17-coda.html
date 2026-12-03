@@ -1,0 +1,92 @@
+<!-- @meta {
+  "title": "17 · Physics Coda: From α = 1/137 to Formal Proof",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Closing the exploratory physics application under the 4-tier honesty ladder and stepping into Track 6 (Lean 4 Formal Verification)",
+  "description": "Summary of the exploratory Coherence Lattice physics application (R0 = 0.30320246, girth-6 hexagon y0 = R0^6, bare BKT 137.03204, static 143.134, and within-scheme LCE 137.035999) and exact Lean 4 boundaries.",
+  "prev": { "label": "Ch 16 · Electron g-Factor", "href": "/physics/alpha/sections/16-g-factor.html" },
+  "next": { "label": "Track 6 · Lean 4 Formal Foundation", "href": "/lean/" },
+  "prerequisites": [{"label":"Ch 13 · The α Formula","href":"/physics/alpha/sections/13-alpha-formula.html"},{"label":"Formal Proof & Lean Primer","href":"/curriculum/sections/formal-proof-lean.html"}],
+  "layerTags": ["formalism", "evidence", "boundary"],
+  "scripts": ["/js/physics/coda.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 17 &middot; Physics Coda</span>
+</nav>
+
+<h1>Physics Coda: From $\alpha = 1/137$ to Formal Proof<span class="subtitle">What is proven in Lean 4, what is assumed, and what remains an exploratory physical bridge</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  Across Chapters 01–16 we traced coupled $U(1)$ phase oscillators flowing over an adaptive coupling manifold $K_{ij}(t)$ on a 3D bipartite <dfn class="glossary-term" data-term="diamond-lattice">diamond lattice</dfn>. Auditing the full chain under a strict epistemic ledger keeps the Lean-proven mathematics cleanly separated from open physical bridges and within-scheme conventions.
+</p>
+
+<div class="equation-block" id="eq-duality">
+  <div class="eq-display">
+    $\dot{\theta}_i = \omega_i + \sum_j K_{ij}\sin(\theta_j - \theta_i)$
+    &ensp;$\Big[$<span class="eq-symbol state" data-symbol="theta">$\theta_i(t)$</span>$\Big]$,&ensp;
+    $\dot{K}_{ij} = -\nabla_{K_{ij}} F(\theta,$ <span class="eq-symbol param" data-symbol="K">$K_{ij}$</span>$;$ <span class="eq-symbol struct" data-symbol="L">$L(K)$</span>$) \;\longrightarrow\;$
+    <span class="eq-symbol op" data-symbol="BKT">$K_{\text{BKT}} = \frac{2}{\pi}$</span>
+  </div>
+  <p class="eq-prompt">Click any colored symbol above to inspect its role in the dual-channel dynamics.</p>
+  <div class="eq-detail" aria-live="polite"></div>
+  <div class="eq-howitworks">
+    <span class="label">Lean 4 Backing</span>
+    <span class="status-pill proven">PROVEN · Lean 4</span>
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.Spine.energy_unit_eq_kuramoto"><code>energy_unit_eq_kuramoto</code></a>,
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>clr_eq_clrDrift</code></a>,
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.UnifiedManifold.unified_clr_equilibrium_curvature_law"><code>unified_clr_equilibrium_curvature_law</code></a>
+    &middot;
+    <span class="status-pill preliminary">ASSUMED IN LEAN 4</span>
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a> ($[H\text{-STIFF}]$ CLR-to-XY link remains an open hypothesis).
+  </div>
+</div>
+
+<h2>Complete Epistemic Ledger for the Exploratory Physics Application</h2>
+<div class="table-scroll">
+  <table class="evidence-table">
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Claim &amp; Scope</th>
+        <th>Value &amp; Precision</th>
+        <th>Epistemic Notes &amp; Lean Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="status-pill proven">Tier 1 · Proven</span></td>
+        <td>Bessel lock, tetrahedral vertex ($z=4$), &amp; forced girth-6 hexagon VP loop</td>
+        <td><code>R₀ = 0.3032024617</code>, <code>V = R₀⁴</code>, <code>y₀ = R₀⁶ = 7.7696e-4</code></td>
+        <td>Erratum: older <code>0.2975</code> superseded; girth-6 retires modeled <code>R₀²</code>. Lean: <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.inv_R0_pow4_skeleton"><code>inv_R0_pow4_skeleton</code></a>, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.diamond_z_ge_four"><code>diamond_z_ge_four</code></a>.</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill preliminary">Tier 2 · Open Bridge</span></td>
+        <td>Living CLR endpoint vs. static frozen $dK/dt = 0$</td>
+        <td><code>137.03204</code> (<code>-28.9 ppm</code>) vs <code>143.134</code> (<code>+4.45%</code>)</td>
+        <td>Most contestable exploratory physics bridge: uses <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code> (<code>assumed</code>)</a>, <code>[H-STIFF]</code>, and $w \to 0$ hypothesis $n = e^{-1/2}$.</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill identity">Tier 3 · Convention</span></td>
+        <td>Lattice matching scale $l = 1$ &amp; Schwinger term</td>
+        <td><code>l = 1</code>, $+281\text{ ppm}$</td>
+        <td>Formal no-go: external convention, not derivable from the skeleton alone.</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill preliminary">Tier 4 · Model</span></td>
+        <td>Within-scheme LCE ($c = 2.9858$) &amp; $g_e$ check</td>
+        <td><code>137.035999</code> (1.5 ppb) · <code>g = 2.002319304355</code></td>
+        <td>Within-scheme model conditioned on $l = 1$ (unformalized in Lean); matches $11.4$ CODATA digits.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Next Step — Machine-Checked Mathematical Foundations</span>
+  Which parts of this unified framework — from Kuramoto–BKT bounds and Fiedler spectral preservation to the 18-organ $\text{LM-ARCH-V3}$ clock architecture — are formally proved in Lean 4 with zero <code>sorry</code>, and where does the exact proof boundary stop? Continue directly to <a href="{{ROOT}}/lean/">Track 6 · Core Foundation &amp; Lean 4 Interactive Explorer</a>.
+</div>

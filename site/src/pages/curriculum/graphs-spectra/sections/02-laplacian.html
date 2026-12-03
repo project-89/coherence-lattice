@@ -1,0 +1,81 @@
+<!-- @meta
+{
+  "title": "The Laplacian: The Disagreement Machine",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "How far is each node from its neighbors' average — the operator L = D - K behind both waves and synchronization",
+  "description": "Drag node values on a 3x3 grid to visualize local Laplacian forces, then watch diffusion drain high-eigenvalue modes rapidly while the Fiedler mode lingers last.",
+  "prev": { "label": "01 · Modes", "href": "/curriculum/graphs-spectra/sections/01-modes.html" },
+  "next": { "label": "03 · The Fiedler Mode", "href": "/curriculum/graphs-spectra/sections/03-fiedler.html" },
+  "prerequisites": [
+    { "label": "01 · Modes", "href": "/curriculum/graphs-spectra/sections/01-modes.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/graphs-spectra/02-laplacian.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/graphs-spectra/">&larr; graphs &amp; spectra</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 02 / 03 &middot; intermediate</span>
+</nav>
+
+<h1>The Laplacian: the disagreement machine<span class="subtitle">One local question asked everywhere at once &mdash; generating modes, heat diffusion, and phase sync</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Section 01 showed that a network has natural wobble-patterns, each with a stiffness. This section opens the operator that produces them. Visit every node and ask one question: <em>&ldquo;how far does your value sit from the average of your neighbors?&rdquo;</em> That question, asked across all nodes simultaneously, is the <dfn class="glossary-term" data-term="laplacian">graph Laplacian</dfn>.</p>
+
+<h2>1. Paint values and inspect local disagreement forces</h2>
+
+<p>Drag any node up or down in the $3 \times 3$ grid below. Each burgundy arrow shows the restoring pull toward its neighbors' average. Nodes already equal to their neighbor average wear a green ring and feel zero net pull:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-paint">
+  <canvas id="canvas-paint" width="680" height="400"></canvas>
+  <div class="controls" id="paint-controls">
+    <button id="pt-equal">All equal</button>
+    <button id="pt-rebel" class="primary">One rebel</button>
+    <button id="pt-tilt">Smooth tilt</button>
+    <button id="pt-checker">Checkerboard</button>
+  </div>
+  <figcaption>Drag nodes vertically to alter their state values. Smooth tilts generate tiny disagreement energy; checkerboard alternations generate intense restoring arrows at every node. <span id="paint-readout" class="readout">total disagreement = &mdash;</span></figcaption>
+</figure>
+
+<h2>2. Now let go: diffusion</h2>
+
+<p>Under steepest relaxation down the disagreement energy $\dot x = -L x$, every mode amplitude $c_k(t)$ decays exponentially at rate $\lambda_k$: $c_k(t) = c_k(0)e^{-\lambda_k t}$. Wiggly high-$\lambda$ patterns collapse almost immediately, leaving the gentlest non-uniform mode &mdash; cluster vs. cluster &mdash; standing alone as the slowest survivor:</p>
+
+<figure class="interactive-panel" id="fig-diffuse">
+  <canvas id="canvas-diffuse" width="680" height="420"></canvas>
+  <div class="controls" id="diffuse-controls">
+    <button id="df-hot" class="primary">Hot spot</button>
+    <button id="df-checker">Checkerboard</button>
+    <button id="df-random">Random</button>
+  </div>
+  <figcaption>Two-cluster network relaxing under $\dot x = -L x$. Watch the high-eigenvalue bars drain first while mode 1 ($\lambda_2$) lingers across the single bridge. <em>Sound on: high overtones fade out first, leaving only the lowest bridge voice.</em> <span id="diffuse-readout" class="readout">&mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-laplacian">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"><code>couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=Lap}{\htmlClass{eq-symbol op}{L}} &= \htmlData{symbol=degD}{\htmlClass{eq-symbol struct}{D}} - \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}, \qquad \htmlData{symbol=Lxi}{\htmlClass{eq-symbol op}{(Lx)_i = \sum_{j} K_{ij}(x_i - x_j)}}, \\
+  \htmlData{symbol=Ex_dir}{\htmlClass{eq-symbol struct}{E(x)}} &= \frac{1}{2} x^\top \htmlData{symbol=Lap}{\htmlClass{eq-symbol op}{L}} x = \frac{1}{2}\sum_{(i,j)} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}(x_i - x_j)^2
+  \end{aligned}
+  $$
+  <p class="math-note">In <a href="{{ROOT}}/foundations/sections/01-oscillators.html">Foundations &sect;01</a>, Kuramoto coupling drives each phase by $\sum_j K_{ij}\sin(\theta_j - \theta_i)$. Near synchronization where $|\theta_j - \theta_i| \ll 1$, $\sin(\theta_j - \theta_i) \approx \theta_j - \theta_i$, reducing phase alignment exactly to $\dot\theta = -L\theta$: synchronization is diffusion of phase on the coupling graph.</p>
+</div>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Force normalization vs. matrix convention</strong>
+  <p>In Fig. 1, the drawn arrows display $(x_i - \bar x_{\mathcal{N}(i)}) = (Lx)_i / d_i$ (deviation from neighbor average, i.e., normalized random-walk Laplacian $D^{-1}L$), whereas in Fig. 2 diffusion runs the standard symmetric combinatorial Laplacian $\dot x = -Lx$ so all eigenvalues match Section 01 directly.</p>
+</div>
+

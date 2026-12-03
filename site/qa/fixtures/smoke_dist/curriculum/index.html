@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curriculum Toolkit — Coherence Lattice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/glossary.html">Glossary</a>
+      <a href="/curriculum/">Curriculum</a>
+      <a href="/foundations/">Foundations</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Mathematical Toolkit (Zero-Prerequisite Entry)</h1>
+    <div class="prerequisites">Prerequisites: <a href="/glossary.html#term-phase">Phase</a> · <a href="/glossary.html#term-procrustes">Procrustes</a></div>
+
+    <div class="pedagogy-card">
+      <span class="layer-badge">Intuition</span>
+      <p>Two frames tilted relative to one another share the exact same underlying shape.</p>
+      <span class="layer-badge">Formalism</span>
+      <p>Orthogonal Procrustes minimizes Frobenius distance over SO(D).</p>
+    </div>
+
+    <div class="interactive-panel" id="curr-lab">
+      <div class="controls">
+        <label for="curr-angle">Tilt Angle</label>
+        <input id="curr-angle" type="range" min="0" max="180" value="45">
+        <button type="button" id="curr-align">Align</button>
+      </div>
+      <canvas id="curr-canvas" width="440" height="160"></canvas>
+      <svg id="curr-svg" width="160" height="80" viewBox="0 0 160 80">
+        <circle cx="80" cy="40" r="24" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <line id="curr-line" x1="80" y1="40" x2="104" y2="40" stroke="currentColor" stroke-width="2"></line>
+      </svg>
+      <div class="readout" id="curr-readout">Angle = 45°</div>
+    </div>
+  </main>
+  <script type="module">
+    import { initCommon, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    const canvas = document.getElementById('curr-canvas');
+    const slider = document.getElementById('curr-angle');
+    const readout = document.getElementById('curr-readout');
+    const render = () => {
+      const deg = Number(slider.value);
+      drawWaveCanvas(canvas, 2, (deg * Math.PI) / 180, '#0f766e');
+      readout.textContent = `Angle = ${deg}°`;
+    };
+    slider.addEventListener('input', render);
+    document.getElementById('curr-align').addEventListener('click', () => {
+      slider.value = '0';
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

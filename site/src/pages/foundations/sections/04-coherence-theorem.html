@@ -1,0 +1,105 @@
+<!-- @meta
+{
+  "title": "The Arrow of Coherence",
+  "track": "foundations",
+  "trackLabel": "Track 1 · Core Law",
+  "subtitle": "Why a coherent system climbs in time — the constructive twin of the second law",
+  "description": "Comparing thermodynamic entropy increase dS/dt ≥ 0 against lawful coherence ascent dC/dt ≥ 0, with interactive legality toggling and Lean 4 scope boundaries.",
+  "prev": { "label": "§03 The Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" },
+  "next": { "label": "§05 Memory and Basins", "href": "/foundations/sections/05-memory-basins.html" },
+  "prerequisites": [
+    { "label": "§03 Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/foundations/04-coherence-theorem.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/foundations/">Core Law</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 04 / 05</span>
+</nav>
+
+<h1>The Arrow of Coherence<span class="subtitle">Why a lawful coherent system points opposite to thermodynamic dissipation</span></h1>
+
+<p class="lead">
+  Everyone knows one arrow of time: leave an isolated gas alone and its disorder climbs&mdash;ink disperses in water, heat evens out, $dS/dt \ge 0$. That is the second law of thermodynamics.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    There is a second arrow pointing the opposite way. Leave a <em>lawful, coupled, driven</em> lattice alone under the Coherent Learning Rule (<a href="{{ROOT}}/foundations/sections/03-clr.html#legality-conditions">L1&ndash;L4</a>) and its coherence capital $C = I_\phi \cdot \rho$ climbs. Bonds that cohere strengthen, phase-locked domains deepen, and structure organizes itself.
+  </p>
+</div>
+
+<h2>Two Arrows, Side by Side</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<p>
+  On the left, 240 free particles diffuse from one corner as spatial occupancy entropy $S(t)$ rises. On the right, a $16 \times 16$ coupled oscillator lattice runs CLR dynamics as coherence capital $C(t)$ climbs. Uncheck <strong>legality on</strong> to inject noise past the L4 bound and watch the constructive arrow break.
+</p>
+
+<figure class="interactive-panel" id="fig-two-arrows">
+  <canvas id="canvas-arrows" width="680" height="360"></canvas>
+  <div class="controls">
+    <button type="button" id="arrows-reset">Restart both</button>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.92em;color:var(--text-soft);">
+      <input type="checkbox" id="legal-toggle" checked>
+      <span>legality on (L1&ndash;L4 respected)</span>
+    </label>
+  </div>
+  <figcaption>
+    <strong>Left &mdash; dissipation:</strong> $dS/dt \ge 0$.
+    <strong>Right &mdash; building:</strong> $dC/dt \ge 0$ (measuring $I_\phi$ times the fraction of sites clearing the canonical PLM gate $\tau = R_0(K_{\text{BKT}}) \approx 0.303$). Uncheck legality to push noise past L4 and watch $C$ collapse.
+    <span id="arrows-readout" class="readout">C = 0.000 · S = 0.000</span>
+  </figcaption>
+</figure>
+
+<h2>The Inequality</h2>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<p>
+  Under <a href="{{ROOT}}/foundations/sections/03-clr.html#legality-conditions">legality L1&ndash;L4</a>, the intelligence flux $I(t) := dC/dt$ satisfies:
+</p>
+
+<div class="equation-block" id="eq-arrow">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code> &rarr;</a>
+    <span class="status-pill preliminary">Open / Unformalized</span>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="I">$I(t)$</span>
+    &nbsp;$:=$&nbsp;
+    <span class="eq-symbol state" data-symbol="dCdt">$\frac{dC}{dt}$</span>
+    &nbsp;$\ge$&nbsp;
+    <span class="eq-symbol op" data-symbol="zero">$0$</span>
+  </div>
+  <p class="eq-prompt">Click each colored symbol to inspect its meaning.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Coherence capital never decreases on average inside the legal corridor. Fixed points ($I = 0$) correspond to stable resting matter; climbing transients ($I &gt; 0$) correspond to self-organizing structure.
+  </div>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Honest Scope &amp; Lean 4 Boundary</span>
+  <span class="status-pill proven">PROVEN (Lean 4)</span>
+  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.capitalStorage_requires_freeEnergy"><code>capitalStorage_requires_freeEnergy</code> &rarr;</a> and
+  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code> &rarr;</a> machine-verify thermodynamic capital bounds and Stuart&ndash;Landau/Kuramoto LaSalle energy descent with $0$ <code>sorry</code>. Meanwhile, the unrestricted composite-$\rho$ capital ascent theorem across dynamically restructuring graphs remains <span class="status-pill preliminary">Open / Unformalized</span>, conditioned explicitly on legality (L1&ndash;L4).
+</div>
+
+<h2>Why This Matters Downstream</h2>
+
+<p>
+  <strong>Stable matter</strong> is a fixed point ($I = 0$) holding a frozen phase-locked mode. <strong>Adaptive coherence</strong> is the lawful transient ($I &gt; 0$) navigating between modes. Section 05 shows how a frozen coupling field carves associative memory basins directly into the phase landscape.
+</p>

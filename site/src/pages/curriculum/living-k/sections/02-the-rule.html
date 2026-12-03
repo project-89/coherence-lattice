@@ -1,0 +1,84 @@
+<!-- @meta
+{
+  "title": "The Rule in Motion",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Click the (Δθ, K) phase portrait to watch bistability, dead zones, and binary K-field formation",
+  "description": "Explore the CLR phase portrait in the (Δθ, K) plane showing dead zones, equilibrium curves, and cold vs. warm basins, then simulate 60 bonds self-organizing into a binary field.",
+  "prev": { "label": "01 · The Quenched Approximation", "href": "/curriculum/living-k/sections/01-quenched.html" },
+  "next": { "label": "03 · Repair", "href": "/curriculum/living-k/sections/03-repair.html" },
+  "prerequisites": [
+    { "label": "01 · The Quenched Approximation", "href": "/curriculum/living-k/sections/01-quenched.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/living-k/02-the-rule.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/living-k/">&larr; living K module</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">living K 02 / 03 &middot; advanced</span>
+</nav>
+
+<h1>The rule in motion<span class="subtitle">The $(\Delta\theta, K)$ phase portrait &mdash; birth, decay, bistability, and binary condensation</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">In <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a> we wrote the local coupling law $\dot K = \eta[R_0(K)\cos(\Delta\theta) - 2K/r]$. Drawing its full vector field in the $(\Delta\theta, K)$ plane reveals every bond's possible destiny at once: the shaded <dfn class="glossary-term" data-term="dead-zone">dead zone</dfn> where $\cos\Delta\theta < 4/r$, the <dfn class="glossary-term" data-term="bistability">bistable</dfn> basins separating locked bonds from extinguished ones, and why collective lattice grip allows bonds to bootstrap.</p>
+
+<h2>1. Click anywhere in the phase portrait</h2>
+
+<p>Click on the $(\Delta\theta, K)$ plane or launch the <em>Warm start</em> vs. <em>Cold start</em> presets at frequency detuning $\Delta\omega$. The green curve plots the coupling equilibrium $K^*(\cos\Delta\theta)$ and the blue curve plots the phase-locking boundary $\Delta\omega = 2K\sin\Delta\theta$:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-portrait">
+  <canvas id="canvas-portrait" width="680" height="430"></canvas>
+  <div class="controls" id="portrait-controls">
+    <div class="control">
+      <label>frequency gap <span class="val" id="pp-gap-val">1.20</span></label>
+      <input type="range" id="pp-gap-slider" min="0" max="2.5" step="0.05" value="1.20">
+    </div>
+    <button id="pp-warm">Warm start (K = 1.5)</button>
+    <button id="pp-cold">Cold start (K &asymp; 0)</button>
+    <button id="pp-clear">Clear trails</button>
+  </div>
+  <figcaption>Phase portrait of a single pair at $r = 5.9$. At gap $1.20$, a warm seed spirals into the upper locked fixed point ($K^* \approx 1.9$), whereas a cold seed drifts repeatedly through the dead zone and collapses to $K = 0$. <span id="pp-readout" class="readout">click to seed a bond</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-portrait">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.SettledLattice.clrDrift_neg_of_le_four_div"><code>clrDrift_neg_of_le_four_div</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=dthetadot}{\htmlClass{eq-symbol state}{\Delta\dot{\theta}}} &= \htmlData{symbol=domega}{\htmlClass{eq-symbol param}{\Delta\omega}} - 2\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\htmlData{symbol=sin_dth}{\htmlClass{eq-symbol op}{\sin(\Delta\theta)}}, \\
+  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}}} &= \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K)}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\Delta\theta)}} - \frac{2\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}}\right)
+  \end{aligned}
+  $$
+  <p class="math-note">Because $R_0(K)/K \le \tfrac{1}{2}$, coupling can only sustain nonzero $K^*$ when $r\cos(\Delta\theta) > 4$. On a two-body island, $K \approx 0$ fails to hold alignment against $\Delta\omega$; on a lattice, surrounding neighbors pin $\Delta\theta$ small so weak seeds can bootstrap into the upper basin.</p>
+</div>
+
+<h2>2. Sixty bonds at once: the binary $K$-field</h2>
+
+<p>Initialize sixty oscillators on a ring with identical middling couplings $K_i(0) = 0.6$ and heterogeneous natural frequencies. Watch the unimodal histogram split cleanly into a dead pile at $K = 0$ and a live locked pile near $K^* \approx 2$:</p>
+
+<figure class="interactive-panel" id="fig-population">
+  <canvas id="canvas-population" width="680" height="360"></canvas>
+  <div class="controls" id="pop-controls">
+    <button id="pop-reset" class="primary">Restart</button>
+    <button id="pop-freqs">New natural frequencies</button>
+  </div>
+  <figcaption>60-site coupled ring evolving from uniform $K = 0.6$. The middle empties out completely as each bond commits to either dead ($0$) or locked ($K^*$). <span id="pop-readout" class="readout">alive &mdash; &middot; dead &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Isolated pair vs. collective lattice</strong>
+  <p>The portrait in Fig. 1 isolates a single bond without neighbors, highlighting why cold starts fail alone. Fig. 2 demonstrates that in multi-neighbor graphs, shared phase pinning creates spontaneous binary structure without global supervision.</p>
+</div>
+

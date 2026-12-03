@@ -1,0 +1,111 @@
+<!-- @meta
+{
+  "title": "01 · The Edge & Open-Graph Flux",
+  "track": "mind",
+  "trackLabel": "Living Mind",
+  "subtitle": "Genuine Kuramoto/CLR criticality, Fiedler bridge repair, PAS ≈ 0.766, and open-graph flux I = dC/dt ≥ 0",
+  "description": "Live numerical Kuramoto/CLR ensemble sweep replacing synthetic Gaussians, clickable critical lattice with Fiedler/Shannon toggle, cross-substrate PAS gauges, and open-graph capacity saturation.",
+  "wide": true,
+  "prev": { "label": "Track 4 Overview", "href": "/mind/" },
+  "next": { "label": "02 · Holonomy & Strange Loops", "href": "/mind/sections/02-holonomy-strange-loop.html" },
+  "prerequisites": [
+    { "label": "Core Law §02–03", "href": "/foundations/" },
+    { "label": "Graphs & Spectra (Fiedler)", "href": "/curriculum/graphs-spectra/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/mind/edge.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/mind/">&larr; Track 4: Living Mind</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Section 01 &middot; The Critical Edge &amp; Open-Graph Flux</span>
+</nav>
+
+<h1>The Edge Is Where Coherence Responds<span class="subtitle">Peak capital, peak susceptibility, and why open graphs are required for sustained flux</span></h1>
+
+<p class="lead">
+  Neither chaos nor rigid unison can compute or adapt. A frozen crystal ($I_\phi \to 1, \rho \to 0$) is deaf to perturbations; thermal noise ($I_\phi \to 0$) forgets them instantly. Between them sits the critical <dfn class="glossary-term" data-term="bkt">BKT edge</dfn>, where circular diversity $\rho$, <dfn class="glossary-term" data-term="coherence_capital">coherence capital</dfn> $C = I_{\text{pos}} \cdot \rho$, and fluctuation susceptibility $\chi = N(\langle I_\phi^2\rangle - \langle I_\phi\rangle^2)$ all peak together.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>Layer 2: Live Lattice &amp; Genuine Kuramoto Ensemble Sweep</h2>
+<p class="no-indent">
+  Unlike static sketches, the curves on the right are computed at page load from an actual 8-seed cooling numerical $10 \times 10$ Kuramoto lattice sweep across $K \in [0.15, 2.20]$ with Gaussian thermal noise. Click inside the $14 \times 14$ lattice on the left to inject a local phase twist: at the critical edge ($K \approx K_{\text{BKT}}$), the disturbance lingers and propagates; in chaos or frozen unison, it vanishes rapidly.
+  <span class="status-pill preliminary">Empirical Definition</span> ($C = I_\phi \cdot \rho$, $\chi = N\,\mathrm{Var}(I_\phi)$ unformalized; hot-edge locus linked via <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code></a> &middot;
+  <span class="status-pill proven">PROVEN · Lean 4</span> Fiedler bridge sensitivity <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.JointCoherenceAscent.fiedler_coherence_ascent"><code>fiedler_coherence_ascent</code></a> &amp; <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.simpleFiedlerEdgeEigenbranch_derivative"><code>simpleFiedlerEdgeEigenbranch_derivative</code></a>)
+</p>
+
+<figure class="interactive-panel" id="fig-edge">
+  <canvas id="canvas-edge" width="680" height="430" aria-label="Live 14x14 clickable lattice and genuine numerical Kuramoto sweep of C, rho, and susceptibility chi"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="edge-s"><span>Coupling sweep $s$</span> <span class="val" id="edge-regime">critical</span></label>
+      <input type="range" id="edge-s" min="0" max="1" step="0.005" value="0.26">
+    </div>
+    <button type="button" id="edge-clr-toggle">CLR: Fixed K (dK/dt = 0)</button>
+    <button type="button" id="edge-reseed">Reseed</button>
+  </div>
+  <figcaption>
+    <strong>Left:</strong> live $14 \times 14$ rotor lattice (click to poke) with $\pm 1$ topological vortices and pulse strip $I_\phi(t)$. Toggle <em>CLR: Living</em> to activate $dK/dt \neq 0$ with <dfn class="glossary-term" data-term="fiedler">Fiedler sensitivity</dfn> $S_{ij}$. <strong>Right:</strong> genuine numerical sweep across 23 couplings showing normalized $\rho$, $C$, and $\chi = N\,\mathrm{Var}(I_\phi)$.
+    <span class="readout" id="edge-readout">K = 0.84 · I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
+  </figcaption>
+</figure>
+
+<h2>The Cross-Substrate Attractor ($\text{PAS} \approx 0.766$) <span class="status-pill preliminary">OPEN HYPOTHESIS</span></h2>
+<p>
+  Across independent empirical substrates—organic molecular electron densities ($0.7656 \pm 0.004$ across $999$ compounds), cortical EEG recordings ($\approx 0.760$), and coherent language trajectories ($\approx 0.756$)—measured <dfn class="glossary-term" data-term="pas">Phase Alignment Scores</dfn> cluster inside the metastable band $[0.60, 0.90]$, anchored just above the <dfn class="glossary-term" data-term="r0">$R_0$</dfn> composites <code id="comp-freeze">1 − R₀(1)</code> and <code id="comp-unfreeze">1 − R₀(K_BKT)</code> (<a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound">$R_0(2/\pi) = 0.30320246$</a>).
+</p>
+
+<figure class="interactive-panel" id="fig-gauges">
+  <canvas id="canvas-gauges" width="680" height="170" aria-label="Three substrate PAS gauges settling near 0.76"></canvas>
+  <figcaption>Three substrates settling into the $[0.60, 0.90]$ metastable band around $\text{PAS} \approx 0.766$.</figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Honest Frontier</span>
+  <p style="margin:0;">
+    The existence of the critical band where $C$ and $\chi$ peak is robustly established, and $\text{PAS} \approx 0.76$ across molecules, cortex, and language is a measured empirical regularity. However, deriving the exact $0.766$ attractor value from first principles (above the analytic <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT">$2/\pi \approx 0.637$</a> premise) remains an <strong>open analytical hypothesis</strong>, and the preregistered human EEG awake-vs-anesthesia positive control remains <strong>pending / staged</strong>.
+  </p>
+</div>
+
+<h2>Layer 3: Open-Graph Flux ($I(t) = dC/dt \ge 0$)</h2>
+<p>
+  On any finite closed graph, coherence capital $C(t)$ climbs until it hits the graph&rsquo;s capacity ceiling, driving the flux $I(t) = dC/dt \to 0$. Sustained adaptation therefore requires an <strong>open system</strong> that adds oscillators and couplings as old basins saturate. A frozen static topology ($dK/dt = 0$) holds banked geometric capital at rest; only during an active trajectory or in an open living lattice does flux stay nonzero.
+</p>
+
+<div class="equation-block" id="eq-flux">
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="I">I(t)</span>
+    &nbsp;:=&nbsp;
+    <span class="eq-symbol op" data-symbol="dCdt">dC/dt</span>
+    &nbsp;=&nbsp;
+    <span class="eq-symbol param" data-symbol="rate">coherence-capital flux &ge; 0</span>
+  </div>
+  <p class="eq-prompt">Click any colored symbol to inspect its physical meaning.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Coherence capital $C$ measures accumulated structural organization; its time derivative $I(t) = dC/dt$ measures how fast new structure is being formed. Press <em>Grow the graph</em> below to see capacity expansion restore positive flux.
+    <div style="margin-top:8px;font-size:0.86em;">
+      <span class="status-pill proven">PROVEN · Lean 4</span>
+      <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a> &amp;
+      <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.generalizedCapitalEntropyProduction_nonnegative"><code>generalizedCapitalEntropyProduction_nonnegative</code></a>
+      &middot; <span class="status-pill preliminary">Pedagogical Capacity Model</span> ($C_{\max}(N)$ growth curve below is phenomenological)
+    </div>
+  </div>
+</div>
+
+<figure class="interactive-panel" id="fig-flux">
+  <canvas id="canvas-flux" width="680" height="380" aria-label="Coherence capital C(t) saturation and open-graph growth restoring flux dC/dt"></canvas>
+  <div class="controls">
+    <button type="button" id="flux-grow" class="primary">Grow the graph (+capacity)</button>
+    <button type="button" id="flux-reset">Reset</button>
+  </div>
+  <figcaption>
+    <strong>Top:</strong> $C(t)$ saturating on a finite graph. <strong>Bottom:</strong> flux $I = dC/dt$ decaying to zero at saturation and rebounding whenever capacity expands.
+    <span class="readout" id="flux-readout">C = 0.000 · I = 0.0000 · N = 64</span>
+  </figcaption>
+</figure>

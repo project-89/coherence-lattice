@@ -1,0 +1,95 @@
+<!-- @meta
+{
+  "title": "The Sphere: Kuramoto with Room to Move",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "The same tangent-space coupling move, one dimension higher, until the circle becomes a hypersphere",
+  "description": "Compare S¹ Kuramoto and S² Lohe synchronization side by side, then explore 40 Lohe oscillators across uniform, two-community, and agreement-chosen couplings.",
+  "prev": { "label": "Lohe Module", "href": "/curriculum/lohe-hypersphere/" },
+  "next": { "label": "02 · Effective Coupling", "href": "/curriculum/lohe-hypersphere/sections/02-effective-coupling.html" },
+  "prerequisites": [
+    { "label": "00 · Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" },
+    { "label": "01 · Rotations", "href": "/curriculum/sections/01-rotations.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/lohe-hypersphere/01-sphere-dynamics.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/lohe-hypersphere/">&larr; lohe module</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">lohe 01 / 03 &middot; advanced</span>
+</nav>
+
+<h1>The sphere: Kuramoto with room to move<span class="subtitle">The same coupling move, generalized to $S^{D-1}$</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Kuramoto's oscillator on the circle $S^1$ moves toward its neighbors while staying on the circle. In 2009 Max Lohe noticed that replacing an angle $\theta_i \in S^1$ with a unit vector $x_i \in S^{D-1}$ requires only one geometric ingredient: orthogonal projection onto the <dfn class="glossary-term" data-term="tangent-space">tangent plane</dfn> $T_{x_i} S^{D-1}$.</p>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-lohe">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"><code>couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.tangProj_orthogonal"><code>tangProj_orthogonal</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=PTx}{\htmlClass{eq-symbol op}{P_{T_x S^{D-1}}(v)}} &= v - (x \cdot v) x, \\
+  \htmlData{symbol=xdot}{\htmlClass{eq-symbol state}{\dot{x}_i}} &= \htmlData{symbol=Omega_skew}{\htmlClass{eq-symbol param}{\Omega_i}} x_i + \htmlData{symbol=lohe_pull}{\htmlClass{eq-symbol struct}{\sum_{j=1}^N K_{ij}\,\bigl(x_j - (x_i \cdot x_j)\,x_i\bigr)}}
+  \end{aligned}
+  $$
+  <p class="math-note">Subtracting $(x_i \cdot x_j)\,x_i$ removes the radial component pointing straight out of the sphere, leaving the pure tangential pull along $S^{D-1}$. In $D=2$, setting $x_i = (\cos\theta_i, \sin\theta_i)$ recovers $\dot\theta_i = \omega_i + \sum_j K_{ij}\sin(\theta_j - \theta_i)$ identically.</p>
+</div>
+
+<h2>1. See the generalization: one knob, two worlds</h2>
+
+<p>Below, twenty-four Kuramoto oscillators on $S^1$ (left) and twenty-four Lohe oscillators on $S^2$ (right) share one coupling knob $K$. Slide $K$ up to watch both lock simultaneously via their order parameters $R = \lVert \frac{1}{N}\sum_i x_i \rVert$:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-ladder">
+  <canvas id="canvas-ladder" width="680" height="330"></canvas>
+  <div class="controls" id="ladder-controls">
+    <div class="control">
+      <label>K (coupling, both worlds) <span class="val" id="ladder-k-val">0.50</span></label>
+      <input type="range" id="ladder-k-slider" min="0" max="4" step="0.05" value="0.50">
+    </div>
+    <button id="ladder-reseed">Re-scatter both</button>
+  </div>
+  <figcaption>Circle ($S^1$, Kuramoto) and sphere ($S^2$, Lohe) under one coupling strength $K$. Same transition, one extra geometric dimension. <span id="ladder-readout" class="readout">R&#8321; = &mdash; &nbsp; R&#8322; = &mdash;</span></figcaption>
+</figure>
+
+<h2>2. The sphere, live: three wiring regimes</h2>
+
+<p>Because $S^2$ has room for multiple distinct directions, structured clustering emerges directly from coupling topology:</p>
+
+<ul style="margin: 0.4em 0 1em 0; color: var(--text-soft);">
+  <li><strong>Uniform</strong> &mdash; everyone couples equally; past threshold, all oscillators collapse into one locked cluster.</li>
+  <li><strong>Two communities</strong> &mdash; two decoupled subgroups lock internally into separate directions, yielding high internal coherence while global $R$ stays moderate.</li>
+  <li><strong>Agreement-chosen</strong> &mdash; each oscillator couples only to its top-5 current dot-product neighbors, condensing spontaneously into multiple stable clusters.</li>
+</ul>
+
+<figure class="interactive-panel" id="fig-lohe">
+  <canvas id="canvas-lohe" width="680" height="460"></canvas>
+  <div class="controls" id="lohe-controls">
+    <div class="control">
+      <label>K (coupling) <span class="val" id="lohe-k-val">1.60</span></label>
+      <input type="range" id="lohe-k-slider" min="0" max="4" step="0.05" value="1.60">
+    </div>
+    <button id="lohe-uniform" class="primary">Uniform</button>
+    <button id="lohe-two">Two communities</button>
+    <button id="lohe-agree">Agreement-chosen</button>
+    <button id="lohe-reseed">Re-scatter</button>
+  </div>
+  <figcaption>Forty Lohe oscillators on $S^2$. Notice under <strong>Two communities</strong> that global $R$ can look low even when every subgroup is tightly locked &mdash; demonstrating why higher-order structural metrics matter. <span id="lohe-readout" class="readout">R = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Low-dimensional visualization vs. $S^{D-1}$ concentration of measure</strong>
+  <p>These simulations run on $S^2$ ($D=3$) so every trajectory stays visible. Real state manifolds in <a href="{{ROOT}}/lohecore/">Track 3</a> live on hyperspheres $S^{D-1}$ with $D \sim 10^2\text{--}10^3$, where random unit vectors are nearly orthogonal by concentration of measure and attention kernels compute agreement weights dynamically across layers.</p>
+</div>
+

@@ -1,0 +1,106 @@
+<!-- @meta
+{
+  "title": "Why the Pattern: Watching Vibration Flow",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "96×96 FDTD wave simulation — ripples, boundary reflections, resonance buildup, and anti-phase nodal cancellation",
+  "description": "Live 96×96 2D finite-difference wave PDE explorer showing traveling ripples, resonance vs off-resonance amplification, three phase probes, and lock-in sand accumulation.",
+  "prev": { "label": "02. Chladni Plates", "href": "/curriculum/sound-workshop/sections/02-chladni.html" },
+  "next": { "label": "04. The Chladni Laboratory", "href": "/curriculum/sound-workshop/sections/04-chladni-lab.html" },
+  "prerequisites": [
+    { "label": "02. Chladni Plates", "href": "/curriculum/sound-workshop/sections/02-chladni.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/curriculum/sound-workshop/03-why-the-pattern.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/sound-workshop/">Workshop</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">03 / 04</span>
+</nav>
+
+<h1>Why the Pattern: Watching Vibration Flow<span class="subtitle">Genuine $96 \times 96$ 2D wave dynamics &mdash; propagation, reflection, and standing phase lock</span></h1>
+
+<p class="lead">
+  A standing mode is not static: waves constantly radiate from the driver, reflect off boundaries, and interfere. Every figure below runs the genuine 2D wave PDE $\partial_{tt} u = c^2 \nabla^2 u - \gamma \partial_t u$ on a $96 \times 96$ grid.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. The Ripple Arrives</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-arrive">
+  <canvas id="canvas-arrive" width="680" height="480"></canvas>
+  <div class="controls" id="arrive-controls">
+    <button type="button" id="arrive-pulse" class="primary">Tap the plate once</button>
+    <button type="button" id="arrive-drive">Start the driver</button>
+    <button type="button" id="arrive-stop">Still the plate</button>
+    <div class="control">
+      <label for="arrive-speed-slider">Slow motion <span class="val" id="arrive-speed-val">4&times;</span></label>
+      <input type="range" id="arrive-speed-slider" min="1" max="24" step="1" value="4">
+    </div>
+  </div>
+  <figcaption>
+    Slow-motion clamped plate simulation. Tap once to watch a single ring reflect, or start the continuous driver.
+    <span id="arrive-readout" class="readout">still</span>
+  </figcaption>
+</figure>
+
+<h2>2. Resonance: When Reflections Agree</h2>
+
+<figure class="interactive-panel" id="fig-resonance">
+  <canvas id="canvas-resonance" width="680" height="480"></canvas>
+  <div class="controls" id="res-controls">
+    <button type="button" id="res-on" class="primary">Drive at a resonance</button>
+    <button type="button" id="res-off">Drive between resonances</button>
+  </div>
+  <figcaption>
+    Same drive amplitude, two frequencies: resonant timing reinforces round-trips ($\sim 12.3\times$ stronger response) while off-resonance reflections cancel.
+    <span id="res-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<h2>3. Why Regions Flash Together (In-Phase vs. Anti-Phase)</h2>
+
+<figure class="interactive-panel" id="fig-flash">
+  <canvas id="canvas-flash" width="680" height="520"></canvas>
+  <figcaption>
+    <span style="color:var(--c-blue);font-weight:600;">P1</span> and <span style="color:var(--c-green);font-weight:600;">P2</span> sit in the same region ($\Delta\theta = 0$, $+1$ correlation); <span style="color:var(--c-orange);font-weight:600;">P3</span> sits across the nodal line ($\Delta\theta = \pi$, $-1$ correlation).
+    <span id="flash-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<h2>4. The Experimenter&rsquo;s View</h2>
+
+<figure class="interactive-panel" id="fig-labview">
+  <canvas id="canvas-labview" width="680" height="480"></canvas>
+  <div class="controls" id="lab-controls">
+    <button type="button" id="lab-toggle" class="primary">Hide the flashing &mdash; sand only</button>
+    <button type="button" id="lab-sprinkle">Re-sprinkle sand</button>
+  </div>
+  <figcaption>
+    Toggle flashing off to match the real lab view where grains walk onto quiet lines on an apparently still surface.
+    <span id="lab-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-wave-pde">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  $$
+  \htmlData{symbol=wave_accel}{\htmlClass{eq-symbol state}{\frac{\partial^2 u}{\partial t^2}}} \;=\; \htmlData{symbol=c2}{\htmlClass{eq-symbol param}{c^2}} \htmlData{symbol=lap_u}{\htmlClass{eq-symbol op}{\nabla^2 u}} - \htmlData{symbol=gamma_damp}{\htmlClass{eq-symbol param}{\gamma}} \htmlData{symbol=wave_vel}{\htmlClass{eq-symbol state}{\frac{\partial u}{\partial t}}} + \htmlData{symbol=f_drive}{\htmlClass{eq-symbol struct}{f_{\text{drive}}(x,y,t)}}
+  $$
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>

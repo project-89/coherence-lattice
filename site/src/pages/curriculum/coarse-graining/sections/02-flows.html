@@ -1,0 +1,84 @@
+<!-- @meta
+{
+  "title": "Flows and the Impossible Temperature",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Renormalization group fixed points: order, noise, and the critical point that refuses to commit",
+  "description": "Trace block-spin RG trajectories across cold, critical, and hot temperatures, then hunt the Ising critical fixed point T_c ≈ 2.269 by equilibrating and coarse-graining live.",
+  "prev": { "label": "01 · Squinting", "href": "/curriculum/coarse-graining/sections/01-squinting.html" },
+  "next": { "label": "03 · Universality", "href": "/curriculum/coarse-graining/sections/03-universality.html" },
+  "prerequisites": [
+    { "label": "01 · Squinting", "href": "/curriculum/coarse-graining/sections/01-squinting.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/curriculum/coarse-graining/02-flows.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/coarse-graining/">&larr; coarse-graining</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">coarse-graining 02 / 03 &middot; advanced</span>
+</nav>
+
+<h1>Flows and the impossible temperature<span class="subtitle">Repeated squinting drives systems toward fixed points &mdash; and criticality is scale invariance</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Because coarse-graining changes the statistical parameters of a lattice at each step, iterating $\mathcal{R}_2$ creates a flow. Almost every temperature rushes toward one of two trivial <dfn class="glossary-term" data-term="fixed-point">fixed points</dfn>: solid order ($a \to 1$) or coin-flip noise ($a \to 0.5$). Between them sits a single unstable critical temperature $T_c$ whose domains-within-domains remain self-similar across scales.</p>
+
+<h2>1. Three fates under repeated blocking</h2>
+
+<p>Squint cold ($T=1.8$), near-critical ($T=2.27$), and hot ($T=3.6$) equilibrated lattices simultaneously and watch their measured trajectories trace the renormalization flow:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-fates">
+  <canvas id="canvas-fates" width="680" height="470"></canvas>
+  <div class="controls" id="fates-controls">
+    <button id="ft-squint" class="primary">Squint all three</button>
+    <button id="ft-reset">New samples</button>
+  </div>
+  <figcaption>Cold flows upward toward $a = 1$; hot crashes to $a = 0.5$; near-critical ($T \approx 2.27$) lingers across scales with nested fractal domains. <span id="ft-readout" class="readout">level 0</span></figcaption>
+</figure>
+
+<h2>2. Hunt the scale-invariant fixed point</h2>
+
+<p>Dial any temperature $T \in [1.6, 3.6]$ and click <strong>Equilibrate &amp; run the squints</strong> to prepare a fresh $128\times 128$ Wolff lattice and track two coarse-graining steps against the reference curves:</p>
+
+<figure class="interactive-panel" id="fig-hunt">
+  <canvas id="canvas-hunt" width="680" height="330"></canvas>
+  <div class="controls" id="hunt-controls">
+    <div class="control">
+      <label>temperature <span class="val" id="hunt-t-val">2.27</span></label>
+      <input type="range" id="hunt-t-slider" min="1.6" max="3.6" step="0.01" value="2.27">
+    </div>
+    <button id="hunt-run" class="primary">Equilibrate &amp; run the squints</button>
+  </div>
+  <figcaption>Near the exact 2D Ising critical temperature $T_c = 2/\ln(1+\sqrt{2}) \approx 2.269$, commitment to order or noise is maximally delayed. <span id="hunt-readout" class="readout">verdict = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-rg-flow">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity ($T_c^{\text{Ising}}$)</span>
+    <span class="status-pill preliminary">Open ($\mathcal{R}_b$)</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=Kprime}{\htmlClass{eq-symbol state}{K'}} &= \htmlData{symbol=Rb}{\htmlClass{eq-symbol op}{\mathcal{R}_b}}(\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}), \qquad \htmlData{symbol=Kstar}{\htmlClass{eq-symbol struct}{K^*}} = \htmlData{symbol=Rb}{\htmlClass{eq-symbol op}{\mathcal{R}_b}}(\htmlData{symbol=Kstar}{\htmlClass{eq-symbol struct}{K^*}}), \\
+  \htmlData{symbol=TcIsing}{\htmlClass{eq-symbol param}{T_c^{\text{Ising}}}} &= \frac{2}{\ln(1+\sqrt{2})} \approx 2.269185
+  \end{aligned}
+  $$
+  <p class="math-note">In <a href="{{ROOT}}/mind/sections/01-the-edge.html">The Physics of Mind &sect;01</a>, operating near a critical fixed point is what allows macroscopic structure to remain responsive rather than collapsing to frozen uniformity or thermal white noise.</p>
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard RG fixed-point &amp; Onsager Ising identity</span>
+  </div>
+</div>
+
+<div class="layer-badge evidence">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Finite-size $128\times 128$ shift under majority blocking</strong>
+  <p>On an infinite lattice with exact RG transformation, $K^*$ holds strictly invariant. With a finite $128\times 128$ lattice and truncated $2\times 2$ majority vote, the critical flow drifts slowly downward ($a \approx 0.730 \to 0.641 \to 0.560$ across two squints), yet lingers sharply between the cold ($a \to 1$) and hot ($a \to 0.5$) basins.</p>
+</div>
+

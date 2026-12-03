@@ -1,0 +1,81 @@
+<!-- @meta
+{
+  "title": "Squinting: What Survives the Blur",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Block-spin renormalization R₂ — fine speckle dies while domain geometry persists",
+  "description": "Apply 2x2 majority coarse-graining to an equilibrated 128x128 Ising lattice, and contrast genuine multi-scale structure against pure random noise.",
+  "prev": { "label": "Coarse-Graining", "href": "/curriculum/coarse-graining/" },
+  "next": { "label": "02 · Flows & Fixed Points", "href": "/curriculum/coarse-graining/sections/02-flows.html" },
+  "prerequisites": [
+    { "label": "BKT Transition", "href": "/curriculum/bkt-transition/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/coarse-graining/01-squinting.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/coarse-graining/">&larr; coarse-graining</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">coarse-graining 01 / 03 &middot; advanced</span>
+</nav>
+
+<h1>Squinting: what survives the blur<span class="subtitle">Replace each $2\times 2$ block by its majority vote &mdash; and watch structure separate from noise</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Step back from a pointillist canvas and dots vanish while faces remain. Physics formalizes that step-back as <dfn class="glossary-term" data-term="coarse-graining">coarse-graining</dfn>: partition an $L \times L$ lattice into $2 \times 2$ blocks and replace each block with a single super-site carrying its majority state, reducing the grid to $(L/2) \times (L/2)$. Each blocking step discards three quarters of the microscopic degrees of freedom.</p>
+
+<h2>1. The blocking move $\mathcal{R}_2$</h2>
+
+<p>Press <strong>Squint</strong> to apply one $2\times 2$ blocking step to a $128\times 128$ Wolff-equilibrated thermal lattice at $T=2.0$. Notice how isolated speckle vanishes in one step while large domain islands persist cleanly, raising nearest-neighbor agreement $a$:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-squint">
+  <canvas id="canvas-squint" width="680" height="430"></canvas>
+  <div class="controls" id="squint-controls">
+    <button id="sq-squint" class="primary">Squint (one blocking step)</button>
+    <button id="sq-reset">Back to the microscope</button>
+    <button id="sq-new">New sample</button>
+  </div>
+  <figcaption>A $128\times 128$ thermal Ising lattice equilibrated via Wolff clusters at $T=2.0$. Readout tracks neighbor pair agreement $a \in [0.5, 1]$. <span id="sq-readout" class="readout">level 0 &middot; 128&times;128 &middot; a = &mdash;</span></figcaption>
+</figure>
+
+<h2>2. Structure is what survives</h2>
+
+<p>Contrast genuine macro-scale blobs (left) against pure coin-flip noise (right) under identical repeated $\mathcal{R}_2$ blocking steps. The majority vote of four independent coin flips is another coin flip ($a = 0.5$ forever), whereas genuine long-wavelength structure endures across scales:</p>
+
+<figure class="interactive-panel" id="fig-svn">
+  <canvas id="canvas-svn" width="680" height="400"></canvas>
+  <div class="controls" id="svn-controls">
+    <button id="svn-squint" class="primary">Squint both</button>
+    <button id="svn-reset">Reset</button>
+  </div>
+  <figcaption>Left: smooth blobs stay ordered across squints. Right: pure noise remains uncorrelated ($a \approx 0.5$) at every resolution &mdash; coarse-graining separates invariant structure from microscopic noise. <span id="svn-readout" class="readout">level 0 &middot; a<sub>structure</sub> = &mdash; &middot; a<sub>noise</sub> = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-rg-block">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=sigma_prime}{\htmlClass{eq-symbol state}{\sigma'_{I}}} &= \htmlData{symbol=Rb}{\htmlClass{eq-symbol op}{\bigl(\mathcal{R}_2 \sigma\bigr)_I}} = \htmlData{symbol=sgnTL}{\htmlClass{eq-symbol op}{\operatorname{sgn}_{\text{TL}}}}\!\left(\htmlData{symbol=sum_block}{\htmlClass{eq-symbol state}{\sum_{i \in B_I} \sigma_i}}\right), \\
+  \htmlData{symbol=a_sigma}{\htmlClass{eq-symbol struct}{a(\sigma)}} &= \frac{1}{2L^2}\sum_{\langle i,j\rangle}\mathbf{1}[\sigma_i = \sigma_j]
+  \end{aligned}
+  $$
+  <p class="math-note">Each $2\times 2$ block $B_I$ maps four binary states $\sigma_i \in \{-1, +1\}$ to one block state $\sigma'_I$ (breaking exact $2\text{--}2$ ties deterministically by top-left spin so zero external noise is injected).</p>
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Genuine Kadanoff block-spin RG</strong>
+  <p>The lattice is equilibrated with a real Wolff cluster + Metropolis engine (not a fake blur filter). Notice that each blocking step changes the effective agreement $a$, meaning coarse-graining generates a dynamical flow in model space &mdash; explored in <a href="{{ROOT}}/curriculum/coarse-graining/sections/02-flows.html">Section 02</a>.</p>
+</div>
+

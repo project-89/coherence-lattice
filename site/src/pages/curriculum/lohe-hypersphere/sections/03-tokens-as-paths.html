@@ -1,0 +1,83 @@
+<!-- @meta
+{
+  "title": "Tokens as Paths: Where You End Up Is Meaning",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "A token's trajectory across layers as a path on the hypersphere — path statistics, watersheds, and cross-track bridge",
+  "description": "Track a unit-normalized state vector bending under softmax context coupling on S², measure arc length vs. net displacement, and watch two nearby states diverge at a basin watershed.",
+  "prev": { "label": "02 · Effective Coupling", "href": "/curriculum/lohe-hypersphere/sections/02-effective-coupling.html" },
+  "next": { "label": "Living K Module", "href": "/curriculum/living-k/" },
+  "prerequisites": [
+    { "label": "02 · Effective Coupling", "href": "/curriculum/lohe-hypersphere/sections/02-effective-coupling.html" },
+    { "label": "Inside a Transformer", "href": "/curriculum/inside-a-transformer/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/lohe-hypersphere/03-tokens-as-paths.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/lohe-hypersphere/">&larr; lohe module</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">lohe 03 / 03 &middot; advanced</span>
+</nav>
+
+<h1>Tokens as paths<span class="subtitle">Where you end up is attractor geometry; the path is layerwise flow</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Combine <a href="{{ROOT}}/curriculum/inside-a-transformer/">Inside a Transformer</a> with <a href="{{ROOT}}/curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html">Section 01</a>: after RMSNorm / LayerNorm, every token state sits near a hypersphere $S^{D-1}$. Attention steps pull that vector tangentially toward context tokens weighted by $\exp(\beta\, x_i \cdot x_j)$, and normalization projects it back onto the sphere. Layer by layer, a token traces a trajectory on $S^{D-1}$.</p>
+
+<h2>1. One token, bending under context</h2>
+
+<p>Click <em>A new prompt arrives</em> to re-seed the surrounding context clusters while preserving the current token's vector. Watch its trajectory bend smoothly on $S^2$ and compare total arc length traveled against net geodesic displacement:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-token">
+  <canvas id="canvas-token" width="680" height="420"></canvas>
+  <div class="controls" id="token-controls">
+    <button id="token-prompt" class="primary">A new prompt arrives</button>
+  </div>
+  <figcaption>Orange dot: token vector moving under softmax agreement coupling to a static context. <em>Wander ratio</em> = arc length / net geodesic angle ($1.0$ = geodesic beeline; $>1$ = curved deliberation). <span id="token-readout" class="readout">traveled &mdash; &middot; net &mdash; &middot; wander &times;&mdash;</span></figcaption>
+</figure>
+
+<h2>2. Two nearby tokens, parting ways at a watershed</h2>
+
+<p>Because the attractor landscape on $S^{D-1}$ is partitioned into basins separated by saddle ridges, two vectors separated by only $\sim 2^\circ$ on opposite sides of a watershed experience balanced opposing pulls initially, then diverge decisively into distinct attractor basins:</p>
+
+<figure class="interactive-panel" id="fig-pair">
+  <canvas id="canvas-pair" width="680" height="440"></canvas>
+  <div class="controls" id="pair-controls">
+    <button id="pair-new" class="primary">New pair, new watershed</button>
+  </div>
+  <figcaption>Two states seeded $\sim 2^\circ$ apart straddling the watershed between two context clusters under identical dynamics. Separation grows slowly near the ridge, then bifurcates sharply. <span id="pair-readout" class="readout">separation: start &mdash; &middot; now &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-path-stats">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill measured">Empirical Definition</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=arc_ab}{\htmlClass{eq-symbol op}{\text{arc}(a,b)}} &= \arccos(\text{clamp}(a \cdot b, -1, 1)), \\
+  \htmlData{symbol=Lpath}{\htmlClass{eq-symbol struct}{\mathcal{L}_{\text{path}}}} &= \sum_{t} \htmlData{symbol=arc_ab}{\htmlClass{eq-symbol op}{\text{arc}(x^{(t)}, x^{(t+1)})}}, \qquad \htmlData{symbol=wander}{\htmlClass{eq-symbol state}{\text{wander}}} = \frac{\htmlData{symbol=Lpath}{\htmlClass{eq-symbol struct}{\mathcal{L}_{\text{path}}}}}{\htmlData{symbol=arc_ab}{\htmlClass{eq-symbol op}{\text{arc}(x^{(0)}, x^{(T)})}}}
+  \end{aligned}
+  $$
+  <p class="math-note">Where a trajectory settles identifies its attractor basin; the integrated path length $\mathcal{L}_{\text{path}}$ divided by net displacement measures geodesic curvature along the layerwise flow.</p>
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — empirical geodesic path metric</span>
+  </div>
+</div>
+
+<h2>3. Where this connects across Tracks 2 &amp; 3</h2>
+
+<p><a href="{{ROOT}}/lohecore/">Track 3 (LoheCore &amp; Transformer Dynamics)</a> formalizes attention residual updates as a generalized Lohe flow on $S^{D-1}$. <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">&sect;02 (The Coupling Manifold)</a> shows that layerwise token trajectories collapse onto a low-dimensional geometric manifold inside the ambient hypersphere. And <a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01 (The Platonic Rotation)</a> demonstrates that independent representation spaces &mdash; including analytical zero-NN coherence manifolds &mdash; lay their meaning out on that shared surface up to a single orthogonal rotation (<a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">SVD &amp; Procrustes</a> and <a href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">Rotation Groups</a> supply the exact mathematics).</p>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>3D visual proxy vs. high-dimensional residual stream</strong>
+  <p>These simulations run on $S^2$ with static context vectors and deliberately seeded watershed pairs so basin separation is visible. Real high-dimensional residual streams live on $S^{D-1}$ with simultaneous MLP rotations and changing context states; empirical measurements belong in <a href="{{ROOT}}/lohecore/">Track 3</a> and <a href="{{ROOT}}/manifold/">Track 2</a>.</p>
+</div>
+

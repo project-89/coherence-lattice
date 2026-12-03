@@ -1,0 +1,43 @@
+{
+  "order": 4,
+  "slug": "coherence-capital-gauge-atlas",
+  "number": "Paper 04",
+  "version": "v1.0.1",
+  "date": "2026-11",
+  "track": "Manifold & Zero-NN",
+  "repo": "project-89/platonic-manifolds",
+  "repo_path": "platonic-manifolds/papers/04_coherence_capital_gauge_atlas/",
+  "status_class": "proven",
+  "status_label": "PROVEN (Lean 4) · OPUS 5.5 + FABLE 5.2 PASS",
+  "title": "Scale-Invariant Coherence Capital, Procrustes Gauge & 50K Fiber-Bundle Hybrid Language Modeling",
+  "subtitle": "Literal C_p = I_φ · PR^p unification, analytical O(d) gauge transport, 50,257-token WikiText-103 Gibbs hybrids, and compositional algebra closure",
+  "tldr": "Unifies Coherence Capital C_p(Z) = I_φ(Z) · PR(Z)^p directly with scale-invariant Nematic Lohe physics (19 Lean 4 theorems, 0.00 pp drift across 10^6× coupling scale), builds a zero-parameter 50,257-word English atlas (95.40% Top-10 on held-out GPT-2 wte), and pairs analytical Orthogonal Procrustes O(d) gauge transport with exact Chen–Goodman Kneser–Ney counts in a zero-NN Fiber-Bundle Gibbs hybrid beating MKN-3 (99.47 → 85.82 PPL) and recursive MKN-4 (82.14 → 76.51 PPL) across 20/20 disjoint WikiText-103 chunks.",
+  "metrics": [
+    { "label": "Coupling Scale Invariance", "value": "0.00 pp / 10^6×", "note": "Exact p = 1/2 Nyström self-tuning fixed point" },
+    { "label": "50K WikiText-103 MKN-3 Hybrid", "value": "99.47 → 85.82 PPL", "note": "20/20 chunks, p_holm12 = 2.29e-05 (zero neural weights)" },
+    { "label": "Order-4 Recursive MKN-4 Hybrid", "value": "82.14 → 76.51 PPL", "note": "-5.63 PPL across 20/20 disjoint test chunks" },
+    { "label": "CPU Audit & Receipt Verifier", "value": "0.07 s", "note": "Verifies 7/7 SHA-256 receipts (Opus 5.5 R2 PASS)" }
+  ],
+  "core_equation_id": "eq-paper-coherence-atlas",
+  "core_equation_badge": "PROVEN (Lean 4) · CoherenceCapitalLohe",
+  "core_equation_badge_class": "proven",
+  "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{C_p(Z)}} &= \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_\\phi(Z)}} \\cdot \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}}^{\\htmlData{symbol=p_exp}{\\htmlClass{eq-symbol param}{p}}}, \\qquad \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}} = \\frac{1}{\\htmlData{symbol=M2_norm}{\\htmlClass{eq-symbol struct}{\\|M_2(Z)\\|_F^2}}}, \\\\\n\\htmlData{symbol=Rw_gauge}{\\htmlClass{eq-symbol op}{R_w^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{R \\in O(d)}}} \\sum_t \\|R\\, \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_t}} - \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_{t+1}}}\\|_2^2\n\\end{aligned}",
+  "key_findings": [
+    "Crown Jewel Lean 4 theorem (CoherenceCapitalPlatonicLohe.lean, 19 theorems): maximizing C_p = I_φ · PR^p produces exact 10^6× coupling scale invariance with p = 1/2 pinning the self-tuning Nyström equilibrium.",
+    "Track A (Opus 5.5 R2 PASS, 12/12 Holm): pure-physics Fiber-Bundle lowers standalone perplexity 614.41 → 504.24 PPL and canonical Gibbs hybrids cut exact MKN-3 99.47 → 85.82 PPL and recursive MKN-4 82.14 → 76.51 PPL (20/20 chunks, 0.0e+00 causal leak).",
+    "Track B (Fable 5.2 R2 PASS): DOF-matched closed-form non-Abelian O(4)^4 gauge hits 100.0% where omniscient commuting recurrences cap at 50.0%, and zero-LLM Depth-2 role-binding reaches 30.0% (2.4× chance) vs. 10.0%–12.5% comparators.",
+    "Honest boundaries disclosed: 98.1% of Track A PPL lift stems from the centered semantic base (with statistically significant -0.26 syntax lift), and cross-domain antonym transfer (4/8) remains an explicit null."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance",
+    "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint",
+    "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_quat_ascent_eq_su2Flow_add_nematic",
+    "Foundation.Rung0.SpectralLoheNystrom.burgLogDetLohe_eq_laplacianResolvent_full_rank"
+  ],
+  "interactive_exhibit": {
+    "label": "Explore Core Law Coherence Capital & Procrustes Labs →",
+    "href": "/foundations/sections/02-capital.html"
+  },
+  "reproduce_cmd": "cd coherence-lattice/platonic-manifolds\npip install -e .\ncd papers/04_coherence_capital_gauge_atlas && PYTHONPATH=../.. python reproduce.py",
+  "bibtex": "@misc{sharpe2026coherence_capital_atlas,\n  author = {Sharpe, Michael},\n  title  = {Scale-Invariant Coherence Capital, Orthogonal Procrustes Gauge Transport, and 50K Fiber-Bundle Hybrid Language Modeling},\n  year   = {2026},\n  version = {1.0.1},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/04\\_coherence\\_capital\\_gauge\\_atlas)}\n}"
+}

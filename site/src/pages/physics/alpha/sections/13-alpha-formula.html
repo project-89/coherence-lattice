@@ -1,0 +1,89 @@
+<!-- @meta {
+  "title": "13 · The α Formula & Sensitivity Anatomy",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Dissecting the self-consistent fixed-point equation 1/α_BKT = [1/R₀(2/π)⁴] · (4/π)^{e^{-1/2} + α/(2π)} = 137.03204 (−28.9 ppm)",
+  "description": "Interactive factor-by-factor anatomy and ±5% parameter sensitivity explorer for the self-consistent bare BKT fine-structure formula and its Lean 4 boundaries.",
+  "prev": { "label": "Ch 12 · Living vs Static", "href": "/physics/alpha/sections/12-living-vs-static.html" },
+  "next": { "label": "Ch 14 · Why d = 3", "href": "/physics/alpha/sections/14-dimension.html" },
+  "prerequisites": [{"label":"Von Mises R₀(K)","href":"/curriculum/sections/06-von-mises.html"},{"label":"Ch 12 · Living vs Static","href":"/physics/alpha/sections/12-living-vs-static.html"}],
+  "layerTags": ["interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/physics/alpha_formula.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 13 &middot; The &alpha; Formula</span>
+</nav>
+
+<h1>The Self-Consistent $\alpha$ Formula &amp; Sensitivity<span class="subtitle">Separating Lean-proven lattice skeleton factors from the assumed $K_{\text{BKT}}$ premise and exploratory QED bridge</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  The bare <dfn class="glossary-term" data-term="fine-structure">fine-structure equation</dfn> on the 3D <dfn class="glossary-term" data-term="diamond-lattice">diamond lattice</dfn> at the <dfn class="glossary-term" data-term="bkt-wall">BKT wall</dfn> $K = 2/\pi$ is the self-consistent fixed-point relation
+  </p>
+<div class="math-block" id="eq-alpha-bkt">
+  <div class="eq-status-row">
+    <span class="status-pill preliminary">Exploratory Fixed-Point Application</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=alpha_bkt}{\htmlClass{eq-symbol struct}{\alpha_{\text{BKT}}}} &= \htmlData{symbol=R0_fourth}{\htmlClass{eq-symbol param}{R_0(2/\pi)^4}} \cdot \htmlData{symbol=pi_over_4}{\htmlClass{eq-symbol op}{\left(\frac{\pi}{4}\right)^{e^{-1/2} + \alpha_{\text{BKT}} / (2\pi)}}} \\
+  \htmlData{symbol=alpha_bkt}{\htmlClass{eq-symbol struct}{\frac{1}{\alpha_{\text{BKT}}}}} &= \htmlData{symbol=R0_fourth}{\htmlClass{eq-symbol param}{\frac{1}{R_0(2/\pi)^4}}} \cdot \htmlData{symbol=pi_over_4}{\htmlClass{eq-symbol op}{\left(\frac{4}{\pi}\right)^{e^{-1/2} + \alpha_{\text{BKT}} / (2\pi)}}} \\
+  &= 137.03204
+  \end{aligned}
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code></a>
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code> (assumed)</a>
+    <span class="prov-note">Composite dressing formula is exploratory &amp; contestable (0 Lean nodes for α itself)</span>
+  </div>
+</div>
+<p class="lead">
+  <span class="status-pill preliminary">Open / Exploratory Hypothesis</span>
+  (Lattice skeleton <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code></a>, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.inv_R0_pow4_skeleton"><code>inv_R0_pow4_skeleton</code></a>, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.CoherenceSelection.coherent_spanning_corridor_forces_z4"><code>coherent_spanning_corridor_forces_z4</code></a> proven in Lean 4; <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code></a> assumed; base $4/\pi$, $e^{-1/2}$, and $\alpha/(2\pi)$ QED bridge unformalized.)
+</p>
+
+<h2>1. Factor-by-Factor Anatomy &amp; Epistemic Tier</h2>
+<figure class="interactive-panel">
+  <div class="controls" style="justify-content:center;">
+    <button type="button" class="filter-chip f-tok active" data-part="invV">1 / R&#8320;(2/&pi;)&#8308; = 118.323</button>
+    <span style="font-weight:700">&times; (</span>
+    <button type="button" class="filter-chip f-tok" data-part="base">4/&pi;</button>
+    <span style="font-weight:700">) ^ (</span>
+    <button type="button" class="filter-chip f-tok" data-part="nMode">n = e&#8315;&#185;/&#178;</button>
+    <span style="font-weight:700">+</span>
+    <button type="button" class="filter-chip f-tok" data-part="schwinger">&alpha;/(2&pi;)</button>
+    <span style="font-weight:700">) =</span>
+    <button type="button" class="filter-chip f-tok" data-part="bareResult">137.03204 (&minus;28.9 ppm)</button>
+  </div>
+  <div id="f-part-card" class="aside" style="margin:12px 0 0;background:var(--bg);border:1px solid var(--panel-border);border-left:3px solid var(--accent);"></div>
+</figure>
+
+<h2>2. $\pm 5\%$ Parameter Sensitivity Test</h2>
+<p>
+  Slide $K$ or the exponent $c$ away from $(2/\pi, 1/2)$ by even a fraction of a percent to inspect how sharply the self-consistent fixed point varies around the BKT threshold:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-sens" width="560" height="220" aria-label="Sensitivity of self-consistent 1/alpha around K = 2/pi and c = 1/2"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-sens-low">Perturb K &minus;5%</button>
+    <button type="button" id="btn-sens-reset" class="primary">Snap to (2/&pi;, 1/2)</button>
+    <button type="button" id="btn-sens-high">Perturb K +5%</button>
+    <span>K = <span id="t-sk">0.6366</span></span>
+    <span>c = <span id="t-sc">0.500</span></span>
+  </div>
+  <figcaption>
+    Sensitivity around $(K = 2/\pi,\; c = 1/2)$.
+    <span class="readout" id="r-sens"></span>
+  </figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Precision, Erratum &amp; Contestability Ledger</span>
+  The exact modified Bessel ratio is $R_0(2/\pi) = 0.3032024617$ (an older draft misprinted $0.2975$, which is an erratum). At $z = 4$, $V = R_0^4 = 0.0084514435$, giving $1/V = 118.3230$ and self-consistent bare BKT $1/\alpha_{\text{BKT}} = 137.03204$ ($-28.9\text{ ppm}$). While $1/V$ and $z = 4$ are Lean-proven, $K_{\text{BKT}} = 2/\pi$ is <code>assumed</code> in Lean and the exponential QED bridge remains an exploratory hypothesis; Tier 4 refinement to $1.5\text{ ppb}$ further requires the external $l = 1$ matching-scale convention (Tier 3 no-go).
+</div>

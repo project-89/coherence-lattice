@@ -1,0 +1,100 @@
+<!-- @meta
+{
+  "title": "Parallel Transport: The Honest Carry",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Never turn the arrow — and watch it come back turned by the enclosed curvature",
+  "description": "Compare parallel transport on a flat triangle versus a unit sphere, explore a cone concentrating curvature in a single point defect, and race two couriers on distinct routes.",
+  "prev": { "label": "Gauge & Holonomy", "href": "/curriculum/gauge-holonomy/" },
+  "next": { "label": "02 · Gauge & Connection", "href": "/curriculum/gauge-holonomy/sections/02-gauge.html" },
+  "prerequisites": [
+    { "label": "01 · Rotations", "href": "/curriculum/sections/01-rotations.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/gauge-holonomy/01-parallel-transport.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/gauge-holonomy/">&larr; gauge &amp; holonomy</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 01 / 03 &middot; intermediate</span>
+</nav>
+
+<h1>Parallel transport: the honest carry<span class="subtitle">Never turn the arrow &mdash; and watch it come back turned</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">The rule of the game is honesty: you hold an arrow tangent to the surface you are walking on, and at every step you keep it pointing straight relative to the surface &mdash; zero deliberate twisting, ever. On a flat tabletop, round trips return the arrow unchanged. On a curved sphere, it comes home <strong>rotated anyway</strong>. This section runs three live experiments with that fact: a spherical triangle, a flat cone with curvature concentrated at its apex, and two couriers taking different roads to the same destination.</p>
+
+<h2>1. The walk: carrying an arrow &ldquo;as straight as possible&rdquo;</h2>
+
+<p>Keeping a tangent vector un-twisted along a curve $\gamma$ (covariant derivative $\nabla_{\dot\gamma} v = 0$) is called <dfn class="glossary-term" data-term="parallel-transport">parallel transport</dfn>. Below, the exact same trip runs on two surfaces at once. On the left, a flat patch: walk the triangle, and the arrow returns unchanged &mdash; always, at any scale. On the right, a unit sphere: walk from the north pole down to the equator, along the equator by wedge width $W$, and back up to the pole. The arrow returns rotated by exactly the enclosed area.</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-walk">
+  <canvas id="canvas-walk" width="680" height="400"></canvas>
+  <div class="controls" id="walk-controls">
+    <div class="control">
+      <label>triangle width <span class="val" id="walk-w-val">70&deg;</span></label>
+      <input type="range" id="walk-w-slider" min="20" max="170" step="1" value="70">
+    </div>
+    <button id="walk-reset">Reset walk</button>
+  </div>
+  <figcaption><strong>Left &mdash; flat:</strong> the carried arrow (orange) holds its direction against the start ghost; rotation on return $= 0^\circ$. <strong>Right &mdash; unit sphere:</strong> pole $\to$ equator $\to$ equator $\to$ pole. The arrow is parallel-transported without twisting, yet returns rotated by the enclosed spherical area $\Omega = W$. <em>Sound on: each completed lap shifts the pitch upward by $W/2\pi$ octaves.</em> <span id="walk-readout" class="readout">flat: 0&deg; &middot; globe: &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-parallel-transport">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.OrthogonalHub.triangleHolonomy_le_sum_hub_errors"><code>triangleHolonomy_le_sum_hub_errors</code> &rarr;</a>
+  </div>
+  $$
+  \htmlData{symbol=nabla_v}{\htmlClass{eq-symbol op}{\nabla_{\dot\gamma} v = 0}} \quad\implies\quad \htmlData{symbol=dth_hol}{\htmlClass{eq-symbol state}{\Delta\theta_{\text{hol}}(\gamma)}} = \htmlData{symbol=gauss_curv}{\htmlClass{eq-symbol struct}{\iint_{\Omega} K_G\, dA}}
+  $$
+  <p class="math-note">On the unit sphere, Gaussian curvature $K_G = 1$ everywhere. For a geodesic triangle bounded by two meridians separated by longitude $W$ and the equator, the solid angle is $\Omega = W\cdot 1 = W$, so parallel transport around the boundary rotates every tangent vector by exactly $W$ radians.</p>
+</div>
+
+<h2>2. The cone: curvature can hide in a single point</h2>
+
+<p>Now cut a wedge of angle $\delta$ from a flat disk of paper and glue the two cut edges together to form a cone. Every neighborhood away from the tip is still locally isometric to flat Euclidean paper ($K_G = 0$). All curvature has been concentrated into a single point defect: the apex. Walk a circle around the apex &mdash; never touching the tip &mdash; and crossing the glued seam rotates the carried vector by exactly the missing wedge $\delta$.</p>
+
+<figure class="interactive-panel" id="fig-cone">
+  <canvas id="canvas-cone" width="680" height="400"></canvas>
+  <div class="controls" id="cone-controls">
+    <div class="control">
+      <label>wedge removed <span class="val" id="cone-d-val">90&deg;</span></label>
+      <input type="range" id="cone-d-slider" min="20" max="180" step="1" value="90">
+    </div>
+    <button id="cone-reset">Reset walk</button>
+  </div>
+  <figcaption><strong>Left &mdash; unrolled sector:</strong> locally flat transport keeps the arrow constant across the paper until it hits the glued seam. <strong>Right &mdash; assembled cone:</strong> the loop never touches the apex, yet the arrow returns rotated by the deficit angle $\delta$. <span id="cone-readout" class="readout">returns rotated 90&deg; = the missing wedge</span></figcaption>
+</figure>
+
+<p>This cone-tip geometry is the exact mechanism behind phase <dfn class="glossary-term" data-term="vortex">vortices</dfn> in <a href="{{ROOT}}/curriculum/bkt-transition/">the BKT transition module</a> and <a href="{{ROOT}}/mind/sections/01-the-edge.html">The Physics of Mind &sect;01</a>: a phase field can be smooth almost everywhere while harboring concentrated singular cores whose winding number $2\pi n$ only closed loops can detect.</p>
+
+<h2>3. Two roads, two answers</h2>
+
+<p>On a flat plane, direction can be copied from $A$ to $B$ regardless of path. On a curved surface, parallel transport is <strong>path-dependent</strong>: two couriers starting at $A$ with identical tangent arrows and taking different geodesics to $B$ arrive disagreeing by the curvature enclosed between their routes.</p>
+
+<figure class="interactive-panel" id="fig-tworoads">
+  <canvas id="canvas-tworoads" width="680" height="400"></canvas>
+  <div class="controls" id="tworoads-controls">
+    <div class="control">
+      <label>separation of the roads <span class="val" id="tr-w-val">70&deg;</span></label>
+      <input type="range" id="tr-w-slider" min="20" max="160" step="1" value="70">
+    </div>
+    <button id="tr-reset">Send the couriers again</button>
+  </div>
+  <figcaption>Two couriers leave the north pole $A$ with identical arrows toward equator point $B$. <span style="color:var(--blue);font-weight:600;">Route 1 (blue)</span> takes the direct meridian; <span style="color:var(--orange);font-weight:600;">Route 2 (orange)</span> drops down $\lambda = 0$ and traverses the equator. Both transport honestly and arrive disagreeing by the wedge area $W$. <span id="tworoads-readout" class="readout">&nbsp;</span></figcaption>
+</figure>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>What is exact vs. what scales up</strong>
+  <p>These three demos operate on 2D surfaces ($S^2$ and the flat cone) where Gauss&ndash;Bonnet gives closed-form holonomy equal to solid angle or deficit angle. In <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Track 3 (Fiber-Bundle Transport)</a> and <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">Track 4 (Holonomy &amp; Strange Loops)</a>, the base space is a high-dimensional representation or sequence manifold and parallel transport is computed numerically between local tangent frames.</p>
+</div>
+

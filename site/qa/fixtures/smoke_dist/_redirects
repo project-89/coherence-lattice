@@ -1,0 +1,3 @@
+# Smoke fixture redirects
+/legacy/oscillators.html   /foundations/          301
+/legacy-primers/*         /curriculum/:splat     301

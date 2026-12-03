@@ -1,0 +1,43 @@
+{
+  "order": 1,
+  "slug": "zero-nn-platonic-manifold",
+  "number": "Paper 01",
+  "version": "v2.1.0",
+  "date": "2026-11",
+  "track": "Manifold & Zero-NN",
+  "repo": "project-89/platonic-manifolds",
+  "repo_path": "platonic-manifolds/papers/01_zero_nn_platonic_manifold/",
+  "status_class": "proven",
+  "status_label": "PROVEN (Lean 4) · FABLE R4 PASS",
+  "title": "The Analytical Shape of Shared Representations",
+  "subtitle": "InfoNCE ≡ Nematic Lohe physics, spectral water-filling ceilings, live 5-LLM steering (E6 v4), and the E7b K! symmetry barrier",
+  "tldr": "Proves algebraically and in Lean 4 that second-order InfoNCE contrastive geometry is identical to Nematic Lohe coupled-oscillator physics on the hypersphere S^{D-1} (analytic error = 0; Float64 roundoff ≤ 2.22e-16). Constructs zero-NN analytical manifolds matching five independent frozen LLMs (66.55%–68.61% plateau) and causally steering all five recipients (E6 v4: 24.61% vs. 2.92% null) while proving the exact K! unanchored domain-swap barrier.",
+  "metrics": [
+    { "label": "InfoNCE ≡ Nematic Lohe", "value": "≤ 2.22e-16", "note": "Exact Lean 4 algebraic identity (Float64 roundoff)" },
+    { "label": "Higham NCM Correspondence", "value": "CKA 0.9991", "note": "Zero-gradient projection onto correlation cone" },
+    { "label": "E6 v4 Live 5-LLM Steering", "value": "24.61% vs 2.92%", "note": "Replicated across 5/5 frozen recipient LLMs" },
+    { "label": "CPU Verifier Runtime", "value": "0.02 s", "note": "1-command pure NumPy + SciPy reproducer" }
+  ],
+  "core_equation_id": "eq-paper-zero-nn",
+  "core_equation_badge": "PROVEN (Lean 4) · ZeroNNFrontier",
+  "core_equation_badge_class": "proven",
+  "core_equation_tex": "\\htmlData{symbol=InfoNCE2}{\\htmlClass{eq-symbol op}{\\frac{1}{N^2}\\sum_{i,j=1}^N \\left(1 + \\beta\\langle z_i, z_j\\rangle + \\frac{\\beta^2}{2}\\langle z_i, z_j\\rangle^2\\right)}} = 1 + \\htmlData{symbol=beta_invT}{\\htmlClass{eq-symbol param}{\\beta}}\\|\\htmlData{symbol=z_bar}{\\htmlClass{eq-symbol state}{\\bar{z}}}\\|^2 + \\frac{\\htmlData{symbol=beta_invT}{\\htmlClass{eq-symbol param}{\\beta}}^2}{2}\\htmlData{symbol=M2_norm}{\\htmlClass{eq-symbol struct}{\\|M_2(z)\\|_F^2}}",
+  "key_findings": [
+    "Exact Lean 4 equivalence: second-order pairwise InfoNCE equals mean collapse plus quadratic nematic Frobenius energy ‖M₂(z)‖_F², placing representation collapse and isotropy on one exact spherical potential.",
+    "Five distinct analytical zero-NN solvers converge onto a tight 66.55%–68.61% Top-10 plateau across five frozen recipient LLMs without a single neural weight or gradient descent loop.",
+    "E6 v4 causal steering lifts five frozen LLMs to 24.61% vs. 2.92% matched null (explicitly scoped to shared answer-class geometry; Null (c) ceiling 24.84% disclosed openly).",
+    "Honest barriers: E7b proves K! ≤ |Aut(G)| blocks unanchored alignment (3.84% vs. 4.11%), and fixed-γ Nematic Lohe exhibits a water-filling rank ceiling cured by full-rank Heat Kernel / Burg Resolvent geometry."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic",
+    "Foundation.Rung0.ZeroNNFrontier.unit_sphere_nematic_isotropy_bound",
+    "Foundation.Rung0.ZeroNNFrontier.block_domain_swap_obstruction",
+    "Foundation.Rung0.ZeroNNFrontier.tangProj_ascent_nonneg"
+  ],
+  "interactive_exhibit": {
+    "label": "Open Nematic Lohe 3D Sphere & Frontier Lab →",
+    "href": "/manifold/02-nematic-lohe-equivalence.html"
+  },
+  "reproduce_cmd": "cd coherence-lattice/platonic-manifolds\npip install -e .\ncd papers/01_zero_nn_platonic_manifold && python reproduce.py",
+  "bibtex": "@misc{sharpe2026zero_nn_platonic,\n  author = {Sharpe, Michael},\n  title  = {The Analytical Shape of Shared Representations: Nematic Lohe Physics and Zero-NN Platonic Manifolds},\n  year   = {2026},\n  version = {2.1.0},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/01\\_zero\\_nn\\_platonic\\_manifold)}\n}"
+}

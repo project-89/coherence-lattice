@@ -1,0 +1,15 @@
+{
+  "platonic_rotation": { "crt_gemini_openai": 0.993, "d_star": 109, "total_dim": 134 },
+  "rotation_real": {
+    "gemini": [[0.1, 0.2], [0.3, 0.4]],
+    "openai": [[0.11, 0.19], [0.29, 0.41]],
+    "domains": ["physics", "math", "biology"]
+  },
+  "e1_e5_causal": { "h7_status": "RETIRED", "h7_val": 0.4624 },
+  "e6_v4": { "primary_acc": 24.61, "null_b_acc": 2.92, "cka_higham": 0.9991 },
+  "e7_frontier": { "e7c": 34.68, "e7b": 3.84, "e7a": 0.87, "e7a_status": "INCONCLUSIVE" },
+  "r3d_t1_t7": {
+    "all_passed": true,
+    "gates": ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+  }
+}

@@ -1,0 +1,98 @@
+<!-- @meta {
+  "title": "07 · Phase Vortices & Fiedler Stability",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Topological winding defects on the torus, BKT pair unbinding, and why Shannon + Fiedler CLR prevents grid fragmentation",
+  "description": "Interactive demonstrations of topological phase winding Q, plaquette vortex detection, BKT nucleation, and live Fiedler spectral gap λ2 control.",
+  "prev": { "label": "Ch 06 · PLM & NPD", "href": "/physics/alpha/sections/06-plm-npd.html" },
+  "next": { "label": "Ch 08 · Why Diamond (z = 4)", "href": "/physics/alpha/sections/08-diamond.html" },
+  "prerequisites": [{"label":"Graphs & Spectra (Fiedler)","href":"/curriculum/graphs-spectra/"},{"label":"BKT Transition Primer","href":"/curriculum/bkt-transition/"}],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/physics/vortices.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 07 &middot; Phase Vortices &amp; Fiedler Stability</span>
+</nav>
+
+<h1>Phase Vortices &amp; Fiedler Stability<span class="subtitle">Topological winding defects on the torus and spectral bridge preservation</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  Phase angles live on the circle $S^1$, so closed loops can trap quantized integer <dfn class="glossary-term" data-term="vortex">vortex winding</dfn> $Q \in \mathbb{Z}$. Smooth perturbations can never erase a non-zero winding number — only pair annihilation between $+1$ and $-1$ defects can dissolve it.
+</p>
+
+<h2>1. Winding Number $Q$ on a 12-Oscillator Loop</h2>
+<p>
+  Select a topological sector or click individual oscillators on the ring to deform local phases without changing the conserved integer charge $Q = \frac{1}{2\pi}\sum \text{wrap}(\Delta\theta)$:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-loop" width="540" height="240" aria-label="Conserved topological winding loop"></canvas>
+  <div class="controls">
+    <button type="button" class="filter-chip" data-q="0">Q = 0</button>
+    <button type="button" class="filter-chip active" data-q="1">Q = +1</button>
+    <button type="button" class="filter-chip" data-q="-1">Q = &minus;1</button>
+    <button type="button" class="filter-chip" data-q="2">Q = +2</button>
+  </div>
+  <figcaption>
+    Conserved topological winding loop (click any site to perturb its phase).
+    <span class="readout" id="r-loop"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Plaquette Vortex Anatomy on a 16&times;16 Grid</h2>
+<figure class="interactive-panel">
+  <canvas id="c-vort" width="540" height="290" aria-label="Plaquette curl detection on 16x16 grid"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-v-single">Single Vortex</button>
+    <button type="button" id="btn-v-pair">Bound Dipole (+/&minus;)</button>
+    <button type="button" id="btn-v-smooth">Smooth Wave</button>
+  </div>
+  <figcaption>
+    Plaquette curl detection ($\Sigma_{\square} \Delta\theta = \pm 2\pi$).
+    <span class="readout" id="r-vort"></span>
+  </figcaption>
+</figure>
+
+<h2>3. BKT Nucleation &amp; Vortex Plasma ($K &lt; 2/\pi$ vs $K &gt; 2/\pi$)</h2>
+<p>
+  Lower coupling $K$ below the <dfn class="glossary-term" data-term="bkt-wall">BKT threshold</dfn> <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT">$K_{\text{BKT}} = 2/\pi$</a> ($\approx 0.6366$, <code>kind: assumed</code> in Lean 4; marginality theorem <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.vortex_marginality"><code>vortex_marginality</code></a>) and watch free $+1/-1$ defects proliferate across the torus; raise $K$ above $2/\pi$ and watch pairs bind and annihilate:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-nuc" width="540" height="290" aria-label="20x20 BKT topological phase transition"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-n-play">Pause</button>
+    <button type="button" id="btn-n-heat">Heat / Scramble</button>
+    <span>Coupling K = <span id="t-nk">0.55</span></span>
+  </div>
+  <figcaption>
+    $20\times 20$ BKT topological phase transition.
+    <span class="readout" id="r-nuc"></span>
+  </figcaption>
+</figure>
+
+<h2>4. Shannon-Only vs. Shannon + Fiedler Spectral Protection</h2>
+<p>
+  Purely local reinforcement can sever weak bridges between phase domains, crashing the algebraic connectivity <dfn class="glossary-term" data-term="fiedler">$\lambda_2$ (Fiedler gap)</dfn> toward zero. Adding exact Lanczos Fiedler sensitivity $\partial \lambda_2 / \partial K_{ij}$ holds the global manifold connected without drowning out local structure
+  (<span class="status-pill proven">PROVEN · Lean 4</span>
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.fiedler_sum_zero"><code>fiedler_sum_zero</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.simpleFiedlerEdgeEigenbranch_derivative"><code>simpleFiedlerEdgeEigenbranch_derivative</code></a>):
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-fcomp" width="580" height="280" aria-label="Live spectral bridge comparison with Lanczos lambda_2"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-f-play">Pause</button>
+    <button type="button" id="btn-f-reset">Reset Seam</button>
+    <span>Fiedler bias = <span id="t-fbias">0.45</span></span>
+  </div>
+  <figcaption>
+    Live spectral bridge comparison (Lanczos $\lambda_2$).
+    <span class="readout" id="r-fcomp"></span>
+  </figcaption>
+</figure>

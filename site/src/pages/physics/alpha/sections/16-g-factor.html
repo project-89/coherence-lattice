@@ -1,0 +1,77 @@
+<!-- @meta {
+  "title": "16 · Electron g-Factor (2.002319304355)",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Within-scheme QED perturbative check matching 11.4 digits of CODATA when propagating α_LCE",
+  "description": "Digit-by-digit comparison between the Coherence Lattice within-scheme LCE g-factor evaluation (2.002319304355) and CODATA (2.002319304361).",
+  "prev": { "label": "Ch 15 · Linked-Cluster LCE", "href": "/physics/alpha/sections/15-lce.html" },
+  "next": { "label": "Ch 17 · Physics Coda", "href": "/physics/alpha/sections/17-coda.html" },
+  "prerequisites": [{"label":"Ch 15 · Linked-Cluster LCE","href":"/physics/alpha/sections/15-lce.html"}],
+  "layerTags": ["evidence", "boundary"],
+  "scripts": ["/js/physics/g_factor.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 16 &middot; Electron $g$-Factor</span>
+</nav>
+
+<h1>Electron $g$-Factor ($2.002319304355$)<span class="subtitle">Within-scheme QED perturbative propagation of $\alpha_{\text{LCE}}$ (Tier 4 model)</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  Propagating the within-scheme lattice coupling $\alpha_{\text{LCE}} = 1 / 137.035999$ (Tier 4, conditioned on the Tier 3 $l = 1$ matching convention) through the standard Schwinger and higher-loop QED anomalous magnetic moment expansion yields $g_e = 2.002319304355$ — matching $11.4$ decimal digits of CODATA $2.002319304361$.
+  <span class="status-pill preliminary">Within-Scheme Tier 4 Model</span>
+  (Dirac $g=2$ contraction boundary proven in Lean 4:
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.contraction_nonpos"><code>contraction_nonpos</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.contraction_zero_iff_uniform"><code>contraction_zero_iff_uniform</code></a>;
+  higher-loop QED series is standard perturbative QED, not formalized in Lean.)
+</p>
+
+<h2>1. Digit-by-Digit Comparison (Hydrated from Ledger)</h2>
+<figure class="interactive-panel">
+  <div id="g-digit-compare"></div>
+  <figcaption>Electron magnetic moment $g_e = 2(1 + a_e)$ compared digit-by-digit against CODATA.</figcaption>
+</figure>
+
+<h2>2. Loop Contributions from $\alpha/\pi$</h2>
+<div class="table-scroll">
+  <table class="evidence-table">
+    <thead>
+      <tr>
+        <th>QED Order</th>
+        <th>Analytic Coefficient</th>
+        <th class="num">Contribution to $a_e = (g-2)/2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1-Loop (Schwinger, 1948)</td>
+        <td>$+\frac{1}{2} (\alpha/\pi)$</td>
+        <td class="num">+0.00116140973</td>
+      </tr>
+      <tr>
+        <td>2-Loop (Petermann / Sommerfield)</td>
+        <td>$-0.328478965 (\alpha/\pi)^2$</td>
+        <td class="num">-0.00000177230</td>
+      </tr>
+      <tr>
+        <td>3-Loop (Laporta–Remiddi)</td>
+        <td>$+1.181241456 (\alpha/\pi)^3$</td>
+        <td class="num">+0.00000001480</td>
+      </tr>
+      <tr>
+        <td>4–5 Loop + Hadronic/Electroweak</td>
+        <td>Aoyama et al.</td>
+        <td class="num">-0.00000000006</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Honesty Boundary</span>
+  Because $g_e$ depends linearly on $\alpha$ via Schwinger's term $\alpha/(2\pi)$, the $11.4$-digit match is a direct propagation of the Tier 4 within-scheme $1.5\text{ ppb}$ $\alpha_{\text{LCE}}$ value (inheriting the non-derivable Tier 3 $l = 1$ matching-scale convention). Propagating the scheme-free Tier 2 bare BKT value ($137.03204$) matches $7.5$ digits.
+</div>

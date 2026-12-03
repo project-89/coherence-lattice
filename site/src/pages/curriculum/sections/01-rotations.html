@@ -1,0 +1,125 @@
+<!-- @meta
+{
+  "title": "Rotations: Same Shape, Another Angle",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Rotation preserves internal distances; the dot product measures agreement; two star maps one rotation apart",
+  "description": "Zero-prerequisites primer on orthogonal rotations R ∈ SO(D), dot products as geometric projection, and aligning independent semantic clouds.",
+  "prev": { "label": "Sound Workshop", "href": "/curriculum/sound-workshop/" },
+  "next": { "label": "Topology & Manifolds", "href": "/curriculum/topology-manifolds/" },
+  "prerequisites": [
+    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/curriculum/01-rotations.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">primer 01 &middot; beginner</span>
+</nav>
+
+<h1>Rotations: Same Shape, Another Angle<span class="subtitle">Why two independent systems can hold the same geometry — and how you check</span></h1>
+
+<p class="lead">
+  One of the central empirical discoveries of the unified paradigm sounds startling at first: <em>two independent high-dimensional text embedders (and even pure analytical co-occurrence manifolds built purely from coherence physics) place their concepts in the same relational shape, separated only by a single rigid rotation.</em> To see why, you only need two geometric ideas: what a rotation preserves, and how the dot product measures agreement.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. What a Rotation Is: Everything Moves, Nothing Changes</h2>
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    Turn a constellation rigidly around its center. Every point changes coordinates, yet every pairwise distance $\|u - v\|$ and every angle stays exact. The notation $R \in SO(D)$ simply names a rigid turn in $D$ dimensions that preserves all lengths and orientations without mirror-flipping.
+  </p>
+</div>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-rigid">
+  <canvas id="canvas-rigid" width="680" height="340"></canvas>
+  <div class="controls" id="rigid-controls">
+    <div class="control">
+      <label for="rigid-a-slider">Rotation angle <span class="val" id="rigid-a-val">0&deg;</span></label>
+      <input type="range" id="rigid-a-slider" min="0" max="270" step="1" value="0">
+    </div>
+  </div>
+  <figcaption>
+    Rotate the constellation. Internal distances remain invariant at every angle: coordinates depend on your frame, while <em>shape</em> belongs to the manifold itself.
+  </figcaption>
+</figure>
+
+<h2>2. The Dot Product: A Number for Agreement</h2>
+
+<p>
+  Take two arrows from the origin. Let one cast a shadow onto the other. For unit vectors, that signed shadow length is $u \cdot v = \cos\theta$&mdash;the exact same cosine agreement from <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">Primer 00</a> and <a href="{{ROOT}}/foundations/sections/01-oscillators.html">Core Law &sect;01</a>.
+</p>
+
+<figure class="interactive-panel" id="fig-dot">
+  <canvas id="canvas-dot" width="680" height="340"></canvas>
+  <div class="controls" id="dot-controls">
+    <div class="control">
+      <label for="dot-a-slider"><span>Angle of arrow $B$</span> <span class="val" id="dot-a-val">40&deg;</span></label>
+      <input type="range" id="dot-a-slider" min="0" max="360" step="1" value="40">
+    </div>
+  </div>
+  <figcaption>
+    Swing arrow $B$ and watch its shadow onto $A$. <em>Sound on: loudness tracks $(1 + A \cdot B)/2$ so your ears hear geometric alignment directly.</em>
+  </figcaption>
+</figure>
+
+<h2>3. &ldquo;One Rotation Apart&rdquo;: Aligning Two Star Maps</h2>
+
+<p>
+  Suppose two separate systems encode the same seven concepts with identical internal shape, but each sits at its own arbitrary orientation. Rotate map $B$ until it snaps onto map $A$ all at once.
+</p>
+
+<figure class="interactive-panel" id="fig-align">
+  <canvas id="canvas-align" width="680" height="380"></canvas>
+  <div class="controls" id="align-controls">
+    <div class="control">
+      <label for="align-a-slider"><span>Rotate map $B$</span> <span class="val" id="align-a-val">0&deg;</span></label>
+      <input type="range" id="align-a-slider" min="0" max="360" step="1" value="0">
+    </div>
+    <button type="button" id="align-new">New hidden angle</button>
+  </div>
+  <figcaption>
+    Map $A$ (blue) and map $B$ (orange) hold the same seven concepts one hidden rotation apart. Slide until the maps snap together.
+    <span id="align-readout" class="readout">match = &mdash;</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<div class="equation-block" id="eq-rotations">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.PlatonicProcrustes.dist_invariant_of_linearIsometryEquiv"><code>dist_invariant_of_linearIsometryEquiv</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound"><code>cross_modal_procrustes_transfer_bound</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol struct" data-symbol="iso">$\|R u - R v\|_2 = \|u - v\|_2$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol op" data-symbol="dot">$u \cdot v = \|u\|_2 \|v\|_2 \cos\theta$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol state" data-symbol="so">$R \in SO(D)$</span>
+  </div>
+  <p class="eq-prompt">Click each colored identity to inspect its meaning and downstream extensions.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Rotations preserve every pairwise distance and dot product, meaning two representations differing by $R \in SO(D)$ carry identical relational geometry. To solve for $R$ automatically in $D$ dimensions, step up to <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">SVD &amp; Orthogonal Procrustes</a>.
+  </div>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Layer 4 &middot; Empirical Reality</span>
+  <span class="status-pill measured">MEASURED</span>
+  The 7-star game above is a 2D miniature of the real measurement in <a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01 (Platonic Rotation)</a>: two independent embedders across hundreds of dimensions aligned by a single closed-form orthogonal map $Q^\star \in O(D)$ at <strong>99.3%</strong> held-out top-1 retrieval across 7 encoders on a tight $D^* = 109/134$ subspace. Next steps: <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">SVD &amp; Procrustes</a>, <a href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">Rotation Groups $SO(D)$</a>, and <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">Holonomy</a>.
+</div>

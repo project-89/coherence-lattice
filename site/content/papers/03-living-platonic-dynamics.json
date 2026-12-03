@@ -1,0 +1,42 @@
+{
+  "order": 3,
+  "slug": "living-platonic-dynamics",
+  "number": "Paper 03",
+  "version": "v1.0.2",
+  "date": "2026-11",
+  "track": "Manifold & Zero-NN",
+  "repo": "project-89/platonic-manifolds",
+  "repo_path": "platonic-manifolds/papers/03_living_platonic_dynamics/",
+  "status_class": "proven",
+  "status_label": "PROVEN (Lean 4) · FABLE 5.2 R3 PASS",
+  "title": "Dynamics on the Platonic Sphere",
+  "subtitle": "Real-time dK/dt ≠ 0 frozen-bath updating, causal Sherman–Morrison precision geometry, and D-optimal active anchor selection",
+  "tldr": "Extends the static Platonic manifold into living time (dK/dt ≠ 0) via 19 Lean 4 theorems (CausalBurgShermanMorrison) and pure-physics NumPy/SciPy solvers in zero_nn v0.4.0. Proves exact Matrix Determinant Lemma log-det information-gain telescoping and shows frozen-bath zero-ODE resolvent insertion achieves +7.55 pp over naive updates while LivingPlatonicManifold D-optimal active anchor selection beats all four baselines across 5/5 frozen LLMs (Spearman ρ = 0.9597 with log-det volume).",
+  "metrics": [
+    { "label": "Frozen-Bath Streaming Gain", "value": "+7.55 pp", "note": "Zero-ODE resolvent insertion (p_holm9 ≤ 0.0009)" },
+    { "label": "Active Anchor Selection", "value": "+5.33 pp @ N=64", "note": "Beats all 4 baselines at N=128 across 5/5 LLMs" },
+    { "label": "Log-Det Volume Tracking", "value": "ρ = 0.9597", "note": "Spearman correlation with exact subset log-det" },
+    { "label": "Lean 4 Formal Spine", "value": "19 Theorems", "note": "CausalBurgShermanMorrison.lean (0 sorry, R3 PASS)" }
+  ],
+  "core_equation_id": "eq-paper-living-dynamics",
+  "core_equation_badge": "PROVEN (Lean 4) · CausalBurgSM",
+  "core_equation_badge_class": "proven",
+  "core_equation_tex": "\\begin{aligned}\n(A + \\htmlData{symbol=rank1_u}{\\htmlClass{eq-symbol state}{u u^\\top}})^{-1} &= \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A^{-1}}} - \\htmlData{symbol=sherman_m}{\\htmlClass{eq-symbol op}{\\frac{A^{-1} u u^\\top A^{-1}}{1 + u^\\top A^{-1} u}}}, \\\\\n\\htmlData{symbol=logdet_gain}{\\htmlClass{eq-symbol struct}{\\Delta \\log\\det(A + u u^\\top)}} &= \\log\\!\\left(1 + u^\\top \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A^{-1}}} u\\right)\n\\end{aligned}",
+  "key_findings": [
+    "19 kernel-checked Lean 4 theorems in CausalBurgShermanMorrison.lean prove strict causality, Matrix Determinant Lemma information-gain telescoping, and sign-flip chart stability.",
+    "Frozen-bath zero-ODE resolvent insertion eliminates sign-flip drift behind a fixed Procrustes frame (+7.55 pp, p_holm9 ≤ 0.0009; Burg anchor drift -0.95 pp disclosed openly).",
+    "LivingPlatonicManifold D-optimal active anchor selection beats random, k-center, and centrality baselines across 5/5 frozen LLMs at N = 128 (p_holm20 ≤ 0.0032) with Spearman ρ = 0.9597 alignment to subset log-det volume.",
+    "Honest wall-clock scope: large-ridge Huber Sherman–Morrison recovers quadratic nematic behavior (80.6% vs. 81.8%) at a measured 1.3–1.4× single-thread slowdown."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.CausalBurgSM.causal_shermanMorrison_strict_causality",
+    "Foundation.Rung0.CausalBurgSM.causal_burg_logDet_telescoping_info_gain",
+    "Foundation.Rung0.CausalBurgSM.adiabatic_frozen_chart_stability"
+  ],
+  "interactive_exhibit": {
+    "label": "Open Causal Steering & Online Retraction Lab →",
+    "href": "/manifold/04-zero-nn-frontier-e6-e7.html"
+  },
+  "reproduce_cmd": "cd coherence-lattice/platonic-manifolds\npip install -e .\ncd papers/03_living_platonic_dynamics && PYTHONPATH=../.. python reproduce.py",
+  "bibtex": "@misc{sharpe2026living_platonic_dynamics,\n  author = {Sharpe, Michael},\n  title  = {Dynamics on the Platonic Sphere: Frozen-Bath Updating, Causal Sherman-Morrison Geometry, and Active Anchors},\n  year   = {2026},\n  version = {1.0.2},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/03\\_living\\_platonic\\_dynamics)}\n}"
+}

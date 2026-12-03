@@ -1,16 +1,42 @@
-.PHONY: init-platonic init-compression init-theory init-lohecore init-all
+.PHONY: init-platonic init-compression init-theory init-lohecore init-all \
+        site-sync site-build site-test site-qa site-dev site-all
 
 init-platonic:
 	git submodule update --init --recursive platonic-manifolds foundation
 
 init-compression:
-	git submodule update --init --recursive coherence-compression llama.cpp-fold
+	git submodule update --init --recursive coherence-compression
 
 init-theory:
 	git submodule update --init --recursive foundation geometry-of-consciousness
 
 init-lohecore:
-	git submodule update --init --recursive lohecore platonic-manifolds foundation
+	git submodule update --init --recursive platonic-manifolds foundation
 
 init-all:
 	git submodule update --init --recursive
+
+# --- Ecosystem Web Portal (site/) ---
+
+site-sync:
+	node site/scripts/ingest_data.mjs --submodules-only
+
+site-build:
+	npm --prefix site run build
+
+site-test:
+	npm --prefix site test
+
+site-qa:
+	node site/qa/run_qa.mjs --tier=1,4 --target=site/dist
+
+site-all: site-sync site-build site-test
+
+site-dev: site-build
+	@echo "Serving no-cache local preview at http://127.0.0.1:8140/"
+	@python3 -c "import http.server, functools; \
+class H(http.server.SimpleHTTPRequestHandler): \
+    def end_headers(self): \
+        self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0'); \
+        super().end_headers() \
+http.server.ThreadingHTTPServer(('127.0.0.1', 8140), functools.partial(H, directory='site/dist')).serve_forever()"

@@ -1,0 +1,106 @@
+<!-- @meta {
+  "title": "05 · The Binary Field: CLR Phase Diagram",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "How adaptive reinforcement crystallizes a lattice into active high-K channels and dormant low-K background",
+  "description": "Interactive exploration of bimodal bond distributions, 6-oscillator ring competition, and 14x14 CLR lattice self-organization.",
+  "prev": { "label": "Ch 01 · Prelude", "href": "/physics/alpha/sections/01-prelude.html" },
+  "next": { "label": "Ch 06 · PLM & NPD", "href": "/physics/alpha/sections/06-plm-npd.html" },
+  "prerequisites": [{"label":"Foundations 03 · CLR Dynamics","href":"/foundations/sections/03-clr.html"}],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/physics/binary_field.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 05 &middot; The Binary Field</span>
+</nav>
+
+<h1>The Binary Field: CLR Phase Diagram<span class="subtitle">How adaptive reinforcement partitions an oscillator network into conductive channels and dormant edges</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  Because phase locking reinforces coupling and stronger coupling stabilizes phase locking, <dfn class="glossary-term" data-term="clr">CLR</dfn> dynamics contain a positive feedback loop. Below a critical threshold $K_c = \ell/g$, bonds decay toward zero; above it, they saturate into high-conductance channels, partitioning any oscillator network into a sparse conductive skeleton embedded in a dormant background.
+</p>
+
+<div class="equation-block" id="eq-clr">
+  <div class="eq-display">
+    $\dfrac{d}{dt}$<span class="eq-symbol state" data-symbol="K">$K_{ij}$</span>
+    $=$
+    <span class="eq-symbol param" data-symbol="g">$g$</span>$\,[$<span class="eq-symbol op" data-symbol="cos">$\cos(\theta_i - \theta_j)$</span>$]_+\,(1 - K_{ij}) -$
+    <span class="eq-symbol struct" data-symbol="l">$\ell$</span>$\,K_{ij}$
+  </div>
+  <p class="eq-prompt">Click any colored symbol in the equation above to inspect its physical role.</p>
+  <div class="eq-detail" aria-live="polite"></div>
+  <div class="eq-howitworks">
+    <span class="label">Epistemic Backing</span>
+    <span class="status-pill identity">Empirical / Simulation Form</span> (phenomenological bounded gated variant). The underlying von Mises potential flow
+    $\dot{K}_{ij} = \eta[R_0(K)\cos\Delta\theta - 2\lambda K] = -\nabla_K V$ is
+    <span class="status-pill proven">PROVEN · Lean 4</span>:
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Spine.clr_eq_clrDrift</code></a>,
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential"><code>clrDrift_eq_neg_grad_vonMisesPotential</code></a>,
+    <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrPotential_hessian_pos_at_fixedPoint"><code>clrPotential_hessian_pos_at_fixedPoint</code></a>.
+  </div>
+</div>
+
+<h2>1. Two Bonds Competing on One Shared Oscillator</h2>
+<p>
+  Oscillator $\theta_1$ bridges $\theta_0$ (nearly frequency-matched) and $\theta_2$ (detuned). Watch bond 1 crystallize while bond 2 dissolves:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-fig1" width="540" height="175" aria-label="3-oscillator chain selective bond crystallization"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-fig1-play">Pause</button>
+    <button type="button" id="btn-fig1-shuffle">Shuffle</button>
+    <button type="button" id="btn-fig1-reset">Reset</button>
+    <span>g = <span id="t-fig1-g">1.10</span></span>
+    <span>&#8467; = <span id="t-fig1-l">0.55</span></span>
+  </div>
+  <figcaption>
+    Selective bond crystallization on a 3-oscillator chain.
+    <span class="readout" id="r-fig1"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Six-Site Ring Self-Partitioning</h2>
+<p>
+  In a closed 6-site ring with two natural-frequency families, the adaptive edges automatically sever the interface between incompatible sub-clusters while locking internal bonds:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-ring" width="480" height="230" aria-label="6-oscillator ring automatic cluster separation"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-r-play">Pause</button>
+    <button type="button" id="btn-r-split">Split Families</button>
+    <button type="button" id="btn-r-rand">Randomize</button>
+    <span>g = <span id="t-rg">1.20</span></span>
+    <span>&#8467; = <span id="t-rl">0.50</span></span>
+  </div>
+  <figcaption>
+    Automatic cluster separation on a 6-oscillator ring.
+    <span class="readout" id="r-ring"></span>
+  </figcaption>
+</figure>
+
+<h2>3. $14\times 14$ Lattice Bimodal Distribution &amp; Complexity $C = I\rho$</h2>
+<p>
+  On a 2D torus, watch the coupling histogram split into low-$K$ dormant edges and high-$K$ conductive domains, while global phase coherence $I$ and circular diversity $\rho$ co-evolve into a high-$C = I\rho$ liquid-crystal regime:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-lat" width="580" height="320" aria-label="14x14 live CLR lattice and coupling histogram"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-l-play">Pause</button>
+    <button type="button" id="btn-l-patch">Seed Patch</button>
+    <button type="button" id="btn-l-reset">Randomize</button>
+    <span>g = <span id="t-lg">0.85</span></span>
+    <span>&#8467; = <span id="t-ll">0.35</span></span>
+  </div>
+  <figcaption>
+    Live $14\times 14$ CLR lattice and bimodal coupling histogram.
+    <span class="readout" id="r-lat"></span>
+  </figcaption>
+</figure>

@@ -1,0 +1,148 @@
+<!-- @meta {
+  "title": "Physics Application: α = 1/137 & Electron g-Factor",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Exploratory application of coupled-oscillator BKT physics on 3D diamond: proven R₀⁴/z=4 skeleton, assumed K_BKT = 2/π, bare 137.03204 (−28.9 ppm), and within-scheme LCE 137.035999",
+  "description": "Exploratory physics application of the Coherence Lattice framework to QED coupling α and electron g-factor under a strict 4-tier epistemic honesty ladder and Lean 4 formal boundaries.",
+  "wide": true,
+  "prev": { "label": "Track 4 · Living Mind Architecture", "href": "/mind/sections/04-living-mind-arch.html" },
+  "next": { "label": "Ch 01 · Prelude: Coupled Oscillators", "href": "/physics/alpha/sections/01-prelude.html" },
+  "prerequisites": [
+    { "label": "Track 1 · Core Law", "href": "/foundations/" },
+    { "label": "BKT Transition Primer", "href": "/curriculum/bkt-transition/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/physics/alpha_index.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Track 5 &middot; Physics Application (&alpha; = 1/137)</span>
+</nav>
+
+<h1>Exploratory Physics Application: $\alpha = 1/137$<span class="subtitle">The most contestable physics application in the Coherence Lattice program, partitioned strictly into proven skeleton, assumed premise, open bridges, and within-scheme LCE</span></h1>
+
+<p class="lead">
+  This track explores how the same coupled-oscillator and adaptive <dfn class="glossary-term" data-term="clr">CLR</dfn> dynamics introduced in <a href="{{ROOT}}/foundations/">Track 1 · Foundations</a> map onto a 3D bipartite <dfn class="glossary-term" data-term="diamond-lattice">diamond lattice</dfn> at the <dfn class="glossary-term" data-term="bkt-wall">BKT wall</dfn> $K_{\text{BKT}} = 2/\pi$. Unlike the purely mathematical theorems in Tracks 1–3 and Track 6, extending this lattice skeleton to the QED fine-structure constant $\alpha$ is <strong>explicitly exploratory and contestable</strong>.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="flag-callout">
+  <span class="flag-label">HONEST SCOPE · MOST CONTESTABLE APPLICATION</span>
+  <p style="margin:0;">
+    <strong>$\alpha = 1/137$ is the most contestable and exploratory physics application in the Coherence Lattice program.</strong>
+    In Lean 4, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a> ($2/\pi$) is explicitly marked <code>kind: assumed</code>; the CLR-to-2D-XY stiffness identification (<code>[H-STIFF]</code>), the $(\pi/4)^{n + \alpha/(2\pi)}$ QED bridge, and selecting the $w \to 0$ endpoint $n = e^{-1/2}$ are <strong>open physical hypotheses</strong> (not Lean theorems); the matching scale $l = 1$ is a proven <strong>non-derivable convention</strong> (Tier 3 no-go); and the $1.5\text{ ppb}$ LCE value ($c = 2.9858$) is a <strong>within-scheme</strong> evaluation given $l = 1$ (with the forced girth-6 hexagon $y_0 = R_0^6 = 7.7696\times 10^{-4}$ retiring the heuristic $R_0^2$ dumbbell).
+  </p>
+</div>
+
+<div class="ledger">
+  <div class="ledger-cell">
+    <span class="status-pill proven">Tier 1 · Lean 4 Proven</span>
+    <div class="ledger-val" id="alpha-t1-r0">0.3032024617</div>
+    <div class="ledger-label">Exact <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound">$R_0(2/\pi) = I_1/I_0$</a> &amp; <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.inv_R0_pow4_skeleton">$1/R_0^4 = 118.323$</a></div>
+  </div>
+  <div class="ledger-cell">
+    <span class="status-pill preliminary">Tier 2 · Open Bridge</span>
+    <div class="ledger-val" id="alpha-t2-bare">137.03204 (-28.9 ppm)</div>
+    <div class="ledger-label">Self-consistent bare BKT living endpoint ($n = e^{-1/2}$)</div>
+  </div>
+  <div class="ledger-cell">
+    <span class="status-pill falsified">Tier 2 · Static Control</span>
+    <div class="ledger-val" id="alpha-t2-static">143.134 (+4.45%)</div>
+    <div class="ledger-label">Static frozen endpoint ($dK/dt = 0$, $n = 0.7869$)</div>
+  </div>
+  <div class="ledger-cell">
+    <span class="status-pill identity">Tier 4 · Within-Scheme</span>
+    <div class="ledger-val" id="alpha-t4-lce">137.035999 (1.5 ppb)</div>
+    <div class="ledger-label">Within-scheme LCE conditioned on Tier 3 convention $l = 1$</div>
+  </div>
+</div>
+
+<h2>Interactive Self-Consistent Endpoint Explorer</h2>
+<p class="no-indent">
+  Adjust $K$ and the mode exponent $c$ in the self-consistent fixed-point equation
+  $\alpha = R_0(K)^4 (\pi/4)^{e^{-c} + \alpha/(2\pi)}$ to compare the living CLR endpoint ($137.03204$), the static frozen endpoint ($143.13425$), and the within-scheme Tier 4 LCE model ($137.035999$).
+  <span class="status-pill preliminary">Exploratory Hypothesis</span>
+  (Skeleton <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.inv_R0_pow4_skeleton"><code>inv_R0_pow4_skeleton</code></a> &amp; <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.CoherenceSelection.coherent_spanning_corridor_forces_z4"><code>coherent_spanning_corridor_forces_z4</code></a> proven; <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code></a> assumed; QED exponent bridge unformalized.)
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="canvas-alpha-hero" width="640" height="310" aria-label="Interactive alpha endpoint comparison canvas"></canvas>
+  <div class="controls" id="alpha-hero-controls"></div>
+  <figcaption>
+    Self-consistent fixed-point calculation across $K$ and mode exponent $c$ compared against CODATA $137.035999206$.
+    <span class="readout" id="alpha-hero-readout"></span>
+  </figcaption>
+</figure>
+
+<h2>The 4-Tier Honesty Ladder</h2>
+
+<div class="aside">
+  <span class="label">Erratum &amp; Boundary Notice</span>
+  <p style="margin:0;">
+    Tier 1 fixes the exact Bessel ratio at $K = 2/\pi$ to $R_0(2/\pi) = 0.3032024617$ (an older draft misprinted <code id="alpha-t1-r0-erratum">0.2975</code>, which is superseded). Tier 2 reports the scheme-free bare BKT living endpoint $1/\alpha_{\text{BKT}} = 137.03204$ ($-28.9\text{ ppm}$ from CODATA) alongside the frozen static control $143.134$ ($+4.45\%$ error), explicitly flagging that both the CLR-to-XY stiffness link <code>[H-STIFF]</code> and the QED exponent bridge remain open hypotheses. Tier 3 isolates $l = 1$ as a proven <strong>non-derivable convention</strong> (Schwinger placement shifts by $+281\text{ ppm}$). Tier 4 evaluates LCE ($137.035999$, $1.5\text{ ppb}$) and $g_e$ ($2.002319304355$) strictly within that $l = 1$ scheme.
+  </p>
+</div>
+
+<div class="table-scroll">
+  <table class="evidence-table">
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Claim &amp; Quantity</th>
+        <th>Numerical Value</th>
+        <th>Epistemic Standing &amp; Lean Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="status-pill proven">Tier 1 · Proven</span></td>
+        <td>Bessel lock $R_0(2/\pi)$, vertex $V = R_0^4$, girth-6 hexagon $y_0 = R_0^6$</td>
+        <td><code>0.3032024617</code> · <code>1/V = 118.323</code> · <code>y₀ = 7.7696e-4</code></td>
+        <td>Forced bipartite diamond skeleton (<a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code></a>, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.diamond_z_ge_four"><code>diamond_z_ge_four</code></a>)</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill preliminary">Tier 2 · Open Bridge</span></td>
+        <td>Living CLR endpoint ($n = e^{-1/2}$) vs Static ($dK/dt = 0$)</td>
+        <td><code>137.03204</code> vs <code>143.134</code></td>
+        <td>Exploratory physical bridge: <code>-28.9 ppm</code> bare BKT vs <code>+4.45%</code> static miss (<a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code> assumed</a>)</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill identity">Tier 3 · Convention</span></td>
+        <td>Lattice-to-continuum matching scale $l = 1$ &amp; Schwinger term</td>
+        <td><code>l = 1</code>, $+281\text{ ppm}$</td>
+        <td>External convention, non-derivable from skeleton alone (no-go theorem)</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill preliminary">Tier 4 · Model</span></td>
+        <td>Within-scheme LCE $1/\alpha_{\text{LCE}}$ &amp; electron $g$-factor</td>
+        <td><code>137.035999</code> · <code id="alpha-t4-g">2.002319304355</code></td>
+        <td>Within-scheme $1.5\text{ ppb}$ &amp; $11.4$ matching digits <span style="white-space:nowrap;">(conditioned on $l = 1$)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Chapter Map (Ch 01 &amp; Ch 05–17)</h2>
+<p class="no-indent">
+  Chapters 02–04 live in <a href="{{ROOT}}/foundations/">Track 1 · Foundations</a> (oscillators, phase capital, and CLR dynamics). Track 5 opens with the Prelude and continues from Chapter 05 through Chapter 17:
+</p>
+
+<div class="card-grid">
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/01-prelude.html"><div class="pillar-card-head"><h3>01 · Prelude</h3><span class="layer-badge intuition">Layer 1</span></div><p>From a single phase angle $\theta(t)$ to a dynamic living bond $K(t)$.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/05-binary-field.html"><div class="pillar-card-head"><h3>05 · The Binary Field</h3><span class="layer-badge formalism">CLR</span></div><p>Bimodal bond crystallization and the local CLR phase diagram.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/06-plm-npd.html"><div class="pillar-card-head"><h3>06 · PLM &amp; NPD</h3><span class="layer-badge formalism">PLM</span></div><p>Phase-locked associative manifolds carved in coupling geometry.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/07-vortices.html"><div class="pillar-card-head"><h3>07 · Phase Vortices</h3><span class="layer-badge formalism">Topology</span></div><p>Winding number $Q$, BKT unbinding, and Shannon + Fiedler stability.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/08-diamond.html"><div class="pillar-card-head"><h3>08 · Why Diamond</h3><span class="layer-badge formalism">Rung 2</span></div><p>Unique 3D bipartite $z = 4$ lattice in 3D space.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/09-electron.html"><div class="pillar-card-head"><h3>09 · What Is an Electron</h3><span class="layer-badge intuition">3D Loop</span></div><p>Chiral vortex filament loop vs propagating spin wave.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/10-fermion.html"><div class="pillar-card-head"><h3>10 · Dirac Fermions</h3><span class="layer-badge formalism">Spinor</span></div><p>Sublattice spinor double-cover ($4\pi$) and Dirac cone dispersion.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/11-bkt-wall.html"><div class="pillar-card-head"><h3>11 · The BKT Wall</h3><span class="layer-badge boundary">Rung 1</span></div><p>Pair unbinding at $K = 2/\pi$ and relaxational flow on $V(K)$.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/12-living-vs-static.html"><div class="pillar-card-head"><h3>12 · Living vs Static</h3><span class="layer-badge evidence">Endpoint</span></div><p>Static $143.134$ vs living $137.03204$ and Debye–Waller window $n(w)$.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/13-alpha-formula.html"><div class="pillar-card-head"><h3>13 · The $\alpha$ Formula</h3><span class="layer-badge boundary">Anatomy</span></div><p>Dissecting $\alpha = R_0^4 (\pi/4)^{n + \alpha/(2\pi)}$ and its open bridges.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/14-dimension.html"><div class="pillar-card-head"><h3>14 · Why $d = 3$</h3><span class="layer-badge intuition">Orbits</span></div><p>Bertrand orbit stability and Velocity-Verlet dynamics across dimensions.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/15-lce.html"><div class="pillar-card-head"><h3>15 · Linked-Cluster LCE</h3><span class="layer-badge boundary">Tier 3–4</span></div><p>Girth-6 hexagon $y_0 = R_0^6$ (retiring $R_0^2$) &amp; within-scheme $1.5\text{ ppb}$ ladder.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/16-g-factor.html"><div class="pillar-card-head"><h3>16 · Electron $g$-Factor</h3><span class="layer-badge evidence">Tier 4</span></div><p>$11.4$-digit within-scheme comparison: $2.002319304355$ vs CODATA.</p></a>
+  <a class="pillar-card" href="{{ROOT}}/physics/alpha/sections/17-coda.html"><div class="pillar-card-head"><h3>17 · Physics Coda</h3><span class="layer-badge boundary">Summary</span></div><p>Unified dual-channel equations, Lean spine links, and honest limits.</p></a>
+</div>

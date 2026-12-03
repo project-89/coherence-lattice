@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-NN Analytical Manifold (E1–E7 & R3D v0)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/glossary.html">Glossary</a>
+      <a href="/manifold/">Manifold</a>
+      <a href="/lohecore/">LoheCore</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Platonic Rotation &amp; Zero-NN Analytical Manifold</h1>
+    <p>Rather than training neural networks, Nematic Lohe physics solves the pre-existing convex spherical equilibrium directly on a CPU.</p>
+
+    <div class="interactive-panel" id="nematic-lab">
+      <div class="controls">
+        <label for="gamma-nem">γ_nem</label>
+        <input id="gamma-nem" type="range" min="0" max="2" step="0.1" value="0.5">
+      </div>
+      <canvas id="nematic-canvas" width="440" height="160"></canvas>
+      <div class="readout" id="nematic-readout">γ_nem = 0.5, PR = 5.00</div>
+    </div>
+
+    <section class="pedagogy-card">
+      <h2>Verified Metrics &amp; Honest Boundaries</h2>
+      <ul>
+        <li>Platonic Rotation CRT (Gemini × OpenAI): 99.3% (D* = 109 of 134).</li>
+        <li>Three-Way Nematic Lohe ≡ Higham NCM: CKA = 0.9991; 2nd-order InfoNCE identity |err| ≤ 2.22e-16 (<a href="/lean/?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic">Lean 4 Proof</a>).</li>
+        <li>E6 v4 Primary Causal Steering: 24.61% vs 2.92% Null (b), scoped to answer-class Z_quant (Null (c) 24.84%).</li>
+        <li>Online insertion: 0.0215 ms / 0.60 ms (1,626.6×); Causal Prefix C_≤t: 6.9% → 90.8%.</li>
+        <li>E7c cross-modal 2D chemistry → 5 frozen recipient LLMs: 34.68% vs 2.03% Null (b).</li>
+        <li>E7b zero-anchor swap barrier: 3.84% vs 4.11% (K!).</li>
+        <li>H7 (Hub-space DM detector): RETIRED (killed, 0.4624).</li>
+        <li>E7a (multi-attribute P27 ∧ P106): INCONCLUSIVE / FAIL (0.87%, underpowered).</li>
+        <li>H-E7c.2 &amp; classcent (41.01%): INCONCLUSIVE (label-informed baseline).</li>
+        <li>R3D v0 Electron Density: T1–T7 gates all_passed; legacy 2025 solver quarantined (6 P0 defects).</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    import { initCommon, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    const canvas = document.getElementById('nematic-canvas');
+    const slider = document.getElementById('gamma-nem');
+    const readout = document.getElementById('nematic-readout');
+    const render = () => {
+      const g = Number(slider.value);
+      drawWaveCanvas(canvas, 1 + g * 2, g, '#0284c7');
+      readout.textContent = `γ_nem = ${g.toFixed(1)}, PR = ${(1 + g * 8).toFixed(2)}`;
+    };
+    slider.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

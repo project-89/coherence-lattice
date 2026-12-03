@@ -1,0 +1,107 @@
+<!-- @meta
+{
+  "title": "Manifolds: Flat Up Close, Curved as a Whole",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Locally homeomorphic to R^k: overlapping coordinate charts φ_α : U_α → R^k and intrinsic dimension",
+  "description": "Section 2 of Topology & Manifolds: zooming a curved wire locally flat, an overlapping spherical atlas, and probing intrinsic 1D vs 2D directions.",
+  "prev": { "label": "01. Topology", "href": "/curriculum/topology-manifolds/sections/01-topology.html" },
+  "next": { "label": "03. Counting Loops", "href": "/curriculum/topology-manifolds/sections/03-counting-loops.html" },
+  "prerequisites": [
+    { "label": "01. Topology", "href": "/curriculum/topology-manifolds/sections/01-topology.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/curriculum/topology-manifolds/02-manifolds.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/topology-manifolds/">Topology</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 02 / 03</span>
+</nav>
+
+<h1>Manifolds: Flat Up Close, Curved as a Whole<span class="subtitle">Every neighborhood looks like $\mathbb{R}^k$, patched together by an atlas</span></h1>
+
+<p class="lead">
+  A $k$-dimensional <dfn class="glossary-term" data-term="manifold">manifold</dfn> $\mathcal{M}$ is any curved space where every small patch admits a flat coordinate chart $\phi_\alpha : U_\alpha \to \mathbb{R}^k$. High-dimensional states live inside huge ambient rooms ($\mathbb{R}^D$), yet trajectories often lie on thin low-dimensional manifolds inside them.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. The Ant on the Wire</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-ant">
+  <canvas id="canvas-ant" width="680" height="330"></canvas>
+  <div class="controls" id="ant-controls">
+    <div class="control">
+      <label for="ant-z-slider">Zoom <span class="val" id="ant-z-val">4&times;</span></label>
+      <input type="range" id="ant-z-slider" min="2" max="50" step="1" value="4">
+    </div>
+  </div>
+  <figcaption>
+    Zoom into the moving ant&rsquo;s neighborhood: any smooth 1D curve straightens into $\mathbb{R}^1$ up close.
+  </figcaption>
+</figure>
+
+<h2>2. The Atlas: Overlapping Flat Charts</h2>
+
+<figure class="interactive-panel" id="fig-atlas">
+  <canvas id="canvas-atlas" width="680" height="360"></canvas>
+  <div class="controls" id="atlas-controls">
+    <div class="control">
+      <label for="atlas-r-slider"><span>Rotate chart $B$&rsquo;s page</span> <span class="val" id="atlas-r-val">0&deg;</span></label>
+      <input type="range" id="atlas-r-slider" min="0" max="360" step="2" value="0">
+    </div>
+  </div>
+  <figcaption>
+    Two overlapping patches of $S^2$ projected onto local flat tangent charts. Rotate chart $B$: its local axes spin, while shared overlap distances stay invariant.
+    <span id="atlas-readout" class="readout">overlap agreement: &mdash;</span>
+  </figcaption>
+</figure>
+
+<h2>3. Intrinsic Dimension ($k$ vs. Ambient $D$)</h2>
+
+<figure class="interactive-panel" id="fig-dim">
+  <canvas id="canvas-dim" width="680" height="330"></canvas>
+  <div class="controls" id="dim-controls">
+    <span style="font-size:0.86em;color:var(--text-faint);">wire (1D):</span>
+    <button type="button" id="dim-w-left">&#9664;</button>
+    <button type="button" id="dim-w-right">&#9654;</button>
+    <span style="font-size:0.86em;color:var(--text-faint);margin-left:8px;">surface (2D):</span>
+    <button type="button" id="dim-s-left">&#9664;</button>
+    <button type="button" id="dim-s-right">&#9654;</button>
+    <button type="button" id="dim-s-up">&#9650;</button>
+    <button type="button" id="dim-s-down">&#9660;</button>
+  </div>
+  <figcaption>
+    Count how many independent tangent directions exist at a point: $k = 1$ on the wire vs. $k = 2$ on the sheet, regardless of embedding dimension.
+    <span id="dim-readout" class="readout">wire: 1 direction &middot; surface: 2 directions</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-manifolds-atlas">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=chart_phi}{\htmlClass{eq-symbol op}{\phi_\alpha}} &: U_\alpha \subset \htmlData{symbol=manifold_M}{\htmlClass{eq-symbol struct}{\mathcal{M}}} \to \htmlData{symbol=Rk}{\htmlClass{eq-symbol param}{\mathbb{R}^k}}, \\
+  \htmlData{symbol=transition_tau}{\htmlClass{eq-symbol op}{\tau_{\alpha\beta}}} &= \htmlData{symbol=transition_tau}{\htmlClass{eq-symbol state}{\phi_\beta \circ \phi_\alpha^{-1}}} \;\text{smooth on } U_\alpha \cap U_\beta
+  \end{aligned}
+  $$
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>
+
+<p>
+  This chart-overlap logic connects directly to <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Track 3 &sect;02 (Coupling Manifold)</a> and <a href="{{ROOT}}/curriculum/gauge-holonomy/">Gauge &amp; Holonomy</a>.
+</p>

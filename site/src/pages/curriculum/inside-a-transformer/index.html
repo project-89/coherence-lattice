@@ -1,0 +1,66 @@
+<!-- @meta
+{
+  "title": "Inside a Transformer (Frozen Coupling Anatomy)",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Tokens as unit vectors on S^{D−1}, attention as frozen coupling topology, residual stream as shared field, and LayerNorm concentration",
+  "description": "Four-section visual & audible anatomy of a frozen-weight transformer (dK/dt = 0): tokens on the sphere, softmax attention coupling, residual stream sum, and LayerNorm measure concentration.",
+  "prev": { "label": "Topology & Manifolds", "href": "/curriculum/topology-manifolds/" },
+  "next": { "label": "01. Tokens and Embeddings", "href": "/curriculum/inside-a-transformer/sections/01-tokens.html" },
+  "prerequisites": [
+    { "label": "01. Rotations", "href": "/curriculum/sections/01-rotations.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">inside a transformer &middot; intermediate</span>
+</nav>
+
+<h1>Inside a Transformer<span class="subtitle">Every moving part, draggable, in four short sections &mdash; read purely as frozen-coupling geometry ($dK/dt = 0$)</span></h1>
+
+<p class="lead">
+  Terms like <em>token</em>, <em>attention head</em>, <em>residual stream</em>, and <em>LayerNorm</em> turn out to name simple physical geometry. Using only <a href="{{ROOT}}/curriculum/sections/01-rotations.html">Primer 01</a> (arrows and dot products), these four sections let you drag, toggle, and hear every part&mdash;bridging straight to <a href="{{ROOT}}/lohecore/">Track 3: Transformer Anatomy &amp; LoheCore</a>.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="card-grid">
+  <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/01-tokens.html">
+    <div class="pillar-card-head">
+      <h3>01. Tokens &amp; Embeddings</h3>
+      <span class="layer-badge intuition">3 Canvases</span>
+    </div>
+    <p>Words as unit directions encoding co-occurrence geography; drag probes and watch context pull an ambiguous token.</p>
+  </a>
+
+  <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/02-attention.html">
+    <div class="pillar-card-head">
+      <h3>02. Attention Coupling</h3>
+      <span class="layer-badge interactive">3 Canvases + Audio</span>
+    </div>
+    <p>Softmax $Q \cdot K$ coupling you can hear, two specialized heads, and the causal mask.</p>
+  </a>
+
+  <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/03-residual-stream.html">
+    <div class="pillar-card-head">
+      <h3>03. Residual Stream</h3>
+      <span class="layer-badge formalism">3 Canvases</span>
+    </div>
+    <p>The shared field carrying a running sum $x^{(L)} = x^{(0)} + \sum_\ell \Delta x^{(\ell)}$, toggleable layer by layer.</p>
+  </a>
+
+  <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/04-sphere.html">
+    <div class="pillar-card-head">
+      <h3>04. LayerNorm &amp; Sphere</h3>
+      <span class="layer-badge evidence">Pre-LN Scope</span>
+    </div>
+    <p>Directional projection onto $S^{D-1}$, live $1/\sqrt{d}$ concentration of measure, and Pre-LN / Zero-NN boundaries.</p>
+  </a>
+</div>

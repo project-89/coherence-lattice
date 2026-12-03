@@ -1,0 +1,124 @@
+<!-- @meta
+{
+  "title": "Phase, Beats, and the Sound of Sync",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "The one idea under everything in this library, taught to your ears first",
+  "description": "Zero-prerequisites audible primer: what phase is, why detuned rhythms beat, and the sharp locking transition when coupling K exceeds detuning.",
+  "prev": { "label": "Mathematical Toolkit", "href": "/curriculum/" },
+  "next": { "label": "Sound Workshop", "href": "/curriculum/sound-workshop/" },
+  "prerequisites": [],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/curriculum/00-phase-and-sound.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">primer 00 &middot; beginner</span>
+</nav>
+
+<h1>Phase, Beats, and the Sound of Sync<span class="subtitle">The one idea under everything in this library, taught to your ears first</span></h1>
+
+<p class="lead">
+  Every track in this site studies repeating rhythms and what happens when they influence each other. A musical tone <em>is</em> a repeating cycle; two slightly detuned tones <em>beat</em>; and when two coupled rhythms pull strongly enough, the beating stops and they snap into one shared frequency.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    Each figure below has a sound button (off until clicked). Press it to hear phase, beats, and locking directly with your ears.
+  </p>
+</div>
+
+<h2>1. Phase: Where You Are in Your Cycle</h2>
+
+<p>
+  Picture a dot circling at a steady rate. Two numbers describe it: its <strong>frequency</strong> $f$ (cycles per second, or angular rate $\omega = 2\pi f$) and its <strong>phase</strong> $\theta(t)$ (where on the circle it sits right now). Plotting its projection $\cos\theta(t)$ against time traces a wave; circling hundreds of times per second turns that wave into an audible pitch.
+</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-wave">
+  <canvas id="canvas-wave" width="680" height="300"></canvas>
+  <div class="controls" id="wave-controls">
+    <div class="control">
+      <label for="wave-f-slider">Frequency (cycles/sec) <span class="val" id="wave-f-val">1.00</span></label>
+      <input type="range" id="wave-f-slider" min="0.4" max="3" step="0.05" value="1">
+    </div>
+  </div>
+  <figcaption>
+    The dot circles; its height through time traces a cosine wave. <em>Sound on: sped up into hearing range ($220\text{ Hz} \times f$). Higher frequency = higher pitch.</em>
+  </figcaption>
+</figure>
+
+<h2>2. Detuning: Two Rhythms That Almost Agree</h2>
+
+<p>
+  Give two uncoupled oscillators slightly different frequencies. Their phase gap $\Delta\theta = \theta_B - \theta_A$ grows steadily. When aligned, their waves add and swell; when opposite, they cancel and dip. That periodic swell-and-dip is <strong>beating</strong>, with envelope $|\cos(\Delta\theta/2)|$.
+</p>
+
+<figure class="interactive-panel" id="fig-beats">
+  <canvas id="canvas-beats" width="680" height="320"></canvas>
+  <div class="controls" id="beats-controls">
+    <div class="control">
+      <label for="beats-d-slider">Detune (beats per sec) <span class="val" id="beats-d-val">1.5</span></label>
+      <input type="range" id="beats-d-slider" min="0" max="4" step="0.1" value="1.5">
+    </div>
+  </div>
+  <figcaption>
+    Two uncoupled dots and their summed wave envelope. <em>Sound on: two pure tones ($220\text{ Hz}$ and $220 + \Delta f\text{ Hz}$) genuinely interfering in air.</em>
+  </figcaption>
+</figure>
+
+<h2>3. Coupling: When Rhythms Pull Into Lock</h2>
+
+<p>
+  Now connect the two oscillators with mutual coupling $K$. Below the threshold ($K &lt; |\omega_B - \omega_A|/2$), beats slow down and hang near alignment before slipping. Above the threshold, beating vanishes and both oscillators lock to one shared frequency.
+</p>
+
+<figure class="interactive-panel" id="fig-lock">
+  <canvas id="canvas-lock" width="680" height="320"></canvas>
+  <div class="controls" id="lock-controls">
+    <div class="control">
+      <label for="lock-k-slider"><span>$K$ (coupling)</span> <span class="val" id="lock-k-val">0.00</span></label>
+      <input type="range" id="lock-k-slider" min="0" max="3" step="0.02" value="0">
+    </div>
+  </div>
+  <figcaption>
+    Two oscillators detuned by $0.6\text{ cyc/s}$ ($\Delta\omega = 1.2\pi$). Slide $K$ past $K_c = \Delta\omega/2 \approx 1.88$ and hear the two pitches merge into one.
+    <span id="lock-readout" class="readout">slipping</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<div class="equation-block" id="eq-phase-sync">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ContinuumThermodynamicLimitTransfer.dyadicSparseKuramoto_continuumLaw"><code>dyadicSparseKuramoto_continuumLaw</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="theta">$\theta(t) = \omega t + \theta_0$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol op" data-symbol="env">$2\cos\!\left(\frac{\Delta\omega}{2}t\right)$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol param" data-symbol="lock">$\dot{\theta}_1 = \omega_1 + K\sin(\theta_2 - \theta_1)$</span>
+  </div>
+  <p class="eq-prompt">Click each colored term to inspect its physical role.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Free oscillation winds at constant speed $\omega$; uncoupled interference beats at half the difference frequency $\Delta\omega/2$; coupled phase pull locks the pair once $2K \ge |\omega_2 - \omega_1|$.
+  </div>
+</div>
+
+<p>
+  From here, explore standing patterns in <a href="{{ROOT}}/curriculum/sound-workshop/">the Sound Workshop</a> or jump straight to <a href="{{ROOT}}/foundations/sections/01-oscillators.html">Core Law &sect;01 (Oscillators on a Graph)</a>.
+</p>

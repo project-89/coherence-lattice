@@ -1,0 +1,117 @@
+<!-- @meta
+{
+  "title": "Interactive Demos & Live Physics Labs — Coherence Lattice",
+  "track": "demos",
+  "trackLabel": "Interactive Demos",
+  "subtitle": "Every hands-on WebGL exhibit, coupled-oscillator simulation, 3D geometry lab, and proof explorer in one browsable gallery",
+  "description": "Filterable directory of interactive 3D WebGL exhibits, Kuramoto/Lohe sphere labs, Procrustes alignment demos, R3D molecular electron-density viewers, Fold-KV radar, and the Lean 4 constellation explorer.",
+  "wide": true,
+  "prev": { "label": "Papers Hub", "href": "/papers/" },
+  "next": { "label": "Contribute & Frontiers", "href": "/contribute/" },
+  "layerTags": ["intuition", "interactive", "evidence"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ecosystem &middot; Interactive Demos Gallery</span>
+</nav>
+
+<h1>Interactive Demos &amp; Live Experiments<span class="subtitle">Touch the geometry directly — real physics integrators, zero pre-baked animations, every equation clickable</span></h1>
+
+<p class="lead">
+  Every demonstration below runs live physics or exact linear algebra directly in your browser using ingested ground-truth data from the repository. Use the filters to jump straight to a 3D WebGL exhibit, coupled-oscillator sandbox, molecular field lab, or formal proof explorer.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-label="Filter demos">
+  <div class="filter-chips" id="demo-filters" role="group" aria-label="Filter demos by category">
+    <button type="button" class="filter-chip active" data-cat="all">All Labs (12)</button>
+    <button type="button" class="filter-chip" data-cat="3d">3D &amp; WebGL</button>
+    <button type="button" class="filter-chip" data-cat="oscillators">Oscillators &amp; Waves</button>
+    <button type="button" class="filter-chip" data-cat="manifold">Manifold &amp; Chemistry</button>
+    <button type="button" class="filter-chip" data-cat="systems">Transformers &amp; Fold-KV</button>
+    <button type="button" class="filter-chip" data-cat="lean">Lean 4 &amp; Living Mind</button>
+  </div>
+</section>
+
+<section id="demos-grid" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:16px;">
+  <a class="pillar-card demo-card" data-cat="3d oscillators" href="{{ROOT}}/index.html">
+    <div class="pillar-card-head"><h3>3D Living Sphere (Kuramoto–Langevin)</h3><span class="status-pill proven">WebGL 3D</span></div>
+    <p>Orbit 144 coupled phase oscillators on S² across Chaos, Living Edge (K_BKT = 2/π), and Frozen Crystal with live Phase Circle S¹ and optional WebAudio chord.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/01-platonic-rotation.html">
+    <div class="pillar-card-head"><h3>3D Platonic Procrustes Snap</h3><span class="status-pill measured">99.3% Real Data</span></div>
+    <p>Orbit real Gemini-001 and OpenAI-3-large sentence clouds and watch a single closed-form orthogonal rotation Q* = UVᵀ lock them together.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">
+    <div class="pillar-card-head"><h3>3D Nematic Lohe Liquid Crystal</h3><span class="status-pill identity">InfoNCE ≡ Lohe</span></div>
+    <p>Explore dipolar collapse vs. nematic anti-collapse on S² alongside the Higham NCM correspondence (CKA 0.9991) and 5-LLM Pareto curve.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">
+    <div class="pillar-card-head"><h3>3D R3D Electron Density &amp; Debye Lab</h3><span class="status-pill measured">E(3) Invariant</span></div>
+    <p>Rotate 3D molecules and inspect orientation-invariant Waasmaier–Kirfel Debye X-ray spectra P_ρ(k), Lebedev surface ESP, and T1–T7 physics gates.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/sound-workshop/sections/03-why-the-pattern.html">
+    <div class="pillar-card-head"><h3>2D Chladni Wave PDE Plate</h3><span class="status-pill identity">96×96 PDE</span></div>
+    <p>Excite a real 2D damped wave plate ∂²u/∂t² = c²∇²u − γ∂u/∂t + f_drive and watch standing nodal geometry crystallize at resonant eigenmodes.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">
+    <div class="pillar-card-head"><h3>Fiedler Bottleneck &amp; Bridge Rescue</h3><span class="status-pill proven">Lanczos λ₂</span></div>
+    <p>Cut and heal weighted network edges while a live Lanczos solver tracks λ₂ and pinpoints the exact weakest bridge via v₂ sign flips.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/bkt-transition/sections/01-vortices.html">
+    <div class="pillar-card-head"><h3>2D XY Vortices &amp; BKT Wall</h3><span class="status-pill preliminary">K_BKT = 2/π</span></div>
+    <p>Trace winding integers around +1/−1 vortex-antivortex pairs and sweep temperature across the Berezinskii–Kosterlitz–Thouless unbinding transition.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="systems" href="{{ROOT}}/lohecore/01-transformer-anatomy.html">
+    <div class="pillar-card-head"><h3>Pre-LN Transformer Sphere Anatomy</h3><span class="status-pill proven">Lean 4 Identity</span></div>
+    <p>Inspect frozen-weight (dK/dt = 0) attention heads as tangential Lohe transport on S^{D-1} with real layerwise angular kicks Δθ_h and norm schedules.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="systems" href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">
+    <div class="pillar-card-head"><h3>RoPE UV/IR Fold-KV Radar</h3><span class="status-pill measured">4.74× Semantic IVF</span></div>
+    <p>Sweep block size B across the exact analytical UV/IR cutoff θ_m B ≥ π/2 to see why slow IR planes recover 16K–64K needles under 100% streaming compression.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="3d lean" href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">
+    <div class="pillar-card-head"><h3>Levi-Civita Holonomy Globe</h3><span class="status-pill identity">C1–C4 Geometry</span></div>
+    <p>Parallel-transport a tangent arrow around closed spherical loops and measure exact solid-angle holonomy defect Δθ = ∬ K dA.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="lean" href="{{ROOT}}/mind/sections/04-living-mind-arch.html">
+    <div class="pillar-card-head"><h3>Living Mind 18-Organ Flow</h3><span class="status-pill measured">d404–d411</span></div>
+    <p>Step through continuous dK/dt ≠ 0 organ dynamics, working-context latches (d410), non-Abelian 2T/Q32⁻ obstructions, and explicit d411 decay falsification.</p>
+  </a>
+
+  <a class="pillar-card demo-card" data-cat="lean" href="{{ROOT}}/lean/02-explorer.html">
+    <div class="pillar-card-head"><h3>Foundation Lean 4 Constellation</h3><span class="status-pill proven">{{LEAN_NODES}} Nodes</span></div>
+    <p>Pan, zoom, and search all {{LEAN_NODES}} kernel-checked declarations across {{LEAN_FILES}} files and {{LEAN_EDGES}} module import edges with interactive KaTeX theorem cards.</p>
+  </a>
+</section>
+
+<script type="module">
+const chipsEl = document.getElementById('demo-filters');
+const cards = [...document.querySelectorAll('.demo-card')];
+chipsEl?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-chip');
+  if (!btn) return;
+  chipsEl.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cat = btn.dataset.cat || 'all';
+  for (const c of cards) {
+    const cats = (c.dataset.cat || '').split(/\s+/);
+    c.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+  }
+});
+</script>

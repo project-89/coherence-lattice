@@ -1,0 +1,69 @@
+<!-- @meta {
+  "title": "08 · Why Diamond (z = 4, d = 3, Bipartite)",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "How five independent mathematical constraints single out the 3D diamond lattice uniquely among regular crystals",
+  "description": "Interactive 3D comparison of regular 2D/3D lattices showing why bipartite sp³ diamond uniquely supplies z = 4 and girth-6 loops.",
+  "prev": { "label": "Ch 07 · Phase Vortices", "href": "/physics/alpha/sections/07-vortices.html" },
+  "next": { "label": "Ch 09 · What Is an Electron", "href": "/physics/alpha/sections/09-electron.html" },
+  "prerequisites": [{"label":"Topology & Manifolds","href":"/curriculum/topology-manifolds/"},{"label":"Ch 07 · Phase Vortices","href":"/physics/alpha/sections/07-vortices.html"}],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/physics/diamond.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 08 &middot; Why Diamond ($z = 4$)</span>
+</nav>
+
+<h1>Why Diamond ($z = 4$, $d = 3$, Bipartite)<span class="subtitle">Five structural constraints converging uniquely on the tetrahedral $sp^3$ lattice</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  Among uniform regular graphs in $d = 2$ and $d = 3$, five mathematical filters converge on a single crystal geometry: $d = 3$ space, <dfn class="glossary-term" data-term="bipartite">bipartite</dfn> unfrustrated $A/B$ sublattices (zero odd loops), coordination number $z = 4$, and a chiral girth-6 cycle structure. Only the <dfn class="glossary-term" data-term="diamond-lattice">diamond lattice</dfn> satisfies all five simultaneously.
+  <span class="status-pill proven">PROVEN · Lean 4</span>
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.diamond_z_ge_four"><code>diamond_z_ge_four</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.diamond_tetrahedron_spans"><code>diamond_tetrahedron_spans</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.Simplex.equiangular_le_four_dim3"><code>equiangular_le_four_dim3</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung2.CoherenceSelection.coherent_spanning_corridor_forces_z4"><code>coherent_spanning_corridor_forces_z4</code></a>.
+</p>
+
+<h2>1. Interactive 3D Crystal Selector</h2>
+<figure class="interactive-panel">
+  <canvas id="c-lat3d" width="580" height="340" aria-label="Interactive 3D comparison of candidate lattices"></canvas>
+  <div class="controls">
+    <button type="button" class="filter-chip active" data-lat="diamond">Diamond (z=4, d=3)</button>
+    <button type="button" class="filter-chip" data-lat="square">Square (z=4, d=2)</button>
+    <button type="button" class="filter-chip" data-lat="honeycomb">Honeycomb (z=3, d=2)</button>
+    <button type="button" class="filter-chip" data-lat="sc">Simple Cubic (z=6)</button>
+    <button type="button" class="filter-chip" data-lat="bcc">BCC (z=8)</button>
+    <button type="button" class="filter-chip" data-lat="fcc">FCC (z=12)</button>
+  </div>
+  <figcaption>
+    Drag to orbit candidate crystal lattices in 3D.
+    <span class="readout" id="lat-note"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Inside Diamond: Sublattices, Tetrahedra &amp; $[111]$ Hexagons</h2>
+<figure class="interactive-panel">
+  <canvas id="c-dia-tour" width="560" height="320" aria-label="Diamond structural anatomy viewer"></canvas>
+  <div class="controls">
+    <button type="button" class="filter-chip active" data-tour="sublattice">A/B Sublattices</button>
+    <button type="button" class="filter-chip" data-tour="tet">Central Tetrahedron</button>
+    <button type="button" class="filter-chip" data-tour="111">Look Down [111]</button>
+  </div>
+  <figcaption>Diamond sublattices, $sp^3$ tetrahedron ($109.47^\circ$), and $[111]$ chair hexagons.</figcaption>
+</figure>
+
+<h2>3. 3D Topological Vortex Filament on Diamond</h2>
+<p>
+  In 3D, a topological $2\pi$ phase defect is no longer a point — it extends into a continuous vortex filament threading through the girth-6 chair hexagons of the diamond crystal:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-vline" width="540" height="290" aria-label="3D vortex line core on diamond lattice"></canvas>
+  <figcaption>3D vortex line core threading through diamond.</figcaption>
+</figure>

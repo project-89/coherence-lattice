@@ -1,0 +1,69 @@
+<!-- @meta
+{
+  "title": "Chladni Plates: Sand Finds the Silence",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Each drive frequency selects a standing-wave eigenmode; sand migrates off anti-nodes onto nodal curves",
+  "description": "Interactive ideal square Chladni plate showing standing modes, degenerate mode blends, sand settling onto nodal curves, and mode frequency audio.",
+  "prev": { "label": "01. The Harmonograph", "href": "/curriculum/sound-workshop/sections/01-harmonograph.html" },
+  "next": { "label": "03. Why the Pattern", "href": "/curriculum/sound-workshop/sections/03-why-the-pattern.html" },
+  "prerequisites": [
+    { "label": "01. Harmonograph", "href": "/curriculum/sound-workshop/sections/01-harmonograph.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/curriculum/sound-workshop/02-chladni.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/sound-workshop/">Workshop</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">02 / 04</span>
+</nav>
+
+<h1>Chladni Plates: Sand Finds the Silence<span class="subtitle">Bow a plate, sprinkle sand, and watch an invisible standing wave sign its name</span></h1>
+
+<p class="lead">
+  Confined waves on a plate reflect and interfere into discrete <strong>standing modes</strong>. Grains shaken off vibrating anti-nodes drift until they hit quiet <strong>nodal lines</strong> where amplitude vanishes. Step through pure modes and degenerate twin blends below.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-chladni">
+  <canvas id="canvas-chladni" width="680" height="440"></canvas>
+  <div class="controls" id="chladni-controls">
+    <button type="button" id="mode-prev">&larr; lower mode</button>
+    <button type="button" id="mode-next" class="primary">higher mode &rarr;</button>
+    <button type="button" id="sand-reset">Re-sprinkle sand</button>
+  </div>
+  <figcaption>
+    An ideal square membrane driven one mode at a time. <em>Sound on: pitch scales proportionally to the mode&rsquo;s eigenvalue frequency $\sqrt{n^2 + m^2}$.</em>
+    <span id="chladni-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-chladni">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=unm}{\htmlClass{eq-symbol state}{u_{nm}(x,y)}} &= \sin(n\pi x)\sin(m\pi y) \pm \sin(m\pi x)\sin(n\pi y), \\
+  \htmlData{symbol=fnm}{\htmlClass{eq-symbol struct}{f_{nm}}} &\htmlData{symbol=fnm}{\htmlClass{eq-symbol param}{\propto \sqrt{n^2 + m^2}}}
+  \end{aligned}
+  $$
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>
+
+<p>
+  These standing patterns bridge directly to <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">Core Law &sect;05 (Memory &amp; Basins)</a> and <a href="{{ROOT}}/curriculum/graphs-spectra/">Graphs &amp; Spectra</a>: a surface&rsquo;s modes are its eigenvectors, pitch is its eigenvalue, and nodal lines are sign-change boundaries.
+</p>

@@ -1,0 +1,266 @@
+<!-- @meta
+{
+  "title": "Transformer Anatomy: Sphere Shell, M1 Write Norm & RoPE U(1)",
+  "track": "lohecore",
+  "trackLabel": "Transformer & LoheCore",
+  "subtitle": "Reading a Frozen Transformer (dK/dt = 0) as a Coupled-Oscillator System on S^{D-1}",
+  "description": "Pre-LN residual sphere shell, M1 relative write norm (0.850-0.919 AUC) replacing the demoted tau = 0.96/sqrt(d) rule, RoPE U(1)^{d_h/2} gauge connection, Opus P0-1 index-35 exclusion, and the open XFER non-reciprocal boundary.",
+  "wide": false,
+  "prev": { "label": "Track 3 Overview", "href": "/lohecore/" },
+  "next": { "label": "Ch 02: Spectral Collapse & Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" },
+  "prerequisites": [
+    { "label": "Inside a Transformer", "href": "/curriculum/inside-a-transformer/" },
+    { "label": "Lohe Hypersphere", "href": "/curriculum/lohe-hypersphere/" },
+    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/lohecore/anatomy-lab.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/lohecore/">&larr; Track 3: LoheCore</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 01 &middot; transformer anatomy</span>
+</nav>
+
+<h1>Transformer Anatomy<span class="subtitle">Pre-LN Sphere Shell, M1 Relative Write Norm ($\|w\|/\|x\|$), RoPE $U(1)^{d_h/2}$, and the Open <code>XFER</code> Boundary</span></h1>
+
+<p class="lead">
+  A frozen transformer ($dK/dt = 0$) is a discrete-time <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LN hypersphere</dfn> system whose residual norm $\|x_l\|$ grows $10\times\text{–}100\times$ with depth, whose attention heads write tangential deflections $\Delta\theta \approx \|w_h\|/\|x_l\|$, and whose <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> frequencies supply a $U(1)^{d_h/2}$ gauge connection—while non-reciprocal attention ($Q \neq K$) leaves <code>XFER-OSCILLATOR-IDENTIFICATION</code> explicitly open.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch1-intuition">
+  <h2 id="ch1-intuition">1. Intuition &middot; A Static Coupling Topology ($dK/dt = 0$)</h2>
+  <div class="pedagogy-card">
+    <p>
+      Imagine a spiral staircase where every step adds a small sideways nudge $w_h$ onto an outward-pointing arrow $x_l$. Because the staircase gets wider at each floor—residual norm $\|x_l\|$ grows $10\times\text{–}100\times$ with depth—the exact same sideways nudge turns the compass needle less and less at higher floors. Before each attention block reads the compass, <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LayerNorm (RMSNorm)</dfn> slides the arrow back onto the unit sphere $\hat{x}_l = \text{Norm}(x_l)$.
+    </p>
+    <p>
+      In coherence physics, a frozen pretrained transformer is a static coupling topology ($dK/dt = 0$) sampling a pre-existing geometric manifold rather than a trained neural network running adaptation. Attention heads act as inter-position couplings that transport value vectors across sequence positions; MLP layers act as intra-position internal modes; and <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> spins a stack of 2D clock hands ($U(1)^{d_h/2}$) so relative distance becomes a gauge rotation.
+    </p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Architecture Component</th>
+          <th>Oscillator / Geometry Counterpart</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>RMSNorm / Pre-LN</code></td>
+          <td>Projection onto the unit hypersphere shell $\hat{x}_l = x_l / \|x_l\| \in S^{D-1}$</td>
+        </tr>
+        <tr>
+          <td><code>Residual stream x_l</code></td>
+          <td>Shared coupling medium with radial growth $\|x_l\| \sim 10\times\text{–}100\times$</td>
+        </tr>
+        <tr>
+          <td><code>Q, K, softmax(QK^T)</code></td>
+          <td>Listening direction, broadcast direction, and dynamic coupling weights $a_{ij}(x)$</td>
+        </tr>
+        <tr>
+          <td><code>RoPE (m = 0…d_h/2−1)</code></td>
+          <td>$U(1)^{d_h/2}$ gauge connection turning sequence offset into clock-hand angle</td>
+        </tr>
+        <tr>
+          <td><code>Frozen weights (dK/dt = 0)</code></td>
+          <td>Quenched coupling topology sampling a pre-existing geometric manifold</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="ch1-interactive">
+  <h2 id="ch1-interactive">2. Interactive &middot; Oscillators, Pre-LN Shell &amp; RoPE Clock Hands</h2>
+
+  <p class="no-indent">
+    First, watch and optionally hear 9 token oscillators interacting under softmax coupling weights recomputed live from their current phase agreements. Raising the inverse temperature $\beta$ sharpens the coupling topology so clusters lock tightly without collapsing into one global blob.
+  </p>
+
+  <figure class="interactive-panel" id="fig-osc-net">
+    <canvas id="canvas-oscnet" width="680" height="410" aria-label="Interactive 9-token coupled oscillator attention ring"></canvas>
+    <div class="controls" id="oscnet-controls">
+      <div class="control">
+        <label for="beta-slider"><span>Softmax sharpness $\beta$</span> <span class="val" id="beta-val">3.0</span></label>
+        <input id="beta-slider" type="range" min="0.0" max="8.0" step="0.1" value="3.0">
+      </div>
+      <button type="button" id="step-layer" class="primary">Apply Attention Layer</button>
+      <button type="button" id="reset-net">Reset Phases</button>
+    </div>
+    <figcaption>
+      Chord thickness shows live softmax coupling $a_{ij}$. Each press of <em>Apply Attention Layer</em> executes one tangential coupling update.
+      <span class="readout" id="oscnet-readout">layer = 0 · β = 3.0 · R = 0.000 · clusters = 1</span>
+    </figcaption>
+  </figure>
+
+  <p class="no-indent">
+    Below, inspect the exact same 9-token coupling matrix simultaneously as sequence attention arcs and as a circular oscillator ring.
+  </p>
+
+  <figure class="interactive-panel" id="fig-two-ways">
+    <canvas id="canvas-twoways" width="680" height="340" aria-label="Dual representation of attention arcs and oscillator ring"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="twoways-select"><span>Listener token $i$</span></label>
+        <select id="twoways-select">
+          <option value="0">0: "the"</option>
+          <option value="1">1: "cat"</option>
+          <option value="2" selected>2: "sat"</option>
+          <option value="3">3: "on"</option>
+          <option value="4">4: "the"</option>
+          <option value="5">5: "mat"</option>
+          <option value="6">6: "and"</option>
+          <option value="7">7: "then"</option>
+          <option value="8">8: "slept"</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>
+      Same 9 tokens, same weights—drawn above as sequence attention arcs and below as the oscillator ring. Click any token or switch the listener selector.
+      <span class="readout" id="twoways-readout">listener = "sat" (pos 2)</span>
+    </figcaption>
+  </figure>
+
+  <h3>Pre-LN Residual Radius &amp; <code>M1</code> Relative Write Norm</h3>
+  <p>
+    Adjust the Pre-LN residual norm $\|x_l\|$ and head write magnitude $\|w_h\|$ below to see why raw norm $\|w_h\|$ misses the sphere geometry while <dfn class="glossary-term" data-term="relative_write_norm">relative write norm</dfn> $\Delta\theta \approx \|w_h\|/\|x_l\|$ predicts ablation damage. Switch the right-hand panel to inspect real measured curves from frozen pretrained <code>Qwen3-8B</code> ($dK/dt = 0$).
+  </p>
+
+  <figure class="interactive-panel" id="fig-preln-shell">
+    <canvas id="canvas-preln-shell" width="720" height="350" aria-label="Pre-LN residual radius and M1 relative write norm explorer"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="preln-xnorm-slider"><span>Residual radius $\|x_l\|$</span> <span class="val" id="preln-xnorm-val">25</span></label>
+        <input id="preln-xnorm-slider" type="range" min="2" max="100" step="1" value="25">
+      </div>
+      <div class="control">
+        <label for="preln-wnorm-slider"><span>Head write norm $\|w_h\|$</span> <span class="val" id="preln-wnorm-val">8.0</span></label>
+        <input id="preln-wnorm-slider" type="range" min="1" max="30" step="0.5" value="8">
+      </div>
+      <div class="control">
+        <label for="preln-mode-select">Right-panel empirical view</label>
+        <select id="preln-mode-select">
+          <option value="sphere_geometry">M1 AUC vs. Demoted Radial Cosine</option>
+          <option value="qwen3_settling">Qwen3-8B Settling Δθ_l &amp; Logit-Lens (L0..34)</option>
+          <option value="qwen3_tangent">Qwen3-8B Measured ||x_l|| &amp; Tangential Share</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>
+      <strong>Left:</strong> Exact geodesic step $\Delta\theta = \arctan(\|w_\perp\|/(\|x_l\| + w_\parallel))$. <strong>Right:</strong> Real measurements from <code>lohecore_compression.json</code>.
+      <span class="readout" id="preln-readout">||x_l|| = 25.0 · ||w_h|| = 8.0 · exact Δθ = 0.233 rad</span>
+    </figcaption>
+  </figure>
+
+  <h3>RoPE $U(1)^{d_h/2}$ Clock-Hand Gauge Connection</h3>
+  <p>
+    RoPE rotates each 2D head pair $m$ by $n \theta_m$. Slide the relative offset $\Delta = n - m$ and plane index $m$ to observe exact $U(1)$ gauge invariance: $q_m \cdot k_n = q \cdot R(\Delta \theta_m) k$.
+  </p>
+
+  <figure class="interactive-panel" id="fig-rope-clock">
+    <canvas id="canvas-rope-clock" width="720" height="290" aria-label="RoPE U(1) clock-hand gauge rotation explorer"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="rope-delta-slider"><span>Relative offset $\Delta = n - m$</span> <span class="val" id="rope-delta-val">12</span></label>
+        <input id="rope-delta-slider" type="range" min="0" max="128" step="1" value="12">
+      </div>
+      <div class="control">
+        <label for="rope-plane-slider"><span>Frequency plane index $m$</span> <span class="val" id="rope-plane-val">20</span></label>
+        <input id="rope-plane-slider" type="range" min="0" max="63" step="1" value="20">
+      </div>
+    </div>
+    <figcaption>
+      Fast UV planes ($m \approx 0$) spin rapidly with $\Delta$; slow IR planes ($m \to 63$) barely turn over long distances.
+      <span class="readout" id="rope-readout">plane m = 20 · Δ = 12 · exact gauge invariance</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch1-formalism">
+  <h2 id="ch1-formalism">3. Formalism &middot; Geodesic Step &amp; Directed Lohe Field</h2>
+  <p class="no-indent">
+    Projecting a head's write vector onto the tangent space $T_{\hat{x}_i} S^{D-1}$ gives the machine-checked identity <code>Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField</code> (while the empirical <code>M1</code> deflection rule $\Delta\theta_h \approx \|w_h\|/\|x_l\|$ and non-reciprocal <code>XFER</code> transfer remain distinct epistemic tiers). Click any colored symbol below to inspect its definition:
+  </p>
+
+  <div class="equation-block" id="eq-anatomy-writeback">
+    <div class="eq-status-row">
+      <span class="status-pill preliminary">M1: Empirical</span>
+      <span class="status-pill proven">Tangential Identity: PROVEN (Lean 4)</span>
+      <span class="status-pill falsified">XFER (Q &ne; K): Open (0 Lean Nodes)</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      $$
+        \begin{aligned}
+  \htmlData{symbol=dtheta}{\htmlClass{eq-symbol state}{\Delta\theta_h}} &= \arctan\!\left(\frac{\htmlData{symbol=wperp}{\htmlClass{eq-symbol struct}{\|w_\perp\|}}}{\htmlData{symbol=xnorm}{\htmlClass{eq-symbol param}{\|x_l\|}} + w_\parallel}\right) \approx \frac{\|w_h\|}{\htmlData{symbol=xnorm}{\htmlClass{eq-symbol param}{\|x_l\|}}}, \\
+  \htmlData{symbol=PTx}{\htmlClass{eq-symbol op}{\Pi_{x_i}}}\!\left(\sum_j \htmlData{symbol=aij}{\htmlClass{eq-symbol op}{a_{ij}(x)}}\, O V x_j\right) &= \text{generalizedDirectedLoheField}
+  \end{aligned}
+        $$
+    </div>
+    <p class="eq-prompt">Click or press Enter on any colored symbol to inspect its geometric role.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">In words</span>
+      Because Pre-LN residual norm $\|x_l\|$ grows $10\times\text{–}100\times$ with depth, the empirical angular deflection $\Delta\theta_h \approx \|w_h\|/\|x_l\|$ (<code>M1</code>) measures how far a head rotates the state on $S^{D-1}$, while Lean 4 proves the tangential write identity and normalized residual retraction step (leaving non-reciprocal $Q \neq K$ <code>XFER</code> open with $0$ Lean nodes).
+    </div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"><code>tangentialAttention_eq_generalizedDirectedLoheField</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.normalizedResidualUpdate_eq_retractionEuler"><code>normalizedResidualUpdate_eq_retractionEuler</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField"><code>tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField</code></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ch1-evidence">
+  <h2 id="ch1-evidence">4. Verified Ledger &amp; Honest Boundaries</h2>
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Finding / Claim</th>
+          <th>Tier</th>
+          <th>Measured / Audited Result</th>
+          <th>Scope &amp; Honest Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M1 Relative Write Norm ($\Delta\theta \approx \|w\|/\|x\|$)</strong></td>
+          <td><span class="status-pill preliminary">PRELIMINARY</span></td>
+          <td>GPT-2 AUC $0.850\text{–}0.853$; SmolLM2-135M AUC $0.900$ (top-10%, $0.919$ top-1%); Qwen3-8B AUC $0.755\text{–}0.757$</td>
+          <td>Tangential share $>96\%$ across depth; mean-ablation &amp; CIs reported in <code>gate2_anatomy_summary</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Demoted Radial Cosine ($\tau = 0.96/\sqrt{d}$)</strong></td>
+          <td><span class="status-pill falsified">DEMOTED / RETIRED</span></td>
+          <td>Signed radial cosine AUC $0.496$ on Qwen3-8B (chance)</td>
+          <td>Unconditional BKT claim for $\tau = 0.96/\sqrt{d}$ explicitly retired in <code>dead_or_bounded_paths</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Opus P0-1 Attractor Settling (L0..L34)</strong></td>
+          <td><span class="status-pill measured">MEASURED (Opus P0-1)</span></td>
+          <td>$\Delta\theta_l$ drops $1.238 \to 0.260$ rad while logit-lens top-1 climbs $0.000 \to 0.684$ at L34</td>
+          <td>Index 35 explicitly excluded because raw <code>hidden_states[-1]</code> includes a double-RMSNorm artifact.</td>
+        </tr>
+        <tr>
+          <td><strong>OV Asymmetry (<code>S_l / A_l</code>) Depth Trend</strong></td>
+          <td><span class="status-pill falsified">DEMOTED (diag $\gamma$)</span></td>
+          <td>Raw Spearman $r = -0.377$ ($p = 0.023$) &rarr; post-<code>diag(γ)</code> $r = -0.208$ ($p = 0.224$)</td>
+          <td>Non-significant once layer-norm scale $\text{diag}(\gamma)$ is folded into $W_O$.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Open Boundary · XFER-OSCILLATOR-IDENTIFICATION</span>
+    While the tangential attention write equals <code>generalizedDirectedLoheField</code> algebraically, real transformer attention is <strong>non-reciprocal ($Q \neq K$, $a_{ij} \neq a_{ji}$)</strong>, causally masked, and state-dependent. Consequently, symmetric Kuramoto and equilibrium entropy-production theorems <strong>do not transfer automatically</strong>—<code>XFER-OSCILLATOR-IDENTIFICATION</code> remains explicitly <strong>open</strong> with <code>0 Lean nodes</code>.
+  </div>
+</section>

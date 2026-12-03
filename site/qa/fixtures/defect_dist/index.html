@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Defect Control Fixture</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    .overflow-box { width: 650px; background: #eee; padding: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Defect Control Page</h1>
+    <p>Training was its life. Inference is its afterlife.</p>
+    <p>Observed constant R0 = 0.2975.</p>
+    <p>Derived with zero free parameters.</p>
+    <p>Raw display TeX: $$x^2 + y^2 = 1$$</p>
+    <p><a href="/missing-broken-route.html">Broken Link</a></p>
+    <div class="prereq-chips"><a href="/missing-prereq.html">Broken Prereq</a></div>
+
+    <div class="overflow-box">Wide box causing 390px mobile horizontal overflow</div>
+
+    <div class="interactive-panel" id="broken-lab">
+      <input type="range" min="0" max="10" value="5">
+      <canvas id="blank-canvas" width="200" height="80"></canvas>
+      <div class="readout" id="static-readout">Static value = -0.01</div>
+    </div>
+
+    <figure class="interactive-panel" id="dead-btn-panel">
+      <button type="button" id="dead-btn">Dead Button</button>
+      <div class="aside" id="dead-btn-card">Static card text</div>
+    </figure>
+  </main>
+  <script src="/bad_claim.js"></script>
+</body>
+</html>

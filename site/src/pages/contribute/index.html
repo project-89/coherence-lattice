@@ -1,0 +1,170 @@
+<!-- @meta
+{
+  "title": "Contribute & Open-Problems Frontier — Coherence Lattice",
+  "track": "contribute",
+  "trackLabel": "Contribute",
+  "subtitle": "Where mathematicians, physicists, systems engineers, neuroscientists, and agents can jump in — with concrete falsifiable problems",
+  "description": "Contributor map and live Open Problems board synced from Foundation/OPEN_PROBLEMS.md across Lean 4 formalization, Living Mind organisms, Zero-NN manifolds, compression runtimes, EEG protocols, and interactive web exhibits.",
+  "wide": true,
+  "prev": { "label": "Interactive Demos", "href": "/demos/" },
+  "next": { "label": "Foundation Lean 4", "href": "/lean/" },
+  "layerTags": ["intuition", "evidence", "boundary"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ecosystem &middot; Contribute &amp; Open Frontiers</span>
+</nav>
+
+<h1>Contribute &amp; Open-Problems Frontier<span class="subtitle">Pick up a concrete falsifiable problem, verify a proof, run a replication, or add an interactive exhibit</span></h1>
+
+<p class="lead">
+  This ecosystem is structured so outside scientists, Lean 4 formalizers, systems engineers, and autonomous agents can pick up concrete, falsifiable work without guessing what is settled and what is broken. <strong>Negative results, null findings, and clean refutations are merged on the exact same standard as positive results.</strong>
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="contrib-tracks-heading">
+  <h2 id="contrib-tracks-heading">1. Who Can Contribute Where &amp; How</h2>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));">
+    <div class="pillar-card">
+      <div class="pillar-card-head">
+        <h3>Lean 4 Formalizers &amp; Mathematicians</h3>
+        <span class="status-pill proven">Foundation</span>
+      </div>
+      <p>Connect remaining mathematical islands into <code>MotherSpine</code>, prove finite-step numerical refinement bridges, or formalize new dynamical laws under <code>AXIOM_ALLOWLIST.txt</code> with <code>0 sorry</code>.</p>
+      <p style="font-size:0.84em;margin-bottom:0;"><code>make init-theory</code> &middot; <a href="{{ROOT}}/lean/02-explorer.html">Inspect {{LEAN_NODES}} Lean nodes &rarr;</a></p>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-card-head">
+        <h3>Dynamical-Systems &amp; Living Mind Researchers</h3>
+        <span class="status-pill measured">Foundation</span>
+      </div>
+      <p>Tackle compositional generalization (<code>G2</code>), delayed reward traces (<code>L0–L4</code>), multi-hop autonomous unfolding, and bit-verified Rust/GPU organism kernels.</p>
+      <p style="font-size:0.84em;margin-bottom:0;">Start with <code>lm_core/organism/RESULTS.md</code> &amp; <code>LEDGER.md</code></p>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-card-head">
+        <h3>Spectral Geometers &amp; Computational Chemists</h3>
+        <span class="status-pill proven">platonic-manifolds</span>
+      </div>
+      <p>Extend <code>zero_nn</code> to new physical domains (biology, audio, vision, 3D chirality &amp; pH ensembles), test Burg resolvent / Diffusion Nyström scaling, or audit papers 00–04.</p>
+      <p style="font-size:0.84em;margin-bottom:0;"><code>make init-platonic &amp;&amp; pytest</code> &middot; <a href="{{ROOT}}/papers/">Read Papers 00–04 &rarr;</a></p>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-card-head">
+        <h3>LLM Inference, Rust, Metal &amp; CUDA Engineers</h3>
+        <span class="status-pill measured">compression / fold</span>
+      </div>
+      <p>Port certified <code>M8</code> post-quant IR radar, Semantic IVF, and <code>64K</code> content-frame re-basing into <code>llama.cpp-fold</code>, or benchmark <code>clr_runtime_rs</code> across Apple Silicon &amp; CUDA.</p>
+      <p style="font-size:0.84em;margin-bottom:0;"><code>make init-compression</code> &middot; <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Inspect M7+M8 Specs &rarr;</a></p>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-card-head">
+        <h3>Neuroscience &amp; EEG Experimentalists</h3>
+        <span class="status-pill hypothesis">GoC</span>
+      </div>
+      <p>Run the highest-priority missing experiment in the consciousness track: the preregistered <strong>human awake vs. anesthetized EEG positive control</strong> on criteria <code>C1–C4</code>.</p>
+      <p style="font-size:0.84em;margin-bottom:0;">Start with <code>geometry-of-consciousness/protocols/</code> &middot; <a href="{{ROOT}}/papers/geometry-of-consciousness/">Read Preprint &rarr;</a></p>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-card-head">
+        <h3>Interactive Pedagogy &amp; WebGL Builders</h3>
+        <span class="status-pill identity">coherence-lattice/site</span>
+      </div>
+      <p>Add new interactive equation primers, WebGL / Canvas physics sandboxes in <code>site/src/pages/demos/</code>, or paper manifests in <code>site/content/papers/</code> — verified automatically by headless Chrome QA.</p>
+      <p style="font-size:0.84em;margin-bottom:0;"><code>make site-dev &amp;&amp; make site-test</code> &middot; <a href="{{ROOT}}/demos/">Browse Demos &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="open-problems-heading" style="margin-top:2.4em;">
+  <h2 id="open-problems-heading">2. Live Open Problems Board (Synced from <code>foundation/OPEN_PROBLEMS.md</code>)</h2>
+  <div class="search-bar">
+    <label for="op-search" class="sr-only" style="position:absolute;left:-9999px;">Filter open problems</label>
+    <input id="op-search" class="search-input" type="search" placeholder="Search open problems (e.g., SU(2), Rust, delayed reward, diamond, EEG)..." autocomplete="off">
+    <span class="readout" id="op-count">Loading open problems…</span>
+  </div>
+  <div class="filter-chips" id="op-filters" role="group" aria-label="Filter open problems by discipline">
+    <button type="button" class="filter-chip active" data-disc="all">All Disciplines</button>
+    <button type="button" class="filter-chip" data-disc="Dynamical Systems & Living Mind">Dynamical Systems &amp; Living Mind</button>
+    <button type="button" class="filter-chip" data-disc="Lean 4 & Formal Math">Lean 4 &amp; Formal Math</button>
+    <button type="button" class="filter-chip" data-disc="Systems, Rust & GPU">Systems, Rust &amp; GPU</button>
+    <button type="button" class="filter-chip" data-disc="Physics & Consciousness">Physics &amp; Consciousness</button>
+  </div>
+  <div id="op-list" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-top:14px;" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="how-to-extend-site" style="margin-top:2.4em;">
+  <h2 id="how-to-extend-site">3. Adding a Paper, Demo, or Lean Wave to This Portal</h2>
+  <div class="pedagogy-card">
+    <ol style="margin:0;">
+      <li><strong>Update a submodule pin (e.g. new Lean 4 wave):</strong> run <code>make site-sync &amp;&amp; make site-build &amp;&amp; make site-test</code>. All node counts, module graphs, and registry tables update automatically from <code>foundation/generated/registry.yaml</code>.</li>
+      <li><strong>Publish a new paper page:</strong> add one manifest file under <code>site/content/papers/NN-your-slug.json</code> with color-coded core equation, metrics, Lean theorem IDs, reproducer command, and BibTeX.</li>
+      <li><strong>Standards before merge:</strong> every empirical claim declares its evidence tier and preregistration/audit status, every display equation includes color-coded clickable symbols with pronunciations, and all CI tests (<code>npm test</code> + Tier 1/4 QA) must pass with zero leaks.</li>
+    </ol>
+  </div>
+</section>
+
+<script type="module">
+const ROOT = window.__COH_ROOT__ || '..';
+const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const fmtMd = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+
+const res = await fetch(`${ROOT}/data/ecosystem_sync.json`);
+const eco = await res.json();
+const items = eco.open_problems || [];
+
+const listEl = document.getElementById('op-list');
+const countEl = document.getElementById('op-count');
+const searchEl = document.getElementById('op-search');
+const chipsEl = document.getElementById('op-filters');
+let activeDisc = 'all';
+let query = '';
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const filtered = items.filter((it) => {
+    const okD = activeDisc === 'all' || it.discipline === activeDisc;
+    if (!okD) return false;
+    if (!q) return true;
+    return `${it.title} ${it.section} ${it.discipline} ${it.body}`.toLowerCase().includes(q);
+  });
+  if (countEl) countEl.textContent = `${filtered.length} / ${items.length} open problems`;
+  if (listEl) {
+    listEl.innerHTML = filtered
+      .map(
+        (it) => `
+      <article class="pillar-card">
+        <div class="pillar-card-head" style="margin-bottom:6px;">
+          <span class="status-pill preliminary">${esc(it.discipline)}</span>
+          <span class="card-meta">${esc(it.section.slice(0, 32))}</span>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:1.05em;">${esc(it.title)}</h3>
+        <p style="font-size:0.88em;color:var(--text-soft);margin:0;">${fmtMd(it.body.slice(0, 360))}${it.body.length > 360 ? '…' : ''}</p>
+      </article>`
+      )
+      .join('');
+  }
+}
+
+searchEl?.addEventListener('input', (e) => { query = e.target.value; render(); });
+chipsEl?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-chip');
+  if (!btn) return;
+  chipsEl.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeDisc = btn.dataset.disc || 'all';
+  render();
+});
+
+render();
+</script>

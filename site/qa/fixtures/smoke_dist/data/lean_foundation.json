@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "branch": "feat/manifold-unification-e7-theorems",
+    "sha": "5bb63c875smoke",
+    "node_count": 2092,
+    "proven": 2091,
+    "assumed": 1,
+    "sorry": 0,
+    "file_count": 427,
+    "edge_count": 927,
+    "frontier_overlay_count": 57
+  },
+  "modules": [
+    { "id": "Foundation.Rung0_Substrate.AnswerBalance", "rung": 0, "count": 42 },
+    { "id": "Foundation.Rung1", "rung": 1, "count": 120 },
+    { "id": "Foundation.Rung0_Substrate.ZeroNNFrontierTheorems", "rung": 0, "count": 18 }
+  ],
+  "edges": [
+    { "from": "Foundation.Rung0_Substrate.AnswerBalance", "to": "Foundation.Rung1" },
+    { "from": "Foundation.Rung1", "to": "Foundation.Rung0_Substrate.ZeroNNFrontierTheorems" }
+  ],
+  "keystone_ids": [
+    "Foundation.Rung1.K_BKT",
+    "Foundation.Rung0.AnswerBalance.dirCut_spares_orthogonal",
+    "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"
+  ],
+  "organs": [
+    { "id": "WORLD", "state": "frontier-explicit-boundary", "claim_id": "LM-WORLD-ACTION-LOOP", "depends_on": [] }
+  ],
+  "claims": [
+    { "id": "FND-SCALE-SUBSTRATE-INVARIANCE", "lane": "foundation", "status": "frontier", "priority": "P0", "lean_decls": [] }
+  ],
+  "nodes": [
+    {
+      "decl": "Foundation.Rung1.K_BKT",
+      "rung": 1,
+      "kind": "assumed",
+      "root": "physics",
+      "axiom_basis": ["propext", "Classical.choice"],
+      "sorry": false,
+      "title": "Critical BKT coupling postulate",
+      "module": "Foundation.Rung1"
+    },
+    {
+      "decl": "Foundation.Rung0.AnswerBalance.dirCut_spares_orthogonal",
+      "rung": 0,
+      "kind": "proven",
+      "root": "mathematics",
+      "axiom_basis": ["propext", "Classical.choice", "Quot.sound"],
+      "sorry": false,
+      "title": "Directional cut spares orthogonal modes",
+      "module": "Foundation.Rung0_Substrate.AnswerBalance"
+    },
+    {
+      "decl": "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic",
+      "rung": 0,
+      "kind": "proven",
+      "root": "mathematics",
+      "axiom_basis": ["propext", "Classical.choice", "Quot.sound"],
+      "sorry": false,
+      "title": "Second-order InfoNCE equals mean plus nematic Lohe",
+      "module": "Foundation.Rung0_Substrate.ZeroNNFrontierTheorems"
+    },
+    {
+      "decl": "Foundation.Frontier.e7_causal_prefix_bound",
+      "rung": 2,
+      "kind": "proven",
+      "root": "mathematics",
+      "axiom_basis": ["propext", "Classical.choice"],
+      "sorry": false,
+      "title": "Causal prefix stability bound",
+      "module": "Foundation.Rung0_Substrate.ZeroNNFrontierTheorems",
+      "frontier_only": true
+    }
+  ]
+}

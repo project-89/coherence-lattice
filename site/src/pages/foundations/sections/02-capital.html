@@ -1,0 +1,144 @@
+<!-- @meta
+{
+  "title": "Coherence Capital",
+  "track": "foundations",
+  "trackLabel": "Track 1 · Core Law",
+  "subtitle": "C = I_φ · ρ — why structured synchrony peaks between chaos and unison",
+  "description": "Coherence capital C = I_φ · ρ combines phase alignment with circular diversity so neither thermal static nor rigid unison wins.",
+  "prev": { "label": "§01 Oscillators on a Graph", "href": "/foundations/sections/01-oscillators.html" },
+  "next": { "label": "§03 The Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" },
+  "prerequisites": [
+    { "label": "§01 Oscillators", "href": "/foundations/sections/01-oscillators.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/foundations/02-capital.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/foundations/">Core Law</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 02 / 05</span>
+</nav>
+
+<h1>Coherence Capital<span class="subtitle">What a system maximizes when it cares about both alignment and structure</span></h1>
+
+<p class="lead">
+  Synchrony alone is not enough. Push coupling $K$ high enough and a grid flashes in rigid unison ($I_\phi \approx 1$), yet rigid unison is the emptiest possible agreement. A brain whose neurons all fired identically would be having a seizure, not a thought.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    What every complex system holds in balance is <em>coordinated diversity</em>. A Bach fugue locks independent voices into harmonic ratios without collapsing them into one note. A living cell coordinates thousands of reactions without flattening them into one molecule.
+  </p>
+</div>
+
+<h2>Two Things Needed at Once</h2>
+
+<p>
+  The network must be <strong>aligned enough</strong> to act coherently, measured by $I_\phi \in [0, 1]$ from Section 01. It must also be <strong>differentiated enough</strong> to hold distinct phase structure simultaneously, measured by <dfn class="glossary-term" data-term="coherence_capital">structural richness</dfn> $\rho$:
+</p>
+
+<div class="math-block" id="eq-rho-proxy">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Normalized Proxy (0 Lean Nodes for &rho;)</span>
+    <span class="status-pill proven">Product Structure: PROVEN (Lean 4)</span>
+  </div>
+  $$
+  \htmlData{symbol=rho}{\htmlClass{eq-symbol struct}{\rho}} \;=\; 1 - \htmlData{symbol=mean_res}{\htmlClass{eq-symbol op}{\left|\frac{1}{N}\sum_{j=1}^N e^{i\theta_j}\right|}} \in [0, 1]
+  $$
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.capital_both_required"><code>Foundation.Rung0.capital_both_required</code></a>
+    <span class="prov-note">(0 Lean nodes for circular-diversity $\rho$ proxy itself)</span>
+  </div>
+</div>
+
+<p>
+  When every oscillator points in the exact same direction, the mean resultant $|\langle e^{i\theta}\rangle| = 1$ so $\rho = 0$ (zero diversity). When phases spread into distinct locked domains around the circle, $\rho$ remains positive while local neighbor alignment $I_\phi$ stays high.
+</p>
+
+<div class="aside">
+  <span class="label">Full Structural Richness &amp; Simplified Proxy</span>
+  In the full canonical formulation, structural richness combines active bond density, mean coupling, spectral bandwidth, and nested phase-lock depth:
+  $\rho_{\text{full}} = N_{\text{active}} \bar{K} B_{\text{fb}} (1 + \beta_{\text{npd}} \text{NPD})$.
+  Here we track its normalized circular-diversity factor $\rho = 1 - |\langle e^{i\theta}\rangle|$, matching <code>coherenceMetrics()</code> across the site and isolating the essential trade-off: chaos kills $I_\phi$, while trivial unison kills $\rho$.
+</div>
+
+<h2>Their Product</h2>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<p>
+  Neither factor alone captures structured synchrony. Multiply them together and you obtain <dfn class="glossary-term" data-term="coherence_capital">coherence capital</dfn>:
+</p>
+
+<div class="equation-block" id="eq-capital">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.capitalStorage_requires_freeEnergy"><code>capitalStorage_requires_freeEnergy</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="C">$C$</span>
+    &nbsp;=&nbsp;
+    <span class="eq-symbol state" data-symbol="Iphase">$I_\phi$</span>
+    &nbsp;&middot;&nbsp;
+    <span class="eq-symbol struct" data-symbol="rho">$\rho$</span>
+  </div>
+  <p class="eq-prompt">Click each colored symbol to inspect its meaning and origin.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Coherence capital $C$ is the product of local alignment $I_\phi$ and global phase diversity $\rho$. Both live in $[0, 1]$. If either collapses toward zero&mdash;chaos on the left or rigid unison on the right&mdash;the product $C$ collapses too. Only structured synchrony in the critical band lifts $C$ into its interior peak.
+  </div>
+</div>
+
+<h2>Three Regimes</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<p>
+  Three $10 \times 10$ lattices running the exact same Kuramoto equation and natural frequencies, differing only in coupling $K$.
+</p>
+
+<figure class="interactive-panel" id="fig-three-regimes">
+  <canvas id="canvas-three" width="680" height="380"></canvas>
+  <figcaption>
+    <strong>Left ($K=0.02$):</strong> chaos&mdash;$I_\phi \approx 0$, $\rho$ high, product $C \approx 0$.
+    <strong>Middle ($K=0.20$):</strong> coordinated complexity&mdash;coherent domains form at distinct phases so both $I_\phi$ and $\rho$ are substantial and $C$ peaks.
+    <strong>Right ($K=3.00$):</strong> trivial unison&mdash;$I_\phi \to 1$ while diversity collapses ($\rho \to 0$), pulling $C$ back down.
+  </figcaption>
+</figure>
+
+<h2>Climbing the Product</h2>
+
+<p>
+  Sweep coupling strength $K$ from $0$ to $4$ on a live $14 \times 14$ lattice and watch the trajectory walk across iso-contours of $C = I_\phi \cdot \rho$ in the $(I_\phi, \rho)$ plane.
+</p>
+
+<figure class="interactive-panel" id="fig-capital">
+  <canvas id="canvas-capital" width="680" height="440"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="cap-k-slider"><span>$K$ (coupling)</span> <span class="val" id="cap-k-val">0.50</span></label>
+      <input type="range" id="cap-k-slider" min="0" max="4" step="0.02" value="0.50">
+    </div>
+    <button type="button" id="cap-reset">Reset phases</button>
+    <button type="button" id="cap-new-freqs">New natural frequencies</button>
+  </div>
+  <figcaption>
+    Slide $K$ from $0$ to $4$. Watch the three bars and the state dot walking across contours of constant $C$ in the $(I_\phi, \rho)$ phase portrait. Notice that $C$ peaks in the interior, never at the rigid-unison boundary.
+    <span id="cap-readout" class="readout">I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
+  </figcaption>
+</figure>
+
+<h2>What If the Network Adjusted Its Own Couplings?</h2>
+
+<p>
+  Until now we have adjusted $K$ manually. Imagine instead that each bond $(i, j)$ evolved its own coupling $K_{ij}(t)$ using only local information, following the time derivative $dC/dt$ upward. That local geometric ascent rule is the <strong>Coherent Learning Rule</strong>, derived directly in Section 03.
+</p>

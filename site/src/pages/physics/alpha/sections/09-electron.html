@@ -1,0 +1,61 @@
+<!-- @meta {
+  "title": "09 · What Is an Electron?",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Chiral topological vortex rings vs propagating spin waves on the diamond coherence manifold",
+  "description": "Visualizing how closed 3D vortex filaments carry quantized charge, chirality, and bare coupling V = R0^4.",
+  "prev": { "label": "Ch 08 · Why Diamond", "href": "/physics/alpha/sections/08-diamond.html" },
+  "next": { "label": "Ch 10 · Dirac Fermions", "href": "/physics/alpha/sections/10-fermion.html" },
+  "prerequisites": [{"label":"Ch 08 · Why Diamond","href":"/physics/alpha/sections/08-diamond.html"},{"label":"Topology · Counting Loops","href":"/curriculum/topology-manifolds/sections/03-counting-loops.html"}],
+  "layerTags": ["intuition", "interactive"],
+  "scripts": ["/js/physics/electron.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 09 &middot; What Is an Electron</span>
+</nav>
+
+<h1>What Is an Electron on the Lattice?<span class="subtitle">Chiral topological vortex rings vs. propagating spin waves (exploratory physical picture)</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  On the <dfn class="glossary-term" data-term="diamond-lattice">diamond lattice</dfn>, smooth small-amplitude phase ripples propagate freely at zero mass like photons ($q = 0$). By contrast, a closed chiral <dfn class="glossary-term" data-term="vortex">vortex</dfn> ring wraps $\pm 2\pi$ around its core and couples the two sublattices $A$ and $B$ with bare vertex lock factor $V = R_0^4$
+  (<span class="status-pill proven">PROVEN · Lean 4</span> <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.inv_R0_pow4_skeleton"><code>inv_R0_pow4_skeleton</code></a>; interpreting vortex rings as physical electrons is an <span class="status-pill preliminary">Exploratory Physical Hypothesis</span>).
+</p>
+
+<h2>1. Three-Stage Assembly: Wave &rarr; Vortex Line &rarr; Electron Mode</h2>
+<figure class="interactive-panel">
+  <div id="assembly-svg"></div>
+  <figcaption>Conceptual progression from spin-wave modes ($q=0$) to chiral $4\pi$ spinor loops.</figcaption>
+</figure>
+
+<h2>2. 3D Chiral Vortex Ring on Diamond</h2>
+<figure class="interactive-panel">
+  <canvas id="c-el-hero" width="560" height="320" aria-label="Interactive 3D chiral vortex ring on diamond"></canvas>
+  <div class="controls">
+    <span>Axial chiral twist = <span id="t-el-twist">1.0</span></span>
+  </div>
+  <figcaption>Interactive 3D chiral vortex ring (drag canvas to rotate; drag twist value to vary helicity).</figcaption>
+</figure>
+
+<h2>3. Spin Wave (Photon) vs. Topological Core (Electron)</h2>
+<figure class="interactive-panel">
+  <canvas id="c-el-compare" width="580" height="230" aria-label="Wave dispersion Q=0 vs localized topological core Q=+1"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-el-comp">Pause</button>
+  </div>
+  <figcaption>Wave dispersion ($Q = 0$) vs. localized topological core ($Q = +1$).</figcaption>
+</figure>
+
+<h2>4. Helicity &amp; Chiral Handedness</h2>
+<figure class="interactive-panel">
+  <canvas id="c-chiral" width="540" height="220" aria-label="Helical phase winding chi = +/-1"></canvas>
+  <div class="controls">
+    <button type="button" class="filter-chip" id="btn-chiral-l">Left-Handed</button>
+    <button type="button" class="filter-chip active" id="btn-chiral-r">Right-Handed</button>
+  </div>
+  <figcaption>Helical phase winding ($\chi = \pm 1$).</figcaption>
+</figure>

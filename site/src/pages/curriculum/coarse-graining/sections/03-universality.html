@@ -1,0 +1,79 @@
+<!-- @meta
+{
+  "title": "Universality: Different Machines, One Physics",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Two distinct micro-rules collapse to statistical twins under coarse-graining — the foundation of substrate independence",
+  "description": "Run a thermal equilibrium Metropolis engine alongside a nonequilibrium majority-voting automaton, watch coarse-graining erase their microscopic fingerprints, and test recognition.",
+  "prev": { "label": "02 · Flows & Fixed Points", "href": "/curriculum/coarse-graining/sections/02-flows.html" },
+  "next": { "label": "Formal Proof & Lean 4", "href": "/curriculum/sections/formal-proof-lean.html" },
+  "prerequisites": [
+    { "label": "02 · Flows & Fixed Points", "href": "/curriculum/coarse-graining/sections/02-flows.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/curriculum/coarse-graining/03-universality.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/coarse-graining/">&larr; coarse-graining</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">coarse-graining 03 / 03 &middot; advanced</span>
+</nav>
+
+<h1>Universality: different machines, one physics<span class="subtitle">Microscopic rules wash out under coarse-graining; shared fixed points unite different substrates</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Section 02 showed that renormalization flows converge onto only a tiny handful of fixed points. Consequently, two systems constructed from completely different microscopic laws can flow to the exact same coarse-scale fixed point, becoming statistically indistinguishable once you step back. Physics calls this <dfn class="glossary-term" data-term="universality">universality</dfn>.</p>
+
+<h2>1. Two different micro-engines, one shared start</h2>
+
+<p>Hand the exact same initial domain sketch to a thermal equilibrium Ising Metropolis engine ($T=1.8$) and a nonequilibrium noisy majority-voting cellular automaton. At level 0 their magnifier boxes show obvious microscopic differences; press <strong>Squint both</strong> twice and watch their agreement gap $|a_A - a_B|$ vanish toward zero:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-twins">
+  <canvas id="canvas-twins" width="680" height="460"></canvas>
+  <div class="controls" id="tw-controls">
+    <button id="tw-run" class="primary">Run the engines</button>
+    <button id="tw-squint">Squint both</button>
+    <button id="tw-reset">New start</button>
+  </div>
+  <figcaption>Equilibrium thermal Metropolis (left) vs. nonequilibrium majority automaton (right). Microscopic fingerprints vanish under $\mathcal{R}_2$ blocking while large-scale domain physics converges ($|a_A - a_B| \le 0.02$). <span id="tw-readout" class="readout">level 0 &middot; |a_A &minus; a_B| = &mdash;</span></figcaption>
+</figure>
+
+<h2>2. Guess the engine</h2>
+
+<p>Test the claim directly: identify whether a mystery lattice came from the thermal engine or the voting automaton. Up close (level 0), microscopic textures give the engine away immediately; after two squints, classification drops toward random chance because coarse-graining erased the micro-rule:</p>
+
+<figure class="interactive-panel" id="fig-guess">
+  <canvas id="canvas-guess" width="680" height="360"></canvas>
+  <div class="controls" id="gs-controls">
+    <button id="gs-thermal" class="primary">Thermal engine</button>
+    <button id="gs-voting">Voting machine</button>
+    <button id="gs-next">New round</button>
+  </div>
+  <figcaption>Compare your accuracy at microscope scale vs. after two coarse-graining squints against the labeled texture references on the right. <span id="gs-readout" class="readout">microscope: 0/0 &middot; squinted: 0/0</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-universality">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill preliminary">Open / Unformalized</span>
+  </div>
+  $$
+  \htmlData{symbol=lim_n}{\htmlClass{eq-symbol op}{\lim_{n \to \infty}\mathcal{R}_b^n}}(\htmlData{symbol=Htherm}{\htmlClass{eq-symbol state}{H_{\text{thermal}}}}) = \htmlData{symbol=Hstar}{\htmlClass{eq-symbol struct}{\mathcal{H}^*}} = \htmlData{symbol=lim_n}{\htmlClass{eq-symbol op}{\lim_{n \to \infty}\mathcal{R}_b^n}}(\htmlData{symbol=Hvote}{\htmlClass{eq-symbol state}{H_{\text{voting}}}}) \implies \htmlData{symbol=diff_a}{\htmlClass{eq-symbol struct}{|a_A^{(n)} - a_B^{(n)}| \to 0}}
+  $$
+  <p class="math-note">Irrelevant microscopic operators decay under repeated coarse-graining $\mathcal{R}_b^n$, leaving macroscopic observables governed solely by symmetry, dimension, and the basin's shared fixed point.</p>
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — phenomenological RG universality hypothesis</span>
+  </div>
+</div>
+
+<div class="layer-badge evidence">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>From entry universality to cross-scale tests in Tracks 3&ndash;5</strong>
+  <p>Here both engines begin from the same mesoscale sketch so you see irrelevant operators wash out cleanly. For expert-grade RG flows in vacuum coupling derivations see <a href="{{ROOT}}/physics/alpha/sections/11-bkt-wall.html">Physics / &alpha; &sect;11</a>; for empirical IR/UV geometric invariance on frozen transformer manifolds see <a href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">Track 3 &sect;04</a>; and for the multi-scale ladder see <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html">Track 4 &sect;04</a>.</p>
+</div>
+

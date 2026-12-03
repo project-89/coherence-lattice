@@ -1,0 +1,203 @@
+<!-- @meta
+{
+  "title": "03 · Criteria C1–C4, CRT & GoC Honest Negatives",
+  "track": "mind",
+  "trackLabel": "Living Mind",
+  "subtitle": "Operationalized C1–C4 simulator, tangent vs. radial CRT dynamics, and full negative/retracted ledger",
+  "description": "Live operationalized C1-C4 and I(gamma) diagnostic simulator, CRT tangent vs radial correlation interactive, and live hydrated GoC honest negatives for GPT-2 v3, Pythia-410M Arm B, and Qwen2.5 Arm C.",
+  "wide": true,
+  "prev": { "label": "02 · Holonomy & Strange Loops", "href": "/mind/sections/02-holonomy-strange-loop.html" },
+  "next": { "label": "04 · Living Mind Organ Flow & Wave 4–6", "href": "/mind/sections/04-living-mind-arch.html" },
+  "prerequisites": [
+    { "label": "02 · Holonomy & Strange Loops", "href": "/mind/sections/02-holonomy-strange-loop.html" },
+    { "label": "SVD & Procrustes Primer", "href": "/curriculum/sections/svd-procrustes.html" }
+  ],
+  "layerTags": ["interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/mind/criteria.js"]
+}
+@endmeta -->
+
+<style>
+  details.math-expander {
+    margin: 1.4em 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    padding: 4px 16px;
+  }
+  :root:not([data-theme="light"]) details.math-expander {
+    background: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgba(148, 176, 232, 0.18);
+  }
+  details.math-expander > summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.math-expander > summary::-webkit-details-marker { display: none; }
+  details.math-expander > summary::after {
+    content: "Expand formal math +";
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+  details.math-expander[open] > summary::after {
+    content: "Hide formal math −";
+  }
+  details.math-expander[open] > summary {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+</style>
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/mind/">&larr; Track 4: Living Mind</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Section 03 &middot; Criteria C1&ndash;C4 &amp; Honest Negatives</span>
+</nav>
+
+<h1>The Four Criteria (C1&ndash;C4) &amp; Honest Negatives<span class="subtitle">Falsifiable geometric tests applied symmetrically to living oscillators, controls, and frozen topologies</span></h1>
+
+<p class="lead">
+  How do we separate genuine adaptive geometry from simple periodic loops or frozen echoes? Under the Geometry of Consciousness framework, any candidate system is tested against four operational criteria—and negative controls are built to catch false positives.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="c14-interactive">
+  <h2 id="c14-interactive">1. See &amp; Touch First: Live C1&ndash;C4 &amp; $\mathcal{I}(\gamma)$ Diagnostic</h2>
+  <div class="pedagogy-card">
+    <p class="no-indent" style="margin-bottom:0;">
+      <strong>The Intuition:</strong> Think of four filters: <strong>(C1)</strong> Does the trajectory form real multi-cycle loops instead of random noise? <strong>(C2)</strong> Does it wind around two independent cycles? <strong>(C3)</strong> Does parallel transport twist around those loops? <strong>(C4)</strong> Does oscillator coherence stay in the critical edge band rather than freezing or scattering? Switch regimes below to see why a sleep grid-cell module passes C1 and C2 yet fails C3 and C4.
+    </p>
+  </div>
+
+  <figure class="interactive-panel">
+    <canvas id="canvas-criteria-sim" width="680" height="310" aria-label="Live C1-C4 dynamical regime trajectory and criterion bars"></canvas>
+    <div class="controls" id="sys-row">
+      <button type="button" data-sys="critical_torus" class="primary">Critical Torus ($T^2$, Living)</button>
+      <button type="button" data-sys="sleep_grid">Sleep Grid Module</button>
+      <button type="button" data-sys="shuffled_control">Shuffled-Weight Control</button>
+      <button type="button" data-sys="limit_cycle">Driven Limit Cycle</button>
+    </div>
+    <div class="table-scroll">
+      <table class="evidence-table">
+        <thead>
+          <tr>
+            <th>Pass</th>
+            <th>Criterion</th>
+            <th>Live Computed Diagnostic</th>
+          </tr>
+        </thead>
+        <tbody id="crit-body"></tbody>
+      </table>
+    </div>
+    <div class="aside" style="margin:14px 0 0;padding:14px;">
+      <div style="font-weight:600;margin-bottom:8px;" id="verdict-answer"></div>
+      <div style="position:relative;height:14px;background:var(--bg);border:1px solid var(--panel-border);border-radius:7px;overflow:hidden;">
+        <div id="iota-fill" style="height:100%;background:linear-gradient(90deg, #38d9ff, #f0c060);width:0%;transition:width 0.3s;"></div>
+        <div id="iota-crit" style="position:absolute;top:0;bottom:0;width:2px;background:var(--text);"></div>
+      </div>
+      <div class="readout" id="iota-val" style="margin-top:8px;"></div>
+    </div>
+  </figure>
+</section>
+
+<section aria-labelledby="c14-crt">
+  <h2 id="c14-crt">2. Play &amp; Explore: Tangent vs. Radial Dynamics (CRT Hypothesis)</h2>
+  <p class="no-indent">
+    When EEG recordings and language-substrate trajectories are aligned via an orthogonal Canonical Resonance Transform (CRT, an unformalized operational hypothesis), the measured correspondence ($r_{\text{curv}} \approx 0.71$, $r_{\text{temp}} \approx 0.79$) resides in <strong>rotational tangent velocity</strong> rather than radial amplitude.
+  </p>
+
+  <figure class="interactive-panel" id="fig-bl">
+    <canvas id="canvas-bl" width="680" height="340" aria-label="CRT alignment showing tangent correlation rising while radial correlation stays near zero"></canvas>
+    <div class="controls" id="bl-controls">
+      <button type="button" id="bl-align" class="primary">Align (CRT)</button>
+      <button type="button" id="bl-reset">Reset</button>
+      <button type="button" id="bl-toggle">Compare: tangent</button>
+    </div>
+    <figcaption>
+      Lissajous illustration of why comparing radial norm hides alignment while tangent-space rotation reveals shared geometry.
+      <span class="readout" id="bl-readout">tangent correlation = —</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="c14-formal">
+  <h2 id="c14-formal">3. Formal Math &amp; Honest Hypothesis Scope</h2>
+  <details class="math-expander">
+    <summary>Operational Equations for C1&ndash;C4 &amp; CRT Alignment</summary>
+    <div class="math-block" id="eq-criteria-c1-c4">
+      <div class="eq-status-row">
+        <span class="status-pill preliminary">Operational Hypothesis · Unformalized in Lean</span>
+      </div>
+      $$
+  \begin{aligned}
+  \htmlData{symbol=C1_crit}{\htmlClass{eq-symbol struct}{\text{C1: } H_1(\mathcal{M}) \neq 0}}, \qquad &\htmlData{symbol=C2_crit}{\htmlClass{eq-symbol state}{\text{C2: } (w_1, w_2) \neq (0,0)}}, \\
+  \htmlData{symbol=C3_crit}{\htmlClass{eq-symbol op}{\text{C3: } \|\mathrm{Hol}(\gamma) - I\| > \delta_{\text{crit}}}}, \qquad &\htmlData{symbol=C4_crit}{\htmlClass{eq-symbol param}{\text{C4: } \mathrm{PAS} \in [0.60, 0.90]}}
+  \end{aligned}
+  $$
+      <div class="eq-provenance">
+        <span>Related Lean 4 curvature obstruction:</span>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.UnifiedManifold.curvedQuatTriangle_holonomy_obstruction"><code>curvedQuatTriangle_holonomy_obstruction</code></a>
+        <span class="prov-note">(C1–C4 scalar thresholds are operational heuristics; EEG awake-vs-anesthesia positive control pending)</span>
+      </div>
+    </div>
+  </details>
+
+  <div class="flag-callout">
+    <span class="flag-label">HYPOTHESIS / PRELIMINARY</span>
+    The $0.71$ curvature and $0.79$ temporal EEG&harr;text correlations are measured on reading data, but the preregistered tangent-decoder falsification run and human awake-vs-anesthesia positive control remain staged/pending rather than completed.
+  </div>
+</section>
+
+<section aria-labelledby="c14-ledger">
+  <h2 id="c14-ledger">4. GoC Honest Negative &amp; Retraction Ledger (<code>living_mind_alpha.json</code>)</h2>
+  <p class="no-indent">
+    Every preregistered run on frozen open-weights topologies ($dK/dt = 0$) is reported directly from <code>goc_honest</code>—including failures, unvalidated rulers, and struck runs:
+  </p>
+
+  <h3>GPT-2 Battery v3 (Static $dK/dt = 0$ Substrate)</h3>
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Check / Axis</th>
+          <th>Measured Value</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody id="goc-gpt2-tbody"></tbody>
+    </table>
+  </div>
+
+  <h3>Pythia-410M Arm B &amp; Qwen2.5 Arm C Slopes</h3>
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>7-Axis Own-Twin Test</th>
+          <th>Raw $p$</th>
+          <th>Holm-Adjusted $p$</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="goc-pythia-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Honest Bug &amp; Slope Disclosure</span>
+    <p style="margin:0 0 6px;" id="goc-c3pp-bug">Loading C3'' sentinel disclosure…</p>
+    <p style="margin:0;" id="goc-qwen-slopes">Loading Arm C Qwen2.5 slopes…</p>
+  </div>
+</section>

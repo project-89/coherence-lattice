@@ -1,0 +1,15 @@
+{
+  "name": "coherence-lattice-explorable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coherence Lattice — Unified Paradigm Explorable Explanation & Curriculum (No AI, No Neural Networks, All Physics/Math/Geometry)",
+  "scripts": {
+    "ingest": "node scripts/ingest_data.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node src/js/fiedler.test.mjs && node src/js/math.test.mjs"
+  },
+  "devDependencies": {
+    "katex": "^0.19.1"
+  }
+}

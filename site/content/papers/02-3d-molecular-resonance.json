@@ -1,0 +1,41 @@
+{
+  "order": 2,
+  "slug": "3d-molecular-resonance",
+  "number": "Paper 02",
+  "version": "v3.0.0",
+  "date": "2026-11",
+  "track": "Manifold & Chemistry",
+  "repo": "project-89/platonic-manifolds",
+  "repo_path": "platonic-manifolds/papers/02_3d_molecular_resonance/",
+  "status_class": "measured",
+  "status_label": "MEASURED · OPUS + FABLE AUDITED",
+  "title": "Do E(3)-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds?",
+  "subtitle": "Clean-room R3D v0–v3 Debye X-ray & Darboux molecular fields, 91 Lean 4 theorems, live 5-LLM steering, and honest PSD–localization limits",
+  "tldr": "Tests pure physical 3D electron-density and electrostatic fields (E7c + R3D v0–v3) against 2D molecular graphs across N = 1,011 FDA drugs and N = 597 ChEMBL single-protein bioisosteres, backed by 91 Lean 4 theorems (MolecularFieldGeometry + DarbouxEnsembleGeometry). Finds that standalone 3D still trails 2D graphs on broad splits while establishing two sharp discoveries: a PSD–localization trade-off for Darboux local frames and a +7.08 to +7.99 pp win for regularized Diffusion Nyström over rank-saturated Nematic Lohe.",
+  "metrics": [
+    { "label": "E7c 2D Pure-SMILES Steering", "value": "34.68% vs 2.03%", "note": "Live 5-LLM cross-modal alignment (zero chemistry weights)" },
+    { "label": "Lean 4 Companion Proofs", "value": "91 Theorems", "note": "MolecularFieldGeometry (50) + DarbouxEnsemble (41)" },
+    { "label": "Diffusion Nyström vs Lohe", "value": "+7.08 to +7.99 pp", "note": "V3-H7 p_holm7 ≤ 0.0007 (replicated on strict PSD)" },
+    { "label": "Honest Standalone 3D Audit", "value": "2/7 Holm PASS", "note": "Standalone 3D still trails 2D (-4.55/-11.19 pp)" }
+  ],
+  "core_equation_id": "eq-paper-r3d-molecular",
+  "core_equation_badge": "PHYSICS DEFINITION · T1–T8 + 91 LEAN THMS",
+  "core_equation_badge_class": "measured",
+  "core_equation_tex": "\\htmlData{symbol=Prho}{\\htmlClass{eq-symbol struct}{P_\\rho(k)}} = \\frac{\\sum_{i=1}^N \\htmlData{symbol=fik}{\\htmlClass{eq-symbol state}{f_i(k)^2}} + 2\\sum_{i \\lt j} \\htmlData{symbol=fik}{\\htmlClass{eq-symbol state}{f_i(k)f_j(k)}}\\,\\htmlData{symbol=sinc_op}{\\htmlClass{eq-symbol op}{\\operatorname{sinc}}}(\\htmlData{symbol=k_wave}{\\htmlClass{eq-symbol param}{k}}\\, \\htmlData{symbol=rij_dist}{\\htmlClass{eq-symbol struct}{r_{ij}}})}{\\left(\\sum_{i=1}^N f_i(0)\\right)^2}",
+  "key_findings": [
+    "Clean-room R3D v0–v3 replaces the quarantined Nov 2025 atlas with exact Waasmaier–Kirfel Debye X-ray spectra, pH 7.4 electrostatics, Lebedev surface ESP, and RI-JK B3LYP/def2-SVP DFT validation (36/36 converged).",
+    "PSD–Localization Trade-off (R3D v3): local Darboux max alignment beats inertial-only (+2.80 pp) and fixed-frame Haussler PSD sum (+10.32 pp) on single protein targets, while PSD summing hurts (-5.26 pp).",
+    "Regularized diag=0 Diffusion Nyström (D = 192) beats converged rank-saturated Nematic Lohe (PR = 28.8) by +7.08 to +7.99 pp (V3-H7, p_holm7 ≤ 0.0007).",
+    "Honest negatives disclosed verbatim: standalone 3D still trails 2D graphs on scaffold splits, V3-H2..H6 fail, and calibrated 5-LLM steering gain (+0.9954) is donor-specific rather than 3D-specific."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.ZeroNNFrontier.orthoProjector_grassmann_transfer_bound",
+    "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
+  ],
+  "interactive_exhibit": {
+    "label": "Open 3D Molecular Electron Density & R3D Lab →",
+    "href": "/manifold/05-molecular-electron-density-r3d.html"
+  },
+  "reproduce_cmd": "cd coherence-lattice/platonic-manifolds/papers/02_3d_molecular_resonance\ncat FINDINGS_R3D_v3.md",
+  "bibtex": "@misc{sharpe2026molecular_resonance,\n  author = {Sharpe, Michael},\n  title  = {Do E(3)-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds?},\n  year   = {2026},\n  version = {3.0.0},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/02\\_3d\\_molecular\\_resonance)}\n}"
+}

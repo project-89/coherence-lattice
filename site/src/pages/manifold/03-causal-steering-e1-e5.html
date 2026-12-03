@@ -1,0 +1,237 @@
+<!-- @meta
+{
+  "title": "Causal Steering (E1–E5) & Causal Prefix Anti-Collapse",
+  "track": "manifold",
+  "trackLabel": "Zero-NN Manifold",
+  "subtitle": "How a shared Platonic centroid steers frozen recipient LLMs—and how causal prefix moments C_{<t} prevent rank-1 collapse",
+  "description": "Verified E1-E5 confirmatory ledger (H1-H8, incl. honest H5 tie and H7 retirement) plus live Causal Prefix C_{<t} recurrent anti-collapse simulator (MQAR 6.9% -> 90.8%, 0.0e+00 leak).",
+  "wide": false,
+  "prev": { "label": "Ch 2: Nematic Lohe Equivalence", "href": "/manifold/02-nematic-lohe-equivalence.html" },
+  "next": { "label": "Ch 4: Zero-NN Frontier (E6–E7)", "href": "/manifold/04-zero-nn-frontier-e6-e7.html" },
+  "prerequisites": [
+    { "label": "Ch 1: Platonic Rotation", "href": "/manifold/01-platonic-rotation.html" },
+    { "label": "Ch 2: Nematic Lohe", "href": "/manifold/02-nematic-lohe-equivalence.html" },
+    { "label": "Lohe Hypersphere", "href": "/curriculum/lohe-hypersphere/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/manifold/lab_e1_e5_causal.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/manifold/">Track 2 &middot; Zero-NN Manifold</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 03 &middot; causal steering (e1–e5) &amp; causal prefix</span>
+</nav>
+
+<h1>Causal Steering &amp; Causal Prefix<span class="subtitle">Testing whether the Platonic centroid causally steers frozen recipient LLMs—and preserving rank along causal sequences</span></h1>
+
+<p class="lead">
+  Rotation alignment in Chapter 1 could still be passive geometry unless intervening in the shared hub causally steers a frozen recipient LLM&rsquo;s next-token prediction. In <code>E1–E5</code> (<code>platonic_centroid_causal_v1.1.1</code>), the <dfn class="glossary-term" data-term="platonic_centroid">Platonic centroid $C^*$</dfn> clears <code>H1–H4</code>, <code>H6</code>, and <code>H8</code>—while honestly reporting a tie on <code>H5</code> and retiring <code>H7</code>. Along sequences, a strict <dfn class="glossary-term" data-term="causal_prefix">causal prefix $C_{&lt;t}$</dfn> stops rank-1 collapse with <strong>$0.0\text{e+00}$ future leak</strong>, lifting MQAR retrieval from $6.9\%$ to $90.8\%$.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch3-intuition">
+  <h2 id="ch3-intuition">1. One Hub Compass Steering Five Frozen Readers</h2>
+  <div class="pedagogy-card">
+    <p class="no-indent">
+      If five independent witnesses each saw the same scene from different angles, averaging their rotated testimony inside one shared room suppresses each witness&rsquo;s private blind spots and sharpens the true signal ($C^*$). Instead of translating $K(K-1)$ pairwise bridges between every pair of frozen LLMs, an $O(M)$ star-hub translates each frozen LLM into $C^*$ once and injects the steered vector back into a recipient&rsquo;s residual stream.
+    </p>
+    <p class="no-indent" style="margin-bottom:0;">
+      Across time, a causal sequence faces the opposite danger: if step $t$ only attracts to the past average $\bar{z}_{&lt;t}$, later tokens collapse onto a single direction. Tracking a running <dfn class="glossary-term" data-term="causal_prefix">causal prefix tensor $C_{&lt;t} = \sum_{s=1}^{t-1} w_s z_s z_s^\top$</dfn> repels new tokens away from already-saturated axes without ever peeking at $s \ge t$ (strictly past $s &lt; t$, compared with the inclusive prefix $C_{\le t}$ convention in Track 3 Ch. 5).
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ch3-interactive">
+  <h2 id="ch3-interactive">2. Lab 3A &amp; 3B: Verified <code>E1–E5</code> Ledger &amp; Causal Prefix $C_{&lt;t}$</h2>
+  <p class="no-indent">
+    Inspect the pre-registered confirmatory battery across five core frozen recipient LLMs (<code>llama3_8b</code>, <code>gemma2_9b</code>, <code>mistral_7b</code>, <code>qwen25_7b</code>, <code>falcon3_7b</code>; $n_{\text{test}}=358$ deranged pairs). Filter between passed claims and honest ties/retirements, or switch recipients.
+  </p>
+
+  <figure class="interactive-panel" id="fig-e1-e5-ledger">
+    <canvas id="canvas-e1-e5" width="680" height="340" aria-label="Interactive E1-E5 confirmatory hypothesis bar chart across 5 frozen recipient LLMs"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="e15-recipient-select">Recipient view</label>
+        <select id="e15-recipient-select">
+          <option value="pooled">Pooled 5 Frozen LLMs</option>
+          <option value="llama3_8b">Llama-3-8B</option>
+          <option value="gemma2_9b">Gemma-2-9B</option>
+          <option value="mistral_7b">Mistral-7B</option>
+          <option value="qwen25_7b">Qwen2.5-7B</option>
+          <option value="falcon3_7b">Falcon3-7B</option>
+        </select>
+      </div>
+      <button type="button" data-e15-filter="all" class="primary">All H1–H8</button>
+      <button type="button" data-e15-filter="passed">Passed Only</button>
+      <button type="button" data-e15-filter="honest">H5 Tie &amp; H7 Retired</button>
+    </div>
+    <figcaption>
+      Green bars show verified passes; amber marks the honest <code>H5</code> tie ($p_{\text{holm}} = 0.2192$); burgundy marks <strong><code>H7</code> RETIRED</strong> (macro AUC $0.4624$ vs. $0.8192$).
+      <span class="readout" id="e15-readout">Loading E1–E5 confirmatory stats…</span>
+    </figcaption>
+  </figure>
+
+  <h3>Lab 3B: Causal Prefix $C_{&lt;t}$ Anti-Collapse &amp; MQAR Binding</h3>
+  <p class="no-indent">
+    Sweep $\gamma_{\text{nem}}$ from $0$ (rank-1 collapse onto past average $\bar{z}_{&lt;t}$) to $8$ (rank preservation) and adjust sequence depth $S$, comparing live prefix participation ratio $\text{PR}(Z_{&lt;t})$ against the verified MQAR retrieval benchmark.
+  </p>
+  <figure class="interactive-panel" id="fig-causal-prefix">
+    <canvas id="canvas-causal-prefix" width="680" height="330" aria-label="Interactive Causal Prefix C_{<t} anti-collapse simulator and MQAR binding curve"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="cp-gamma-slider"><span>Nematic repulsion $\gamma_{\text{nem}}$</span> <span class="val" id="cp-gamma-val">4.0</span></label>
+        <input id="cp-gamma-slider" type="range" min="0" max="8" step="0.2" value="4.0">
+      </div>
+      <div class="control">
+        <label for="cp-depth-slider"><span>Sequence depth $S$</span> <span class="val" id="cp-depth-val">16</span></label>
+        <input id="cp-depth-slider" type="range" min="2" max="16" step="1" value="16">
+      </div>
+      <button type="button" id="cp-zero-btn">$\gamma = 0$ (Collapse)</button>
+      <button type="button" id="cp-high-btn" class="primary">$\gamma = 8$ (Anti-Collapse)</button>
+    </div>
+    <figcaption>
+      <strong>Left:</strong> Live causal prefix participation ratio $\text{PR}(Z_{&lt;t})$ integrating strictly over $s &lt; t$ ($0.0\text{e+00}$ future leak). <strong>Right:</strong> Verified Zero-NN MQAR binding accuracy climbing from $6.9\%$ ($\gamma=0$, $\text{PR}=2.44$) to $90.8\%$ ($\gamma=8$, $\text{PR}=22.65$).
+      <span class="readout" id="cp-readout">γ_nem = 4.0 · PR = —</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch3-formalism">
+  <h2 id="ch3-formalism">3. Interactive Equation: Strictly Causal Prefix Moment $C_{&lt;t}$</h2>
+  <div class="equation-block" id="eq-causal-prefix">
+    <div class="eq-status-row">
+      <span class="status-pill identity">Prefix C<sub>&lt;t</sub>: 0 Lean Nodes</span>
+      <span class="status-pill proven">Sphere &amp; Hub: PROVEN (Lean 4)</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      $$
+        \begin{aligned}
+  \htmlData{symbol=Clt}{\htmlClass{eq-symbol struct}{C_{\lt t}}} &= \htmlData{symbol=sumlt}{\htmlClass{eq-symbol op}{\sum_{s=1}^{t-1} w_s}} \htmlData{symbol=zs}{\htmlClass{eq-symbol state}{z_s z_s^\top}}, \qquad \htmlData{symbol=leak}{\htmlClass{eq-symbol param}{\operatorname{leak}_{\text{future}} = 0}}, \\
+  \htmlData{symbol=zs}{\htmlClass{eq-symbol state}{z_t^{(k+1)}}} &= \htmlData{symbol=retract}{\htmlClass{eq-symbol op}{\operatorname{normalize}}}\!\left(z_t^{(k)} + \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\, \htmlData{symbol=PTx}{\htmlClass{eq-symbol op}{P_{T_{z_t^{(k)}}}}}\!\left(\htmlData{symbol=z_bar}{\htmlClass{eq-symbol state}{\bar{z}_{\lt t}}} - \htmlData{symbol=gamma_nem}{\htmlClass{eq-symbol param}{\gamma_{\text{nem}}}} \frac{\htmlData{symbol=Clt}{\htmlClass{eq-symbol struct}{C_{\lt t}}}}{t-1} z_t^{(k)}\right)\right)
+  \end{aligned}
+        $$
+    </div>
+    <p class="eq-prompt">Click or press Enter on any colored symbol to inspect its causality guarantee and primer link.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">In words</span>
+      Because $C_{&lt;t}$ accumulates outer products strictly over past indices $s &lt; t$, perturbing any future token $s \ge t$ changes earlier steps by exactly $0.0\text{e+00}$ in Float64 and Float32 (<code>gate0_strict_causality</code>; an empirical/algorithmic prefix check with 0 Lean nodes for prefix causality, distinct from inclusive $C_{\le t}$ notation in Track 3 Ch. 5). The spherical retraction step stays unconditionally on $S^{D-1}$ (<code>retraction_on_sphere</code>, Lean 4). Subtracting $\gamma_{\text{nem}} C_{&lt;t} z_t$ pushes each incoming token orthogonal to crowded past directions, preserving associative key-value slots up to $90.8\%$ MQAR accuracy.
+    </div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.retraction_on_sphere"><code>retraction_on_sphere</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.centroid_strictly_beats_single_donor"><code>centroid_strictly_beats_single_donor</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.OrthogonalHub.exactIsometryHub_unique_up_to_gauge"><code>exactIsometryHub_unique_up_to_gauge</code></a>
+      <span class="prov-note">(0 Lean nodes for prefix causality itself)</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ch3-evidence">
+  <h2 id="ch3-evidence">4. Confirmatory Scorecard (<code>H1–H8</code>) &amp; Retired <code>H7</code></h2>
+
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Hypothesis</th>
+          <th>Tier / Verdict</th>
+          <th>Verified Measurement</th>
+          <th>Scope / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>H1: $C^*$ vs. Mean Single Donor</strong></td>
+          <td><span class="status-pill proven">PASS</span></td>
+          <td>$48.44\%$ vs. $36.83\%$ ($+11.61\text{ pp}$, $p_{\text{holm}}=0.0018$)</td>
+          <td>Also beats $B$-space ensemble ($46.37\%$, $+2.07\text{ pp}$); <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.centroid_strictly_beats_single_donor"><code>centroid_strictly_beats_single_donor</code> &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>H2: Donor-Mismatch (DM)</strong></td>
+          <td><span class="status-pill proven">PASS</span></td>
+          <td>$37.76\%$ vs. $32.25\%$ ($+5.51\text{ pp}$, $n=294/392$)</td>
+          <td>Strict $4/4$ donor-mismatch cohort: $41.92\%$ vs. $35.78\%$</td>
+        </tr>
+        <tr>
+          <td><strong>H3: $O(M)$ Hub vs. $O(M^2)$ Direct</strong></td>
+          <td><span class="status-pill proven">PASS</span></td>
+          <td>$35.88\%$ vs. $35.89\%$ ($-0.014\text{ pp}$, $100\%$ median retention)</td>
+          <td>Linear hub scaling loses virtually zero accuracy; <a href="{{ROOT}}/lean/?node=Foundation.Rung0.OrthogonalHub.exactIsometryHub_unique_up_to_gauge"><code>exactIsometryHub_unique_up_to_gauge</code> &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>H4: LORFO Unseen Relation</strong></td>
+          <td><span class="status-pill proven">PASS</span></td>
+          <td>$41.17\%$ vs. $2.79\%$ shuffled ($79.8\%$ of in-domain)</td>
+          <td>Transfers across held-out factual relations ($n_{\text{pool}}=358$)</td>
+        </tr>
+        <tr>
+          <td><strong>H5: $D^*$ vs. Max-Rank LORFO</strong></td>
+          <td><span class="status-pill preliminary">TIE_NO_SIG_DIFF</span></td>
+          <td>$40.22\%$ vs. $41.17\%$ ($-0.95\text{ pp}$, $p_{\text{holm}}=0.2192$)</td>
+          <td>Honest null: rank truncation neither clearly helps nor hurts on LORFO</td>
+        </tr>
+        <tr>
+          <td><strong>H6a &amp; H6b: Subject / Context Hub</strong></td>
+          <td><span class="status-pill proven">PASS</span></td>
+          <td><code>H6a</code> $38.88\%$ vs. $2.35\%$; <code>H6b</code> $41.45\%$ vs. $3.18\%$</td>
+          <td>Both entity subject and contextual relation projections steer</td>
+        </tr>
+        <tr>
+          <td><strong>H7: Hub DM Detector vs. Oracle</strong></td>
+          <td><span class="status-pill falsified">RETIRED (KILLED)</span></td>
+          <td>AUC $0.4624$ vs. Oracle Entropy $0.8192$ ($-0.3568$, $p_{\text{holm}}=1.0$)</td>
+          <td><strong>Explicitly retired:</strong> hub norm/entropy does not detect donor mismatch</td>
+        </tr>
+        <tr>
+          <td><strong>H8: CSLS-ICP Alignment vs. Raw</strong></td>
+          <td><span class="status-pill proven">PASS</span></td>
+          <td>$35.31\%$ vs. $32.57\%$ ($+2.74\text{ pp}$, $p_{\text{holm}}=0.0018$)</td>
+          <td>Unsupervised CSLS-ICP refinement improves cross-chart matching</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Honest Boundary</span>
+    <strong>Explicit Retirement of <code>H7</code> &amp; Donor-Mismatch Caution:</strong> Hypothesis <code>H7</code>—whether geometric hub disagreement could predict when a donor LLM fails—measured AUC $0.4624$ against $0.8192$ for oracle entropy and is marked <code>RETIRED (killed: true)</code>. Additionally, <code>E1–E5</code> fits Procrustes $R_m$ using anchor names from the train split; Chapter 4 removes all name-bearing anchor access in <code>E6 v4</code> and <code>E7b</code>.
+  </div>
+</section>
+
+<script type="module">
+import { wireEquation } from '../js/common.js';
+wireEquation('eq-causal-prefix', {
+  Clt: {
+    name: 'C<sub>&lt;t</sub> — Causal Prefix Second-Moment Matrix',
+    pronounce: '"C less than t"',
+    description: 'Running sum of outer products over strictly past tokens s < t, updated in O(D^2) per step with zero recomputation.',
+    link: '/curriculum/lohe-hypersphere/',
+    linkLabel: 'Built in Lohe Hypersphere →',
+  },
+  sumlt: {
+    name: 'Σ_{s < t} — Strict Causal Prefix Sum',
+    pronounce: '"sum over s less than t"',
+    description: 'Excludes s ≥ t so future perturbations cannot propagate backward.',
+    link: '/curriculum/sections/svd-procrustes.html',
+    linkLabel: 'Built in SVD & Procrustes →',
+  },
+  zs: {
+    name: 'z_s z_sᵀ — Rank-1 Nematic Projector',
+    pronounce: '"z_s outer z_s"',
+    description: 'Sign-invariant outer product marking the axis already occupied by token s.',
+    link: '/manifold/02-nematic-lohe-equivalence.html',
+    linkLabel: 'Built in Ch 2: Nematic Lohe →',
+  },
+  leak: {
+    name: '0.0e+00 Future Leak (Gate 0)',
+    pronounce: '"zero future leak"',
+    description: 'Verified numerically in both Float64 and Float32: changing any token at s > t produces exactly 0.0 difference at step t.',
+    link: '/curriculum/lohe-hypersphere/',
+    linkLabel: 'Built in Lohe Hypersphere →',
+  },
+});
+</script>

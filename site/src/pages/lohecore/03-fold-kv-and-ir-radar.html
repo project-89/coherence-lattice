@@ -1,0 +1,221 @@
+<!-- @meta
+{
+  "title": "M7+M8 Fold-KV & Analytical U(1) IR-Radar",
+  "track": "lohecore",
+  "trackLabel": "Transformer & LoheCore",
+  "subtitle": "Analytical UV/IR Cutoff (θ_m B ≥ π/2, No Learned Weights), RG Semantic IVF (4.74×), 64K Streaming at 0.39% History, and Honest Gate 17C/Anderson Disclosures",
+  "description": "Live M7+M8 analytical U(1) IR-Radar simulator with Dirichlet boxcar attenuation, RG Semantic IVF vs contiguous tree dilution, multi-family Gate 15-17 benchmarks (Qwen3-8B, Gemma 4 26B, DeepSeek-V2-Lite MLA, 64K 0.39%), plus Gate 17C WITHHELD_OPUS_P0_2 and Anderson-IPR falsification.",
+  "wide": false,
+  "prev": { "label": "Ch 02: Spectral Collapse & Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" },
+  "next": { "label": "Ch 04: Gate 18 Portable Memory", "href": "/lohecore/04-gate18-portable-memory.html" },
+  "prerequisites": [
+    { "label": "Coarse-Graining (RG)", "href": "/curriculum/coarse-graining/" },
+    { "label": "Ch 01: RoPE U(1)", "href": "/lohecore/01-transformer-anatomy.html" },
+    { "label": "Ch 02: Fiber Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/lohecore/radar-fold-lab.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/lohecore/">&larr; Track 3: LoheCore</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 03 &middot; fold-kv &amp; ir-radar</span>
+</nav>
+
+<h1>Fold-KV &amp; Analytical $U(1)$ IR-Radar<span class="subtitle">Coarse-Graining Cold History Without Neural Network Retraining ($4.74\times$ Semantic IVF, $0.39\%$ History at 64K)</span></h1>
+
+<p class="lead">
+  Block-averaging <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> keys over $B$ tokens acts as an analytical low-pass filter: fast UV frequencies ($\theta_m B \ge \pi/2$) dephase and cancel via the Dirichlet boxcar kernel, leaving slow IR modes as a compact $54$-byte compass for 3-bit KIVI cold memory—achieving $4.74\times$ node reduction via <dfn class="glossary-term" data-term="semantic_ivf">RG Semantic IVF</dfn> and $12/12$ 64K recall at $0.39\%$ history, while explicitly disclosing <code>Gate 17C</code> (<code>WITHHELD_OPUS_P0_2</code>) and the Anderson-IPR falsification.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch3-intuition">
+  <h2 id="ch3-intuition">1. Intuition &middot; Why Slow Clock Hands Survive Averaging</h2>
+  <div class="pedagogy-card">
+    <p>
+      In Chapter 01 you saw that RoPE spins fast UV clock hands wildly from token to token while slow IR hands drift gently across pages. Suppose you want to summarize a block of $B = 32$ past tokens into one tiny hot index pointing into a 3-bit KIVI cold store. If you average all frequencies inside the block, the fast UV hands point every which way and cancel to zero—leaving only noise. Worse, min/max bounding boxes (like Quest) inflate around those wild UV oscillations, wasting $136$ bytes per block and hallucinating false matches.
+    </p>
+    <p>
+      <dfn class="glossary-term" data-term="ir_radar">Analytical $U(1)$ IR-Radar (<code>M7+M8</code>)</dfn> simply drops every fast UV plane above the exact analytical cutoff $\theta_m B \ge \pi/2$ and keeps only the slow IR centroid—a crisp $54$-byte compass (<code>100/128</code> dims on <code>Qwen3-8B</code>, <code>98/128</code> on <code>R1-Distill-Llama-8B</code>, <code>400/512</code> on <code>Gemma 4</code>). And when sequences reach $32\text{K–}64\text{K}$, <dfn class="glossary-term" data-term="semantic_ivf">RG Semantic IVF</dfn> clusters fine $B=32$ centroids by meaning instead of contiguous position, avoiding the 15-token needle dilution that breaks contiguous $B=256$ trees.
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ch3-interactive">
+  <h2 id="ch3-interactive">2. Interactive &middot; Live IR-Radar, Semantic IVF &amp; Gate 15–17 Benchmarks</h2>
+
+  <h3>1. Live Analytical $U(1)$ IR-Radar Simulator</h3>
+  <p class="no-indent">
+    Slide block size $B$ and switch frozen architectures ($dK/dt = 0$) to compute the exact Dirichlet boxcar attenuation $A(\theta_m, B)$ across every RoPE plane and watch the fixed-threshold analytical cutoff $\theta_m B = \pi/2$ (no learned weights) separate dephased UV modes from the coherent IR compass.
+  </p>
+
+  <figure class="interactive-panel" id="fig-ir-radar">
+    <canvas id="canvas-ir-radar" width="720" height="340" aria-label="Analytical U(1) Dirichlet attenuation kernel and UV/IR cutoff simulator"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="radar-b-slider"><span>Cold block size $B$</span> <span class="val" id="radar-b-val">32</span></label>
+        <input id="radar-b-slider" type="range" min="4" max="256" step="4" value="32">
+      </div>
+      <div class="control">
+        <label for="radar-arch-select"><span>Architecture geometry</span></label>
+        <select id="radar-arch-select">
+          <option value="qwen3">Qwen3-8B (k_norm, d_h=128)</option>
+          <option value="llama">R1-Distill-Llama-8B (no k_norm, d_h=128)</option>
+          <option value="gemma4">Gemma 4 26B (d_h=512)</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>
+      Exact boxcar attenuation $A(\theta_m, B)$ and analytical $\theta_m B \ge \pi/2$ boundary. Architecture-aware rule checks <code>hasattr(attn, 'k_norm')</code> to select <code>ir_centroid_norm</code> vs <code>content_ir_only_box</code>.
+      <span class="readout" id="radar-readout">B = 32 · IR dims = 100/128 · radar ≈ 54 B/blk</span>
+    </figcaption>
+  </figure>
+
+  <h3>2. RG Semantic IVF ($4.74\times$) vs. Contiguous Tree Needle Dilution</h3>
+  <p>
+    Toggle between <strong>RG Semantic IVF</strong> and a <strong>Contiguous $B=256$ Tree</strong>, and move the 15-token needle across a 32K context to see why contiguous averaging dilutes small needles while semantic IVF preserves $20/20$ strict recall scanning only $214.3$ nodes.
+  </p>
+
+  <figure class="interactive-panel" id="fig-semantic-ivf">
+    <canvas id="canvas-semantic-ivf" width="720" height="310" aria-label="RG Semantic IVF vs contiguous tree needle retrieval comparison"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="ivf-mode-select"><span>Routing topology</span></label>
+        <select id="ivf-mode-select">
+          <option value="semantic_ivf">RG Semantic IVF (p=6, 4.74× reduction)</option>
+          <option value="contiguous_tree">Contiguous B=256 Tree (diluted)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="ivf-pos-slider"><span>Needle block position</span> <span class="val" id="ivf-pos-val">19</span></label>
+        <input id="ivf-pos-slider" type="range" min="1" max="30" step="1" value="19">
+      </div>
+    </div>
+    <figcaption>
+      On 32K history (<code>1016</code> blocks), RG Semantic IVF scans $214.3$ nodes ($4.74\times$ reduction) with $20/20$ strict 1-needle accuracy (McNemar $p = 0.0020$ vs contiguous tree $10/20$).
+      <span class="readout" id="ivf-readout">RG Semantic IVF: 20/20 strict 1N · 214.3 nodes (4.74×)</span>
+    </figcaption>
+  </figure>
+
+  <h3>3. Multi-Family Gate 15–17 Benchmark Explorer</h3>
+  <p class="no-indent">
+    Select among audited frozen-checkpoint ($dK/dt = 0$) evaluations from <code>lohecore_compression.json</code>—including dense, MoE (with the honest <code>k=4</code> tie), DeepSeek-V2-Lite MLA, and 64K content-rebased streaming.
+  </p>
+  <figure class="interactive-panel" id="fig-gate16-bench">
+    <canvas id="canvas-gate16-bench" width="720" height="320" aria-label="Measured Gate 16A, 16B, 17A, and 17D retrieval benchmarks"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="bench-family-select"><span>Audited benchmark family</span></label>
+        <select id="bench-family-select">
+          <option value="gate16a_qwen3">Gate 16A: Qwen3-8B (n=50 / n=30)</option>
+          <option value="gate16b_gemma4">Gate 16B: Gemma 4 26B MoE (n=50)</option>
+          <option value="gate16b_qwen30b">Gate 16B: Qwen3-30B-A3B (Honest k=4 Tie)</option>
+          <option value="gate17a_mla">Gate 17A: DeepSeek-V2-Lite MLA (n=30)</option>
+          <option value="gate17d_64k">Gate 17D: 64K Content-Rebased (0.39% history)</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>
+      Hydrated directly from <code>gates_16_17</code> in <code>lohecore_compression.json</code>. All runs operate on frozen pretrained checkpoints ($dK/dt = 0$) with 3-bit KIVI cold KV.
+      <span class="readout" id="bench-readout">Qwen3-8B: IR-Radar k=4 beats Quest k=4 (45/50 vs 7/50, p=7.46e-11)</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch3-formalism">
+  <h2 id="ch3-formalism">3. Formalism &middot; Dirichlet Kernel &amp; Architecture-Aware Radar</h2>
+  <div class="equation-block" id="eq-ir-radar">
+    <div class="eq-status-row">
+      <span class="status-pill identity">Algebraic + Empirical (0 Lean Nodes)</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      $$
+        \begin{aligned}
+  \htmlData{symbol=kernel}{\htmlClass{eq-symbol struct}{A(\theta_m, B)}} &= \htmlData{symbol=kernel}{\htmlClass{eq-symbol op}{\frac{1}{B}\left|\sum_{t=0}^{B-1} e^{i\theta_m t}\right|}} \\
+  &= \frac{|\sin(\htmlData{symbol=Bblock}{\htmlClass{eq-symbol param}{B}}\htmlData{symbol=thetam}{\htmlClass{eq-symbol state}{\theta_m}} / 2)|}{\htmlData{symbol=Bblock}{\htmlClass{eq-symbol param}{B}}\,|\sin(\htmlData{symbol=thetam}{\htmlClass{eq-symbol state}{\theta_m}} / 2)|}, \\
+  \htmlData{symbol=cutoff}{\htmlClass{eq-symbol param}{\theta_m B \ge \frac{\pi}{2}}} \;\text{ (UV cutoff)}, \\
+  \htmlData{symbol=thetam}{\htmlClass{eq-symbol state}{\theta_m}} &= \theta_{\text{base}}^{-2m/d_h}
+  \end{aligned}
+        $$
+    </div>
+    <p class="eq-prompt">Click any colored symbol to inspect the fixed-threshold ($\theta_m B \ge \pi/2$) analytical cutoff.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">In words</span>
+      Block averaging over $B$ tokens acts as a low-pass renormalization filter on $U(1)^{d_h/2}$: planes with $\theta_m B \ge \pi/2$ cancel, while planes with $\theta_m B &lt; \pi/2$ preserve a phase-coherent centroid. Architecture selection reads <code>hasattr(attn, 'k_norm')</code> to apply normalized centroid radar on Qwen3/Gemma 4 or IR-only content bounds on un-normed Llama.
+    </div>
+    <div class="eq-provenance">
+      <span>Verification:</span>
+      <span class="prov-note">0 Lean nodes — analytical Dirichlet filter &amp; Gate 15–17 benchmarks (unformalized)</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ch3-evidence">
+  <h2 id="ch3-evidence">4. Verified Ledger &amp; Withheld / Falsified Checks</h2>
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Gate / Mechanism</th>
+          <th>Tier</th>
+          <th>Measured Result</th>
+          <th>Honest Scope &amp; Caveats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gate 16A Part 1–3 (Qwen3-8B)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>
+            Decode <code>k=4</code>: <strong>$45/50$</strong> vs Quest $7/50$ ($p = 7.46\times 10^{-11}$)
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">Streaming <code>k=16</code>: $20/20$ ($85\%$ decoy); RG IVF: $4.74\times$ ($214.3$ vs $1016$ nodes, $20/20$).</div>
+          </td>
+          <td>SnapKV &amp; H2O at global $M=256$ both score $0/50$ and $0/30$. Hot KV savings $16.9\times\text{–}82.1\times$ across Gates 11–17.</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 16B (Gemma 4 &amp; Qwen3-30B MoE)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>
+            Gemma 4 26B <code>k=4</code>: <strong>$50/50$</strong> vs Quest $3/50$ ($p = 1.42\times 10^{-14}$)
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">Qwen3-30B-A3B <code>k=4</code>: $27/30$ vs Quest $28/30$ ($p = 1.0$, tie).</div>
+          </td>
+          <td>Honest tie on Qwen3-30B-A3B at <code>k=4</code> (advantage appears at <code>k=8</code> decoy $15/20$ vs $10/20$).</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 17A (DeepSeek-V2-Lite MLA)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>
+            <code>k=4</code>: <strong>$23/30$</strong> vs Quest $1/30$ ($p = 4.77\times 10^{-7}$)
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">$554/576$ IR dims; <code>k=16</code> reaches $28/30$ ($93.3\%$).</div>
+          </td>
+          <td>Caveat: $512/534$ latent dims are NoPE, so unrotated content geometry dominates.</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 17D (64K Content Rebasing)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>
+            <strong>$12/12$</strong> strict recall at $65,540$ tokens attending to $0.39\%$ of history
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">Operates beyond the $40,960$-token native context window.</div>
+          </td>
+          <td>Non-inferiority result: native exact 64K also scores $12/12$ (only window-only fails $0/12$).</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 17 Part C Spectroscopy</strong></td>
+          <td><span class="status-pill falsified">WITHHELD_OPUS_P0_2</span></td>
+          <td>Status: <code>WITHHELD_OPUS_P0_2</code></td>
+          <td>Withheld due to double final norm on <code>hidden_states[-1]</code>, Nyquist $T$ vs $T/2$ factor, and token-0 artifact.</td>
+        </tr>
+        <tr>
+          <td><strong>Anderson-IPR Rare-Fact Locking</strong></td>
+          <td><span class="status-pill falsified">FALSIFIED (RETIRED)</span></td>
+          <td>Qwen3-8B energy-matched low-IPR mask $+4.498$ $\Delta$CE vs high-IPR $+0.463$ $\Delta$CE</td>
+          <td>Permanently retired across Gates 2 &amp; 3; knife-edge lossy KV phase boundary also refuted ($0/6$ flips, G4 AUC $0.6167$).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

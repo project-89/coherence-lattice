@@ -1,0 +1,76 @@
+<!-- @meta {
+  "title": "11 · The BKT Wall (K_BKT = 2/π)",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Logarithmic vortex-antivortex competition and relaxational flow around the assumed K = 2/π wall",
+  "description": "Interactive exploration of BKT pair unbinding at K = 2/π and relaxational free-energy flow on V(K), including the [H-STIFF] CLR-to-XY boundary.",
+  "prev": { "label": "Ch 10 · Dirac Fermions", "href": "/physics/alpha/sections/10-fermion.html" },
+  "next": { "label": "Ch 12 · Living vs Static", "href": "/physics/alpha/sections/12-living-vs-static.html" },
+  "prerequisites": [{"label":"BKT Transition · The Wall","href":"/curriculum/bkt-transition/sections/03-the-wall.html"},{"label":"Von Mises R₀(K)","href":"/curriculum/sections/06-von-mises.html"}],
+  "layerTags": ["interactive", "formalism", "boundary"],
+  "scripts": ["/js/physics/bkt_wall.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 11 &middot; The BKT Wall</span>
+</nav>
+
+<h1>The BKT Wall ($K_{\text{BKT}} = 2/\pi$)<span class="subtitle">Vortex-antivortex energy-entropy competition and relaxational flow on $V(K)$</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  A single vortex on a $U(1)$ lattice costs logarithmic core energy $\pi K \ln(R/a)$, while its positional entropy contributes $-2\ln(R/a)$ to the free energy $F(R) = (\pi K - 2)\ln(R/a)$. At the <dfn class="glossary-term" data-term="bkt-wall">BKT wall</dfn> $K_{\text{BKT}} = 2/\pi \approx 0.6366197724$, energy and entropy balance identically.
+  <span class="status-pill proven">PROVEN (Conditional)</span>
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.vortex_marginality"><code>vortex_marginality</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.pi_mul_K_BKT"><code>pi_mul_K_BKT</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.edge_law_pinned"><code>edge_law_pinned</code></a>,
+  <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.saturated_ascent_tendsto_wall"><code>saturated_ascent_tendsto_wall</code></a>.
+</p>
+
+<div class="flag-callout">
+  <span class="flag-label">EXPLICIT PREMISE &amp; [H-STIFF] BOUNDARY</span>
+  <span class="status-pill preliminary">ASSUMED IN LEAN 4</span>
+  In the Lean 4 spine, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a> ($2/\pi$) has <code>kind: assumed</code>, and the docstring of <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.vortex_marginality"><code>vortex_marginality</code></a> explicitly notes that identifying the CLR adaptive coupling with the 2D XY renormalized stiffness (<code>[H-STIFF]</code>) is an <strong>open physical hypothesis</strong>, not a formal theorem.
+</div>
+
+<h2>1. Vortex-Antivortex Pair Binding ($K &gt; 2/\pi$ vs $K &lt; 2/\pi$)</h2>
+<figure class="interactive-panel">
+  <canvas id="c-force" width="560" height="250" aria-label="Logarithmic pair free energy F(R) = (pi*K - 2) ln R"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-f-play">Pause</button>
+    <button type="button" id="btn-f-unbind">Unbind (K = 0.45)</button>
+    <button type="button" id="btn-f-bind">Bind (K = 0.95)</button>
+    <button type="button" id="btn-f-reset">Reset Separation</button>
+    <span>Coupling K = <span id="t-fk">0.64</span></span>
+  </div>
+  <figcaption>
+    Logarithmic pair free energy $F(R) = (\pi K - 2)\ln R$.
+    <span class="readout" id="r-force"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Relaxational Flow to the Wall</h2>
+<p>
+  Under adaptive CLR coupling evolution, the effective free-energy landscape $V(K)$ rises sharply on the disordered side ($K &lt; 2/\pi$) and relaxes monotonically from above ($K &gt; 2/\pi$) toward the topological edge $K_{\text{BKT}} = 2/\pi$:
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-well" width="560" height="250" aria-label="1D relaxational flow on V(K)"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-w-roll">Pause</button>
+    <button type="button" id="btn-w-high">Start High (1.05)</button>
+    <button type="button" id="btn-w-low">Start Low (0.42)</button>
+  </div>
+  <figcaption>
+    1D relaxational flow on $V(K)$ toward the $K_{\text{BKT}}$ wall.
+    <span class="readout" id="r-well"></span>
+  </figcaption>
+</figure>
+
+<div class="aside">
+  <span class="label">4-Tier Epistemic Check</span>
+  At $K_{\text{BKT}} = 2/\pi$, the exact modified Bessel ratio is <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound">$R_0(2/\pi) = I_1(2/\pi)/I_0(2/\pi) = 0.3032024617$</a> (Tier 1 Lean-proven; erratum: older draft notes misprinted $0.2975$). How $K(t)$ settles relative to this wall separates $143.134$ from $137.03204$ in the next chapter.
+</div>

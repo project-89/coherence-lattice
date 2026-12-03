@@ -1,0 +1,207 @@
+<!-- @meta
+{
+  "title": "LoheCore Architecture: S^{D/2-1} × SU(2)^{D/8}, Causal C_{≤t} & Gate 19",
+  "track": "lohecore",
+  "trackLabel": "Transformer & LoheCore",
+  "subtitle": "Product-Manifold Separation, Strictly Causal Anti-Collapse (0.0e+00 Leak), SU(2) Spinor Fibers, and Audited Gate 19C/D/E + 19F Hold",
+  "description": "LoheCore S^{D/2-1} x SU(2)^{D/8} Base x Fiber architecture, live causal prefix C_{<=t} anti-collapse and zero-leak simulator, SU(2) quaternion vs Abelian T^2 visualizer, Gate 19D/E wins (8/8 A_5, 45.62 vs 46.29 PPL), and honest Gate 19C FAIL (3/11, sep/dth retired, spinout HELD_PENDING_GATE19F).",
+  "wide": false,
+  "prev": { "label": "Ch 04: Gate 18 Portable Memory", "href": "/lohecore/04-gate18-portable-memory.html" },
+  "next": { "label": "Track 4: Living Mind", "href": "/mind/" },
+  "prerequisites": [
+    { "label": "Rotation Groups SO(D)", "href": "/curriculum/sections/07-rotation-groups.html" },
+    { "label": "Causal Steering E1-E5", "href": "/manifold/03-causal-steering-e1-e5.html" },
+    { "label": "Ch 02: Fiber Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/lohecore/lohecore-su2-lab.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/lohecore/">&larr; Track 3: LoheCore</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 05 &middot; lohecore architecture</span>
+</nav>
+
+<h1>LoheCore Architecture<span class="subtitle">$S^{D/2-1} \times SU(2)^{D/8}$ Product Manifold, Causal Prefix $C_{\le t}$, and Audited Gate 19C–E Results</span></h1>
+
+<p class="lead">
+  <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> separates a static semantic atlas on $S^{D/2-1}$ (seeded analytically via <code>Z_math</code> spectral coordinates) from isometric $SU(2)^{D/8}$ spinor routing fibers, using a strictly causal <dfn class="glossary-term" data-term="causal_prefix_c">prefix nematic tensor</dfn> $C_{\le t}$ ($0.0\text{e+}00$ future leak) to prevent rank collapse across depth—presented alongside the full audited <code>Gate 19C–E</code> record, including <code>Gate 19C FAIL (3/11)</code> and the <code>HELD_PENDING_GATE19F</code> spin-out hold.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch5-intuition">
+  <h2 id="ch5-intuition">1. Intuition &middot; Separating the Atlas from the Spinor Fiber</h2>
+  <div class="pedagogy-card">
+    <p>
+      If you let purely attractive coupled oscillators update on one big hypersphere $S^{D-1}$, depth pulls every token toward the same cluster—collapsing active dimension (participation ratio <code>PR</code>) toward rank $1$. <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> separates two distinct geometric jobs onto a product manifold $\mathcal{M}_{\text{LC}} = S^{D/2-1} \times SU(2)^{D/8}$: a base sphere $S^{D/2-1}$ holds the static semantic atlas (anchored analytically via <code>Z_math</code> spectral coordinates without neural network retraining), while isometric spinor fibers $SU(2)^{D/8}$ carry position- and context-dependent routing.
+    </p>
+    <p>
+      To prevent collapse across depth without ever peeking at future tokens, a <dfn class="glossary-term" data-term="causal_prefix_c">causal prefix nematic tensor</dfn> $C_{\le t}$ accumulates only past directions $\tau \le t$ and gently repels redundant alignment—preserving full-rank expressivity with verified $0.0\text{e+}00$ future leakage.
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ch5-interactive">
+  <h2 id="ch5-interactive">2. Interactive &middot; Causal Prefix $C_{\le t}$, $SU(2)$ Fibers &amp; Gate 19 Ledger</h2>
+
+  <h3>1. Live Causal Prefix $C_{\le t}$ Anti-Collapse &amp; Zero-Leak Simulator</h3>
+  <p class="no-indent">
+    At $\gamma_{\text{nem}} = 0$, attractive spherical updates collapse <code>PR</code> toward $1$. Increase $\gamma_{\text{nem}}$ to watch $C_{\le t}$ preserve dimensionality across depth $S$, and press <strong>Perturb Future Token</strong> to verify that prefix states $\tau \le 7$ remain invariant to $0.0\text{e+}00$.
+  </p>
+
+  <figure class="interactive-panel" id="fig-causal-prefix">
+    <canvas id="canvas-causal-prefix" width="720" height="330" aria-label="Live causal prefix C_{<=t} participation ratio and zero future-leak verifier"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="lc-gamma-slider"><span>Nematic repulsion $\gamma_{\text{nem}}$</span> <span class="val" id="lc-gamma-val">6.0</span></label>
+        <input id="lc-gamma-slider" type="range" min="0.0" max="20.0" step="0.5" value="6.0">
+      </div>
+      <div class="control">
+        <label for="lc-depth-slider"><span>Integration depth $S$</span> <span class="val" id="lc-depth-val">12</span></label>
+        <input id="lc-depth-slider" type="range" min="2" max="16" step="1" value="12">
+      </div>
+      <button type="button" id="lc-perturb-btn" class="primary">Perturb Future Token $t=11$</button>
+    </div>
+    <figcaption>
+      Green: active causal prefix dynamics. Dashed pink: $\gamma_{\text{nem}} = 0$ rank collapse. Strictly causal $C_{\le t}$ enforces $0.0\text{e+}00$ future leakage.
+      <span class="readout" id="lc-prefix-readout">γ_nem = 6.0 · S = 12 · PR = 6.78 (vs γ=0: 1.00) · future perturbed = no · prefix leak = 0.0e+0</span>
+    </figcaption>
+  </figure>
+
+  <h3>2. Non-Abelian $SU(2)$ Spinor Fiber vs. Abelian $T^2$</h3>
+  <p>
+    Unlike planar $U(1)$ / $T^2$ clocks that commute ($R_1 R_2 = R_2 R_1$), unit quaternions in $SU(2) \cong S^3$ compose non-commutatively ($g_1 g_2 \neq g_2 g_1$), allowing a single fiber coordinate to encode group-order structure such as $A_5 \hookrightarrow SO(3)$.
+  </p>
+
+  <figure class="interactive-panel" id="fig-su2-fiber">
+    <canvas id="canvas-su2-fiber" width="720" height="310" aria-label="Interactive SU(2) quaternion fiber composition vs Abelian T^2"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="su2-alpha-slider"><span>Step angle $\alpha$</span> <span class="val" id="su2-alpha-val">75&deg;</span></label>
+        <input id="su2-alpha-slider" type="range" min="0" max="180" step="5" value="75">
+      </div>
+      <div class="control">
+        <label for="su2-beta-slider"><span>Step angle $\beta$</span> <span class="val" id="su2-beta-val">65&deg;</span></label>
+        <input id="su2-beta-slider" type="range" min="0" max="180" step="5" value="65">
+      </div>
+      <button type="button" id="su2-mode-btn" class="primary">Compare Abelian $T^2$</button>
+    </div>
+    <figcaption>
+      Compares $g_1 g_2 v_0$ vs $g_2 g_1 v_0$ on $S^2$. Under $SU(2)$, orthogonal axes yield non-zero holonomy commutator; under Abelian $T^2$, the commutator vanishes.
+      <span class="readout" id="su2-readout">fiber = Non-Abelian SU(2) · α = 75° · β = 65°</span>
+    </figcaption>
+  </figure>
+
+  <h3>3. Audited Gate 19C / 19D / 19E Explorer</h3>
+  <p class="no-indent">
+    Inspect the pre-registered arm comparisons hydrated from <code>lohecore_gate19</code> in <code>lohecore_compression.json</code>, separating Gate 19D/19E narrow wins from the Gate 19C failure and spin-out hold.
+  </p>
+  <figure class="interactive-panel" id="fig-gate19-ledger">
+    <canvas id="canvas-gate19-ledger" width="720" height="330" aria-label="Audited Gate 19C, Gate 19D, and Gate 19E results from lohecore_compression.json"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="g19-gate-select">Audited Gate</label>
+        <select id="g19-gate-select">
+          <option value="gate19e">Gate 19E (Opus Pass 6: 3/5 Holm PASS)</option>
+          <option value="gate19d">Gate 19D (Opus Pass 5: D5′ 8/8 PASS)</option>
+          <option value="gate19c">Gate 19C (Opus Pass 4: FAIL 3/11)</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>
+      Directly hydrated from <code>lohecore_gate19</code> in <code>lohecore_compression.json</code>. Note that <code>Gate 19C</code> failed pre-registration (<code>3/11</code>) and spin-out remains <code>HELD_PENDING_GATE19F</code>.
+      <span class="readout" id="g19-readout">Gate 19E: 3/5 Holm PASS · spinout HELD_PENDING_GATE19F</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch5-formalism">
+  <h2 id="ch5-formalism">3. Formalism &middot; Product Manifold &amp; Causal Nematic Flow</h2>
+  <div class="equation-block" id="eq-lohecore-manifold">
+    <div class="eq-status-row">
+      <span class="status-pill proven">SU(2) Flow: PROVEN (Lean 4)</span>
+      <span class="status-pill preliminary">Composite &amp; C<sub>&le;t</sub>: Gate 19F Hold</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      $$
+        \begin{aligned}
+  \htmlData{symbol=manifold}{\htmlClass{eq-symbol struct}{\mathcal{M}_{\text{LC}}}} &= \htmlData{symbol=manifold}{\htmlClass{eq-symbol struct}{S^{D/2-1} \times SU(2)^{D/8}}}, \\
+  \htmlData{symbol=clet}{\htmlClass{eq-symbol struct}{C_{\le t}^{(s)}}} &= \frac{1}{t}\sum_{\tau=1}^t z_\tau^{(s)} (z_\tau^{(s)})^\top, \qquad G_t^{(s)} = G_{t,\text{att}}^{(s)} - \htmlData{symbol=gammanem}{\htmlClass{eq-symbol param}{\gamma_{\text{nem}}}} \htmlData{symbol=clet}{\htmlClass{eq-symbol struct}{C_{\le t}^{(s)}}} \htmlData{symbol=zt}{\htmlClass{eq-symbol state}{z_t^{(s)}}}
+  \end{aligned}
+        $$
+    </div>
+    <p class="eq-prompt">Click any colored symbol to inspect the product manifold and causal prefix tensor.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">In words</span>
+      <code>Z_math</code> seeds the base atlas directly from symmetric + skew spectral geometry ($S = (M + M^\top)/2$, $A = (M - M^\top)/2$) with zero gradient descent, while $C_{\le t}$ stabilizes recursive depth loops causally. Lean 4 proves the individual $SU(2)$ Riemannian flow, retraction invariance, and Hamiltonian equivalence; the composite <code>LoheCore</code> architecture and causal $C_{\le t}$ remain empirical/open (<code>HELD_PENDING_GATE19F</code>), and the attention-coupled term $G_{t,\text{att}}^{(s)}$ remains subject to the open <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html"><code>XFER-OSCILLATOR-IDENTIFICATION</code></a> boundary ($Q \neq K$, <code>0 Lean nodes</code>).
+    </div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_retractionStep_mem_SU2"><code>SpineSU2.su2Flow_retractionStep_mem_SU2</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>SpineSU2.su2Flow_eq_neg_constrainedGradient</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.MotherSpineSU2SL.motherEnergy_su2_eq_twice_quatCartesianEnergy"><code>MotherSpineSU2SL.motherEnergy_su2_eq_twice_quatCartesianEnergy</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.CouplingLaplacianPlatonic.su2Energy_ofQuat_eq_neg_two_loheHamiltonian"><code>CouplingLaplacianPlatonic.su2Energy_ofQuat_eq_neg_two_loheHamiltonian</code></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ch5-evidence">
+  <h2 id="ch5-evidence">4. Verified Ledger, Gate 19C Fail &amp; Spin-Out Hold</h2>
+
+  <div class="flag-callout">
+    <span class="flag-label">Mandatory Opus Pass 4 Disclosure · Gate 19C FAIL &amp; Spin-Out Hold</span>
+    <strong><code>Gate 19C</code> (Opus Pass 4) FAILED its pre-registered program</strong>: only <code>3/11</code> narrow passes (<code>E4a</code>, <code>E5a</code>, <code>E5c</code>), <code>8/11</code> fails (<code>E2, E3a, E3b, E4b, E4c, E5b, E6, E7</code>), and <code>E8</code> untestable. Specifically: <strong><code>sep</code> and <code>dth</code> adaptive halting triggers are permanently RETIRED</strong> (Pareto-dominated on <code>35/36</code> runs), and <strong>non-Abelian <code>SU(2)</code> attribution on general tasks was UNSUPPORTED</strong> (Abelian <code>t2</code> beat <code>su2</code> on $A_5$: $8.06$ vs $6.95$). The spin-out remains <strong><code>HELD_PENDING_GATE19F</code></strong>.
+  </div>
+
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Gate / Experiment</th>
+          <th>Tier</th>
+          <th>Verified Result</th>
+          <th>Fails, Retirements &amp; Caveats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gate 19C (Opus Pass 4)</strong></td>
+          <td><span class="status-pill falsified">FAIL (3/11)</span></td>
+          <td><code>split_fiber_llama_4L</code> achieved $100\%$ MQAR ($1\times/4\times$) at $6.4\times$ faster throughput than <code>SU(2)</code> &mdash; <em>exploratory (post-hoc)</em></td>
+          <td>Overall verdict <code>FAIL</code>; <code>sep/dth</code> retired ($35/36$ dominated); <code>SU(2)</code> beat by <code>t2</code> ($6.95$ vs $8.06$).</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 19D (Opus Pass 5)</strong></td>
+          <td><span class="status-pill measured">D5′ PASS (1/6)</span></td>
+          <td>
+            <strong><code>D5'</code> PASS:</strong> $8/8$ ($100\%$) on homomorphic $A_5$ <code>OOD128</code>
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">$p_{\text{holm}} = 0$ (exact $0.0039$); $7/8$ seeds faithful $A_5 \hookrightarrow SO(3)$ copy defect $&lt; 0.05$.</div>
+          </td>
+          <td><code>D1–D4</code> &amp; <code>D6'</code> FAIL (<code>D1</code> &amp; <code>D4</code> spin-out gate false; $SU(2)$ trails 12L Split-Fiber on language).</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 19E (Opus Pass 6)</strong></td>
+          <td><span class="status-pill measured">3/5 HOLM PASS</span></td>
+          <td>
+            <strong><code>E5</code> PASS</strong> parameter-matched 12L: $45.62$ vs $46.29$ PPL ($p_{\text{holm}} = 0.0349$)
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;"><strong><code>E1</code> PASS</strong> ($p_{\text{holm}} = 0.0080$); <strong><code>E4</code> <code>Z_math</code> PASS</strong> vs Gaussian init at step 1000 ($113.86$ vs $123.30$, $p_{\text{holm}} = 0.0013$).</div>
+          </td>
+          <td>
+            <strong><code>E2</code> FAIL</strong> ($p_{\text{holm}} = 0.3527$); <strong><code>E3</code> FAIL</strong> ($R_s$ step-gauge dropped, $p_{\text{holm}} = 0.7602$)
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">Online hippocampus: $8.624\text{ ms/concept}$, <code>gram_r = 0.934</code>, <code>CKA = 0.932</code>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Spin-Out Status (<code>EXP-NEXT-07</code>)</strong></td>
+          <td><span class="status-pill preliminary">HELD_PENDING_GATE19F</span></td>
+          <td>Awaiting <code>Gate 19F</code> ($2 \times 2$ + <code>Z_perm</code> + wall-clock parity)</td>
+          <td><code>1.29–1.34×</code> step-time overhead in <code>E5</code> still requires wall-clock parity closure before spin-out release.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

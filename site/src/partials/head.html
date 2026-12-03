@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} — Coherence Lattice</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="Michael Sharpe">
+<link rel="icon" type="image/svg+xml" href="{{ROOT}}/favicon.svg">
+<link rel="alternate" type="text/markdown" title="Coherence Lattice Agent Orientation (llms.txt)" href="{{ROOT}}/llms.txt">
+<link rel="alternate" type="application/json" title="Coherence Lattice Agent Manifest" href="{{ROOT}}/.well-known/agent.json">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('coh-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (_) {}
+})();
+</script>
+<link rel="stylesheet" href="{{ROOT}}/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="{{ROOT}}/styles/main.css">
+<script defer src="{{ROOT}}/vendor/katex/katex.min.js"></script>
+<script defer src="{{ROOT}}/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<div class="app-shell{{SHELL_CLASS}}">

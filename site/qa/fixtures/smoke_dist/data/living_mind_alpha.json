@@ -1,0 +1,53 @@
+{
+  "d404": { "status": "PASS" },
+  "d405": { "status": "PASS" },
+  "d409": { "status": "PASS" },
+  "d410": {
+    "status": "PASS",
+    "n_seeds": 20,
+    "w1_w2_arms": {
+      "W1_passive_carry": {
+        "distractor_delay": {
+          "joint_acc": { "n_seeds": 20, "mean": 0.483333 }
+        }
+      },
+      "W1_active_wc": {
+        "distractor_delay": {
+          "joint_acc": { "n_seeds": 20, "mean": 0.870833 }
+        }
+      }
+    }
+  },
+  "d411": { "status": "FALSIFIED", "delta_32": 24.5 },
+  "goc_honest": {
+    "gpt2_battery_v3": { "verdict": "negative" },
+    "pythia410m_armB": { "c3pp_bug_struck": { "status": "struck" }, "arm_b": "saturates_dK_dt_0" }
+  },
+  "alpha_tiers": {
+    "codata": {
+      "inv_alpha": 137.035999206,
+      "g_electron": 2.002319304361
+    },
+    "tier1_skeleton": {
+      "z": 4,
+      "K_BKT": 0.6366197723675814,
+      "R0": 0.3032024617,
+      "R0_erratum": 0.2975
+    },
+    "tier2_clr_endpoint": {
+      "inv_alpha_bkt": 137.03205,
+      "ppm_from_codata": 28.81,
+      "inv_alpha_static": 143.134,
+      "static_error_pct": 4.4
+    },
+    "tier3_conventions": {
+      "l_matching": 1,
+      "l_derivable": false
+    },
+    "tier4_lce": {
+      "inv_alpha_lce": 137.035999,
+      "ppb_from_codata": 1.5,
+      "g_factor": 2.002319304355
+    }
+  }
+}

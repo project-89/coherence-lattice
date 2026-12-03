@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoheCore &amp; Model Compression</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/lohecore/">LoheCore</a>
+      <a href="/mind/">Living Mind</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Transformer Anatomy, M7+M8 &amp; LoheCore</h1>
+    <div class="interactive-panel" id="lohecore-lab">
+      <div class="controls">
+        <label for="theta-b">θ_m B Cutoff</label>
+        <input id="theta-b" type="range" min="0.2" max="3.1" step="0.1" value="1.6">
+      </div>
+      <canvas id="lohecore-canvas" width="440" height="160"></canvas>
+      <div class="readout" id="lohecore-readout">θ_m B = 1.60</div>
+    </div>
+
+    <section class="pedagogy-card">
+      <h2>Compression Ledger &amp; Boundaries</h2>
+      <ul>
+        <li>Gate 18 Cross-Tokenizer Portable Memory: 198/200 (99.0%).</li>
+        <li>M7+M8 64K Re-Basing &amp; Semantic IVF: 0.39% history (12/12), 4.74× fewer nodes.</li>
+        <li>Gate 19C (LoheCore Opus Pass 4): FAIL (3/11, unsupported).</li>
+        <li>XFER Boundary: Non-reciprocal Q ≠ K transport remains OPEN (0 Lean formalization, does not transfer directly).</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    import { initCommon, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    const canvas = document.getElementById('lohecore-canvas');
+    const slider = document.getElementById('theta-b');
+    const readout = document.getElementById('lohecore-readout');
+    const render = () => {
+      const v = Number(slider.value);
+      drawWaveCanvas(canvas, v * 2, v * 0.5, '#b45309');
+      readout.textContent = `θ_m B = ${v.toFixed(2)}`;
+    };
+    slider.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

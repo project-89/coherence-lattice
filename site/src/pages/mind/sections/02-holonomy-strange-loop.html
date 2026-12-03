@@ -1,0 +1,176 @@
+<!-- @meta
+{
+  "title": "02 · Holonomy, Strange Loops & Levi-Civita Globe",
+  "track": "mind",
+  "trackLabel": "Living Mind",
+  "subtitle": "River and riverbed (dK/dt = 0 vs living), toroidal winding pi_1(T^2), and 3D curved-space holonomy",
+  "description": "3D interactive Levi-Civita parallel transport triangle globe (drag to orbit, width & peak latitude), S^1/S^2/T^2 fundamental group winding, latitude-loop holonomy, and curvedQuatTriangle_holonomy_obstruction.",
+  "wide": true,
+  "prev": { "label": "01 · The Edge & Flux", "href": "/mind/sections/01-the-edge.html" },
+  "next": { "label": "03 · Criteria C1–C4 & GoC", "href": "/mind/sections/03-criteria-c1-c4.html" },
+  "prerequisites": [
+    { "label": "Topology & Manifolds Primer", "href": "/curriculum/topology-manifolds/" },
+    { "label": "Gauge & Holonomy Primer", "href": "/curriculum/gauge-holonomy/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/mind/holonomy.js"]
+}
+@endmeta -->
+
+<style>
+  details.math-expander {
+    margin: 1.4em 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    padding: 4px 16px;
+  }
+  :root:not([data-theme="light"]) details.math-expander {
+    background: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgba(148, 176, 232, 0.18);
+  }
+  details.math-expander > summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.math-expander > summary::-webkit-details-marker { display: none; }
+  details.math-expander > summary::after {
+    content: "Expand formal math +";
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+  details.math-expander[open] > summary::after {
+    content: "Hide formal math −";
+  }
+  details.math-expander[open] > summary {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+</style>
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/mind/">&larr; Track 4: Living Mind</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Section 02 &middot; Holonomy &amp; Strange Loops</span>
+</nav>
+
+<h1>A Riverbed and a River: Holonomy &amp; Strange Loops<span class="subtitle">Why walking a closed loop on a curved surface twists your compass—and carries geometric memory</span></h1>
+
+<p class="lead">
+  Think of a river and its bed. The water is the active trajectory; the riverbed is the coupling field $K_{ij}$. In frozen substrates ($dK/dt = 0$), the riverbed never adapts between prompts—on <code>Pythia-410M</code> Arm B, static structural geometry saturates between $0.3\text{B}$ and $4\text{B}$ tokens. In a living substrate ($dK/dt \neq 0$), trajectory and riverbed co-evolve, leaving curvature memory around closed loops.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="hol-globe-sec">
+  <h2 id="hol-globe-sec">1. See &amp; Touch First: 3D Levi-Civita Triangle Globe</h2>
+  <div class="pedagogy-card">
+    <p class="no-indent" style="margin-bottom:0;">
+      <strong>The Intuition:</strong> Walk straight ahead around a geodesic triangle on Earth—east along the equator, up to a peak latitude, and straight back to your starting point—keeping a compass arrow pointing &ldquo;straight ahead&rdquo; at every step. On a flat floor, the arrow comes back unchanged ($0^\circ$). On a curved 3D sphere, it comes back <strong>twisted by the exact solid angle $\Omega$ enclosed by your loop</strong>. Drag the 3D globe below to inspect it from any side, or adjust loop width and peak latitude.
+    </p>
+  </div>
+
+  <figure class="interactive-panel" id="fig-globe">
+    <canvas id="holonomy" width="440" height="440" role="img" aria-label="Interactive 3D Levi-Civita parallel transport around a geodesic triangle on a globe vs a flat floor"></canvas>
+    <div class="controls">
+      <button type="button" id="mode-sphere" class="primary" aria-pressed="true">Globe ($S^2$)</button>
+      <button type="button" id="mode-flat" aria-pressed="false">Flat floor ($\mathbb{R}^2$)</button>
+      <div class="control">
+        <label for="width">Loop width $\Delta\lambda$ <span class="val" id="width-val">70°</span></label>
+        <input type="range" id="width" min="20" max="120" step="1" value="70">
+      </div>
+      <div class="control">
+        <label for="hol-peak-lat">Peak latitude $\phi_{\text{peak}}$ <span class="val" id="hol-peak-val">90°</span></label>
+        <input type="range" id="hol-peak-lat" min="25" max="90" step="1" value="90">
+      </div>
+      <button type="button" id="play" class="primary">Carry the arrow</button>
+    </div>
+    <figcaption>
+      Drag the sphere directly to orbit in 3D. Every edge of the blue loop is a true great-circle geodesic; discrete Levi-Civita transport twists the orange vector by the shaded solid angle $\Omega$.
+      <span class="readout" id="globe-readout">Back at start: arrow twisted 70.0° = solid angle Ω.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="hol-pi1-sec">
+  <h2 id="hol-pi1-sec">2. Play &amp; Explore: Which Shapes Hold a Loop? ($\pi_1$)</h2>
+  <p class="no-indent">
+    For a trajectory to return &ldquo;the same, yet changed by what it encircled,&rdquo; the manifold&rsquo;s <dfn class="glossary-term" data-term="topology">fundamental group</dfn> $\pi_1(\mathcal{M})$ must support non-contractible cycles. A sphere $S^2$ shrinks every loop to a point ($\pi_1(S^2) = 0$); a torus $T^2$ ($\pi_1(T^2) = \mathbb{Z} \times \mathbb{Z}$) carries two independent winding counts. Drag the 3D shapes below to orbit them.
+  </p>
+
+  <figure class="interactive-panel" id="fig-loop">
+    <canvas id="canvas-loop" width="680" height="360" aria-label="Comparison of loops on S1 circle, S2 sphere, and T2 torus"></canvas>
+    <div class="controls">
+      <button type="button" id="loop-circle">Circle $S^1$</button>
+      <button type="button" id="loop-sphere">Sphere $S^2$</button>
+      <button type="button" id="loop-torus" class="primary">Torus $T^2$</button>
+    </div>
+    <figcaption id="loop-cap"></figcaption>
+  </figure>
+
+  <h3>Latitude-Loop Holonomy &amp; Compass</h3>
+  <figure class="interactive-panel" id="fig-hol">
+    <canvas id="canvas-hol" width="680" height="360" aria-label="Latitude loop holonomy on curved sphere vs flat patch"></canvas>
+    <div class="controls" id="hol-controls">
+      <button type="button" id="hol-flat">Flat patch</button>
+      <button type="button" id="hol-curved" class="primary">Curved (sphere)</button>
+    </div>
+    <figcaption>
+      Drag the $S^2$ globe on the left to orbit in 3D. Faint arrow marks start orientation; orange arrow tracks transported direction.
+      <span class="readout" id="hol-readout">Ω = 0.00 sr · holonomy = 0° · 𝓘(γ) = 0.00</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="hol-formal-sec">
+  <h2 id="hol-formal-sec">3. Formal Math &amp; Lean 4 Holonomy Obstruction</h2>
+  <details class="math-expander">
+    <summary><span>Self-Observation Index $\mathcal{I}(\gamma)$ &amp; Lean 4 Curvature Theorems</span></summary>
+    <div class="equation-block" id="eq-holonomy">
+      <div class="eq-status-row">
+        <span class="status-pill preliminary">Empirical Definition · Unformalized Index</span>
+        <span class="status-pill proven">PROVEN · Lean 4 Curvature Obstruction</span>
+      </div>
+      <div class="eq-display">
+        <span class="eq-symbol state" data-symbol="Igamma">&#x1D4D8;(&gamma;)</span>
+        &nbsp;=&nbsp;
+        <span class="eq-symbol op" data-symbol="Hol">(&#x7c;Tr Hol(&gamma;) &minus; D&#x7c; / D)</span>
+        &nbsp;&middot;&nbsp;
+        <span class="eq-symbol struct" data-symbol="Lratio">(L(&gamma;) / diam(M))</span>
+      </div>
+      <p class="eq-prompt">Click any colored symbol to inspect its geometric role.</p>
+      <div class="eq-detail"></div>
+      <div class="eq-howitworks">
+        <span class="label">In words</span>
+        On a 2D sphere ($D=2$), a closed latitude loop at colatitude $\theta_L$ accumulates holonomy angle $\Delta = \Omega = 2\pi(1-\cos\theta_L)$, simplifying to $\mathcal{I}(\gamma) = (1 - \cos\Delta)\,(L/\pi)$. While the scalar $\mathcal{I}(\gamma)$ is an operational empirical index, the underlying curved-space holonomy obstruction is machine-checked in Lean 4.
+      </div>
+      <div class="eq-provenance">
+        <span>Lean 4:</span>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.UnifiedManifold.curvedQuatTriangle_holonomy_obstruction"><code>curvedQuatTriangle_holonomy_obstruction</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.OrthogonalHub.triangleHolonomy_le_sum_hub_errors"><code>triangleHolonomy_le_sum_hub_errors</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.FrameGaugeNegative.singlePattern_holonomy_zero"><code>singlePattern_holonomy_zero</code></a>
+      </div>
+    </div>
+  </details>
+</section>
+
+<div class="aside">
+  <span class="label">Empirical Note</span>
+  <span id="pythia-armb-note">Pythia-410M Arm B (frozen $dK/dt = 0$ topology) shows 0/7 own-twin axes surviving Holm correction and saturates across late checkpoints.</span>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Instrument Status</span>
+  Our curvature/holonomy battery <code>C3'</code> failed its own noisy development ruler (<code>C3_RULER_DEV.md</code>) and remained <code>NOT_RUN</code> on GPT-2; on Pythia-410M Arm B, the exploratory <code>C3''</code> pass was struck because a sentinel check discarded valid <code>note == 'ok'</code> cells. Holonomy is therefore shown here as an exact geometric definition and open measurement frontier.
+</div>

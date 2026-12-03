@@ -1,0 +1,193 @@
+<!-- @meta
+{
+  "title": "Mathematical Toolkit (Curriculum)",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "From a single tone to the hypersphere, SVD/Procrustes, free energy, and Lean 4 graphs — assuming zero prior math",
+  "description": "Three-tier interactive mathematical toolkit: Beginner (sound workshop, rotations), Intermediate (topology, frozen transformer anatomy, gauge holonomy, graph spectra, von Mises, SO(D), SVD & Procrustes, free energy & entropy), and Advanced (Lohe hypersphere, living K, BKT transition, coarse-graining, formal proof & Lean 4).",
+  "wide": true,
+  "prev": { "label": "Glossary & Prerequisites", "href": "/glossary.html" },
+  "next": { "label": "00. Phase, Beats & Sync", "href": "/curriculum/sections/00-phase-and-sound.html" },
+  "prerequisites": [],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Track 0 &middot; Mathematical Toolkit</span>
+</nav>
+
+<h1>Mathematical Toolkit<span class="subtitle">From a single tone to hyperspheres, Procrustes, free energy, and Lean 4 — assuming zero prior math</span></h1>
+
+<p class="lead">
+  The unified paradigm moves through real geometry, statistical physics, and machine-checked formalization. Whenever a word stops you&mdash;<em>phase</em>, <em>rotation</em>, <em>holonomy</em>, <em>Fiedler vector</em>, <em>singular value</em>, <em>free energy</em>, or <em><code>sorry: 0</code></em>&mdash;this toolkit builds that idea from physical intuition first, lets you hear or drag it live, and puts the formal notation last.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="tier-beginner">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:1.8em 0 0.4em;">
+    <span class="layer-badge intuition">Tier 1 &middot; Beginner</span>
+    <h2 id="tier-beginner" style="margin:0;">Hear It First</h2>
+  </div>
+  <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
+    Phase, sound, resonance, and rigid shape. Zero math prerequisites; ears recommended.
+  </p>
+
+  <div class="card-grid">
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">
+      <div class="pillar-card-head">
+        <h3>00. Phase, Beats &amp; Sync</h3>
+        <span class="card-meta">WebAudio</span>
+      </div>
+      <p>What phase is, why detuned tones beat, and the audible moment coupling locks two rhythms into one.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sound-workshop/">
+      <div class="pillar-card-head">
+        <h3>Sound Workshop (4 Sections)</h3>
+        <span class="card-meta">96&times;96 FDTD</span>
+      </div>
+      <p>Harmonographs, Chladni sand plates, live 2D wave PDE nodal lines, and free-edge coupled drivers.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/01-rotations.html">
+      <div class="pillar-card-head">
+        <h3>01. Rotations &amp; Dot Products</h3>
+        <span class="card-meta">Isometry</span>
+      </div>
+      <p>Rotation preserves internal distances; cosine measures agreement; two star maps one rotation apart.</p>
+    </a>
+  </div>
+</section>
+
+<section aria-labelledby="tier-intermediate">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2.2em 0 0.4em;">
+    <span class="layer-badge formalism">Tier 2 &middot; Intermediate</span>
+    <h2 id="tier-intermediate" style="margin:0;">The Language of Structure</h2>
+  </div>
+  <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
+    One geometric or physical tool per module, connecting intuitive pictures directly to Tracks 1&ndash;5.
+  </p>
+
+  <div class="card-grid">
+    <a class="pillar-card" href="{{ROOT}}/curriculum/topology-manifolds/">
+      <div class="pillar-card-head">
+        <h3>02. Topology &amp; Manifolds</h3>
+        <span class="card-meta">3 Sections</span>
+      </div>
+      <p>What survives stretching, locally flat charts on curved surfaces, winding numbers, $\pi_1$, and $H_1$.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/">
+      <div class="pillar-card-head">
+        <h3>03. Inside a Transformer</h3>
+        <span class="card-meta">4 Sections</span>
+      </div>
+      <p>Frozen coupling anatomy ($dK/dt = 0$): tokens on $S^{D-1}$, softmax coupling, residual transport, and concentration.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/gauge-holonomy/">
+      <div class="pillar-card-head">
+        <h3>04. Gauge &amp; Holonomy</h3>
+        <span class="card-meta">3 Sections</span>
+      </div>
+      <p>Parallel transport around curved loops, local gauge conventions, Foucault precession, and Gauss&ndash;Bonnet area.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/graphs-spectra/">
+      <div class="pillar-card-head">
+        <h3>05. Graphs &amp; Spectra</h3>
+        <span class="card-meta">3 Sections</span>
+      </div>
+      <p>Spring-chain normal modes, graph Laplacian $L = D - K$, and Fiedler bottleneck detector $(v_2, \lambda_2)$.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/06-von-mises.html">
+      <div class="pillar-card-head">
+        <h3>06. The von Mises Circle</h3>
+        <span class="card-meta">$R_0 \approx 0.303$</span>
+      </div>
+      <p>Why circular averaging avoids wrap traps and gives $R_0(K) = I_1(K)/I_0(K)$ and $R_0(2/\pi) \approx 0.30320246$.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">
+      <div class="pillar-card-head">
+        <h3>07. Rotation Groups $SO(D)$</h3>
+        <span class="card-meta">Turntables</span>
+      </div>
+      <p>Why $SO(2)$ commutes, $SO(3)$ does not, and $SO(D)$ decomposes into independent 2D plane rotations.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/svd-procrustes.html">
+      <div class="pillar-card-head">
+        <h3>NEW &middot; SVD &amp; Procrustes</h3>
+        <span class="card-meta">Closed-Form</span>
+      </div>
+      <p>Rotate&ndash;stretch&ndash;rotate ($A = U\Sigma V^\top$), participation ratio $d_{\text{eff}}$, and exact Procrustes solver $Q^\star = UV^\top$.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/free-energy-entropy.html">
+      <div class="pillar-card-head">
+        <h3>NEW &middot; Free Energy &amp; Entropy</h3>
+        <span class="card-meta">$F = E - TS$</span>
+      </div>
+      <p>From ink in water to $F = E - TS$, polar vs. nematic liquid-crystal order, and $C = I_\phi \cdot \rho$ vs. $\|C\|_F^2$.</p>
+    </a>
+  </div>
+</section>
+
+<section aria-labelledby="tier-advanced">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2.2em 0 0.4em;">
+    <span class="layer-badge evidence">Tier 3 &middot; Advanced</span>
+    <h2 id="tier-advanced" style="margin:0;">The Frontier&rsquo;s Mathematics</h2>
+  </div>
+  <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
+    Where the toolkit meets the Core Law, critical phase walls, scale invariance, and machine-checked Lean 4 verification.
+  </p>
+
+  <div class="card-grid">
+    <a class="pillar-card" href="{{ROOT}}/curriculum/lohe-hypersphere/">
+      <div class="pillar-card-head">
+        <h3>08. Lohe on $S^{D-1}$</h3>
+        <span class="card-meta">3 Sections</span>
+      </div>
+      <p>Hypersphere coupled-oscillator flows, agreement-chosen $K_{ij}$, and token trajectories on $S^{D-1}$.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/living-k/">
+      <div class="pillar-card-head">
+        <h3>09. Living $K_{ij}(t)$</h3>
+        <span class="card-meta">3 Sections</span>
+      </div>
+      <p>Quenched vs. adaptive couplings, clickable CLR phase portrait, and Fiedler bridge self-repair.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/bkt-transition/">
+      <div class="pillar-card-head">
+        <h3>10. The BKT Transition</h3>
+        <span class="card-meta">$K_{\text{BKT}} = 2/\pi$</span>
+      </div>
+      <p>Topological vortices, the $\ln R$ energy&ndash;entropy balance, and why the unbinding wall sits at $2/\pi$.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/coarse-graining/">
+      <div class="pillar-card-head">
+        <h3>11. Coarse-Graining &amp; RG</h3>
+        <span class="card-meta">3 Sections</span>
+      </div>
+      <p>Block squinting across scales, renormalization fixed points, and why distinct microscopic rules share one IR law.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/sections/formal-proof-lean.html">
+      <div class="pillar-card-head">
+        <h3>NEW &middot; Formal Proof &amp; Lean 4</h3>
+        <span class="status-pill proven">0 sorry</span>
+      </div>
+      <p>Plain-language guide to propositions, <code>AXIOM_ALLOWLIST</code>, <code>sorry: 0</code>, and live <code>lean_foundation.json</code> proof DAG traversal.</p>
+    </a>
+  </div>
+</section>

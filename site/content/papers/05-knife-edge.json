@@ -1,0 +1,40 @@
+{
+  "order": 5,
+  "slug": "knife-edge",
+  "number": "Falsification Report",
+  "version": "v1.0",
+  "date": "2026-11",
+  "track": "Compression & Anatomy",
+  "repo": "project-89/coherence-compression",
+  "repo_path": "coherence-compression/papers/knife_edge/",
+  "status_class": "falsified",
+  "status_label": "FALSIFIED / SCOPED NEGATIVE WITH MECHANISM",
+  "title": "Knife-Edge States in Lossy KV-Cache Compression",
+  "subtitle": "A negative result with a mechanism: why separatrix decode flips cannot be repaired or cheaply detected from the compressed side",
+  "tldr": "Across eleven pre-registered experiments on Gemma4-26B-A4B-it (16K context)—seven repair actuators including gradient-oracle exact rows and four gate detectors including a unit-verified differential two-point probe—every attempt to repair or cheaply detect rare knife-edge decode flips from lossy KV summaries failed. The mechanism is one-dominant-attractor capture at a decision separatrix: detection is equivalent to shadow decode, motivating lossless reversible virtual memory (M7+M8) over lossy eviction.",
+  "metrics": [
+    { "label": "Pre-Registered Experiments", "value": "11 Refuted", "note": "7 repair actuators + 4 compressed-side detectors" },
+    { "label": "Flips Recovered by Repair", "value": "0 / 6", "note": "Granularity sweep flat over 2.5 orders of magnitude" },
+    { "label": "Root Mechanism", "value": "Separatrix Capture", "note": "Wrong basin is locally as smooth as the right one" },
+    { "label": "Design Consequence", "value": "M7 + M8 Unfold", "note": "Reversible virtual memory instead of lossy eviction" }
+  ],
+  "core_equation_id": "eq-paper-knife-edge",
+  "core_equation_badge": "MEASURED REFUTATION · 0 LEAN NODES",
+  "core_equation_badge_class": "falsified",
+  "core_equation_tex": "\\operatorname{Detect}_{\\text{lossy}}(\\htmlData{symbol=lossy_state}{\\htmlClass{eq-symbol state}{\\hat{c}_t}}) \\;\\not\\!\\implies\\; \\htmlData{symbol=separatrix_flip}{\\htmlClass{eq-symbol op}{\\mathbb{1}\\!\\left[\\arg\\max p_{\\text{exact}}(t) \\neq \\arg\\max p_{\\text{lossy}}(t)\\right]}} \\quad \\Longrightarrow \\quad \\htmlData{symbol=shadow_decode}{\\htmlClass{eq-symbol struct}{\\text{Detection} \\equiv \\text{Shadow Decode}}}",
+  "key_findings": [
+    "Lossy KV eviction and summarization look accurate in aggregate (perplexity / average KL) while silently flipping rare knife-edge decode decisions.",
+    "One-dominant-attractor capture explains why compressed-side fragility gates fail: once compressed dynamics settle into the wrong basin, local curvature and entropy look completely calm and confident.",
+    "Deliberately scoped with full candor: one model (Gemma4-26B-A4B-it), ≤ 26 samples, four clean knife-edge specimens, zero cross-model replication—explicitly labeled a measured refutation rather than a theorem.",
+    "Directly drove the architectural pivot to reversible streaming virtual memory (M7+M8 Fold-KV & 64K content-frame re-basing in Gates 16A–18)."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.contraction_depth_le_log"
+  ],
+  "interactive_exhibit": {
+    "label": "Open Fold-KV & IR-Radar Interactive Lab →",
+    "href": "/lohecore/03-fold-kv-and-ir-radar.html"
+  },
+  "reproduce_cmd": "cd coherence-lattice/coherence-compression/papers/knife_edge\ncat paper.md",
+  "bibtex": "@misc{sharpe2026knife_edge,\n  author = {Sharpe, Michael},\n  title  = {Knife-Edge States in Lossy KV-Cache Compression: A Negative Result With a Mechanism},\n  year   = {2026},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/coherence-compression (papers/knife\\_edge)}\n}"
+}

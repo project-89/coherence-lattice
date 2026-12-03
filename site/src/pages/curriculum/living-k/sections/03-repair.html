@@ -1,0 +1,77 @@
+<!-- @meta
+{
+  "title": "Repair: The Flagship Demonstration",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "A geometric memory stored in K_{ij} heals frayed bonds automatically — and Fiedler protection rescues broken bridges",
+  "description": "Probe, fray, vaporize, and heal a memory stored in a 10x10 coupling lattice, then test Shannon-only vs. Fiedler-protected CLR on an 8-node barbell bridge.",
+  "prev": { "label": "02 · The Rule in Motion", "href": "/curriculum/living-k/sections/02-the-rule.html" },
+  "next": { "label": "BKT Transition Module", "href": "/curriculum/bkt-transition/" },
+  "prerequisites": [
+    { "label": "02 · The Rule in Motion", "href": "/curriculum/living-k/sections/02-the-rule.html" },
+    { "label": "03 · The Fiedler Mode", "href": "/curriculum/graphs-spectra/sections/03-fiedler.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/curriculum/living-k/03-repair.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/living-k/">&larr; living K module</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">living K 03 / 03 &middot; advanced</span>
+</nav>
+
+<h1>Repair<span class="subtitle">A memory stored in $K_{ij}$ that heals frayed bonds &mdash; and the bridge only topology can save</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">In <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">Foundations &sect;05</a>, an attractor was stored as fixed couplings $K_{ij} \propto \cos(\xi_i - \xi_j)$. Now turn the dynamical law back on: because the memory <em>lives inside the coupling field</em>, fraying bonds weakens recall, yet letting the network settle in its pattern regrows every damaged bond automatically &mdash; without a copy, teacher, or error gradient.</p>
+
+<h2>1. Fray it, and it heals &mdash; vaporize it, and it stays dead</h2>
+
+<p>The $10 \times 10$ lattice stores a two-phase flag strictly in its bond weights $K_{ij}$. Run <strong>Probe recall</strong> (45%-corrupted cues settled with $K$ frozen), <strong>Fray</strong> (cut 55% of pattern bonds down to $K = 0.03$), then <strong>Heal (sleep episode)</strong> and probe again. Finally reset and try <strong>Vaporize instead</strong> ($K = 0.00$): because $R_0(0) = 0$, $K=0$ is an absorbing state that alignment alone can never re-ignite.</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-repair">
+  <canvas id="canvas-repair" width="680" height="470"></canvas>
+  <div class="controls" id="repair-controls">
+    <button id="rp-probe" class="primary">Probe recall</button>
+    <button id="rp-fray">Fray the memory</button>
+    <button id="rp-vaporize">Vaporize instead</button>
+    <button id="rp-heal">Heal (sleep episode)</button>
+    <button id="rp-reset">Reset &amp; re-carve</button>
+  </div>
+  <figcaption>A $10 \times 10$ lattice storing a two-domain attractor in $K_{ij}$. Frayed bonds ($K=0.03$) regrow during settled sleep via neighbor-held alignment; vaporized bonds ($K=0$) remain permanently dead at the $R_0(0) = 0$ absorbing state. <span id="rp-readout" class="readout">recall = &mdash;</span></figcaption>
+</figure>
+
+<h2>2. The bridge only structural sensitivity can save</h2>
+
+<p>Two 4-node cliques with opposing natural frequencies are connected by one bridge edge. Under local Shannon-only adaptation, phase shear across the bridge kills the bridge bond ($K_{\text{bridge}} \to 0$) and collapses algebraic connectivity $\lambda_2 \to 0$. Switch on the budget-conserving <strong>Fiedler structural channel</strong> from <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a> and <a href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">Graphs &amp; Spectra &sect;03</a>: because it adds sensitivity $(v_{2,i}-v_{2,j})^2$ independently of $R_0(K)$, it both preserves living bridges and resurrects severed ones:</p>
+
+<figure class="interactive-panel" id="fig-bridge">
+  <canvas id="canvas-bridge" width="680" height="400"></canvas>
+  <div class="controls" id="bridge-controls">
+    <button id="br-toggle" class="primary">Structural channel: OFF</button>
+    <button id="br-reset">Restart</button>
+  </div>
+  <figcaption>Two frequency-detuned 4-node clusters joined by a single bridge. With the structural channel OFF, the bridge dies and $\lambda_2 \to 0$; toggle it ON (even after death) to rebuild the bridge and restore $C$. <span id="br-readout" class="readout">bridge K = &mdash; &middot; &lambda;&#8322; = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-repair">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.simpleFiedlerEdgeEigenbranch_derivative"><code>simpleFiedlerEdgeEigenbranch_derivative</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.JointCoherenceAscent.fiedler_coherence_ascent"><code>fiedler_coherence_ascent</code> &rarr;</a>
+  </div>
+  $$
+  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}_{ij}}} = \htmlData{symbol=eta_shannon}{\htmlClass{eq-symbol param}{\eta_{\text{shannon}}}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos\Delta\theta_{ij}}} - \frac{2\htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}}\right) + \htmlData{symbol=eta_struct}{\htmlClass{eq-symbol param}{\eta_{\text{struct}}}}\,\htmlData{symbol=Iphi}{\htmlClass{eq-symbol struct}{I_\phi}}\left[\htmlData{symbol=v2gap}{\htmlClass{eq-symbol op}{(v_{2,i}-v_{2,j})^2}} - \overline{\Delta v_2^2}\right]
+  $$
+  <p class="math-note">At $K_{ij} = 0$, the Shannon term vanishes identically ($R_0(0) = 0$), creating the absorbing silence seen under vaporization. Only the additive Fiedler sensitivity term $(v_{2,i}-v_{2,j})^2 - \overline{\Delta v_2^2}$ can inject coupling across an unseeded topological bottleneck.</p>
+</div>
+
+<div class="layer-badge evidence">Layer 4 &middot; Evidence &amp; Bridge</div>
+<p>In the 100-cell simulation above across seeded trials, fraying 55% of bonds drops recall from $\sim 94\%$ to $\sim 88\%$, and one sleep episode restores $100\%$ recall while pruning misaligned boundary edges; vaporizing leaves $0\%$ regrowth. At full lattice scale in <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a>, adding the budget-conserving Fiedler structural correction recovers coherence capital $C$ monotonically from zero across vortexed configurations.</p>
+

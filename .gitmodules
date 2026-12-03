@@ -7,3 +7,6 @@
 [submodule "platonic-manifolds"]
 	path = platonic-manifolds
 	url = https://github.com/project-89/platonic-manifolds.git
+[submodule "geometry-of-consciousness"]
+	path = geometry-of-consciousness
+	url = https://github.com/project-89/geometry-of-consciousness.git

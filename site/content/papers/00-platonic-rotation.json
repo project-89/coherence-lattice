@@ -1,0 +1,41 @@
+{
+  "order": 0,
+  "slug": "platonic-rotation",
+  "number": "Paper 00",
+  "version": "v1.0",
+  "date": "2026-11",
+  "track": "Manifold & Zero-NN",
+  "repo": "project-89/platonic-manifolds",
+  "repo_path": "platonic-manifolds/papers/00_platonic_rotation/",
+  "status_class": "measured",
+  "status_label": "MEASURED · 99.3% TOP-1",
+  "title": "The Platonic Rotation",
+  "subtitle": "Constructive orthogonal alignment between independent frozen text encoders on the unit hypersphere",
+  "tldr": "Independent frozen text encoders with different dimensions and architectures encode the same corpus as rotated copies of one shared relational geometry. A single closed-form orthogonal rotation Q* ∈ O(D) aligns Gemini-001 (768d) and OpenAI text-embedding-3-large (3072d) to 99.3% held-out top-1 retrieval inside a shared D* ≈ 109–134 subspace.",
+  "metrics": [
+    { "label": "Held-Out Top-1 Retrieval", "value": "99.3%", "note": "Gemini-001 (768d) ↔ OpenAI-3-large (3072d)" },
+    { "label": "Shared Intrinsic Rank D*", "value": "109 – 134", "note": "Remaining axes carry encoder-specific noise" },
+    { "label": "Encoder Family Tested", "value": "7 Encoders", "note": "Monotone centrality scaling (+0.022/decade)" },
+    { "label": "New Metric Introduced", "value": "PCS", "note": "Label-free Platonic Centroid Score ∈ [0, 1]" }
+  ],
+  "core_equation_id": "eq-paper-platonic-rotation",
+  "core_equation_badge": "PROVEN (Lean 4) · Optimality",
+  "core_equation_badge_class": "proven",
+  "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|A Q - B\\|_F}} = \\htmlData{symbol=UVt}{\\htmlClass{eq-symbol struct}{U V^\\top}}, \\\\\n\\htmlData{symbol=AtB}{\\htmlClass{eq-symbol state}{A^\\top B}} &= \\htmlData{symbol=USVt}{\\htmlClass{eq-symbol struct}{U \\Sigma V^\\top}}\n\\end{aligned}",
+  "key_findings": [
+    "Single closed-form Orthogonal Procrustes rotation maps Gemini-001 to OpenAI-3-large at 99.3% held-out top-1 accuracy over 600 unseen test pairs spanning 10 domains.",
+    "Within-family scaling across BGE (small 384d → base 768d → large 1024d) climbs monotonically (0.966 → 0.988 → 0.991) toward a shared external reference.",
+    "Higher-capacity encoders are more central in the pairwise alignment graph (0.987 mean centrality) and carry lower triangle-closure residual (-0.039 per decade).",
+    "Honest scope: closed-form rotation requires paired anchors across frames; unanchored zero-shot domain swaps hit the provable K! automorphism barrier explored in Paper 01."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal",
+    "Foundation.Rung0.OrthogonalHub.exactIsometryHub_iff_symm_and_triangle"
+  ],
+  "interactive_exhibit": {
+    "label": "Open 3D Platonic Rotation Interactive Lab →",
+    "href": "/manifold/01-platonic-rotation.html"
+  },
+  "reproduce_cmd": "git clone --recursive https://github.com/project-89/coherence-lattice.git\ncd coherence-lattice && make init-platonic\ncd platonic-manifolds/papers/00_platonic_rotation && cat INDEX.md",
+  "bibtex": "@misc{sharpe2026platonic_rotation,\n  author = {Sharpe, Michael},\n  title  = {The Platonic Rotation: Constructive Orthogonal Alignment Between Frozen Text Encoders},\n  year   = {2026},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/00\\_platonic\\_rotation)}\n}"
+}

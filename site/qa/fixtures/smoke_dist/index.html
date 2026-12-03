@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coherence Lattice — Unified Paradigm (Smoke)</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="No AI, No Neural Networks, All Physics/Math/Geometry — coupled-oscillator coherence physics.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/glossary.html">Glossary</a>
+      <a href="/curriculum/">Curriculum</a>
+      <a href="/foundations/">Foundations</a>
+      <a href="/manifold/">Manifold</a>
+      <a href="/lohecore/">LoheCore</a>
+      <a href="/mind/">Living Mind</a>
+      <a href="/physics/alpha/">Physics (α)</a>
+      <a href="/lean/">Lean 4</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Coherence Lattice: Unified Paradigm</h1>
+    <p><strong>Standing Principle:</strong> No AI, No Neural Networks, All Physics/Math/Geometry. We discover pre-existing natural geometry via coupled-oscillator and coherence physics rather than training neural networks.</p>
+    <p>Budget note: analytic CPU computation costs $0 instead of $50 in cloud GPU runs.</p>
+
+    <div class="math-block">
+      <span class="katex"><span class="katex-mathml"><math><mi>C</mi><mo>=</mo><msub><mi>I</mi><mi>ϕ</mi></msub><mo>⋅</mo><mi>ρ</mi></math></span><span class="katex-html">C = I_φ · ρ</span></span>
+    </div>
+
+    <div class="interactive-panel" id="home-oscillator">
+      <span class="layer-badge">Intuition</span>
+      <span class="layer-badge">Interactive</span>
+      <div class="controls">
+        <label for="home-k">Coupling K</label>
+        <input id="home-k" type="range" min="1" max="10" step="1" value="3">
+        <button type="button" id="home-pulse">Pulse</button>
+      </div>
+      <canvas id="home-canvas" width="480" height="160"></canvas>
+      <div class="readout" id="home-readout">K = 3, C = 0.750</div>
+    </div>
+
+    <section class="pedagogy-card">
+      <h2>Verified Paradigm Ledger Summary</h2>
+      <ul>
+        <li>BKT critical coupling: R0(2/π) = 0.30320246; living endpoint 1/α_BKT = 137.032 (29 ppm).</li>
+        <li>Foundation Lean 4: 2,092 nodes (2,091 proven, 1 assumed K_BKT, 0 sorry, 927 module edges).</li>
+        <li>Nematic Lohe ≡ Higham NCM: CKA = 0.9991.</li>
+        <li>E6 v4 causal steering: 24.61% vs 2.92% Null (b); E7c chemistry: 34.68% vs 2.03%.</li>
+        <li>Gate 18 cross-tokenizer portable memory: 198/200 (99.0%).</li>
+        <li>Living Mind d410 working-context latch: 87.08% vs 48.33%.</li>
+      </ul>
+      <p><a href="/glossary.html">Start with Glossary</a> · <a href="/curriculum/">Enter Curriculum Toolkit</a></p>
+    </section>
+  </main>
+  <script type="module">
+    import { initCommon, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    const canvas = document.getElementById('home-canvas');
+    const slider = document.getElementById('home-k');
+    const readout = document.getElementById('home-readout');
+    let shift = 0;
+    const render = () => {
+      const k = Number(slider.value);
+      drawWaveCanvas(canvas, k, shift);
+      readout.textContent = `K = ${k}, C = ${(k / 12).toFixed(3)}`;
+    };
+    slider.addEventListener('input', render);
+    document.getElementById('home-pulse').addEventListener('click', () => { shift += 0.7; render(); });
+    render();
+  </script>
+</body>
+</html>

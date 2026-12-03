@@ -1,0 +1,154 @@
+<!-- @meta
+{
+  "title": "01 · Lean 4 Proof & Verification Primer",
+  "track": "lean",
+  "trackLabel": "Foundation Lean 4",
+  "subtitle": "What machine-checked proof guarantees—and what it explicitly leaves to experiment",
+  "description": "Plain-language Layer 1-4 introduction to Lean 4 formal verification, AXIOM_ALLOWLIST.txt, sorry: 0, reachesSpine, rung monotonicity, and the HARD BOUNDARY between mathematical deduction and empirical reality.",
+  "wide": false,
+  "prev": { "label": "Track 6 Overview", "href": "/lean/" },
+  "next": { "label": "02 · Full Registry & Organs", "href": "/lean/sections/02-registry-explorer.html" },
+  "prerequisites": [
+    { "label": "Formal Proof & Lean Primer", "href": "/curriculum/sections/formal-proof-lean.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/lean/">&larr; Track 6: Foundation Lean 4</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Section 01 &middot; Formal Logic Primer</span>
+</nav>
+
+<h1>How Machine-Checked Proofs Work<span class="subtitle">From everyday bookkeeping rules to Lean&rsquo;s kernel—without hand-waving</span></h1>
+
+<p class="lead">
+  Imagine auditing a bridge&rsquo;s blueprint with a strict structural inspector who refuses to accept &ldquo;clearly this beam holds&rdquo; unless every bolt traces back to three published material standards. Lean 4 is that inspector for mathematics.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>Layer 1: The Three-Rule Inspector</h2>
+<p>
+  Every theorem in <code>Foundation</code> compiles through Lean&rsquo;s trusted kernel. Instead of trusting prose, the kernel checks every logical step down to standard axioms listed in <code>AXIOM_ALLOWLIST.txt</code>:
+</p>
+<ul>
+  <li><strong><code>propext</code></strong> — two logical statements that imply each other are interchangeable.</li>
+  <li><strong><code>Classical.choice</code></strong> — standard classical reasoning (law of excluded middle / choosing witnesses).</li>
+  <li><strong><code>Quot.sound</code></strong> — equivalence classes behave consistently (essential for angles modulo $2\pi$ and orthogonal quotients).</li>
+</ul>
+
+<p>
+  Whenever an author tries to skip a hard proof step, Lean requires writing the keyword <code>sorry</code>—and flags the file. Across all <strong>{{LEAN_NODES}} unified declarations</strong> in <code>project-89/Foundation</code> (<code>main @ {{LEAN_SHA}}</code>), there are <strong>{{LEAN_PROVEN}} proven theorems</strong>, <strong>{{LEAN_ASSUMED}} explicitly assumed physical constant</strong> (<code>K_BKT = 2/π</code>), <strong>0 custom Lean axioms</strong>, and <strong><code>sorry: 0</code></strong>.
+</p>
+
+<details class="math-expander">
+  <summary>Why do you sometimes see <code>Meta</code> or <code>FrozenRootFlags</code> in the source tree?</summary>
+  <p style="margin:8px 0 0;color:var(--text-soft);">
+    Files like <code>Foundation/Meta.lean</code> and <code>Foundation/FrozenRootFlags.lean</code> define Lean bookkeeping metadata (such as <code>NodeMeta</code> records) imported by mathematical files so the registry generator can inspect them. They contain <strong>0 theorems</strong>—so our interactive explorer hides them by default to keep the genuine mathematical roots (<code>MotherPrimitive</code>, <code>Spine</code>, <code>Kuramoto</code>, <code>Bessel</code>) clear.
+  </p>
+</details>
+
+<h2>Layer 3: Interactive Verification Predicate</h2>
+<div class="equation-block" id="eq-lean-verify">
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="verified">verified(n)</span>
+    &nbsp;&iff;&nbsp;
+    <span class="eq-symbol param" data-symbol="axioms">axiom_basis(n) &sube; ALLOWLIST</span>
+    &nbsp;&and;&nbsp;
+    <span class="eq-symbol op" data-symbol="sorry">sorry(n) = false</span>
+    &nbsp;&and;&nbsp;
+    <span class="eq-symbol struct" data-symbol="rung">rung(n) &ge; imports</span>
+  </div>
+  <p class="eq-prompt">Click any colored symbol to inspect its role in the Foundation verification pipeline.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    A node counts as machine-verified only if every foundational axiom it touches lies inside the three-axiom allowlist, it contains zero <code>sorry</code> gaps, and its physical rung respects dependency order (Rung 0 substrate mathematics &rarr; Rung 1 2D EM/BKT &rarr; Rung 2 3D Diamond Matter).
+    <div style="margin-top:8px;font-size:0.86em;">
+      <span class="status-pill identity">Verification Contract</span>
+      &nbsp;<a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift">Inspect <code>Foundation.Rung0.Spine.clr_eq_clrDrift</code> (proven)</a>
+      &middot; <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT">Inspect <code>Foundation.Rung1.K_BKT</code> (assumed)</a>
+    </div>
+  </div>
+</div>
+
+<h2>Layer 4: Rung Monotonicity &amp; Branch Provenance</h2>
+<div class="table-scroll">
+  <table class="evidence-table">
+    <thead>
+      <tr>
+        <th>Property / Branch</th>
+        <th>Scope</th>
+        <th>Verified Count</th>
+        <th>Epistemic Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>project-89/Foundation</code></td>
+        <td><code>main @ {{LEAN_SHA}}</code></td>
+        <td>{{LEAN_NODES}} nodes ({{LEAN_PROVEN}} proven, {{LEAN_ASSUMED}} assumed, 0 <code>sorry</code>)</td>
+        <td>Canonical unified spine across {{LEAN_FILES}} <code>.lean</code> files and {{LEAN_EDGES}} module import edges. <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.energy_unit_eq_kuramoto">Inspect spine node &rarr;</a></td>
+      </tr>
+      <tr>
+        <td>Living Mind &amp; Obstruction Modules</td>
+        <td>Unified in <code>main</code></td>
+        <td>Waves 7–14 merged</td>
+        <td>Includes non-Abelian obstruction, delayed-credit, fiber-bundle curvature, and Wave-14 transport theorems (e.g., <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.BinaryTetrahedralObstruction.binaryTetrahedralToSU2_injective"><code>BinaryTetrahedralObstruction</code></a>, <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.WorkingContextDelayedCredit.gated_ctx_invariant_of_gate_false"><code>WorkingContextDelayedCredit</code></a>).</td>
+      </tr>
+      <tr>
+        <td><a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a></td>
+        <td>Rung 1 (EM / 2D)</td>
+        <td><code>kind: "assumed"</code></td>
+        <td>Explicitly marks $K_{\text{BKT}} = 2/\pi$ as an imported Kosterlitz marginality premise, not a CLR theorem.</td>
+      </tr>
+      <tr>
+        <td><code>reachesSpine</code> &amp; Rung Monotonicity</td>
+        <td>Rung 0 &rarr; 1 &rarr; 2</td>
+        <td>Checked across 58 keystones</td>
+        <td>Ensures Rung 0 substrate theorems never sneak in Rung 1/2 physical assumptions.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">HARD BOUNDARY</span>
+  Formal proof checks <strong>internal mathematical necessity given explicit premises</strong>. It cannot replace empirical measurement on frozen transformers (<code>dK/dt = 0</code>), molecules, or EEG—and it explicitly logs <code>K_BKT</code> as an <code>assumed</code> physical premise rather than disguising it as a derived constant.
+</div>
+
+<script type="module">
+import { wireEquation } from '../../js/common.js';
+
+wireEquation('eq-lean-verify', {
+  verified: {
+    name: 'verified(n) — Kernel-Checked Node',
+    pronounce: '"verified of n"',
+    description: 'Every declaration in generated/registry.yaml carries machine-extracted metadata verified directly by Lean 4 compilation.',
+    link: '/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift',
+    linkLabel: 'Inspect Spine.clr_eq_clrDrift →',
+  },
+  axioms: {
+    name: 'axiom_basis ⊆ AXIOM_ALLOWLIST',
+    pronounce: '"axiom basis subset allowlist"',
+    description: 'Permits only [propext, Classical.choice, Quot.sound]. Custom axioms or unsound escapes are automatically rejected.',
+  },
+  sorry: {
+    name: 'sorry(n) = false',
+    pronounce: '"zero sorry"',
+    description: 'Guarantees zero unproven placeholders anywhere in the proof term or its transitive dependencies.',
+    link: '/lean/sections/02-registry-explorer.html',
+    linkLabel: 'Inspect all {{LEAN_NODES}} nodes →',
+  },
+  rung: {
+    name: 'Rung Monotonicity (Rung 0 ≤ Rung 1 ≤ Rung 2)',
+    pronounce: '"rung monotonicity"',
+    description: 'Rung 0 (oscillators, Procrustes, Nematic Lohe, Bessel) may not import Rung 1 (K_BKT) or Rung 2 (z=4 diamond) premises.',
+    link: '/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT',
+    linkLabel: 'Inspect Rung 1 K_BKT premise →',
+  },
+});
+</script>

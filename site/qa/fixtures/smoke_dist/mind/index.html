@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living Mind &amp; Geometry of Consciousness</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/mind/">Living Mind</a>
+      <a href="/physics/alpha/">Physics (α)</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Living Mind (dK/dt ≠ 0) &amp; Holonomy</h1>
+    <div class="interactive-panel" id="mind-lab">
+      <div class="controls">
+        <label for="mind-k">Edge Drive</label>
+        <input id="mind-k" type="range" min="0" max="5" step="0.5" value="2">
+        <button type="button" id="mind-geom">Toggle Sphere/Flat</button>
+      </div>
+      <canvas id="mind-canvas" width="440" height="160"></canvas>
+      <div class="readout" id="mind-readout">Geometry: Sphere, Holonomy = 0.42 rad</div>
+    </div>
+
+    <section class="pedagogy-card">
+      <h2>Empirical Results &amp; Honest Negatives</h2>
+      <ul>
+        <li>Critical BKT coupling constant: R0(2/π) = 0.30320246.</li>
+        <li>d410 Working-Context Latch: 87.08% vs 48.33%.</li>
+        <li>d411 (LM-TEMPORAL-CREDIT v3): FALSIFIED — exponential eligibility trace decays to chance (24.5% at Δ=32).</li>
+        <li>GoC Honest Negatives: GPT-2 (negative), C3'' (struck), Arm B on Pythia-410M (saturates under dK/dt = 0).</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    import { initCommon, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    const canvas = document.getElementById('mind-canvas');
+    const slider = document.getElementById('mind-k');
+    const readout = document.getElementById('mind-readout');
+    let sphere = true;
+    const render = () => {
+      const k = Number(slider.value);
+      drawWaveCanvas(canvas, 1 + k, sphere ? 0.4 : 0, sphere ? '#be185d' : '#4b5563');
+      readout.textContent = `Geometry: ${sphere ? 'Sphere' : 'Flat'}, Holonomy = ${(sphere ? k * 0.21 : 0).toFixed(2)} rad`;
+    };
+    slider.addEventListener('input', render);
+    document.getElementById('mind-geom').addEventListener('click', () => { sphere = !sphere; render(); });
+    render();
+  </script>
+</body>
+</html>

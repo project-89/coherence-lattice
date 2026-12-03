@@ -1,0 +1,190 @@
+<!-- @meta
+{
+  "title": "Oscillators on a Graph",
+  "track": "foundations",
+  "trackLabel": "Track 1 · Core Law",
+  "subtitle": "Kuramoto, fireflies, and the math of the unit circle",
+  "description": "Phases, couplings, and the alignment integral I_φ on rings and 2D lattices with interactive WebAudio sonification.",
+  "prev": { "label": "Track 1: Core Law", "href": "/foundations/" },
+  "next": { "label": "§02 Coherence Capital", "href": "/foundations/sections/02-capital.html" },
+  "prerequisites": [
+    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/foundations/01-oscillators.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/foundations/">Core Law</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 01 / 05</span>
+</nav>
+
+<h1>Oscillators on a Graph<span class="subtitle">Kuramoto, fireflies, and the math of the unit circle</span></h1>
+
+<p class="lead">
+  Before we scale up, a minute of geometry. An oscillator&rsquo;s state is a single angle on a circle, and every theorem in this curriculum eventually reduces to how two angles interact.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="pedagogy-card">
+  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
+  <p class="no-indent" style="margin-top:0.6em;">
+    If <em>phase</em>, <em>frequency</em>, or <em>coupling</em> are new words&mdash;or you would rather meet them with your ears first&mdash;take ten minutes with <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">the Phase &amp; Sound primer</a>. It builds everything this section uses from nothing, audibly. This page&rsquo;s figures have sound too.
+  </p>
+</div>
+
+<h2>Two Angles on a Circle</h2>
+
+<p>
+  A phase $\theta$ is a point on the unit circle $S^1$. Two coordinates fall out of any point: $\cos\theta$ (its horizontal projection) and $\sin\theta$ (its vertical projection). When two oscillators carry phases $\theta_A$ and $\theta_B$, their <em>phase difference</em> is $\Delta\theta = \theta_B - \theta_A$, and two numbers measure how they relate:
+</p>
+
+<ul>
+  <li>$\cos(\Delta\theta)$ &mdash; how aligned they are: $+1$ when identical, $0$ when perpendicular, $-1$ when opposite.</li>
+  <li>$\sin(\Delta\theta)$ &mdash; the signed disagreement: $0$ when aligned or opposite, maximal when perpendicular. This is the restoring torque pulling them together.</li>
+</ul>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-circle-math">
+  <canvas id="canvas-circle" width="680" height="340"></canvas>
+  <div class="controls" id="circle-controls"></div>
+  <figcaption>
+    Drag either phase dot around the circle. The chord between them, the arc of $\Delta\theta$, and the values of $\cos(\Delta\theta)$ and $\sin(\Delta\theta)$ update live. <em>Sound on: one steady tone whose loudness tracks agreement $(1 + \cos\Delta\theta)/2$ so your ears can hear $\cos(\Delta\theta)$ directly.</em>
+  </figcaption>
+</figure>
+
+<p>
+  The chord is short when the phases agree and long when they oppose. That chord length squared is $\|e^{i\theta_B} - e^{i\theta_A}\|^2 = 2 - 2\cos(\Delta\theta)$. Keep this identity in your back pocket&mdash;the phase potential of a coupled network is built directly from it.
+</p>
+
+<h2>Kuramoto&rsquo;s Equation</h2>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<p>
+  In 1975, Yoshiki Kuramoto wrote a minimal equation explaining how a population of oscillators&mdash;each with its own preferred rhythm $\omega_i$&mdash;spontaneously locks into shared rhythm. Place $N$ oscillators on the vertices of a graph. Each nudges its phase toward neighbors in proportion to the signed disagreement $\sin(\theta_j - \theta_i)$:
+</p>
+
+<div class="equation-block" id="eq-kuramoto">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ContinuumThermodynamicLimitTransfer.dyadicSparseKuramoto_continuumLaw"><code>dyadicSparseKuramoto_continuumLaw</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="thetadot">$\dot{\theta}_i$</span>
+    &nbsp;=&nbsp;
+    <span class="eq-symbol state" data-symbol="omega">$\omega_i$</span>
+    &nbsp;+&nbsp;
+    <span class="eq-symbol param" data-symbol="K">$K$</span>
+    &nbsp;&middot;&nbsp;
+    <span class="eq-symbol struct" data-symbol="sum">$\sum_{j \sim i}$</span>
+    &nbsp;
+    <span class="eq-symbol op" data-symbol="sindtheta">$\sin(\theta_j - \theta_i)$</span>
+  </div>
+  <p class="eq-prompt">Click any colored symbol to inspect its physical meaning.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Each oscillator has its own preferred speed $\omega_i$. Left isolated, it rotates at $\omega_i$ forever. Coupled to neighbors $j \sim i$, it measures each phase offset and feels a restoring pull $\sin(\theta_j - \theta_i)$ scaled by coupling $K$. Add those neighbor pulls to $\omega_i$ and you get the instantaneous angular velocity $\dot{\theta}_i$.
+  </div>
+</div>
+
+<p>
+  This is how Southeast Asian fireflies synchronize along a riverbank: each firefly follows its own rhythm, senses neighboring flashes, and nudges its phase slightly toward the local consensus until a kilometer of riverbank pulses together.
+</p>
+
+<h2>Measuring Synchronization</h2>
+
+<p>
+  We summarize global alignment by averaging $\cos(\Delta\theta)$ over every edge $(i, j) \in E$:
+</p>
+
+<div class="equation-block" id="eq-iphase">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.MotherSpine.motherEnergy_u1_eq_twistedEnergy"><code>motherEnergy_u1_eq_twistedEnergy</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="Iphase">$I_\phi$</span>
+    &nbsp;=&nbsp;
+    <span class="eq-symbol struct" data-symbol="average">$\frac{1}{|E|}$</span>
+    &nbsp;
+    <span class="eq-symbol struct" data-symbol="sumbonds">$\sum_{(i,j) \in E}$</span>
+    &nbsp;
+    <span class="eq-symbol op" data-symbol="cosdtheta">$\cos(\theta_j - \theta_i)$</span>
+  </div>
+  <p class="eq-prompt">Click any colored symbol to inspect its meaning.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Across every bond, $\cos(\theta_j - \theta_i)$ ranges from $-1$ (anti-aligned) to $+1$ (locked). Averaging over all $|E|$ bonds produces $I_\phi \in [-1, 1]$, independent of network size.
+  </div>
+</div>
+
+<h2>On a Ring</h2>
+
+<p>
+  Twenty-four oscillators arranged on a ring, each connected to its two nearest neighbors. Each glows brightly when its phase passes zero.
+</p>
+
+<figure class="interactive-panel" id="fig-ring">
+  <canvas id="canvas-ring" width="680" height="420"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="ring-k-slider"><span>$K$ (coupling)</span> <span class="val" id="ring-k-val">0.40</span></label>
+      <input type="range" id="ring-k-slider" min="0" max="6" step="0.01" value="0.4">
+    </div>
+    <button type="button" id="ring-reset">Reset phases</button>
+    <button type="button" id="ring-new-freqs">New natural frequencies</button>
+  </div>
+  <figcaption>
+    24 Kuramoto oscillators on a ring. Slide $K$ from chaos to coherence waves to unison. <em>Sound on: eight sample oscillators play at their instantaneous frequencies $\dot{\theta}_i$&mdash;listen to the detuned cluster collapse into a single pitch as they lock.</em>
+    <span id="ring-readout" class="readout">I_φ = 0.000</span>
+  </figcaption>
+</figure>
+
+<ul>
+  <li><strong>Low $K$:</strong> each oscillator follows its own $\omega_i$; flashes are incoherent.</li>
+  <li><strong>Intermediate $K$:</strong> local clusters form and traveling waves of coherence sweep the ring.</li>
+  <li><strong>High $K$:</strong> frequencies lock to a shared tempo, with subtle equilibrium phase offsets reflecting each unit&rsquo;s $\omega_i$.</li>
+  <li><strong>Very high $K$ ($&gt; 4$):</strong> offsets compress toward zero and $I_\phi \to 1$.</li>
+</ul>
+
+<h2>On a Two-Dimensional Grid</h2>
+
+<p>
+  Keep the exact same equation, but change the graph topology from a 1D ring ($z = 2$ neighbors) to a 2D square grid ($z = 4$ neighbors).
+</p>
+
+<figure class="interactive-panel" id="fig-grid">
+  <canvas id="canvas-grid" width="680" height="440"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="grid-k-slider"><span>$K$ (coupling)</span> <span class="val" id="grid-k-val">0.60</span></label>
+      <input type="range" id="grid-k-slider" min="0" max="6" step="0.01" value="0.6">
+    </div>
+    <button type="button" id="grid-reset">Reset phases</button>
+    <button type="button" id="grid-new-freqs">New natural frequencies</button>
+  </div>
+  <figcaption>
+    196 Kuramoto oscillators on a $14 \times 14$ periodic grid. At medium $K$, islands of coherence form separated by phase boundaries where topological defects can nucleate.
+    <span id="grid-readout" class="readout">I_φ = 0.000</span>
+  </figcaption>
+</figure>
+
+<p>
+  In two dimensions, intermediate $K$ produces <strong>islands of coherence</strong> separated by walls of disagreement where <dfn class="glossary-term" data-term="bkt">topological vortices</dfn> can live (explored in <a href="{{ROOT}}/curriculum/bkt-transition/">the BKT Transition primer</a> and <a href="{{ROOT}}/physics/alpha/sections/08-diamond.html">Track 5 on the $z=4$ diamond lattice</a>).
+</p>
+
+<h2>What Is Missing</h2>
+
+<p>
+  So far $K$ is a global knob we slide by hand, and maximizing $I_\phi$ alone drives every oscillator to identical unison ($I_\phi \to 1$). Yet total unison carries zero differentiation&mdash;a cortex where every neuron fires identically is a seizure, not thought. The next section introduces the missing second factor that measures structural diversity.
+</p>

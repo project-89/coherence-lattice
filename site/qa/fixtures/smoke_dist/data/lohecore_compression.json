@@ -1,0 +1,38 @@
+{
+  "mechanisms": {
+    "opus_pass4_gate19c_audited": {
+      "overall_verdict": "FAIL_ON_PREREGISTERED_PROGRAM_3_OF_11_NARROW_PASSES_1_UNTESTABLE",
+      "lohecore_spinout_status": "HELD_PENDING_GATE19D_P0_CONTROLS"
+    }
+  },
+  "gates_16_17": { "passed": true },
+  "gate_18": {
+    "gate": "gate18_platonic_portable_memory",
+    "part_a_cross_tokenizer": {
+      "n_heldout_id": 200,
+      "test1_heldout_chunk_id_dstar_sweep": {
+        "mid_hidden": {
+          "whitened_sqrt": {
+            "109": { "procrustes": { "top1": 1.0, "mrr10": 1.0 } },
+            "128": { "procrustes": { "top1": 0.99, "mrr10": 0.9942 } }
+          }
+        }
+      }
+    },
+    "part_b_mla_base_to_chat": {
+      "base_native_s1n": { "hits": 20, "n": 20, "acc": 1 }
+    }
+  },
+  "lohecore_gate19": {
+    "spinout_status": "HELD_PENDING_GATE19F",
+    "gate19c": {
+      "prereg_family": [
+        { "id": "E2", "status": "tested", "prereg_pass": false },
+        { "id": "E4a", "status": "tested", "prereg_pass": true }
+      ]
+    },
+    "gate19d": "PASS D5'",
+    "gate19e": "PASS 3/5"
+  },
+  "spectra_real": { "singular_values": [12.4, 8.1, 5.3, 2.9, 1.4] }
+}

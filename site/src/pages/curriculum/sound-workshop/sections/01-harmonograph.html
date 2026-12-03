@@ -1,0 +1,88 @@
+<!-- @meta
+{
+  "title": "The Harmonograph: Phase as a Drawing",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Two oscillators hold one pen — rational ratios draw consonance, detune precesses, and coupling freezes the figure",
+  "description": "Interactive coupled harmonograph with WebAudio interval sonification showing Lissajous ratios, precession from detune, and Kuramoto locking.",
+  "prev": { "label": "Sound Workshop", "href": "/curriculum/sound-workshop/" },
+  "next": { "label": "02. Chladni Plates", "href": "/curriculum/sound-workshop/sections/02-chladni.html" },
+  "prerequisites": [
+    { "label": "00. Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/curriculum/sound-workshop/01-harmonograph.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/sound-workshop/">Workshop</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">01 / 04</span>
+</nav>
+
+<h1>The Harmonograph: Phase as a Drawing<span class="subtitle">Two oscillators hold one pen &mdash; every relationship you heard becomes geometry</span></h1>
+
+<p class="lead">
+  One oscillator drives the pen east&ndash;west; a second drives it north&ndash;south. Simple frequency ratios ($1:1$, $1:2$, $2:3$, $3:4$) draw closed Lissajous figures corresponding to unison, octave, fifth, and fourth. Detuning sets the figure precessing; adding Kuramoto coupling $K\sin(q\theta_x - p\theta_y)$ freezes the drawing and tunes the chord cleanly.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-harmo">
+  <canvas id="canvas-harmo" width="680" height="430"></canvas>
+  <div class="controls" id="harmo-controls">
+    <button type="button" id="ratio-11" class="primary">1 : 1</button>
+    <button type="button" id="ratio-12">1 : 2</button>
+    <button type="button" id="ratio-23">2 : 3</button>
+    <button type="button" id="ratio-34">3 : 4</button>
+    <button type="button" id="drop-pen">Drop the pen</button>
+    <div class="control">
+      <label for="off-slider">Phase offset <span class="val" id="off-val">90&deg;</span></label>
+      <input type="range" id="off-slider" min="0" max="360" step="5" value="90">
+    </div>
+    <div class="control">
+      <label for="det-slider">Detune <span class="val" id="det-val">1.5%</span></label>
+      <input type="range" id="det-slider" min="0" max="3" step="0.1" value="1.5">
+    </div>
+    <div class="control">
+      <label for="damp-slider">Damping <span class="val" id="damp-val">0.00</span></label>
+      <input type="range" id="damp-slider" min="0" max="0.25" step="0.01" value="0">
+    </div>
+    <div class="control">
+      <label for="k-slider"><span>$K$ (coupling)</span> <span class="val" id="k-val">0.000</span></label>
+      <input type="range" id="k-slider" min="0" max="0.15" step="0.005" value="0">
+    </div>
+  </div>
+  <figcaption>
+    <em>Sound on: each oscillator plays at its actual instantaneous frequency.</em> Raise $K$ past the lock threshold to stop precession and snap the interval into tune.
+    <span id="harmo-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-harmonograph">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  $$
+  \begin{aligned}
+  x(t) &= \htmlData{symbol=exp_decay}{\htmlClass{eq-symbol param}{e^{-\gamma t}}}\sin\htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_x(t)}}, \qquad y(t) = \htmlData{symbol=exp_decay}{\htmlClass{eq-symbol param}{e^{-\gamma t}}}\sin\htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_y(t)}}, \\
+  \htmlData{symbol=psi_rel}{\htmlClass{eq-symbol state}{\dot{\psi}}} &= \htmlData{symbol=psi_rel}{\htmlClass{eq-symbol op}{q\dot{\theta}_x - p\dot{\theta}_y}} = \htmlData{symbol=domega}{\htmlClass{eq-symbol param}{\Delta\omega}} - 2\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\htmlData{symbol=sin_dth}{\htmlClass{eq-symbol op}{\sin\psi}}
+  \end{aligned}
+  $$
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">What&rsquo;s Real Here</span>
+  Lissajous ratios, precession, and exponential damping capture the classic damped-pendulum harmonograph, while the $K\sin\psi$ phase coupling grafts the Kuramoto locking transition from <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">Primer 00</a> and <a href="{{ROOT}}/foundations/sections/01-oscillators.html">Core Law &sect;01</a> directly onto the pen.
+</div>

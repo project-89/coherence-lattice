@@ -1,0 +1,187 @@
+<!-- @meta
+{
+  "title": "Track 4: Living Mind & Geometry of Consciousness",
+  "track": "mind",
+  "trackLabel": "Living Mind",
+  "subtitle": "Criticality, holonomy, C1–C4 geometry, Living Mind organ flow, and honest empirical falsifications",
+  "description": "Living Mind and Geometry of Consciousness: genuine Kuramoto/CLR critical-edge dynamics, dK/dt != 0 vs frozen dK/dt = 0 topologies, 3D Levi-Civita holonomy, live C1-C4 diagnostics, GoC honest negatives, and 18-organ flow (d404-d411).",
+  "wide": true,
+  "prev": { "label": "Track 3: Transformer & LoheCore", "href": "/lohecore/" },
+  "next": { "label": "01 · The Edge & Open-Graph Flux", "href": "/mind/sections/01-the-edge.html" },
+  "prerequisites": [
+    { "label": "Track 1: The Core Law", "href": "/foundations/" },
+    { "label": "Gauge & Holonomy Primer", "href": "/curriculum/gauge-holonomy/" },
+    { "label": "BKT Transition Primer", "href": "/curriculum/bkt-transition/" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/mind/mind_index.js"]
+}
+@endmeta -->
+
+<style>
+  details.math-expander {
+    margin: 1.4em 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    padding: 4px 16px;
+  }
+  :root:not([data-theme="light"]) details.math-expander {
+    background: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgba(148, 176, 232, 0.18);
+  }
+  details.math-expander > summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.math-expander > summary::-webkit-details-marker { display: none; }
+  details.math-expander > summary::after {
+    content: "Expand formal math +";
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+  details.math-expander[open] > summary::after {
+    content: "Hide formal math −";
+  }
+  details.math-expander[open] > summary {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+</style>
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Track 4 &middot; Living Mind &amp; Geometry of Consciousness</span>
+</nav>
+
+<h1>Living Mind &amp; Geometry of Consciousness<span class="subtitle">Why persistent dynamics live on the edge between noise and crystal—and how frozen echoes differ</span></h1>
+
+<p class="lead">
+  A frozen substrate has $dK/dt = 0$: its connections never adapt between inputs, so it flickers for one pass and falls silent. A living oscillator substrate has $dK/dt \neq 0$: its couplings continuously adapt around the <dfn class="glossary-term" data-term="bkt">BKT critical band</dfn>, preserving loops and curvature memory across time.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="mind-hero-heading">
+  <h2 id="mind-hero-heading">1. See &amp; Touch First: Living ($dK/dt \neq 0$) vs. Frozen ($dK/dt = 0$) Coupling</h2>
+  <div class="pedagogy-card">
+    <p class="no-indent" style="margin-bottom:0;">
+      <strong>The Intuition:</strong> Think of a river carving its own riverbed as water flows through it ($dK/dt \neq 0$), versus water forced through concrete pipes ($dK/dt = 0$). Toggle the mode below and sweep the coupling strength $K$ across the critical edge $K_{\text{BKT}} = 2/\pi \approx 0.637$ to watch how <dfn class="glossary-term" data-term="coherence_capital">coherence</dfn> $C = I_\phi \cdot \rho$ responds.
+    </p>
+  </div>
+  <figure class="interactive-panel">
+    <canvas id="canvas-mind-hero" width="680" height="310" aria-label="Interactive comparison of Living dK/dt != 0 vs Frozen dK/dt = 0 oscillator lattice"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="mind-hero-k"><span>Drive coupling $K$</span> <span class="val" id="mind-hero-k-val">0.64</span></label>
+        <input type="range" id="mind-hero-k" min="0.15" max="2.40" step="0.01" value="0.64">
+      </div>
+      <div class="control-actions">
+        <button type="button" id="mind-hero-mode" class="primary">Mode: Living (dK/dt &ne; 0)</button>
+        <button type="button" id="mind-hero-reset">Reseed</button>
+      </div>
+    </div>
+    <figcaption>
+      Live $12 \times 12$ oscillator field with real-time coherence capital $C = I_\phi \cdot \rho$.
+      <span class="readout" id="mind-hero-readout">I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="mind-chapters-heading">
+  <h2 id="mind-chapters-heading">2. Play &amp; Explore: Four Interactive Exhibits</h2>
+  <div class="card-grid">
+    <a class="pillar-card" href="{{ROOT}}/mind/sections/01-the-edge.html">
+      <div class="pillar-card-head">
+        <h3>01 &middot; The Edge &amp; Flux</h3>
+        <span class="layer-badge interactive">Real Sweep</span>
+      </div>
+      <p>Genuine numerical Kuramoto/CLR ensemble sweep ($I_\phi, \rho, C, \chi$), pokeable critical lattice, Fiedler repair toggle, and open-graph flux $I = dC/dt$.</p>
+    </a>
+    <a class="pillar-card" href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">
+      <div class="pillar-card-head">
+        <h3>02 &middot; Holonomy &amp; Loops</h3>
+        <span class="layer-badge formalism">3D Globe</span>
+      </div>
+      <p>Orbitable 3D Levi-Civita geodesic triangle globe, $S^1 / S^2 / T^2$ fundamental group $\pi_1$, latitude loops, and curved-space holonomy.</p>
+    </a>
+    <a class="pillar-card" href="{{ROOT}}/mind/sections/03-criteria-c1-c4.html">
+      <div class="pillar-card-head">
+        <h3>03 &middot; Criteria C1&ndash;C4 &amp; GoC</h3>
+        <span class="layer-badge boundary">Negatives</span>
+      </div>
+      <p>Live operationalized <code>C1–C4</code> &amp; $\mathcal{I}(\gamma)$ diagnostic, CRT tangent-vs-radial dynamics, and full GPT-2 / Pythia-410M / Qwen2.5 honest negatives.</p>
+    </a>
+    <a class="pillar-card" href="{{ROOT}}/mind/sections/04-living-mind-arch.html">
+      <div class="pillar-card-head">
+        <h3>04 &middot; Organ Flow &amp; Wave 4&ndash;6</h3>
+        <span class="layer-badge evidence">d404&ndash;d411</span>
+      </div>
+      <p>Interactive 4-tier 18-organ Living Mind flow ($dK/dt = 0$ vs $dK/dt \neq 0$), witness fixed-point cobweb, <code>d404–d410</code> PASS receipts, and <code>d411</code> falsification.</p>
+    </a>
+  </div>
+</section>
+
+<section aria-labelledby="mind-formal-heading">
+  <h2 id="mind-formal-heading">3. Expandable Formal Law &amp; Lean 4 Spine</h2>
+  <details class="math-expander">
+    <summary>Coherent Learning Rule (CLR) Drift &amp; Critical Edge Theorems (Lean 4)</summary>
+    <div class="math-block" id="eq-mind-index">
+      <div class="eq-status-row">
+        <span class="status-pill proven">PROVEN (Lean 4)</span>
+      </div>
+      $$
+  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}_{ij}}} = \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\theta_j - \theta_i)}} - 2\htmlData{symbol=lam_decay}{\htmlClass{eq-symbol param}{\lambda}} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}\right), \qquad \htmlData{symbol=KBKT}{\htmlClass{eq-symbol param}{K_{\text{BKT}}}} = \frac{2}{\pi} \approx 0.6366
+  $$
+      <div class="eq-provenance">
+        <span>Lean 4:</span>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Spine.clr_eq_clrDrift</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.Spine.energy_unit_eq_kuramoto"><code>energy_unit_eq_kuramoto</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code></a>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section aria-labelledby="mind-ledger-heading">
+  <h2 id="mind-ledger-heading">4. Verified Results &amp; Honest Frontier Ledger</h2>
+  <div class="ledger">
+    <div class="ledger-cell">
+      <span class="status-pill preliminary">OPEN HYPOTHESIS</span>
+      <div class="ledger-val" id="mind-stat-r0">0.30320246</div>
+      <div class="ledger-label"><a href="{{ROOT}}/lean/?node=Foundation.Bessel.R0_two_div_pi_bound">$R_0(2/\pi)$ anchor</a> (<a href="{{ROOT}}/lean/?node=Foundation.Rung1.K_BKT">$K_{\text{BKT}}$ assumed</a>); $\text{PAS} \approx 0.766$ band $[0.60, 0.90]$</div>
+    </div>
+    <div class="ledger-cell">
+      <span class="status-pill proven">d410 PASS</span>
+      <div class="ledger-val" id="mind-stat-d410">87.08% vs 48.33%</div>
+      <div class="ledger-label">Working-Context Latch (20/20 seeds) &amp; 99/100 free-roll $\ge 60\text{ tu}$ (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.WorkingContextDelayedCredit.gated_ctx_invariant_of_gate_false">+57 Lean</a>)</div>
+    </div>
+    <div class="ledger-cell">
+      <span class="status-pill falsified">d411 FALSIFIED</span>
+      <div class="ledger-val" id="mind-stat-d411">24.5% (FALSIFIED)</div>
+      <div class="ledger-label"><code>LM-TEMPORAL-CREDIT</code> eligibility decays to chance by $\Delta = 32$ (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.WorkingContextDelayedCredit.forwardElig_terminal_credit_eq_reverse_sum">Lean identity</a>)</div>
+    </div>
+    <div class="ledger-cell">
+      <span class="status-pill falsified">GoC HONEST LEDGER</span>
+      <div class="ledger-val" id="mind-stat-goc">0/7 Holm FAIL</div>
+      <div class="ledger-label">GPT-2 <code>C1'/C5</code> FAIL, <code>C3'</code> NOT_RUN, Pythia Arm B saturated</div>
+    </div>
+  </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Honest Frontier &amp; Falsification Discipline</span>
+    Track 4 explicitly preserves every empirical negative, open hypothesis, and falsification: <code>GPT-2</code> fails <code>C1'</code> and <code>C5</code>; <code>C3'</code> remains <code>NOT_RUN</code> (instrument failed ruler) and <code>C3''</code> on Pythia-410M was struck due to a sentinel bug; <code>Pythia-410M</code> Arm B shows <code>0/7</code> own-twin Holm axes; <code>d411</code> (<code>LM-TEMPORAL-CREDIT</code>) is formally <code>FALSIFIED</code> at $\Delta = 32$ ($24.5\%$); the human EEG awake-vs-anesthesia positive control remains <strong>pending / staged</strong>; and the $\text{PAS} \approx 0.766$ attractor value above $2/\pi$ is an <strong>open analytical hypothesis</strong> rather than a Lean-proven derivation.
+  </div>
+</section>

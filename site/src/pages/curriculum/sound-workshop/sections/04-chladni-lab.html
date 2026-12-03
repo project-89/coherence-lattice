@@ -1,0 +1,108 @@
+<!-- @meta
+{
+  "title": "The Chladni Laboratory",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Full-spectrum explorer (1.2–24 kHz), clamped vs. free edges, finger pins, coupled dual drivers, and 3D ballistic sand",
+  "description": "Free-play 96×96 FDTD Chladni laboratory with mode-ledger response strip, Neumann free edges, finger-pin nodal damping, Kuramoto-coupled two-driver interference, and 3D ballistic grains.",
+  "prev": { "label": "03. Why the Pattern", "href": "/curriculum/sound-workshop/sections/03-why-the-pattern.html" },
+  "next": { "label": "01. Rotations", "href": "/curriculum/sections/01-rotations.html" },
+  "prerequisites": [
+    { "label": "03. Why the Pattern", "href": "/curriculum/sound-workshop/sections/03-why-the-pattern.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/sound-workshop/04-chladni-lab.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/sound-workshop/">Workshop</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">04 / 04</span>
+</nav>
+
+<h1>The Chladni Laboratory<span class="subtitle">Full frequency spectrum, clamped vs. free edges, finger pins, coupled drivers, and 3D bouncing sand</span></h1>
+
+<p class="lead">
+  Explore the full $96 \times 96$ plate across $1.2\text{&ndash;}24\text{ kHz}$ (including ultrasonic modes beyond human hearing), toggle clamped Dirichlet vs. free Neumann edges, click the plate to place up to 4 finger-pin nodal constraints, couple two detuned drivers via Kuramoto synchronization, and watch grains bounce in 3D.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. The Frequency Explorer</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-explorer">
+  <canvas id="canvas-explorer" width="680" height="620"></canvas>
+  <div class="controls" id="exp-controls">
+    <div class="control" style="flex:1 1 240px;">
+      <label for="exp-f-slider">Drive frequency <span class="val" id="exp-f-val">2.70 kHz</span></label>
+      <input type="range" id="exp-f-slider" min="1.2" max="24" step="0.02" value="2.7">
+    </div>
+    <button type="button" id="exp-prev">&larr; snap peak</button>
+    <button type="button" id="exp-next" class="primary">snap peak &rarr;</button>
+    <button type="button" id="exp-edges">edges: clamped</button>
+    <button type="button" id="exp-driver">driver: corner</button>
+    <button type="button" id="exp-flash">hide flashing</button>
+    <button type="button" id="exp-sprinkle">re-sprinkle</button>
+    <button type="button" id="exp-pins">lift fingers</button>
+  </div>
+  <figcaption>
+    Click the plate to press up to 4 fingers (forced quiet spots). Response curve comes from the plate&rsquo;s exact mode ledger.
+    <span id="exp-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<h2>2. Two Coupled Drivers: Crystallizing Interference</h2>
+
+<figure class="interactive-panel" id="fig-duet">
+  <canvas id="canvas-duet" width="680" height="560"></canvas>
+  <div class="controls" id="duet-controls">
+    <div class="control">
+      <label for="duet-f-slider"><span>$f_1$</span> <span class="val" id="duet-f-val">2.70 kHz</span></label>
+      <input type="range" id="duet-f-slider" min="1.8" max="5" step="0.02" value="2.7">
+    </div>
+    <div class="control">
+      <label for="duet-d-slider">Detune <span class="val" id="duet-d-val">3.0%</span></label>
+      <input type="range" id="duet-d-slider" min="0" max="8" step="0.1" value="3">
+    </div>
+    <div class="control">
+      <label for="duet-k-slider"><span>$K$ (couple drivers)</span> <span class="val" id="duet-k-val">0.00</span></label>
+      <input type="range" id="duet-k-slider" min="0" max="2.5" step="0.02" value="0">
+    </div>
+    <button type="button" id="duet-flash">hide flashing</button>
+    <button type="button" id="duet-sprinkle">re-sprinkle</button>
+  </div>
+  <figcaption>
+    Detuned drivers churn the interference pattern; raise $K$ past lock and the Chladni figure freezes in place.
+    <span id="duet-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<h2>3. The Plate in Three Dimensions</h2>
+
+<figure class="interactive-panel" id="fig-3d">
+  <canvas id="canvas-3d" width="680" height="540"></canvas>
+  <div class="controls" id="d3-controls">
+    <button type="button" id="d3-m0" class="primary">one line</button>
+    <button type="button" id="d3-m1">the cross</button>
+    <button type="button" id="d3-m2">Chladni&rsquo;s curves</button>
+    <button type="button" id="d3-flash">hide flashing</button>
+    <button type="button" id="d3-sprinkle">re-sprinkle</button>
+  </div>
+  <figcaption>
+    800 ballistic sand grains bouncing off the 3D oscillating membrane onto quiet nodal lines.
+    <span id="d3-readout" class="readout">&mdash;</span>
+  </figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Layer 4 &middot; Honest Scope</span>
+  <span class="status-pill measured">96&times;96 FDTD</span>
+  The simulation runs the genuine 2D damped wave equation (Dirichlet clamped $\sin$, Neumann free $\cos$). Real stiff metal Chladni plates obey the fourth-order biharmonic plate equation $\nabla^4 u$, curving nodal families further than a second-order membrane.
+</div>

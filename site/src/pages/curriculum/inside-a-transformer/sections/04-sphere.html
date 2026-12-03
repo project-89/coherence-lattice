@@ -1,0 +1,93 @@
+<!-- @meta
+{
+  "title": "LayerNorm and the Sphere",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Toolkit",
+  "subtitle": "Directional projection onto S^{D−1}, 1/√d measure concentration, and Pre-LN / Zero-NN scope",
+  "description": "Section 4 of Inside a Transformer: interactive LayerNorm projection onto the unit sphere, live Box-Muller 1/√d concentration histogram, and Pre-LN / Zero-NN boundaries.",
+  "prev": { "label": "03. The Residual Stream", "href": "/curriculum/inside-a-transformer/sections/03-residual-stream.html" },
+  "next": { "label": "04. Gauge & Holonomy", "href": "/curriculum/gauge-holonomy/" },
+  "prerequisites": [
+    { "label": "03. Residual Stream", "href": "/curriculum/inside-a-transformer/sections/03-residual-stream.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/curriculum/inside-a-transformer/04-sphere.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Toolkit</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/inside-a-transformer/">Transformer</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 04 / 04</span>
+</nav>
+
+<h1>LayerNorm and the Sphere<span class="subtitle">Directional normalization, concentration of measure $1/\sqrt{d}$, and the oscillator-network correspondence</span></h1>
+
+<p class="lead">
+  Left unconstrained, additive residual writes would grow norms unboundedly. Normalization projects vectors directionally onto a sphere of fixed radius so directional coupling governs the computation.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<h2>1. LayerNorm: Directional Projection</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<figure class="interactive-panel" id="fig-norm">
+  <canvas id="canvas-norm" width="680" height="340"></canvas>
+  <figcaption>
+    Drag the raw point anywhere inside or outside the circle. Normalization projects $\hat{x} = x / \|x\|_2$ along the ray, keeping direction invariant.
+    <span id="norm-readout" class="readout">length = &mdash;</span>
+  </figcaption>
+</figure>
+
+<h2>2. Why High-Dimensional Spheres Are Roomy ($1/\sqrt{d}$)</h2>
+
+<p>
+  Sample 3,000 random unit-vector pairs in dimension $d \in \{3, 16, 64, 512\}$ via Box&ndash;Muller Gaussian normalization. As $d$ increases, random dot products concentrate around zero with standard deviation $1/\sqrt{d}$, leaving vast nearly-orthogonal room so genuine directional alignment stands out cleanly.
+</p>
+
+<figure class="interactive-panel" id="fig-conc">
+  <canvas id="canvas-conc" width="680" height="360"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label for="conc-d-slider"><span>Dimension $d$</span> <span class="val" id="conc-d-val">3</span></label>
+      <input type="range" id="conc-d-slider" min="0" max="3" step="1" value="0">
+    </div>
+  </div>
+  <figcaption>
+    Live sampled inner-product distribution over $3{,}000$ random unit vector pairs on $S^{d-1}$. Standard deviation narrows strictly as $1/\sqrt{d}$.
+    <span id="conc-readout" class="readout">d = 3</span>
+  </figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+
+<div class="equation-block" id="eq-sphere-ln">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.retraction_on_sphere"><code>retraction_on_sphere</code> &rarr;</a>
+  </div>
+  <div class="eq-display">
+    <span class="eq-symbol state" data-symbol="ln">$\hat{x} = \frac{x}{\|x\|_2} \in S^{D-1}$</span>,
+    &nbsp;&nbsp;&nbsp;
+    <span class="eq-symbol param" data-symbol="std">$\operatorname{std}(u \cdot v) = \frac{1}{\sqrt{d}}$</span>
+  </div>
+  <p class="eq-prompt">Click each colored clause to inspect its role in Track 3.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In words</span>
+    Normalization holds inputs on a spherical shell while concentration of measure scales noise floors down as $1/\sqrt{d}$, turning a frozen transformer ($dK/dt = 0$) into a directed coupled-oscillator transport on $S^{D-1}$.
+  </div>
+</div>
+
+<div class="flag-callout">
+  <span class="flag-label">Layer 4 &middot; Zero-NN &amp; Pre-LN Scope Boundary</span>
+  <span class="status-pill measured">PRE-LN SCOPE</span>
+  In real Pre-LN transformer architectures, LayerNorm is applied at the <em>inputs</em> to attention/MLP sub-blocks rather than hard-projecting the residual stream itself, so residual norms $\|x_\ell\|$ grow $10\times\text{&ndash;}100\times$ with depth (yielding relative write-norm decay $M_1$ in <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">Track 3 &sect;01</a>). Furthermore, <a href="{{ROOT}}/manifold/04-zero-nn-frontier-e6-e7.html">E6 v4</a> demonstrates that the underlying relational manifold can be solved analytically on a CPU purely via coherence physics. Continue to <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">Track 3: Sphere Anatomy</a>, <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Coupling Manifold</a>, <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Fiber-Bundle Transport</a>, or <a href="{{ROOT}}/curriculum/lohe-hypersphere/">Lohe Dynamics on $S^{D-1}$</a>.
+</div>

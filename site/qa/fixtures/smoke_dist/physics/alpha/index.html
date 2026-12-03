@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics Application: α = 1/137</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/physics/alpha/">Physics (α)</a>
+      <a href="/lean/">Lean 4</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Physics Application: α = 1/137 &amp; Electron g-Factor</h1>
+    <p>Within the unified Coherence Lattice paradigm, α = 1/137 is presented as one physics application of coupled-oscillator geometry.</p>
+
+    <div class="interactive-panel" id="alpha-lab">
+      <div class="controls">
+        <button type="button" id="alpha-mode">Toggle Living / Static</button>
+      </div>
+      <canvas id="alpha-canvas" width="440" height="160"></canvas>
+      <div class="readout" id="alpha-readout">Living Endpoint: 1/α_BKT = 137.032 (29 ppm)</div>
+    </div>
+
+    <section class="pedagogy-card">
+      <h2>Four-Tier Epistemic Ledger</h2>
+      <ul>
+        <li>Bessel coupling constant: R0(2/π) = 0.30320246.</li>
+        <li>Bare BKT living endpoint: 137.032 (29 ppm UV-scale discrepancy).</li>
+        <li>Within-scheme LCE model: 137.035999 (1.5 ppb within-scheme agreement).</li>
+        <li>Static lattice path integral: 143.134 (4.4%).</li>
+        <li>QED electron g-factor: 2.002319304355 (11.4 digits).</li>
+        <li>Disclosure: l = 1 matching scale is a convention (not derivable; topological no-go theorem).</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    import { initCommon, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    const canvas = document.getElementById('alpha-canvas');
+    const readout = document.getElementById('alpha-readout');
+    let living = true;
+    const render = () => {
+      drawWaveCanvas(canvas, living ? 3 : 1.5, living ? 0 : 1.2, living ? '#059669' : '#64748b');
+      readout.textContent = living
+        ? 'Living Endpoint: 1/α_BKT = 137.032 (29 ppm)'
+        : 'Static Lattice Path: 1/α_static = 143.134 (4.4%)';
+    };
+    document.getElementById('alpha-mode').addEventListener('click', () => { living = !living; render(); });
+    render();
+  </script>
+</body>
+</html>

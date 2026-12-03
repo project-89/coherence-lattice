@@ -1,0 +1,98 @@
+<!-- @meta
+{
+  "title": "Gauge: Every Town Points North Its Own Way",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "References are conventions; the dictionary is the connection; what survives every re-choice is real",
+  "description": "Explore local gauge invariance across nine towns, solve for the connection between two rotated coordinate charts, and measure Foucault pendulum precession as planetary holonomy.",
+  "prev": { "label": "01 · Parallel Transport", "href": "/curriculum/gauge-holonomy/sections/01-parallel-transport.html" },
+  "next": { "label": "03 · Holonomy", "href": "/curriculum/gauge-holonomy/sections/03-holonomy.html" },
+  "prerequisites": [
+    { "label": "01 · Parallel Transport", "href": "/curriculum/gauge-holonomy/sections/01-parallel-transport.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/gauge-holonomy/02-gauge.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/gauge-holonomy/">&larr; gauge &amp; holonomy</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 02 / 03 &middot; intermediate</span>
+</nav>
+
+<h1>Gauge: every town points north its own way<span class="subtitle">References are conventions; the dictionary is the connection; what survives every re-choice is real</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">In <a href="{{ROOT}}/curriculum/gauge-holonomy/sections/01-parallel-transport.html">Section 01</a> you measured angles: &ldquo;returns rotated $70^\circ$.&rdquo; Rotated <em>relative to what</em>? Every point needs a local reference frame &mdash; its own private &ldquo;north&rdquo; &mdash; and there is no universal north painted onto space. Changing local reference frames is a <strong>gauge transformation</strong>: every coordinate number shifts, while the underlying geometric arrows do not move at all.</p>
+
+<h2>1. Nine towns re-choose their norths</h2>
+
+<p>The collection of local reference choices across space is called a <dfn class="glossary-term" data-term="gauge">gauge</dfn>. Click the controls below to separate pure coordinate relabeling from genuine physical rotation:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-towns">
+  <canvas id="canvas-towns" width="680" height="360"></canvas>
+  <div class="controls" id="towns-controls">
+    <button id="towns-regauge" class="primary">Every town re-chooses its north</button>
+    <button id="towns-physical">Turn the actual arrows</button>
+    <button id="towns-reset">Reset</button>
+  </div>
+  <figcaption>Nine towns, each with a private reference axis (dashed) reporting the orange vector angle in its local frame. Re-choosing norths scrambles every reported number while leaving every arrow fixed; turning the arrows shifts every town by the exact same physical angle. <span id="towns-readout" class="readout">&nbsp;</span></figcaption>
+</figure>
+
+<h2>2. Two mapmakers build a dictionary</h2>
+
+<p>To compare vectors measured in town $A$'s frame with vectors measured in town $B$'s frame, you need a transition rule &mdash; how $B$'s reference sits relative to $A$'s. That local neighbor-to-neighbor dictionary is the <dfn class="glossary-term" data-term="connection">connection</dfn> $A_\mu$:</p>
+
+<figure class="interactive-panel" id="fig-maps">
+  <canvas id="canvas-maps" width="680" height="400"></canvas>
+  <div class="controls" id="maps-controls">
+    <div class="control">
+      <label for="maps-d-slider"><span>B's north offset from A's</span> <span class="val" id="maps-d-val">0&deg;</span></label>
+      <input type="range" id="maps-d-slider" min="0" max="359" step="1" value="0">
+    </div>
+    <button id="maps-new">New hidden convention</button>
+  </div>
+  <figcaption>Mapmaker $A$ (left) and mapmaker $B$ (right) chart the same three landmark arrows in different local frames. Slide the dictionary angle until $B$'s translated ghosts snap onto $A$'s landmarks. <span id="maps-readout" class="readout">translation match = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-gauge">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.FrameGaugeNegative.singlePattern_holonomy_zero"><code>singlePattern_holonomy_zero</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=th_prime}{\htmlClass{eq-symbol state}{\theta'_i}} &= \htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_i}} - \htmlData{symbol=chi_gauge}{\htmlClass{eq-symbol param}{\chi_i}}, \qquad \htmlData{symbol=A_prime}{\htmlClass{eq-symbol struct}{A'_{ij}}} = \htmlData{symbol=Aij}{\htmlClass{eq-symbol struct}{A_{ij}}} + \htmlData{symbol=chi_gauge}{\htmlClass{eq-symbol param}{\chi_j - \chi_i}}, \\
+  \htmlData{symbol=loop_inv}{\htmlClass{eq-symbol op}{\sum_{(i,j)\in\gamma} (\theta_j - \theta_i - A_{ij})}} &= \text{invariant}
+  \end{aligned}
+  $$
+  <p class="math-note">Re-gauging shifts phases by local offsets $\chi_i$ and shifts edge connections $A_{ij}$ by $\chi_j - \chi_i$. The gauge-invariant loop sum $\text{Hol}(\gamma) = \oint_\gamma A$ measures pure curvature that no choice of coordinates can cancel.</p>
+</div>
+
+<h2>3. A pendulum that does the carrying for you</h2>
+
+<p>A Foucault pendulum swings in a plane held un-twisted relative to the surface tangent space as Earth rotates it around a circle of latitude $\lambda$ once per sidereal day. Because a latitude circle is not a geodesic (except at the equator $\lambda = 0$), parallel transport accumulates a daily precession rate proportional to $\sin\lambda$:</p>
+
+<figure class="interactive-panel" id="fig-foucault">
+  <canvas id="canvas-foucault" width="680" height="360"></canvas>
+  <div class="controls" id="fc-controls">
+    <div class="control">
+      <label>latitude <span class="val" id="fc-lat-val">45&deg;</span></label>
+      <input type="range" id="fc-lat-slider" min="0" max="90" step="1" value="45">
+    </div>
+  </div>
+  <figcaption>Left: the daily circle of latitude $\lambda$. Right: the swing plane precessing across the museum floor at $\Omega_{\text{Foucault}} = 360^\circ \sin\lambda\text{ / day}$ ($0^\circ$ at the equator, $360^\circ$ at the pole). <span id="fc-readout" class="readout">precession = 254.6&deg;/day</span></figcaption>
+</figure>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Sequence connections &amp; idealized precession</strong>
+  <p>The Foucault law $360^\circ \sin\lambda$ per sidereal day is textbook-exact for an idealized spherical Earth without drive-magnet ellipse damping. In sequence geometry, rotary position embeddings (RoPE) act as an explicit neighbor-to-neighbor $SO(2)^m$ connection along token positions; see <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Track 3: Fiber-Bundle Transport</a>.</p>
+</div>
+

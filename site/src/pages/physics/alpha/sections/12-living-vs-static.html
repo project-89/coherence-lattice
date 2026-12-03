@@ -1,0 +1,63 @@
+<!-- @meta {
+  "title": "12 · Living vs. Static Lattice (137.03204 vs. 143.13425)",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Why a frozen static coupling (dK/dt = 0) gives 143.134 (+4.45%), while adaptive CLR selects n = e^{-1/2} and 137.03204 (-28.9 ppm)",
+  "description": "Self-consistent fixed-point comparison between static frozen lattice coupling (1/α = 143.13425) and dynamic CLR endpoint (1/α = 137.03204, n = e^{-1/2}) plus exact Debye-Waller window integral n(w).",
+  "prev": { "label": "Ch 11 · The BKT Wall", "href": "/physics/alpha/sections/11-bkt-wall.html" },
+  "next": { "label": "Ch 13 · The α Formula", "href": "/physics/alpha/sections/13-alpha-formula.html" },
+  "prerequisites": [{"label":"Living K Primer","href":"/curriculum/living-k/"},{"label":"Ch 11 · The BKT Wall","href":"/physics/alpha/sections/11-bkt-wall.html"}],
+  "layerTags": ["interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/physics/living_vs_static.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 12 &middot; Living vs. Static</span>
+</nav>
+
+<h1>Living vs. Static Lattice ($137.03204$ vs. $143.134$)<span class="subtitle">Comparing static $dK/dt = 0$ against the exploratory $w \to 0$ CLR endpoint under the exact Debye&ndash;Waller window integral</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  Holding the lattice fixed at $K = 2/\pi$ without adaptive feedback ($dK/dt = 0$) leaves the full window integral $n_{\text{static}} = (1 - e^{-1/2})/(1/2) = 0.78693868$, yielding $1/\alpha_{\text{static}} = 143.13425$ ($+4.45\%$ from CODATA). Under <dfn class="glossary-term" data-term="clr">CLR</dfn> bond relaxation ($dK/dt \neq 0$, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>clr_eq_clrDrift</code></a>), taking the $w \to 0$ endpoint gives $n_{\text{living}} = e^{-1/2} = 0.60653066$ and $1/\alpha_{\text{BKT}} = 137.03204$ ($-28.9\text{ ppm}$).
+</p>
+
+<p id="ls-hydrated" class="no-indent" style="font-size:0.88rem;color:var(--text-soft);"></p>
+
+<h2>1. Side-by-Side Comparison: Static vs. Living Endpoint</h2>
+<figure class="interactive-panel">
+  <canvas id="c-ls-comp" width="580" height="260" aria-label="Static dK/dt=0 vs Living CLR dK/dt!=0 relaxation"></canvas>
+  <div class="controls">
+    <button type="button" id="btn-ls-play">Pause</button>
+    <button type="button" id="btn-ls-reset">Reset Run</button>
+  </div>
+  <figcaption>
+    Static ($dK/dt = 0$) vs. Living CLR ($dK/dt \neq 0$) relaxation solved via $\alpha = R_0(2/\pi)^4 (\pi/4)^{n + \alpha/(2\pi)}$.
+    <span class="readout" id="r-ls-comp"></span>
+  </figcaption>
+</figure>
+
+<h2>2. Exact Debye&ndash;Waller Window Integral $n(w) = \frac{e^{-\sigma^2(1-w)} - e^{-\sigma^2}}{\sigma^2 w}$</h2>
+<p class="no-indent">
+  <span class="status-pill identity">Algebraic Identity</span> + <span class="status-pill preliminary">Open Physical Hypothesis</span>:
+  Integrating the Debye&ndash;Waller factor $e^{-\sigma^2 (1 - s)}$ across window $w \in [0, 1]$ at $\sigma^2 = 1/2$ is a continuum calculus identity (not formalized in Lean 4). Drag $w \in [0, 1]$ below to sweep continuously between $n_{\text{living}} = e^{-1/2}$ ($w \to 0$) and $n_{\text{static}} = (1 - e^{-1/2})/(1/2)$ ($w = 1$):
+</p>
+
+<figure class="interactive-panel">
+  <canvas id="c-ls-win" width="560" height="230" aria-label="Exact Debye-Waller window integral n(w) over w in [0, 1]"></canvas>
+  <div class="controls">
+    <span>Window fraction w = <span id="t-ls-w">0.00</span></span>
+  </div>
+  <figcaption>
+    Analytical Debye&ndash;Waller window curve connecting living ($w=0$) and static ($w=1$) endpoints.
+    <span class="readout" id="r-ls-win"></span>
+  </figcaption>
+</figure>
+
+<div class="flag-callout">
+  <span class="flag-label">Honesty Ladder Boundary (Tier 2 · Open Hypothesis)</span>
+  The bare BKT value $1/\alpha_{\text{BKT}} = 137.03204$ ($-28.9\text{ ppm}$) is an <strong>exploratory physical evaluation</strong> conditioned on the CLR-to-XY stiffness link (<code>[H-STIFF]</code>), the assumed <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT = 2/π</code></a> premise, and the unformalized hypothesis that the QED observable sits at the $w \to 0$ endpoint $n = e^{-1/2}$. Closing the remaining $28.9\text{ ppm}$ down to $1.5\text{ ppb}$ requires the non-derivable matching convention $l = 1$ (Tier 3) feeding the within-scheme LCE (Tier 4).
+</div>

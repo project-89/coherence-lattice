@@ -1,0 +1,137 @@
+:root,
+:root[data-theme="light"] {
+  --bg: #f7f6f2;
+  --fg: #1b1e23;
+  --muted: #5b6370;
+  --card: #ffffff;
+  --border: #d8dce3;
+  --accent: #1d4ed8;
+}
+
+:root[data-theme="dark"] {
+  --bg: #11161d;
+  --fg: #eef2f7;
+  --muted: #9aa6b5;
+  --card: #1a212b;
+  --border: #2d3748;
+  --accent: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.55;
+}
+header, main, footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+}
+button, select, input {
+  font: inherit;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+}
+button { cursor: pointer; }
+.pedagogy-card, .interactive-panel, .math-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.layer-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  margin-right: 6px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.readout {
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  padding: 6px 10px;
+  background: rgba(127, 127, 127, 0.08);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.eq-symbol {
+  margin: 2px;
+}
+.eq-symbol.active {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.eq-detail {
+  display: none;
+  margin-top: 8px;
+  padding: 8px;
+  border-left: 3px solid var(--accent);
+}
+.eq-detail.open {
+  display: block;
+}
+/* Minimal KaTeX CSS layout contract */
+.katex { font: normal 1.1em KaTeX_Main, Georgia, serif; }
+.katex .katex-mathml {
+  position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.hidden { display: none !important; }

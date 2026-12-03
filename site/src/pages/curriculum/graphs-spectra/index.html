@@ -1,0 +1,55 @@
+<!-- @meta
+{
+  "title": "Graphs, Coupling, and Spectra",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Hearing the shape of a network — eigenmodes, the graph Laplacian, and the Fiedler warning",
+  "description": "Pluck a spring chain and read its eigenmode recipe, operate the graph Laplacian as a disagreement operator, and watch the Fiedler eigenvalue λ₂ warn of network fragmentation.",
+  "prev": { "label": "03 · Holonomy", "href": "/curriculum/gauge-holonomy/sections/03-holonomy.html" },
+  "next": { "label": "01 · Modes", "href": "/curriculum/graphs-spectra/sections/01-modes.html" },
+  "prerequisites": [
+    { "label": "00 · Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism"],
+  "scripts": ["/js/curriculum/glossary-terms.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/">&larr; curriculum</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">graphs &amp; spectra &middot; intermediate</span>
+</nav>
+
+<h1>Graphs, coupling, and spectra<span class="subtitle">Hearing the shape of a network &mdash; from natural wobbles to the Fiedler bridge meter</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">&ldquo;Eigenvalue&rdquo; guards the door to half of physics, and it is almost always taught backwards &mdash; symbol-shuffling first, geometry never. This module goes the other way, with your hands on every instrument: you will <strong>pluck</strong> a chain of springs and read off the recipe of natural wobbles your pluck excited, <strong>build</strong> your own graph and hear its chord, <strong>operate</strong> the one simple operator that generates every mode (<dfn class="glossary-term" data-term="laplacian">the graph Laplacian</dfn>: how far am I from my neighbors' average?), and finally meet the <dfn class="glossary-term" data-term="fiedler-mode">Fiedler mode</dfn> &mdash; the gentlest way a network can disagree with itself, whose eigenvalue $\lambda_2$ is a live fragility meter.</p>
+
+<p>Three sections, interactive end to end, assuming only <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">Primer 00 (Phase &amp; Sound)</a>.</p>
+
+<nav class="toc">
+  <ol>
+    <li>
+      <span class="toc-item">
+        <a href="{{ROOT}}/curriculum/graphs-spectra/sections/01-modes.html">01 &middot; Modes: a network's natural wobbles</a>
+        <span class="toc-sub">Pluck a spring chain and hear which overtones you excited &mdash; including the pure mode that rings one single frequency. Step through a two-cluster network's modes, then build your own graph edge by edge.</span>
+      </span>
+    </li>
+    <li>
+      <span class="toc-item">
+        <a href="{{ROOT}}/curriculum/graphs-spectra/sections/02-laplacian.html">02 &middot; The Laplacian: the disagreement machine</a>
+        <span class="toc-sub">Drag values onto a graph and watch each node measure its neighbor disagreement $L = D - K$. Let go and watch diffusion drain the wiggly high-$\lambda$ modes first while the cluster-vs-cluster mode lingers last.</span>
+      </span>
+    </li>
+    <li>
+      <span class="toc-item">
+        <a href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">03 &middot; The Fiedler mode: the network's early warning</a>
+        <span class="toc-sub">The gentlest disagreement paints the bottleneck on a barbell, a ring, and a grid. Weaken a bridge continuously and watch $\lambda_2 \to 0$ with exact edge sensitivity $\partial\lambda_2/\partial K_{ij} = (v_{2,i}-v_{2,j})^2$.</span>
+      </span>
+    </li>
+  </ol>
+</nav>
+

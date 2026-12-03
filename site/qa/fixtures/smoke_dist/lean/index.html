@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundation Lean 4 Formalization</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/glossary.html">Glossary</a>
+      <a href="/lean/">Lean 4</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Foundation Lean 4 Formalization &amp; Interactive Graph</h1>
+    <div class="pedagogy-card">
+      <p><strong>HARD BOUNDARY:</strong> Lean 4 proves theorems under explicit premises (axiom_basis: propext, Classical.choice, Quot.sound), distinct from empirical network measurement.</p>
+      <p>Canonical Registry: 2,092 nodes (2,091 proven, 1 assumed K_BKT, 0 sorry, 427 files, 927 module edges). Frontier overlay: +57 nodes (1,961 on foundation-frontier).</p>
+    </div>
+
+    <div class="interactive-panel" data-lean-explorer>
+      <div class="controls">
+        <button type="button" data-lean-view="registry" data-view="registry">Registry</button>
+        <button type="button" data-lean-view="dag" data-view="dag">Module DAG</button>
+        <button type="button" data-lean-view="keystone" data-view="keystone">Keystone Subgraph</button>
+      </div>
+
+      <div id="view-dag" class="hidden">
+        <svg id="lean-dag-svg" width="320" height="90" viewBox="0 0 320 90">
+          <rect x="10" y="25" width="70" height="36" fill="none" stroke="currentColor"></rect>
+          <rect x="125" y="25" width="70" height="36" fill="none" stroke="currentColor"></rect>
+          <rect x="240" y="25" width="70" height="36" fill="none" stroke="currentColor"></rect>
+          <line x1="80" y1="43" x2="125" y2="43" stroke="currentColor"></line>
+          <line x1="195" y1="43" x2="240" y2="43" stroke="currentColor"></line>
+          <text x="20" y="47" font-size="12">Rung0</text>
+          <text x="135" y="47" font-size="12">Rung1</text>
+          <text x="250" y="47" font-size="12">ZeroNN</text>
+        </svg>
+      </div>
+
+      <div id="view-keystone" class="hidden">
+        <svg id="lean-keystone-svg" width="240" height="80" viewBox="0 0 240 80">
+          <circle cx="60" cy="40" r="18" fill="none" stroke="currentColor"></circle>
+          <circle cx="180" cy="40" r="18" fill="none" stroke="currentColor"></circle>
+          <line x1="78" y1="40" x2="162" y2="40" stroke="currentColor"></line>
+          <text x="35" y="44" font-size="11">K_BKT</text>
+          <text x="148" y="44" font-size="11">InfoNCE</text>
+        </svg>
+      </div>
+
+      <div id="view-registry">
+        <div class="controls">
+          <input type="search" id="lean-search" data-lean-search placeholder="Search declarations...">
+          <select id="filter-rung">
+            <option value="all">All rungs</option>
+            <option value="1">Rung 1</option>
+            <option value="0">Rung 0</option>
+            <option value="2">Rung 2</option>
+          </select>
+          <select id="filter-kind">
+            <option value="all">All kinds</option>
+            <option value="assumed">assumed</option>
+            <option value="proven">proven</option>
+          </select>
+          <label><input type="checkbox" id="frontier-toggle" data-frontier-toggle> +57 Frontier</label>
+          <span id="lean-count" data-lean-count>3 nodes</span>
+        </div>
+        <div id="lean-node-inspector" class="readout hidden"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Declaration</th><th>Rung</th><th>Kind</th><th>Module</th></tr></thead>
+            <tbody id="lean-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { initCommon } from '/js/app.js';
+    initCommon();
+    const NODES = [
+      { decl: 'Foundation.Rung1.K_BKT', rung: 1, kind: 'assumed', module: 'Foundation.Rung1', frontier: false },
+      { decl: 'Foundation.Rung0.AnswerBalance.dirCut_spares_orthogonal', rung: 0, kind: 'proven', module: 'Foundation.Rung0_Substrate.AnswerBalance', frontier: false },
+      { decl: 'Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic', rung: 0, kind: 'proven', module: 'Foundation.Rung0_Substrate.ZeroNNFrontierTheorems', frontier: false },
+      { decl: 'Foundation.Frontier.e7_causal_prefix_bound', rung: 2, kind: 'proven', module: 'Foundation.Rung0_Substrate.ZeroNNFrontierTheorems', frontier: true },
+    ];
+    const searchEl = document.getElementById('lean-search');
+    const rungEl = document.getElementById('filter-rung');
+    const kindEl = document.getElementById('filter-kind');
+    const frontierEl = document.getElementById('frontier-toggle');
+    const countEl = document.getElementById('lean-count');
+    const tbody = document.getElementById('lean-tbody');
+    const inspectorEl = document.getElementById('lean-node-inspector');
+
+    const renderTable = () => {
+      const q = searchEl.value.trim().toLowerCase();
+      const r = rungEl.value;
+      const k = kindEl.value;
+      const incFrontier = frontierEl.checked;
+      const rows = NODES.filter((n) => {
+        if (n.frontier && !incFrontier) return false;
+        if (r !== 'all' && String(n.rung) !== r) return false;
+        if (k !== 'all' && n.kind !== k) return false;
+        if (q && !n.decl.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      countEl.textContent = `${rows.length} nodes`;
+      tbody.innerHTML = rows.map((n) => `<tr class="lean-node-row"><td>${n.decl}</td><td>${n.rung}</td><td>${n.kind}</td><td>${n.module}</td></tr>`).join('');
+    };
+
+    [searchEl, rungEl, kindEl, frontierEl].forEach((el) => {
+      el.addEventListener('input', renderTable);
+      el.addEventListener('change', renderTable);
+    });
+
+    const views = {
+      registry: document.getElementById('view-registry'),
+      dag: document.getElementById('view-dag'),
+      keystone: document.getElementById('view-keystone'),
+    };
+    const showView = (v) => {
+      Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== v));
+    };
+    document.querySelectorAll('[data-lean-view]').forEach((btn) => {
+      btn.addEventListener('click', () => showView(btn.getAttribute('data-lean-view')));
+    });
+
+    const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+    const queryParams = new URLSearchParams(window.location.search || '');
+    const deepNode = queryParams.get('node') || hashParams.get('node') || '';
+    if (deepNode) {
+      showView('registry');
+      const matched = NODES.find((n) => n.decl === deepNode);
+      if (matched) {
+        if (matched.frontier) frontierEl.checked = true;
+        searchEl.value = deepNode;
+        inspectorEl.classList.remove('hidden');
+        inspectorEl.textContent = `Selected Lean node: ${matched.decl} (${matched.kind}, rung ${matched.rung}, module ${matched.module})`;
+      }
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

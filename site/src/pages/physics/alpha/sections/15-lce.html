@@ -1,0 +1,96 @@
+<!-- @meta {
+  "title": "15 · Linked-Cluster Expansion (LCE) — Within-Scheme Tier 4",
+  "track": "physics",
+  "trackLabel": "Track 5 · Physics Application",
+  "subtitle": "Forced girth-6 hexagon leading loop y₀ = R₀⁶ = 7.7696e-4, non-derivable matching convention l = 1, and within-scheme 1.5 ppb convergence",
+  "description": "Linked-Cluster Expansion on the 3D diamond lattice showing the girth-6 hexagon VP loop, Tier 3 no-go on l = 1, and Tier 4 137.035999 LCE convergence table.",
+  "wide": true,
+  "prev": { "label": "Ch 14 · Why d = 3", "href": "/physics/alpha/sections/14-dimension.html" },
+  "next": { "label": "Ch 16 · Electron g-Factor", "href": "/physics/alpha/sections/16-g-factor.html" },
+  "prerequisites": [{"label":"Coarse-Graining & RG","href":"/curriculum/coarse-graining/"},{"label":"Ch 13 · The α Formula","href":"/physics/alpha/sections/13-alpha-formula.html"}],
+  "layerTags": ["interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/physics/lce.js"]
+} @endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/physics/alpha/">&larr; Track 5: Physics (&alpha; = 1/137)</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Ch 15 &middot; Linked-Cluster LCE</span>
+</nav>
+
+<h1>Linked-Cluster Expansion (LCE)<span class="subtitle">Girth-6 hexagon $y_0 = R_0^6$, Tier 3 non-derivable convention $l = 1$, and within-scheme $1.5\text{ ppb}$ convergence</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<p class="lead">
+  To move from the scheme-free Tier 2 bare BKT endpoint ($1/\alpha_{\text{BKT}} = 137.03204$, $-28.9\text{ ppm}$) into vacuum-polarization screening, closed <dfn class="glossary-term" data-term="diamond-lattice">diamond lattice</dfn> diagrams are organized by loop order. Rigorous audit separates what is Lean-proven (<a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code></a>, <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.inv_R0_pow4_skeleton"><code>inv_R0_pow4_skeleton</code></a>) from the non-derivable matching convention $l = 1$ and the within-scheme LCE model.
+</p>
+
+<div class="flag-callout">
+  <span class="flag-label">Critical Rigor Audit (Tier 1 vs Tier 3 &amp; Tier 4)</span>
+  <ul style="margin:0.4rem 0 0 1.15rem">
+    <li><strong>Girth-6 Hexagon Retires the Modeled Dumbbell (Tier 1):</strong> Because the diamond lattice is bipartite with shortest closed cycle length $6$, the forced leading vacuum-polarization loop is the girth-6 hexagon $y_0 = R_0^6 = 7.7696 \times 10^{-4}$ ($0.0007769558$). An earlier heuristic dumbbell scale $R_0^2$ was merely modeled and is hereby retired.</li>
+    <li><strong>Matching Scale $l = 1$ Is a Non-Derivable Convention (Tier 3 No-Go):</strong> Fixing the lattice-to-continuum matching scale $l = 1$ (including Schwinger placement $+281\text{ ppm}$) is an external <strong>convention</strong> that is <strong>not derivable</strong> from the lattice skeleton alone (formal no-go theorem).</li>
+    <li><strong>Within-Scheme Convergence (Tier 4 Model, Unformalized in Lean):</strong> Conditioned on $l = 1$, the LCE series with $c = 2.9858$ converges to $1/\alpha_{\text{LCE}} = 137.035999$ ($1.5\text{ ppb}$ within-scheme agreement with CODATA $137.035999206$).</li>
+  </ul>
+</div>
+
+<h2>1. Cluster Subgraph Taxonomy (4 Epistemic Tiers)</h2>
+<div id="lce-gallery" class="card-grid"></div>
+
+<h2>2. Interactive 3D Diamond Cluster Explorer</h2>
+<figure class="interactive-panel">
+  <canvas id="c-lce-3d" width="560" height="300" aria-label="3D linked-cluster subgraphs on diamond"></canvas>
+  <div class="controls">
+    <button type="button" class="filter-chip active" data-subg="hexagon">Girth-6 Hexagon (y&#8320; = R&#8320;&#8310;)</button>
+    <button type="button" class="filter-chip" data-subg="vertex">Tetrahedral Star (R&#8320;&#8308;)</button>
+    <button type="button" class="filter-chip" data-subg="wedge">2-Bond Wedge (R&#8320;&sup2;)</button>
+    <button type="button" class="filter-chip" data-subg="ladder">2-Loop Pair</button>
+  </div>
+  <figcaption>
+    3D linked-cluster subgraphs on diamond (drag canvas to orbit).
+    <span class="readout" id="lce-3d-note"></span>
+  </figcaption>
+</figure>
+
+<h2>3. Log&#8321;&#8320; Residual Ladder &amp; Hydrated LCE Convergence Table</h2>
+<figure class="interactive-panel">
+  <canvas id="c-lce-ladder" width="560" height="240" aria-label="Log10 relative residual vs CODATA across LCE orders"></canvas>
+  <figcaption>Within-scheme LCE residual convergence (Orders 0&ndash;3, excluding CODATA reference row).</figcaption>
+</figure>
+
+<div class="table-scroll">
+  <table class="evidence-table">
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Method</th>
+        <th class="num">$c$</th>
+        <th class="num">$1/\alpha$ Estimate</th>
+        <th class="num">Residual vs CODATA</th>
+        <th class="num">$g_e$ Digits</th>
+        <th>Epistemic Tier</th>
+      </tr>
+    </thead>
+    <tbody id="lce-table-body">
+      <tr>
+        <td><strong>Order 0</strong></td>
+        <td>BKT formula (no VP)</td>
+        <td class="num">—</td>
+        <td class="num">137.032051</td>
+        <td class="num">-28.8 ppm</td>
+        <td class="num">7.5</td>
+        <td>Tier 2 · Physical CLR (scheme-free)</td>
+      </tr>
+      <tr>
+        <td><strong>Order 3</strong></td>
+        <td>+ Two-vertex LCE</td>
+        <td class="num">2.9858</td>
+        <td class="num">137.035999</td>
+        <td class="num">-1.5 ppb</td>
+        <td class="num">11.4</td>
+        <td>Tier 4 · Within-scheme LCE (l = 1)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

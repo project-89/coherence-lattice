@@ -1,0 +1,274 @@
+<!-- @meta
+{
+  "title": "Platonic Rotation & Orthogonal Procrustes",
+  "track": "manifold",
+  "trackLabel": "Zero-NN Manifold",
+  "subtitle": "Shared map, different compasses: frozen encoders sample one universal geometry up to Q ∈ O(D)",
+  "description": "Interactive 3D Procrustes alignment on real Gemini 768d and OpenAI 3072d embeddings (99.3% held-out top-1, D* = 109 / 134), 7-encoder zoo, LODO holdout, and noise control.",
+  "wide": false,
+  "prev": { "label": "Track 2 Overview", "href": "/manifold/" },
+  "next": { "label": "Ch 2: Nematic Lohe Equivalence", "href": "/manifold/02-nematic-lohe-equivalence.html" },
+  "prerequisites": [
+    { "label": "Rotations Primer", "href": "/curriculum/sections/01-rotations.html" },
+    { "label": "SVD & Procrustes", "href": "/curriculum/sections/svd-procrustes.html" },
+    { "label": "Rotation Groups", "href": "/curriculum/sections/07-rotation-groups.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/manifold/lab_rotation.js"]
+}
+@endmeta -->
+
+<style>
+  details.math-expander {
+    margin: 1.4em 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    padding: 4px 16px;
+  }
+  :root:not([data-theme="light"]) details.math-expander {
+    background: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgba(148, 176, 232, 0.18);
+  }
+  details.math-expander > summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.math-expander > summary::-webkit-details-marker { display: none; }
+  details.math-expander > summary::after {
+    content: "Expand formal math +";
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+  details.math-expander[open] > summary::after {
+    content: "Hide formal math −";
+  }
+  details.math-expander[open] > summary {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+</style>
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/manifold/">Track 2 &middot; Zero-NN Manifold</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 01 &middot; platonic rotation</span>
+</nav>
+
+<h1>Platonic Rotation<span class="subtitle">Different frozen encoders discover the same relational map rotated by an arbitrary compass</span></h1>
+
+<p class="lead">
+  Take two completely separate <dfn class="glossary-term" data-term="manifold">embedding manifolds</dfn>—<span style="white-space:nowrap;"><code>gemini-embedding-001</code> ($768\text{d}$)</span> and <span style="white-space:nowrap;"><code>openai-text-embedding-3-large</code> ($3072\text{d}$)</span>—that never shared weights or representations. Embed the same sentences in each. Their point clouds are not merely correlated: they are <strong>one shared geometry viewed through two rotated 3D compass frames</strong>.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch1-interactive">
+  <h2 id="ch1-interactive">1. See &amp; Touch: Interactive 3D Procrustes Snap</h2>
+  <div class="pedagogy-card">
+    <p class="no-indent" style="margin-bottom:0;">
+      <strong>The Intuition:</strong> Suppose two surveyors map the same planet from orbit. Surveyor A puts North at the top; Surveyor B drops the compass and tilts the globe in 3D. Raw $(x,y,z)$ coordinates look unrelated—yet every distance and cluster matches. Drag the 3D sphere below to inspect the two manifolds from any angle, then click <strong>Snap via 3D Procrustes Q* = UVᵀ</strong> to compute the exact rigid turn aligning them.
+    </p>
+  </div>
+
+  <figure class="interactive-panel" id="fig-rot-procrustes">
+    <canvas id="canvas-rot-procrustes" width="680" height="380" aria-label="Interactive 3D Orthogonal Procrustes alignment of real Gemini 768d and OpenAI 3072d embeddings"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="rot-angle-slider"><span>3D Procrustes interpolation $t$</span> <span class="val" id="rot-angle-val">0%</span></label>
+        <input id="rot-angle-slider" type="range" min="0" max="1" step="0.01" value="0">
+      </div>
+      <div class="control">
+        <label for="rot-domain-select">Topic filter</label>
+        <select id="rot-domain-select">
+          <option value="all">All 3 domains (36 texts)</option>
+          <option value="astronomy">Astronomy (12)</option>
+          <option value="molecular_biology">Molecular Biology (12)</option>
+          <option value="cryptography">Cryptography (12)</option>
+        </select>
+      </div>
+      <div class="control-actions">
+        <button type="button" id="rot-solve-btn" class="primary">Snap via 3D Procrustes Q* = UVᵀ</button>
+        <button type="button" id="rot-scramble-btn">Scramble 3D Frame</button>
+      </div>
+    </div>
+    <figcaption>
+      36 real corpus sentences across <code>astronomy</code>, <code>molecular_biology</code>, and <code>cryptography</code> (<code>rotation_real</code>). Notice the honest scale distinction: a 3D projection preserves coarse topic geometry while exact fine-grained twin identity ($99.3\%$ held-out top-1) lives across the $D^* = 109 / 134$ shared axes.
+      <span class="readout" id="rot-procrustes-readout">3D cos sim = —</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch1-zoo">
+  <h2 id="ch1-zoo">2. Play &amp; Explore: 7-Encoder Zoo, Intrinsic Rank $D^*$, &amp; Noise Control</h2>
+  <p class="no-indent">
+    Sweep across the five empirical measurements below to see how retrieval saturates by intrinsic dimension $D^* = 109 / 134$, transfers across seven frozen encoders and ten unseen domains, scales with anchor count $N$, and collapses under isotropic noise $\varepsilon$.
+  </p>
+  <figure class="interactive-panel" id="fig-rot-zoo">
+    <canvas id="canvas-rot-zoo" width="680" height="340" aria-label="Interactive explorer for D* dimensional collapse, 7-encoder zoo, anchor scaling, LODO holdout, and noise control"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="zoo-view-select">Measurement slice</label>
+        <select id="zoo-view-select">
+          <option value="dstar">Dimensional Collapse (D* = 109 / 134)</option>
+          <option value="zoo">7-Encoder Zoo (Top-1 &amp; PCS)</option>
+          <option value="anchors">Anchor Scaling (N = 20..1400)</option>
+          <option value="noise">Negative Noise Control (ε = 0..0.8)</option>
+          <option value="lodo">10-Domain LODO Holdout</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="zoo-cutoff-slider">Sweep window <span class="val" id="zoo-cutoff-val">D ≤ 768</span></label>
+        <input id="zoo-cutoff-slider" type="range" min="0.05" max="1" step="0.05" value="1">
+      </div>
+      <div class="control-actions">
+        <button type="button" data-zoo-mode="dstar" class="primary">D* Sweep</button>
+        <button type="button" data-zoo-mode="zoo">7 Encoders</button>
+        <button type="button" data-zoo-mode="noise">Noise Control</button>
+      </div>
+    </div>
+    <figcaption>
+      All curves come directly from <code>platonic_rotation</code> in <code>e1_e7_manifold.json</code> ($N = 2,000$ texts, $1,400$ train anchors, $600$ held-out pairs).
+      <span class="readout" id="rot-zoo-readout">Loading zoo metrics…</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch1-formalism">
+  <h2 id="ch1-formalism">3. Formal Math &amp; Lean 4 Proof</h2>
+  <details class="math-expander">
+    <summary><span>Closed-Form Orthogonal Procrustes ($Q^\star = U V^\top$) &amp; 4 Lean 4 Theorems</span></summary>
+    <div class="equation-block" id="eq-procrustes">
+      <div class="eq-status-row">
+        <span class="status-pill proven">PROVEN (Lean 4)</span>
+      </div>
+      <div style="margin-bottom:6px;">
+        $$
+        \begin{aligned}
+  \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} &= \arg\min_{Q \in O(D)} \| \htmlData{symbol=A}{\htmlClass{eq-symbol state}{A}} - \htmlData{symbol=B}{\htmlClass{eq-symbol state}{B}} Q^\top \|_F = \htmlData{symbol=UV}{\htmlClass{eq-symbol struct}{U V^\top}}, \\
+  \htmlData{symbol=A}{\htmlClass{eq-symbol state}{A^\top}} \htmlData{symbol=B}{\htmlClass{eq-symbol state}{B}} &= \htmlData{symbol=USV}{\htmlClass{eq-symbol struct}{U \Sigma V^\top}}
+  \end{aligned}
+        $$
+      </div>
+      <p class="eq-prompt">Click or press Enter on any colored symbol to inspect its geometric role and prerequisite primer.</p>
+      <div class="eq-detail"></div>
+      <div class="eq-howitworks">
+        <span class="label">In words</span>
+        Cross-covariance $A^\top B$ asks which directions in frame $A$ co-occur with which directions in frame $B$. Singular value decomposition factors that cross-covariance into pure rotations $U, V^\top$ and shared stretch strengths $\Sigma$. Dropping $\Sigma$ leaves $Q^\star = U V^\top$: the unique distance-preserving compass rotation aligning the two frames.
+      </div>
+      <div class="eq-provenance">
+        <span>Lean 4:</span>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.exists_orthogonal_procrustes_minimizer"><code>exists_minimizer</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.exists_real_svd"><code>exists_real_svd</code></a>
+        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound"><code>cross_modal_transfer_bound</code></a>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section aria-labelledby="ch1-evidence">
+  <h2 id="ch1-evidence">4. Verified Results &amp; Scope Boundaries</h2>
+
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Audit / Metric</th>
+          <th>Tier</th>
+          <th>Verified Value</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Headline 2-Encoder Retrieval (D=128)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>$99.3\%$ held-out top-1 (Gemini-001 &harr; OpenAI-3-large)</td>
+          <td>$1,400$ train anchors, $600$ held-out pairs; closed-form $Q^\star$ &amp; Lohe chart</td>
+        </tr>
+        <tr>
+          <td><strong>Intrinsic Shared Rank $D^*$</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td><span style="white-space:nowrap;">$D^* = 109$ ($\text{tol}=0.005$)</span> / <span style="white-space:nowrap;">$D^* = 134$ ($\text{tol}=0.002$)</span></td>
+          <td>Full saturation at $D=768$ is $0.9957$; remaining variance is encoder-private</td>
+        </tr>
+        <tr>
+          <td><strong>7-Encoder Zoo &amp; Platonic Centrality (PCS)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>Top-1 $93.9\%\text{–}99.05\%$; PCS $0.9767\text{–}0.9978$</td>
+          <td>35 triangle holonomy residuals average $\sim 38.5^\circ$ closure angle</td>
+        </tr>
+        <tr>
+          <td><strong>Leave-One-Domain-Out (LODO)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>$0.955\text{–}1.000$ held-out top-1 across 10 unseen domains</td>
+          <td>Demonstrates rotation $Q^\star$ captures global geometry, not per-topic memorization</td>
+        </tr>
+        <tr>
+          <td><strong>Negative Noise Sweep ($\varepsilon$)</strong></td>
+          <td><span class="status-pill falsified">NEGATIVE CONTROL</span></td>
+          <td>$\varepsilon=0$: $99.33\% \to \varepsilon=0.2$: $16.33\% \to \varepsilon=0.8$: $0.17\%$</td>
+          <td>Confirms retrieval depends strictly on shared metric geometry</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Honest Boundary</span>
+    Two caveats protect against overclaiming: (1) <strong>Shadow vs. Full Space:</strong> a 3D projection preserves only the leading principal modes, whereas the $99.3\%$ retrieval lives in the $D^* \ge 109$ shared subspace. (2) <strong>Shared Anchors:</strong> Procrustes requires paired anchors ($N \ge 200\text{–}1400$); as Chapter 4 confirms in <code>E7b</code>, removing all anchors ($N=0$) exposes a $K!$ permutation symmetry barrier.
+  </div>
+</section>
+
+<script type="module">
+import { wireEquation } from '../js/common.js';
+wireEquation('eq-procrustes', {
+  Qstar: {
+    name: 'Q* ∈ O(D) — Optimal Orthogonal Rotation',
+    pronounce: '"Q star"',
+    description: 'An orthogonal matrix (Q*ᵀ Q* = I) preserving all Euclidean distances and angles while aligning frame B onto frame A.',
+    link: '/curriculum/sections/svd-procrustes.html',
+    linkLabel: 'Built in SVD & Procrustes →',
+  },
+  UV: {
+    name: 'U Vᵀ — Polar Factor of Cross-Covariance',
+    pronounce: '"U V transpose"',
+    description: 'Setting the singular values Σ to identity isolates the pure rotational factor connecting the two frames.',
+    link: '/curriculum/sections/svd-procrustes.html',
+    linkLabel: 'Built in SVD & Procrustes →',
+  },
+  A: {
+    name: 'A ∈ ℝ^{N × D} — Reference Anchor Frame',
+    pronounce: '"matrix A"',
+    description: 'Mean-centered, L2-normalized anchor coordinates from the reference frozen encoder (e.g., Gemini-001).',
+    link: '/curriculum/sections/01-rotations.html',
+    linkLabel: 'Built in Rotations Primer →',
+  },
+  B: {
+    name: 'B ∈ ℝ^{N × D} — Target Anchor Frame',
+    pronounce: '"matrix B"',
+    description: 'Corresponding anchor coordinates from the second frozen encoder (e.g., OpenAI 3-large) projected onto the shared D-dimensional chart.',
+    link: '/curriculum/sections/01-rotations.html',
+    linkLabel: 'Built in Rotations Primer →',
+  },
+  USV: {
+    name: 'U Σ Vᵀ — Singular Value Decomposition',
+    pronounce: '"U Sigma V transpose"',
+    description: 'Factors any cross-covariance matrix into orthogonal input/output bases (U, V) and non-negative stretch magnitudes Σ.',
+    link: '/curriculum/sections/svd-procrustes.html',
+    linkLabel: 'Built in SVD & Procrustes →',
+  },
+});
+</script>

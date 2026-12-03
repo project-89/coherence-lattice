@@ -1,0 +1,182 @@
+<!-- @meta
+{
+  "title": "Gate 18: Platonic Portable Memory Across Models & Tokenizers",
+  "track": "lohecore",
+  "trackLabel": "Transformer & LoheCore",
+  "subtitle": "Square-Root Whitening + Closed-Form Orthogonal Procrustes (198/200 = 99.0% Cross-Tokenizer, 20/20 Base→Chat) & Honest Test-2 Negative",
+  "description": "Gate 18 Platonic Portable Memory: live JS SVD Procrustes + sqrt-whitening simulator, Qwen3-8B <-> R1-Distill-Llama-8B D=128 198/200 = 99.0% cross-tokenizer transfer, DeepSeek-V2-Lite Base->Chat 20/20 (raw R^2 = 0.8736), and confirmed Test-2 0-5/30 negative.",
+  "wide": false,
+  "prev": { "label": "Ch 03: Fold-KV & IR-Radar", "href": "/lohecore/03-fold-kv-and-ir-radar.html" },
+  "next": { "label": "Ch 05: LoheCore Architecture", "href": "/lohecore/05-lohecore-architecture.html" },
+  "prerequisites": [
+    { "label": "SVD & Procrustes", "href": "/curriculum/sections/svd-procrustes.html" },
+    { "label": "Rotations", "href": "/curriculum/sections/01-rotations.html" },
+    { "label": "Platonic Rotation (Track 2)", "href": "/manifold/01-platonic-rotation.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/lohecore/portable-memory-lab.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/lohecore/">&larr; Track 3: LoheCore</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 04 &middot; gate 18 portable memory</span>
+</nav>
+
+<h1>Gate 18: Platonic Portable Memory<span class="subtitle">Cross-Tokenizer &amp; Base&rarr;Chat Memory Alignment via Square-Root Whitening and Orthogonal Procrustes ($198/200 = 99.0\%$)</span></h1>
+
+<p class="lead">
+  Frozen models ($dK/dt = 0$) with completely incompatible tokenizers still sample the same pre-existing semantic manifold up to axis anisotropy and an orthogonal rotation $Q^\star \in O(D)$. Combining <dfn class="glossary-term" data-term="sqrt_whitening">square-root whitening</dfn> ($\Sigma^{-1/2}$) with closed-form Procrustes aligns <code>Qwen3-8B</code> and <code>R1-Distill-Llama-8B</code> to <code>198/200</code> (<code>99.0%</code>) Top-1 held-out chunk-ID retrieval (Test 1)—while Test 2 confirms a negative ($0\text{–}5/30$) when using mean-pooled 16K Q&rarr;Chunk scoring.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch4-intuition">
+  <h2 id="ch4-intuition">1. Intuition &middot; Same Compass Geometry, Different Coordinate Axes</h2>
+  <div class="pedagogy-card">
+    <p>
+      If two independent frozen models ($dK/dt = 0$)—even with incompatible tokenizers such as <code>Qwen3-8B</code> ($151,643$ tokens) and <code>DeepSeek-R1-Distill-Llama-8B</code> ($128,000$ tokens)—both sample the same pre-existing semantic manifold, can a memory archive built from one model be read directly by the other without retraining any neural network?
+    </p>
+    <p>
+      Raw coordinates fail ($1.0\%$ Top-1) for two purely geometric reasons: each model rotates its compass frame orthogonally, and each stretches principal semantic axes by different eigenvalues (anisotropy). <dfn class="glossary-term" data-term="sqrt_whitening">Square-root whitening</dfn> ($\Sigma^{-1/2}$) removes the stretch without scrambling axes, and one closed-form <dfn class="glossary-term" data-term="procrustes">orthogonal Procrustes</dfn> rotation $Q^\star \in O(D)$ aligns the two frames to <strong>198/200 (99.0%)</strong> Top-1 held-out chunk-ID retrieval (Test 1) at $D = 128$.
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ch4-interactive">
+  <h2 id="ch4-interactive">2. Interactive &middot; Live Whitening + Procrustes SVD &amp; Real Gate 18 Data</h2>
+
+  <h3>1. Live Square-Root Whitening &amp; Orthogonal Procrustes Simulator</h3>
+  <p class="no-indent">
+    Increase the axis anisotropy ratio between Model A and Model B, then switch alignment modes to watch why plain Procrustes degrades under anisotropic stretching while real JS Jacobi whitening ($\Sigma^{-1/2}$) + $Q^\star = UV^\top$ recovers diagonal matching to $14/16$ ($87.5\%$) at default noise $0.08$ (and $100\%$ at zero noise).
+  </p>
+
+  <figure class="interactive-panel" id="fig-procrustes-lab">
+    <canvas id="canvas-procrustes-lab" width="720" height="340" aria-label="Interactive square-root whitening and orthogonal Procrustes alignment simulator"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="g18-align-select">Alignment pipeline</label>
+        <select id="g18-align-select">
+          <option value="sqrt_whitened">Sqrt-Whitened Procrustes (Σ^{-1/2} + Q*)</option>
+          <option value="unwhitened_procrustes">Unwhitened Procrustes (Q* only)</option>
+          <option value="unaligned">Unaligned Native Coordinates</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="g18-aniso-slider">Axis anisotropy <span class="val" id="g18-aniso-val">3.2&times;</span></label>
+        <input id="g18-aniso-slider" type="range" min="1.0" max="6.0" step="0.2" value="3.2">
+      </div>
+      <div class="control">
+        <label for="g18-noise-slider">Chart noise <span class="val" id="g18-noise-val">0.08</span></label>
+        <input id="g18-noise-slider" type="range" min="0.00" max="0.40" step="0.02" value="0.08">
+      </div>
+    </div>
+    <figcaption>
+      <strong>Left:</strong> 16 paired concepts on $S^1$. <strong>Right:</strong> Cross-model cosine similarity matrix computed via real JS eigendecomposition &amp; 2D SVD.
+      <span class="readout" id="g18-lab-readout">mode = sqrt_whitened · anisotropy = 3.2× · noise = 0.08 · Top-1 = 14/16 (87.5%) · mean diag cos = 0.994</span>
+    </figcaption>
+  </figure>
+
+  <h3>2. Real <code>Gate 18</code> Empirical Results Explorer</h3>
+  <p class="no-indent">
+    Switch between the cross-tokenizer $D^*$ sweep (Test 1), the 27-layer DeepSeek-V2-Lite Base&rarr;Chat geometry check (Part B), and the confirmed 16K lazy JIT Q&rarr;Chunk negative (Test 2).
+  </p>
+  <figure class="interactive-panel" id="fig-gate18-data">
+    <canvas id="canvas-gate18-data" width="720" height="340" aria-label="Measured Gate 18 Part A Test 1, Part B Base to Chat, and Test 2 Negative"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="g18-view-select">Gate 18 experiment view</label>
+        <select id="g18-view-select">
+          <option value="part_a_test1">Part A Test 1: Cross-Tokenizer D* Sweep (198/200 = 99.0%)</option>
+          <option value="part_b_base_chat">Part B: DeepSeek-V2-Lite Base→Chat (27 Layers)</option>
+          <option value="part_a_test2_neg">Part A Test 2: Confirmed 16K Q→Chunk Negative (0–5/30)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="g18-rep-select">Representation (Test 1)</label>
+        <select id="g18-rep-select">
+          <option value="mid_hidden">mid_hidden</option>
+          <option value="m8_ir_key">m8_ir_key</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="g18-norm-select">Whitening (Test 1)</label>
+        <select id="g18-norm-select">
+          <option value="whitened_sqrt">whitened_sqrt</option>
+          <option value="whitened_full">whitened_full</option>
+          <option value="unwhitened">unwhitened</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>
+      Hydrated directly from <code>gate_18</code> in <code>lohecore_compression.json</code>. Pre-specified $D = 128$ <code>whitened_sqrt</code> hits <code>198/200</code> (<code>99.0%</code>) Top-1 on both <code>mid_hidden</code> and <code>m8_ir_key</code>.
+      <span class="readout" id="g18-data-readout">Pre-specified D=128: 198/200 (99.0%) Top-1, 100% Top-4</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch4-formalism">
+  <h2 id="ch4-formalism">3. Formalism &middot; Whitened Orthogonal Procrustes</h2>
+  <div class="equation-block" id="eq-gate18-procrustes">
+    <div class="eq-status-row">
+      <span class="status-pill identity">&Sigma;<sup>&minus;1/2</sup> Whitening: Unformalized</span>
+      <span class="status-pill proven">Procrustes Q<sup>&star;</sup>: PROVEN (Lean 4)</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      $$
+        \begin{aligned}
+  \htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} &= (X_A - \mu_A)\Sigma_A^{-1/2}, \\
+  \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} &= \arg\min_{Q \in O(D)} \|\htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q}} - \htmlData{symbol=Bwhite}{\htmlClass{eq-symbol state}{B_{\text{white}}}}\|_F = \htmlData{symbol=UVt}{\htmlClass{eq-symbol struct}{U V^\top}} \quad (\htmlData{symbol=Bwhite}{\htmlClass{eq-symbol state}{B_{\text{white}}^\top}} \htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} = \htmlData{symbol=USVt}{\htmlClass{eq-symbol struct}{U\Sigma V^\top}})
+  \end{aligned}
+        $$
+    </div>
+    <p class="eq-prompt">Click any colored symbol to inspect the whitening and SVD steps.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">In words</span>
+      Built from $500$ shared text anchors with zero neural network training, square-root whitening ($\Sigma^{-1/2}$, algebraic preprocessing) equalizes anisotropic axis scales before the Lean-proven closed-form Procrustes map $Q^\star \in O(D)$ translates chunk geometry across distinct model families and tokenizers.
+    </div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>PlatonicProcrustes.orthogonal_procrustes_optimal</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound"><code>ZeroNNFrontier.cross_modal_procrustes_transfer_bound</code></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ch4-evidence">
+  <h2 id="ch4-evidence">4. Verified Ledger &amp; Opus Pass 3B Scope Caveats</h2>
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Gate 18 Component</th>
+          <th>Tier</th>
+          <th>Measured Result</th>
+          <th>Opus Pass 3B Scope &amp; Caveats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Part A Test 1 (Cross-Tokenizer Chunk ID)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>Pre-specified $D = 128$ <code>whitened_sqrt</code>: <strong><code>198/200</code> (<code>99.0%</code>) Top-1</strong>, $100\%$ Top-4, MRR $0.9942$ (<code>mid_hidden</code>) &amp; $0.9950$ (<code>m8_ir_key</code>), vs $1.0\text{–}1.5\%$ unaligned &amp; $0.0\text{–}0.5\%$ random</td>
+          <td>Post-hoc $100\%$ at $D = 109/256$ noted separately; pre-specified endpoint is $D=128$ ($198/200 = 99.0\%$).</td>
+        </tr>
+        <tr>
+          <td><strong>Part B (DeepSeek-V2-Lite Base&rarr;Chat)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>$20/20$ ($100\%$) recall across raw identity, Procrustes $SO$, Ridge, and 3-bit KIVI vs $0/20$ ($+11.31$ nats) random $SO$; raw $R^2 = 0.8736$, Procrustes $R^2 = 0.8764$ ($8.67^\circ$)</td>
+          <td>Raw identity already achieves $20/20$; negative $\Delta\text{NLL} = -0.0937$ means Base-like latents predict raw WikiText better than Chat-native latents—not that transport beats native.</td>
+        </tr>
+        <tr>
+          <td><strong>Part A Test 2 (16K Lazy JIT Q&rarr;Chunk)</strong></td>
+          <td><span class="status-pill falsified">CONFIRMED NEGATIVE</span></td>
+          <td>Model B exact 16K = $30/30$; ALL 7 retrieval arms score $0\text{–}5/30$ (<code>platonic_atlas_chunk_jit_k16</code> $5/30$, <code>platonic_stream_hidden_jit_k8</code> $1/30$, <code>model_b_native_radar_jit_k8</code> $0/30$)</td>
+          <td>Because Model B's native radar also scores $0/30$, the bottleneck is mean-pooled Q&rarr;Chunk scoring at $\sim 12\text{K}$ context, not cross-model transport.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

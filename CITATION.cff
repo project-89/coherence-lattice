@@ -8,8 +8,8 @@ authors:
     affiliation: "Project 89 / Green Loom Association"
 repository-code: "https://github.com/project-89/coherence-lattice"
 license: Apache-2.0
-version: "0.1.0"
-date-released: "2026-11-27"
+version: "0.2.0"
+date-released: "2026-12-03"
 keywords:
   - coherence lattice
   - geometric deep learning

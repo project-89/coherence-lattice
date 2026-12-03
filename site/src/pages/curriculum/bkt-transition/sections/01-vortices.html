@@ -1,0 +1,92 @@
+<!-- @meta
+{
+  "title": "Vortices: Whirlpools in a Field of Phases",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Topological phase defects with quantized integer winding that local smoothing cannot erase",
+  "description": "Place +1 and -1 vortices in a 2D phase field, compare gradient relaxation on a smooth ripple vs. a topological vortex, and drag a +1/-1 pair together to annihilate.",
+  "prev": { "label": "BKT Transition", "href": "/curriculum/bkt-transition/" },
+  "next": { "label": "02 · The Argument", "href": "/curriculum/bkt-transition/sections/02-the-argument.html" },
+  "prerequisites": [
+    { "label": "03 · Counting Loops", "href": "/curriculum/topology-manifolds/sections/03-counting-loops.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/bkt-transition/01-vortices.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/bkt-transition/">&larr; BKT transition</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 01 / 03 &middot; advanced</span>
+</nav>
+
+<h1>Vortices<span class="subtitle">Whirlpools in a field of phases &mdash; quantized defects that coupling alone cannot comb away</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Fill a plane with phase oscillators. Smooth waves relax away cleanly when neighbors align. Yet a point around which phases wind by $\pm 2\pi$ (<a href="{{ROOT}}/curriculum/topology-manifolds/sections/03-counting-loops.html">winding number</a> $n = \pm 1$) is a <dfn class="glossary-term" data-term="vortex">vortex</dfn>: local nudges can push its core around, never erase its winding integer.</p>
+
+<h2>1. Place vortices and verify boundary winding</h2>
+
+<p>Click inside the canvas to drop $+1$ or $-1$ vortices. The readout integrates phase differences continuously along the box boundary &mdash; always matching the exact net integer charge enclosed regardless of where cores sit:</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-place">
+  <canvas id="canvas-place" width="680" height="430"></canvas>
+  <div class="controls" id="place-controls">
+    <button id="place-sign" class="primary">placing: +1 vortex</button>
+    <button id="place-clear">Clear</button>
+  </div>
+  <figcaption>Click anywhere inside the square to place up to 6 vortices. Boundary winding equals the algebraic sum $\sum_k q_k$ by Stokes' theorem on $S^1$. <span id="place-readout" class="readout">border winding = 0 &middot; charges placed: none</span></figcaption>
+</figure>
+
+<h2>2. Try to comb a vortex away</h2>
+
+<p>Apply identical local gradient relaxation ($\dot\theta_i \propto \sum_{j \sim i}\text{wrap}(\theta_j - \theta_i)$) to a smooth wave packet (left) and a single vortex (right). The ripple irons out to zero energy; the vortex's winding stays locked at $n = 1$ above a topological energy floor:</p>
+
+<figure class="interactive-panel" id="fig-comb">
+  <canvas id="canvas-comb" width="680" height="400"></canvas>
+  <div class="controls" id="comb-controls">
+    <button id="comb-relax" class="primary">Relax both fields</button>
+    <button id="comb-reset">Reset</button>
+  </div>
+  <figcaption>Smooth ripple vs. topological vortex under identical continuous relaxation. Winding number cannot jump continuously from $1$ to $0$. <span id="comb-readout" class="readout">press relax</span></figcaption>
+</figure>
+
+<h2>3. Annihilation: meeting an opposite charge</h2>
+
+<p>A $+1$ and $-1$ pair cancel each other's winding at large distances. Drag the orange ($+1$) and purple ($-1$) cores apart to feel the far-field disturbance climb; bring them within core radius to watch them annihilate into a flat field:</p>
+
+<figure class="interactive-panel" id="fig-pair">
+  <canvas id="canvas-pair" width="680" height="430"></canvas>
+  <div class="controls" id="pair-controls">
+    <button id="pair-step" class="primary">Nudge pair closer</button>
+    <button id="pair-reset">Reset pair</button>
+  </div>
+  <figcaption>Vortex ($+1$, orange) and anti-vortex ($-1$, purple). Bound pairs mask their distortion far away; separating them creates field strain across every intervening ring. <span id="pair-readout" class="readout">drag a core</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-vortex">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.windingResidual_closure"><code>windingResidual_closure</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ChiralRing.twist_stable_of_small_winding"><code>twist_stable_of_small_winding</code> &rarr;</a>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=oint}{\htmlClass{eq-symbol op}{\oint_{\gamma}}} \htmlData{symbol=gradth}{\htmlClass{eq-symbol state}{\nabla\theta}} \cdot \htmlData{symbol=dl}{\htmlClass{eq-symbol struct}{d\ell}} &= \htmlData{symbol=twopi}{\htmlClass{eq-symbol param}{2\pi}} \htmlData{symbol=sum_int}{\htmlClass{eq-symbol op}{\sum_{k \in \text{int}(\gamma)}}} \htmlData{symbol=qk}{\htmlClass{eq-symbol struct}{q_k}}, \\
+  \htmlData{symbol=qk}{\htmlClass{eq-symbol struct}{q_k}} &\in \htmlData{symbol=Z_int}{\htmlClass{eq-symbol param}{\mathbb{Z}}}
+  \end{aligned}
+  $$
+  <p class="math-note">Because $\theta \in \mathbb{R}/2\pi\mathbb{Z}$ takes values on the circle, any continuous deformation preserving smooth phases away from cores leaves the integer winding invariant unless opposite charges collide.</p>
+</div>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Zero-temperature templates vs. thermal unbinding</strong>
+  <p>The fields above are exact static phase patterns on $46\times 46$ grids so topology stays clear. Finite-temperature vortex creation and pair unbinding begin in <a href="{{ROOT}}/curriculum/bkt-transition/sections/02-the-argument.html">Section 02</a>, connecting directly to <a href="{{ROOT}}/mind/sections/01-the-edge.html">The Physics of Mind &sect;01</a> and <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a>.</p>
+</div>
+

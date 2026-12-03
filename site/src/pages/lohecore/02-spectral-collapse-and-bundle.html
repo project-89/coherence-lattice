@@ -1,0 +1,225 @@
+<!-- @meta
+{
+  "title": "Spectral Collapse & Fiber-Bundle Gauge Geometry",
+  "track": "lohecore",
+  "trackLabel": "Transformer & LoheCore",
+  "subtitle": "Real Measured ASVD Spectra, Gate 13 30% UV Knee, Base × Fiber Gauge Invariance, and Why Rank-2 Zero-Loss Was Withdrawn",
+  "description": "Replaces synthetic spectral curves with real measured spectra from GPT-2, SmolLM2-360M, Gate 9, and Gate 13; interactive Base x Fiber GL(d_h) gauge explorer, ambient room vs dance PR, and 12-step transport quantization compounding.",
+  "wide": false,
+  "prev": { "label": "Ch 01: Transformer Anatomy", "href": "/lohecore/01-transformer-anatomy.html" },
+  "next": { "label": "Ch 03: Fold-KV & IR-Radar", "href": "/lohecore/03-fold-kv-and-ir-radar.html" },
+  "prerequisites": [
+    { "label": "SVD & Procrustes", "href": "/curriculum/sections/svd-procrustes.html" },
+    { "label": "Gauge & Holonomy", "href": "/curriculum/gauge-holonomy/" },
+    { "label": "Ch 01: Anatomy", "href": "/lohecore/01-transformer-anatomy.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/lohecore/bundle-spectra-lab.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/lohecore/">&larr; Track 3: LoheCore</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 02 &middot; spectral collapse &amp; fiber bundle</span>
+</nav>
+
+<h1>Spectral Collapse &amp; Fiber-Bundle Gauge<span class="subtitle">Many Dimensions Participate in the Room; Few Dimensions Dance on the Manifold</span></h1>
+
+<p class="lead">
+  Frozen transformer activations ($dK/dt = 0$) collapse onto $d_{\text{eff}} \approx 3.75$ effective dimensions inside $768$, yet the attention routing machinery forms a <dfn class="glossary-term" data-term="fiber_bundle_gauge">fiber bundle</dfn> $E = B \oplus B^\perp$ with continuous $GL(d_h, \mathbb{R})$ gauge freedom. Replacing every legacy synthetic curve with measured ASVD spectra isolates the real Gate 13 $30\%$ UV knee—while explicitly withdrawing legacy rank-2 zero-loss claims.
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<section aria-labelledby="ch2-intuition">
+  <h2 id="ch2-intuition">1. Intuition &middot; The Room, the Dance, and the Dictionary</h2>
+  <div class="pedagogy-card">
+    <p>
+      Why can frozen transformer activations ($dK/dt = 0$) collapse onto $d_{\text{eff}} \approx 3.75$ effective dimensions inside $768$ while the full routing machinery resists aggressive truncation? Because the architecture is a <dfn class="glossary-term" data-term="fiber_bundle_gauge">fiber bundle</dfn> $E = B \oplus B^\perp$. Think of sequence positions as towns along a highway (the base space $B$), and each token's vector space as a local workshop hovering above that town (the fiber). Each town picks its own local compass north—a continuous $GL(d_h, \mathbb{R})$ gauge freedom—and RoPE supplies the road dictionary translating between towns.
+    </p>
+    <p>
+      Few dimensions carry the semantic dance (<dfn class="glossary-term" data-term="deff">participation ratio $d_{\text{eff}}$</dfn>), whereas fast UV planes act as fine transport scaffolding. When you compress only the fast UV subspace ($30\%$ equal-parameter QK SVD knee), grammar and reasoning survive intact; when you round the transport dictionary itself, errors compound step by step along the carry.
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ch2-interactive">
+  <h2 id="ch2-interactive">2. Interactive &middot; Real Spectra, $GL(d_h)$ Gauge &amp; Transport Compounding</h2>
+
+  <h3>1. Real Measured Spectra Explorer (Zero Synthetic Curves)</h3>
+  <p class="no-indent">
+    Select among five ground-truth empirical datasets loaded directly from <code>lohecore_compression.json</code>—replacing all legacy synthetic exponentials—and scrub across layers or compression points.
+  </p>
+
+  <figure class="interactive-panel" id="fig-real-spectra">
+    <canvas id="canvas-real-spectra" width="720" height="350" aria-label="Interactive chart of real measured singular value spectra and ASVD sweeps"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="spectra-dataset-select">Measured spectral dataset</label>
+        <select id="spectra-dataset-select">
+          <option value="gpt2_coupling_manifold">GPT-2 Coupling Manifold (87.8× mean compression)</option>
+          <option value="gpt2_qk_bilinear_asvd">GPT-2 QK Bilinear ASVD (144 heads)</option>
+          <option value="smollm2_360m_asvd_phase3">SmolLM2-360M ASVD Phase 3 (Arm P vs N)</option>
+          <option value="gate13_uv_knee">Gate 13 Equal-Param QK SVD Knee (20/30/40%)</option>
+          <option value="gate9_uvir_svd">Gate 9 Exp B3 UV vs IR Weight SVD</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="spectra-layer-slider">Layer / Sweep index <span class="val" id="spectra-layer-val">0</span></label>
+        <input id="spectra-layer-slider" type="range" min="0" max="11" step="1" value="0">
+      </div>
+    </div>
+    <figcaption>
+      Real measurements on frozen pretrained checkpoints ($dK/dt = 0$). Highlights the <strong>Gate 13</strong> $30\%$ UV-only equal-parameter QK knee (<code>WT = 2.793</code>, <code>BoolQ = 84.0%</code>, <code>GSM8K = 88.0%</code>).
+      <span class="readout" id="spectra-readout">GPT-2 L0: d_eff = 3.75 / 768 (205× compression)</span>
+    </figcaption>
+  </figure>
+
+  <h3>2. Base &times; Fiber Parallel Transport &amp; $GL(2, \mathbb{R})$ Gauge Invariance</h3>
+  <p>
+    Adjust the RoPE step angle and apply a continuous shear gauge $G \in GL(2, \mathbb{R})$. Even as the fiber chart tilts, $(W_V G)(G^{-1} W_O) = W_V W_O$ remains exact to machine precision, and de-rotating position 5 back to position 1 restores alignment.
+  </p>
+
+  <figure class="interactive-panel" id="fig-bundle">
+    <canvas id="canvas-bundle" width="680" height="390" aria-label="Interactive fiber bundle parallel transport and GL(2,R) gauge invariance"></canvas>
+    <div class="controls" id="bundle-controls">
+      <div class="control">
+        <label for="bundle-d-slider">RoPE rotation per step <span class="val" id="bundle-d-val">24&deg;</span></label>
+        <input id="bundle-d-slider" type="range" min="0" max="45" step="1" value="24">
+      </div>
+      <div class="control">
+        <label for="bundle-shear-slider"><span>Fiber gauge shear $s \in GL(2,\mathbb{R})$</span> <span class="val" id="bundle-shear-val">0.00</span></label>
+        <input id="bundle-shear-slider" type="range" min="-0.8" max="0.8" step="0.05" value="0">
+      </div>
+      <button type="button" id="bundle-toggle" class="primary">Compare: raw</button>
+    </div>
+    <figcaption>
+      Positions $1$ and $5$ hold matching content in rotated frames. Toggle <em>Compare</em> to de-rotate along the connection into chart $1$.
+      <span class="readout" id="bundle-readout">raw agree = 0.000 · GL(2) gauge err = 0.0e+0</span>
+    </figcaption>
+  </figure>
+
+  <h3>3. Room ($d$) vs. Dance ($d_{\text{eff}}$) &amp; 12-Step Quantization Compounding</h3>
+  <p class="no-indent">
+    First, scale the ambient room dimension $d = 2^k$ from $8$ to $512$ and observe that the Gram-matrix participation ratio $d_{\text{eff}}$ of the semantic dance stays invariant near $2.1$.
+  </p>
+  <figure class="interactive-panel" id="fig-room">
+    <canvas id="canvas-room" width="680" height="360" aria-label="Ambient dimension d vs participation ratio d_eff projection"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="room-d-slider"><span>Ambient dimension $d = 2^k$</span> <span class="val" id="room-d-val">8</span></label>
+        <input id="room-d-slider" type="range" min="3" max="9" step="1" value="3">
+      </div>
+      <div class="control">
+        <label for="room-v-slider">Tilt view toward room axes <span class="val" id="room-v-val">0&deg;</span></label>
+        <input id="room-v-slider" type="range" min="0" max="90" step="1" value="0">
+      </div>
+    </div>
+    <figcaption>
+      Live Gram-matrix participation ratio $d_{\text{eff}} = (\text{tr } G)^2 / \|G\|_F^2$ stays near $2.1$ even as ambient room dimension $d$ scales from $8$ to $512$.
+      <span class="readout" id="room-readout">ambient d = 8 · dance d_eff = 2.10</span>
+    </figcaption>
+  </figure>
+
+  <p class="no-indent">
+    Next, compare rounding content vectors ($V$) versus rounding the parallel-transport step angles ($K$/RoPE) across a 12-step sequential carry.
+  </p>
+  <figure class="interactive-panel" id="fig-quantize">
+    <canvas id="canvas-quantize" width="680" height="310" aria-label="12-step content vs connection quantization compounding"></canvas>
+    <div class="controls" id="quantize-controls">
+      <div class="control">
+        <label for="q-bits-slider">Angle precision (bits) <span class="val" id="q-bits-val">8</span></label>
+        <input id="q-bits-slider" type="range" min="1" max="8" step="1" value="8">
+      </div>
+    </div>
+    <figcaption>
+      Quantizing content ($V$) leaves endpoint error local; quantizing the step connection ($K$/RoPE) compounds across 12 carries.
+      <span class="readout" id="q-readout">bits = 8 · content-quantized = 1.000 · dictionary-quantized = 1.000</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="ch2-formalism">
+  <h2 id="ch2-formalism">3. Formalism &middot; Participation Ratio &amp; Continuous $GL(d_h)$ Gauge</h2>
+  <div class="equation-block" id="eq-bundle-gauge">
+    <div class="eq-status-row">
+      <span class="status-pill proven">E = B &oplus; B<sup>&perp;</sup> &amp; O(D): PROVEN (Lean 4)</span>
+      <span class="status-pill identity">d<sub>eff</sub> &amp; GL(d<sub>h</sub>): Unformalized (0 Lean Nodes)</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      $$
+        \begin{aligned}
+  \htmlData{symbol=deff}{\htmlClass{eq-symbol struct}{d_{\text{eff}}}} &= \frac{\left(\sum_i \sigma_i^2\right)^2}{\sum_i \sigma_i^4}, \qquad E = B \oplus B^\perp, \\
+  \htmlData{symbol=Wv}{\htmlClass{eq-symbol state}{W_V}} \htmlData{symbol=Wo}{\htmlClass{eq-symbol state}{W_O}} &= (\htmlData{symbol=Wv}{\htmlClass{eq-symbol state}{W_V}} \htmlData{symbol=G}{\htmlClass{eq-symbol op}{G}})(\htmlData{symbol=G}{\htmlClass{eq-symbol op}{G^{-1}}} \htmlData{symbol=Wo}{\htmlClass{eq-symbol state}{W_O}}) \quad \forall\, \htmlData{symbol=G}{\htmlClass{eq-symbol op}{G \in GL(d_h, \mathbb{R})}}
+  \end{aligned}
+        $$
+    </div>
+    <p class="eq-prompt">Click any colored symbol to inspect its algebraic invariance and prerequisite module.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">In words</span>
+      Lean 4 proves the orthogonal base-fiber decomposition $E = B \oplus B^\perp$ (<code>pythagorean_base_fiber_energy</code>, <code>ambient_hub_base_fiber_factorization</code>) and $O(D)$ subgroup gauge invariance (<code>isometryHub_gauge_invariant</code>), whereas the participation ratio $d_{\text{eff}}$ and continuous $GL(d_h, \mathbb{R})$ shear $(W_V G)(G^{-1} W_O)$ are algebraic identities / empirical definitions unformalized in Lean 4.
+    </div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.FiberBundle.pythagorean_base_fiber_energy"><code>FiberBundle.pythagorean_base_fiber_energy</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.FiberBundle.ambient_hub_base_fiber_factorization"><code>FiberBundle.ambient_hub_base_fiber_factorization</code></a>
+      <a href="{{ROOT}}/lean/?node=Foundation.Rung0.OrthogonalHub.isometryHub_gauge_invariant"><code>OrthogonalHub.isometryHub_gauge_invariant</code></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ch2-evidence">
+  <h2 id="ch2-evidence">4. Verified Ledger &amp; Withdrawn / Bounded Claims</h2>
+  <div class="table-scroll">
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Measurement / Path</th>
+          <th>Tier</th>
+          <th>Verified Numbers</th>
+          <th>Notes &amp; Boundaries</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GPT-2 Coupling Manifold &amp; QK ASVD</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>Mean $87.8\times$ compression (L0 $d_{\text{eff}} = 3.75$); $90\%$ QK energy at mean rank $3/64$ ($69.1\%$ at $k=1$, $89.3\%$ at $k=2$)</td>
+          <td>Measured across all $144$ heads in <code>spectra_real.gpt2_qk_bilinear_asvd</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>SmolLM2-360M Phase 3 ASVD</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>Activation-profiled Arm P dominates unprofiled Arm N on $4/8$ grid points ($0/8$ reverse)</td>
+          <td><code>param_savings_frac = 9.99%</code> at stage-2 stack (Spearman $0.911$).</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 13 $30\%$ Equal-Param UV Knee</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>UV-only $30\%$ QK SVD: <code>WT = 2.793</code>, <code>BoolQ = 84.0%</code> ($-2.0$ pp), <code>GSM = 88.0%</code> vs Uniform <code>BoolQ = 68.4%</code> ($-17.6$ pp)</td>
+          <td>Physical <code>SplitUVFactoredLinear</code> (Gate 16A Part 4): $-420.3$ MiB VRAM, $18.75 \to 14.89$ ms latency.</td>
+        </tr>
+        <tr>
+          <td><strong>Gemma 4 E4B Spectral RoPE ($2\times$ Ext)</strong></td>
+          <td><span class="status-pill measured">MEASURED</span></td>
+          <td>Spectral PPL delta $+0.0794$ vs YaRN $+0.1898$ (SWA $d_{\text{eff}} = 93.95$, Full $44.94$)</td>
+          <td>Zero retraining; analytical frequency preservation on slow bands.</td>
+        </tr>
+        <tr>
+          <td><strong>&ldquo;Rank-2 Single-Layer Zero Loss&rdquo;</strong></td>
+          <td><span class="status-pill falsified">WITHDRAWN</span></td>
+          <td>Explicitly withdrawn in <code>dead_or_bounded_paths</code></td>
+          <td>Replaced by real full-stack ASVD sweeps and Gate 13 $30\%$ UV knee.</td>
+        </tr>
+        <tr>
+          <td><strong>Gate 11B &amp; Gate 16B/17B Carving Limits</strong></td>
+          <td><span class="status-pill falsified">BOUNDED</span></td>
+          <td>$85\%$ UV QK cut: $-18$ pp GSM-EM; $30\text{–}40\%$ dense MLP carving: $-15.6$ to $-18.4$ pp BoolQ; Gemma 4 random expert drop matches $-20$ pp SciQ</td>
+          <td>Shows empirically that dense MLP &amp; MoE pruning trades specialization against mass/energy-matched controls.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

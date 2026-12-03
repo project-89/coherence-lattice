@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Core Law — Foundations</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/glossary.html">Glossary</a>
+      <a href="/curriculum/">Curriculum</a>
+      <a href="/foundations/">Foundations</a>
+      <a href="/manifold/">Manifold</a>
+      <button type="button" class="theme-toggle">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <h1>The Core Law: C = I_φ · ρ</h1>
+    <div class="math-block" id="core-eq">
+      <button type="button" class="eq-symbol" data-sym="C">C</button> =
+      <button type="button" class="eq-symbol" data-sym="Iphi">I_φ</button> ·
+      <button type="button" class="eq-symbol" data-sym="rho">ρ</button>
+      <a class="status-pill" href="/lean/?node=Foundation.Rung0.AnswerBalance.dirCut_spares_orthogonal">Lean 4: Proven</a>
+      <div class="eq-detail"></div>
+    </div>
+
+    <div class="interactive-panel" id="clr-lab">
+      <div class="controls">
+        <label for="clr-k">Coupling K</label>
+        <input id="clr-k" type="range" min="0" max="10" step="0.5" value="2">
+        <button type="button" id="clr-warm">Warm start</button>
+        <button type="button" id="clr-scramble">Scramble</button>
+      </div>
+      <canvas id="clr-canvas" width="440" height="160"></canvas>
+      <div class="readout" id="clr-readout">K = 2.0, C = 0.200</div>
+    </div>
+  </main>
+  <script type="module">
+    import { initCommon, wireEquation, drawWaveCanvas } from '/js/app.js';
+    initCommon();
+    wireEquation('#core-eq', {
+      C: 'Coherence Capital C = I_φ · ρ',
+      Iphi: 'Phase mutual coherence I_φ',
+      rho: 'Spectral structural richness ρ',
+    });
+    const canvas = document.getElementById('clr-canvas');
+    const slider = document.getElementById('clr-k');
+    const readout = document.getElementById('clr-readout');
+    let phase = 0;
+    const render = () => {
+      const k = Number(slider.value);
+      drawWaveCanvas(canvas, Math.max(1, k), phase, '#7c3aed');
+      readout.textContent = `K = ${k.toFixed(1)}, C = ${(k / 10).toFixed(3)}`;
+    };
+    slider.addEventListener('input', render);
+    document.getElementById('clr-warm').addEventListener('click', () => { slider.value = '8'; phase = 0; render(); });
+    document.getElementById('clr-scramble').addEventListener('click', () => { slider.value = '0'; phase = 2.1; render(); });
+    render();
+  </script>
+</body>
+</html>

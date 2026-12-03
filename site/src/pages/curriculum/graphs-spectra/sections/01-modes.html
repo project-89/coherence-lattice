@@ -1,0 +1,100 @@
+<!-- @meta
+{
+  "title": "Modes: A Network's Natural Wobbles",
+  "track": "curriculum",
+  "trackLabel": "Track 0 · Curriculum",
+  "subtitle": "Eigenvalues as natural pitches — pluck a chain, step through graph modes, and build your own graph chord",
+  "description": "Explore eigenmodes and eigenvalues physically by plucking a six-mass spring chain, stepping through the spectral modes of a 12-node bridged network, and editing an interactive 8-node graph.",
+  "prev": { "label": "Graphs & Spectra", "href": "/curriculum/graphs-spectra/" },
+  "next": { "label": "02 · The Laplacian", "href": "/curriculum/graphs-spectra/sections/02-laplacian.html" },
+  "prerequisites": [
+    { "label": "00 · Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/graphs-spectra/01-modes.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/curriculum/graphs-spectra/">&larr; graphs &amp; spectra</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">section 01 / 03 &middot; intermediate</span>
+</nav>
+
+<h1>Modes: a network's natural wobbles<span class="subtitle">Eigenvalues, finally, taught by plucking strings and editing graphs</span></h1>
+
+{{PEDAGOGY_BOX}}
+
+<div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
+<p class="lead">Here is what textbook notation hides: <strong>an eigenvalue is a stiffness &mdash; and for anything that rings, stiffness is pitch.</strong> A coupled system &mdash; a chain of springs, a drumhead, or an oscillator lattice &mdash; possesses a small set of invariant standing shapes, each vibrating at its own frequency. Only after you have plucked them, seen them, and heard them do we put their formal symbols on screen.</p>
+
+<h2>1. A graph is who-nudges-whom</h2>
+
+<p>Strip a network down to its coupling skeleton and you obtain a <strong>graph</strong>: nodes (oscillators, resonators, or state vectors) connected by edges carrying coupling strength $K_{ij}$. In this module unit edge weights suffice so that pure connectivity geometry does the talking.</p>
+
+<h2>2. Pluck it and listen to what it's made of</h2>
+
+<p>Six masses joined by five springs move in what looks like tangled motion when you pull one end. Yet that motion is an exact linear mixture of six orthogonal <dfn class="glossary-term" data-term="eigenmode">eigenmodes</dfn>: uniform drift ($k=0$), see-saw ($k=1$), S-curve ($k=2$), and higher ripples. Each mode evolves independently without trading energy across modes.</p>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<figure class="interactive-panel" id="fig-springs">
+  <canvas id="canvas-springs" width="680" height="380"></canvas>
+  <div class="controls" id="springs-controls">
+    <button id="pluck-end" class="primary">Pluck the end</button>
+    <button id="pluck-1">Pluck mass 2</button>
+    <button id="pluck-shape">Start in the see-saw shape</button>
+  </div>
+  <figcaption>Six masses, five springs, free ends. Try <strong>Pluck mass 2</strong> (the S-curve meter stays zero because mass 2 sits on a node of that pattern) and <strong>Start in the see-saw shape</strong> (one pure eigenmode, ringing a single pitch). <span id="springs-readout" class="readout">&mdash;</span></figcaption>
+</figure>
+
+<h2>3. Networks are drums</h2>
+
+<p>A connected graph vibrates in its own set of spatial modes &mdash; just like the Chladni plates in <a href="{{ROOT}}/curriculum/sound-workshop/sections/02-chladni.html">the sound workshop</a> and <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">memory basins</a>. Below are two six-node cliques joined by a single bridge edge. Step through its modes from gentlest to stiffest:</p>
+
+<figure class="interactive-panel" id="fig-modes">
+  <canvas id="canvas-modes" width="680" height="380"></canvas>
+  <div class="controls" id="modes-controls">
+    <button id="mode-prev">&#9664; mode</button>
+    <button id="mode-next" class="primary">mode &#9654;</button>
+  </div>
+  <figcaption>Live eigenvectors of the 12-node bridged graph. Mode 0 is uniform shift ($\lambda_0 = 0$, silent). Mode 1 bends only the bridge edge ($\lambda_1 = \lambda_2$ in spectral indexing) and oscillates slowest. <span id="modes-readout" class="readout">mode 1 &middot; &lambda; = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="math-block" id="eq-eigen">
+  <div class="eq-status-row">
+    <span class="status-pill identity">Algebraic Identity</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=Lap}{\htmlClass{eq-symbol op}{L}} \htmlData{symbol=vk}{\htmlClass{eq-symbol state}{v_k}} &= \htmlData{symbol=lamk}{\htmlClass{eq-symbol param}{\lambda_k}} \htmlData{symbol=vk}{\htmlClass{eq-symbol state}{v_k}}, \qquad \htmlData{symbol=omega_k}{\htmlClass{eq-symbol struct}{\omega_k \propto \sqrt{\lambda_k}}}, \\
+  \htmlData{symbol=cos_chain}{\htmlClass{eq-symbol state}{v_k^{(\text{chain})}(i)}} &= \cos\!\left(\frac{k\pi(i + \tfrac{1}{2})}{n}\right)
+  \end{aligned}
+  $$
+  <p class="math-note">An <dfn class="glossary-term" data-term="eigenvector">eigenvector</dfn> $v_k$ preserves its spatial profile under the coupling operator $L$, merely scaling by its <dfn class="glossary-term" data-term="eigenvalue">eigenvalue</dfn> $\lambda_k$. For oscillatory dynamics $\ddot x = -L x$, oscillation frequencies equal $\sqrt{\lambda_k}$.</p>
+  <div class="eq-provenance">
+    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+  </div>
+</div>
+
+<h2>4. Now build your own graph</h2>
+
+<p>Click any node, then click another node to add or remove an edge between them. Watch the spectrum recompute live and listen to how closing loops raises stiffness while severing bridges sends $\lambda_2 \to 0$:</p>
+
+<figure class="interactive-panel" id="fig-editor">
+  <canvas id="canvas-editor" width="680" height="420"></canvas>
+  <div class="controls" id="editor-controls">
+    <button id="ed-ring">Ring</button>
+    <button id="ed-path">Path</button>
+    <button id="ed-clusters" class="primary">Two squares + bridge</button>
+    <button id="ed-complete">Everyone-to-everyone</button>
+  </div>
+  <figcaption>Click two nodes to toggle an edge, or choose a preset. When the graph breaks into disconnected components, $\lambda_2$ collapses to $0.000$ and the lowest voice vanishes. <span id="editor-readout" class="readout">&lambda;&#8322; = &mdash;</span></figcaption>
+</figure>
+
+<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
+<div class="pedagogy-card">
+  <strong>Exact live computation &amp; research scale</strong>
+  <p>Every spectrum, eigenvector, and audio pitch $\propto \sqrt{\lambda}$ on this page is computed live via deflated power iteration on $cI - L$ (no pre-canned results). At full lattice scale (thousands of sites or high-dimensional state representations in <a href="{{ROOT}}/lohecore/">Track 3</a>), the exact same slow eigenmodes govern relaxation timescales and critical stability.</p>
+</div>
+
