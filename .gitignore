@@ -4,3 +4,6 @@ site/node_modules/
 site/qa/node_modules/
 site/qa/artifacts/
 
+# Local sibling git worktrees (preserved on disk; never delete)
+wt-*/
+

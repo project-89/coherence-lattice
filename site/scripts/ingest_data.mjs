@@ -37,6 +37,7 @@ const REPO_COMPRESSION = fs.existsSync(path.join(MOTHER_ROOT, 'coherence-compres
 const REPO_GOC = fs.existsSync(path.join(MOTHER_ROOT, 'geometry-of-consciousness'))
   ? path.join(MOTHER_ROOT, 'geometry-of-consciousness')
   : path.join(COHERENCE_ROOT, 'papers', 'standalone', 'geometry-of-consciousness');
+const REPO_LIVING_MIND = path.join(MOTHER_ROOT, 'living-mind');
 const REPO_LLAMA_FOLD = fs.existsSync(path.join(MOTHER_ROOT, 'llama.cpp-fold'))
   ? path.join(MOTHER_ROOT, 'llama.cpp-fold')
   : path.join(COHERENCE_ROOT, 'llama.cpp');
@@ -1750,6 +1751,7 @@ function buildEcosystemBundle(lean) {
   const plat = subInfo(REPO_PLATONIC);
   const comp = subInfo(REPO_COMPRESSION);
   const goc = subInfo(REPO_GOC);
+  const livingMind = subInfo(REPO_LIVING_MIND);
   const llama = subInfo(REPO_LLAMA_FOLD);
   const lohe = subInfo(REPO_LOHECORE);
 
@@ -1765,9 +1767,24 @@ function buildEcosystemBundle(lean) {
       make_target: 'make init-theory',
       audience: 'Mathematicians, Formal-Methods & Dynamical-Systems Researchers',
       license_layer: 'Layer 1 (Apache-2.0 Lean · CC-BY-4.0 prose) + Layer 2 (AGPL-3.0 Living Mind)',
-      summary: `${lean.meta.node_count.toLocaleString()} unified Lean 4 nodes (${lean.meta.proven.toLocaleString()} proven, ${lean.meta.assumed} assumed K_BKT, ${lean.meta.sorry} sorry) across ${lean.meta.file_count} files + continuous-time Living Mind organisms (d394–d429).`,
+      summary: `${lean.meta.node_count.toLocaleString()} unified Lean 4 nodes (${lean.meta.proven.toLocaleString()} proven, ${lean.meta.assumed} assumed K_BKT, ${lean.meta.sorry} sorry) across ${lean.meta.file_count} files (Rung-2 0 -> 11 .rooted bridges via Modules 46–47) + Resonant Organism (d264–d463, LANGUAGE-3 PASS) + 3D/4D Lattice Physics (EXP-LP-001..045, Tier A–D) + Acoustic & GoC/BCI laws.`,
       portal_href: '/lean/02-explorer.html',
       portal_label: 'Explore Lean 4 Graph →',
+    },
+    {
+      id: 'living-mind',
+      name: 'project-89/living-mind',
+      submodule_path: 'living-mind',
+      status: livingMind.present ? 'staged-local' : 'planned',
+      sha: livingMind.sha,
+      branch: livingMind.branch,
+      github: 'https://github.com/project-89/living-mind',
+      make_target: 'local staged repo',
+      audience: 'Continuous-Time Cognitive Substrate & Pure-Physics Runtime Builders',
+      license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
+      summary: 'Standalone unified pure-physics Living Mind organism spine (v0.1.0 frozen tag + active v0.5.7-dev Wave-3 non-Abelian compositional algebra, 33/33 dual-mode pytest, 16/16 Rust core tests, FOUNDATION_PROOF_MANIFEST.json).',
+      portal_href: '/mind/sections/04-living-mind-arch.html',
+      portal_label: 'Inspect Living Mind Architecture →',
     },
     {
       id: 'platonic-manifolds',
@@ -1780,7 +1797,7 @@ function buildEcosystemBundle(lean) {
       make_target: 'make init-platonic',
       audience: 'Representation-Learning Theorists, Spectral Geometers & Computational Chemists',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
-      summary: 'Reusable zero_nn v0.5.0 library (43/43 pytest: InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, Burg resolvent, R3D molecular spectra) + 5 focused papers with CPU reproducers.',
+      summary: 'Reusable zero_nn v0.16.0 library (112/112 pytest: InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, 64.55 PPL Fiber-Bundle LM, EXP-NEXT-12..21 10K organogenesis & 15-step monologue) + 7 focused papers (00–06) with CPU reproducers.',
       portal_href: '/manifold/index.html',
       portal_label: 'Open Manifold Labs →',
     },
@@ -1795,7 +1812,7 @@ function buildEcosystemBundle(lean) {
       make_target: 'make init-compression',
       audience: 'LLM Inference, Systems & Mechanistic Interpretability Engineers',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
-      summary: 'Paired Transformer & Video-DiT dynamical anatomy, M7+M8 streaming virtual memory, 64K content-frame re-basing, Gate 18 cross-tokenizer portable memory (99.0% Top-1), Rust runtime, and knife-edge falsifications.',
+      summary: 'v0.2.0: Paired Transformer & Video-DiT dynamical anatomy, M7+M8 streaming virtual memory, 64K re-basing, Gate 18 cross-tokenizer portable memory (99.0% Top-1), Pure-Physics Protocol 5 FoldCoreArchive v0.2.2, and knife-edge falsifications.',
       portal_href: '/lohecore/index.html',
       portal_label: 'Open Anatomy & Compression →',
     },
@@ -1803,14 +1820,14 @@ function buildEcosystemBundle(lean) {
       id: 'geometry-of-consciousness',
       name: 'project-89/geometry-of-consciousness',
       submodule_path: 'geometry-of-consciousness',
-      status: goc.present ? 'staged-local' : 'planned',
+      status: goc.present ? 'pinned' : 'planned',
       sha: goc.sha,
       branch: goc.branch,
       github: 'https://github.com/project-89/geometry-of-consciousness',
       make_target: 'make init-theory',
       audience: 'Consciousness Researchers, Cognitive Neuroscientists (EEG) & Interpretability Scientists',
       license_layer: 'Layer 1 (CC-BY-4.0 preprint/site/protocols) + Layer 2 (AGPL-3.0 suite)',
-      summary: 'Falsifiable closed/curved/poised/self-modeling criteria (C1–C4), preregistered EEG & transformer ladder protocols, and Opus-audited Pythia-410M Arm B early transport saturation (dK/dt = 0).',
+      summary: 'v0.6.0+: Falsifiable closed/curved/poised/self-modeling criteria (C1–C5), blind ds005620 EEG/TMS-EEG, blind ANPHY-Sleep, blind PRIOS direct-cortex ECoG (protocols-v0.8), NHD-REM (F3-passive-static fired), Pythia-410M Arm B, and 27 Lean 4 theorems.',
       portal_href: '/mind/index.html',
       portal_label: 'Open Living Mind & GoC →',
     },

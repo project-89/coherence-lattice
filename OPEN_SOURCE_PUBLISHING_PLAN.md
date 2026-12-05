@@ -34,6 +34,8 @@ sync_notes: v0.9.2 — Executed §2.7 Steps 1 & 4 + coherence-compression v0.2.0
 
 # Coherence Lattice Program — Open-Source Publishing & Multi-Repo Plan
 
+> **Live Status Pointer (2026-12-05):** This document preserves the `v0.9.2` (2026-12-03) multi-repo publishing architecture plan. For current live pins (`foundation @ 9106e0eb4` — **3,022** unified Lean 4 nodes across 532 files, `geometry-of-consciousness @ 1947016`, `coherence-compression @ 7360afc`, `living-mind/` active `v0.5.7-dev`), see [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), and [`site/src/data/ecosystem_sync.json`](site/src/data/ecosystem_sync.json).
+
 > **Purpose:** Single coordination plan for open-sourcing the Coherence Lattice program cleanly across physics, Lean 4 formalization, consciousness measurement, LLM/Video-DiT anatomy & compression, C++/Metal runtime, and next-generation native geometric architectures (`LoheCore` + `Living Mind`).
 >
 > **Core Program Philosophy:** *No hype, all physics/math/geometry.* Publish falsified paths and verbatim adversarial audits alongside verified wins. Keep every raw experiment permanently preserved in private lab archives (`legacy-monorepo`), while exposing clean, self-contained, audience-native public repositories under `project-89/`.
