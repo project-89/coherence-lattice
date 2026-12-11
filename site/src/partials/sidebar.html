@@ -1,86 +1,27 @@
-<aside class="sidebar" id="site-sidebar" aria-label="Curriculum navigation">
-  <div class="sidebar-header">
-    <div class="sidebar-eyebrow">Unified Paradigm</div>
-    <div class="sidebar-principle">No AI &middot; No Neural Networks &middot; All Physics / Math / Geometry</div>
+<aside class="sidebar" id="site-sidebar" aria-label="Section navigation">
+  <div class="sidebar-mobile-primary" aria-label="Primary navigation">
+    <div class="sidebar-section-label">Observatory</div>
+    <nav class="sidebar-primary-links">
+      <a class="sidebar-primary-link" href="{{ROOT}}/index.html">Home</a>
+      <a class="sidebar-primary-link {{TOP_ACTIVE_learn}}" href="{{ROOT}}/learn/">Learn</a>
+      <a class="sidebar-primary-link {{TOP_ACTIVE_research}}" href="{{ROOT}}/manifold/">Research</a>
+      <a class="sidebar-primary-link {{TOP_ACTIVE_proofs}}" href="{{ROOT}}/lean/">Proofs</a>
+      <a class="sidebar-primary-link {{TOP_ACTIVE_papers}}" href="{{ROOT}}/papers/">Papers</a>
+      <a class="sidebar-primary-link {{TOP_ACTIVE_ecosystem}}" href="{{ROOT}}/ecosystem/">Ecosystem</a>
+    </nav>
   </div>
-  <nav class="sidebar-nav">
-    <div class="nav-group">
-      <div class="nav-group-label">Entry &amp; Reference</div>
-      <a class="nav-item {{ACTIVE_home}}" href="{{ROOT}}/index.html" data-track="home">
-        <span class="nav-num">&bull;</span>
-        <span class="nav-title">Paradigm Home</span>
-      </a>
-      <a class="nav-item {{ACTIVE_glossary}}" href="{{ROOT}}/glossary.html" data-track="glossary">
-        <span class="nav-num">?</span>
-        <span class="nav-title">Glossary &amp; Prerequisites</span>
-      </a>
-    </div>
 
-    <div class="nav-group">
-      <div class="nav-group-label">Ecosystem &amp; Research</div>
-      <a class="nav-item {{ACTIVE_ecosystem}}" href="{{ROOT}}/ecosystem/" data-track="ecosystem">
-        <span class="nav-num">&#9672;</span>
-        <span class="nav-title">Ecosystem Map</span>
-      </a>
-      <a class="nav-item {{ACTIVE_papers}}" href="{{ROOT}}/papers/" data-track="papers">
-        <span class="nav-num">&#167;</span>
-        <span class="nav-title">Papers Hub</span>
-      </a>
-      <a class="nav-item {{ACTIVE_demos}}" href="{{ROOT}}/demos/" data-track="demos">
-        <span class="nav-num">&#9655;</span>
-        <span class="nav-title">Interactive Demos</span>
-      </a>
-      <a class="nav-item {{ACTIVE_contribute}}" href="{{ROOT}}/contribute/" data-track="contribute">
-        <span class="nav-num">+</span>
-        <span class="nav-title">Contribute &amp; Frontiers</span>
-      </a>
-      <a class="nav-item {{ACTIVE_agents}}" href="{{ROOT}}/agents/" data-track="agents">
-        <span class="nav-num">&raquo;</span>
-        <span class="nav-title">For Agents (llms.txt)</span>
-      </a>
-    </div>
+  <div class="sidebar-body">
+    <nav class="sidebar-tree" aria-label="Contextual chapters">
+      {{SIDEBAR_TREE}}
+    </nav>
+  </div>
 
-    <div class="nav-group">
-      <div class="nav-group-label">Foundational Curriculum</div>
-      <a class="nav-item {{ACTIVE_curriculum}}" href="{{ROOT}}/curriculum/" data-track="curriculum">
-        <span class="nav-num">0</span>
-        <span class="nav-title">Mathematical Toolkit</span>
-        {{TRACK_BADGE_curriculum}}
-      </a>
-      <a class="nav-item {{ACTIVE_foundations}}" href="{{ROOT}}/foundations/" data-track="foundations">
-        <span class="nav-num">1</span>
-        <span class="nav-title">The Core Law</span>
-        {{TRACK_BADGE_foundations}}
-      </a>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-group-label">Core Paradigm Pillars</div>
-      <a class="nav-item {{ACTIVE_manifold}}" href="{{ROOT}}/manifold/" data-track="manifold">
-        <span class="nav-num">2</span>
-        <span class="nav-title">Zero-NN Manifold (E1&ndash;E7)</span>
-        {{TRACK_BADGE_manifold}}
-      </a>
-      <a class="nav-item {{ACTIVE_lohecore}}" href="{{ROOT}}/lohecore/" data-track="lohecore">
-        <span class="nav-num">3</span>
-        <span class="nav-title">Transformer &amp; LoheCore</span>
-        {{TRACK_BADGE_lohecore}}
-      </a>
-      <a class="nav-item {{ACTIVE_mind}}" href="{{ROOT}}/mind/" data-track="mind">
-        <span class="nav-num">4</span>
-        <span class="nav-title">Living Mind &amp; Holonomy</span>
-        {{TRACK_BADGE_mind}}
-      </a>
-      <a class="nav-item {{ACTIVE_physics}}" href="{{ROOT}}/physics/alpha/" data-track="physics">
-        <span class="nav-num">5</span>
-        <span class="nav-title">Physics: &alpha; = 1/137</span>
-        {{TRACK_BADGE_physics}}
-      </a>
-      <a class="nav-item {{ACTIVE_lean}}" href="{{ROOT}}/lean/" data-track="lean">
-        <span class="nav-num">6</span>
-        <span class="nav-title">Foundation Lean 4</span>
-        {{TRACK_BADGE_lean}}
-      </a>
-    </div>
-  </nav>
+  <div class="sidebar-footer" aria-label="Reference links">
+    <a class="sidebar-ref-link" href="{{ROOT}}/glossary.html">Glossary</a>
+    <span class="sidebar-ref-sep" aria-hidden="true">&middot;</span>
+    <a class="sidebar-ref-link" href="{{ROOT}}/agents/">For Agents</a>
+    <span class="sidebar-ref-sep" aria-hidden="true">&middot;</span>
+    <a class="sidebar-ref-link" href="https://github.com/project-89/coherence-lattice" target="_blank" rel="noopener">GitHub &#8599;</a>
+  </div>
 </aside>

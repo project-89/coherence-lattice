@@ -7,6 +7,8 @@ import { resolveSymbolMap, inferPronunciation, EQUATION_CATALOG } from './equati
 const _cssVars = {
   bg: '--canvas-bg',
   bgSoft: '--canvas-bg-soft',
+  surface: '--surface',
+  surfaceWell: '--surface-well',
   bgGlass: '--bg-glass',
   text: '--canvas-text',
   textSoft: '--canvas-text-soft',
@@ -20,55 +22,57 @@ const _cssVars = {
   burgundy: '--c-burgundy',
   purple: '--c-purple',
   accent: '--accent',
+  brass: '--brass',
   alive: '--alive',
   vortex: '--vortex',
   gold: '--gold',
   violet: '--violet',
+  seriesA: '--series-a',
+  seriesB: '--series-b',
   rule: '--rule',
+  ruleStrong: '--rule-strong',
+  statusProven: '--status-proven',
+  statusIdentity: '--status-identity',
+  statusMeasured: '--status-measured',
+  statusPreliminary: '--status-preliminary',
+  statusFalsified: '--status-falsified',
 };
 
-function _derived(key) {
-  if (key === 'bondDefault') {
-    return getTheme() === 'dark'
-      ? 'rgba(154, 164, 184, 0.44)'
-      : 'rgba(16, 21, 34, 0.38)';
-  }
-  if (key === 'bondFaint') {
-    return getTheme() === 'dark'
-      ? 'rgba(108, 119, 142, 0.28)'
-      : 'rgba(16, 21, 34, 0.22)';
-  }
-  return null;
-}
-
-const _fallback = {
-  bg: '#05060b', bgSoft: '#080a12', bgGlass: 'rgba(10, 14, 26, 0.72)',
-  text: '#f3f5f9', textSoft: '#9aa4b8', textFaint: '#6c778e',
-  grid: 'rgba(154, 164, 184, 0.14)', axis: 'rgba(154, 164, 184, 0.34)', axisBold: 'rgba(243, 245, 249, 0.48)',
-  blue: '#38d9ff', green: '#4ee6a8', orange: '#f0c060',
-  burgundy: '#e06d94', purple: '#7c6cff',
-  accent: '#38d9ff', alive: '#f0c060', vortex: '#7c6cff',
-  gold: '#f0c060', violet: '#7c6cff', rule: 'rgba(255, 255, 255, 0.08)',
+const _fallbackDark = {
+  bg: '#0D1014', bgSoft: '#141920', surface: '#141920', surfaceWell: '#1B222C',
+  bgGlass: 'rgba(20, 25, 32, 0.88)',
+  text: '#EAECEF', textSoft: '#A6B0BD', textFaint: '#8591A0',
+  grid: 'rgba(166, 176, 189, 0.14)', axis: 'rgba(166, 176, 189, 0.34)', axisBold: 'rgba(234, 236, 239, 0.50)',
+  blue: '#64B8BE', green: '#72B986', orange: '#E09F4B',
+  burgundy: '#DF7C75', purple: '#A99CE0',
+  accent: '#64B8BE', brass: '#D8A657', alive: '#D8A657', vortex: '#A99CE0',
+  gold: '#D8A657', violet: '#A99CE0',
+  seriesA: '#E09F4B', seriesB: '#64B8BE',
+  rule: '#27303C', ruleStrong: '#3B4859',
+  statusProven: '#72B986', statusIdentity: '#64B8BE', statusMeasured: '#DF9B5A',
+  statusPreliminary: '#A99CE0', statusFalsified: '#DF7C75',
+  bondDefault: 'rgba(166, 176, 189, 0.44)',
+  bondFaint: 'rgba(133, 145, 160, 0.26)',
 };
 
-function _cssVar(name, fallback) {
-  if (typeof document === 'undefined') return fallback;
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name);
-  return (v && v.trim()) || fallback;
-}
+const _fallbackLight = {
+  bg: '#F6F4EF', bgSoft: '#EDEAE2', surface: '#EDEAE2', surfaceWell: '#E4E0D5',
+  bgGlass: 'rgba(246, 244, 239, 0.92)',
+  text: '#171B20', textSoft: '#4A525D', textFaint: '#5C646E',
+  grid: 'rgba(23, 27, 32, 0.11)', axis: 'rgba(23, 27, 32, 0.30)', axisBold: 'rgba(23, 27, 32, 0.52)',
+  blue: '#0D6168', green: '#1F6B43', orange: '#B45309',
+  burgundy: '#A6332A', purple: '#5745A3',
+  accent: '#0D6168', brass: '#8B5B0B', alive: '#8B5B0B', vortex: '#5745A3',
+  gold: '#8B5B0B', violet: '#5745A3',
+  seriesA: '#B45309', seriesB: '#0D6168',
+  rule: '#D0CBC0', ruleStrong: '#A8A193',
+  statusProven: '#1F6B43', statusIdentity: '#0D6168', statusMeasured: '#8B5B0B',
+  statusPreliminary: '#5745A3', statusFalsified: '#A6332A',
+  bondDefault: 'rgba(23, 27, 32, 0.38)',
+  bondFaint: 'rgba(23, 27, 32, 0.20)',
+};
 
-export const palette = new Proxy({}, {
-  get(_target, key) {
-    const cssName = _cssVars[key];
-    if (cssName) return _cssVar(cssName, _fallback[key] || '#888');
-    const derived = _derived(key);
-    if (derived !== null) return derived;
-    return _fallback[key] || '#888';
-  },
-  has(_target, key) {
-    return key in _cssVars || key in _fallback || _derived(key) !== null;
-  },
-});
+const _paletteCache = { ..._fallbackDark };
 
 export function getTheme() {
   if (typeof document === 'undefined') return 'dark';
@@ -76,10 +80,40 @@ export function getTheme() {
   return explicit || 'dark';
 }
 
+export function refreshPaletteCache() {
+  const isLight = getTheme() === 'light';
+  const fb = isLight ? _fallbackLight : _fallbackDark;
+  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') {
+    Object.assign(_paletteCache, fb);
+    return _paletteCache;
+  }
+  const cs = getComputedStyle(document.documentElement);
+  for (const [key, cssName] of Object.entries(_cssVars)) {
+    const raw = cs.getPropertyValue(cssName);
+    _paletteCache[key] = (raw && raw.trim()) || fb[key] || '#888';
+  }
+  _paletteCache.bondDefault = fb.bondDefault;
+  _paletteCache.bondFaint = fb.bondFaint;
+  return _paletteCache;
+}
+
+export const palette = new Proxy(_paletteCache, {
+  get(target, key) {
+    if (typeof key === 'symbol') return target[key];
+    if (key in target) return target[key];
+    const fb = getTheme() === 'light' ? _fallbackLight : _fallbackDark;
+    return fb[key] || '#888';
+  },
+  has(target, key) {
+    return key in target || key in _cssVars || key in _fallbackDark;
+  },
+});
+
 export function setTheme(theme) {
   if (typeof document === 'undefined') return;
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('coh-theme', theme); } catch (_) {}
+  refreshPaletteCache();
   document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
 }
 
@@ -96,6 +130,7 @@ function _loadPersistedTheme() {
 export function installThemeToggle() {
   if (typeof document === 'undefined') return;
   _loadPersistedTheme();
+  refreshPaletteCache();
   if (document.querySelector('.theme-toggle')) return;
 
   const btn = document.createElement('button');
@@ -112,15 +147,25 @@ export function installThemeToggle() {
     setTheme(getTheme() === 'dark' ? 'light' : 'dark');
     refreshIcon();
   });
+  document.addEventListener('themechange', () => {
+    refreshPaletteCache();
+    refreshIcon();
+  });
 
   function mount() {
+    if (btn.isConnected) return;
+    const mountSlot = document.querySelector('[data-theme-mount]');
     const actions = document.querySelector('.topbar-actions');
-    if (actions) {
+    if (mountSlot) {
+      mountSlot.appendChild(btn);
+    } else if (actions) {
       actions.appendChild(btn);
     } else if (document.body) {
       btn.classList.add('theme-toggle-floating');
       document.body.appendChild(btn);
     }
+    refreshPaletteCache();
+    refreshIcon();
   }
 
   if (document.readyState === 'loading') {
@@ -373,9 +418,12 @@ export function drawMetricsStrip(ctx, x, y, w, h, metrics, history) {
   ctx.beginPath();
   let started = false;
   for (let i = 0; i < history.length; i++) {
-    if (history[i] == null) continue;
+    const raw = history[i];
+    if (raw == null) continue;
+    const val = typeof raw === 'number' ? raw : raw.C;
+    if (val == null || Number.isNaN(val)) continue;
     const sx = spX + (i / Math.max(1, history.length - 1)) * spW;
-    const sy = zeroY - Math.min(1, history[i] / Cmax) * (zeroY - topY);
+    const sy = zeroY - Math.min(1, val / Cmax) * (zeroY - topY);
     if (!started) { ctx.moveTo(sx, sy); started = true; }
     else ctx.lineTo(sx, sy);
   }
@@ -387,8 +435,19 @@ export function drawMetricsStrip(ctx, x, y, w, h, metrics, history) {
   ctx.fillText('C(t)', spX + 4, spY + 12);
 }
 
+export function redrawOnTheme(draw) {
+  if (typeof document === 'undefined' || typeof draw !== 'function') return () => {};
+  const handler = () => {
+    refreshPaletteCache();
+    try { draw(); } catch (err) { console.error('[redrawOnTheme] draw failed:', err); }
+  };
+  document.addEventListener('themechange', handler);
+  return () => document.removeEventListener('themechange', handler);
+}
+
 export function runWhenVisible(canvas, fn) {
   let visible = true;
+  let stopped = false;
   let dirtyTheme = false;
   let rafId = null;
   let obs = null;
@@ -397,48 +456,122 @@ export function runWhenVisible(canvas, fn) {
     try { fn(); } catch (err) { console.error('[runWhenVisible] frame failed:', err); }
   };
 
+  const isActive = () =>
+    !stopped && visible && (typeof document === 'undefined' || !document.hidden);
+
+  function pause() {
+    if (rafId != null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function loop() {
+    rafId = null;
+    if (!isActive()) return;
+    safeDraw();
+    if (isActive()) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function schedule() {
+    if (rafId == null && isActive()) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
   if (typeof IntersectionObserver !== 'undefined') {
     obs = new IntersectionObserver((entries) => {
       for (const e of entries) {
         const wasVisible = visible;
         visible = e.isIntersecting;
-        if (visible && (!wasVisible || dirtyTheme)) {
-          dirtyTheme = false;
-          safeDraw();
+        if (isActive()) {
+          if (!wasVisible || dirtyTheme) {
+            dirtyTheme = false;
+            safeDraw();
+          }
+          schedule();
+        } else {
+          pause();
         }
       }
     }, { threshold: 0, rootMargin: '120px' });
     obs.observe(canvas);
   }
 
-  const onThemeChange = () => {
-    dirtyTheme = true;
-    safeDraw();
-    dirtyTheme = false;
+  const onVisibilityChange = () => {
+    if (isActive()) {
+      if (dirtyTheme) {
+        dirtyTheme = false;
+        safeDraw();
+      }
+      schedule();
+    } else {
+      pause();
+    }
   };
+
+  const onThemeChange = () => {
+    refreshPaletteCache();
+    if (isActive()) {
+      safeDraw();
+    } else {
+      dirtyTheme = true;
+    }
+  };
+
   if (typeof document !== 'undefined') {
     document.addEventListener('themechange', onThemeChange);
+    document.addEventListener('visibilitychange', onVisibilityChange);
   }
 
   safeDraw();
-
-  function loop() {
-    if (visible) {
-      safeDraw();
-    }
-    rafId = requestAnimationFrame(loop);
-  }
-  loop();
+  schedule();
 
   return {
     stop() {
-      if (rafId) cancelAnimationFrame(rafId);
+      stopped = true;
+      pause();
       if (obs) obs.disconnect();
       if (typeof document !== 'undefined') {
         document.removeEventListener('themechange', onThemeChange);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
       }
     },
   };
+}
+
+export function phaseRgb(angle, isLight = getTheme() === 'light') {
+  const twoPi = Math.PI * 2;
+  const t = (((angle % twoPi) + twoPi) % twoPi) / twoPi;
+  const stops = isLight
+    ? [
+        [13, 108, 116],  // 0: geodesic verdigris teal
+        [180, 92, 16],   // pi/2: warm instrument ochre
+        [168, 48, 66],   // pi: deep mineral crimson
+        [78, 62, 168],   // 3pi/2: archival indigo
+      ]
+    : [
+        [82, 196, 204],  // 0: geodesic teal
+        [224, 159, 75],  // pi/2: warm instrument amber
+        [222, 110, 126], // pi: mineral rose
+        [140, 126, 232], // 3pi/2: harmonic violet
+      ];
+  const scaled = t * stops.length;
+  const idx = Math.floor(scaled) % stops.length;
+  const next = (idx + 1) % stops.length;
+  const f = scaled - Math.floor(scaled);
+  return [
+    Math.round(stops[idx][0] + (stops[next][0] - stops[idx][0]) * f),
+    Math.round(stops[idx][1] + (stops[next][1] - stops[idx][1]) * f),
+    Math.round(stops[idx][2] + (stops[next][2] - stops[idx][2]) * f),
+  ];
+}
+
+export function phaseColor(angle, isLight = getTheme() === 'light', alpha = 1) {
+  const [r, g, b] = phaseRgb(angle, isLight);
+  return alpha >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 export function lerpColor(a, b, t) {
@@ -451,8 +584,8 @@ export function lerpColor(a, b, t) {
 
 export function KColor(K, Kmax = K_BULK) {
   const t = Math.min(1, Math.max(0, K / Kmax));
-  const dead = getTheme() === 'dark' ? 'rgb(59, 66, 84)' : 'rgb(160, 168, 184)';
-  const alive = getTheme() === 'dark' ? 'rgb(240, 192, 96)' : 'rgb(184, 118, 20)';
+  const dead = getTheme() === 'dark' ? 'rgb(59, 66, 84)' : 'rgb(168, 161, 147)';
+  const alive = getTheme() === 'dark' ? 'rgb(216, 166, 87)' : 'rgb(139, 91, 11)';
   return lerpColor(dead, alive, t);
 }
 
@@ -507,41 +640,38 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
     const symbols = [...container.querySelectorAll('.eq-symbol')].filter((el) => Boolean(el.dataset.symbol));
     if (symbols.length === 0) return false;
 
-    // Ensure .eq-prompt (with 4-color role legend) and .eq-detail exist inside the container
+    // Ensure .eq-prompt, permanent .eq-legend (4-color key), and .eq-detail exist inside the container
     const insertBeforeEl = container.querySelector('.eq-howitworks, .eq-provenance');
     let prompt = container.querySelector('.eq-prompt');
     if (!prompt) {
       prompt = document.createElement('p');
       prompt.className = 'eq-prompt';
-      prompt.innerHTML =
-        'Click any colored part to see what it is, how to pronounce it, and what it means ' +
-        '<span class="eq-legend" aria-hidden="true">' +
-          '<span class="eq-legend-dot state">state</span>' +
-          '<span class="eq-legend-dot param">parameter</span>' +
-          '<span class="eq-legend-dot struct">structure</span>' +
-          '<span class="eq-legend-dot op">operator</span>' +
-        '</span>';
+      prompt.textContent = 'Click any colored symbol (or use ←/→ keys) to inspect its meaning and pronunciation.';
       if (insertBeforeEl) container.insertBefore(prompt, insertBeforeEl);
       else container.appendChild(prompt);
-    } else if (!prompt.querySelector('.eq-legend')) {
-      const leg = document.createElement('span');
-      leg.className = 'eq-legend';
-      leg.setAttribute('aria-hidden', 'true');
-      leg.innerHTML =
+    }
+
+    // Keep .eq-legend permanently visible as a sibling outside .eq-prompt (never hidden on click)
+    let legend = container.querySelector('.eq-legend');
+    if (!legend) {
+      legend = document.createElement('div');
+      legend.className = 'eq-legend';
+      legend.setAttribute('aria-hidden', 'true');
+      legend.innerHTML =
         '<span class="eq-legend-dot state">state</span>' +
         '<span class="eq-legend-dot param">parameter</span>' +
         '<span class="eq-legend-dot struct">structure</span>' +
         '<span class="eq-legend-dot op">operator</span>';
-      prompt.appendChild(document.createTextNode(' '));
-      prompt.appendChild(leg);
+      prompt.insertAdjacentElement('afterend', legend);
+    } else if (prompt.contains(legend)) {
+      prompt.insertAdjacentElement('afterend', legend);
     }
 
     let detail = container.querySelector('.eq-detail');
     if (!detail) {
       detail = document.createElement('div');
       detail.className = 'eq-detail';
-      if (insertBeforeEl) container.insertBefore(detail, insertBeforeEl);
-      else container.appendChild(detail);
+      legend.insertAdjacentElement('afterend', detail);
     }
 
     // Store latest symbol map on container so re-calls update definitions without duplicating listeners
@@ -554,34 +684,50 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
     }
     container.dataset.eqWired = 'true';
 
-    function activate(s) {
+    let activeEl = null;
+
+    function closeDrawer() {
+      const allSyms = container.querySelectorAll('.eq-symbol[data-symbol]');
+      allSyms.forEach((x) => {
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed', 'false');
+      });
+      activeEl = null;
+      container._eqActiveSymbol = null;
+      container.classList.remove('eq-has-focus');
+      detail.classList.remove('visible', 'role-state', 'role-param', 'role-struct', 'role-op');
+      detail.innerHTML = '';
+      if (prompt) prompt.style.display = '';
+      container.dispatchEvent(new CustomEvent('coh:symbol-focus', {
+        bubbles: true,
+        detail: { eqId, symbol: null, role: null, active: false },
+      }));
+    }
+
+    function activate(s, { keepOpen = false } = {}) {
       const key = s.dataset.symbol;
       const map = container._eqSymbolMap || resolvedMap;
       const info = map[key];
       if (!info) return;
 
-      const allSyms = container.querySelectorAll('.eq-symbol[data-symbol]');
-      const wasActive = s.classList.contains('active');
-      allSyms.forEach((x) => {
-        x.classList.remove('active');
-        x.setAttribute('aria-pressed', 'false');
-      });
-
-      detail.classList.remove('role-state', 'role-param', 'role-struct', 'role-op');
-      if (wasActive) {
-        detail.classList.remove('visible');
-        detail.innerHTML = '';
-        if (prompt) prompt.style.display = '';
+      // Only clicking the exact same element toggles the drawer shut;
+      // clicking a second occurrence of the same symbol keeps the drawer open & focused!
+      if (!keepOpen && activeEl === s && detail.classList.contains('visible')) {
+        closeDrawer();
         return;
       }
 
-      // Highlight every occurrence of the same symbol inside this equation
+      const allSyms = container.querySelectorAll('.eq-symbol[data-symbol]');
       allSyms.forEach((x) => {
-        if (x.dataset.symbol === key) {
-          x.classList.add('active');
-          x.setAttribute('aria-pressed', 'true');
-        }
+        const match = x.dataset.symbol === key;
+        x.classList.toggle('active', match);
+        x.setAttribute('aria-pressed', match ? 'true' : 'false');
       });
+
+      activeEl = s;
+      container._eqActiveSymbol = key;
+      container.classList.add('eq-has-focus');
+      detail.classList.remove('role-state', 'role-param', 'role-struct', 'role-op');
 
       const role = s.classList.contains('state')
         ? 'state'
@@ -599,15 +745,43 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
         ? `<div class="eq-prereq-link"><a href="${_resolveSiteUrl(info.link)}">${info.linkLabel || 'Prerequisite →'}</a></div>`
         : '';
       detail.innerHTML = `
-        <div class="name">${info.name}</div>
+        <div class="eq-detail-head" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+          <div class="name">${info.name}</div>
+          <span class="eq-step-hint" style="font-family:var(--font-mono);font-size:0.72em;color:var(--text-faint);white-space:nowrap;">←/→ step · Esc</span>
+        </div>
         <div class="pronounce">pronounced <em>${pronounce}</em></div>
         <div class="description">${info.description}</div>
         ${linkHtml}
       `;
       detail.classList.add('visible');
       if (prompt) prompt.style.display = 'none';
+      if (legend) legend.style.display = '';
       renderMath(detail);
+      container.dispatchEvent(new CustomEvent('coh:symbol-focus', {
+        bubbles: true,
+        detail: { eqId, symbol: key, role, active: true },
+      }));
     }
+
+    function stepSymbol(currentEl, delta) {
+      const list = [...container.querySelectorAll('.eq-symbol[data-symbol]')];
+      if (list.length === 0) return;
+      const idx = list.indexOf(currentEl);
+      const nextIdx = ((idx < 0 ? 0 : idx) + delta + list.length) % list.length;
+      const target = list[nextIdx];
+      target.focus();
+      activate(target, { keepOpen: true });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeEl && detail.classList.contains('visible')) {
+        const returnFocus = activeEl;
+        closeDrawer();
+        if (container.contains(document.activeElement) || document.activeElement === document.body) {
+          returnFocus?.focus?.();
+        }
+      }
+    });
 
     function attachSym(s) {
       if (s.dataset.eqBound === 'true') return;
@@ -619,10 +793,31 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
         e.stopPropagation();
         activate(s);
       });
+      s.addEventListener('mouseenter', () => {
+        container.dispatchEvent(new CustomEvent('coh:symbol-hover', {
+          bubbles: true,
+          detail: { eqId, symbol: s.dataset.symbol, hover: true },
+        }));
+      });
+      s.addEventListener('mouseleave', () => {
+        container.dispatchEvent(new CustomEvent('coh:symbol-hover', {
+          bubbles: true,
+          detail: { eqId, symbol: s.dataset.symbol, hover: false },
+        }));
+      });
       s.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           activate(s);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepSymbol(s, 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepSymbol(s, -1);
+        } else if (e.key === 'Escape' && detail.classList.contains('visible')) {
+          e.preventDefault();
+          closeDrawer();
         }
       });
     }
@@ -651,6 +846,334 @@ export function wireAllPageEquations(root = typeof document !== 'undefined' ? do
     if (blk.querySelector('.eq-symbol') || blk.querySelector('[data-symbol]')) {
       wireEquation(blk, {});
     }
+  });
+}
+
+// --- EquationBridge: live coupling between interactive equations and simulations ---
+
+export function wireEquationBridge(eqElOrId, bridge = {}) {
+  const noop = { destroy() {}, refresh() {} };
+  if (typeof document === 'undefined' || !eqElOrId) return noop;
+  const container = typeof eqElOrId === 'string'
+    ? document.getElementById(eqElOrId)
+    : eqElOrId;
+  if (!container) return noop;
+
+  if (typeof container._eqBridgeCleanup === 'function') {
+    container._eqBridgeCleanup();
+  }
+
+  const markBridged = () => {
+    container.classList.add('eq-bridged', 'is-bridged');
+    container.querySelectorAll('.eq-symbol').forEach((el) => {
+      el.classList.add('is-bridged');
+    });
+  };
+  markBridged();
+
+  let focusedSymbol = container._eqActiveSymbol || null;
+  let hoveredSymbol = null;
+  let lastReported = null;
+  let timer = null;
+  let destroyed = false;
+
+  const hasLiveGetter = typeof bridge.getLiveValue === 'function';
+  const intervalMs = Math.max(50, Math.round(1000 / (bridge.hz || 8)));
+
+  function stopTimer() {
+    if (timer !== null) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function renderLiveValue() {
+    if (destroyed || !hasLiveGetter) return;
+    const detail = container.querySelector('.eq-detail');
+    if (!focusedSymbol || !detail || !detail.classList.contains('visible')) {
+      stopTimer();
+      return;
+    }
+    let raw;
+    try {
+      raw = bridge.getLiveValue(focusedSymbol);
+    } catch (_) {
+      raw = null;
+    }
+    let chip = detail.querySelector('.eq-live-val');
+    if (raw === null || raw === undefined || raw === '') {
+      if (chip) chip.remove();
+      return;
+    }
+    const formatted = typeof raw === 'number'
+      ? (Number.isFinite(raw) ? raw.toFixed(3) : String(raw))
+      : String(raw);
+    if (!chip) {
+      chip = document.createElement('div');
+      chip.className = 'eq-live-val';
+      chip.setAttribute('role', 'status');
+      chip.setAttribute('aria-live', 'polite');
+      const anchor = detail.querySelector('.pronounce') || detail.querySelector('.eq-detail-head');
+      if (anchor) anchor.insertAdjacentElement('afterend', chip);
+      else detail.prepend(chip);
+    }
+    if (chip.textContent !== formatted) {
+      chip.textContent = formatted;
+    }
+  }
+
+  function startTimer() {
+    if (destroyed || !hasLiveGetter || !focusedSymbol || timer !== null) return;
+    timer = setInterval(() => {
+      if (destroyed) {
+        stopTimer();
+        return;
+      }
+      if (typeof document !== 'undefined' && document.hidden) return;
+      renderLiveValue();
+    }, intervalMs);
+  }
+
+  function notifyFocus(source) {
+    if (destroyed) return;
+    const active = hoveredSymbol || focusedSymbol || null;
+    if (active === lastReported) return;
+    lastReported = active;
+    if (typeof bridge.onFocus === 'function') {
+      try {
+        bridge.onFocus(active, { focused: focusedSymbol, hovered: hoveredSymbol, source });
+      } catch (err) {
+        console.error('[wireEquationBridge] onFocus failed:', err);
+      }
+    }
+  }
+
+  const onFocusEvent = (e) => {
+    const d = e.detail || {};
+    focusedSymbol = d.active && d.symbol ? d.symbol : null;
+    notifyFocus('focus');
+    if (focusedSymbol) {
+      renderLiveValue();
+      startTimer();
+    } else {
+      stopTimer();
+    }
+  };
+
+  const onHoverEvent = (e) => {
+    const d = e.detail || {};
+    hoveredSymbol = d.hover && d.symbol ? d.symbol : null;
+    notifyFocus('hover');
+  };
+
+  const onPointerOver = (e) => {
+    const sym = e.target?.closest?.('.eq-symbol[data-symbol]');
+    if (!sym || !container.contains(sym)) return;
+    const key = sym.dataset.symbol;
+    if (key && hoveredSymbol !== key) {
+      hoveredSymbol = key;
+      notifyFocus('pointer');
+    }
+  };
+
+  const onPointerOut = (e) => {
+    const sym = e.target?.closest?.('.eq-symbol[data-symbol]');
+    if (!sym || !container.contains(sym)) return;
+    const rel = e.relatedTarget?.closest?.('.eq-symbol[data-symbol]');
+    if (rel === sym) return;
+    hoveredSymbol = rel && container.contains(rel) ? rel.dataset.symbol || null : null;
+    notifyFocus('pointer');
+  };
+
+  const onWindowLoad = () => {
+    if (!destroyed) markBridged();
+  };
+
+  container.addEventListener('coh:symbol-focus', onFocusEvent);
+  container.addEventListener('coh:symbol-hover', onHoverEvent);
+  container.addEventListener('pointerover', onPointerOver);
+  container.addEventListener('pointerout', onPointerOut);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('load', onWindowLoad, { once: true });
+  }
+
+  if (focusedSymbol) {
+    notifyFocus('init');
+    renderLiveValue();
+    startTimer();
+  }
+
+  const destroy = () => {
+    if (destroyed) return;
+    destroyed = true;
+    stopTimer();
+    container.removeEventListener('coh:symbol-focus', onFocusEvent);
+    container.removeEventListener('coh:symbol-hover', onHoverEvent);
+    container.removeEventListener('pointerover', onPointerOver);
+    container.removeEventListener('pointerout', onPointerOut);
+    if (container._eqBridgeCleanup === destroy) {
+      container._eqBridgeCleanup = null;
+    }
+  };
+
+  container._eqBridgeCleanup = destroy;
+  return { destroy, refresh: renderLiveValue };
+}
+
+// --- Guided Journey Active Recall & Local Progress ---
+
+const LEARN_PROGRESS_KEY = 'coh-learn-progress';
+const CORE_JOURNEY_IDS = ['learn-01', 'learn-02', 'learn-03', 'learn-04', 'learn-05'];
+
+function _readLearnProgress() {
+  if (typeof localStorage === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(LEARN_PROGRESS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function _writeLearnProgress(progress) {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(LEARN_PROGRESS_KEY, JSON.stringify(progress));
+  } catch (_) {}
+}
+
+export function hydrateJourneyProgress(root = typeof document !== 'undefined' ? document : null) {
+  if (!root) return;
+  const progress = _readLearnProgress();
+  const cards = [...root.querySelectorAll('[data-journey-lesson]')];
+  const seenIds = [];
+
+  for (const card of cards) {
+    const id = card.dataset.journeyLesson;
+    if (!id) continue;
+    if (!seenIds.includes(id)) seenIds.push(id);
+    const done = Boolean(progress[id]);
+    card.classList.toggle('is-completed', done);
+
+    let badge = card.querySelector('.journey-badge[data-progress-badge], .journey-badge');
+    if (done) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'journey-badge';
+        badge.dataset.progressBadge = 'true';
+        const header = card.querySelector('.journey-card-head, .journey-meta');
+        if (header) header.appendChild(badge);
+        else card.appendChild(badge);
+      } else if (!badge.dataset.origLabel) {
+        badge.dataset.origLabel = badge.textContent;
+      }
+      badge.textContent = '\u2713 Explored';
+      badge.classList.add('is-completed');
+    } else if (badge && badge.dataset.progressBadge === 'true') {
+      badge.remove();
+    } else if (badge && badge.dataset.origLabel) {
+      badge.textContent = badge.dataset.origLabel;
+      badge.classList.remove('is-completed');
+    }
+  }
+
+  const summaryEl = root.getElementById
+    ? root.getElementById('journey-progress-summary')
+    : document.getElementById('journey-progress-summary');
+  if (summaryEl) {
+    const ids = seenIds.length > 0 ? seenIds : CORE_JOURNEY_IDS;
+    const total = ids.length;
+    const doneCount = ids.filter((id) => Boolean(progress[id])).length;
+    if (doneCount === 0) {
+      if (!summaryEl.textContent || !summaryEl.textContent.trim()) {
+        summaryEl.textContent = `0 of ${total} lessons explored`;
+      }
+    } else if (doneCount >= total) {
+      summaryEl.textContent = `\u2713 All ${total} Core Journey lessons explored \u00b7 ready for Deep Math & Live Labs`;
+    } else {
+      summaryEl.textContent = `${doneCount} of ${total} lessons explored \u00b7 progress saved in this browser`;
+    }
+    summaryEl.classList.toggle('is-completed', doneCount >= total && total > 0);
+  }
+}
+
+export function wireRecallCheck(root = typeof document !== 'undefined' ? document : null) {
+  if (!root) return;
+  hydrateJourneyProgress(root);
+
+  const blocks = root.querySelectorAll('.recall-check[data-recall-id]');
+  if (blocks.length === 0) return;
+
+  const initialProgress = _readLearnProgress();
+
+  blocks.forEach((block) => {
+    if (block.dataset.recallWired === 'true') return;
+    block.dataset.recallWired = 'true';
+
+    const recallId = block.dataset.recallId;
+    const answer = block.dataset.answer;
+    const options = [...block.querySelectorAll('.recall-option[data-choice], .recall-option')];
+    let feedbackEl = block.querySelector('.recall-feedback');
+    if (!feedbackEl) {
+      feedbackEl = document.createElement('div');
+      feedbackEl.className = 'recall-feedback';
+      feedbackEl.hidden = true;
+      block.appendChild(feedbackEl);
+    }
+
+    if (recallId && initialProgress[recallId]) {
+      block.classList.add('is-completed');
+    }
+
+    options.forEach((btn) => {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', () => {
+        const choice = btn.dataset.choice ?? '';
+        const isCorrect =
+          (answer !== undefined && answer !== '' && choice === answer) ||
+          btn.dataset.correct === 'true' ||
+          btn.hasAttribute('data-correct');
+
+        options.forEach((other) => {
+          other.classList.remove('is-correct', 'is-hint');
+          other.setAttribute('aria-pressed', 'false');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add(isCorrect ? 'is-correct' : 'is-hint');
+
+        const msg =
+          btn.dataset.feedback ||
+          (isCorrect
+            ? block.dataset.feedbackCorrect ||
+              block.dataset.feedback ||
+              'Exactly right — you caught the geometric mechanism.'
+            : block.dataset.feedbackHint ||
+              block.dataset.feedback ||
+              'Close — try adjusting the simulation above and watch how the geometry shifts.');
+
+        feedbackEl.textContent = msg;
+        feedbackEl.hidden = false;
+        feedbackEl.classList.add('visible', 'is-visible');
+        feedbackEl.classList.toggle('is-correct', isCorrect);
+        feedbackEl.classList.toggle('is-hint', !isCorrect);
+        renderMath(feedbackEl);
+
+        if (recallId) {
+          const next = _readLearnProgress();
+          next[recallId] = true;
+          _writeLearnProgress(next);
+          block.classList.add('is-completed');
+          hydrateJourneyProgress(document);
+        }
+
+        block.dispatchEvent(new CustomEvent('coh:recall-answered', {
+          bubbles: true,
+          detail: { recallId, choice, isCorrect },
+        }));
+      });
+    });
   });
 }
 
@@ -763,9 +1286,10 @@ export const GLOSSARY = {
     href: '/physics/alpha/sections/08-diamond.html',
   },
   'fine-structure': {
-    term: 'Fine-Structure Constant (&alpha; &approx; 1/137.036)',
-    definition: 'Dimensionless QED coupling strength; exploratory bare CLR diamond evaluation gives 1/&alpha;<sub>BKT</sub> = 137.03205 (&minus;28.8 ppm), within-scheme LCE gives 137.035999 (1.5 ppb).',
-    href: '/physics/alpha/sections/13-alpha-formula.html',
+    term: 'Fine-Structure Scalar-BKT Study (α ≈ 1/137.036 — Retired Tier D)',
+    definition: 'Historical April 2026 exploratory study pairing tetrahedral diamond factor $R_0(2/\\pi)^4$ with a scalar-BKT dressing ($137.03204$ bare; $137.035999$ within-scheme LCE). Formally retired to Tier D in EXP-LP-033/034/035 and preserved intact for transparent history.',
+    href: '/physics/alpha/index.html',
+    linkLabel: 'Tier-D Historical Archive →',
   },
   deff: {
     term: 'Participation Ratio (d<sub>eff</sub>)',
@@ -833,9 +1357,10 @@ export const GLOSSARY = {
     href: '/curriculum/living-k/sections/02-the-rule.html',
   },
   clr: {
-    term: 'Coherence-Locked Reinforcement (CLR)',
-    definition: 'Adaptive bond law dK<sub>ij</sub>/dt = g[cos(&theta;<sub>i</sub> &minus; &theta;<sub>j</sub>)]<sub>+</sub>(1 &minus; K<sub>ij</sub>) &minus; &ell; K<sub>ij</sub> coupled with Fiedler bridge stabilization.',
+    term: 'Coherent Learning Rule (CLR)',
+    definition: 'Canonical local bond law $\\dot{K}_{ij} = \\eta[R_0(K_{ij})\\cos(\\Delta\\theta_{ij}) - 2K_{ij}/r] + \\eta I_\\phi S_{ij}$ combining Shannon gradient flow down $V(K) = K^2/r - c\\ln I_0(K)$ with topological Fiedler bridge protection ($r\\cdot c > 4$).',
     href: '/foundations/sections/03-clr.html',
+    linkLabel: 'Core Law §03 (CLR) →',
   },
   bipartite: {
     term: 'Bipartite Lattice (A/B Sublattices)',
@@ -843,9 +1368,10 @@ export const GLOSSARY = {
     href: '/physics/alpha/sections/08-diamond.html',
   },
   legality: {
-    term: 'Legality Conditions (L1&ndash;L4)',
-    definition: 'The explicit dynamical corridor (positive phase order floor I<sub>&phi;</sub> &ge; &epsilon;<sub>I</sub>, bounded frequency drift, energy descent dH/dt &le; 0, and bounded noise) inside which the Coherence Theorem dC/dt &ge; 0 holds.',
+    term: 'Legality Conditions (L1–L4)',
+    definition: 'The four explicit dynamical conditions where coherence ascent holds: (L1) coherence floor $I_\\phi \\ge \\varepsilon_I > 0$, (L2) bounded frequency drift $\\|\\dot{\\phi} - \\Omega\\mathbf{1}\\| \\le \\delta_\\phi$, (L3) reciprocal capacity-bounded couplings ($K_{ij} = K_{ji}$, budget $r$) giving $dH/dt \\le 0$, and (L4) bounded noise $\\|\\xi\\| \\le \\sigma_{\\max}$ with $\\lambda_2 > 0$.',
     href: '/foundations/sections/03-clr.html#legality-conditions',
+    linkLabel: 'Core Law §03 (Legality L1–L4) →',
   },
   platonic_centroid: {
     term: 'Platonic Centroid (C*)',
@@ -863,9 +1389,10 @@ export const GLOSSARY = {
     href: '/curriculum/lohe-hypersphere/',
   },
   pas: {
-    term: 'Phase Alignment Score (PAS)',
-    definition: 'Order metric tracking how strongly coupled modes reside in the 0.72&ndash;0.85 BKT liquid-crystal band without collapsing to rigid lock.',
+    term: 'Phase Alignment Score (PAS) & Liquid-Crystal Poise',
+    definition: 'Global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The liquid-crystal poise corridor sits in $\\mathrm{PAS} \\in (0.60, 0.90)$, regulated continuously by smooth $C^1$ differential poise.',
     href: '/mind/sections/01-the-edge.html',
+    linkLabel: 'Living Mind §01 (The Edge) →',
   },
   topology: {
     term: 'Fundamental Group &pi;<sub>1</sub>(M)',
@@ -918,6 +1445,41 @@ export function registerGlossary(entries) {
   Object.assign(GLOSSARY, entries);
 }
 
+let _glossaryHydrated = false;
+let _glossaryHydratePromise = null;
+
+function _hydrateGlossaryJson() {
+  if (_glossaryHydrated || typeof fetch !== 'function') return _glossaryHydratePromise || Promise.resolve();
+  if (!_glossaryHydratePromise) {
+    const url = _resolveSiteUrl('/data/glossary.json');
+    _glossaryHydratePromise = fetch(url)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const list = Array.isArray(data)
+          ? data
+          : Array.isArray(data.terms)
+          ? data.terms
+          : Array.isArray(data.entries)
+          ? data.entries
+          : Object.entries(data).map(([k, v]) => ({ key: k, ...v }));
+        for (const item of list) {
+          if (!item || !item.key) continue;
+          const prev = GLOSSARY[item.key];
+          GLOSSARY[item.key] = {
+            term: item.term || prev?.term || item.key,
+            definition: item.intuition || item.definition || prev?.definition || '',
+            href: item.link || item.href || prev?.href || '/glossary.html',
+            linkLabel: item.link_label || item.linkLabel || prev?.linkLabel || 'First built in →',
+          };
+        }
+        _glossaryHydrated = true;
+      })
+      .catch(() => {});
+  }
+  return _glossaryHydratePromise;
+}
+
 export function installGlossaryTooltips(root = typeof document !== 'undefined' ? document : null) {
   if (typeof document === 'undefined' || !root) return;
   let popover = null;
@@ -929,8 +1491,11 @@ export function installGlossaryTooltips(root = typeof document !== 'undefined' ?
     }
   }
 
-  function showFor(el) {
+  async function showFor(el) {
     const key = el.dataset.term;
+    if (!GLOSSARY[key] || !_glossaryHydrated) {
+      await _hydrateGlossaryJson();
+    }
     const entry = GLOSSARY[key];
     if (!entry) return;
     closePopover();
@@ -938,10 +1503,12 @@ export function installGlossaryTooltips(root = typeof document !== 'undefined' ?
     popover = document.createElement('div');
     popover.className = 'glossary-popover';
     popover.setAttribute('role', 'dialog');
+    const rawLbl = entry.linkLabel || 'First built in →';
+    const linkLbl = rawLbl.includes('→') ? rawLbl : `${rawLbl} →`;
     popover.innerHTML = `
       <div class="glossary-popover-title">${entry.term}</div>
       <div>${entry.definition}</div>
-      <a class="glossary-popover-link" href="${_resolveSiteUrl(entry.href)}">First built in →</a>
+      <a class="glossary-popover-link" href="${_resolveSiteUrl(entry.href)}">${linkLbl}</a>
     `;
     document.body.appendChild(popover);
     renderMath(popover);
@@ -964,19 +1531,22 @@ export function installGlossaryTooltips(root = typeof document !== 'undefined' ?
   }
 
   const terms = root.querySelectorAll('dfn[data-term], .glossary-term[data-term]');
-  terms.forEach((el) => {
-    el.setAttribute('tabindex', '0');
-    el.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showFor(el);
-    });
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
+  if (terms.length > 0) {
+    terms.forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('mouseenter', () => { _hydrateGlossaryJson(); }, { once: true });
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
         showFor(el);
-      }
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showFor(el);
+        }
+      });
     });
-  });
+  }
 
   document.addEventListener('click', (e) => {
     if (popover && !popover.contains(e.target)) closePopover();
@@ -987,7 +1557,57 @@ export function installGlossaryTooltips(root = typeof document !== 'undefined' ?
   window.addEventListener('scroll', closePopover, { passive: true });
 }
 
-// --- Responsive Sidebar Shell ---
+// --- Responsive Sidebar Shell & Global Search Trigger ---
+
+let _searchModulePromise = null;
+
+export function openGlobalSearch() {
+  if (typeof document === 'undefined') return Promise.resolve();
+  if (!_searchModulePromise) {
+    _searchModulePromise = import('./search.js').catch((err) => {
+      _searchModulePromise = null;
+      console.error('[search] failed to load search.js:', err);
+      return null;
+    });
+  }
+  return _searchModulePromise.then((mod) => {
+    if (!mod) return;
+    if (typeof mod.openSearch === 'function') mod.openSearch();
+    else if (typeof mod.openSearchModal === 'function') mod.openSearchModal();
+    else if (typeof mod.open === 'function') mod.open();
+    else if (typeof mod.default === 'function') mod.default();
+  });
+}
+
+export function installSearchTrigger() {
+  if (typeof document === 'undefined') return;
+  if (document.documentElement.dataset.searchTriggerBound === 'true') return;
+  document.documentElement.dataset.searchTriggerBound = 'true';
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target?.closest?.('#open-search-btn, [data-open-search]');
+    if (!trigger) return;
+    e.preventDefault();
+    openGlobalSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openGlobalSearch();
+      return;
+    }
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const ae = document.activeElement;
+      const tag = ae?.tagName?.toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ae?.isContentEditable) {
+        return;
+      }
+      e.preventDefault();
+      openGlobalSearch();
+    }
+  });
+}
 
 export function installNavShell() {
   if (typeof document === 'undefined') return;
@@ -999,7 +1619,7 @@ export function installNavShell() {
   const isMobile = () =>
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
-    window.matchMedia('(max-width: 960px)').matches;
+    window.matchMedia('(max-width: 1023px)').matches;
 
   function setOpen(open) {
     document.body.setAttribute('data-nav-open', open ? 'true' : 'false');
@@ -1037,6 +1657,13 @@ export function installNavShell() {
     backdrop.addEventListener('click', () => setOpen(false));
   }
 
+  sidebar.addEventListener('click', (e) => {
+    const summary = e.target?.closest?.('details.sidebar-group > summary');
+    if (summary && e.detail > 0) {
+      requestAnimationFrame(() => summary.blur());
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isMobile()) setOpen(false);
   });
@@ -1069,17 +1696,37 @@ export function audioContext() {
   }
 }
 
+const _SVG_SPEAKER_OFF =
+  '<svg class="sound-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M2.5 6v4h3l3.5 3V3L5.5 6h-3z"/>' +
+  '<path d="M11.5 6l3 4M14.5 6l-3 4"/>' +
+  '</svg>';
+
+const _SVG_SPEAKER_ON =
+  '<svg class="sound-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M2.5 6v4h3l3.5 3V3L5.5 6h-3z"/>' +
+  '<path d="M11.4 5.6a3.4 3.4 0 0 1 0 4.8"/>' +
+  '<path d="M13.3 3.7a6 6 0 0 1 0 8.6"/>' +
+  '</svg>';
+
 export function makeSoundToggle(container, { label = 'sound', id } = {}) {
   const btn = document.createElement('button');
   btn.type = 'button';
   if (id) btn.id = id;
   btn.className = 'sound-toggle';
-  btn.textContent = '\u{1F507} ' + label;
+  btn.style.display = 'inline-flex';
+  btn.style.alignItems = 'center';
+  btn.style.gap = '6px';
+  const renderLabel = (on) => {
+    btn.innerHTML = `${on ? _SVG_SPEAKER_ON : _SVG_SPEAKER_OFF}<span class="sound-toggle-label">${label}</span>`;
+    btn.classList.toggle('is-on', on);
+  };
+  renderLabel(false);
   btn.setAttribute('aria-pressed', 'false');
   const state = { on: false, gain: null, _subs: [] };
   btn.addEventListener('click', () => {
     state.on = !state.on;
-    btn.textContent = (state.on ? '\u{1F50A} ' : '\u{1F507} ') + label;
+    renderLabel(state.on);
     btn.setAttribute('aria-pressed', String(state.on));
     const ctx = audioContext();
     if (ctx && _masterGain) {
@@ -1138,15 +1785,75 @@ export function makeVoices(sound, n, { freq = 220 } = {}) {
   };
 }
 
+// --- Global Regime State (Chaos · Living Edge · Crystal) ---
+
+const REGIME_STORAGE_KEY = 'coh-regime';
+export const REGIME_K_MAP = {
+  chaos: 0.08,
+  edge: 0.64,
+  crystal: 2.60,
+};
+
+export function getGlobalRegime() {
+  if (typeof localStorage !== 'undefined') {
+    try {
+      const saved = localStorage.getItem(REGIME_STORAGE_KEY);
+      if (saved === 'chaos' || saved === 'edge' || saved === 'crystal') {
+        return saved;
+      }
+    } catch (_) {}
+  }
+  if (typeof document !== 'undefined') {
+    const attr = document.documentElement.getAttribute('data-regime');
+    if (attr === 'chaos' || attr === 'edge' || attr === 'crystal') return attr;
+  }
+  return 'edge';
+}
+
+export function setGlobalRegime(mode, { source = 'api', K } = {}) {
+  const regime = mode === 'chaos' || mode === 'crystal' || mode === 'edge' ? mode : 'edge';
+  const kVal = typeof K === 'number' && Number.isFinite(K) ? K : REGIME_K_MAP[regime];
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-regime', regime);
+  }
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(REGIME_STORAGE_KEY, regime);
+    } catch (_) {}
+  }
+  if (typeof document !== 'undefined') {
+    document.dispatchEvent(new CustomEvent('coh:regime-change', {
+      bubbles: true,
+      detail: { regime, K: kVal, source },
+    }));
+  }
+  return regime;
+}
+
 // --- Auto-initialization on browser load ---
 
 installThemeToggle();
 if (typeof document !== 'undefined') {
   const initShell = () => {
+    refreshPaletteCache();
+    document.documentElement.setAttribute('data-regime', getGlobalRegime());
     installNavShell();
+    installSearchTrigger();
     installGlossaryTooltips(document);
     renderMath(document.body);
     wireAllPageEquations(document);
+    wireRecallCheck(document);
+
+    // Auto-boot living ambient background lattice everywhere except /labs/ or opted-out pages
+    const path = (typeof window !== 'undefined' && window.location?.pathname) || '';
+    const skipAmbient =
+      path.includes('/labs/') ||
+      document.body?.dataset?.noAmbient === '1';
+    if (!skipAmbient) {
+      import('./ambient_lattice.js')
+        .then((mod) => mod?.initAmbientLattice?.())
+        .catch(() => {});
+    }
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initShell);
@@ -1154,6 +1861,7 @@ if (typeof document !== 'undefined') {
     initShell();
   }
   window.addEventListener('load', () => {
+    refreshPaletteCache();
     renderMath(document.body);
     wireAllPageEquations(document);
   }, { once: true });

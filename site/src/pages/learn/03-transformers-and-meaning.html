@@ -1,0 +1,178 @@
+<!-- @meta
+{
+  "title": "03. Transformers & Meaning",
+  "track": "learn",
+  "trackLabel": "Core Journey",
+  "subtitle": "How independent language systems discover one shared geometry — and why frames keep word order alive",
+  "description": "Lesson 03 of the Coherence Lattice Core Journey: explore Orthogonal Procrustes frame alignment Q*, Base plus Fiber non-commuting word order, frozen transformer couplings (dK/dt = 0), pure-physics analytical manifolds, and reversible FoldCore memory.",
+  "prev": { "label": "02. Frames & the Frame Sector", "href": "/learn/02-frames-and-frame-sector.html" },
+  "next": { "label": "04. Native in the Universe", "href": "/learn/04-native-in-the-universe.html" },
+  "prerequisites": [
+    { "label": "02. Frames & the Frame Sector", "href": "/learn/02-frames-and-frame-sector.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/learn/03_transformers_and_meaning.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/learn/">Core Journey</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Lesson 03 / 05</span>
+</nav>
+
+<h1>03. Transformers &amp; Meaning<span class="subtitle">One shared geometric globe viewed through different coordinate frames &mdash; and why order lives in the fiber</span></h1>
+
+<p class="lead">
+  Two explorers hike the exact same mountain range with differently rotated compasses. Their raw coordinates disagree on every peak, yet one rigid turn snaps both maps together.
+</p>
+
+<p>
+  Frozen language transformers behave the exact same way: they do not invent private universes of meaning&mdash;they converge onto one pre-existing natural geometry, viewed through a rotated orientation frame ($Q^*$).
+</p>
+
+<h2>1. Two Models, One Hidden Shape</h2>
+
+<div class="predict-card">
+  <div class="predict-kicker">Pause &amp; Predict</div>
+  <p class="no-indent">
+    Below sit two word constellations (<em>king, queen, sun, moon, river, music&hellip;</em>) built by two completely independent language encoders. Can a <strong>single rigid rotation</strong>&mdash;without stretching or warping a single distance&mdash;lock almost every paired landmark onto its twin? Form a hunch, then drag the alignment dial or click <strong>Snap Frames $Q^*$</strong>.
+  </p>
+</div>
+
+<figure class="interactive-panel learn-toy-stage" id="fig-learn-procrustes">
+  <canvas id="canvas-learn-procrustes" width="760" height="320" aria-label="Interactive 3D sphere showing two semantic constellations snapping into alignment via one rigid Orthogonal Procrustes rotation Q*"></canvas>
+  <div class="learn-controls-bar">
+    <div class="mode-pill-group" role="group" aria-label="Dataset mode">
+      <button type="button" id="procrustes-mode-toy" class="primary active" aria-pressed="true">14-Concept Toy</button>
+      <button type="button" id="procrustes-mode-real" aria-pressed="false">Real Models: Gemini vs OpenAI</button>
+    </div>
+    <div class="control">
+      <label for="procrustes-t-slider"><span>Frame Alignment $Q^*(t)$</span> <span class="val" id="procrustes-t-val">0%</span></label>
+      <input id="procrustes-t-slider" type="range" min="0" max="100" step="1" value="0">
+    </div>
+    <div class="control-actions">
+      <button type="button" id="procrustes-snap" class="primary">Snap Frames $Q^*$</button>
+      <button type="button" id="procrustes-scramble">New Random Frame</button>
+    </div>
+  </div>
+  <div class="learn-status-line" id="procrustes-status" aria-live="polite">
+    Unaligned frames (0%) &middot; Same relative distances, rotated compass axes
+  </div>
+  <div class="real-data-note" id="procrustes-data-note" hidden></div>
+  <figcaption>
+    Closed-form <dfn class="glossary-term" data-term="procrustes">Orthogonal Procrustes</dfn> finds the exact rigid frame rotation $Q^* \in O(D)$ aligning two independent semantic globes without distorting any angle between concepts.
+  </figcaption>
+</figure>
+
+<h2>2. Why Frames Matter for Language: &ldquo;Dog Bites Man&rdquo; vs. &ldquo;Man Bites Dog&rdquo;</h2>
+
+<p>
+  Every sentence splits cleanly into two geometric roles: a <strong>Base</strong> carrying <em>which</em> concepts appear (<em>dog</em>, <em>bites</em>, <em>man</em>), and a <strong>Fiber</strong> carrying <em>in what order</em> they act on one another.
+</p>
+
+<p>
+  Remember Lesson 02? Flat circular phases add identically in any order&mdash;so a phase sum erases who bit whom. Non-commuting frame rotations turn each word into a 3D orientation step ($R_A R_B \neq R_B R_A$), sending the two sentences to clearly separate destinations on the sphere.
+</p>
+
+<figure class="interactive-panel learn-toy-stage" id="fig-learn-wordorder">
+  <canvas id="canvas-learn-wordorder" width="760" height="300" aria-label="Interactive Base plus Fiber word-order visualizer comparing commuting phases versus non-commuting frames on Dog bites man and Man bites dog"></canvas>
+  <div class="learn-controls-bar">
+    <div class="control-actions">
+      <button type="button" id="order-dog-man" class="primary">&ldquo;Dog bites man&rdquo;</button>
+      <button type="button" id="order-man-dog">&ldquo;Man bites dog&rdquo;</button>
+      <button type="button" id="order-mode-phase">Commuting Phases</button>
+      <button type="button" id="order-mode-frame" class="primary">Non-Commuting Frames</button>
+    </div>
+  </div>
+  <div class="learn-status-line" id="order-status" aria-live="polite">
+    Non-Commuting Frames &middot; Same three words, distinct paths and distinct final orientations
+  </div>
+  <figcaption>
+    Switch to <strong>Commuting Phases</strong> and click both sentences: they land on the exact same dot, erasing grammar. Switch to <strong>Non-Commuting Frames</strong> and watch the exact same three words carve distinct trajectories to distinct final states.
+  </figcaption>
+</figure>
+
+<h2>The Geometry Inside (and Beyond) Frozen Transformers</h2>
+
+<p>
+  Look closely at a frozen pretrained transformer while it reads and you notice something striking: its connection weights never move (zero bond change, written $dK/dt = 0$). Each layer gently nudges word directions across a sphere through fixed stone channels that cannot reshape themselves on the fly.
+</p>
+
+<p>
+  Even better: because those fixed channels are approximating a pre-existing spherical equilibrium, we can construct scale-invariant word atlases, fiber-bundle language engines, and lossless reversible cold memory <em>analytically through pure physics</em>&mdash;with zero neural networks and zero backpropagation.
+</p>
+
+<div class="equation-block" id="eq-learn-procrustes-fiber">
+  <div class="eq-status-row">
+    <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
+    <span class="status-pill identity">Exact Closed-Form Geometry</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=Q_star}{\htmlClass{eq-symbol struct}{Q^\star}} &= \arg\min_{Q \in O(D)} \|A Q - B\|_F \qquad\text{on}\quad \htmlData{symbol=Cp_scale}{\htmlClass{eq-symbol struct}{C_p(Z)}} = \htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi(Z)}} \cdot \htmlData{symbol=PR_rank}{\htmlClass{eq-symbol state}{\mathrm{PR}(Z)^p}} \\
+  \htmlData{symbol=base_fiber}{\htmlClass{eq-symbol struct}{\text{Base} \oplus \text{Fiber}}} &:\quad \htmlData{symbol=R_A}{\htmlClass{eq-symbol op}{R_{\text{dog}}}}\,\htmlData{symbol=R_B}{\htmlClass{eq-symbol op}{R_{\text{man}}}} \neq \htmlData{symbol=R_B}{\htmlClass{eq-symbol op}{R_{\text{man}}}}\,\htmlData{symbol=R_A}{\htmlClass{eq-symbol op}{R_{\text{dog}}}}
+  \end{aligned}
+  $$
+  <p class="eq-prompt">Click or hover any colored symbol to inspect its role and see live geometric metrics from the visuals above.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In plain English</span>
+    High-dimensional Coherence Capital $C_p(Z)$ replaces 1D circular diversity with effective dimension $\mathrm{PR}(Z)$&mdash;staying completely invariant even if you rescale couplings by a million. Across models, one rigid frame rotation $Q^*$ aligns shared concepts on the Base sphere, while non-commuting orthogonal operators $R_A, R_B$ preserve word order inside the Fiber.
+  </div>
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_eq_nematic</code></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ChiralStrategyAndGaugeComposition.procrustes_gauge_transport_exact_optimality_and_noncommutativity"><code>procrustes_gauge_noncommutativity</code></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv"><code>foldCore_conservation</code></a>
+  </div>
+</div>
+
+<h2>30-Second Check</h2>
+
+<section class="recall-check" data-recall-id="learn-03" data-answer="a" aria-labelledby="recall-03-q">
+  <div class="recall-kicker">Check Your Intuition</div>
+  <h3 class="recall-question" id="recall-03-q">Why can a single rigid rotation $Q^* \in O(D)$ align two independent language encoders without stretching distances?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Exactly right. Independent pretrained encoders converge onto one pre-existing relational geometry of concepts, differing primarily by an arbitrary global orientation frame Q* that Orthogonal Procrustes removes in closed form.">
+      Because both systems converge onto the same underlying relational geometry, viewed through rotated coordinate frames.
+    </button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Not so — even encoders built by different organizations with completely different vocabularies and tokenizers align at 99.0% (198/200) once whitened and rotated by Q*.">
+      Only because they share the exact same vocabulary and tokenizer IDs.
+    </button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="An orthogonal rotation Q* is strictly distance-preserving (isometric) — it never bends or stretches a single pairwise angle between words.">
+      Because $Q^*$ warps and stretches every concept individually until they match.
+    </button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="receipt-drawer">
+  <summary>Technical Receipt &amp; Lean 4 Proof</summary>
+  <div class="receipt-body">
+    <ul>
+      <li><strong>Analytical manifolds &amp; pure-physics language (<code>zero_nn v0.16.0</code>, <code>platonic-manifolds</code>, {{PAPERS_COUNT}} Papers):</strong>
+        99.3% held-out Platonic rotation top-1 ($D^* = 109/134$); exact algebraic identity between 2nd-order contrastive InfoNCE and Nematic Lohe ($\le 2.22 \times 10^{-16}$, Higham NCM $\text{CKA} = 0.9991$); <strong>64.55 PPL</strong> pure-physics Fiber-Bundle language model on the 50,257-word WikiText-103 atlas with zero neural networks; cross-company geometric harvesting beating 0.6B&ndash;4B open-weights LLMs with exact Byzantine immunity; and 3D molecular electron-density resonance (<code>R3D v3/v3.2</code>, 91 Lean 4 theorems, 34.68% vs. 2.03% cross-modal chemistry; 24.61% vs. 2.92% causal steering).
+      </li>
+      <li><strong>Reversible memory &amp; frozen-transformer anatomy (<code>FoldCoreArchive v0.2.2</code> in <code>coherence-compression v0.2.0</code>):</strong>
+        Lossless reversible cold-vault folding with exact <code>0.0</code> drift and 4-day sleep retention <code>0.9919</code>; <code>4.74&times;</code> scan reduction via RG Semantic IVF; 64K context rebasing at <code>0.39%</code> history; <code>198/200 (99.0%)</code> cross-tokenizer alignment; and exact Video-DiT Block-49 pruning.
+      </li>
+      <li><strong>Machine-checked Lean 4 theorems (<code class="nowrap">0 sorry</code>):</strong>
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code></a>,
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.centroid_orthogonal_noise_contraction"><code>centroid_orthogonal_noise_contraction</code></a>,
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ChiralStrategyAndGaugeComposition.procrustes_gauge_transport_exact_optimality_and_noncommutativity"><code>procrustes_gauge_transport_exact_optimality_and_noncommutativity</code></a>,
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.normalizedResidualUpdate_eq_retractionEuler"><code>normalizedResidualUpdate_eq_retractionEuler</code></a>, and
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv"><code>monoid_fold_unfold_conservation_and_block_deriv</code></a>.
+      </li>
+      <li><strong>Honest boundaries:</strong>
+        Standalone <code>LoheCore</code> spin-out remains transparently <strong>ON HOLD</strong> following Gates 19F, 20B, and 23A; unsupervised zero-anchor alignment faces the exact $K!$ domain-permutation barrier (<code>E7b</code>: 3.84% vs. 4.11% chance); and lossy KV eviction exhibits knife-edge separatrix flips where only exact shadow decode detects capture. Explore full details in <a href="{{ROOT}}/manifold/">Track 2</a> and <a href="{{ROOT}}/lohecore/">Track 3</a>.
+      </li>
+    </ul>
+  </div>
+</details>
+
+<p class="no-indent" style="margin-top:2rem;">
+  We have seen coupled frames organize meaning inside language. Now step all the way out to physical space itself: what happens when a 3D or 4D lattice of coupled frames curves under its own coherence? Continue to <a href="{{ROOT}}/learn/04-native-in-the-universe.html"><strong>Lesson 04: Native in the Universe &rarr;</strong></a>
+</p>

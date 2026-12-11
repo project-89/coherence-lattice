@@ -1,0 +1,81 @@
+{
+  "order": 7.1,
+  "slug": "living-5d-gauge-flavor-slabs",
+  "number": "Paper 07A",
+  "version": "v1.0 (R3-Accept)",
+  "date": "2026-12",
+  "track": "Physics & Cosmology",
+  "repo": "project-89/Foundation",
+  "repo_path": "Foundation/papers/07a_living_5d_gauge_flavor_slabs/",
+  "github_url": "https://github.com/project-89/Foundation/tree/main/papers/07a_living_5d_gauge_flavor_slabs",
+  "status_class": "proven",
+  "status_label": "287 LEAN THMS · 0 SORRY · 28 PP. STANDALONE",
+  "title": "The Living Lattice: Self-Adjusting SU(5) Gauge Survival and Zero-Supersymmetry Flavor in Five Dimensions",
+  "subtitle": "Start-Here 28-Page Standalone Paper (Fable-Audited 0B/0M/0m, 0 Warnings, 5 Figures, 83 Refs) — Machine-Checked Lean 4 Foundations (287 Theorems), Minimal-Thickness SU(5) Survival (8–9 Layers vs. SO(10) 14–15 & SO(11) 17–18), >200× Living DWF Hierarchy Amplification, and Zero-SUSY Non-Holomorphic Modular Flavor (17 Flat / 18 Warped Inputs)",
+  "plain_hook": "What changes on a five-dimensional gauge and matter slab when bond stiffnesses relax dynamically (dK_e/dt ≠ 0) instead of sitting frozen—and how cleanly does that controlled living-versus-frozen test separate SU(5) from SO(10)/SO(11) and eliminate supersymmetry from modular flavor?",
+  "plain_concepts": [
+    {
+      "heading": "Living vs. Frozen Controlled Test",
+      "body": "Standard lattice field theory dials every bond coupling as a static external number (dK_e/dt = 0). Paper 07A tests a dynamical-lattice paradigm where rotor phases and bond stiffnesses K_e relax jointly along a non-increasing free-coherence Lyapunov functional, benchmarking living open-boundary 5D A_4 root-lattice slabs directly against frozen controls."
+    },
+    {
+      "heading": "Machine-Checked Core & Living Slab Discoveries",
+      "body": "Across 28 self-contained pages (5 figures, 83 citations, 142/142 automated assert gates, and 287 Lean 4 theorems with 0 sorry), living Mode L2 boundary relaxation separates minimal survival thickness—8–9 layers for SU(5) vs. 14–15 for SO(10) and 17–18 for SO(11)—sharpens domain-wall fermion localization (>200× hierarchy amplification, narrowing bulk-mass span 31–36%), and pairs with zero-SUSY polyharmonic Maaß modular forms to widen the CP-breaking window 3.09× at matched modulus and fit 19 flavor observables (χ² = 1.97, 0 explicit CP phases, Σm_ν = 59.6 meV) in 17 flat or 18 warped inputs."
+    },
+    {
+      "heading": "Equal-Footing Limitations & Companion Archive",
+      "body": "Every limitation stays upfront alongside the 175-page Paper 07 Master Archive (3,203 Lean nodes, 35 Tier-D retirements): living relaxation raises the bare anisotropy floor to ξ_lat ≥ 6.5–7.5 (above Voronoi 5.80), hopping-shifted α_EM^-1(0) carries an 8.45–14.0% systematic spread, the non-SUSY modular barrier (ΔV ≈ 5.7×10^-8) needs radiative stability analysis, 4D gravity remains quenched with continuum/spin-2 open, ACT DR6 n_s has a 3.1–3.3σ tension, and full combined union inputs (38–44) remain above 34."
+    }
+  ],
+  "visual_caption": "Open-boundary living 5D A_4 root-lattice slab: boundary-softened CliffordCLR couplings separate minimal-thickness SU(5) survival from SO(10)/SO(11) collapse while sharpening domain-wall fermion zero modes and zero-SUSY modular flavor.",
+  "pdf_url": "/papers/07a-living-5d-gauge-flavor-slabs.pdf",
+  "tldr": "We test a dynamical-lattice paradigm modeling the vacuum as a Planck-scale network of coupled geometric oscillators whose rotor phases and bond stiffnesses K_e relax jointly along a non-increasing Lyapunov functional G = −C. Motivated by emergent 4D gravity and cosmology, our primary controlled tests benchmark dynamical (“living,” dK_e/dt ≠ 0) couplings against frozen controls (dK_e/dt = 0) on 5D A_4 root-lattice gauge and flavor slabs. Core algebraic foundations are machine-checked in Lean 4—proving joint phase–coupling descent, warped 1D Kirchhoff matrix-tree invariance, and the finite-group gauge-orbit vanishing identity underlying Elitzur's theorem across U(1), SU(N), and SO(N). On 5D slabs, living Mode L2 boundary relaxation raises minimum survival thickness to 14–15 layers for SO(10) and 17–18 for SO(11) (collapsing at frozen reference thicknesses of 7 and 8) versus 8–9 for SU(5), and sharpens domain-wall fermion localization—amplifying Yukawa hierarchies >200× at fixed bulk masses, equivalently narrowing the bulk-mass span 31–36% (0.67–0.73 vs. 1.05 frozen; degenerate with free bulk masses). Paired with zero-SUSY non-holomorphic modular forms, these living SU(5) profiles widen the CP-breaking coupling-ratio window 3.09× at matched modulus and fit 19 flavor observables (χ² = 1.97, zero explicit CP phases; Σm_ν = 59.65 meV) in 17 flat or 18 warped inputs. Open frontiers remain—a 4D gravity continuum limit and spin-2 tail (triangulations remain quenched), slab-anisotropy origin, a 3.1–3.3σ ACT DR6 n_s tension, and lowering the union parameter count below 34 (SM + ΛCDM). Thirty-five refuted hypotheses are preserved in a falsification ledger inviting challenge.",
+  "metrics": [
+    {
+      "label": "Standalone Scope",
+      "value": "28 pp. · 5 Figs · 83 Refs",
+      "note": "Fable-audited 0B/0M/0m, 0 LaTeX warnings, 0 overfull; 142/142 automated assert gates; companion to the 175-page Paper 07 Master Archive"
+    },
+    {
+      "label": "Lean 4 Core",
+      "value": "287 Thms · 0 Sorry",
+      "note": "JointCoherenceAscent, SpineCoherenceAscent, CliffordMotherPrimitive & Rung-2 Mods 74, 76–80; [propext, Classical.choice, Quot.sound] only"
+    },
+    {
+      "label": "Living Gauge Slabs",
+      "value": "SU(5) 8–9 vs. 14–18",
+      "note": "Mode L2 peeling: SU(5) survives 8–9 layers vs. SO(10) 14–15 & SO(11) 17–18; hopping-shifted α_EM^-1(0) = 130.92–147.13 (8.45–14.0% spread; ξ_lat ≥ 6.5–7.5)"
+    },
+    {
+      "label": "Zero-SUSY Maaß Flavor",
+      "value": "17 Flat / 18 Warped",
+      "note": ">200× DWF hierarchy gain (31–36% narrower mass span); 3.09× wider CP band at y=1.378; 19 obs (χ²=1.97, 0 CP phases, Σm_ν=59.65 meV); union 38–44 vs. 34"
+    }
+  ],
+  "core_equation_id": "eq-paper-living-5d-slabs",
+  "core_equation_badge": "PROVEN (Lean 4) · JointCoherenceAscent, CliffordMotherPrimitive & Modules 74, 76–80 (287 Thms, 0 Sorry)",
+  "core_equation_badge_class": "proven",
+  "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Kdot}{\\htmlClass{eq-symbol op}{\\dot{K}_e}} &= \\htmlData{symbol=eta}{\\htmlClass{eq-symbol param}{\\eta}}\\!\\left[\\htmlData{symbol=c_align}{\\htmlClass{eq-symbol state}{c_e}}\\,\\htmlData{symbol=R0}{\\htmlClass{eq-symbol struct}{R_G(K_e)}} - \\frac{2\\,\\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K_e}}}{\\htmlData{symbol=r_param}{\\htmlClass{eq-symbol param}{r_e}}}\\right], \\qquad N_5^{\\mathrm{crit}}\\bigl(SU(5),\\,SO(10),\\,SO(11)\\bigr) = (8\\text{--}9,\\;14\\text{--}15,\\;17\\text{--}18), \\\\\n\\htmlData{symbol=F_FN_q}{\\htmlClass{eq-symbol op}{\\text{Zero-SUSY Maaß }SU(5)\\times S_4}} &: \\; 17\\text{ flat (NH-1a) } / \\; 18\\text{ warped (NH-2)}\\;\\;(\\chi^2=1.97,\\;0\\text{ CP phases},\\;3.09\\times\\text{ wider CP band})\n\\end{aligned}",
+  "key_findings": [
+    "Machine-Checked Algebraic Foundations (287 Lean 4 Theorems, 0 Sorry): Proves deterministic joint phase–coupling Lyapunov descent (JointCoherenceAscent), CliffordMotherPrimitive U(1)/SU(2) specialization and universal r_c = 4, constructive Kirchhoff matrix-tree invariance for warped 1D chains (Mod 76), and finite-group Elitzur open-link orbit vanishing across U(1), SU(N), and SO(N) alongside gauge-invariant Mode L2 staples (Mod 77).",
+    "Minimal-Thickness SU(5) Survival vs. Frozen Controls (Mods 74, 76–77, 79; EXP-LP-071D–075): Under Mode L2 boundary-softening feedback, SO(10) and SO(11) collapse at their frozen reference thicknesses (7 and 8 layers) and require 14–15 and 17–18 layers to survive, whereas SU(5) survives from 8–9 layers. Hopping-shifted 5D MC (exact 4×4 Clifford traces: -8 vertical square vs. -125/4 A_4 hexagons) lowers ξ_c^living to 6.5–7.5 (still > Voronoi 5.80) and spans α_EM^-1(0) = 130.92–147.13 (8.45–14.0% systematic spread, conditional on Route A and the Witness-B desert).",
+    "Living Domain-Wall Localization & Zero-SUSY Non-Holomorphic Maaß Flavor (Mods 78, 80; EXP-LP-074, 076): Softened living SU(5) profiles amplify 5D Shamir DWF Yukawa hierarchies >200× at matched bulk masses (221× map, 972× live MC, 213× warped N_5^self = 6), equivalently contracting the bulk-mass span 31–36% (0.67–0.73 vs. 1.05 frozen; 86% bulk excess / 90% span contraction, rescaling-degenerate with free bulk masses). Paired with weight-(-2) polyharmonic Maaß modular forms, the CP-breaking coupling-ratio band widens 3.09× at matched y = 1.378 (11.38% vs. 0.370% = 30.76× raw) and fits 19 flavor observables (χ² = 1.97, 0 SUSY, 0 CP phases, Σm_ν = 59.65 meV, m_{ββ} = 3.07 meV) in 17 flat (NH-1a) or 18 warped (NH-2, 4π ceiling 2.85e36 yr) inputs.",
+    "Companion 175-Page Paper 07 Master Archive & Honest Open Frontiers: Links directly to the 175-page companion archive (/papers/coherence-lattice-physics-cosmology/) housing 4D CDT gravity, early-to-late cosmology, the full 3,203-declaration Lean 4 corpus, and all 35 Tier-D retired hypotheses, while stating all open tensions upfront (4D gravity continuum & spin-2 tail, UV origin of ξ_lat ≥ 6.5–7.5, non-SUSY ΔV ≈ 5.7e-8 radiative stability, N_5^self = 6 vs. 7 axion wall tension, 3.1–3.3σ ACT DR6 n_s tension, and full union inputs 38–44 > 34)."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.JointCoherenceAscent.joint_coherence_ascent",
+    "Foundation.Rung0.CliffordMotherPrimitive.cliffordCLR_universal_activation_u1_su2",
+    "Foundation.Rung2.LatticeTadpole5DBulkAndRGRunningLaw.lattice_5d_bulk_lifting_substrate_bridge",
+    "Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.living_slab_effective_n5_and_warped_kirchhoff_matrix_tree_theorem",
+    "Foundation.Rung2.ElitzurPlaquetteAlignmentSelectionAndAnisotropicLivingSlab.elitzur_living_anisotropic_slab_substrate_bridge",
+    "Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.clifford_su5_living_yukawa_substrate_bridge",
+    "Foundation.Rung2.TwoStageLivingPQSeesawHierarchyAndUnquenched5DSlab.two_stage_living_unquenched_slab_substrate_bridge",
+    "Foundation.Rung2.NonHolomorphicMaassModularFormsAndZeroSUSYLivingFlavor.nonholomorphic_maass_zero_susy_living_flavor_substrate_bridge"
+  ],
+  "interactive_exhibit": {
+    "label": "Companion 175-Page Master Archive (Paper 07) →",
+    "href": "/papers/coherence-lattice-physics-cosmology/"
+  },
+  "reproduce_cmd": "git clone --recursive https://github.com/project-89/coherence-lattice.git\ncd coherence-lattice/foundation\nlake build Foundation\npython3 experiments/lattice_physics/exp_lp073b_elitzur_mode_l2_and_living_anisotropy_bootstrap.py\npython3 experiments/lattice_physics/exp_lp075_two_stage_living_pq_seesaw_and_unquenched_5d_slab.py\npython3 experiments/lattice_physics/exp_lp076_nonholomorphic_maass_zero_susy_living_su5_flavor.py",
+  "bibtex": "@misc{sharpe2026living_5d_slabs,\n  author = {Sharpe, Michael},\n  title  = {The Living Lattice: Self-Adjusting SU(5) Gauge Survival and Zero-Supersymmetry Flavor in Five Dimensions},\n  year   = {2026},\n  month  = {dec},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/Foundation (papers/07a\\_living\\_5d\\_gauge\\_flavor\\_slabs)}\n}"
+}

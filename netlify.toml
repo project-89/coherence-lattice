@@ -1,6 +1,6 @@
 [build]
   base = "site"
-  command = "npm ci && npm run build && npm test"
+  command = "npm ci && npm run sync:auto && npm run build && npm test"
   publish = "dist"
 
 [build.environment]

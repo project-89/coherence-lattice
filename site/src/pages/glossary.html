@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Glossary & Prerequisite Index",
+  "title": "Unified Glossary & Prerequisite Index",
   "track": "glossary",
   "trackLabel": "Glossary",
-  "subtitle": "Every mathematical term grounded in intuition before notation",
-  "description": "Searchable and filterable glossary covering all mathematical concepts across the Coherence Lattice curriculum, linked directly to zero-prerequisite primers and downstream pillars.",
+  "subtitle": "Every mathematical term, symbol, and December 2026 concept grounded in physical intuition before formal notation",
+  "description": "Searchable, A–Z indexed unified glossary dynamically hydrated from data/glossary.json across all Coherence Lattice pillars, with expandable clickable KaTeX equations and Lean 4 provenance.",
   "wide": true,
   "prev": { "label": "Paradigm Home", "href": "/" },
   "next": { "label": "Track 0: Mathematical Toolkit", "href": "/curriculum/" },
@@ -15,374 +15,262 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
   <span class="section-num">cross-track glossary &amp; prerequisites</span>
 </nav>
 
-<h1>Glossary &amp; Prerequisite Index<span class="subtitle">Every symbol and technical term linked back to its zero-math origin</span></h1>
+<h1>Unified Glossary &amp; Prerequisite Index<span class="subtitle">Every symbol, dynamical law, and Lean 4 concept linked directly back to its intuitive origin</span></h1>
 
 <p class="lead">
-  A central rule of this curriculum is that <strong>no advanced equation is allowed to pull rank on the reader</strong>. Whenever a word stops you in any pillar, look it up here: each card states the Layer-1 physical intuition in plain English, shows the exact mathematical formalism, and links straight to the primer where it was first built.
+  No equation is allowed to pull rank on the reader. Every entry below pairs plain-English physical intuition with an expandable clickable KaTeX equation, exact epistemic status, and direct links to its origin lesson and machine-checked Lean 4 declarations.
 </p>
 
 {{PEDAGOGY_BOX}}
 
-<section aria-label="Glossary search and track filters">
-  <div class="search-bar">
+<section aria-label="Glossary search, track filters, and A to Z jump bar">
+  <div class="search-bar" style="margin-bottom:10px;">
     <label for="glossary-search" class="sr-only" style="position:absolute;left:-9999px;">Search glossary terms</label>
-    <input id="glossary-search" class="search-input" type="search" placeholder="Filter by term, symbol, or concept (e.g., Fiedler, Procrustes, sorry, BKT)..." autocomplete="off">
-    <span class="readout" id="glossary-count">21 terms</span>
+    <input id="glossary-search" class="search-input" type="search" placeholder="Search all terms, symbols, or tracks (e.g., Procrustes, CLR, Legality, FoldCore, Skyrmion, K_BKT)..." autocomplete="off">
+    <span class="readout" id="glossary-count">Loading terms&hellip;</span>
+    <button type="button" class="copy-code-btn" id="glossary-expand-all">Expand Equations</button>
   </div>
 
-  <div class="filter-chips" id="glossary-filters" role="group" aria-label="Filter glossary by pillar">
-    <button type="button" class="filter-chip active" data-track="all">All</button>
-    <button type="button" class="filter-chip" data-track="Oscillators & Math">Oscillators &amp; Math</button>
-    <button type="button" class="filter-chip" data-track="Manifold E1-E7">Manifold E1&ndash;E7</button>
-    <button type="button" class="filter-chip" data-track="LoheCore">LoheCore</button>
-    <button type="button" class="filter-chip" data-track="Living Mind">Living Mind</button>
-    <button type="button" class="filter-chip" data-track="Physics α">Physics &alpha;</button>
-    <button type="button" class="filter-chip" data-track="Lean 4">Lean 4</button>
+  <div class="filter-chips" id="glossary-filters" role="group" aria-label="Filter glossary by research domain">
+    <button type="button" class="filter-chip active" data-track="all">All Domains</button>
   </div>
+
+  <nav class="glossary-az" id="glossary-az" aria-label="Filter glossary by starting letter"></nav>
 </section>
 
-<section id="glossary-list" aria-live="polite"></section>
+<section id="glossary-list" class="glossary-grid" aria-live="polite">
+  <div class="glossary-entry">Loading unified glossary from <code>data/glossary.json</code>&hellip;</div>
+</section>
 
 <script type="module">
 import { renderMath, wireEquation } from './js/common.js';
 
 const ROOT = window.__COH_ROOT__ || '.';
-const resolve = (u) => (u === '/' ? `${ROOT}/index.html` : (u.startsWith('/') ? `${ROOT}${u}` : u));
-const h = (sym, role, tex) => `\\htmlData{symbol=${sym}}{\\htmlClass{eq-symbol ${role}}{${tex}}}`;
+const resolve = (u) => (!u ? `${ROOT}/index.html` : (u === '/' ? `${ROOT}/index.html` : (u.startsWith('/') ? `${ROOT}${u}` : u)));
+const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-const TERMS = [
-  {
-    term: 'Coherence Capital &amp; Coherence Theorem (C = I<sub>&phi;</sub> &middot; &rho;, I &ge; 0)',
-    track: 'Oscillators & Math',
-    intuition: 'Alignment times diversity. It rewards a network that locks locally into meaningful structure without collapsing into uniform sameness or dissolving into noise. Under legal coupling rules, C climbs monotonically.',
-    formal: `$$\\begin{aligned} ${h('C','struct','C')} &= ${h('Iphi','state','I_{\\phi}')} \\cdot ${h('rho','state','\\rho')}, \\quad ${h('It','op','I(t)')} = ${h('dCdt','op','\\frac{dC}{dt}')} \\ge 0 \\\\ ${h('rho','state','\\rho')} &= 1 - ${h('PAS','state','\\left|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}\\right|')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'PROVEN (Lean 4)',
-    leanDecls: ['Foundation.Rung0.capital_both_required', 'Foundation.Rung0.UniversalCoherence.pasCapital_monotone_of_kuramotoFlow'],
-    leanNote: 'Circular diversity ρ is a normalized proxy (0 Lean nodes for ρ itself)',
-    firstBuiltIn: { label: 'Core Law §02–04', href: '/foundations/' },
-    usedIn: ['Track 1 (Core Law)', 'Track 4 (Living Mind)', 'Track 5 (α = 1/137)'],
-  },
-  {
-    term: 'Manifold',
-    track: 'Oscillators & Math',
-    intuition: 'A smooth space that looks flat up close even when globally curved—like the surface of Earth, a donut (torus), or the unit hypersphere where normalized token states live.',
-    formal: `$$\\begin{aligned} &${h('manifold_M','struct','\\mathcal{M}')} \\text{ locally homeomorphic to } ${h('homeo_Rk','struct','\\mathbb{R}^k')} \\\\ &${h('sphere_S','struct','S^{D-1}')} = \\{${h('z_state','state','x \\in \\mathbb{R}^D')} : ${h('norm_uv','op','\\|x\\|_2 = 1')}\\} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'MATHEMATICAL DEFINITION',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — standard topological manifold definition',
-    firstBuiltIn: { label: 'Topology & Manifolds Primer', href: '/curriculum/topology-manifolds/' },
-    usedIn: ['Track 2 (E1–E7)', 'Track 3 (LoheCore)', 'Track 4 (Mind)'],
-  },
-  {
-    term: 'Topology',
-    track: 'Oscillators & Math',
-    intuition: 'The study of properties that survive stretching and bending without cutting or gluing—such as how many holes, loops, or vortices a space contains.',
-    formal: `$$\\begin{aligned} &\\text{Invariants under homeomorphisms:} \\\\ &${h('pi1','struct','\\pi_1(\\mathcal{M})')},\\quad ${h('H1','struct','H_1(\\mathcal{M})')} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'MATHEMATICAL DEFINITION',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — standard topological invariant definition',
-    firstBuiltIn: { label: 'Topology & Manifolds Primer', href: '/curriculum/topology-manifolds/' },
-    usedIn: ['Track 4 (C1–C4)', 'Track 5 (Vortices)'],
-  },
-  {
-    term: 'Attention Head, Residual Stream &amp; LayerNorm',
-    track: 'LoheCore',
-    intuition: 'In oscillator language: LayerNorm projects each token onto a sphere; the residual stream is the shared medium; attention heads are inter-position couplings pulling tokens toward weighted neighbors.',
-    formal: `$$\\begin{aligned} ${h('x_layer','state','x_i^{(\\ell+1)}')} &= ${h('norm_op','op','\\text{Norm}')}\\!\\big(${h('x_layer','state','x_i^{(\\ell)}')} + ${h('dx_attn','state','\\Delta x_i^{(\\ell)}')}\\big) \\\\ ${h('dx_attn','state','\\Delta x_i^{(\\ell)}')} &= \\sum_j ${h('softmax_qk','param','\\text{softmax}(Q_i K_j^\\top)')}\\, ${h('val_Vx','struct','V x_j^{(\\ell)}')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'TANGENTIAL IDENTITY PROVEN',
-    leanDecls: ['Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField'],
-    leanNote: 'Non-reciprocal XFER remains open (0 Lean nodes)',
-    firstBuiltIn: { label: 'Inside a Transformer Primer', href: '/curriculum/inside-a-transformer/' },
-    usedIn: ['Track 2 (E1–E7)', 'Track 3 (LoheCore)', 'Track 4 (GoC)'],
-  },
-  {
-    term: 'Phase Alignment Score (PAS)',
-    track: 'Living Mind',
-    intuition: 'How strongly a collection of oscillators or representations points in a shared phase direction, from 0 (scattered) to 1 (locked). Empirically clusters near 0.766 across chemistry, cortex, and coherent language.',
-    formal: `$$${h('PAS','struct','\\text{PAS}')} = \\left|${h('mean_res','op','\\frac{1}{N}\\sum_{j=1}^N')} ${h('exp_ith','state','e^{i\\theta_j}')}\\right| \\in [0, 1]$$`,
-    statusClass: 'proven',
-    statusLabel: 'PROVEN (Lean 4)',
-    leanDecls: ['Foundation.Rung0.UniversalCoherence.pasCapital_monotone_of_kuramotoFlow'],
-    leanNote: '0.766 clustering is empirical',
-    firstBuiltIn: { label: 'Phase & Sound Primer', href: '/curriculum/sections/00-phase-and-sound.html' },
-    usedIn: ['Track 1 (Core Law)', 'Track 4 (The Edge)'],
-  },
-  {
-    term: 'Fiedler Eigenvector (v<sub>2</sub>, &lambda;<sub>2</sub>) &amp; Graph Laplacian',
-    track: 'Oscillators & Math',
-    intuition: 'The slowest non-zero vibration mode of a weighted network. Its entries switch sign across the weakest cut, allowing the Coherent Learning Rule to detect bottlenecks and rescue bridges.',
-    formal: `$$\\begin{aligned} ${h('Lap','op','L')} &= ${h('degD','struct','D')} - ${h('Kij','param','K')}, \\qquad ${h('Lap','op','L')} ${h('v2_vec','state','v_2')} = ${h('lam2','param','\\lambda_2')} ${h('v2_vec','state','v_2')} \\\\ 0 &= \\lambda_1 \\le ${h('lam2','param','\\lambda_2')} \\le \\dots \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'DIRICHLET ENERGY PROVEN',
-    leanDecls: ['Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian'],
-    leanNote: '',
-    firstBuiltIn: { label: 'Graphs & Spectra Primer', href: '/curriculum/graphs-spectra/' },
-    usedIn: ['Track 1 (CLR §03)', 'Track 2 (E6)', 'Track 4 (Living Mind)'],
-  },
-  {
-    term: 'Winding Number, &pi;<sub>1</sub> &amp; First Homology (H<sub>1</sub>)',
-    track: 'Living Mind',
-    intuition: 'Counting how many times a phase wraps around a circle or a path wraps around a hole. Three mathematical dialects for the same loop-counting invariant.',
-    formal: `$$\\begin{aligned} ${h('winding_w','struct','w')} &= \\frac{1}{${h('twopi','param','2\\pi')}}${h('oint','op','\\oint_\\gamma')} ${h('dtheta','state','d\\theta')} \\in ${h('Z_int','struct','\\mathbb{Z}')} \\\\ ${h('pi1','struct','\\pi_1(S^1)')} &\\cong ${h('H1','struct','H_1(S^1;\\mathbb{Z})')} \\cong ${h('Z_int','struct','\\mathbb{Z}')} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'MATHEMATICAL DEFINITION',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — standard algebraic-topology definition',
-    firstBuiltIn: { label: 'Counting Loops Primer', href: '/curriculum/topology-manifolds/' },
-    usedIn: ['Track 4 (C1–C2)', 'Track 5 (Vortices)'],
-  },
-  {
-    term: 'Coarse-Graining &amp; Renormalization Group (RG)',
-    track: 'Physics α',
-    intuition: 'Squinting at a fine lattice so microscopic jitter averages out while large-scale invariant physics survives. Explains why nested scales obey the same law and why RG IVF compresses KV caches.',
-    formal: `$$\\begin{aligned} ${h('Rb','op','\\mathcal{R}_b')}: (${h('Kij','param','K_{ij}')}, ${h('theta','state','\\theta_i')}) &\\mapsto ${h('K_coarse','struct','(K^{\\prime}_{IJ}, \\Theta_I)')} \\\\ &\\text{(isometric slow manifolds)} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'DEFINITION / EMPIRICAL',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — standard RG definition; Fold-KV IVF is empirical',
-    firstBuiltIn: { label: 'Coarse-Graining Primer', href: '/curriculum/coarse-graining/' },
-    usedIn: ['Track 3 (Fold-KV 4.74×)', 'Track 4 (Scale Ladder)', 'Track 5 (α = 1/137)'],
-  },
-  {
-    term: 'Free Energy &amp; Entropy (F = E &minus; TS)',
-    track: 'Oscillators & Math',
-    intuition: 'The tug-of-war between energy (wanting neighbors to align) and entropy (thermal jitter spreading phases around the circle). Unlocks vortex unbinding and Boltzmann vs. Nematic separation.',
-    formal: `$$\\begin{aligned} ${h('F_helm','struct','F')} &= ${h('E_energy','state','E')} - ${h('T_temp','param','T')} ${h('S_ent','state','S')} \\\\ ${h('F_BKT','struct','F_{\\text{BKT}}')} &= (\\pi ${h('K','param','K')} - 2 ${h('T_temp','param','T')})${h('L_over_a','struct','\\ln(L/a)')} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'THERMODYNAMIC IDENTITY',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — standard statistical mechanics identity',
-    firstBuiltIn: { label: 'Free Energy & Entropy Primer', href: '/curriculum/sections/free-energy-entropy.html' },
-    usedIn: ['Track 1 (Potential V(K))', 'Track 2 (Nematic Lohe)', 'Track 5 (BKT Wall)'],
-  },
-  {
-    term: 'Singular Values (&sigma;<sub>i</sub>) &amp; Participation Ratio (d<sub>eff</sub>)',
-    track: 'LoheCore',
-    intuition: 'Every linear map rotates, stretches along perpendicular axes by singular values σᵢ, and rotates again. The participation ratio counts how many independent directions are actually loud.',
-    formal: `$$\\begin{aligned} ${h('svd_A','state','A')} &= ${h('USVt','struct','U \\Sigma V^\\top')} \\\\ ${h('deff','struct','d_{\\text{eff}}')} &= \\frac{(\\sum_i ${h('sigma_i','param','\\sigma_i')}^2)^2}{\\sum_i ${h('sigma_i','param','\\sigma_i')}^4} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'ALGEBRAIC / EMPIRICAL',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — standard SVD / participation-ratio definition',
-    firstBuiltIn: { label: 'SVD & Procrustes Primer', href: '/curriculum/sections/svd-procrustes.html' },
-    usedIn: ['Track 2 (D* = 109/134)', 'Track 3 (02-spectral-collapse-and-bundle)'],
-  },
-  {
-    term: 'Legality&rsquo;s Four Conditions',
-    track: 'Oscillators & Math',
-    intuition: 'The four local guardrails on how couplings K_ij may update so that dC/dt ≥ 0 holds genuinely—no global oracle cheating, bounded step energy, symmetry, and bottleneck preservation.',
-    formal: `$$\\begin{aligned} &${h('L_locality','op','\\text{(1) Locality}')},\\quad ${h('L_bound','param','\\text{(2) Boundedness } r')}, \\\\ &${h('L_symm','struct','\\text{(3) Symmetry } K_{ij}=K_{ji}')},\\quad ${h('L_fiedler','struct','\\text{(4) Fiedler floor}')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'PROVEN (Lean 4)',
-    leanDecls: ['Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent'],
-    leanNote: 'Full unrestricted dynamic-graph ρ extension remains open',
-    firstBuiltIn: { label: 'Core Law §03 (CLR)', href: '/foundations/sections/03-clr.html' },
-    usedIn: ['Track 1 (§03–04)', 'Track 4 (Living Mind)'],
-  },
-  {
-    term: 'Von Mises Order Parameter R<sub>0</sub>(K) &amp; BKT Wall (K<sub>BKT</sub>)',
-    track: 'Physics α',
-    intuition: 'The exact thermal average alignment of an oscillator sitting in a circular potential of strength K. At the BKT wall K_BKT = 2/π, R₀ ≈ 0.30320246 anchors V = R₀⁴ = 0.00845144.',
-    formal: `$$\\begin{aligned} ${h('R0','state','R_0(K)')} &= \\frac{${h('I1_bessel','op','I_1(K)')}}{${h('I0_bessel','op','I_0(K)')}}, \\quad ${h('KBKT','param','K_{\\text{BKT}} = \\frac{2}{\\pi}')} \\\\ ${h('R0','state','R_0(2/\\pi)')} &= ${h('tau_star','struct','0.30320246\\dots')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'R₀ PROVEN · K_BKT ASSUMED',
-    leanDecls: ['Foundation.Bessel.R0_two_div_pi_bound', 'Foundation.Rung1.K_BKT'],
-    leanNote: 'K_BKT = 2/π is kind: assumed in Lean 4',
-    firstBuiltIn: { label: 'Von Mises Primer', href: '/curriculum/sections/06-von-mises.html' },
-    usedIn: ['Track 1 (CLR)', 'Track 5 (α = 1/137)', 'Track 6 (Foundation.Bessel)'],
-  },
-  {
-    term: 'Orthogonal Procrustes Alignment &amp; Platonic Rotation (D*)',
-    track: 'Manifold E1-E7',
-    intuition: 'Finding the single best rigid rotation Q that maps one encoder’s representation cloud onto another’s without stretching distances. Independent embedders match at 99.3% on a shared D* ≈ 109–134 subspace.',
-    formal: `$$\\begin{aligned} ${h('Qstar','op','Q^*')} &= ${h('argminO','op','\\arg\\min_{Q \\in O(D)}')} ${h('frob_AB','struct','\\|A Q - B\\|_F')} = ${h('UVt','struct','U V^\\top')} \\\\ &\\text{where } ${h('AtB','state','A^\\top B')} = ${h('USVt','struct','U \\Sigma V^\\top')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'OPTIMALITY PROVEN (Lean 4)',
-    leanDecls: ['Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal'],
-    leanNote: '99.3% retrieval is measured (requires paired anchors)',
-    firstBuiltIn: { label: 'Rotations & SVD/Procrustes Primers', href: '/curriculum/sections/svd-procrustes.html' },
-    usedIn: ['Track 2 (01-platonic-rotation, E1–E7)', 'Track 3 (04-gate18-portable-memory)'],
-  },
-  {
-    term: 'Nematic Lohe Dynamics (S<sup>D&minus;1</sup>) &amp; InfoNCE Identity',
-    track: 'Manifold E1-E7',
-    intuition: 'Coupled unit vectors on a hypersphere aligning along axes (ignoring sign flips). Its stationarity is algebraically identical to second-order InfoNCE contrastive geometry (analytic identity = 0; Float64 roundoff ≤ 2.22e-16).',
-    formal: `$$\\begin{aligned} ${h('Phi_nem','struct','\\Phi_{\\text{nem}}(X)')} &= \\sum_{i,j} ${h('Kij','param','K_{ij}')} (${h('dot_uv','state','x_i^\\top x_j')})^2 \\\\ &\\iff ${h('InfoNCE2','op','\\mathcal{L}_{\\text{InfoNCE}}^{(2)}')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'IDENTITY PROVEN (Lean 4)',
-    leanDecls: ['Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic'],
-    leanNote: 'Analytic identity = 0; Float64 roundoff ≤ 2.22e-16',
-    firstBuiltIn: { label: 'Lohe Hypersphere Primer', href: '/curriculum/lohe-hypersphere/' },
-    usedIn: ['Track 2 (02-nematic-lohe-equivalence, E7)', 'Track 6 (ZeroNNFrontier)'],
-  },
-  {
-    term: 'Higham Nearest Correlation Matrix (NCM)',
-    track: 'Manifold E1-E7',
-    intuition: 'Projecting an approximate Gram/similarity matrix onto the mathematically valid cone of positive semidefinite unit-diagonal correlation matrices—achieving CKA = 0.9991 with zero gradient descent.',
-    formal: `$$\\min_{\\substack{${h('NCM_X','struct','X \\succeq 0')} \\\\ \\text{diag}(X)=\\mathbf{1}}} \\|${h('NCM_X','struct','X')} - ${h('gram_G','state','G')}\\|_F$$`,
-    statusClass: 'measured',
-    statusLabel: 'MEASURED (CKA 0.9991)',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — numerical cone correspondence (CKA = 0.9991)',
-    firstBuiltIn: { label: 'SVD & Procrustes Primer', href: '/curriculum/sections/svd-procrustes.html' },
-    usedIn: ['Track 2 (02-nematic-lohe-equivalence)'],
-  },
-  {
-    term: 'Causal Prefix (C<sub>&le;t</sub>) &amp; Online Retraction',
-    track: 'Manifold E1-E7',
-    intuition: 'Maintaining an exact low-rank running manifold summary step-by-step along a sequence without peeking ahead, and inserting new items in 0.02–0.60 ms (1,626.6× faster than full recomputation).',
-    formal: `$$\\begin{aligned} ${h('Clt','struct','C_{\\le t}')} &= \\sum_{s \\le t} w_s ${h('z_state','state','x_s x_s^\\top')} \\\\ ${h('retract','op','\\text{retract}(x + \\Delta)')} &= \\frac{x + \\Delta}{${h('norm_uv','op','\\|x + \\Delta\\|_2')}} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'RETRACTION PROVEN · PREFIX EMPIRICAL',
-    leanDecls: ['Foundation.Rung0.ZeroNNFrontier.retraction_on_sphere'],
-    leanNote: 'Prefix causality has 0 Lean nodes (0.0e+00 leak empirical)',
-    firstBuiltIn: { label: 'Lohe Hypersphere Primer', href: '/curriculum/lohe-hypersphere/' },
-    usedIn: ['Track 2 (03-causal-steering-e1-e5, 04-zero-nn-frontier-e6-e7)', 'Track 3 (05-lohecore-architecture)'],
-  },
-  {
-    term: 'E(3)-Invariant Electron Density (R3D v0)',
-    track: 'Manifold E1-E7',
-    intuition: 'Describing a 3D molecule purely through distances, electrostatic multipoles, and surface quantities that never change when the molecule is rotated or translated in 3D space.',
-    formal: `$$\\begin{aligned} ${h('E3_inv','state','\\phi(g \\cdot \\mathbf{r})')} &= ${h('E3_inv','state','\\phi(\\mathbf{r})')} \\\\ \\forall\\, g \\in ${h('E3_group','struct','E(3) = \\mathbb{R}^3 \\rtimes O(3)')} \\end{aligned}$$`,
-    statusClass: 'measured',
-    statusLabel: 'PHYSICS DEFINITION (T1–T7)',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — verified on T1–T7 physics unit gates',
-    firstBuiltIn: { label: 'Rotation Groups Primer', href: '/curriculum/sections/07-rotation-groups.html' },
-    usedIn: ['Track 2 (05-molecular-electron-density-r3d: E7c & T1–T7)'],
-  },
-  {
-    term: 'RoPE U(1) Transport, Fold-KV &amp; IR-Radar (M7+M8)',
-    track: 'LoheCore',
-    intuition: 'Rotary Position Embeddings spin 2D frequency planes like clock hands along a sequence. Fast UV planes carry local syntax; slow IR planes carry long-range semantic retrieval (94%–100% at 16K–32K with 4.74× fewer tree nodes).',
-    formal: `$$\\begin{aligned} ${h('RoPE_R','op','R(\\theta_m \\cdot t)')} &\\in ${h('sphere_S','struct','U(1)^{D/2}')} \\\\ ${h('UV_band','param','\\theta_m B \\ge \\pi/2')} \\;\\text{ (UV/IR boundary)} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'ALGEBRAIC + EMPIRICAL',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — analytical cutoff & empirical benchmarks',
-    firstBuiltIn: { label: 'Gauge & Holonomy Primer', href: '/curriculum/gauge-holonomy/' },
-    usedIn: ['Track 3 (01, 03, 04, Gate 18)', 'Track 6 (FlatFoldRuntime)'],
-  },
-  {
-    term: 'LoheCore SU(2) Fiber (S<sup>D/2&minus;1</sup> &times; SU(2)<sup>D/8</sup>)',
-    track: 'LoheCore',
-    intuition: 'Coupling 4D spinor quaternionic blocks (non-abelian SU(2)) across a spherical state space. Tested honestly across Gate 19C/D/E (3/5 Holm in 19E; spinout held pending Gate 19F).',
-    formal: `$$${h('MLC','struct','\\mathcal{M}_{\\text{LC}}')} = ${h('sphere_S','state','S^{D/2 - 1}')} \\times ${h('SU2_grp','struct','\\mathrm{SU}(2)^{D/8}')}$$`,
-    statusClass: 'proven',
-    statusLabel: 'SU(2) PROVEN · COMPOSITE HELD',
-    leanDecls: ['Foundation.Rung0.SpineSU2.su2Flow_retractionStep_mem_SU2'],
-    leanNote: 'Composite architecture held pending Gate 19F',
-    firstBuiltIn: { label: 'Rotation Groups & Gauge Primers', href: '/curriculum/sections/07-rotation-groups.html' },
-    usedIn: ['Track 3 (05-lohecore-architecture)'],
-  },
-  {
-    term: 'Holonomy &amp; Self-Observation Index (I(&gamma;), C1&ndash;C4)',
-    track: 'Living Mind',
-    intuition: 'Walk an arrow around a closed loop on a sphere and it comes back rotated—that angle is holonomy. Consciousness criteria C1–C4 test whether a system’s state space loops, traverses loops, accumulates holonomy, and operates in the critical band.',
-    formal: `$$\\begin{aligned} ${h('Hol','struct','\\text{Hol}(\\gamma)')} &= ${h('Pexp','op','\\mathcal{P}\\exp')}\\!\\left(-${h('oint','op','\\oint_\\gamma')} ${h('A_conn','param','A')}\\right) \\\\ \\|${h('Hol','struct','\\text{Hol}(\\gamma)')} - I\\| &> ${h('delta_hol','param','\\delta')} \\end{aligned}$$`,
-    statusClass: 'identity',
-    statusLabel: 'OPERATIONAL DEFINITION',
-    leanDecls: [],
-    leanNote: '0 Lean nodes — operational GoC diagnostic (honest negatives disclosed)',
-    firstBuiltIn: { label: 'Gauge & Holonomy Primer', href: '/curriculum/gauge-holonomy/' },
-    usedIn: ['Track 4 (02–03, GoC Honest Negatives)'],
-  },
-  {
-    term: 'Lean 4 Node, axiom_basis &amp; sorry: 0',
-    track: 'Lean 4',
-    intuition: 'A machine-verified mathematical theorem checked line-by-line by the Lean 4 kernel. axiom_basis lists every foundational assumption used; sorry: 0 guarantees zero steps were skipped or hand-waved.',
-    formal: `$$\\begin{aligned} ${h('lean_ver','struct','\\text{verified}')} &\\iff ${h('axioms_std','param','\\text{axiom\\_basis} \\subseteq \\text{ALLOWLIST}')} \\\\ &\\quad \\land\\; ${h('sorry_zero','op','\\text{sorry} = \\text{false}')} \\end{aligned}$$`,
-    statusClass: 'proven',
-    statusLabel: 'KERNEL VERIFIED (Lean 4)',
-    leanDecls: ['Foundation.Rung0.Spine.clr_eq_clrDrift'],
-    leanNote: '{{LEAN_PROVEN}} proven, {{LEAN_ASSUMED}} assumed, 0 sorry in project-89/Foundation',
-    firstBuiltIn: { label: 'Formal Proof & Lean 4 Primer', href: '/curriculum/sections/formal-proof-lean.html' },
-    usedIn: ['Track 6 ({{LEAN_NODES}}-Node Registry Explorer)', 'All Pillar Evidence Ledgers'],
-  },
-];
+function letterOf(term) {
+  const ch = String(term || '').trim().charAt(0).toUpperCase();
+  return /^[A-Z]$/.test(ch) ? ch : '#';
+}
 
 const listEl = document.getElementById('glossary-list');
 const searchEl = document.getElementById('glossary-search');
 const countEl = document.getElementById('glossary-count');
 const chipsEl = document.getElementById('glossary-filters');
+const azEl = document.getElementById('glossary-az');
+const expandAllBtn = document.getElementById('glossary-expand-all');
 
+let TERMS = [];
+let TRACKS = [];
 let activeTrack = 'all';
+let activeLetter = 'all';
 let query = '';
+let allOpen = false;
 
-function render() {
+function hydrateEquationDrawer(detailsEl) {
+  if (!detailsEl || detailsEl.dataset.wired === '1') return;
+  const blk = detailsEl.querySelector('.math-block');
+  if (!blk) return;
+  renderMath(blk);
+  wireEquation(blk, {});
+  detailsEl.dataset.wired = '1';
+}
+
+function buildTrackChips() {
+  if (!chipsEl) return;
+  chipsEl.innerHTML =
+    `<button type="button" class="filter-chip ${activeTrack === 'all' ? 'active' : ''}" data-track="all">All Domains (${TERMS.length})</button>` +
+    TRACKS.map((tr) => `<button type="button" class="filter-chip ${activeTrack === tr ? 'active' : ''}" data-track="${esc(tr)}">${esc(tr)}</button>`).join('');
+}
+
+function buildAzBar(termsPool) {
+  if (!azEl) return;
+  const present = new Set(termsPool.map((t) => letterOf(t.term)));
+  const letters = [...present].sort((a, b) => (a === '#' ? -1 : b === '#' ? 1 : a.localeCompare(b)));
+  azEl.innerHTML =
+    `<button type="button" class="${activeLetter === 'all' ? 'active' : ''}" data-letter="all">All</button>` +
+    letters.map((L) => `<button type="button" class="${activeLetter === L ? 'active' : ''}" data-letter="${esc(L)}">${esc(L)}</button>`).join('');
+}
+
+function render(targetHashKey = '') {
   const q = query.trim().toLowerCase();
-  const filtered = TERMS.filter((t) => {
+
+  const trackAndSearch = TERMS.filter((t) => {
     const trackOk = activeTrack === 'all' || t.track === activeTrack;
     if (!trackOk) return false;
     if (!q) return true;
-    const cleanFormal = t.formal.replace(/\\html(?:Data|Class)\{[^}]*\}/g, '');
-    const hay = [t.term, t.track, t.intuition, cleanFormal, t.firstBuiltIn.label, ...t.usedIn]
+    const cleanFormal = String(t.formal_tex || '').replace(/\\html(?:Data|Class)\{[^}]*\}/g, '');
+    const hay = [
+      t.key,
+      t.term,
+      t.track,
+      t.status_label,
+      t.intuition,
+      cleanFormal,
+      t.link_label,
+      t.lean_note,
+      ...(t.used_in || []),
+    ]
       .join(' ')
       .toLowerCase();
     return hay.includes(q);
   });
 
-  countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'term' : 'terms'}`;
+  buildAzBar(trackAndSearch);
+
+  const filtered = activeLetter === 'all'
+    ? trackAndSearch
+    : trackAndSearch.filter((t) => letterOf(t.term) === activeLetter);
+
+  if (countEl) countEl.textContent = `${filtered.length} / ${TERMS.length} terms`;
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="glossary-entry"><p class="no-indent" style="margin:0;color:var(--text-soft);">No glossary terms match your filter. Try clearing the search box or switching to All Domains.</p></div>`;
+    return;
+  }
+
+  const autoOpenForSearch = Boolean(q && filtered.length <= 8);
+
   listEl.innerHTML = filtered
     .map((t) => {
-      const leanLinks = (t.leanDecls || [])
-        .map((d) => `<a href="${resolve('/lean/02-explorer.html')}?node=${encodeURIComponent(d)}"><code>${d.split('.').slice(-2).join('.')}</code></a>`)
-        .join('\n');
-      const provLine = leanLinks || t.leanNote
-        ? `<div class="eq-provenance">${leanLinks ? `<span>Lean 4:</span> ${leanLinks}` : ''} ${t.leanNote ? `<span class="prov-note">${t.leanNote}</span>` : ''}</div>`
+      const slug = t.key || String(t.term).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const isHashTarget = Boolean(targetHashKey && slug.toLowerCase() === targetHashKey.toLowerCase());
+      const openDrawer = allOpen || autoOpenForSearch || isHashTarget;
+
+      const leanLinks = (t.lean_decls || [])
+        .map((d) => `<a href="${resolve('/lean/explorer.html')}?node=${encodeURIComponent(d)}"><code>${esc(d.split('.').slice(-2).join('.'))}</code></a>`)
+        .join(' ');
+      const provLine = leanLinks || t.lean_note
+        ? `<div class="eq-provenance">${leanLinks ? `<span>Lean 4:</span> ${leanLinks}` : ''} ${t.lean_note ? `<span class="prov-note">${esc(t.lean_note)}</span>` : ''}</div>`
         : '';
+
+      const formalDrawer = t.formal_tex
+        ? `
+        <details class="math-expander" data-glossary-eq="1" style="margin:6px 0 2px;" ${openDrawer ? 'open' : ''}>
+          <summary style="padding:5px 0 5px 22px;font-size:0.78rem;">Formal equation &amp; symbols</summary>
+          <div class="math-block" style="margin:6px 0 2px;">
+            $$${esc(t.formal_tex)}$$
+            ${provLine}
+          </div>
+        </details>`
+        : (provLine ? `<div style="margin-top:4px;">${provLine}</div>` : '');
+
+      const originLink = t.link
+        ? `<a href="${resolve(t.link)}">${esc(t.link_label || t.link)} &rarr;</a>`
+        : '';
+
       return `
-      <article class="glossary-entry">
-        <div class="glossary-entry-head">
-          <div class="glossary-entry-title">${t.term}</div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <span class="status-pill ${t.statusClass || 'identity'}">${t.statusLabel || 'DEFINITION'}</span>
-            <span class="card-meta">${t.track}</span>
+      <article class="glossary-entry" id="${esc(slug)}" data-key="${esc(slug)}" style="padding:10px 13px;">
+        <div>
+          <div class="glossary-entry-head" style="margin-bottom:4px;">
+            <h2 class="glossary-entry-title" style="margin:0;border:none;padding:0;font-size:1rem;">${esc(t.term)}</h2>
+            <span class="status-pill ${esc(t.status_class || 'identity')}">${esc(t.status_label || 'DEFINITION')}</span>
           </div>
+          <p class="no-indent glossary-intuition" style="margin:2px 0 0;font-size:0.83rem;line-height:1.42;color:var(--text-soft);">${esc(t.intuition)}</p>
+          ${formalDrawer}
         </div>
-        <p class="no-indent">${t.intuition}</p>
-        <div class="math-block">
-          <div class="eq-status-row" style="margin-bottom:6px;">
-            <span class="status-pill ${t.statusClass || 'identity'}">${t.statusLabel || 'DEFINITION'}</span>
-          </div>
-          ${t.formal}
-          ${provLine}
+        <div class="glossary-meta" style="margin-top:6px;padding-top:6px;gap:4px 10px;">
+          <span>${esc(t.track)}</span>
+          ${originLink}
         </div>
-        <div class="glossary-meta">
-          <span>First built in &rarr; <a href="${resolve(t.firstBuiltIn.href)}">${t.firstBuiltIn.label}</a></span>
-          <span>Used in &rarr; ${t.usedIn.join(' &middot; ')}</span>
-        </div>
-      </article>
-    `;
+      </article>`;
     })
     .join('');
 
-  renderMath(listEl);
-  listEl.querySelectorAll('.math-block').forEach((blk) => wireEquation(blk, {}));
+  // Render inline KaTeX in intuition paragraphs immediately
+  listEl.querySelectorAll('.glossary-intuition').forEach((p) => renderMath(p));
+
+  // Hydrate any initially open drawers (hash target, narrow search, or Expand All)
+  listEl.querySelectorAll('details[data-glossary-eq][open]').forEach((d) => hydrateEquationDrawer(d));
+
+  // Lazy-render KaTeX + wireEquation when a user opens any collapsed drawer
+  listEl.querySelectorAll('details[data-glossary-eq]').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) hydrateEquationDrawer(d);
+    });
+  });
+
+  if (targetHashKey) {
+    const targetEl = document.getElementById(targetHashKey) || listEl.querySelector(`[data-key="${CSS.escape(targetHashKey)}"]`);
+    if (targetEl) {
+      const det = targetEl.querySelector('details[data-glossary-eq]');
+      if (det) {
+        det.open = true;
+        hydrateEquationDrawer(det);
+      }
+      targetEl.style.borderColor = 'var(--accent)';
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+
+function focusHashTerm() {
+  const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
+  if (!raw) return;
+  const match = TERMS.find((t) => (t.key || '').toLowerCase() === raw.toLowerCase());
+  if (match) {
+    activeTrack = 'all';
+    activeLetter = 'all';
+    query = '';
+    if (searchEl) searchEl.value = '';
+    buildTrackChips();
+    render(match.key);
+  }
+}
+
+try {
+  const res = await fetch(`${ROOT}/data/glossary.json`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  TERMS = Array.isArray(data) ? data : (data.terms || []);
+  TRACKS = Array.isArray(data.tracks) && data.tracks.length
+    ? data.tracks
+    : [...new Set(TERMS.map((t) => t.track).filter(Boolean))];
+  buildTrackChips();
+  const initialHash = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
+  render(initialHash);
+} catch (err) {
+  if (countEl) countEl.textContent = 'Error loading glossary';
+  listEl.innerHTML = `<div class="glossary-entry">Could not load <code>data/glossary.json</code> (${esc(err.message)}).</div>`;
 }
 
 searchEl?.addEventListener('input', (e) => {
   query = e.target.value;
+  activeLetter = 'all';
   render();
 });
 
 chipsEl?.addEventListener('click', (e) => {
   const btn = e.target.closest('.filter-chip');
   if (!btn) return;
-  chipsEl.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
   activeTrack = btn.dataset.track || 'all';
+  activeLetter = 'all';
+  buildTrackChips();
   render();
 });
 
-render();
+azEl?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-letter]');
+  if (!btn) return;
+  const L = btn.dataset.letter || 'all';
+  activeLetter = activeLetter === L && L !== 'all' ? 'all' : L;
+  render();
+});
+
+expandAllBtn?.addEventListener('click', () => {
+  allOpen = !allOpen;
+  expandAllBtn.textContent = allOpen ? 'Collapse Equations' : 'Expand Equations';
+  listEl.querySelectorAll('details[data-glossary-eq]').forEach((d) => {
+    d.open = allOpen;
+    if (allOpen) hydrateEquationDrawer(d);
+  });
+});
+
+window.addEventListener('hashchange', focusHashTerm);
 </script>

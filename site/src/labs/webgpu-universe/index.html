@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Diamond Crystal Universe — Real-Time WebGPU Coherence Lattice</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<style>
+  :root {
+    --bg: #04070f;
+    --panel: rgba(9, 14, 28, 0.72);
+    --panel-border: rgba(120, 175, 255, 0.16);
+    --panel-hover: rgba(120, 175, 255, 0.28);
+    --text: #e6eefc;
+    --muted: #8ea1c2;
+    --cyan: #18e8ff;
+    --rose: #ff3b8d;
+    --indigo: #7c6bff;
+    --amber: #f7a623;
+    --gold: #ffe999;
+    --emerald: #1ee3a4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #gpu-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  #gpu-canvas:active { cursor: grabbing; }
+
+  .glass {
+    background: var(--panel);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Top-Left Back Link + Brand Badge */
+  .portal-back-link {
+    position: fixed;
+    top: 14px;
+    left: 16px;
+    z-index: 120;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(9, 14, 28, 0.84);
+    border: 1px solid rgba(120, 175, 255, 0.24);
+    color: #dce8ff;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 550;
+    letter-spacing: 0.01em;
+    opacity: 0.84;
+    transition: opacity 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .portal-back-link:hover,
+  .portal-back-link:focus-visible {
+    opacity: 1;
+    background: rgba(14, 22, 42, 0.96);
+    border-color: rgba(100, 184, 190, 0.65);
+    color: #ffffff;
+    outline: none;
+  }
+
+  .brand-pill {
+    position: fixed;
+    top: 50px;
+    left: 16px;
+    padding: 10px 15px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .brand-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(95deg, #d6f6ff 0%, #5ee7ff 45%, #a58cff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Top-Center Floating Preset & Action Bar */
+  .top-bar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 20;
+    max-width: calc(100vw - 380px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-bar::-webkit-scrollbar { display: none; }
+
+  .divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(140, 180, 255, 0.18);
+    margin: 0 3px;
+    flex-shrink: 0;
+  }
+
+  button.pill {
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.04);
+    color: #c8d8f5;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+    font-family: inherit;
+  }
+  button.pill:hover {
+    background: rgba(110, 175, 255, 0.14);
+    color: #fff;
+    border-color: rgba(120, 185, 255, 0.25);
+  }
+  button.pill.active {
+    background: linear-gradient(135deg, rgba(24, 232, 255, 0.22), rgba(124, 107, 255, 0.24));
+    border-color: rgba(65, 224, 255, 0.55);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(24, 232, 255, 0.22);
+  }
+  button.pill.action-snow {
+    background: rgba(24, 232, 255, 0.12);
+    border-color: rgba(24, 232, 255, 0.34);
+    color: #baf7ff;
+  }
+  button.pill.action-snow:hover {
+    background: rgba(24, 232, 255, 0.24);
+    color: #fff;
+  }
+  button.pill.action-photon {
+    background: rgba(247, 166, 35, 0.14);
+    border-color: rgba(255, 200, 75, 0.42);
+    color: #ffeaad;
+  }
+  button.pill.action-photon:hover,
+  button.pill.action-photon.flash {
+    background: rgba(255, 210, 80, 0.38);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(255, 200, 65, 0.5);
+  }
+  button.pill:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Bottom-Left Live Physics Telemetry HUD */
+  .hud-panel {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    width: 318px;
+    padding: 13px 15px;
+    border-radius: 16px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hud-preset-name {
+    font-size: 12px;
+    font-weight: 650;
+    color: #dbe8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .phase-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .phase-badge.quench {
+    background: rgba(247, 166, 35, 0.2);
+    color: #ffd176;
+    border: 1px solid rgba(247, 166, 35, 0.45);
+  }
+  .phase-badge.cooling {
+    background: rgba(124, 107, 255, 0.2);
+    color: #c5bcff;
+    border: 1px solid rgba(124, 107, 255, 0.45);
+  }
+  .phase-badge.live {
+    background: rgba(30, 227, 164, 0.16);
+    color: #79ffcf;
+    border: 1px solid rgba(30, 227, 164, 0.45);
+  }
+  .phase-badge.paused {
+    background: rgba(255, 255, 255, 0.1);
+    color: #b7c4dc;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .hud-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+  .stat-val {
+    font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+    font-size: 15px;
+    font-weight: 650;
+    color: #f3f7ff;
+    letter-spacing: -0.02em;
+  }
+  .stat-sub {
+    font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: #7a92b8;
+  }
+  .c-cyan { color: var(--cyan); }
+  .c-rose { color: var(--rose); }
+  .c-indigo { color: #a79cff; }
+  .c-amber { color: var(--amber); }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 11px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(140, 180, 255, 0.12);
+    font-size: 10.5px;
+    color: #9cb0d1;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Right Collapsible Control Dock */
+  #btn-toggle-dock {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 25;
+  }
+
+  .control-dock {
+    position: fixed;
+    top: 56px;
+    right: 16px;
+    bottom: 16px;
+    width: 288px;
+    border-radius: 16px;
+    padding: 14px;
+    z-index: 20;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(140, 180, 255, 0.25) transparent;
+  }
+  .control-dock.collapsed {
+    transform: translateX(320px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sec-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #7ea6e0;
+    margin-bottom: 7px;
+  }
+
+  .scale-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .scale-btn {
+    border: 1px solid rgba(130, 175, 255, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+    color: #b7cae8;
+    border-radius: 8px;
+    padding: 6px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .scale-btn span {
+    font-size: 9px;
+    font-weight: 450;
+    color: #7790b8;
+  }
+  .scale-btn:hover:not(:disabled) {
+    background: rgba(110, 175, 255, 0.14);
+    color: #fff;
+  }
+  .scale-btn.active {
+    background: linear-gradient(135deg, rgba(24, 232, 255, 0.22), rgba(124, 107, 255, 0.24));
+    border-color: rgba(65, 224, 255, 0.6);
+    color: #fff;
+  }
+  .scale-btn.active span { color: #a7f4ff; }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #c5d6f2;
+  }
+  .slider-head .val {
+    font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+    color: #8ceeff;
+    font-size: 11px;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(145, 185, 255, 0.22);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #3eeeff;
+    box-shadow: 0 0 10px rgba(24, 232, 255, 0.7);
+    border: 2px solid #081326;
+    cursor: pointer;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #c5d6f2;
+    margin-top: 2px;
+    margin-bottom: 6px;
+  }
+  .check-row input[type="checkbox"] {
+    accent-color: var(--cyan);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .chip {
+    border: 1px solid rgba(140, 180, 255, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    color: #93a9cc;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: rgba(34, 196, 255, 0.18);
+    border-color: rgba(65, 224, 255, 0.5);
+    color: #ecfcff;
+  }
+
+  .hint-bar {
+    font-size: 10.5px;
+    color: #7990b5;
+    line-height: 1.45;
+    padding-top: 8px;
+    border-top: 1px solid rgba(140, 180, 255, 0.12);
+  }
+  .kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    color: #d6e6ff;
+  }
+
+  /* Error Overlay */
+  .error-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 15, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+  }
+  .error-overlay.hidden { display: none; }
+  .error-card {
+    max-width: 520px;
+    padding: 26px 28px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 80, 120, 0.4);
+    background: rgba(18, 12, 24, 0.95);
+  }
+  .error-card h2 { font-size: 18px; color: #ff7ba5; margin-bottom: 10px; }
+  .error-card pre {
+    font-size: 12px;
+    color: #dce6ff;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    font-family: "SF Mono", ui-monospace, monospace;
+  }
+
+  @media (max-width: 960px) {
+    .brand-pill { display: none; }
+    .top-bar { max-width: calc(100vw - 120px); left: 12px; top: 52px; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="gpu-canvas"></canvas>
+
+<!-- Subtle Back-to-Portal Link -->
+<a class="portal-back-link" href="../../learn/04-native-in-the-universe.html" aria-label="Return to Coherence Lattice Lesson 04">&larr; Coherence Lattice</a>
+
+<!-- Top-Left Brand -->
+<div class="brand-pill glass">
+  <div class="brand-title">Diamond Crystal Universe</div>
+  <div class="brand-sub">Exact 3D SU(2) Skyrmions · Sakharov Gravity · WebGPU</div>
+</div>
+
+<!-- Top-Center Preset & Quick Action Bar -->
+<div class="top-bar glass">
+  <button class="pill active" data-preset="0" title="Pure Kibble-Zurek Big Bang from random SU(2) waves (Hotkey 1)">Cosmic Snow</button>
+  <button class="pill" data-preset="1" title="4 nucleons fusing into a cubic B=4 Helium-4 alpha particle (Hotkey 2)">He-4 Cube</button>
+  <button class="pill" data-preset="2" title="Two nucleons orbiting under live gravity & radiating waves (Hotkey 3)">Binary Merger</button>
+  <button class="pill" data-preset="3" title="Head-on Skyrmion / Anti-Skyrmion annihilation fireball (Hotkey 4)">Annihilation</button>
+  <button class="pill" data-preset="4" title="Multi-nucleon clustering & spontaneous nuclear fusion (Hotkey 5)">Nuclear Soup</button>
+  <div class="divider"></div>
+  <button class="pill action-snow" id="btn-snow" title="Generate a fresh random Big Bang seed (Hotkey S)">❄ Drop Snow</button>
+  <button class="pill action-photon" id="btn-photon" title="Launch a curved-metric acoustic photon pulse (Hotkey P)">⚡ Fire Photon</button>
+  <button class="pill" id="btn-pause" title="Pause / Resume simulation (Space)">⏸ Pause</button>
+</div>
+
+<!-- Right Dock Toggle -->
+<button class="pill glass" id="btn-toggle-dock">Hide ▸</button>
+
+<!-- Bottom-Left Telemetry HUD -->
+<div class="hud-panel glass">
+  <div class="hud-header">
+    <div class="hud-preset-name" id="hud-preset">Cosmic Snow (Big Bang)</div>
+    <div class="phase-badge quench" id="phase-badge">KIBBLE–ZUREK QUENCH</div>
+  </div>
+
+  <div class="hud-grid">
+    <div class="stat">
+      <div class="stat-label">Live Oscillators</div>
+      <div class="stat-val" id="hud-osc">262,144</div>
+      <div class="stat-sub" id="hud-hex">524,288 hexes · 32³ cells</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">GPU Throughput</div>
+      <div class="stat-val" id="hud-fps">60 FPS</div>
+      <div class="stat-sub" id="hud-rate">— osc·steps/s</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Matter / Antimatter</div>
+      <div class="stat-val">
+        <span class="c-cyan" id="hud-qpos">+0.00</span>
+        <span style="color:#5c6f91"> / </span>
+        <span class="c-rose" id="hud-qneg">-0.00</span>
+      </div>
+      <div class="stat-sub">Net Baryon Q = <span id="hud-qnet">+0.00</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Sakharov Well |Φ|</div>
+      <div class="stat-val c-indigo" id="hud-well">0.0000</div>
+      <div class="stat-sub">Wave E = <span class="c-amber" id="hud-wave">0</span></div>
+    </div>
+  </div>
+
+  <div class="stat-sub" id="hud-time">t = 0.00 (0 steps)</div>
+
+  <div class="legend-row">
+    <span class="legend-item"><span class="dot" style="background:var(--cyan);box-shadow:0 0 6px var(--cyan)"></span>Matter (B+)</span>
+    <span class="legend-item"><span class="dot" style="background:var(--rose);box-shadow:0 0 6px var(--rose)"></span>Antimatter (B−)</span>
+    <span class="legend-item"><span class="dot" style="background:var(--indigo);box-shadow:0 0 6px var(--indigo)"></span>Gravity (−Φ)</span>
+    <span class="legend-item"><span class="dot" style="background:var(--amber);box-shadow:0 0 6px var(--amber)"></span>Pion Waves</span>
+    <span class="legend-item"><span class="dot" style="background:var(--gold);box-shadow:0 0 6px var(--gold)"></span>Photon</span>
+  </div>
+</div>
+
+<!-- Right Collapsible Control Dock -->
+<div class="control-dock glass" id="control-dock">
+  <div>
+    <div class="sec-title">Crystal Scale (8·M³ Oscillators)</div>
+    <div class="scale-grid">
+      <button class="scale-btn" data-scale="24">110k<span>24³</span></button>
+      <button class="scale-btn active" data-scale="32">262k<span>32³</span></button>
+      <button class="scale-btn" data-scale="48">885k<span>48³</span></button>
+      <button class="scale-btn" data-scale="56">1.4M<span>56³</span></button>
+      <button class="scale-btn" data-scale="64">2.1M<span>64³</span></button>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-title">Diamond Lattice Physics</div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Substeps / Frame</span><span class="val" id="val-substeps">6</span></div>
+      <input type="range" id="slider-substeps" min="1" max="12" step="1" value="6" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Quench Damping γ</span><span class="val" id="val-gamma">1.45</span></div>
+      <input type="range" id="slider-gamma" min="0" max="2.5" step="0.02" value="1.45" />
+    </div>
+
+    <label class="check-row">
+      <span>Auto-Quench (→ γ = 0 Conservative)</span>
+      <input type="checkbox" id="chk-autoquench" checked />
+    </label>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Sakharov Gravity G</span><span class="val" id="val-grav">1.25×</span></div>
+      <input type="range" id="slider-grav" min="0" max="3.0" step="0.05" value="1.25" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Chair-Hex Skyrme k_hex</span><span class="val" id="val-khex">14.0</span></div>
+      <input type="range" id="slider-khex" min="6.0" max="22.0" step="0.5" value="14.0" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Pion Mass m_π²</span><span class="val" id="val-mpi">0.45</span></div>
+      <input type="range" id="slider-mpi" min="0.05" max="1.20" step="0.05" value="0.45" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Symplectic Step dt</span><span class="val" id="val-dt">0.012</span></div>
+      <input type="range" id="slider-dt" min="0.005" max="0.016" step="0.001" value="0.012" />
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-title">Volumetric Raymarcher</div>
+    <div class="chip-wrap">
+      <button class="chip active" id="layer-matter">Nucleons</button>
+      <button class="chip active" id="layer-grav">Gravity</button>
+      <button class="chip active" id="layer-wave">Waves</button>
+      <button class="chip active" id="layer-photon">Photons</button>
+      <button class="chip active" id="layer-box">Cube</button>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Exposure</span><span class="val" id="val-exposure">1.22</span></div>
+      <input type="range" id="slider-exposure" min="0.5" max="2.5" step="0.02" value="1.22" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>3D Core Specular Gloss</span><span class="val" id="val-gloss">0.85</span></div>
+      <input type="range" id="slider-gloss" min="0.0" max="1.0" step="0.02" value="0.85" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Z-Slice Tomograph</span><span class="val" id="val-slice">100%</span></div>
+      <input type="range" id="slider-slice" min="0.12" max="1.0" step="0.01" value="1.0" />
+    </div>
+
+    <label class="check-row">
+      <span>Cinematic Auto-Orbit</span>
+      <input type="checkbox" id="chk-orbit" checked />
+    </label>
+
+    <button class="pill" id="btn-reset-cam" style="width:100%;margin-top:4px;">Reset Camera View</button>
+  </div>
+
+  <div class="hint-bar">
+    Drag to orbit · Scroll to zoom · Shift+Drag pan<br/>
+    <span class="kbd">Space</span> Pause · <span class="kbd">S</span> Drop Snow · <span class="kbd">P</span> Fire Photon · <span class="kbd">1–5</span> Presets
+  </div>
+</div>
+
+<!-- Error Fallback -->
+<div class="error-overlay hidden" id="error-overlay">
+  <div class="error-card">
+    <h2 id="error-title">WebGPU Error</h2>
+    <pre id="error-detail"></pre>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "order": 4.5,
+  "slug": "geometric-extraction-gauge-capital",
+  "number": "Paper 05",
+  "version": "v1.0.0",
+  "date": "2026-12",
+  "track": "Manifold & Zero-NN",
+  "repo": "project-89/platonic-manifolds",
+  "repo_path": "platonic-manifolds/papers/05_geometric_extraction_gauge_capital/",
+  "github_url": "https://github.com/project-89/platonic-manifolds/tree/main/papers/05_geometric_extraction_gauge_capital",
+  "status_class": "proven",
+  "status_label": "PROVEN (Lean 4) · COLD NEON XHIGH R2/R3 PASS",
+  "title": "Black-Box Geometric Extraction & Gauge Coherence Capital",
+  "subtitle": "Cross-company holonomy tomography, black-box O(d) manifold extraction, unified Space ⊕ Gauge metriplectic ascent, 90%-filler operator discovery, zero-extra-draw equivariance precision, and rival-operator cancellation",
+  "plain_hook": "Extracting clean, non-commuting reasoning operators strictly from raw text outputs—and discovering that independent models’ mistakes cancel out.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "Without ever opening a model’s weights, hidden layers, or internal numbers, can pure geometry read raw text traces alone to extract reliable reasoning operators—and detect when a model is confidently wrong?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Unifying spatial and gauge Coherence Capital into one coupled law crystallizes chiral 4D rotation structures, separates 90% background filler text from true action operators with zero drift, and uses closed-loop holonomy to spot confident errors at zero extra query cost—even outperforming a 4-billion-parameter donor from its own raw text."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "Every honest null in single-donor extraction maps straight onto a proven phase cliff when one model’s systematic error passes 50%. Pooling traces across independently built models from Alibaba, Microsoft, and Google unexpectedly caused their company-specific errors to cancel out, opening the door to Paper 06."
+    }
+  ],
+  "visual_caption": "Three differently oriented donor frames rotating into constructive alignment around one invariant core, letting independent errors cancel out while shared geometry strengthens.",
+  "pdf_url": "",
+  "tldr": "Extracts non-Abelian orthogonal transport operators strictly from opaque black-box UTF-8 text traces using zero neural networks, zero backpropagation, and zero white-box access (CONV-018–020, 28/37 Holm PASS; companion EXP-NEXT-15 / CONV-021, 9/12 Holm-3 PASS). Unifies spatial and gauge Coherence Capital into one coupled metriplectic law (2.280 → 4.503, 20/20 spontaneous chiral su(2)_L/R crystals, Jacobi–Noether conservation to 4.14e-08), achieves F1 = 1.0000 and 100.0% recovery across 400 unseen 90%-filler streams with 0.0 base drift, breaks the confident-misconception wall with zero extra draws (+56.7 pp OOF error enrichment), and maps every honest null onto Wave 17-B's η = 1/2 polar-Procrustes cliff while uncovering 76.6% / 57.3% cross-company rival-operator cancellation across Alibaba, Microsoft, and Google donors.",
+  "metrics": [
+    {
+      "label": "Unified Space ⊕ Gauge Ascent",
+      "value": "2.280 → 4.503",
+      "note": "20/20 chiral su(2)_L/R crystals; Jacobi–Noether 4.14e-08"
+    },
+    {
+      "label": "90%-Filler Operator Discovery",
+      "value": "100.0% · 0.0 Drift",
+      "note": "F1 = 1.0000 across 400 unseen 512–2,048-step streams"
+    },
+    {
+      "label": "Black-Box Zero-Verifier Transfer",
+      "value": "59.5% vs. 42.5%",
+      "note": "Pure O(32) beats 4B donor; unsup. Z_CC 43.9% vs. Abelian 13.3%"
+    },
+    {
+      "label": "Cross-Company Pooling (EXP-NEXT-15)",
+      "value": "73.33% (H3c Refut.)",
+      "note": "76.6% D1 / 57.3% D3 error decorrelation; 0.17 s CPU audit"
+    }
+  ],
+  "core_equation_id": "eq-paper-extraction-gauge",
+  "core_equation_badge": "PROVEN (Lean 4) · Modules 25–26 & Waves 16-C / 17-B",
+  "core_equation_badge_class": "proven",
+  "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Cp_scale}{\\htmlClass{eq-symbol struct}{\\widehat{C}_p(\\lambda; z, \\Omega)}} &= \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{\\widehat{I}_{\\mathrm{uni}}(\\lambda)}} \\cdot \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}\\!\\left(\\rho_{\\mathrm{total}}(\\lambda)\\right)}}^{\\htmlData{symbol=p_exp}{\\htmlClass{eq-symbol param}{p}}}, \\qquad \\frac{d}{dt}\\widehat{C}_p \\ge 0, \\\\\n\\htmlData{symbol=base_fiber}{\\htmlClass{eq-symbol struct}{I_{\\mathrm{base}} \\oplus Q_{\\mathrm{fiber}}}} &: \\; \\htmlData{symbol=Rw_gauge}{\\htmlClass{eq-symbol op}{R_{\\mathrm{bg}}}} = I, \\qquad \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\delta_{\\mathrm{loop}}(\\gamma)}} = \\|R_\\gamma z_0 - z_0\\|_2\n\\end{aligned}",
+  "key_findings": [
+    "Unified Space ⊕ Gauge Metriplectic Ascent (Lean Modules 25–26, CONV-020 F1 3/3 Holm): one coupled ODE lifts unified capital 2.280 → 4.503 with zero single-sector free-riding (20/0/0), obeys Jacobi–Noether conservation to 4.14e-08 at η = 0, and spontaneously breaks parity across 20/20 random so(4)^3 triples into pure chiral su(2)_L/R crystals (14L/6R, min|χ| = 0.999985, 15×15 Riemannian Hessian verified to 5.28e-11).",
+    "Zero-Backprop 90%-Filler Operator Discovery (CONV-020 F2 3/3 & EXP-NEXT-15 F1 3/3): nullspace-clean canonical polar Procrustes paired with block-diagonal I_base ⊕ Q_fiber achieves min F1 = 1.0000 and 100.0% recovery across 400 unseen 512–2,048-step streams with 0.0e+00 base drift—crushing Ungated (19.5%–26.0%), Abelian (27.0%–31.0%), and Order-Shuffled (39.0%–43.5%) controls 20/0/0.",
+    "Black-Box Extraction & Zero-Extra-Draw Algebraic Equivariance (CONV-018–020): strictly from raw UTF-8 traces with zero neural weights, pure O(32) extraction reaches 59.5% (100.0% D2) beating its own frozen Qwen3-4B donor (42.5%); 100% unsupervised transition-graph fibers (Z_CC O(24)) hit 40.6%–43.9% vs. Abelian 12.2%–13.3%; and single-pass algebraic equivariance isolates errors by +56.7 pp (72.0% vs. 15.3%) to cure the H6b homoscedastic noise trap at equal 135 calls (45.56% overall, 93.33% on s*).",
+    "Cross-Company Holonomy Tomography & Honest Rival-Operator Cancellation Discovery (EXP-NEXT-15, 9/12 Holm-3 PASS): across Alibaba Qwen3-4B, Microsoft Phi-4-mini, and Google Gemma-3-4B, single-pass closed-loop holonomy selects blind OOF winners (75.19% vs. 51.60% worst, 20/0/0 OOF error enrichment across all 3 companies) and equal-270-call routed Fisher matches the 810-call 59.81 KB Winner Mosaic (62.78%) in 1/3 calls.",
+    "Honest nulls & formal boundaries disclosed: all 9/37 CONV-018–020 nulls (including CONV-018 H6b -5.7 pp homoscedastic trap and CONV-019 confident-misconception nulls) map onto Wave 17-B's sharp η = 1/2 polar-Procrustes phase cliff; in EXP-NEXT-15, H3c's honest refutation (sharp fused p=4 66.11% vs. unweighted multi-donor pool 73.33%) alongside H3a and H4c nulls exposed 76.6% (D1) and 57.3% (D3) cross-company error decorrelation, motivating Paper 06's soft coherence gate."
+  ],
+  "lean_decls": [
+    "Foundation.Rung0.UnifiedGaugeMetriplecticAscent.unified_space_gauge_metriplectic_ascent_and_capital_legality",
+    "Foundation.Rung0.UnifiedGaugeMetriplecticAscent.gaugeSector_metriplectic_ascent_and_selfDual_su2_crystal",
+    "Foundation.Rung0.GaugeCoherenceCapitalAndMetriplecticDynamics.filler_transparency_and_subspace_factored_gauge_fold",
+    "Foundation.Rung0.HeteroscedasticFisherAndUnsupervisedFiber.noisy_transition_moment_procrustes_denoising_law",
+    "Foundation.Rung0.TraceManifoldTransferAndAnchorGeometry.blackbox_trace_manifold_transfer_predictions",
+    "Foundation.Rung0.ChiralGaugeCrystalStabilityAndHolonomyPrecision.holonomy_defect_gauge_invariance_and_zero_verifier_misconception_detection"
+  ],
+  "interactive_exhibit": {
+    "label": "Explore Lesson 03 · Frames, Procrustes & Non-Commuting Order →",
+    "href": "/learn/03-transformers-and-meaning.html"
+  },
+  "reproduce_cmd": "cd coherence-lattice/platonic-manifolds\npip install -e .\ncd papers/05_geometric_extraction_gauge_capital && PYTHONPATH=../.. python reproduce.py",
+  "bibtex": "@misc{sharpe2026geometric_extraction_gauge_capital,\n  author = {Sharpe, Michael},\n  title  = {Black-Box Geometric Extraction, Unified Space Plus Gauge Coherence Capital, and Zero-Extra-Draw Algebraic Self-Verification},\n  year   = {2026},\n  version = {1.0.0},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {https://github.com/project-89/platonic-manifolds (papers/05\\_geometric\\_extraction\\_gauge\\_capital)}\n}"
+}

@@ -152,7 +152,7 @@ function initNarrative() {
     },
     {
       title: 'Step 2 of 5 · Clamp a cross pattern (plus) onto the 8×8 lattice',
-      caption: 'An external signal holds the 64 oscillators in the cross configuration: orange = phase 0, blue = phase π.',
+      caption: 'An external signal holds the 64 oscillators in the cross configuration: amber = phase 0, teal = phase π.',
       init: () => {
         for (let i = 0; i < N; i++) th[i] = P_CROSS[i];
         imprintPatterns([]);
@@ -231,7 +231,7 @@ function initNarrative() {
       const x = i % L, y = Math.floor(i / L);
       const px = gx + x * cs, py = gy + y * cs;
       const cos0 = Math.cos(th[i]);
-      ctx.fillStyle = cos0 > 0.25 ? P.accent : (cos0 < -0.25 ? P.blue : P.axis);
+      ctx.fillStyle = cos0 > 0.25 ? P.seriesA : (cos0 < -0.25 ? P.seriesB : P.axis);
       ctx.beginPath(); ctx.arc(px + cs / 2, py + cs / 2, 10, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1.6;
@@ -341,7 +341,7 @@ function initPlay() {
       const x = i % L, y = Math.floor(i / L);
       const px = gx + x * cs, py = gy + y * cs;
       const cv = Math.cos(th[i]);
-      ctx.fillStyle = cv > 0.2 ? P.accent : (cv < -0.2 ? P.blue : P.axis);
+      ctx.fillStyle = cv > 0.2 ? P.seriesA : (cv < -0.2 ? P.seriesB : P.axis);
       ctx.fillRect(px, py, cs - 2, cs - 2);
     }
 
@@ -371,7 +371,7 @@ function initPlay() {
     });
 
     const metrics = coherenceMetrics(th, L);
-    hist.push(metrics);
+    hist.push(metrics.C);
     if (hist.length > 90) hist.shift();
     drawMetricsStrip(ctx, 290, 170, 260, 102, metrics, hist);
 

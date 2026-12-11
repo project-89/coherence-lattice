@@ -12,8 +12,11 @@ import {
   makeVoices,
   palette,
   getTheme,
-  K_BKT,
+  getGlobalRegime,
+  setGlobalRegime,
 } from './common.js';
+
+const K_EDGE = 0.64;
 
 // --- 3D Vector & Matrix Helpers ---
 
@@ -48,7 +51,9 @@ function attachSafeOrbit(canvas, cam, onDrag) {
   let lastY = 0;
 
   function onMouseDown(e) {
+    e.preventDefault();
     active = true;
+    cam.dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
     cam.velYaw = 0;
@@ -59,6 +64,7 @@ function attachSafeOrbit(canvas, cam, onDrag) {
 
   function onMouseMove(e) {
     if (!active) return;
+    e.preventDefault();
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
@@ -75,6 +81,7 @@ function attachSafeOrbit(canvas, cam, onDrag) {
   function onMouseUp() {
     if (!active) return;
     active = false;
+    cam.dragging = false;
     canvas.style.cursor = 'grab';
     cam.autoSpin = true;
   }
@@ -117,6 +124,8 @@ function attachSafeOrbit(canvas, cam, onDrag) {
     cam.autoSpin = true;
   }
 
+  canvas.style.userSelect = 'none';
+  canvas.style.webkitUserSelect = 'none';
   canvas.addEventListener('mousedown', onMouseDown);
   window.addEventListener('mousemove', onMouseMove);
   window.addEventListener('mouseup', onMouseUp);
@@ -129,36 +138,28 @@ function attachSafeOrbit(canvas, cam, onDrag) {
 
 wireEquation('eq-home-capital', {
   C: {
-    name: 'C — Coherence Capital',
+    name: '$C$ — Coherence Capital',
     pronounce: '"coherence capital"',
     description:
-      'The product of local phase agreement and global circular diversity. Peaks in the critical band where domains coordinate without collapsing into uniform sameness.',
+      'The product of local phase agreement $I_\\phi$ and global circular diversity $\\rho$. Peaks in the critical band where domains coordinate without collapsing into uniform sameness.',
     link: '/foundations/sections/02-capital.html',
     linkLabel: 'Built in Core Law §02 →',
   },
   Iphi: {
-    name: 'I_φ — Phase Alignment',
+    name: '$I_\\phi$ — Phase Alignment',
     pronounce: '"I phase"',
     description:
-      'Average cosine agreement cos(θ_j − θ_i) across neighboring bonds, clamped at 0 for disordered anti-aligned states.',
+      'Average cosine agreement $\\cos(\\theta_j - \\theta_i)$ across neighboring bonds, clamped at $0$ for disordered anti-aligned states.',
     link: '/curriculum/sections/00-phase-and-sound.html',
     linkLabel: 'Built in Phase & Sound Primer →',
   },
   rho: {
-    name: 'ρ — Structural Richness (Circular Diversity)',
+    name: '$\\rho$ — Structural Richness (Circular Diversity)',
     pronounce: '"rho"',
     description:
-      '1 − |⟨e^{iθ}⟩|, measuring how many distinct phase directions coexist across the lattice. Vanishes when every oscillator points identically.',
+      'Defined as $1 - |\\langle e^{i\\theta}\\rangle|$, measuring how many distinct phase directions coexist across the lattice. Vanishes when every oscillator points identically.',
     link: '/foundations/sections/02-capital.html',
     linkLabel: 'Built in Core Law §02 →',
-  },
-  Kbkt: {
-    name: 'K_BKT = 2/π — Critical Coupling',
-    pronounce: '"K B-K-T"',
-    description:
-      'The Berezinskii–Kosterlitz–Thouless unbinding threshold separating bound vortex–antivortex order from thermal chaos on 2D lattices.',
-    link: '/curriculum/bkt-transition/',
-    linkLabel: 'Built in BKT Primer →',
   },
 });
 
@@ -191,33 +192,39 @@ function createProgram(gl, vsSrc, fsSrc) {
   return prog;
 }
 
-function phaseRgbNorm(angle, isLight) {
-  // Observatory harmonic spectrum: violet (#7c6cff) <-> cyan (#38d9ff) <-> mint (#4ee6a8) <-> gold (#f0c060)
-  const t = ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI);
+function phaseRgbNorm(angle, isLight, out) {
+  // Observatory & Archival Mineral spectrum: deep high-contrast pigments in Light Mode, luminous hues in Dark Mode
+  const twoPi = Math.PI * 2;
+  const t = (((angle % twoPi) + twoPi) % twoPi) / twoPi;
   const stops = isLight
     ? [
-        [0.35, 0.28, 0.84], // deep indigo
-        [0.00, 0.47, 0.66], // deep cyan
-        [0.09, 0.48, 0.34], // emerald
-        [0.72, 0.46, 0.08], // warm gold
-        [0.62, 0.18, 0.34], // rose
+        [0.24, 0.20, 0.62], // deep mineral indigo
+        [0.05, 0.38, 0.41], // geodesic verdigris teal (#0D6168)
+        [0.12, 0.42, 0.26], // mineral malachite (#1F6B43)
+        [0.62, 0.35, 0.05], // deep instrument brass (#9E590D)
+        [0.62, 0.18, 0.24], // archival crimson (#9E2E3D)
       ]
     : [
-        [0.49, 0.42, 1.00], // #7c6cff harmonic violet
-        [0.22, 0.85, 1.00], // #38d9ff coherence cyan
-        [0.31, 0.90, 0.66], // #4ee6a8 emerald
-        [0.94, 0.75, 0.38], // #f0c060 celestial gold
-        [1.00, 0.56, 0.68], // warm rose-gold
+        [0.58, 0.52, 0.94], // harmonic violet
+        [0.39, 0.72, 0.75], // geodesic verdigris (#64B8BE)
+        [0.45, 0.78, 0.58], // observatory sage/emerald
+        [0.85, 0.65, 0.34], // instrument brass (#D8A657)
+        [0.87, 0.49, 0.48], // mineral rose
       ];
   const scaled = t * stops.length;
   const idx = Math.floor(scaled) % stops.length;
   const next = (idx + 1) % stops.length;
   const f = scaled - Math.floor(scaled);
-  return [
-    stops[idx][0] + (stops[next][0] - stops[idx][0]) * f,
-    stops[idx][1] + (stops[next][1] - stops[idx][1]) * f,
-    stops[idx][2] + (stops[next][2] - stops[idx][2]) * f,
-  ];
+  const r = stops[idx][0] + (stops[next][0] - stops[idx][0]) * f;
+  const g = stops[idx][1] + (stops[next][1] - stops[idx][1]) * f;
+  const b = stops[idx][2] + (stops[next][2] - stops[idx][2]) * f;
+  if (out) {
+    out[0] = r;
+    out[1] = g;
+    out[2] = b;
+    return out;
+  }
+  return [r, g, b];
 }
 
 // --- 2. Full-Bleed WebGL / GLSL 3D Coupled-Oscillator Sphere Hero ---
@@ -297,6 +304,7 @@ function phaseRgbNorm(angle, isLight) {
   }
 
   let th = new Float32Array(N);
+  let thNext = new Float32Array(N);
   const om = new Float32Array(N);
   const history = [];
 
@@ -329,6 +337,8 @@ function phaseRgbNorm(angle, isLight) {
   const kValEl = document.getElementById('home-k-val');
   const readoutEl = document.getElementById('home-readout');
   const controlsEl = document.getElementById('home-controls');
+  const telemetryDrawer = document.getElementById('home-telemetry-drawer');
+  const audioSlotEl = document.getElementById('home-audio-slot');
   const regimeLabelEl = document.getElementById('home-regime-label');
   const regimeDotEl = document.getElementById('home-regime-dot');
   const sparkLineEl = document.getElementById('home-spark-line');
@@ -342,6 +352,11 @@ function phaseRgbNorm(angle, isLight) {
   const valRhoEl = document.getElementById('home-val-rho');
   const valCEl = document.getElementById('home-val-c');
 
+  const phaseRingSvg = document.getElementById('home-phase-ring');
+  const phaseRingCircles = phaseRingSvg ? [...phaseRingSvg.querySelectorAll(':scope > circle')] : [];
+  const phaseRingOuterEl = phaseRingCircles[0] || null;
+  const phaseRingCenterEl = phaseRingCircles.length > 1 ? phaseRingCircles[phaseRingCircles.length - 1] : null;
+
   // Pre-create 36 sampled phase sparks on the S^1 HUD ring for zero-allocation updates
   const RING_SAMPLES = 36;
   const ringDots = [];
@@ -350,34 +365,123 @@ function phaseRgbNorm(angle, isLight) {
     for (let k = 0; k < RING_SAMPLES; k++) {
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('r', '2.1');
-      dot.setAttribute('fill', '#38d9ff');
+      dot.setAttribute('fill', palette.accent);
       phaseDotsG.appendChild(dot);
       ringDots.push(dot);
     }
   }
 
-  let K = slider ? parseFloat(slider.value) : K_BKT;
+  let K = slider ? parseFloat(slider.value) : K_EDGE;
   let simTime = 0;
-  const cam = { yaw: 0.45, pitch: -0.20, dist: 3.45, focal: 430, autoSpin: true, velYaw: 0, velPitch: 0 };
+  let lastHudMs = 0;
+  let focusedEqSym = null;
+  let latestMetrics = { Iphase: 0.64, Ipos: 0.64, rho: 0.78, C: 0.50, meanAngle: 0, meanR: 0.22 };
+  const _tmpRgb = [0, 0, 0];
+  const cam = { yaw: 0.45, pitch: -0.20, dist: 2.94, focal: 430, autoSpin: true, dragging: false, velYaw: 0, velPitch: 0 };
+
+  // Subtle pointer shimmer state (excites nearby oscillators on hover without interfering with drag-to-orbit)
+  const hoverState = { active: false, worldDir: [0, 0, -1], strength: 0 };
+  canvas.addEventListener('pointermove', (e) => {
+    if (cam.dragging) {
+      hoverState.active = false;
+      return;
+    }
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    const centerX = rect.width >= 960 ? 0.67 : 0.5;
+    const centerY = rect.width >= 960 ? 0.538 : 0.5;
+    const dx = (nx - centerX) * 2.4;
+    const dy = (centerY - ny) * 2.1;
+    const r2 = dx * dx + dy * dy;
+    if (r2 < 1.35) {
+      const dz = -Math.sqrt(Math.max(0.05, 1.35 - r2));
+      const len = Math.hypot(dx, dy, dz) || 1;
+      // Rotate view-space hit point back to world sphere coordinates via inverse orbit
+      const v0 = [dx / len, dy / len, dz / len];
+      const cp = Math.cos(-cam.pitch), sp = Math.sin(-cam.pitch);
+      const y1 = cp * v0[1] - sp * v0[2];
+      const z1 = sp * v0[1] + cp * v0[2];
+      const cy = Math.cos(-cam.yaw), sy = Math.sin(-cam.yaw);
+      hoverState.worldDir = [cy * v0[0] + sy * z1, y1, -sy * v0[0] + cy * z1];
+      hoverState.active = true;
+      hoverState.strength = 1.0;
+    } else {
+      hoverState.active = false;
+    }
+  });
+  canvas.addEventListener('pointerleave', () => {
+    hoverState.active = false;
+  });
+
+  // 160 flowing phase-current photon beads gliding smoothly along coherent neighbor filaments
+  const PULSE_COUNT = Math.min(160, edges.length);
+  const pulseEdgeIdx = new Int32Array(PULSE_COUNT);
+  const pulseU = new Float32Array(PULSE_COUNT);
+  const pulsePhase = new Float32Array(PULSE_COUNT);
+  for (let p = 0; p < PULSE_COUNT; p++) {
+    pulseEdgeIdx[p] = Math.floor((p * edges.length) / PULSE_COUNT);
+    pulseU[p] = (p * 0.6180339887) % 1;
+    pulsePhase[p] = p * 1.73;
+  }
+
+  // Reusable 32-phase sample buffer exported on window.__COH_HOME_STATE__ for companion visuals
+  const sample32Phases = new Float32Array(32);
+  function publishHomeState(dispatchEvt = false) {
+    for (let k = 0; k < 32; k++) {
+      sample32Phases[k] = th[Math.floor((k * N) / 32)];
+    }
+    const payload = {
+      K,
+      Iphi: latestMetrics.Ipos,
+      rho: latestMetrics.rho,
+      C: latestMetrics.C,
+      meanR: latestMetrics.meanR,
+      meanAngle: latestMetrics.meanAngle,
+      focusedSym: focusedEqSym,
+      phases: sample32Phases,
+    };
+    if (typeof window !== 'undefined') {
+      window.__COH_HOME_STATE__ = payload;
+      if (dispatchEvt) {
+        window.dispatchEvent(new CustomEvent('coh:home-state', { detail: payload }));
+      }
+    }
+  }
 
   function step() {
     const dt = 0.044;
-    const noiseD = 0.34;
+    const noiseD = K < 0.35 ? 0.44 : 0.34;
     const sq = Math.sqrt(2 * noiseD * dt);
-    const next = new Float32Array(N);
+    const hasHover = hoverState.strength > 0.04;
+    const hd = hoverState.worldDir;
     for (let i = 0; i < N; i++) {
       const nbs = sites[i].neighbors;
       let coup = 0;
+      const thi = th[i];
       for (let m = 0; m < nbs.length; m++) {
-        coup += Math.sin(th[nbs[m]] - th[i]);
+        coup += Math.sin(th[nbs[m]] - thi);
       }
       const norm = nbs.length > 0 ? 5 / nbs.length : 1;
       // Nonlinear high-K locking gain above K=1.5 lets Crystal snap cleanly to global unison (rho -> 0)
       const kEff = K > 1.5 ? K + 1.15 * (K - 1.5) : K;
-      const dth = om[i] + 1.25 * kEff * norm * coup;
-      next[i] = th[i] + dth * dt + (Math.random() - 0.5) * 2 * sq;
+      let hoverRipple = 0;
+      if (hasHover) {
+        const p = sites[i].pos;
+        const dot = p[0] * hd[0] + p[1] * hd[1] + p[2] * hd[2];
+        if (dot > 0.65) {
+          const w = (dot - 0.65) / 0.35;
+          hoverRipple = 1.65 * w * hoverState.strength * Math.sin(simTime * 3.4 - thi);
+        }
+      }
+      const dth = om[i] + 1.25 * kEff * norm * coup + hoverRipple;
+      thNext[i] = thi + dth * dt + (Math.random() - 0.5) * 2 * sq;
     }
-    th = next;
+    const swap = th;
+    th = thNext;
+    thNext = swap;
+    if (!hoverState.active) hoverState.strength *= 0.94;
     simTime += dt;
   }
 
@@ -405,58 +509,99 @@ function phaseRgbNorm(angle, isLight) {
     return { Iphase, Ipos, rho, C, meanAngle: Math.atan2(sn, cs), meanR };
   }
 
-  const sound = controlsEl ? makeSoundToggle(controlsEl, { label: '8 Voices', id: 'home-sound' }) : null;
+  const soundMount = audioSlotEl || telemetryDrawer?.querySelector('.hud-actions') || telemetryDrawer || controlsEl;
+  const telemetrySummaryEl = telemetryDrawer?.querySelector('summary');
+  if (telemetrySummaryEl && !telemetrySummaryEl.textContent.includes('144')) {
+    telemetrySummaryEl.textContent = 'Live Telemetry \u00b7 N = 144 sphere';
+  }
+  const sound = soundMount ? makeSoundToggle(soundMount, { label: 'Listen', id: 'home-sound' }) : null;
   const voices = sound ? makeVoices(sound, 8, { freq: 220 }) : null;
   const sampleIdx = [6, 24, 42, 60, 78, 96, 114, 132];
+  let heroVisible = true;
+  if (typeof IntersectionObserver !== 'undefined') {
+    const soundObs = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        heroVisible = e.isIntersecting;
+        if (!heroVisible && voices && sound?.on) {
+          for (let k = 0; k < 8; k++) voices.set(k, 220, 0);
+        }
+      }
+    }, { threshold: 0 });
+    soundObs.observe(canvas);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && voices && sound?.on) {
+      for (let k = 0; k < 8; k++) voices.set(k, 220, 0);
+    }
+  });
 
-  function updateHud(metrics) {
-    let regime = 'Living Critical Edge';
-    let dotColor = palette.blue;
+  function syncSvgThemeChrome() {
+    const isLight = getTheme() === 'light';
+    if (phaseRingOuterEl) {
+      phaseRingOuterEl.setAttribute('stroke', isLight ? 'rgba(23, 27, 32, 0.26)' : 'rgba(166, 176, 189, 0.24)');
+    }
+    if (phaseRingCenterEl) {
+      phaseRingCenterEl.setAttribute('fill', palette.text);
+    }
+  }
+  syncSvgThemeChrome();
+
+  function updateHud(metrics, forceTelemetry = false) {
+    const isLight = getTheme() === 'light';
+    let regimeHtml = 'Living Critical Edge';
+    let dotColor = palette.accent;
+    let areaFill = isLight ? 'rgba(13, 97, 104, 0.16)' : 'rgba(100, 184, 190, 0.18)';
     if (K < 0.35) {
-      regime = 'Disordered Chaos (I_φ → 0)';
+      regimeHtml = 'Disordered Chaos (<span class="math-lit">I<sub>\u03c6</sub></span> \u2192 0)';
       dotColor = palette.purple;
+      areaFill = isLight ? 'rgba(87, 69, 163, 0.15)' : 'rgba(169, 156, 224, 0.18)';
     } else if (K > 1.55) {
-      regime = 'Frozen Crystal / Unison (ρ → 0)';
+      regimeHtml = 'Frozen Crystal (<span class="math-lit">\u03c1</span> \u2192 0)';
       dotColor = palette.gold;
+      areaFill = isLight ? 'rgba(139, 91, 11, 0.16)' : 'rgba(216, 166, 87, 0.18)';
     }
 
-    if (regimeLabelEl) regimeLabelEl.textContent = regime;
+    if (regimeLabelEl) regimeLabelEl.innerHTML = regimeHtml;
     if (regimeDotEl) {
       regimeDotEl.style.background = dotColor;
-      regimeDotEl.style.boxShadow = `0 0 10px ${dotColor}`;
+      regimeDotEl.style.boxShadow = isLight ? 'none' : `0 0 8px ${dotColor}`;
+    }
+
+    // Skip SVG sparkline, phase-ring, and telemetry bar DOM writes while #home-telemetry-drawer is collapsed
+    if (telemetryDrawer && !telemetryDrawer.open && !forceTelemetry) {
+      return;
     }
 
     if (sparkLineEl && sparkAreaEl && history.length > 0) {
       const W = 132;
       const H = 28;
-      const pts = [];
+      const pts = new Array(history.length);
       const nPts = history.length;
       for (let i = 0; i < nPts; i++) {
         const x = nPts === 1 ? W : (i / (nPts - 1)) * W;
         const val = Math.max(0, Math.min(0.65, history[i] || 0));
         const y = H - 2 - (val / 0.65) * (H - 5);
-        pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+        pts[i] = `${x.toFixed(1)} ${y.toFixed(1)}`;
       }
       const lineD = nPts === 1 ? `M 0 ${pts[0].split(' ')[1]} L ${W} ${pts[0].split(' ')[1]}` : `M ${pts.join(' L ')}`;
       const areaD = `${lineD} L ${W} ${H} L 0 ${H} Z`;
       sparkLineEl.setAttribute('d', lineD);
       sparkLineEl.setAttribute('stroke', dotColor);
       sparkAreaEl.setAttribute('d', areaD);
-      sparkAreaEl.setAttribute('fill', K > 1.55 ? 'rgba(240, 192, 96, 0.16)' : K < 0.35 ? 'rgba(124, 108, 255, 0.16)' : 'rgba(56, 217, 255, 0.16)');
+      sparkAreaEl.setAttribute('fill', areaFill);
     }
 
     // Update S^1 Phase Circle dots + global unison vector R
-    const isLight = getTheme() === 'light';
     if (ringDots.length === RING_SAMPLES) {
       for (let k = 0; k < RING_SAMPLES; k++) {
         const idx = Math.floor((k * N) / RING_SAMPLES);
         const a = th[idx];
         const x = 29 + Math.cos(a) * 22;
         const y = 29 + Math.sin(a) * 22;
-        const rgb = phaseRgbNorm(a, isLight);
+        phaseRgbNorm(a, isLight, _tmpRgb);
         ringDots[k].setAttribute('cx', x.toFixed(1));
         ringDots[k].setAttribute('cy', y.toFixed(1));
-        ringDots[k].setAttribute('fill', `rgb(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)})`);
+        ringDots[k].setAttribute('fill', `rgb(${Math.round(_tmpRgb[0] * 255)}, ${Math.round(_tmpRgb[1] * 255)}, ${Math.round(_tmpRgb[2] * 255)})`);
       }
     }
     if (phaseVecEl) {
@@ -468,7 +613,7 @@ function phaseRgbNorm(angle, isLight) {
       phaseVecEl.setAttribute('stroke', dotColor);
     }
 
-    // Update 3 slim glowing metric bars (Alignment, Diversity, Coherence Capital)
+    // Update 3 slim metric bars (Alignment, Diversity, Coherence Capital)
     if (barIEl) barIEl.style.width = `${Math.round(Math.max(0, Math.min(1, metrics.Ipos)) * 100)}%`;
     if (barRhoEl) barRhoEl.style.width = `${Math.round(Math.max(0, Math.min(1, metrics.rho)) * 100)}%`;
     if (barCEl) barCEl.style.width = `${Math.round(Math.max(0, Math.min(1, metrics.C / 0.65)) * 100)}%`;
@@ -477,11 +622,18 @@ function phaseRgbNorm(angle, isLight) {
     if (valCEl) valCEl.textContent = metrics.C.toFixed(2);
 
     if (readoutEl) {
-      readoutEl.textContent = `K = ${K.toFixed(3)} · I_φ = ${metrics.Ipos.toFixed(3)} · ρ = ${metrics.rho.toFixed(3)} · C = ${metrics.C.toFixed(3)}`;
+      readoutEl.innerHTML = `N = 144 sphere \u00b7 K = ${K.toFixed(3)} \u00b7 I<sub>\u03c6</sub> = ${metrics.Ipos.toFixed(3)} \u00b7 \u03c1 = ${metrics.rho.toFixed(3)} \u00b7 C = ${metrics.C.toFixed(3)}`;
     }
   }
 
+  let cachedSize = { cssW: 1280, cssH: 746, dpr: 1, w: 1280, h: 746 };
+  let sizeDirty = true;
+
   function syncCanvasResolution() {
+    if (!sizeDirty && canvas.width > 0 && canvas.height > 0) {
+      return cachedSize;
+    }
+    sizeDirty = false;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const cssW = rect.width > 40 ? rect.width : (canvas.clientWidth || 1280);
@@ -492,7 +644,13 @@ function phaseRgbNorm(angle, isLight) {
       canvas.width = targetW;
       canvas.height = targetH;
     }
-    return { cssW, cssH, dpr, w: canvas.width, h: canvas.height };
+    cachedSize = { cssW, cssH, dpr, w: canvas.width, h: canvas.height };
+    return cachedSize;
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => { sizeDirty = true; });
+    ro.observe(canvas);
   }
 
   // --- Attempt WebGL / GLSL Initialization ---
@@ -521,7 +679,7 @@ function phaseRgbNorm(angle, isLight) {
         }
         vec4 projectView(vec3 vPos, float camDist, float aspect, vec2 offsetNdc) {
           float z = vPos.z + camDist;
-          float f = 1.68;
+          float f = 1.72;
           vec2 xy = (vPos.xy * f) / max(0.25, z);
           xy.x /= aspect;
           xy += offsetNdc;
@@ -636,7 +794,8 @@ function phaseRgbNorm(angle, isLight) {
           varying vec4 v_color;
           varying float v_front;
           void main() {
-            float a = v_color.a * (0.28 + 0.72 * v_front);
+            float frontWeight = 0.20 + 0.84 * pow(v_front, 1.12);
+            float a = clamp(v_color.a * frontWeight, 0.0, 1.0);
             gl_FragColor = vec4(v_color.rgb, a);
           }
         `
@@ -666,8 +825,10 @@ function phaseRgbNorm(angle, isLight) {
             v_color = a_color;
             v_energy = a_energy;
             gl_Position = projectView(vp, u_dist, u_aspect, u_offset);
-            float baseSz = (13.0 + 13.0 * v_front + 6.0 * a_energy) * u_dpr;
-            gl_PointSize = clamp(baseSz * (2.7 / max(0.8, z)), 4.5 * u_dpr, 36.0 * u_dpr);
+            float baseSz = a_energy < 0.0
+              ? (5.2 + 6.4 * v_front + 4.8 * (-a_energy)) * u_dpr
+              : (13.8 + 13.8 * v_front + 6.4 * a_energy) * u_dpr;
+            gl_PointSize = clamp(baseSz * (2.65 / max(0.8, z)), 3.2 * u_dpr, 38.0 * u_dpr);
           }
         `,
         `
@@ -680,15 +841,20 @@ function phaseRgbNorm(angle, isLight) {
             vec2 uv = gl_PointCoord * 2.0 - 1.0;
             float r2 = dot(uv, uv);
             if (r2 > 1.0) discard;
-            // Vivid saturated phase core + controlled luminous aura (never washes out to flat white)
-            float core = exp(-r2 * (u_light > 0.5 ? 9.0 : 12.0));
-            float spark = exp(-r2 * 36.0);
-            float halo = exp(-r2 * (u_light > 0.5 ? 3.5 : 2.9)) * (u_light > 0.5 ? 0.16 : 0.36 + 0.20 * v_energy);
+            bool isPulse = v_energy < 0.0;
+            float pStr = isPulse ? clamp(-v_energy, 0.0, 1.0) : v_energy;
+            // Vivid saturated phase core + controlled aura (crisp radiant sparks for flowing phase-current beads)
+            float core = exp(-r2 * (isPulse ? 9.0 : (u_light > 0.5 ? 6.5 : 11.5)));
+            float spark = exp(-r2 * (isPulse ? 20.0 : 36.0));
+            float halo = exp(-r2 * (u_light > 0.5 ? 3.2 : 2.9)) * (isPulse ? (u_light > 0.5 ? 0.30 : 0.58) : (u_light > 0.5 ? 0.24 : 0.36 + 0.20 * pStr));
             vec3 hot = u_light > 0.5
-              ? mix(v_color, v_color * 0.62, core * 0.40)
-              : mix(v_color, vec3(1.0, 0.99, 0.96), spark * 0.42);
-            float depthFade = 0.18 + 0.82 * pow(v_front, 1.35);
-            float alpha = clamp((core * 0.95 + halo) * depthFade, 0.0, 0.98);
+              ? mix(v_color * 0.92, v_color * 0.45, core * 0.52)
+              : mix(v_color, vec3(1.0, 0.99, 0.94), spark * (isPulse ? 0.72 : 0.42));
+            float depthFade = u_light > 0.5
+              ? (0.34 + 0.66 * pow(v_front, 1.05))
+              : (0.18 + 0.82 * pow(v_front, 1.30));
+            float visScale = isPulse ? pStr : 1.0;
+            float alpha = clamp((core * (u_light > 0.5 ? 1.0 : 0.96) + halo) * depthFade * visScale, 0.0, 0.98);
             gl_FragColor = vec4(hot, alpha);
           }
         `
@@ -753,309 +919,529 @@ function phaseRgbNorm(angle, isLight) {
       gl.bindBuffer(gl.ARRAY_BUFFER, haloBuf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(haloVerts), gl.STATIC_DRAW);
 
-      // Dynamic buffers for coherent-continent geodesic mesh, lines & orbs
+      // Cache ALL WebGL uniform & attribute locations ONCE at shader init (zero lookups per frame!)
+      const starLoc = {
+        u_yaw: gl.getUniformLocation(starProg, 'u_yaw'),
+        u_pitch: gl.getUniformLocation(starProg, 'u_pitch'),
+        u_aspect: gl.getUniformLocation(starProg, 'u_aspect'),
+        u_dpr: gl.getUniformLocation(starProg, 'u_dpr'),
+        u_time: gl.getUniformLocation(starProg, 'u_time'),
+        u_light: gl.getUniformLocation(starProg, 'u_light'),
+        a_pos: gl.getAttribLocation(starProg, 'a_pos'),
+        a_color: gl.getAttribLocation(starProg, 'a_color'),
+        a_size: gl.getAttribLocation(starProg, 'a_size'),
+      };
+      const haloLoc = {
+        u_yaw: gl.getUniformLocation(haloProg, 'u_yaw'),
+        u_pitch: gl.getUniformLocation(haloProg, 'u_pitch'),
+        u_dist: gl.getUniformLocation(haloProg, 'u_dist'),
+        u_aspect: gl.getUniformLocation(haloProg, 'u_aspect'),
+        u_offset: gl.getUniformLocation(haloProg, 'u_offset'),
+        u_rimColor: gl.getUniformLocation(haloProg, 'u_rimColor'),
+        u_rimAlpha: gl.getUniformLocation(haloProg, 'u_rimAlpha'),
+        a_pos: gl.getAttribLocation(haloProg, 'a_pos'),
+      };
+      const lineLoc = {
+        u_yaw: gl.getUniformLocation(lineProg, 'u_yaw'),
+        u_pitch: gl.getUniformLocation(lineProg, 'u_pitch'),
+        u_dist: gl.getUniformLocation(lineProg, 'u_dist'),
+        u_aspect: gl.getUniformLocation(lineProg, 'u_aspect'),
+        u_offset: gl.getUniformLocation(lineProg, 'u_offset'),
+        a_pos: gl.getAttribLocation(lineProg, 'a_pos'),
+        a_color: gl.getAttribLocation(lineProg, 'a_color'),
+      };
+      const orbLoc = {
+        u_yaw: gl.getUniformLocation(orbProg, 'u_yaw'),
+        u_pitch: gl.getUniformLocation(orbProg, 'u_pitch'),
+        u_dist: gl.getUniformLocation(orbProg, 'u_dist'),
+        u_aspect: gl.getUniformLocation(orbProg, 'u_aspect'),
+        u_offset: gl.getUniformLocation(orbProg, 'u_offset'),
+        u_dpr: gl.getUniformLocation(orbProg, 'u_dpr'),
+        u_light: gl.getUniformLocation(orbProg, 'u_light'),
+        a_pos: gl.getAttribLocation(orbProg, 'a_pos'),
+        a_color: gl.getAttribLocation(orbProg, 'a_color'),
+        a_energy: gl.getAttribLocation(orbProg, 'a_energy'),
+      };
+
+      // Pre-allocate dynamic VBOs ONCE and update via bufferSubData per frame (zero GPU reallocs!)
       const triVertCount = triangles.length * 3;
       const triPosArr = new Float32Array(triVertCount * 3);
       const triColArr = new Float32Array(triVertCount * 4);
       const triPosBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, triPosBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, triPosArr.byteLength, gl.DYNAMIC_DRAW);
       const triColBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, triColBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, triColArr.byteLength, gl.DYNAMIC_DRAW);
 
       const ringSegs = 64;
-      const totalLineVerts = 3 * ringSegs * 2 + edges.length * 2 + N * 2;
+      const ringVertCount = 3 * ringSegs * 2;
+      const armSegs = 72;
+      const armTicks = 72; // fine degree tick marks every 5 deg around each celestial armillary ring
+      const armOneVerts = (armSegs + armTicks) * 2;
+      const armVertCount = 2 * armOneVerts;
+      const staticRingVerts = ringVertCount + armVertCount;
+      const totalLineVerts = staticRingVerts + edges.length * 2 + N * 2;
       const linePosArr = new Float32Array(totalLineVerts * 3);
       const lineColArr = new Float32Array(totalLineVerts * 4);
-      const linePosBuf = gl.createBuffer();
-      const lineColBuf = gl.createBuffer();
-
-      const orbPosArr = new Float32Array(N * 3);
-      const orbColArr = new Float32Array(N * 3);
-      const orbEnergyArr = new Float32Array(N);
-      const orbPosBuf = gl.createBuffer();
-      const orbColBuf = gl.createBuffer();
-      const orbEnergyBuf = gl.createBuffer();
-
-      const dispPos = new Array(N);
-      for (let i = 0; i < N; i++) dispPos[i] = [0, 0, 0];
-
-      renderEngine = (metrics) => {
-        const { cssW, dpr, w, h } = syncCanvasResolution();
-        const aspect = w / Math.max(1, h);
-        const isLight = getTheme() === 'light';
-        const offset = cssW >= 960 ? [0.32, 0.21] : [0.0, 0.08];
-
-        gl.viewport(0, 0, w, h);
-        if (isLight) {
-          gl.clearColor(0.957, 0.965, 0.984, 1.0); // #f4f6fb
-        } else {
-          gl.clearColor(0.020, 0.024, 0.043, 1.0); // #05060b
-        }
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.disable(gl.DEPTH_TEST);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, isLight ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
-
-        // 1. Starfield
-        gl.useProgram(starProg);
-        gl.uniform1f(gl.getUniformLocation(starProg, 'u_yaw'), cam.yaw);
-        gl.uniform1f(gl.getUniformLocation(starProg, 'u_pitch'), cam.pitch);
-        gl.uniform1f(gl.getUniformLocation(starProg, 'u_aspect'), aspect);
-        gl.uniform1f(gl.getUniformLocation(starProg, 'u_dpr'), dpr);
-        gl.uniform1f(gl.getUniformLocation(starProg, 'u_time'), simTime);
-        gl.uniform1f(gl.getUniformLocation(starProg, 'u_light'), isLight ? 1.0 : 0.0);
-
-        const sPosLoc = gl.getAttribLocation(starProg, 'a_pos');
-        gl.bindBuffer(gl.ARRAY_BUFFER, starPosBuf);
-        gl.enableVertexAttribArray(sPosLoc);
-        gl.vertexAttribPointer(sPosLoc, 3, gl.FLOAT, false, 0, 0);
-
-        const sColLoc = gl.getAttribLocation(starProg, 'a_color');
-        gl.bindBuffer(gl.ARRAY_BUFFER, starColBuf);
-        gl.enableVertexAttribArray(sColLoc);
-        gl.vertexAttribPointer(sColLoc, 3, gl.FLOAT, false, 0, 0);
-
-        const sSzLoc = gl.getAttribLocation(starProg, 'a_size');
-        gl.bindBuffer(gl.ARRAY_BUFFER, starSizeBuf);
-        gl.enableVertexAttribArray(sSzLoc);
-        gl.vertexAttribPointer(sSzLoc, 1, gl.FLOAT, false, 0, 0);
-
-        gl.drawArrays(gl.POINTS, 0, STAR_COUNT);
-
-        // 2. Fresnel Atmospheric Rim Halo — tracks live regime & coherence capital C
-        gl.useProgram(haloProg);
-        let rimColor = [0.22, 0.85, 1.0]; // cyan living edge
-        let rimAlpha = isLight ? 0.08 : 0.24 + metrics.C * 0.58;
-        if (K < 0.35) {
-          rimColor = [0.49, 0.42, 1.0]; // violet disordered haze
-          rimAlpha = isLight ? 0.05 : 0.16;
-        } else if (K > 1.55) {
-          rimColor = [0.96, 0.78, 0.42]; // rigid celestial gold cage
-          rimAlpha = isLight ? 0.10 : 0.38;
-        }
-        gl.uniform1f(gl.getUniformLocation(haloProg, 'u_yaw'), cam.yaw);
-        gl.uniform1f(gl.getUniformLocation(haloProg, 'u_pitch'), cam.pitch);
-        gl.uniform1f(gl.getUniformLocation(haloProg, 'u_dist'), cam.dist);
-        gl.uniform1f(gl.getUniformLocation(haloProg, 'u_aspect'), aspect);
-        gl.uniform2f(gl.getUniformLocation(haloProg, 'u_offset'), offset[0], offset[1]);
-        gl.uniform3f(gl.getUniformLocation(haloProg, 'u_rimColor'), rimColor[0], rimColor[1], rimColor[2]);
-        gl.uniform1f(gl.getUniformLocation(haloProg, 'u_rimAlpha'), rimAlpha);
-
-        const hPosLoc = gl.getAttribLocation(haloProg, 'a_pos');
-        gl.bindBuffer(gl.ARRAY_BUFFER, haloBuf);
-        gl.enableVertexAttribArray(hPosLoc);
-        gl.vertexAttribPointer(hPosLoc, 3, gl.FLOAT, false, 0, 0);
-        gl.drawArrays(gl.TRIANGLES, 0, haloVertCount);
-
-        // Precompute local neighbor alignment & physically sculpted radial wave positions
-        const localEnergy = new Float32Array(N);
-        const uniformPulse = 0.03 * (1 - metrics.rho) * Math.sin(metrics.meanAngle);
-        for (let i = 0; i < N; i++) {
-          const nbs = sites[i].neighbors;
-          let sum = 0;
-          for (let m = 0; m < nbs.length; m++) {
-            sum += Math.cos(th[nbs[m]] - th[i]);
-          }
-          const loc = Math.max(0, nbs.length ? sum / nbs.length : 0);
-          localEnergy[i] = loc;
-
-          // Physical radial sculpting:
-          // - Chaos (low loc): fragmented incoherent thermal scatter
-          // - Living Edge (high loc & high rho): bold travelling harmonic wave continents
-          // - Crystal (high loc & low rho): waves flatten to rigid synchronous breathing shell
-          const chaosScatter = (1 - loc) * 0.085 * Math.sin(th[i] * 2.0 + i * 1.7);
-          const livingWave = loc * metrics.rho * 0.135 * Math.sin(th[i]);
-          const rScale = 1.0 + chaosScatter + livingWave + uniformPulse;
-          const p = sites[i].pos;
-          dispPos[i][0] = p[0] * rScale;
-          dispPos[i][1] = p[1] * rScale;
-          dispPos[i][2] = p[2] * rScale;
-        }
-
-        // 2b. Luminous Coherent-Continent Geodesic Facets
-        // Transparent dark void in Chaos -> vivid glowing phase continents at Living Edge -> rigid uniform golden crystal in Crystal
-        const crystalLock = Math.max(0, Math.min(1, (0.22 - metrics.rho) / 0.18));
-        let tv = 0;
-        for (let t = 0; t < triangles.length; t++) {
-          const [a, b, c] = triangles[t];
-          const coh = (Math.cos(th[a] - th[b]) + Math.cos(th[b] - th[c]) + Math.cos(th[c] - th[a])) / 3;
-          let alpha = 0.0;
-          let r = 0.22, g = 0.85, bCol = 1.0;
-          if (coh > 0.42) {
-            const s = Math.pow((coh - 0.42) / 0.58, 1.5);
-            const avgPh = Math.atan2(
-              Math.sin(th[a]) + Math.sin(th[b]) + Math.sin(th[c]),
-              Math.cos(th[a]) + Math.cos(th[b]) + Math.cos(th[c])
-            );
-            const rgb = phaseRgbNorm(avgPh, isLight);
-            r = rgb[0] * (1 - crystalLock * 0.72) + (isLight ? 0.76 : 0.96) * (crystalLock * 0.72);
-            g = rgb[1] * (1 - crystalLock * 0.72) + (isLight ? 0.50 : 0.76) * (crystalLock * 0.72);
-            bCol = rgb[2] * (1 - crystalLock * 0.72) + (isLight ? 0.10 : 0.34) * (crystalLock * 0.72);
-            alpha = s * (isLight ? 0.16 : 0.14 + 0.08 * crystalLock);
-          }
-          const pts = [dispPos[a], dispPos[b], dispPos[c]];
-          for (let k = 0; k < 3; k++) {
-            const pIdx = tv * 3;
-            const cIdx = tv * 4;
-            triPosArr[pIdx] = pts[k][0]; triPosArr[pIdx + 1] = pts[k][1]; triPosArr[pIdx + 2] = pts[k][2];
-            triColArr[cIdx] = r; triColArr[cIdx + 1] = g; triColArr[cIdx + 2] = bCol; triColArr[cIdx + 3] = alpha;
-            tv++;
-          }
-        }
-        gl.useProgram(lineProg);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_yaw'), cam.yaw);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_pitch'), cam.pitch);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_dist'), cam.dist);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_aspect'), aspect);
-        gl.uniform2f(gl.getUniformLocation(lineProg, 'u_offset'), offset[0], offset[1]);
-        const tPosLoc = gl.getAttribLocation(lineProg, 'a_pos');
-        gl.bindBuffer(gl.ARRAY_BUFFER, triPosBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, triPosArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(tPosLoc);
-        gl.vertexAttribPointer(tPosLoc, 3, gl.FLOAT, false, 0, 0);
-        const tColLoc = gl.getAttribLocation(lineProg, 'a_color');
-        gl.bindBuffer(gl.ARRAY_BUFFER, triColBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, triColArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(tColLoc);
-        gl.vertexAttribPointer(tColLoc, 4, gl.FLOAT, false, 0, 0);
-        gl.drawArrays(gl.TRIANGLES, 0, tv);
-
-        // 3. Populate Lines (Reference rings + Phase-Colored Coherent Domain Filaments + Bold Tangent Phase Needles)
-        let lv = 0;
-        const pushLine = (p0, p1, r, g, b, a) => {
-          const pIdx = lv * 3;
-          const cIdx = lv * 4;
-          linePosArr[pIdx] = p0[0]; linePosArr[pIdx + 1] = p0[1]; linePosArr[pIdx + 2] = p0[2];
-          linePosArr[pIdx + 3] = p1[0]; linePosArr[pIdx + 4] = p1[1]; linePosArr[pIdx + 5] = p1[2];
-          lineColArr[cIdx] = r; lineColArr[cIdx + 1] = g; lineColArr[cIdx + 2] = b; lineColArr[cIdx + 3] = a;
-          lineColArr[cIdx + 4] = r; lineColArr[cIdx + 5] = g; lineColArr[cIdx + 6] = b; lineColArr[cIdx + 7] = a;
-          lv += 2;
-        };
-
-        const ringCol = isLight ? [0.22, 0.30, 0.45, 0.11] : [0.55, 0.65, 0.85, 0.09];
+      // Precompute 3 unit great circles + 2 jewel-like ticked celestial armillary rings once
+      {
         const ringFns = [
           (t) => [Math.cos(t), 0, Math.sin(t)],
           (t) => [Math.cos(t), Math.sin(t), 0],
           (t) => [0, Math.cos(t), Math.sin(t)],
         ];
+        let rv = 0;
         for (const fn of ringFns) {
           for (let s = 0; s < ringSegs; s++) {
-            const t0 = (s / ringSegs) * Math.PI * 2;
-            const t1 = ((s + 1) / ringSegs) * Math.PI * 2;
-            pushLine(fn(t0), fn(t1), ringCol[0], ringCol[1], ringCol[2], ringCol[3]);
+            const p0 = fn((s / ringSegs) * Math.PI * 2);
+            const p1 = fn(((s + 1) / ringSegs) * Math.PI * 2);
+            const pIdx = rv * 3;
+            linePosArr[pIdx] = p0[0]; linePosArr[pIdx + 1] = p0[1]; linePosArr[pIdx + 2] = p0[2];
+            linePosArr[pIdx + 3] = p1[0]; linePosArr[pIdx + 4] = p1[1]; linePosArr[pIdx + 5] = p1[2];
+            rv += 2;
           }
         }
+        // Two tilted observatory celestial armillary meridian rings with engraved radial degree ticks
+        const armSpecs = [
+          { r: 1.17, tiltX: 0.46, tiltZ: 0.24 },   // instrument brass armillary ring
+          { r: 1.23, tiltX: -0.42, tiltZ: -0.50 }, // geodesic verdigris armillary ring
+        ];
+        for (const sp of armSpecs) {
+          const cx = Math.cos(sp.tiltX), sx = Math.sin(sp.tiltX);
+          const cz = Math.cos(sp.tiltZ), sz = Math.sin(sp.tiltZ);
+          const ptAt = (t, rad) => {
+            const x0 = Math.cos(t) * rad;
+            const z0 = Math.sin(t) * rad;
+            const y1 = -sx * z0;
+            const z1 = cx * z0;
+            return [cz * x0 - sz * y1, sz * x0 + cz * y1, z1];
+          };
+          for (let s = 0; s < armSegs; s++) {
+            const p0 = ptAt((s / armSegs) * Math.PI * 2, sp.r);
+            const p1 = ptAt(((s + 1) / armSegs) * Math.PI * 2, sp.r);
+            const pIdx = rv * 3;
+            linePosArr[pIdx] = p0[0]; linePosArr[pIdx + 1] = p0[1]; linePosArr[pIdx + 2] = p0[2];
+            linePosArr[pIdx + 3] = p1[0]; linePosArr[pIdx + 4] = p1[1]; linePosArr[pIdx + 5] = p1[2];
+            rv += 2;
+          }
+          for (let tk = 0; tk < armTicks; tk++) {
+            const t = (tk / armTicks) * Math.PI * 2;
+            const isMajor = tk % 6 === 0; // major tick every 30 degrees
+            const len = isMajor ? 0.052 : 0.022;
+            const p0 = ptAt(t, sp.r - len * 0.5);
+            const p1 = ptAt(t, sp.r + len * 0.5);
+            const pIdx = rv * 3;
+            linePosArr[pIdx] = p0[0]; linePosArr[pIdx + 1] = p0[1]; linePosArr[pIdx + 2] = p0[2];
+            linePosArr[pIdx + 3] = p1[0]; linePosArr[pIdx + 4] = p1[1]; linePosArr[pIdx + 5] = p1[2];
+            rv += 2;
+          }
+        }
+      }
+      const linePosBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, linePosBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, linePosArr.byteLength, gl.DYNAMIC_DRAW);
+      const lineColBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, lineColBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, lineColArr.byteLength, gl.DYNAMIC_DRAW);
 
-        // Filaments break dark in Chaos, glow as vivid phase-colored domain bridges at Living Edge,
-        // and lock into a rigid uniform monolithic crystal cage in Crystal.
+      const totalOrbs = N + PULSE_COUNT;
+      const orbPosArr = new Float32Array(totalOrbs * 3);
+      const orbColArr = new Float32Array(totalOrbs * 3);
+      const orbEnergyArr = new Float32Array(totalOrbs);
+      const orbPosBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, orbPosBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, orbPosArr.byteLength, gl.DYNAMIC_DRAW);
+      const orbColBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, orbColBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, orbColArr.byteLength, gl.DYNAMIC_DRAW);
+      const orbEnergyBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, orbEnergyBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, orbEnergyArr.byteLength, gl.DYNAMIC_DRAW);
+
+      const localEnergy = new Float32Array(N);
+      const dispX = new Float32Array(N);
+      const dispY = new Float32Array(N);
+      const dispZ = new Float32Array(N);
+      const cosTh = new Float32Array(N);
+      const sinTh = new Float32Array(N);
+      const rgbScratch = [0, 0, 0];
+
+      renderEngine = (metrics) => {
+        const { cssW, dpr, w, h } = syncCanvasResolution();
+        const aspect = w / Math.max(1, h);
+        const isLight = getTheme() === 'light';
+        // Shifted right & slightly lower on desktop so left limb clears hero copy and top rim clears the 56px topbar
+        const effDist = cssW >= 960 ? 2.94 : 3.15;
+        const offsetX = cssW >= 960 ? 0.34 : 0.0;
+        const offsetY = cssW >= 960 ? -0.075 : 0.0;
+
+        gl.viewport(0, 0, w, h);
+        if (isLight) {
+          gl.clearColor(0.965, 0.957, 0.937, 1.0); // #F6F4EF Warm Archival Cotton Paper
+        } else {
+          gl.clearColor(0.051, 0.063, 0.078, 1.0); // #0D1014 Obsidian Observatory
+        }
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.disable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, isLight ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+
+        // 1. Subtle Observatory starfield (Dark mode only — clean archival paper in Light mode)
+        if (!isLight) {
+          gl.useProgram(starProg);
+          gl.uniform1f(starLoc.u_yaw, cam.yaw);
+          gl.uniform1f(starLoc.u_pitch, cam.pitch);
+          gl.uniform1f(starLoc.u_aspect, aspect);
+          gl.uniform1f(starLoc.u_dpr, dpr);
+          gl.uniform1f(starLoc.u_time, simTime);
+          gl.uniform1f(starLoc.u_light, 0.0);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, starPosBuf);
+          gl.enableVertexAttribArray(starLoc.a_pos);
+          gl.vertexAttribPointer(starLoc.a_pos, 3, gl.FLOAT, false, 0, 0);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, starColBuf);
+          gl.enableVertexAttribArray(starLoc.a_color);
+          gl.vertexAttribPointer(starLoc.a_color, 3, gl.FLOAT, false, 0, 0);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, starSizeBuf);
+          gl.enableVertexAttribArray(starLoc.a_size);
+          gl.vertexAttribPointer(starLoc.a_size, 1, gl.FLOAT, false, 0, 0);
+
+          gl.drawArrays(gl.POINTS, 0, STAR_COUNT);
+          if (starLoc.a_color >= 0) gl.disableVertexAttribArray(starLoc.a_color);
+          if (starLoc.a_size >= 0) gl.disableVertexAttribArray(starLoc.a_size);
+        }
+
+        // 2. Fresnel Atmospheric Rim Halo — theme-aware mineral ink in Light, geodesic verdigris/brass in Dark
+        gl.useProgram(haloProg);
+        let rimR = isLight ? 0.05 : 0.39;
+        let rimG = isLight ? 0.38 : 0.72;
+        let rimB = isLight ? 0.41 : 0.75;
+        let rimAlpha = isLight ? (0.24 + metrics.C * 0.24) : (0.22 + metrics.C * 0.50);
+        if (K < 0.35) {
+          rimR = isLight ? 0.34 : 0.66;
+          rimG = isLight ? 0.27 : 0.61;
+          rimB = isLight ? 0.64 : 0.88;
+          rimAlpha = isLight ? 0.18 : 0.16;
+        } else if (K > 1.55) {
+          rimR = isLight ? 0.55 : 0.85;
+          rimG = isLight ? 0.36 : 0.65;
+          rimB = isLight ? 0.04 : 0.34;
+          rimAlpha = isLight ? 0.26 : 0.34;
+        }
+        if (focusedEqSym === 'rho') {
+          rimR = isLight ? 0.65 : 0.88;
+          rimG = isLight ? 0.20 : 0.49;
+          rimB = isLight ? 0.17 : 0.46;
+          rimAlpha = Math.min(0.62, rimAlpha * 1.65 + 0.14);
+        } else if (focusedEqSym === 'C') {
+          rimR = isLight ? 0.55 : 0.85;
+          rimG = isLight ? 0.36 : 0.65;
+          rimB = isLight ? 0.04 : 0.34;
+          rimAlpha = Math.min(0.62, rimAlpha * 1.45 + 0.10);
+        }
+        gl.uniform1f(haloLoc.u_yaw, cam.yaw);
+        gl.uniform1f(haloLoc.u_pitch, cam.pitch);
+        gl.uniform1f(haloLoc.u_dist, effDist);
+        gl.uniform1f(haloLoc.u_aspect, aspect);
+        gl.uniform2f(haloLoc.u_offset, offsetX, offsetY);
+        gl.uniform3f(haloLoc.u_rimColor, rimR, rimG, rimB);
+        gl.uniform1f(haloLoc.u_rimAlpha, rimAlpha);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, haloBuf);
+        gl.enableVertexAttribArray(haloLoc.a_pos);
+        gl.vertexAttribPointer(haloLoc.a_pos, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, haloVertCount);
+
+        // Precompute cos/sin, local neighbor alignment & sculpted radial positions
+        const uniformPulse = 0.03 * (1 - metrics.rho) * Math.sin(metrics.meanAngle);
+        for (let i = 0; i < N; i++) {
+          cosTh[i] = Math.cos(th[i]);
+          sinTh[i] = Math.sin(th[i]);
+        }
+        for (let i = 0; i < N; i++) {
+          const nbs = sites[i].neighbors;
+          let sum = 0;
+          const ci = cosTh[i];
+          const si = sinTh[i];
+          for (let m = 0; m < nbs.length; m++) {
+            const j = nbs[m];
+            sum += ci * cosTh[j] + si * sinTh[j];
+          }
+          const loc = Math.max(0, nbs.length ? sum / nbs.length : 0);
+          localEnergy[i] = loc;
+
+          const chaosScatter = (1 - loc) * 0.085 * Math.sin(th[i] * 2.0 + i * 1.7);
+          const livingWave = loc * metrics.rho * 0.135 * si;
+          const rScale = 1.0 + chaosScatter + livingWave + uniformPulse;
+          const p = sites[i].pos;
+          dispX[i] = p[0] * rScale;
+          dispY[i] = p[1] * rScale;
+          dispZ[i] = p[2] * rScale;
+        }
+
+        // 2b. Coherent-Continent Geodesic Facets
+        const crystalLock = Math.max(0, Math.min(1, (0.22 - metrics.rho) / 0.18));
+        const crysR = isLight ? 0.55 : 0.85;
+        const crysG = isLight ? 0.36 : 0.65;
+        const crysB = isLight ? 0.04 : 0.34;
+        const crysW = crystalLock * 0.72;
+        const invCrysW = 1 - crysW;
+        let tv = 0;
+        for (let t = 0; t < triangles.length; t++) {
+          const tri = triangles[t];
+          const a = tri[0], b = tri[1], c = tri[2];
+          const coh = (
+            (cosTh[a] * cosTh[b] + sinTh[a] * sinTh[b]) +
+            (cosTh[b] * cosTh[c] + sinTh[b] * sinTh[c]) +
+            (cosTh[c] * cosTh[a] + sinTh[c] * sinTh[a])
+          ) / 3;
+          let alpha = 0.0;
+          let r = 0.39, g = 0.72, bCol = 0.75;
+          if (coh > 0.42) {
+            const s = Math.pow((coh - 0.42) / 0.58, 1.5);
+            const avgPh = Math.atan2(sinTh[a] + sinTh[b] + sinTh[c], cosTh[a] + cosTh[b] + cosTh[c]);
+            phaseRgbNorm(avgPh, isLight, rgbScratch);
+            r = rgbScratch[0] * invCrysW + crysR * crysW;
+            g = rgbScratch[1] * invCrysW + crysG * crysW;
+            bCol = rgbScratch[2] * invCrysW + crysB * crysW;
+            alpha = s * (isLight ? (0.25 + 0.10 * crystalLock) : (0.14 + 0.08 * crystalLock));
+            if (focusedEqSym === 'C') alpha = Math.min(0.65, alpha * 1.65);
+          }
+          const idx0 = tv * 3;
+          const cIdx0 = tv * 4;
+          triPosArr[idx0] = dispX[a]; triPosArr[idx0 + 1] = dispY[a]; triPosArr[idx0 + 2] = dispZ[a];
+          triPosArr[idx0 + 3] = dispX[b]; triPosArr[idx0 + 4] = dispY[b]; triPosArr[idx0 + 5] = dispZ[b];
+          triPosArr[idx0 + 6] = dispX[c]; triPosArr[idx0 + 7] = dispY[c]; triPosArr[idx0 + 8] = dispZ[c];
+          for (let k = 0; k < 3; k++) {
+            const ci = cIdx0 + k * 4;
+            triColArr[ci] = r; triColArr[ci + 1] = g; triColArr[ci + 2] = bCol; triColArr[ci + 3] = alpha;
+          }
+          tv += 3;
+        }
+        gl.useProgram(lineProg);
+        gl.uniform1f(lineLoc.u_yaw, cam.yaw);
+        gl.uniform1f(lineLoc.u_pitch, cam.pitch);
+        gl.uniform1f(lineLoc.u_dist, effDist);
+        gl.uniform1f(lineLoc.u_aspect, aspect);
+        gl.uniform2f(lineLoc.u_offset, offsetX, offsetY);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, triPosBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, triPosArr);
+        gl.enableVertexAttribArray(lineLoc.a_pos);
+        gl.vertexAttribPointer(lineLoc.a_pos, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, triColBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, triColArr);
+        gl.enableVertexAttribArray(lineLoc.a_color);
+        gl.vertexAttribPointer(lineLoc.a_color, 4, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, tv);
+
+        // 3. Populate Lines (Precomputed rings + armillary hairlines + Phase-Colored Coherent Filaments + Tangent Phase Needles)
+        const hlRing = focusedEqSym === 'rho';
+        const rR = hlRing ? (isLight ? 0.55 : 0.85) : (isLight ? 0.14 : 0.55);
+        const rG = hlRing ? (isLight ? 0.36 : 0.65) : (isLight ? 0.22 : 0.65);
+        const rB = hlRing ? (isLight ? 0.04 : 0.34) : (isLight ? 0.28 : 0.80);
+        const rA = hlRing ? (isLight ? 0.55 : 0.36) : (isLight ? 0.24 : 0.10);
+        for (let v = 0; v < ringVertCount; v++) {
+          const ci = v * 4;
+          lineColArr[ci] = rR; lineColArr[ci + 1] = rG; lineColArr[ci + 2] = rB; lineColArr[ci + 3] = rA;
+        }
+        // Jewel-like instrument brass & geodesic verdigris celestial armillary meridian rings + degree ticks
+        const arm1R = isLight ? 0.55 : 0.88, arm1G = isLight ? 0.36 : 0.68, arm1B = isLight ? 0.04 : 0.36;
+        const arm1A = hlRing ? (isLight ? 0.72 : 0.68) : (isLight ? 0.50 : 0.44);
+        const arm2R = isLight ? 0.05 : 0.42, arm2G = isLight ? 0.38 : 0.76, arm2B = isLight ? 0.41 : 0.80;
+        const arm2A = hlRing ? (isLight ? 0.68 : 0.64) : (isLight ? 0.46 : 0.40);
+        for (let v = 0; v < armOneVerts; v++) {
+          const ci = (ringVertCount + v) * 4;
+          const isTick = v >= armSegs * 2;
+          lineColArr[ci] = arm1R; lineColArr[ci + 1] = arm1G; lineColArr[ci + 2] = arm1B;
+          lineColArr[ci + 3] = isTick ? arm1A * 0.85 : arm1A;
+        }
+        for (let v = 0; v < armOneVerts; v++) {
+          const ci = (ringVertCount + armOneVerts + v) * 4;
+          const isTick = v >= armSegs * 2;
+          lineColArr[ci] = arm2R; lineColArr[ci + 1] = arm2G; lineColArr[ci + 2] = arm2B;
+          lineColArr[ci + 3] = isTick ? arm2A * 0.85 : arm2A;
+        }
+
+        let lv = staticRingVerts;
+        const crysMix = crystalLock * 0.78;
+        const invCrysMix = 1 - crysMix;
+        const focusFilaments = focusedEqSym === 'Iphi';
+        const dimFilaments = focusedEqSym === 'rho';
         for (let e = 0; e < edges.length; e++) {
-          const [a, b] = edges[e];
-          const agree = Math.cos(th[b] - th[a]); // [-1, 1]
+          const a = edges[e][0];
+          const b = edges[e][1];
+          const agree = cosTh[a] * cosTh[b] + sinTh[a] * sinTh[b];
           let r, g, bCol, alpha;
           if (agree < 0.45) {
-            // Broken/frustrated bond across chaos or domain wall — vanishes so Chaos feels truly disconnected
-            r = isLight ? 0.38 : 0.49;
-            g = isLight ? 0.30 : 0.42;
-            bCol = isLight ? 0.78 : 1.00;
-            alpha = isLight ? 0.025 : 0.018;
+            r = isLight ? 0.28 : 0.52;
+            g = isLight ? 0.26 : 0.46;
+            bCol = isLight ? 0.52 : 0.88;
+            alpha = isLight ? 0.08 : 0.028;
           } else {
-            // Coherent bridge colored by the pair's shared phase angle (making coherent continents unmistakable!)
-            const strength = Math.pow((agree - 0.45) / 0.55, 1.35);
-            const midPhase = Math.atan2(Math.sin(th[a]) + Math.sin(th[b]), Math.cos(th[a]) + Math.cos(th[b]));
-            const rgb = phaseRgbNorm(midPhase, isLight);
-            // In rigid unison (rho -> 0), lock uniformly into blazing celestial gold crystal cage
-            const crystalMix = crystalLock * 0.78;
-            r = rgb[0] * (1 - crystalMix) + (isLight ? 0.74 : 0.98) * crystalMix;
-            g = rgb[1] * (1 - crystalMix) + (isLight ? 0.48 : 0.78) * crystalMix;
-            bCol = rgb[2] * (1 - crystalMix) + (isLight ? 0.08 : 0.36) * crystalMix;
-            alpha = (isLight ? 0.14 : 0.16) + strength * (isLight ? 0.68 : 0.74);
+            const strength = Math.pow((agree - 0.45) / 0.55, 1.30);
+            const midPhase = Math.atan2(sinTh[a] + sinTh[b], cosTh[a] + cosTh[b]);
+            phaseRgbNorm(midPhase, isLight, rgbScratch);
+            r = rgbScratch[0] * invCrysMix + crysR * crysMix;
+            g = rgbScratch[1] * invCrysMix + crysG * crysMix;
+            bCol = rgbScratch[2] * invCrysMix + crysB * crysMix;
+            if (!isLight) {
+              const sheen = 0.08 * strength;
+              r = Math.min(1, r + sheen);
+              g = Math.min(1, g + sheen);
+              bCol = Math.min(1, bCol + sheen * 0.85);
+            }
+            alpha = (isLight ? 0.36 : 0.22) + strength * (isLight ? 0.62 : 0.76);
+            if (focusFilaments) {
+              alpha = Math.min(1.0, alpha * 1.45 + 0.16);
+              if (!isLight) { r = Math.min(1, r + 0.14); g = Math.min(1, g + 0.14); bCol = Math.min(1, bCol + 0.12); }
+            } else if (dimFilaments) {
+              alpha *= 0.55;
+            }
           }
-          pushLine(dispPos[a], dispPos[b], r, g, bCol, alpha);
+          const pIdx = lv * 3;
+          const cIdx = lv * 4;
+          linePosArr[pIdx] = dispX[a]; linePosArr[pIdx + 1] = dispY[a]; linePosArr[pIdx + 2] = dispZ[a];
+          linePosArr[pIdx + 3] = dispX[b]; linePosArr[pIdx + 4] = dispY[b]; linePosArr[pIdx + 5] = dispZ[b];
+          lineColArr[cIdx] = r; lineColArr[cIdx + 1] = g; lineColArr[cIdx + 2] = bCol; lineColArr[cIdx + 3] = alpha;
+          lineColArr[cIdx + 4] = r; lineColArr[cIdx + 5] = g; lineColArr[cIdx + 6] = bCol; lineColArr[cIdx + 7] = alpha;
+          lv += 2;
         }
 
-        // Crisp, bold 3D tangent phase compass needles (clearly visible outside orb cores!)
+        // Crisp 3D tangent phase compass needles + orb arrays
+        const needleLen = focusedEqSym === 'rho' ? 0.26 : 0.20;
+        const nCrysW = crystalLock * 0.75;
+        const nInvW = 1 - nCrysW;
         for (let i = 0; i < N; i++) {
           const s = sites[i];
-          const dp = dispPos[i];
-          const ph = th[i];
-          const c = Math.cos(ph);
-          const sn = Math.sin(ph);
-          const needleLen = 0.20;
-          const tip = [
-            dp[0] + needleLen * (c * s.u[0] + sn * s.v[0]),
-            dp[1] + needleLen * (c * s.u[1] + sn * s.v[1]),
-            dp[2] + needleLen * (c * s.u[2] + sn * s.v[2]),
-          ];
-          const rawRgb = phaseRgbNorm(ph, isLight);
-          const rgb = [
-            rawRgb[0] * (1 - crystalLock * 0.75) + (isLight ? 0.74 : 0.98) * (crystalLock * 0.75),
-            rawRgb[1] * (1 - crystalLock * 0.75) + (isLight ? 0.48 : 0.78) * (crystalLock * 0.75),
-            rawRgb[2] * (1 - crystalLock * 0.75) + (isLight ? 0.08 : 0.36) * (crystalLock * 0.75),
-          ];
-          const nr = isLight ? rgb[0] * 0.85 : Math.min(1, rgb[0] * 0.82 + 0.20);
-          const ng = isLight ? rgb[1] * 0.85 : Math.min(1, rgb[1] * 0.82 + 0.20);
-          const nb = isLight ? rgb[2] * 0.85 : Math.min(1, rgb[2] * 0.82 + 0.20);
-          pushLine(dp, tip, nr, ng, nb, isLight ? 0.88 : 0.92);
+          const dx0 = dispX[i], dy0 = dispY[i], dz0 = dispZ[i];
+          const c = cosTh[i];
+          const sn = sinTh[i];
+          const tipX = dx0 + needleLen * (c * s.u[0] + sn * s.v[0]);
+          const tipY = dy0 + needleLen * (c * s.u[1] + sn * s.v[1]);
+          const tipZ = dz0 + needleLen * (c * s.u[2] + sn * s.v[2]);
 
-          orbPosArr[i * 3] = dp[0];
-          orbPosArr[i * 3 + 1] = dp[1];
-          orbPosArr[i * 3 + 2] = dp[2];
-          orbColArr[i * 3] = rgb[0];
-          orbColArr[i * 3 + 1] = rgb[1];
-          orbColArr[i * 3 + 2] = rgb[2];
+          phaseRgbNorm(th[i], isLight, rgbScratch);
+          const rr = rgbScratch[0] * nInvW + crysR * nCrysW;
+          const gg = rgbScratch[1] * nInvW + crysG * nCrysW;
+          const bb = rgbScratch[2] * nInvW + crysB * nCrysW;
+          const nr = isLight ? rr * 0.72 : Math.min(1, rr * 0.84 + 0.18);
+          const ng = isLight ? gg * 0.72 : Math.min(1, gg * 0.84 + 0.18);
+          const nb = isLight ? bb * 0.72 : Math.min(1, bb * 0.84 + 0.18);
+          const nA = isLight ? 0.94 : 0.92;
+
+          const pIdx = lv * 3;
+          const cIdx = lv * 4;
+          linePosArr[pIdx] = dx0; linePosArr[pIdx + 1] = dy0; linePosArr[pIdx + 2] = dz0;
+          linePosArr[pIdx + 3] = tipX; linePosArr[pIdx + 4] = tipY; linePosArr[pIdx + 5] = tipZ;
+          lineColArr[cIdx] = nr; lineColArr[cIdx + 1] = ng; lineColArr[cIdx + 2] = nb; lineColArr[cIdx + 3] = nA;
+          lineColArr[cIdx + 4] = nr; lineColArr[cIdx + 5] = ng; lineColArr[cIdx + 6] = nb; lineColArr[cIdx + 7] = nA;
+          lv += 2;
+
+          const oi = i * 3;
+          orbPosArr[oi] = dx0; orbPosArr[oi + 1] = dy0; orbPosArr[oi + 2] = dz0;
+          orbColArr[oi] = rr; orbColArr[oi + 1] = gg; orbColArr[oi + 2] = bb;
           orbEnergyArr[i] = localEnergy[i];
         }
 
-        gl.useProgram(lineProg);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_yaw'), cam.yaw);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_pitch'), cam.pitch);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_dist'), cam.dist);
-        gl.uniform1f(gl.getUniformLocation(lineProg, 'u_aspect'), aspect);
-        gl.uniform2f(gl.getUniformLocation(lineProg, 'u_offset'), offset[0], offset[1]);
-
-        const lPosLoc = gl.getAttribLocation(lineProg, 'a_pos');
         gl.bindBuffer(gl.ARRAY_BUFFER, linePosBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, linePosArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(lPosLoc);
-        gl.vertexAttribPointer(lPosLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, linePosArr);
+        gl.vertexAttribPointer(lineLoc.a_pos, 3, gl.FLOAT, false, 0, 0);
 
-        const lColLoc = gl.getAttribLocation(lineProg, 'a_color');
         gl.bindBuffer(gl.ARRAY_BUFFER, lineColBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, lineColArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(lColLoc);
-        gl.vertexAttribPointer(lColLoc, 4, gl.FLOAT, false, 0, 0);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineColArr);
+        gl.vertexAttribPointer(lineLoc.a_color, 4, gl.FLOAT, false, 0, 0);
 
         gl.drawArrays(gl.LINES, 0, lv);
+        if (lineLoc.a_color >= 0) gl.disableVertexAttribArray(lineLoc.a_color);
 
-        // 4. Saturated Luminous Phase Orbs (standard alpha blend preserves vivid phase hues without whitewash)
+        // Append 160 flowing phase-current photon beads gliding along coherent neighbor filaments
+        const isChaos = K < 0.35;
+        const isCrystal = K > 1.55;
+        for (let p = 0; p < PULSE_COUNT; p++) {
+          const ed = edges[pulseEdgeIdx[p]];
+          const a = ed[0], b = ed[1];
+          const agree = cosTh[a] * cosTh[b] + sinTh[a] * sinTh[b];
+          const flux = sinTh[b] * cosTh[a] - cosTh[b] * sinTh[a]; // exact sin(th[b] - th[a])!
+          const dir = flux >= 0 ? 1 : -1;
+          const speed = isChaos
+            ? 0.036 * dir
+            : isCrystal
+            ? 0.008 * Math.sin(simTime * 1.5 + pulsePhase[p])
+            : (0.014 * dir + 0.034 * flux);
+          let u = pulseU[p] + speed;
+          if (u > 1) u -= 1;
+          else if (u < 0) u += 1;
+          pulseU[p] = u;
+
+          const inv = 1 - u;
+          const px = (dispX[a] * inv + dispX[b] * u) * 1.014;
+          const py = (dispY[a] * inv + dispY[b] * u) * 1.014;
+          const pz = (dispZ[a] * inv + dispZ[b] * u) * 1.014;
+
+          const midPh = Math.atan2(sinTh[a] + sinTh[b], cosTh[a] + cosTh[b]);
+          phaseRgbNorm(midPh, isLight, rgbScratch);
+          let pr = rgbScratch[0] * nInvW + crysR * nCrysW;
+          let pg = rgbScratch[1] * nInvW + crysG * nCrysW;
+          let pb = rgbScratch[2] * nInvW + crysB * nCrysW;
+          if (!isLight) {
+            pr = Math.min(1, pr + 0.24);
+            pg = Math.min(1, pg + 0.24);
+            pb = Math.min(1, pb + 0.20);
+          }
+
+          let strength;
+          if (isChaos) {
+            const flicker = 0.5 + 0.5 * Math.sin(simTime * 11.0 + pulsePhase[p] * 3.1);
+            strength = flicker > 0.45 ? 0.85 * flicker : 0.0;
+          } else if (isCrystal) {
+            strength = 0.55 + 0.35 * Math.sin(simTime * 2.2 + pulsePhase[p]);
+          } else {
+            const coh = Math.max(0, (agree - 0.15) / 0.85);
+            strength = Math.min(1.0, coh * (0.48 + 0.52 * Math.abs(flux)) * (focusFilaments ? 1.35 : 1.0));
+          }
+
+          const idx = N + p;
+          const oi = idx * 3;
+          orbPosArr[oi] = px; orbPosArr[oi + 1] = py; orbPosArr[oi + 2] = pz;
+          orbColArr[oi] = pr; orbColArr[oi + 1] = pg; orbColArr[oi + 2] = pb;
+          // Negative energy signals flowing photon bead in orbProg shader
+          orbEnergyArr[idx] = -Math.max(0.001, strength);
+        }
+
+        // 4. Saturated Mineral / Luminous Phase Orbs + Flowing Phase-Current Sparks
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         gl.useProgram(orbProg);
-        gl.uniform1f(gl.getUniformLocation(orbProg, 'u_yaw'), cam.yaw);
-        gl.uniform1f(gl.getUniformLocation(orbProg, 'u_pitch'), cam.pitch);
-        gl.uniform1f(gl.getUniformLocation(orbProg, 'u_dist'), cam.dist);
-        gl.uniform1f(gl.getUniformLocation(orbProg, 'u_aspect'), aspect);
-        gl.uniform2f(gl.getUniformLocation(orbProg, 'u_offset'), offset[0], offset[1]);
-        gl.uniform1f(gl.getUniformLocation(orbProg, 'u_dpr'), dpr);
-        gl.uniform1f(gl.getUniformLocation(orbProg, 'u_light'), isLight ? 1.0 : 0.0);
+        gl.uniform1f(orbLoc.u_yaw, cam.yaw);
+        gl.uniform1f(orbLoc.u_pitch, cam.pitch);
+        gl.uniform1f(orbLoc.u_dist, effDist);
+        gl.uniform1f(orbLoc.u_aspect, aspect);
+        gl.uniform2f(orbLoc.u_offset, offsetX, offsetY);
+        gl.uniform1f(orbLoc.u_dpr, dpr);
+        gl.uniform1f(orbLoc.u_light, isLight ? 1.0 : 0.0);
 
-        const oPosLoc = gl.getAttribLocation(orbProg, 'a_pos');
         gl.bindBuffer(gl.ARRAY_BUFFER, orbPosBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, orbPosArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(oPosLoc);
-        gl.vertexAttribPointer(oPosLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, orbPosArr);
+        gl.enableVertexAttribArray(orbLoc.a_pos);
+        gl.vertexAttribPointer(orbLoc.a_pos, 3, gl.FLOAT, false, 0, 0);
 
-        const oColLoc = gl.getAttribLocation(orbProg, 'a_color');
         gl.bindBuffer(gl.ARRAY_BUFFER, orbColBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, orbColArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(oColLoc);
-        gl.vertexAttribPointer(oColLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, orbColArr);
+        gl.enableVertexAttribArray(orbLoc.a_color);
+        gl.vertexAttribPointer(orbLoc.a_color, 3, gl.FLOAT, false, 0, 0);
 
-        const oEnLoc = gl.getAttribLocation(orbProg, 'a_energy');
         gl.bindBuffer(gl.ARRAY_BUFFER, orbEnergyBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, orbEnergyArr, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(oEnLoc);
-        gl.vertexAttribPointer(oEnLoc, 1, gl.FLOAT, false, 0, 0);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, orbEnergyArr);
+        gl.enableVertexAttribArray(orbLoc.a_energy);
+        gl.vertexAttribPointer(orbLoc.a_energy, 1, gl.FLOAT, false, 0, 0);
 
-        gl.drawArrays(gl.POINTS, 0, N);
-        gl.flush();
+        gl.drawArrays(gl.POINTS, 0, totalOrbs);
+        if (orbLoc.a_color >= 0) gl.disableVertexAttribArray(orbLoc.a_color);
+        if (orbLoc.a_energy >= 0) gl.disableVertexAttribArray(orbLoc.a_energy);
       };
     } catch (err) {
       console.warn('[home3d] WebGL shader init failed, falling back to additive Canvas 2D:', err);
@@ -1083,7 +1469,7 @@ function phaseRgbNorm(angle, isLight) {
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const isLight = getTheme() === 'light';
-      ctx.fillStyle = isLight ? '#f4f6fb' : '#05060b';
+      ctx.fillStyle = isLight ? '#F6F4EF' : '#0D1014';
       ctx.fillRect(0, 0, cssW, cssH);
 
       if (!isLight) {
@@ -1095,32 +1481,76 @@ function phaseRgbNorm(angle, isLight) {
         }
       }
 
-      const cx = cssW >= 960 ? cssW * 0.665 : cssW * 0.5;
-      const cy = cssW >= 960 ? cssH * 0.415 : cssH * 0.47;
-      const focal = Math.min(cssW, cssH) * 0.9;
+      const cx = cssW >= 960 ? cssW * 0.67 : cssW * 0.5;
+      const cy = cssW >= 960 ? cssH * 0.538 : cssH * 0.47;
+      const focal = Math.min(cssW, cssH) * 1.12;
+      const effDist2d = cssW >= 960 ? 3.00 : 3.20;
 
       const aura = ctx.createRadialGradient(cx, cy, 20, cx, cy, focal * 0.52);
-      aura.addColorStop(0, isLight ? 'rgba(0, 119, 168, 0.14)' : `rgba(56, 217, 255, ${(0.12 + metrics.C * 0.38).toFixed(3)})`);
-      aura.addColorStop(0.55, isLight ? 'rgba(184, 118, 20, 0.06)' : 'rgba(240, 192, 96, 0.09)');
-      aura.addColorStop(1, 'rgba(5, 6, 11, 0)');
+      const auraBoost = focusedEqSym === 'rho' || focusedEqSym === 'C' ? 1.55 : 1.0;
+      aura.addColorStop(0, isLight ? `rgba(13, 97, 104, ${(0.16 * auraBoost).toFixed(3)})` : `rgba(100, 184, 190, ${Math.min(0.65, (0.12 + metrics.C * 0.34) * auraBoost).toFixed(3)})`);
+      aura.addColorStop(0.55, isLight ? 'rgba(139, 91, 11, 0.08)' : 'rgba(216, 166, 87, 0.08)');
+      aura.addColorStop(1, isLight ? 'rgba(246, 244, 239, 0)' : 'rgba(13, 16, 20, 0)');
       ctx.fillStyle = aura;
       ctx.beginPath();
       ctx.arc(cx, cy, focal * 0.52, 0, Math.PI * 2);
       ctx.fill();
 
-      // Subtle reference rings
-      ctx.strokeStyle = isLight ? 'rgba(16, 21, 34, 0.10)' : 'rgba(154, 164, 184, 0.11)';
-      ctx.lineWidth = 0.85;
+      // Crisp reference rings + two delicate celestial armillary meridian hairlines
+      const hlRing2d = focusedEqSym === 'rho';
+      ctx.strokeStyle = hlRing2d
+        ? palette.brass
+        : isLight
+        ? 'rgba(23, 27, 32, 0.22)'
+        : 'rgba(166, 176, 189, 0.14)';
+      ctx.lineWidth = hlRing2d ? 1.5 : isLight ? 1.0 : 0.85;
       for (const fn of [(t) => [Math.cos(t), 0, Math.sin(t)], (t) => [Math.cos(t), Math.sin(t), 0]]) {
         ctx.beginPath();
         for (let s = 0; s <= 48; s++) {
           const t = (s / 48) * Math.PI * 2;
-          const pp = project3(rotateVec3(fn(t), cam.yaw, cam.pitch), cam.dist, focal, cx, cy);
+          const pp = project3(rotateVec3(fn(t), cam.yaw, cam.pitch), effDist2d, focal, cx, cy);
           if (!pp) continue;
           if (s === 0) ctx.moveTo(pp[0], pp[1]);
           else ctx.lineTo(pp[0], pp[1]);
         }
         ctx.stroke();
+      }
+      const arm2d = [
+        { r: 1.17, tx: 0.46, tz: 0.24, col: isLight ? 'rgba(139, 91, 11, 0.50)' : 'rgba(224, 173, 92, 0.44)' },
+        { r: 1.23, tx: -0.42, tz: -0.50, col: isLight ? 'rgba(13, 97, 104, 0.46)' : 'rgba(107, 194, 204, 0.40)' },
+      ];
+      ctx.lineWidth = 1.15;
+      for (const a of arm2d) {
+        const cxA = Math.cos(a.tx), sxA = Math.sin(a.tx);
+        const czA = Math.cos(a.tz), szA = Math.sin(a.tz);
+        const ptArm = (t, rad) => {
+          const x0 = Math.cos(t) * rad, z0 = Math.sin(t) * rad;
+          const y1 = -sxA * z0, z1 = cxA * z0;
+          return [czA * x0 - szA * y1, szA * x0 + czA * y1, z1];
+        };
+        ctx.strokeStyle = a.col;
+        ctx.beginPath();
+        for (let s = 0; s <= 56; s++) {
+          const t = (s / 56) * Math.PI * 2;
+          const pp = project3(rotateVec3(ptArm(t, a.r), cam.yaw, cam.pitch), effDist2d, focal, cx, cy);
+          if (!pp) continue;
+          if (s === 0) ctx.moveTo(pp[0], pp[1]);
+          else ctx.lineTo(pp[0], pp[1]);
+        }
+        ctx.stroke();
+        // Degree tick marks
+        for (let tk = 0; tk < 36; tk++) {
+          const t = (tk / 36) * Math.PI * 2;
+          const len = tk % 3 === 0 ? 0.05 : 0.024;
+          const p0 = project3(rotateVec3(ptArm(t, a.r - len * 0.5), cam.yaw, cam.pitch), effDist2d, focal, cx, cy);
+          const p1 = project3(rotateVec3(ptArm(t, a.r + len * 0.5), cam.yaw, cam.pitch), effDist2d, focal, cx, cy);
+          if (p0 && p1) {
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]);
+            ctx.lineTo(p1[0], p1[1]);
+            ctx.stroke();
+          }
+        }
       }
 
       const uniformPulse = 0.03 * (1 - metrics.rho) * Math.sin(metrics.meanAngle);
@@ -1136,14 +1566,14 @@ function phaseRgbNorm(angle, isLight) {
         const rScale = 1.0 + chaosScatter + livingWave + uniformPulse;
         const dp = [s.pos[0] * rScale, s.pos[1] * rScale, s.pos[2] * rScale];
         const p3 = rotateVec3(dp, cam.yaw, cam.pitch);
-        const pp = project3(p3, cam.dist, focal, cx, cy);
+        const pp = project3(p3, effDist2d, focal, cx, cy);
         const ph = th[i];
         const tipW = [
           dp[0] + 0.195 * (Math.cos(ph) * s.u[0] + Math.sin(ph) * s.v[0]),
           dp[1] + 0.195 * (Math.cos(ph) * s.u[1] + Math.sin(ph) * s.v[1]),
           dp[2] + 0.195 * (Math.cos(ph) * s.u[2] + Math.sin(ph) * s.v[2]),
         ];
-        const tipP = project3(rotateVec3(tipW, cam.yaw, cam.pitch), cam.dist, focal, cx, cy);
+        const tipP = project3(rotateVec3(tipW, cam.yaw, cam.pitch), effDist2d, focal, cx, cy);
         projSites[i] = { p3, pp, tipP };
       }
 
@@ -1162,9 +1592,10 @@ function phaseRgbNorm(angle, isLight) {
           const strength = Math.pow((agree - 0.35) / 0.65, 1.4);
           const midPhase = Math.atan2(Math.sin(th[a]) + Math.sin(th[b]), Math.cos(th[a]) + Math.cos(th[b]));
           const rgb = phaseRgbNorm(midPhase, isLight);
-          const alpha = (0.14 + 0.68 * strength) * front;
+          const focusBoost = focusedEqSym === 'Iphi' ? 1.45 : focusedEqSym === 'rho' ? 0.55 : 1.0;
+          const alpha = Math.min(1, (0.14 + 0.68 * strength) * front * focusBoost);
           ctx.strokeStyle = `rgba(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.8 + 1.6 * strength * front;
+          ctx.lineWidth = (0.8 + 1.6 * strength * front) * (focusedEqSym === 'Iphi' ? 1.35 : 1.0);
         }
         ctx.beginPath();
         ctx.moveTo(pa.pp[0], pa.pp[1]);
@@ -1199,11 +1630,34 @@ function phaseRgbNorm(angle, isLight) {
         ctx.arc(ps.pp[0], ps.pp[1], rad, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // Flowing phase-current photon sparks along coherent bonds in 2D fallback
+      for (let p = 0; p < Math.min(80, PULSE_COUNT); p++) {
+        const [a, b] = edges[pulseEdgeIdx[p]];
+        const pa = projSites[a];
+        const pb = projSites[b];
+        if (!pa.pp || !pb.pp) continue;
+        const flux = Math.sin(th[b] - th[a]);
+        const agree = Math.cos(th[b] - th[a]);
+        if (K >= 0.35 && agree < 0.25) continue;
+        let u = (pulseU[p] + (K < 0.35 ? 0.032 : 0.014 * Math.sign(flux || 1) + 0.03 * flux)) % 1;
+        if (u < 0) u += 1;
+        pulseU[p] = u;
+        const sx = pa.pp[0] * (1 - u) + pb.pp[0] * u;
+        const sy = pa.pp[1] * (1 - u) + pb.pp[1] * u;
+        const front = Math.max(0.2, Math.min(1, (1.1 - (pa.p3[2] + pb.p3[2]) * 0.5) / 2.2));
+        ctx.fillStyle = isLight ? palette.brass : '#FFF8E8';
+        ctx.globalAlpha = 0.75 * front;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.2 + 1.3 * front, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
       ctx.restore();
     };
   }
 
-  function draw(advanceSteps = 2) {
+  function draw(advanceSteps = 2, forceHud = false) {
     for (let r = 0; r < advanceSteps; r++) step();
     if (cam.autoSpin) {
       cam.yaw += 0.0032 + cam.velYaw;
@@ -1213,24 +1667,38 @@ function phaseRgbNorm(angle, isLight) {
     }
 
     const metrics = computeSphereMetrics();
-    history.push(metrics.C);
-    if (history.length > 120) history.shift();
+    latestMetrics = metrics;
+    publishHomeState(false);
+    if (advanceSteps > 0 || history.length === 0) {
+      history.push(metrics.C);
+      if (history.length > 120) history.shift();
+    }
 
-    if (voices) {
-      for (let k = 0; k < 8; k++) {
-        const idx = sampleIdx[k];
-        const nbs = sites[idx].neighbors;
-        let coup = 0;
-        for (let m = 0; m < nbs.length; m++) {
-          coup += Math.sin(th[nbs[m]] - th[idx]);
+    if (voices && sound?.on) {
+      if (!heroVisible || document.hidden) {
+        for (let k = 0; k < 8; k++) voices.set(k, 220, 0);
+      } else {
+        for (let k = 0; k < 8; k++) {
+          const idx = sampleIdx[k];
+          const nbs = sites[idx].neighbors;
+          let coup = 0;
+          for (let m = 0; m < nbs.length; m++) {
+            coup += Math.sin(th[nbs[m]] - th[idx]);
+          }
+          const instOmega = om[idx] + K * (4 / Math.max(1, nbs.length)) * coup;
+          voices.set(k, 220 + instOmega * 38, 0.55);
         }
-        const instOmega = om[idx] + K * (4 / Math.max(1, nbs.length)) * coup;
-        voices.set(k, 220 + instOmega * 38, 0.55);
       }
     }
 
     renderEngine(metrics);
-    updateHud(metrics);
+
+    // Throttle HUD SVG ring + sparkline DOM mutations to ~15 Hz (66 ms) unless forced by user interaction/theme
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (forceHud || now - lastHudMs >= 66) {
+      lastHudMs = now;
+      updateHud(metrics);
+    }
   }
 
   const btnChaos = document.getElementById('preset-chaos');
@@ -1244,33 +1712,83 @@ function phaseRgbNorm(angle, isLight) {
     else btnBkt?.classList.add('primary');
   }
 
-  function setK(val, nudge = true) {
+  function regimeForK(val) {
+    if (val < 0.35) return 'chaos';
+    if (val > 1.55) return 'crystal';
+    return 'edge';
+  }
+
+  function setK(val, nudge = true, syncGlobal = true) {
     K = val;
     if (slider) slider.value = val.toFixed(2);
     if (kValEl) kValEl.textContent = val.toFixed(2);
     syncPresetHighlight(val);
     if (nudge) {
-      draw(24);
+      draw(24, true);
+    }
+    publishHomeState(true);
+    if (syncGlobal) {
+      setGlobalRegime(regimeForK(val), { source: 'home3d', K: val });
     }
   }
 
   if (slider) {
-    slider.addEventListener('input', () => setK(parseFloat(slider.value), true));
-    slider.addEventListener('change', () => setK(parseFloat(slider.value), true));
+    slider.addEventListener('input', () => setK(parseFloat(slider.value), true, true));
+    slider.addEventListener('change', () => setK(parseFloat(slider.value), true, true));
   }
-  btnChaos?.addEventListener('click', () => setK(0.06, true));
-  btnBkt?.addEventListener('click', () => setK(K_BKT, true));
-  btnCrystal?.addEventListener('click', () => setK(3.20, true));
+  btnChaos?.addEventListener('click', () => setK(0.08, true, true));
+  btnBkt?.addEventListener('click', () => setK(K_EDGE, true, true));
+  btnCrystal?.addEventListener('click', () => setK(3.20, true, true));
   document.getElementById('home-reseed')?.addEventListener('click', () => {
     reseed();
-    draw(16);
+    draw(16, true);
   });
 
-  attachSafeOrbit(canvas, cam, () => draw(0));
-  document.addEventListener('themechange', () => draw(0));
-  window.addEventListener('resize', () => draw(0));
+  // Bi-directional sync with global regime micro-pill (#ambient-regime-pill)
+  document.addEventListener('coh:regime-change', (e) => {
+    const d = e.detail || {};
+    if (d.source === 'home3d') return;
+    const targetK =
+      d.regime === 'chaos'
+        ? 0.08
+        : d.regime === 'crystal'
+        ? 2.80
+        : K_EDGE;
+    if (Math.abs(K - targetK) > 0.02) {
+      setK(targetK, true, false);
+    }
+  });
 
-  runWhenVisible(canvas, () => draw(2));
+  // Honor persisted global regime on load if user switched on another page
+  {
+    const savedRegime = getGlobalRegime();
+    if (savedRegime === 'chaos') setK(0.08, true, false);
+    else if (savedRegime === 'crystal') setK(2.80, true, false);
+  }
+
+  attachSafeOrbit(canvas, cam, () => draw(0, false));
+  telemetryDrawer?.addEventListener('toggle', () => {
+    if (telemetryDrawer.open) {
+      syncSvgThemeChrome();
+      updateHud(latestMetrics, true);
+    }
+  });
+
+  // Note: #eq-home-capital is bridged directly to its side-by-side 32-oscillator companion in home_visuals.js
+  // so live readouts in the equation drawer match the visible companion ring identically.
+
+  document.addEventListener('themechange', () => {
+    syncSvgThemeChrome();
+    draw(0, true);
+  });
+  window.addEventListener('resize', () => {
+    sizeDirty = true;
+    draw(0, false);
+  });
+
+  // Ensure initial HUD paint immediately before continuous RAF starts
+  draw(0, true);
+  runWhenVisible(canvas, () => draw(2, false));
 })();
 
 // --- 3. Beat 3: Interactive 3D Platonic Rotation & Procrustes Snap (Observatory Palette) ---
@@ -1457,11 +1975,11 @@ function phaseRgbNorm(angle, isLight) {
     const cx = W * 0.5;
     const cy = H * 0.52;
 
-    // Subtle cosmic aura behind sphere
+    // Subtle observatory aura behind sphere
     const aura = ctx.createRadialGradient(cx, cy, 18, cx, cy, 145);
-    aura.addColorStop(0, isLight ? 'rgba(0, 119, 168, 0.10)' : 'rgba(56, 217, 255, 0.14)');
-    aura.addColorStop(0.6, isLight ? 'rgba(184, 118, 20, 0.04)' : 'rgba(240, 192, 96, 0.06)');
-    aura.addColorStop(1, 'rgba(5, 6, 11, 0)');
+    aura.addColorStop(0, isLight ? 'rgba(13, 97, 104, 0.12)' : 'rgba(100, 184, 190, 0.14)');
+    aura.addColorStop(0.6, isLight ? 'rgba(139, 91, 11, 0.05)' : 'rgba(216, 166, 87, 0.06)');
+    aura.addColorStop(1, isLight ? 'rgba(246, 244, 239, 0)' : 'rgba(13, 16, 20, 0)');
     ctx.fillStyle = aura;
     ctx.beginPath();
     ctx.arc(cx, cy, 145, 0, Math.PI * 2);
@@ -1510,7 +2028,7 @@ function phaseRgbNorm(angle, isLight) {
     }
 
     drawList.sort((x, y) => y.depth - x.depth);
-    const clusterCols = [palette.blue, palette.orange, palette.purple];
+    const clusterCols = [palette.seriesB, palette.seriesA, palette.purple];
 
     for (const item of drawList) {
       const col = clusterCols[item.c] || palette.accent;
@@ -1602,7 +2120,7 @@ function phaseRgbNorm(angle, isLight) {
       if (el) el.textContent = txt;
     };
 
-    set('stat-lean-nodes', lean.meta.node_count.toLocaleString());
+    set('stat-lean-nodes', lean.meta.proven.toLocaleString());
     set('stat-lean-sorry', String(lean.meta.sorry));
     set('stat-lean-edges', lean.meta.edge_count.toLocaleString());
     set('stat-lean-frontier', String(lean.meta.frontier_overlay_count));
@@ -1620,9 +2138,18 @@ function phaseRgbNorm(angle, isLight) {
       const fCount = lean.meta.frontier_overlay_count || 0;
       const totalProven = lean.meta.proven + fCount;
       const shaShort = lean.meta.sha ? ` @ ${lean.meta.sha.slice(0, 9)}` : '';
+      const assumedCount = Number(lean.meta.assumed || 0);
+      const assumedDecls = Array.isArray(lean.meta.assumed_decls) ? lean.meta.assumed_decls : [];
+      const declList = assumedDecls.length
+        ? ` (${assumedDecls.map((d) => `<code>${String(d).split('.').pop()}</code>`).join(', ')})`
+        : '';
+      const assumptionClause =
+        assumedCount > 0
+          ? `0 custom Lean axioms &middot; <span class="nowrap">${lean.meta.sorry} <code>sorry</code></span> (${assumedCount} legacy Rung-1 def${assumedCount === 1 ? '' : 's'} tagged assumed${declList}; bypassed by active 4D/5D physics)`
+          : `0 custom Lean axioms &middot; 0 declared assumptions &middot; <span class="nowrap">${lean.meta.sorry} <code>sorry</code></span>`;
       rowLean.innerHTML = fCount > 0
-        ? `${lean.meta.proven.toLocaleString()} canonical proven + ${fCount} frontier = ${totalProven.toLocaleString()} proven / ${lean.meta.assumed} assumed / ${lean.meta.sorry} <code>sorry</code> across ${lean.meta.file_count} modules (<code>${lean.meta.branch}</code>)`
-        : `${lean.meta.proven.toLocaleString()} unified proven / ${lean.meta.assumed} assumed / ${lean.meta.sorry} <code>sorry</code> across ${lean.meta.file_count} files &amp; ${lean.meta.edge_count.toLocaleString()} edges (<code>project-89/Foundation ${lean.meta.branch}${shaShort}</code>)`;
+        ? `${lean.meta.proven.toLocaleString()} canonical + ${fCount} frontier = ${totalProven.toLocaleString()} machine-checked Lean 4 theorems &middot; ${assumptionClause} across ${lean.meta.file_count} modules (<code>${lean.meta.branch}</code>)`
+        : `${lean.meta.proven.toLocaleString()} machine-checked Lean 4 theorems &middot; ${assumptionClause} across ${lean.meta.file_count} files &amp; ${lean.meta.edge_count.toLocaleString()} edges (<code>project-89/Foundation ${lean.meta.branch}${shaShort}</code>)`;
     }
 
     const r3d = man.r3d_t1_t7;

@@ -11,12 +11,45 @@
   "status_label": "PROVEN (Lean 4) · FABLE 5.2 R3 PASS",
   "title": "Dynamics on the Platonic Sphere",
   "subtitle": "Real-time dK/dt ≠ 0 frozen-bath updating, causal Sherman–Morrison precision geometry, and D-optimal active anchor selection",
+  "plain_hook": "Bringing a frozen geometric map to life so new observations expand knowledge in real time without distorting a single existing landmark.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "Static maps break the moment the world changes: re-solving everything from scratch shifts every coordinate, while naive updates let old meanings drift away. How can a geometric manifold absorb new experience continuously in real time?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Using exact rank-one precision updates and the Matrix Determinant Lemma, each arriving landmark expands the manifold’s geometric volume cleanly behind a frozen anchor bath—eliminating coordinate drift and sign flips while automatically selecting the most informative new anchors."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "Unfreezing the coupling field turns a static atlas into a living dynamical space that updates in milliseconds with zero retraining. Across five frozen language models, active volume-maximizing selection beats every standard baseline while staying mathematically verified in Lean 4."
+    }
+  ],
+  "visual_caption": "Fresh geometric landmarks arriving one by one on the unit sphere, expanding the spanned volume in real time while leaving existing anchors completely undisturbed.",
+  "pdf_url": "",
   "tldr": "Extends the static Platonic manifold into living time (dK/dt ≠ 0) via 19 Lean 4 theorems (CausalBurgShermanMorrison) and pure-physics NumPy/SciPy solvers in zero_nn v0.4.0. Proves exact Matrix Determinant Lemma log-det information-gain telescoping and shows frozen-bath zero-ODE resolvent insertion achieves +7.55 pp over naive updates while LivingPlatonicManifold D-optimal active anchor selection beats all four baselines across 5/5 frozen LLMs (Spearman ρ = 0.9597 with log-det volume).",
   "metrics": [
-    { "label": "Frozen-Bath Streaming Gain", "value": "+7.55 pp", "note": "Zero-ODE resolvent insertion (p_holm9 ≤ 0.0009)" },
-    { "label": "Active Anchor Selection", "value": "+5.33 pp @ N=64", "note": "Beats all 4 baselines at N=128 across 5/5 LLMs" },
-    { "label": "Log-Det Volume Tracking", "value": "ρ = 0.9597", "note": "Spearman correlation with exact subset log-det" },
-    { "label": "Lean 4 Formal Spine", "value": "19 Theorems", "note": "CausalBurgShermanMorrison.lean (0 sorry, R3 PASS)" }
+    {
+      "label": "Frozen-Bath Streaming Gain",
+      "value": "+7.55 pp",
+      "note": "Zero-ODE resolvent insertion (p_holm9 ≤ 0.0009)"
+    },
+    {
+      "label": "Active Anchor Selection",
+      "value": "+5.33 pp @ N=64",
+      "note": "Beats all 4 baselines at N=128 across 5/5 LLMs"
+    },
+    {
+      "label": "Log-Det Volume Tracking",
+      "value": "ρ = 0.9597",
+      "note": "Spearman correlation with exact subset log-det"
+    },
+    {
+      "label": "Lean 4 Formal Spine",
+      "value": "19 Theorems",
+      "note": "CausalBurgShermanMorrison.lean (0 sorry, R3 PASS)"
+    }
   ],
   "core_equation_id": "eq-paper-living-dynamics",
   "core_equation_badge": "PROVEN (Lean 4) · CausalBurgSM",

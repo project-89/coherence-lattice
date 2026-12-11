@@ -7,7 +7,7 @@ import "./glossary_terms.js";
    ================================================================ */
 
 import {
-  palette, setupHiDPICanvas, makeSlider, runWhenVisible,
+  palette, setupHiDPICanvas, makeSlider, redrawOnTheme,
   R0 as exactR0, K_BKT
 } from '../common.js';
 
@@ -209,14 +209,14 @@ function initAlphaHero() {
     ctx.textAlign = 'left';
     ctx.fillText('CODATA 137.0360', Math.max(padL, Math.min(xCodata - 10, W - 120)), padT - 8);
 
-    // Three/four horizontal tier rows (row labels live cleanly in left gutter, never touching CODATA line)
+    // Three/four horizontal tier rows (distinct seriesA amber vs seriesB teal — zero Dark-Mode cyan collision!)
     const rows = [
-      { label: 'Static (Tier 2 neg.)', val: invAlphaStatic, color: P.orange, sub: '4.4% off' },
-      { label: 'Bare BKT (Tier 2)', val: invAlphaLiving, color: P.accent, sub: '28.8 ppm' },
+      { label: 'Static (Tier 2 neg.)', val: invAlphaStatic, color: P.burgundy, sub: '4.4% off' },
+      { label: 'Bare BKT (Tier 2)', val: invAlphaLiving, color: P.seriesA, sub: formatPpm(invAlphaLiving, CODATA) },
       { label: 'Current Slider', val: bare, color: P.purple, sub: formatPpm(bare, CODATA) }
     ];
     if (showLce) {
-      rows.push({ label: 'LCE Model (Tier 4)', val: invAlphaLce, color: P.blue, sub: compact ? '1.5 ppb' : '1.5 ppb (within-scheme)' });
+      rows.push({ label: 'LCE Model (Tier 4)', val: invAlphaLce, color: P.seriesB, sub: compact ? '1.5 ppb' : '1.5 ppb (within-scheme)' });
     }
 
     const rowStep = plotH / (rows.length + 0.35);
@@ -286,9 +286,9 @@ function initAlphaHero() {
   }
 
   renderControls();
-  runWhenVisible(canvas, draw);
+  draw();
+  redrawOnTheme(draw);
   window.addEventListener('resize', handleResize);
-  document.addEventListener('themechange', draw);
 }
 
 function hydrateTiers(tiers) {

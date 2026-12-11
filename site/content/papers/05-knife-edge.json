@@ -11,12 +11,45 @@
   "status_label": "FALSIFIED / SCOPED NEGATIVE WITH MECHANISM",
   "title": "Knife-Edge States in Lossy KV-Cache Compression",
   "subtitle": "A negative result with a mechanism: why separatrix decode flips cannot be repaired or cheaply detected from the compressed side",
+  "plain_hook": "Why lossy memory compression silently flips rare critical decisions—and why no compressed-side alarm can warn you before it happens.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "Compressed context caches often look virtually identical to full memory on average scores, yet occasionally flip an important answer completely. Can a lightweight detector or targeted patch repair those rare flips from the compressed side?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Across eleven pre-registered tests—seven repair methods and four compressed-side detectors—every single attempt failed to catch or fix the flips. The mechanism is a sharp decision separatrix: once compressed dynamics slide into the wrong attractor valley, the wrong valley looks locally just as calm and smooth as the right one."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "A clean negative result with a clear physical mechanism is a gift to engineering. Knowing that compressed-side detection is equivalent to re-running exact shadow decoding ended a dead-end search and guided the pivot toward lossless, reversible folded virtual memory."
+    }
+  ],
+  "visual_caption": "A sharp phase-transition separatrix dividing calm reversible folding from sudden basin collapse, where wrong attractors look deceptively smooth from the inside.",
+  "pdf_url": "",
   "tldr": "Across eleven pre-registered experiments on Gemma4-26B-A4B-it (16K context)—seven repair actuators including gradient-oracle exact rows and four gate detectors including a unit-verified differential two-point probe—every attempt to repair or cheaply detect rare knife-edge decode flips from lossy KV summaries failed. The mechanism is one-dominant-attractor capture at a decision separatrix: detection is equivalent to shadow decode, motivating lossless reversible virtual memory (M7+M8) over lossy eviction.",
   "metrics": [
-    { "label": "Pre-Registered Experiments", "value": "11 Refuted", "note": "7 repair actuators + 4 compressed-side detectors" },
-    { "label": "Flips Recovered by Repair", "value": "0 / 6", "note": "Granularity sweep flat over 2.5 orders of magnitude" },
-    { "label": "Root Mechanism", "value": "Separatrix Capture", "note": "Wrong basin is locally as smooth as the right one" },
-    { "label": "Design Consequence", "value": "M7 + M8 Unfold", "note": "Reversible virtual memory instead of lossy eviction" }
+    {
+      "label": "Pre-Registered Experiments",
+      "value": "11 Refuted",
+      "note": "7 repair actuators + 4 compressed-side detectors"
+    },
+    {
+      "label": "Flips Recovered by Repair",
+      "value": "0 / 6",
+      "note": "Granularity sweep flat over 2.5 orders of magnitude"
+    },
+    {
+      "label": "Root Mechanism",
+      "value": "Separatrix Capture",
+      "note": "Wrong basin is locally as smooth as the right one"
+    },
+    {
+      "label": "Design Consequence",
+      "value": "M7 + M8 Unfold",
+      "note": "Reversible virtual memory instead of lossy eviction"
+    }
   ],
   "core_equation_id": "eq-paper-knife-edge",
   "core_equation_badge": "MEASURED REFUTATION · 0 LEAN NODES",

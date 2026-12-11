@@ -1,0 +1,132 @@
+<!-- @meta
+{
+  "title": "15. From t = 0 to Today: The Cosmic Timeline",
+  "track": "curriculum",
+  "trackLabel": "Part IV · Universe in Plain Geometry",
+  "subtitle": "Six continuous eras of cosmic history — from a smooth quantum start through inflation, matter beating antimatter, invisible dark matter, ghostly neutrinos, and today’s gentle dark energy",
+  "description": "Zero-jargon interactive cosmic history scrubber from t = 0 to 13.8 billion years: explore no-boundary genesis, coherence inflation, cosmic crystallization, matter-antimatter survival, singlet dark matter, neutrinos, and ghost-free dark energy.",
+  "prerequisites": [
+    { "label": "14. The Cosmic Sudoku (3 Families)", "href": "/curriculum/cosmos/03-cosmic-sudoku-three-families.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/cosmos_toys.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Curriculum</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/cosmos/">Part IV &middot; Plain Geometry</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Lesson 15 / 16</span>
+</nav>
+
+<h1>15. From $t = 0$ to Today: The Cosmic Timeline<span class="subtitle">Six connected chapters of cosmic history&mdash;told as one continuous story of growing structure (coherence ascent) across 13.8 billion years</span></h1>
+
+<p class="lead">
+  A real physical framework cannot explain particle weights in a laboratory and then wave its hands about how the universe began, why anything survived antimatter, or why galaxies are accelerating apart today. Remarkably, the exact same living liquid-crystal geometry and three-family <code>(3, 7, 5, 1)</code> particle cast from Lessons 12&ndash;14 stitch together one unbroken cosmic story across six eras.
+</p>
+
+<div class="predict-card">
+  <div class="predict-kicker">Pause &amp; Predict</div>
+  <p class="no-indent">
+    In the early universe, matter and antimatter were created in almost identical amounts&mdash;and whenever a particle meets its antiparticle, both vanish in a flash of light. How huge an advantage did matter need in order to build every star, planet, and person we see today: 50% more? 1% more? Or just <strong>6 extra particles out of every 10 billion</strong>? Scrub through the six eras below (or press <strong>Play Cosmic Tour</strong>) to watch the whole 13.8-billion-year story unfold!
+  </p>
+</div>
+
+<figure class="interactive-panel learn-toy-stage" id="fig-cosmos-timeline">
+  <canvas id="canvas-cosmos-timeline" width="740" height="350" aria-label="Interactive cosmic history scrubber animating six eras from t = 0 smooth quantum cap through inflation, crystallization, dark matter, neutrinos, and dark energy"></canvas>
+  <div class="learn-controls-bar">
+    <div class="control">
+      <label for="timeline-slider"><span>Cosmic Time Scrubber ($t = 0 \to 13.8$ Billion Years)</span></label>
+      <input id="timeline-slider" type="range" min="0" max="100" step="1" value="4">
+    </div>
+    <div class="control-actions">
+      <button type="button" data-era-idx="0" class="primary">1. First Tick</button>
+      <button type="button" data-era-idx="1">2. Inflation</button>
+      <button type="button" data-era-idx="2">3. Warm-Up &amp; Matter</button>
+      <button type="button" data-era-idx="3">4. Dark Matter</button>
+      <button type="button" data-era-idx="4">5. Neutrinos</button>
+      <button type="button" data-era-idx="5">6. Dark Energy</button>
+      <button type="button" id="timeline-autoplay">Play Cosmic Tour</button>
+    </div>
+  </div>
+  <div class="card-grid" style="margin-top:0.85rem;gap:0.75rem;">
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">Era &amp; Clock</div>
+      <p id="tl-card-era" class="no-indent" style="margin:0;font-weight:600;">1. The First Tick (Smooth Start) &middot; t = 0</p>
+    </div>
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">Temperature &amp; Scale</div>
+      <p id="tl-card-temp" class="no-indent" style="margin:0;">Quantum Horizon &middot; Size ~ 10<sup>&minus;27</sup> cm</p>
+    </div>
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">What Happened</div>
+      <p id="tl-card-what" class="no-indent" style="margin:0;">Spacetime starts as a smooth rounded cap with no jagged singularity.</p>
+    </div>
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">Telescope / Detector Today</div>
+      <p id="tl-card-scope" class="no-indent" style="margin:0;">Upcoming cosmic-microwave space &amp; ground telescopes (LiteBIRD &amp; CMB-S4)</p>
+    </div>
+  </div>
+  <figcaption style="margin-top:0.75rem;">
+    <strong>Interactive Toy #4:</strong> Drag the logarithmic time slider or click any of the six eras to watch how one unified geometry transitions from a smooth quantum start all the way to today&rsquo;s accelerating cosmic web.
+  </figcaption>
+</figure>
+
+<h2>Six Chapters in One Unbroken Arc</h2>
+
+<ol>
+  <li><strong>The First Tick ($t = 0$):</strong> Just like Earth&rsquo;s South Pole has no sharp edge even though latitude starts at $90^\circ\,\text{S}$, our universe begins as a smooth, rounded four-dimensional dome (technically a 4D Euclidean cap) that glues seamlessly onto cosmic expansion&mdash;no jagged Big Bang singularity.</li>
+  <li><strong>Cosmic Stretching (Inflation):</strong> The coherence field smoothly unrolls space flat and stretches microscopic quantum ripples to cosmic size, planting the seeds of every galaxy while staying safely below quantum limits inside a tight two-sided band. It predicts faint, ancient gravitational-wave ripples across the baby sky (a tiny strength ratio of $r = 0.0035\text{--}0.0071$), right inside the target window of upcoming cosmic-microwave space telescopes like <strong>LiteBIRD</strong>.</li>
+  <li><strong>The Big Warm-Up &amp; Matter vs. Antimatter:</strong> As the superheated plasma cools, the warped 5th dimension freezes into place like giant crystallizing bubbles&mdash;ringing space with low-pitched gravitational waves that the planned <strong>LISA</strong> space observatory can listen for. Rather than inventing a new freezing knob, the Higgs&rsquo;s own composite scale locks that trigger automatically, keeping the early sky&rsquo;s ripple pattern squarely on target while preserving a booming LISA signal. Right inside that hot bath, tiny natural quantum loop shifts tip the scale so ordinary matter outlasts antimatter by <strong>6 extra particles for every 10 billion</strong> ($\eta_B = 6.12 \times 10^{-10}$).</li>
+  <li><strong>Invisible Scaffolding (Dark Matter):</strong> In our active living $SU(5)\times S_4$ branch, because inflation runs above the Peccei&ndash;Quinn scale ($H_*/2\pi \gt f_a$), the same <strong>modular Peccei&ndash;Quinn QCD axion</strong> that solves the Strong-CP problem breaks <em>post-inflationarily</em> ($N_{\mathrm{DW}} = 1$; literal 6-layer overproduces in Tier-D #32, while 7-layer hits <strong>$m_a = 152.2\,\mu\text{eV}$</strong> inside the $40\text{--}450\,\mu\text{eV}$ band testable at <strong>MADMAX</strong>, <strong>ALPHA</strong>, and <strong>BREAD</strong>). In the separate singlet sector, official underground xenon data (<strong>LZ 2024</strong>) retired both 100% and perturbative $1\%\text{--}10\%$ heavy thermal singlets (Tier-D #19, #33), leaving zero-overcounting Option A (100% axion) or Option B (90% axion + 10% FIMP freeze-in, with the narrow <strong>$m_h/2 \approx 62.6\,\text{GeV}$</strong> funnel as an alternative).</li>
+  <li><strong>Ghostly Messengers (Neutrinos):</strong> Nearly weightless, ghostly particles called <strong>neutrinos</strong> get their tiny masses through a &ldquo;seesaw&rdquo; balance against heavy partners. After galaxy-survey data (DESI DR2) cleanly killed our earlier heavier neutrino branch, the 4-Diamond&rsquo;s unified pure-gCP $S_4$ point predicts a lightweight neutrino mass sum (<strong>$59.5\,\text{meV} \lt 64.2\,\text{meV}$</strong>), tiny double-beta decay ($1.47\,\text{meV}$), and a sharp <strong>$239.2^\circ$ neutrino CP angle</strong> sign-locked to ordinary matter&rsquo;s survival that <strong>DUNE</strong> and <strong>Hyper-Kamiokande</strong> can put directly on trial.</li>
+  <li><strong>Today&rsquo;s Gentle Push (Dark Energy):</strong> Rather than a completely frozen cosmic push (the standard &ldquo;cosmological constant&rdquo;) or an unstable runaway field, our late-time coherence field ($F(K)R$ gravity) settles gently into its valley. It matches hints of gently changing dark energy from the <strong>DESI</strong> galaxy-mapping telescope&mdash;while we still honestly count the full overall size of dark energy as an open question (Lesson 16)&mdash;and predicts that giant empty regions of space (<strong>cosmic voids</strong>) bend passing starlight <strong>1.28% less strongly</strong> than standard textbooks expect!</li>
+</ol>
+
+<div class="equation-block" id="eq-cosmos-timeline">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 57&ndash;61</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=S_dS}{\htmlClass{eq-symbol struct}{S_{\mathrm{dS}}}} \cdot \htmlData{symbol=A_s_prim}{\htmlClass{eq-symbol param}{A_s}} \cdot \htmlData{symbol=r_tensor}{\htmlClass{eq-symbol state}{r}} &= 16, \qquad \htmlData{symbol=eta_B}{\htmlClass{eq-symbol state}{\eta_B}} = 6.120 \times 10^{-10}, \qquad \htmlData{symbol=Sigma_void}{\htmlClass{eq-symbol state}{\Sigma(1)}} - 1 = -1.283\%
+  \end{aligned}
+  $$
+  <p class="eq-prompt">Click or hover any colored symbol to see how early inflation, matter survival, and today&rsquo;s cosmic voids connect.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In plain English</span>
+    One compact set of cosmic checkpoints links the very first tick ($S_{\text{dS}}\cdot A_s\cdot r = 16$), the tiny survival margin of everyday matter ($\eta_B = 6.12 \times 10^{-10}$), and a crisp $-1.283\%$ light-bending (weak-lensing) fingerprint inside today&rsquo;s giant cosmic voids.
+  </div>
+  <div class="eq-provenance">
+    <span>Technical Deep Dive:</span>
+    <a href="{{ROOT}}/physics/cosmology/">Ch 03 &middot; Early-to-Late Cosmology Across Benchmarks I and II &rarr;</a>
+  </div>
+</div>
+
+<h2>30-Second Check</h2>
+
+<section class="recall-check" data-recall-id="cosmos-04" data-answer="b" aria-labelledby="recall-cosmos-04-q">
+  <div class="recall-kicker">Check Your Intuition</div>
+  <h3 class="recall-question" id="recall-cosmos-04-q">What unique fingerprint distinguishes our gently evolving dark energy ($F(K)R$) from the standard textbook cosmos ($\Lambda\text{CDM}$) when next-generation sky telescopes (Euclid, Vera Rubin, and DESI) map the universe?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="No! Our framework requires gravitational waves to travel at exact light speed with zero instabilities.">
+      Gravitational waves slow down to half the speed of light inside galaxies.
+    </button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Spot on! Giant empty cosmic voids bend passing starlight 1.28% less strongly than the standard textbook prediction of 0.00% — a crisp test for upcoming Euclid, Rubin, and DESI sky maps.">
+      Distant starlight passing through huge empty cosmic voids bends about 1.28% less strongly than the standard textbook model ($\Lambda\text{CDM}$) predicts.
+    </button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Actually, dark matter and galaxies still form normally; the clean late-time smoking gun lives inside giant empty cosmic voids where the coherence field is unscreened.">
+      Dark matter disappears completely after the universe reaches 5 billion years old.
+    </button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<p class="no-indent" style="margin-top:2rem;">
+  A story this sweeping is only science if real-world telescopes and underground detectors can smash it to pieces. Let&rsquo;s inspect every decisive test coming between 2026 and 2040&mdash;plus our museum of ideas we already proved wrong ourselves&mdash;in <a href="{{ROOT}}/curriculum/cosmos/05-how-to-prove-us-wrong.html"><strong>Lesson 16: How to Prove Us Wrong &rarr;</strong></a>
+</p>

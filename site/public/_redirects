@@ -77,3 +77,13 @@
 /paradigm/sections/15-rotation.html                 /manifold/01-platonic-rotation.html     301
 /paradigm/sections/16-brains-language.html          /mind/sections/03-criteria-c1-c4.html     301
 /paradigm/sections/17-coda.html                     /                                       301
+
+# Canonicalize Lean 4 routes while preserving ?node= query parameters (Netlify forwards query params on 301)
+/lean/01-formal-spine.html                          /lean/primer.html                       301
+/lean/sections/01-lean-primer.html                  /lean/primer.html                       301
+/lean/02-explorer.html                              /lean/explorer.html                     301
+/lean/sections/02-registry-explorer.html            /lean/explorer.html                     301
+
+# Flagship Drop 1 short URL -> interactive essay
+/the-platonic-manifold                              /labs/the-platonic-manifold/            301
+/the-platonic-manifold/                             /labs/the-platonic-manifold/            301

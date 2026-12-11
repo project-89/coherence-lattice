@@ -3,11 +3,11 @@
   "title": "Track 6: Foundation Lean 4 Formalization",
   "track": "lean",
   "trackLabel": "Foundation Lean 4",
-  "subtitle": "From 3 Standard Axioms to a Living Mind — machine-checked proofs across {{LEAN_FILES}} modules and {{LEAN_NODES}} declarations",
-  "description": "Explore the project-89/Foundation Lean 4 formalization: {{LEAN_PROVEN}} proven theorems + {{LEAN_ASSUMED}} explicitly assumed physical constant (K_BKT = 2/π), 0 sorry, across {{LEAN_FILES}} .lean files and {{LEAN_EDGES}} module import edges.",
+  "subtitle": "From 3 Standard Axioms to {{LEAN_PROVEN}} Theorems — machine-checked mathematics across {{LEAN_FILES}} files",
+  "description": "Explore the project-89/Foundation Lean 4 formalization: {{LEAN_PROVEN}} machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_DETAIL}}) across {{LEAN_FILES}} .lean files and {{LEAN_EDGES}} module import edges.",
   "wide": true,
-  "prev": { "label": "Track 5: Physics α = 1/137", "href": "/physics/alpha/" },
-  "next": { "label": "01 · Lean 4 Proof Primer", "href": "/lean/sections/01-lean-primer.html" },
+  "prev": { "label": "Track 5: Lattice Physics", "href": "/physics/" },
+  "next": { "label": "01 · Lean 4 Proof Primer", "href": "/lean/primer.html" },
   "prerequisites": [
     { "label": "Formal Proof & Lean Primer", "href": "/curriculum/sections/formal-proof-lean.html" },
     { "label": "Track 1: The Core Law", "href": "/foundations/" }
@@ -17,64 +17,13 @@
 }
 @endmeta -->
 
-<style>
-.lean-shell { margin: 1.4em 0; }
-.lean-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.lean-status-bar {
-  padding: 10px 14px;
-  background: var(--bg-soft);
-  border: 1px solid var(--panel-border);
-  border-radius: 8px;
-  font-size: 0.88em;
-  color: var(--text-soft);
-  margin-bottom: 14px;
-  word-break: break-word;
-}
-.lean-inspector {
-  margin: 12px 0;
-  padding: 16px 18px;
-  background: var(--bg-soft);
-  border: 1px solid var(--panel-border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  font-size: 0.9em;
-}
-.lean-check { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86em; color: var(--text-soft); cursor: pointer; }
-.lean-zoom-group { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.lean-reg-controls select {
-  width: 100%;
-  padding: 6px 8px;
-  background: var(--bg-soft);
-  color: var(--text);
-  border: 1px solid var(--panel-border);
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 0.88em;
-}
-.lean-pagination { justify-content: space-between; }
-:root:not([data-theme="light"]) .lean-status-bar,
-:root:not([data-theme="light"]) .lean-reg-controls select {
-  background: rgba(8, 12, 24, 0.82);
-  border-color: rgba(148, 176, 232, 0.20);
-  color: #f3f5f9;
-}
-:root:not([data-theme="light"]) .lean-inspector {
-  background: rgba(9, 13, 28, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: rgba(56, 217, 255, 0.28);
-  border-left: 3px solid #f0c060;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), 0 0 24px rgba(56, 217, 255, 0.08);
-}
-</style>
-
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
   <span class="section-num">Track 6 &middot; Foundation Lean 4</span>
 </nav>
 
-<h1>From 3 Standard Axioms to a Living Mind<span class="subtitle">How machine-checked mathematics grounds every geometric step from basic oscillator primitives to 3D crystal selection</span></h1>
+<h1>From 3 Standard Axioms to {{LEAN_PROVEN}} Theorems<span class="subtitle">How machine-checked mathematics grounds every geometric step from basic oscillator primitives to 3D crystal selection</span></h1>
 
 <p class="lead">
   A theorem written on paper can hide a subtle gap; a theorem checked by the <dfn class="glossary-term" data-term="lean_sorry">Lean 4 kernel</dfn> cannot. Every mathematical identity in this paradigm—from Bessel monotonicity and closed-form Procrustes alignment to Nematic Lohe equivalence and tetrahedral $z = 4$ selection—is verified line-by-line against Lean&rsquo;s three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) with <strong>zero</strong> <code>sorry</code> placeholders.
@@ -85,46 +34,46 @@
 <div class="ledger">
   <div class="ledger-cell">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <div class="ledger-val" style="font-size:1.18em;white-space:nowrap;">{{LEAN_PROVEN}} / {{LEAN_NODES}}</div>
-    <div class="ledger-label">Unified proven theorems in <code>project-89/Foundation</code> (<code>main @ {{LEAN_SHA}}</code>, <code>0 sorry</code>)</div>
+    <div class="ledger-val">{{LEAN_PROVEN}}</div>
+    <div class="ledger-label">Machine-checked theorems &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
   </div>
   <div class="ledger-cell">
-    <span class="status-pill preliminary">EXPLICIT PREMISE</span>
-    <div class="ledger-val">{{LEAN_ASSUMED}} Assumed</div>
-    <div class="ledger-label"><a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a> $= 2/\pi$ explicitly marked as imported 2D-XY marginality premise</div>
+    <span class="status-pill preliminary">AXIOM HYGIENE</span>
+    <div class="ledger-val">0 Custom Axioms</div>
+    <div class="ledger-label">Standard Mathlib basis only; legacy Rung-1 <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT">K_BKT</a> bypassed by active 4D/5D physics</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill identity">MODULE SPINE</span>
-    <div class="ledger-val">{{LEAN_FILES}} / {{LEAN_EDGES}}</div>
-    <div class="ledger-label">Verified <code>.lean</code> files connected by <code>{{LEAN_EDGES}}</code> <code>import Foundation.*</code> edges (tooling/0-node files hidden by default)</div>
+    <div class="ledger-val">{{LEAN_FILES}} &middot; {{LEAN_EDGES}}</div>
+    <div class="ledger-label">Verified .lean files connected by {{LEAN_EDGES}} Foundation import edges (tooling files hidden by default)</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill measured">SUBMODULE SYNC</span>
-    <div class="ledger-val"><code>{{LEAN_SHA}}</code></div>
-    <div class="ledger-label">Auto-ingested from pinned <code>foundation/</code> submodule (Modules 1–24 + Embodied Living Mind Waves 7–14)</div>
+    <div class="ledger-val">{{LEAN_SHA}}</div>
+    <div class="ledger-label">{{LEAN_RUNG2_MODULES}} Rung-2 physics modules (incl. Rung-0 CliffordMotherPrimitive &amp; Rung-2 Mods 72&ndash;80: 24 bridged EFT [14 active], 34 audits PASS), Living Mind Waves 7&ndash;26, Acoustic, GoC &amp; BCI</div>
   </div>
 </div>
 
 <div class="flag-callout">
   <span class="flag-label">HARD BOUNDARY</span>
-  Lean 4 verifies deductive necessity from <strong>explicit premises</strong> under <code>AXIOM_ALLOWLIST.txt</code> (<code>[propext, Classical.choice, Quot.sound]</code>). Formal proofs <strong>never prove empirical measurements</strong> on physical substrates, frozen transformers (<code>dK/dt = 0</code>), or human EEG; conversely, marking <code>Foundation.Rung1.K_BKT</code> as <code>assumed</code> records honestly that $K_{\text{BKT}} = 2/\pi$ is imported rather than derived inside CLR alone.
+  Lean 4 verifies deductive necessity from <strong>explicit premises</strong> under <code>AXIOM_ALLOWLIST.txt</code> (<code>[propext, Classical.choice, Quot.sound]</code>, {{LEAN_ASSUMPTION_DETAIL}}). Formal proofs <strong>never prove empirical measurements</strong> on physical substrates, frozen transformers (<code>dK/dt = 0</code>), or human EEG. Active 4D/5D lattice physics (Rung-0 <code>CliffordMotherPrimitive</code> &amp; Rung-2 Modules 72&ndash;80; 313 Rung-2 nodes, 24 <code>eft_interface_bridged</code> [14 active], 34 internal audits PASS) bypassed 2D-XY BKT completely; any legacy Rung-1 <code>Foundation.Rung1.K_BKT</code> entry remains transparently tagged <code>assumed</code> rather than disguised as a derived constant.
 </div>
 
 <section aria-label="Track 6 chapters">
   <div class="card-grid">
-    <a class="pillar-card" href="{{ROOT}}/lean/sections/01-lean-primer.html">
+    <a class="pillar-card" href="{{ROOT}}/lean/primer.html">
       <div class="pillar-card-head">
         <h3>01 &middot; Lean 4 Proof Primer</h3>
         <span class="layer-badge intuition">Layer 1&ndash;3</span>
       </div>
       <p>Understand how machine-checked proofs work without CS jargon: the 3 standard axioms, <code>sorry: 0</code>, rung ordering, and hard boundaries.</p>
     </a>
-    <a class="pillar-card" href="{{ROOT}}/lean/sections/02-registry-explorer.html">
+    <a class="pillar-card" href="{{ROOT}}/lean/explorer.html">
       <div class="pillar-card-head">
-        <h3>02 &middot; Full Registry &amp; Boundaries</h3>
-        <span class="layer-badge evidence">Layer 4</span>
+        <h3>02 &middot; Canonical Registry &amp; Explorer</h3>
+        <span class="layer-badge evidence">{{LEAN_PROVEN}} Theorems</span>
       </div>
-      <p>Dedicated deep-dive pairing the full-width 3-view explorer with explicit thesis boundaries and links into the Living Mind Organ Flow.</p>
+      <p>Dedicated full-width 3-view explorer (Module DAG, 78 Keystones, full verified registry of {{LEAN_PROVEN}} theorems; {{LEAN_ASSUMPTION_SHORT}}) with explicit thesis boundaries and Living Mind organ links.</p>
     </a>
   </div>
 </section>
@@ -132,7 +81,7 @@
 <section aria-labelledby="lean-explorer-heading">
   <h2 id="lean-explorer-heading">Story-First Proof Spine &amp; Interactive Lean 4 Explorer</h2>
   <p class="no-indent">
-    Click any stage of the 6-step Story Spine below to jump straight to its mathematical roots and inspect the actual KaTeX math and Lean 4 code—or switch freely between the <strong>Module DAG</strong>, the <strong>Keystone Spine</strong>, and the <strong>{{LEAN_NODES}}-Node Verified Registry</strong>.
+    Click any stage of the 6-step Story Spine below to jump straight to its mathematical roots and inspect the actual KaTeX math and Lean 4 code—or switch freely between the <strong>Module DAG</strong>, the <strong>Keystone Spine</strong>, and the <strong>Verified Registry ({{LEAN_PROVEN}} Theorems &middot; {{LEAN_ASSUMPTION_SHORT}})</strong>.
   </p>
   <div id="lean-explorer-root"></div>
 </section>

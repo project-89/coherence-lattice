@@ -4,7 +4,7 @@ import "./glossary_terms.js";
    Powered by shared common.js & lattice3d.js.
    ================================================================ */
 
-import { palette, setupHiDPICanvas, makeTunable, runWhenVisible } from '../common.js';
+import { palette, setupHiDPICanvas, makeTunable, runWhenVisible, redrawOnTheme } from '../common.js';
 import { makeCamera, attachCameraControls, renderScene, diamondLattice } from '../lattice3d.js';
 
 function initDiracBands() {
@@ -29,7 +29,7 @@ function initDiracBands() {
     ctx.beginPath(); ctx.moveTo(cx - w, cy); ctx.lineTo(cx + w, cy); ctx.moveTo(cx, cy - h - 10); ctx.lineTo(cx, cy + h + 10); ctx.stroke();
 
     [1, -1].forEach((sgn) => {
-      ctx.strokeStyle = sgn > 0 ? P.accent : P.blue;
+      ctx.strokeStyle = sgn > 0 ? P.seriesA : P.seriesB;
       ctx.lineWidth = 3;
       ctx.beginPath();
       for (let i = -80; i <= 80; i++) {
@@ -53,8 +53,8 @@ function initDiracBands() {
       ro.innerHTML = `<span>Sublattice gap <code>m</code> = <strong>${mGap.toFixed(2)}</strong></span><span>Band gap <code>2m</code> = <strong>${(2 * mGap).toFixed(2)}</strong></span>`;
     }
   }
-  runWhenVisible(c, draw);
-  document.addEventListener('themechange', draw);
+  draw();
+  redrawOnTheme(draw);
 }
 
 function initSpinorWalker() {
@@ -104,8 +104,8 @@ function initSpinorWalker() {
 
     const spinorPhase = angle * 0.5;
     const signFactor = Math.cos(spinorPhase);
-    drawDial(155, 108, 62, angle, 'Physical Frame Rotation φ', P.blue, `${(angle * 180 / Math.PI).toFixed(0)}° (mod 360°)`);
-    drawDial(405, 108, 62, spinorPhase, 'SU(2) Spinor State e^{iφ/2}', signFactor >= 0 ? P.green : P.vortex, `e^{iφ/2} phase = ${(spinorPhase * 180 / Math.PI).toFixed(0)}°`);
+    drawDial(155, 108, 62, angle, 'Physical Frame Rotation φ', P.green, `${(angle * 180 / Math.PI).toFixed(0)}° (mod 360°)`);
+    drawDial(405, 108, 62, spinorPhase, 'SU(2) Spinor State e^{iφ/2}', signFactor >= 0 ? P.seriesA : P.seriesB, `e^{iφ/2} phase = ${(spinorPhase * 180 / Math.PI).toFixed(0)}°`);
 
     if (ro) {
       const turns = (angle / (Math.PI * 2)).toFixed(2);
@@ -143,8 +143,8 @@ function initDiamond3DCompare() {
       const [x, _y, z] = a.pos;
       const activeBridge = mode === 'fiedler' ? true : (Math.abs(x) > 0.25);
       const col = mode === 'fiedler'
-        ? (Math.sin(t + z * 2) > 0 ? P.green : P.accent)
-        : (x < 0 ? P.blue : P.orange);
+        ? (Math.sin(t + z * 2) > 0 ? P.green : P.seriesB)
+        : (x < 0 ? P.seriesB : P.seriesA);
       return { pos: a.pos, color: activeBridge ? col : P.grid, radius: 0.13 };
     });
     const bonds = lat.bonds.map((b) => ({ a: b.a, b: b.b, color: P.axis, width: 1.2 }));

@@ -1,20 +1,20 @@
-import { setupHiDPICanvas, wireEquation, runWhenVisible, palette } from '../common.js';
+import { setupHiDPICanvas, wireEquation, runWhenVisible, palette, phaseColor, getTheme } from '../common.js';
 
 wireEquation('eq-capital', {
   C: {
-    name: 'C — coherence capital',
+    name: '$C$ — coherence capital',
     pronounce: '"see"',
     description: 'Dimensionless product $C = I_\\phi \\cdot \\rho$. Large $C$ means the lattice holds local phase agreement and global phase diversity simultaneously.',
   },
   Iphase: {
-    name: 'I_φ — phase alignment',
+    name: '$I_\\phi$ — phase alignment',
     pronounce: '"eye phi"',
     description: 'Average $\\cos(\\Delta\\theta)$ across neighboring bonds, clamped at $0$. Measures local synchrony; alone it would reward trivial unison.',
     link: '/foundations/sections/01-oscillators.html',
     linkLabel: 'Built in Core Law §01 →',
   },
   rho: {
-    name: 'ρ — circular diversity (structural richness proxy)',
+    name: '$\\rho$ — circular diversity (structural richness proxy)',
     pronounce: '"rho"',
     description: 'Defined as $\\rho = 1 - |\\frac{1}{N}\\sum_j e^{i\\theta_j}| \\in [0, 1]$. Vanishes in global unison where every arrow points together.',
     link: '/curriculum/sections/free-energy-entropy.html',
@@ -22,8 +22,6 @@ wireEquation('eq-capital', {
   },
 });
 
-// Compute global I_phase and circular diversity rho = 1 - |mean resultant|
-// matching coherenceMetrics() in js/common.js.
 function computeMetrics(thetas, L, periodic = true) {
   let s = 0, n = 0;
   for (let y = 0; y < L; y++) {
@@ -48,7 +46,44 @@ function computeMetrics(thetas, L, periodic = true) {
   return { Iphase, Ipos, rho, C };
 }
 
-// FIGURE A: Three-regime comparison
+function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
+  const arrowStroke = isLight ? 'rgba(246, 244, 239, 0.90)' : 'rgba(13, 16, 20, 0.86)';
+  const len = cell * 0.34;
+  for (let y = 0; y < L; y++) {
+    for (let x = 0; x < L; x++) {
+      const th = thetas[y * L + x];
+      const rx = x0 + x * cell;
+      const ry = y0 + y * cell;
+      ctx.fillStyle = phaseColor(th, isLight, 0.92);
+      ctx.fillRect(rx, ry, cell + 0.4, cell + 0.4);
+
+      const cx = rx + cell * 0.5;
+      const cy = ry + cell * 0.5;
+      const dx = Math.cos(th) * len;
+      const dy = Math.sin(th) * len;
+      ctx.strokeStyle = arrowStroke;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(cx - dx * 0.65, cy - dy * 0.65);
+      ctx.lineTo(cx + dx, cy + dy);
+      ctx.stroke();
+
+      // Tiny crisp arrowhead
+      const head = Math.max(2.3, cell * 0.17);
+      const a1 = th + 2.45;
+      const a2 = th - 2.45;
+      ctx.fillStyle = arrowStroke;
+      ctx.beginPath();
+      ctx.moveTo(cx + dx, cy + dy);
+      ctx.lineTo(cx + dx + Math.cos(a1) * head, cy + dy + Math.sin(a1) * head);
+      ctx.lineTo(cx + dx + Math.cos(a2) * head, cy + dy + Math.sin(a2) * head);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+}
+
+// FIGURE A: Three-regime comparison (Chaos · Critical Band · Trivial Unison)
 (() => {
   const canvas = document.getElementById('canvas-three');
   if (!canvas) return;
@@ -56,54 +91,65 @@ function computeMetrics(thetas, L, periodic = true) {
 
   const L = 10, N = L * L;
   const panels = [
-    { label: 'chaos (K = 0.02)',                  K: 0.02, thetas: new Float32Array(N), omegas: new Float32Array(N) },
-    { label: 'coordinated complexity (K = 0.20)', K: 0.20, thetas: new Float32Array(N), omegas: new Float32Array(N) },
-    { label: 'trivial unison (K = 3.00)',         K: 3.00, thetas: new Float32Array(N), omegas: new Float32Array(N), alignedInit: true },
+    { label: 'chaos (K = 0.02)',              K: 0.02, thetas: new Float32Array(N), next: new Float32Array(N), omegas: new Float32Array(N), mode: 'chaos' },
+    { label: 'critical band (K = 0.64)',      K: 0.64, thetas: new Float32Array(N), next: new Float32Array(N), omegas: new Float32Array(N), mode: 'critical' },
+    { label: 'trivial unison (K = 3.00)',     K: 3.00, thetas: new Float32Array(N), next: new Float32Array(N), omegas: new Float32Array(N), mode: 'crystal' },
   ];
 
-  const initThetas = Array.from({ length: N }, () => Math.random() * Math.PI * 2);
-  const initOmegas = Array.from({ length: N }, () => 0.8 + (Math.random() - 0.5) * 1.2);
-
   panels.forEach((p) => {
-    for (let i = 0; i < N; i++) {
-      p.thetas[i] = p.alignedInit ? 1.0 + (Math.random() - 0.5) * 0.2 : initThetas[i];
-      p.omegas[i] = initOmegas[i];
+    for (let y = 0; y < L; y++) {
+      for (let x = 0; x < L; x++) {
+        const i = y * L + x;
+        if (p.mode === 'crystal') {
+          p.thetas[i] = 0.8 + (Math.random() - 0.5) * 0.15;
+          p.omegas[i] = 0.75 + (Math.random() - 0.5) * 0.35;
+        } else if (p.mode === 'critical') {
+          // Structured smooth harmonic frequency field sustains coherent multi-phase domains (high I_phi AND high rho)
+          const fx = Math.cos((2 * Math.PI * x) / L);
+          const fy = Math.sin((2 * Math.PI * y) / L);
+          p.thetas[i] = Math.atan2(fy, fx) + (Math.random() - 0.5) * 0.6;
+          p.omegas[i] = 0.8 + 0.58 * fx + 0.48 * fy + (Math.random() - 0.5) * 0.25;
+        } else {
+          p.thetas[i] = Math.random() * Math.PI * 2;
+          p.omegas[i] = 0.8 + (Math.random() - 0.5) * 2.2;
+        }
+      }
     }
   });
 
   function stepPanel(p) {
     const dt = 0.04;
-    const newT = new Float32Array(N);
+    const th = p.thetas;
+    const nt = p.next;
     for (let y = 0; y < L; y++) {
       for (let x = 0; x < L; x++) {
         const i = y * L + x;
         const xm = (x - 1 + L) % L, xp = (x + 1) % L;
         const ym = (y - 1 + L) % L, yp = (y + 1) % L;
         const d = p.omegas[i] + p.K * (
-          Math.sin(p.thetas[y * L + xm] - p.thetas[i]) +
-          Math.sin(p.thetas[y * L + xp] - p.thetas[i]) +
-          Math.sin(p.thetas[ym * L + x] - p.thetas[i]) +
-          Math.sin(p.thetas[yp * L + x] - p.thetas[i])
+          Math.sin(th[y * L + xm] - th[i]) +
+          Math.sin(th[y * L + xp] - th[i]) +
+          Math.sin(th[ym * L + x] - th[i]) +
+          Math.sin(th[yp * L + x] - th[i])
         );
-        newT[i] = p.thetas[i] + d * dt;
+        nt[i] = th[i] + d * dt;
       }
     }
-    p.thetas = newT;
+    p.thetas = nt;
+    p.next = th;
   }
 
+  // Warm up 60 steps so all three regimes are unmistakably differentiated on frame 1
+  for (let w = 0; w < 60; w++) panels.forEach(stepPanel);
+
   function draw() {
+    const isLight = getTheme() === 'light';
     ctx.clearRect(0, 0, 680, 380);
     const cell = 18, gridW = L * cell, padX = (680 - 3 * gridW) / 4, y0 = 32;
 
     panels.forEach((p, idx) => {
       const x0 = padX + idx * (gridW + padX);
-      for (let y = 0; y < L; y++) {
-        for (let x = 0; x < L; x++) {
-          const b = (Math.cos(p.thetas[y * L + x]) + 1) / 2;
-          ctx.fillStyle = `rgb(${40 + b * 215}, ${40 + b * 170}, ${50 + b * 80})`;
-          ctx.fillRect(x0 + x * cell, y0 + y * cell, cell, cell);
-        }
-      }
+      drawPhaseGrid(ctx, p.thetas, L, x0, y0, cell, isLight);
       ctx.strokeStyle = palette.axis;
       ctx.lineWidth = 1;
       ctx.strokeRect(x0, y0, gridW, gridW);
@@ -124,18 +170,18 @@ function computeMetrics(thetas, L, periodic = true) {
 
       ctx.font = '11px "SF Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillStyle = palette.blue;
+      ctx.fillStyle = palette.seriesB;
       ctx.fillText(m.Ipos.toFixed(3), x0 + gridW, my);
       ctx.fillStyle = palette.burgundy;
       ctx.fillText(m.rho.toFixed(3), x0 + gridW, my + 28);
-      ctx.fillStyle = palette.orange;
+      ctx.fillStyle = palette.seriesA;
       ctx.fillText(m.C.toFixed(3), x0 + gridW, my + 56);
 
       const barW = gridW, barH = 5;
       [
-        [m.Ipos, my + 5, palette.blue, 1],
+        [m.Ipos, my + 5, palette.seriesB, 1],
         [m.rho, my + 33, palette.burgundy, 1],
-        [m.C, my + 61, palette.orange, 0.6],
+        [m.C, my + 61, palette.seriesA, 0.6],
       ].forEach(([v, by, color, vmax]) => {
         ctx.fillStyle = palette.bgSoft;
         ctx.strokeStyle = palette.grid;
@@ -166,12 +212,20 @@ function computeMetrics(thetas, L, periodic = true) {
 
   const L = 14, N = L * L;
   let thetas = new Float32Array(N);
+  let nextThetas = new Float32Array(N);
   const omegas = new Float32Array(N);
   let K = parseFloat(kSlider.value);
   kVal.textContent = K.toFixed(2);
 
   function newFreqs() {
-    for (let i = 0; i < N; i++) omegas[i] = 0.8 + (Math.random() - 0.5) * 1.2;
+    const phi = Math.random() * Math.PI * 2;
+    for (let y = 0; y < L; y++) {
+      for (let x = 0; x < L; x++) {
+        const i = y * L + x;
+        const dom = 0.45 * Math.cos((2 * Math.PI * x) / L + phi) + 0.35 * Math.sin((2 * Math.PI * y) / L - phi);
+        omegas[i] = 0.8 + dom + (Math.random() - 0.5) * 0.9;
+      }
+    }
   }
   function resetThetas() {
     for (let i = 0; i < N; i++) thetas[i] = Math.random() * Math.PI * 2;
@@ -188,7 +242,6 @@ function computeMetrics(thetas, L, periodic = true) {
 
   function step() {
     const dt = 0.04;
-    const newT = new Float32Array(N);
     for (let y = 0; y < L; y++) {
       for (let x = 0; x < L; x++) {
         const i = y * L + x;
@@ -200,23 +253,20 @@ function computeMetrics(thetas, L, periodic = true) {
           Math.sin(thetas[ym * L + x] - thetas[i]) +
           Math.sin(thetas[yp * L + x] - thetas[i])
         );
-        newT[i] = thetas[i] + d * dt;
+        nextThetas[i] = thetas[i] + d * dt;
       }
     }
-    thetas = newT;
+    const swap = thetas;
+    thetas = nextThetas;
+    nextThetas = swap;
   }
 
   function draw() {
+    const isLight = getTheme() === 'light';
     ctx.clearRect(0, 0, 680, 440);
 
     const cell = 16, gridW = L * cell, x0 = 30, y0 = 30;
-    for (let y = 0; y < L; y++) {
-      for (let x = 0; x < L; x++) {
-        const b = (Math.cos(thetas[y * L + x]) + 1) / 2;
-        ctx.fillStyle = `rgb(${40 + b * 215}, ${40 + b * 170}, ${50 + b * 80})`;
-        ctx.fillRect(x0 + x * cell, y0 + y * cell, cell, cell);
-      }
-    }
+    drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight);
     ctx.strokeStyle = palette.axis;
     ctx.lineWidth = 1;
     ctx.strokeRect(x0, y0, gridW, gridW);
@@ -230,9 +280,9 @@ function computeMetrics(thetas, L, periodic = true) {
 
     const bx0 = 290, bw = 110, bh = 16;
     const barSet = [
-      ['I_φ', m.Ipos, 1, palette.blue, y0 + 30],
+      ['I_φ', m.Ipos, 1, palette.seriesB, y0 + 30],
       ['ρ', m.rho, 1, palette.burgundy, y0 + 80],
-      ['C', m.C, 0.6, palette.orange, y0 + 130],
+      ['C', m.C, 0.6, palette.seriesA, y0 + 130],
     ];
     barSet.forEach(([label, val, vmax, color, by]) => {
       ctx.fillStyle = palette.bgSoft;
@@ -260,8 +310,8 @@ function computeMetrics(thetas, L, periodic = true) {
     const contourLevels = [0.10, 0.20, 0.30, 0.40, 0.50];
     contourLevels.forEach((level) => {
       ctx.save();
-      ctx.globalAlpha = 0.25 + level * 0.7;
-      ctx.strokeStyle = palette.orange;
+      ctx.globalAlpha = 0.28 + level * 0.7;
+      ctx.strokeStyle = palette.seriesA;
       ctx.lineWidth = 1;
       ctx.beginPath();
       let first = true;
@@ -280,11 +330,11 @@ function computeMetrics(thetas, L, periodic = true) {
 
     const dx = pX0 + m.Ipos * pW;
     const dy = pY0 + pH - m.rho * pH;
-    ctx.fillStyle = palette.orange;
+    ctx.fillStyle = palette.seriesA;
     ctx.beginPath();
     ctx.arc(dx, dy, 7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = palette.bgSoft;
+    ctx.strokeStyle = palette.bg;
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -303,7 +353,7 @@ function computeMetrics(thetas, L, periodic = true) {
     ctx.fillText('1', pX0 + pW - 4, pY0 + pH + 16);
     ctx.fillText('1', pX0 - 12, pY0 + 6);
 
-    ctx.fillStyle = palette.orange;
+    ctx.fillStyle = palette.seriesA;
     ctx.font = 'italic 10px serif';
     ctx.textAlign = 'center';
     ctx.fillText('contours of C', pX0 + pW / 2, pY0 - 10);

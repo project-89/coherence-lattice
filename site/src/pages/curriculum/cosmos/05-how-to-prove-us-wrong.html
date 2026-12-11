@@ -1,0 +1,170 @@
+<!-- @meta
+{
+  "title": "16. How to Prove Us Wrong",
+  "track": "curriculum",
+  "trackLabel": "Part IV · Universe in Plain Geometry",
+  "subtitle": "Real-world scoreboards coming between 2026 and 2040, our permanent museum of 35 ideas we already retired, and the four open frontiers still unsolved",
+  "description": "Zero-jargon interactive falsification scorecard: click six real-world detectors (gravitational waves, dark matter, neutrinos, proton decay, and sky surveys) to inspect exact predictions, clean kill triggers, 35 retired Tier-D ideas, and 4 open frontiers.",
+  "prerequisites": [
+    { "label": "15. From t = 0 to Today", "href": "/curriculum/cosmos/04-cosmic-timeline.html" }
+  ],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/curriculum/cosmos_toys.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Curriculum</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/cosmos/">Part IV &middot; Plain Geometry</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Lesson 16 / 16</span>
+</nav>
+
+<h1>16. How to Prove Us Wrong<span class="subtitle">Why a theory that cannot be killed isn&rsquo;t physics&mdash;our six decisive 2026&ndash;2040 scoreboards, our museum of retired ideas, and four big questions we haven&rsquo;t solved yet</span></h1>
+
+<p class="lead">
+  The fastest way to tell real physics apart from wishful thinking is simple: ask its authors <strong>exactly what measurement would force them to throw it in the trash</strong>. Because every chapter of our story&mdash;from black-hole cores to dark matter and cosmic voids&mdash;is locked to the same three-family <code>(3, 7, 5, 1)</code> geometry, real telescopes and underground detectors can cleanly kill our predictions over the next fifteen years.
+</p>
+
+<div class="predict-card">
+  <div class="predict-kicker">Pause &amp; Predict</div>
+  <p class="no-indent">
+    Normally people assume <em>not</em> seeing a new signal kills a theory. Can <strong>seeing</strong> a famous phenomenon actually kill a framework too? Click through the six upcoming real-world experiments below&mdash;especially <strong>Hyper-Kamiokande</strong> (Japan&rsquo;s upcoming giant underground water tank watching for decaying protons)&mdash;to see both &ldquo;null kills&rdquo; and &ldquo;discovery kills,&rdquo; plus the exact years real data arrives!
+  </p>
+</div>
+
+<figure class="interactive-panel learn-toy-stage" id="fig-cosmos-falsify">
+  <canvas id="canvas-cosmos-falsify" width="740" height="355" aria-label="Interactive 2026–2040 Experiment Scorecard Gauge showing predictions, kill thresholds, and data arrival timelines across six detectors"></canvas>
+  <div class="learn-controls-bar">
+    <div class="control-actions">
+      <button type="button" data-falsify-id="ligo" class="primary">LIGO O5</button>
+      <button type="button" data-falsify-id="lisa">LISA</button>
+      <button type="button" data-falsify-id="xlzd">XLZD / DARWIN</button>
+      <button type="button" data-falsify-id="legend">LEGEND-1000 / nEXO</button>
+      <button type="button" data-falsify-id="hyperk">Hyper-Kamiokande</button>
+      <button type="button" data-falsify-id="euclid">Euclid / Rubin / DESI</button>
+    </div>
+  </div>
+  <div class="card-grid" style="margin-top:0.85rem;gap:0.75rem;">
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">What Our Framework Predicts</div>
+      <p id="fals-out-pred" class="no-indent" style="margin:0;">Faint thermally damped echoes at 11.8% from our finite Coherence Core (after our honest null below 18.3% in LIGO O1&ndash;O4).</p>
+    </div>
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">What Result Would Kill It</div>
+      <p id="fals-out-kill" class="no-indent" style="margin:0;">If upgraded LIGO O5 sees zero echoes down to 8%, our 3D Coherence Core reflection model is ruled out immediately.</p>
+    </div>
+    <div class="pillar-card" style="padding:0.85rem 1rem;">
+      <div class="beat-kicker" style="margin:0 0 0.25rem;">When Real Data Arrives</div>
+      <p id="fals-out-when" class="no-indent" style="margin:0;">2027&ndash;2030 (LIGO&ndash;Virgo&ndash;KAGRA O5 observing run)</p>
+    </div>
+  </div>
+  <figcaption style="margin-top:0.75rem;">
+    <strong>Interactive Toy #5:</strong> Click any of the six upcoming detectors to compare today&rsquo;s experimental ceiling (dashed amber), our framework&rsquo;s exact prediction band (blue), and the decisive kill zone (red) across the 2026&ndash;2040 window.
+  </figcaption>
+</figure>
+
+<h2>The Museum of Ideas We Already Retired</h2>
+
+<p>
+  We don&rsquo;t bury our mistakes&mdash;we put them in a permanent glass display case (<strong>Tier D</strong>) so everyone can inspect what failed and why. <strong>Thirty-five</strong> of our own earlier hypotheses were killed either by our own Lean 4 no-go theorems, adversarial null tests, or blind tests against public telescope, collider, and precision-lab data, including:
+</p>
+
+<ul>
+  <li><strong>Our earlier April 2026 electromagnetism ($1/137$) formula:</strong> It looked uncannily close to the famous $1/137$ fine-structure constant on paper, but real particle-collider data proves electromagnetic strength shifts with energy&mdash;ruling out a flat formula decisively (by $808\sigma$). We formally retired it, do not claim zero free parameters, and keep the full <a href="{{ROOT}}/physics/alpha/">archived report</a> permanently online with clear retirement banners.</li>
+  <li><strong>Rigid 4D crystal spacetime, timeless 4D grid soups, tree-gauge (#18), bare Bochner (#21) &amp; negative Regge $k_1\lt 0$ (#24) shortcuts:</strong> Our own Lean 4 theorems and large-volume simulations proved that fixed 4D crystals split gravitational waves by 5%&ndash;34%, that timeless 4D simplicial soups crumple, that raw negative Regge stiffness explodes into a branched-polymer pathology (#24), and&mdash;in our own white-noise null tests (<code>EXP-LP-067</code> &amp; <code>EXP-LP-069</code>)&mdash;that both BFS tree-gauge $1/r^2$ slopes and bare covariant Bochner $\Delta_{\mathrm{cov}}^{-1}$ TT power-law slopes are reproduced by pure random noise and had to be retired immediately.</li>
+  <li><strong>Heavy $3.45\text{--}19.96\,\text{TeV}$ thermal singlet DM (#19), Nelson&ndash;Barr Strong-CP &amp; bulk $SO(11)$ (#20, #27):</strong> Official HEPData <strong>LZ 2024</strong> killed the heavy thermal singlet window ($m_S^{\min} = 30.22\,\text{TeV}$); 2-loop radiative corrections killed Nelson&ndash;Barr ($117\times$ above neutron EDM bounds) and a Landau pole killed bulk $SO(11)$ $\mathbf{165}$ (#20); and in R9-R2, living Mode L2 bulk peeling collapsed bulk $SO(11)$ completely across $N_5 = 8..17$ while Super-K excluded raw warped $c_1 = 0.777$ proton decay (#27), steering the active program to <strong>5D $SU(5)\times S_4$</strong> and a post-inflationary PQ QCD axion.</li>
+  <li><strong>3D LCE &amp; single-layer gauge (#22), 1-parameter linear SUGRA &amp; weight-0 Maa&szlig; CP (#23, #34), Elitzur open-link / $4.18\times$ artifact (#25), minimal $5_H$-only $SU(5)$ (#26), &amp; 16-input zero-SUSY <code>NH-0</code> (#35):</strong> Live 3D-diamond MC killed LCE by $\gt 880\sigma$; 1-parameter linear SUGRA ($\chi^2_\ell = 9{,}176$), Epstein-zeta, and pure weight-0 Maa&szlig; potentials all failed interior CP; Elitzur&rsquo;s theorem retired open-link averages and the $4.18\times$ artifact; and both $5_H$-only $SU(5)$ ($\chi^2=3.43\times 10^5$) and 16-input <code>NH-0</code> ($\chi^2=239$) failed low-scale flavor fits.</li>
+  <li><strong>Single full-throat $kL=32.66$ without $U(1)_B$ (#28), strict $y_{5,1}=1$ warped fits (#29), naive $\Delta_{\mathrm{dil}}=9.61$ &amp; runaway LISA (#30, #31), 6-layer axion overproduction (#32), &amp; $1\%\text{--}10\%$ heavy singlets (#33):</strong> Super-Kamiokande killed a single 14-decade unified throat without baryon symmetry ($277\times/361\times$ $4\pi$) and strict $y_{5,1}=1$; coexistence thermodynamics replaced naive $\Delta_{\mathrm{dil}}=9.61$ with $2.754$ and capped scanned LISA at $\mathrm{SNR}\le 1{,}120$; literal 6-layer axion DM overproduced $10.5\text{--}105\times$; and LZ 2024 retired $1\%\text{--}10\%$ heavy thermal singlets&mdash;all 35 stay documented permanently in <a href="{{ROOT}}/physics/falsification/">Chapter 04&rsquo;s Anti-Woo Ledger</a>.</li>
+</ul>
+
+<h2>Four Open Frontiers Still Unsolved</h2>
+
+<p>
+  We never claim &ldquo;zero free parameters&rdquo; or a finished theory of everything. While our living 5D $SU(5)\times S_4$ flavor sector genuinely compresses all 19 quark+lepton observables (0 explicit CP phases, JUNO $-0.07\sigma$) into <strong>17 flat / 18 warped zero-SUSY Maa&szlig; inputs</strong> (alongside <strong>16-input holomorphic C2</strong>, vs. 22 SM Majorana flavor), an honest full itemized count across our entire union EFT totals <strong>37&ndash;42 (C2) / 38&ndash;43 (<code>NH-1a</code>) / 39&ndash;44 (<code>NH-2</code>) continuous EFT inputs</strong> (standalone active: <strong>35&ndash;40</strong> vs. 34 for Majorana SM + $3\nu$ + $\Lambda\text{CDM}$), and our framework still faces <strong>4 open frontiers</strong>:
+</p>
+
+<div class="card-grid">
+  <div class="pillar-card">
+    <div class="pillar-card-head">
+      <h3>1. Continuum Spin-2 QRC ($N_4 \gtrsim 10^{11}$) &amp; Chiral Continuum</h3>
+      <span class="status-pill preliminary">Open</span>
+    </div>
+    <p>AGJL controls give $a/\ell_{\mathrm{Pl}} = 1.30\text{--}1.94$ ($25\text{--}35\%$ spread) and $d_S^{\max} = 3.17 / 2.92$ ($D_S(\infty)$ untested); $210\mathrm{k}$ $(5,7)$ droplets (<code>EXP-LP-070..072B</code>) show $4.8\text{--}7.2\sigma$ short-range directional-QRC anisotropy with no massless spin-2 tail established ($N_4 \gtrsim 10^{11}$ under measured scaling, $10^9$ optimistic). Exact $w_2 = 0$ $\mathrm{Spin}(4)$ lifting and $16\mathrm{k}$ $\mathrm{Riem}^2$ stiffness sharpen curved 5D DWF ($3.59\times$), while continuum $a/\ell_{\mathrm{Pl}} \to 0$ and live-CDT Lorentz invariance remain open.</p>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-card-head">
+      <h3>2. Where Does the Time-Layered Grid Come From?</h3>
+      <span class="status-pill preliminary">Open</span>
+    </div>
+    <p>On an imposed time-layered grid, our lattice&rsquo;s 4D&ndash;5D bond mismatch confirms genuine de Sitter gravity (with bare volume coupling $K_{4,\mathrm{eff}} \lt 0$ entropically re-tuned to $K_4^c \approx 0.99$)&mdash;yet because timeless soups crumpled, explaining why space comes pre-layered into time slices in the first place remains open.</p>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-card-head">
+      <h3>3. Bare $\xi_{\mathrm{UV}} \ge 6.5\text{--}7.5$, Two-Stage Slabs &amp; Non-SUSY Stability</h3>
+      <span class="status-pill preliminary">Open</span>
+    </div>
+    <p>Hopping-shifted 5D $SU(5)$ lowers $\xi_c^{\mathrm{living}}$ to $6.5\text{--}7.5$ (still above $5.80$) with an $8.45\%$ convention spread, and flat 9-layer gauge and warped 6-layer PQ slabs remain distinct benchmark geometries. Radiative stability of the shallow non-SUSY Maa&szlig; barrier ($\Delta V \sim 10^{-8}$), Stage-2 Branch A vs.\ B completion, 6-vs-7 axion-wall tension, and $d\ge 12$ UV PQ embedding remain open.</p>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-card-head">
+      <h3>4. Early Ripple Loudness, Oklo Clock &amp; Full Size of Dark Energy</h3>
+      <span class="status-pill preliminary">Open</span>
+    </div>
+    <p>Deriving the UV portal strength $\lambda_P$ and non-minimal coupling $\xi_K^{\mathrm{UV}}$, linking the early inflaton to late-time dark energy, checking one-loop Oklo atomic-clock bounds, deriving the full size of today&rsquo;s dark energy (after retiring bare vacuum sequestering), and when the first stars lit up all remain open.</p>
+  </div>
+</div>
+
+<div class="equation-block" id="eq-cosmos-falsify" style="margin-top:1.5rem;">
+  <div class="eq-status-row">
+    <span class="status-pill measured">2026&ndash;2040 Multi-Messenger Lock</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=Witness_B}{\htmlClass{eq-symbol param}{(3, 7, 5, 1)}} &\;\Longrightarrow\; \htmlData{symbol=sigma_SI_plat}{\htmlClass{eq-symbol struct}{m_S \approx m_h/2}}\;\;(62.6\,\mathrm{GeV}\text{ funnel}), \qquad \htmlData{symbol=Sigma_void}{\htmlClass{eq-symbol state}{\Sigma(1)}} - 1 = -1.283\%, \qquad \htmlData{symbol=T_RS}{\htmlClass{eq-symbol state}{T_{\mathrm{RS}}}}\cdot\htmlData{symbol=Delta_IR}{\htmlClass{eq-symbol param}{\Delta_{\mathrm{IR}}}} = 71.20
+  \end{aligned}
+  $$
+  <p class="eq-prompt">Click or hover any colored symbol to see which real detector tests it.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In plain English</span>
+    After LZ 2024 retired both 100% and $1\%\text{--}10\%$ heavy thermal singlets (while active post-inflationary $N_{\mathrm{DW}}=1$ PQ axion dark matter hits $152.2\,\mu\text{eV}$ on 7-layer inside $40\text{--}450\,\mu\text{eV}$), upcoming axion haloscopes (MADMAX/ALPHA/BREAD), sky telescopes (Euclid/DESI testing $-1.283\%$ weak lensing and $3.12\text{--}3.29\sigma$ ACT $n_s$), neutrino detectors (JUNO/DUNE/Hyper-K testing $\sin\delta_{\mathrm{CP}}^\ell \lt 0$ and warped proton decay), and Stage-2 EWPO/EDM probes ($f_H^{\min} = 5.99\text{--}9.25\,\text{TeV}$) leave nowhere to hide if nature disagrees.
+  </div>
+  <div class="eq-provenance">
+    <span>Full Ledger &amp; Paper:</span>
+    <a href="{{ROOT}}/physics/falsification/">Ch 04 &middot; Parameter Accounting &amp; Falsification Matrix</a>
+    <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/">Flagship Paper 07 &rarr;</a>
+  </div>
+</div>
+
+<h2>30-Second Check</h2>
+
+<section class="recall-check" data-recall-id="cosmos-05" data-answer="b" aria-labelledby="recall-cosmos-05-q">
+  <div class="recall-kicker">Check Your Intuition</div>
+  <h3 class="recall-question" id="recall-cosmos-05-q">What would happen to our three-family $(3, 7, 5, 1)$ model if Japan&rsquo;s giant Hyper-Kamiokande water tank discovers protons breaking apart at a lifetime around $10^{35}$ years?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Actually the opposite! Because our three-family (3, 7, 5, 1) solution pushes force unification very high (4.18 × 10¹⁷ GeV), it predicts protons should stay rock-solid well past 10³⁵ years.">
+      It would confirm our framework immediately because our model requires fast proton decay.
+    </button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly right! Seeing classic proton decay at 10³⁵ years would prove the forces meet at a much lower energy than 4.18 × 10¹⁷ GeV — cleanly falsifying our three-family solution on the spot.">
+      It would immediately falsify our high force-meeting scale ($4.18\times 10^{17}\,\text{GeV}$), which predicts protons stay stable well past $10^{35}$ years.
+    </button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Not at all — every number in our (3, 7, 5, 1) solution is rigidly locked by the force-running equations, so we can’t just slide the meeting scale down without breaking the whole solution.">
+      Nothing would change because the force-meeting scale can be freely adjusted afterward.
+    </button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<div class="predict-card" style="margin-top:2rem;">
+  <div class="predict-kicker">Congratulations &mdash; You Completed Part IV!</div>
+  <p class="no-indent">
+    You have walked the entire Coherence Lattice physics &amp; cosmology arc from living liquid-crystal space and cosmic-hard-drive black holes to the 3-family Sudoku, the 13.8-billion-year cosmic timeline, and real-world 2026&ndash;2040 falsification. Ready to dive into the technical equations, 300&nbsp;DPI plots, and {{LEAN_PROVEN}} machine-checked Lean 4 theorems? Continue to <a href="{{ROOT}}/physics/"><strong>Track 5: Physics &amp; Cosmology</strong></a>, read <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/"><strong>Flagship Paper 07</strong></a>, or finish the Core Journey in <a href="{{ROOT}}/learn/05-native-in-the-living-mind.html"><strong>Lesson 05: Native in the Living Mind &rarr;</strong></a>
+  </p>
+</div>

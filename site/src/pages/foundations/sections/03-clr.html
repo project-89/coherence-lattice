@@ -18,7 +18,7 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
   <a href="{{ROOT}}/foundations/">Core Law</a>
   <span class="sep">&middot;</span>
@@ -208,13 +208,13 @@
 <div class="pedagogy-card">
   <span class="layer-badge formalism">Unpacked Legality &middot; L1&ndash;L4</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    The Coherence Theorem $I(t) = dC/dt \ge 0$ does not hold for arbitrary chaotic forcing; it holds inside the explicit corridor called <dfn class="glossary-term" data-term="legality">legality</dfn>:
+    The Coherence Theorem $I(t) = dC/dt \ge 0$ does not hold for arbitrary chaotic forcing; it holds on a local, symmetric ($K_{ij} = K_{ji}$), $r$-regularized connected graph ($\lambda_2 &gt; 0$) inside the explicit dynamical corridor called <dfn class="glossary-term" data-term="legality">legality</dfn> (matching the canonical four conditions in the <a href="{{ROOT}}/glossary.html#legality">unified glossary</a>):
   </p>
   <ul>
     <li><strong>L1 &mdash; Coherence floor ($I_\phi(t) \ge \varepsilon_I &gt; 0$):</strong> keeps global phase order strictly positive so the Fiedler channel and structural gradient remain non-degenerate.</li>
     <li><strong>L2 &mdash; Drift ceiling ($\|\dot{\phi} - \Omega\mathbf{1}\| \le \delta_\phi$):</strong> bounds intrinsic frequency spread around the collective frame $\Omega$, preventing runaway desynchronization.</li>
-    <li><strong>L3 &mdash; Energy descent ($dH/dt \le 0$):</strong> requires phase flow along alive bonds to dissipate the Kuramoto energy landscape toward phase-locked modes.</li>
-    <li><strong>L4 &mdash; Noise bound ($\|\xi(t)\| \le \sigma_{\max}$):</strong> keeps thermal/stochastic jitter below the critical disruption threshold (toggled interactively in Section 04).</li>
+    <li><strong>L3 &mdash; Energy descent ($dH/dt \le 0$, with $K_{ij} = K_{ji}$ and budget $r$):</strong> requires reciprocal, capacity-bounded local couplings to dissipate the Kuramoto energy landscape toward phase-locked modes.</li>
+    <li><strong>L4 &mdash; Noise &amp; connectivity bound ($\|\xi(t)\| \le \sigma_{\max},\;\lambda_2 &gt; 0$):</strong> keeps stochastic jitter below the disruption threshold while preserving positive Fiedler connectivity (toggled interactively in Section 04).</li>
   </ul>
 </div>
 

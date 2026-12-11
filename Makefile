@@ -1,5 +1,5 @@
 .PHONY: init-platonic init-compression init-theory init-lohecore init-all \
-        site-sync site-build site-test site-qa site-dev site-all
+        site-sync site-build site-test site-check site-qa site-dev site-all
 
 init-platonic:
 	git submodule update --init --recursive platonic-manifolds foundation
@@ -27,6 +27,9 @@ site-build:
 site-test:
 	npm --prefix site test
 
+site-check:
+	npm --prefix site run check:sync
+
 site-qa:
 	node site/qa/run_qa.mjs --tier=1,4 --target=site/dist
 
@@ -34,9 +37,4 @@ site-all: site-sync site-build site-test
 
 site-dev: site-build
 	@echo "Serving no-cache local preview at http://127.0.0.1:8140/"
-	@python3 -c "import http.server, functools; \
-class H(http.server.SimpleHTTPRequestHandler): \
-    def end_headers(self): \
-        self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0'); \
-        super().end_headers() \
-http.server.ThreadingHTTPServer(('127.0.0.1', 8140), functools.partial(H, directory='site/dist')).serve_forever()"
+	@python3 -c "import http.server, functools; H = type('H', (http.server.SimpleHTTPRequestHandler,), {'end_headers': lambda s: (s.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0'), http.server.SimpleHTTPRequestHandler.end_headers(s))}); http.server.ThreadingHTTPServer(('127.0.0.1', 8140), functools.partial(H, directory='site/dist')).serve_forever()"

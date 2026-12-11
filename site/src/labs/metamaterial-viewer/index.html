@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXP-LP-025 — Zero-Kleinman Diamond Analog-GR Metamaterial 3D Viewer</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: rgba(11, 17, 30, 0.84);
+      --bg-card: rgba(18, 27, 46, 0.72);
+      --border: rgba(94, 152, 255, 0.22);
+      --border-strong: rgba(94, 212, 255, 0.45);
+      --text: #e6eefc;
+      --muted: #8fa3c4;
+      --accent: #38bdf8;
+      --accent2: #f59e0b;
+      --accent3: #c084fc;
+      --green: #34d399;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 55% 42%, #111b33 0%, #070b14 68%, #04060c 100%);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      cursor: grab;
+    }
+    #viewport:active { cursor: grabbing; }
+
+    /* Top Header Pill */
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 348px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .portal-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(94, 152, 255, 0.28);
+      color: #dce8ff;
+      text-decoration: none;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .portal-back-link:hover,
+    .portal-back-link:focus-visible {
+      border-color: var(--accent);
+      background: rgba(24, 38, 68, 0.95);
+      color: #ffffff;
+      outline: none;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6 60%, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 13px;
+      color: #060911;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .brand h1 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand .sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .pill.ok {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+    .pill.amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+
+    /* Right Inspector Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      width: 322px;
+      z-index: 25;
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.22s ease;
+    }
+    .sidebar.collapsed {
+      transform: translateX(342px);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .sidebar-scroll::-webkit-scrollbar { width: 5px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(143,163,196,0.28); border-radius: 4px; }
+
+    .section {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+    .section-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .model-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .model-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .model-btn:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(24, 38, 68, 0.8);
+    }
+    .model-btn.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(139, 92, 246, 0.14));
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .model-btn .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .model-btn .m-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .model-btn .m-desc {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .btn-row.two { grid-template-columns: repeat(2, 1fr); }
+    .btn-row.five { grid-template-columns: repeat(5, 1fr); }
+
+    .chip-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 6px 6px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .chip-btn:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.5); }
+    .chip-btn.active {
+      color: #06101e;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+    .control-row label { color: var(--muted); }
+    .control-row .val {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      min-width: 54px;
+      text-align: right;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+    .toggle-line input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5px 10px;
+      font-size: 11px;
+    }
+    .kv-grid .k { color: var(--muted); }
+    .kv-grid .v {
+      font-family: var(--mono);
+      color: var(--text);
+      text-align: right;
+    }
+    .kv-grid .v.good { color: var(--green); }
+    .kv-grid .v.amber { color: var(--accent2); }
+    .kv-grid .v.cyan { color: var(--accent); }
+
+    .tensor-box {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(6, 10, 20, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: #bae6fd;
+      white-space: pre;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(56, 189, 248, 0.14));
+      color: #e0f2fe;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .action-btn:hover {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(56, 189, 248, 0.25));
+      border-color: var(--accent);
+    }
+
+    /* Bottom Legend / Camera HUD */
+    .bottom-hud {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      max-width: calc(100vw - 362px);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Loading Overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(7, 11, 20, 0.72);
+      backdrop-filter: blur(6px);
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #bae6fd;
+      transition: opacity 0.2s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #toggleSidebarBtn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 30;
+      display: none;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .sidebar.collapsed + #toggleSidebarBtn { display: block; }
+
+    .mini-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .mini-close:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .topbar { right: 14px; }
+      .sidebar { width: 290px; top: 72px; }
+      .bottom-hud { max-width: calc(100vw - 28px); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div class="topbar">
+    <div class="brand">
+      <a class="portal-back-link" href="../../learn/04-native-in-the-universe.html" aria-label="Return to Coherence Lattice Lesson 04">&larr; Coherence Lattice</a>
+      <div class="brand-badge">◇GR</div>
+      <div style="min-width:0">
+        <h1>Zero-Kleinman Diamond Analog-GR Metamaterial</h1>
+        <div class="sub">EXP-LP-025 · 4 NN + 6 NNN (50/50) · Module 37 · Watertight 2-Manifold STL</div>
+      </div>
+    </div>
+    <div class="status-strip">
+      <span class="pill ok" id="badgeManifold">2-MANIFOLD ✓</span>
+      <span class="pill amber" id="badgeMetric">γ_PPN = +1.00</span>
+      <span class="pill" id="badgeTris">167,904 tris</span>
+    </div>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-scroll">
+      <div class="section">
+        <div class="section-title">
+          <span>1. STL Hardware Kit (4 Parts)</span>
+          <button class="mini-close" id="collapseBtn" title="Hide panel">Hide ▸</button>
+        </div>
+        <div class="model-grid" id="modelList"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>2. Material & Field Shader</span>
+          <span style="color:var(--muted);font-weight:400">WebGL2</span>
+        </div>
+        <div class="btn-row" id="shaderButtons">
+          <button class="chip-btn active" data-shader="metric">Metric n(r)</button>
+          <button class="chip-btn" data-shader="pa12">SLS PA12</button>
+          <button class="chip-btn" data-shader="resin">SLA Resin</button>
+          <button class="chip-btn" data-shader="titanium">Titanium</button>
+          <button class="chip-btn" data-shader="xray">X-Ray</button>
+          <button class="chip-btn" data-shader="normal">Normals</button>
+        </div>
+        <div class="toggle-line" style="margin-top:8px">
+          <span>Auto-Rotate Specimen</span>
+          <input type="checkbox" id="chkSpin" checked />
+        </div>
+        <div class="toggle-line">
+          <span>Show 3D Coordinate Axes & Box</span>
+          <input type="checkbox" id="chkBox" checked />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>3. Live RK4 Analog-GR Geodesics</span>
+          <span style="color:var(--accent2)" id="peakDeflTag">44.3° peak</span>
+        </div>
+        <div class="toggle-line">
+          <span>Einstein GR Rays (γ = +1, n = e²Φ)</span>
+          <input type="checkbox" id="chkRaysGR" checked />
+        </div>
+        <div class="toggle-line">
+          <span>Newtonian Rays (γ = 0, n = eΦ)</span>
+          <input type="checkbox" id="chkRaysNewt" checked />
+        </div>
+        <div class="toggle-line">
+          <span>Weyl Conformal (γ = −1, 0° stealth)</span>
+          <input type="checkbox" id="chkRaysWeyl" />
+        </div>
+        <div class="toggle-line">
+          <span>Animate Wavepacket Pulses</span>
+          <input type="checkbox" id="chkPulses" checked />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>4. Cross-Section Core Slicer</span>
+          <span id="sliceVal" style="color:var(--text)">100%</span>
+        </div>
+        <div class="btn-row">
+          <button class="chip-btn active" data-axis="2">Z-Slice</button>
+          <button class="chip-btn" data-axis="1">Y-Slice</button>
+          <button class="chip-btn" data-axis="0">X-Slice</button>
+        </div>
+        <input type="range" id="sliceRange" min="0" max="100" value="100" step="0.5" />
+        <div class="btn-row" style="margin-top:8px">
+          <button class="chip-btn" id="viewIso">Iso</button>
+          <button class="chip-btn" id="view111">[111] Axis</button>
+          <button class="chip-btn" id="viewCore">Core Cut</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>5. Certified Geometry & Print Specs</span>
+          <span style="color:var(--green)">SLA & SLS ✓</span>
+        </div>
+        <div class="kv-grid" id="specTable"></div>
+        <div class="tensor-box" id="tensorBox"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>6. Export / Load Custom STL</span>
+        </div>
+        <a class="action-btn" id="downloadBtn" download>⬇ Download Active Binary .STL</a>
+        <label class="action-btn" style="margin-top:7px;border-color:rgba(148,163,184,0.3);background:rgba(15,23,42,0.72);color:var(--muted)">
+          📂 Load Local .STL File
+          <input type="file" id="fileInput" accept=".stl" style="display:none" />
+        </label>
+      </div>
+    </div>
+  </aside>
+  <button id="toggleSidebarBtn">◂ Inspector</button>
+
+  <div class="bottom-hud">
+    <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>Einstein GR (γ=+1 · 44.3° · +11.0 mm)</span>
+    <span class="legend-item"><span class="dot" style="background:#38bdf8"></span>Newtonian (γ=0 · 23.9° · +5.9 mm)</span>
+    <span class="legend-item"><span class="dot" style="background:#34d399"></span>Weyl (γ=−1 · 0.0°)</span>
+    <span style="margin-left:auto;font-family:var(--mono);font-size:10.5px">Drag: Orbit · Shift+Drag / Right: Pan · Scroll: Zoom</span>
+  </div>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <div id="loaderText">Loading binary STL mesh…</div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const NN_DELTAS = [
+    [1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]
+  ];
+  const NNN_VECS = [
+    [0, 2, 2], [0, 2, -2], // 0,1: yz
+    [2, 0, 2], [2, 0, -2], // 2,3: xz
+    [2, 2, 0], [2, -2, 0]  // 4,5: xy
+  ];
+  const A_LAT_MM = 6.0;
+  const L_NN_MM = Math.sqrt(3.0) * A_LAT_MM;
+  const L_NNN_MM = 2.0 * Math.sqrt(2.0) * A_LAT_MM;
+  const R_NN_BASE_MM = 1.20;
+  const R_NNN_BASE_MM = R_NN_BASE_MM * Math.sqrt(0.125 * (L_NNN_MM / L_NN_MM));
+  const R_NODE_BASE_MM = 1.80;
+
+  function buildClosedDiamondTruss(nCells, centerOnANode) {
+    const lo = (centerOnANode && (nCells % 2 === 1)) ? 2 : 0;
+    const hi = lo + 4 * nCells;
+    const coordsInt = [];
+    const sublattice = [];
+    const coordToIdx = new Map();
+    for (let i = lo; i <= hi; i++) {
+      for (let j = lo; j <= hi; j++) {
+        for (let k = lo; k <= hi; k++) {
+          const sum4 = (((i + j + k) % 4) + 4) % 4;
+          if ((i & 1) === 0 && (j & 1) === 0 && (k & 1) === 0 && sum4 === 0) {
+            const idx = coordsInt.length;
+            coordsInt.push([i, j, k]);
+            sublattice.push(0);
+            coordToIdx.set(`${i},${j},${k}`, idx);
+          } else if ((i & 1) === 1 && (j & 1) === 1 && (k & 1) === 1 && sum4 === 3) {
+            const idx = coordsInt.length;
+            coordsInt.push([i, j, k]);
+            sublattice.push(1);
+            coordToIdx.set(`${i},${j},${k}`, idx);
+          }
+        }
+      }
+    }
+    const coordsMm = coordsInt.map(([i, j, k]) => [
+      (i - lo) * A_LAT_MM,
+      (j - lo) * A_LAT_MM,
+      (k - lo) * A_LAT_MM
+    ]);
+    const nnEdges = [];
+    for (let idx = 0; idx < coordsInt.length; idx++) {
+      if (sublattice[idx] === 0) {
+        const [i, j, k] = coordsInt[idx];
+        for (let d = 0; d < NN_DELTAS.length; d++) {
+          const dv = NN_DELTAS[d];
+          const jIdx = coordToIdx.get(`${i + dv[0]},${j + dv[1]},${k + dv[2]}`);
+          if (jIdx !== undefined) nnEdges.push([idx, jIdx, d]);
+        }
+      }
+    }
+    const nnnEdges = [];
+    const seenNnn = new Set();
+    for (let idx = 0; idx < coordsInt.length; idx++) {
+      const [i, j, k] = coordsInt[idx];
+      for (let m = 0; m < NNN_VECS.length; m++) {
+        const uv = NNN_VECS[m];
+        for (const sgn of [1, -1]) {
+          const jIdx = coordToIdx.get(`${i + sgn * uv[0]},${j + sgn * uv[1]},${k + sgn * uv[2]}`);
+          if (jIdx !== undefined) {
+            const a = idx < jIdx ? idx : jIdx;
+            const b = idx < jIdx ? jIdx : idx;
+            const key = `${a}:${b}`;
+            if (!seenNnn.has(key)) {
+              seenNnn.add(key);
+              nnnEdges.push([a, b, m]);
+            }
+          }
+        }
+      }
+    }
+    return { nCells, boxMm: nCells * 4.0 * A_LAT_MM, coordsMm, nnEdges, nnnEdges };
+  }
+
+  function phiLensProfile(rMm, rMaxMm, phi0, rc) {
+    if (phi0 === 0 || rMm >= rMaxMm) return 0.0;
+    const gMax = 1.0 / Math.sqrt(1.0 + (rMaxMm / rc) ** 2);
+    const g = 1.0 / Math.sqrt(1.0 + (rMm / rc) ** 2);
+    const norm = (g - gMax) / (1.0 - gMax);
+    return -phi0 * norm * norm;
+  }
+
+  function makeIcosphereTemplate(subdivisions) {
+    const t = (1.0 + Math.sqrt(5.0)) * 0.5;
+    let verts = [
+      [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+      [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+      [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]
+    ].map(v => {
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / l, v[1] / l, v[2] / l];
+    });
+    let faces = [
+      [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+      [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+      [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+      [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+    ];
+    for (let s = 0; s < subdivisions; s++) {
+      const midCache = new Map();
+      const getMid = (a, b) => {
+        const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+        if (midCache.has(key)) return midCache.get(key);
+        const va = verts[a], vb = verts[b];
+        const mx = 0.5 * (va[0] + vb[0]), my = 0.5 * (va[1] + vb[1]), mz = 0.5 * (va[2] + vb[2]);
+        const l = Math.hypot(mx, my, mz) || 1;
+        const idx = verts.length;
+        verts.push([mx / l, my / l, mz / l]);
+        midCache.set(key, idx);
+        return idx;
+      };
+      const nextFaces = [];
+      for (const [a, b, c] of faces) {
+        const ab = getMid(a, b), bc = getMid(b, c), ca = getMid(c, a);
+        nextFaces.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+      }
+      faces = nextFaces;
+    }
+    // Guarantee outward right-handed winding
+    for (let f = 0; f < faces.length; f++) {
+      const [a, b, c] = faces[f];
+      const v0 = verts[a], v1 = verts[b], v2 = verts[c];
+      const ax = v1[0] - v0[0], ay = v1[1] - v0[1], az = v1[2] - v0[2];
+      const bx = v2[0] - v0[0], by = v2[1] - v0[1], bz = v2[2] - v0[2];
+      const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+      const cx = v0[0] + v1[0] + v2[0], cy = v0[1] + v1[1] + v2[1], cz = v0[2] + v1[2] + v2[2];
+      if (nx * cx + ny * cy + nz * cz < 0) faces[f] = [a, c, b];
+    }
+    return { verts, faces };
+  }
+
+  function generateProceduralModelMesh(model) {
+    const is3Cell = model.id.includes('72mm');
+    const isHPlus = model.id.includes('hplus');
+    const truss = buildClosedDiamondTruss(is3Cell ? 3 : 1, is3Cell);
+    const halfBox = 0.5 * truss.boxMm;
+    const rMax = halfBox;
+    const coords = truss.coordsMm;
+
+    const nodeRadii = coords.map(([x, y, z]) => {
+      if (!model.isLens) return R_NODE_BASE_MM;
+      const r = Math.hypot(x - halfBox, y - halfBox, z - halfBox);
+      const phi = phiLensProfile(r, rMax, model.phi0, model.rc || 12.0);
+      const iFac = Math.pow(1.0 - 2.0 * phi, 1.5) / Math.sqrt(1.0 + 2.0 * phi);
+      return R_NODE_BASE_MM * Math.cbrt(iFac);
+    });
+
+    const nnRadii = truss.nnEdges.map(([u, v]) => {
+      if (!model.isLens) return R_NN_BASE_MM;
+      const p0 = coords[u], p1 = coords[v];
+      const mx = 0.5 * (p0[0] + p1[0]) - halfBox;
+      const my = 0.5 * (p0[1] + p1[1]) - halfBox;
+      const mz = 0.5 * (p0[2] + p1[2]) - halfBox;
+      const phi = phiLensProfile(Math.hypot(mx, my, mz), rMax, model.phi0, model.rc || 12.0);
+      const kFac = Math.sqrt(Math.max(0.05, 1.0 - 4.0 * phi * phi));
+      return R_NN_BASE_MM * Math.sqrt(kFac);
+    });
+
+    const nnnRadii = truss.nnnEdges.map(([u, v, mIdx]) => {
+      if (isHPlus) {
+        if (mIdx === 2 || mIdx === 3) return R_NNN_BASE_MM * Math.sqrt(1.35);
+        if (mIdx === 0 || mIdx === 1) return R_NNN_BASE_MM * Math.sqrt(0.65);
+        return R_NNN_BASE_MM;
+      }
+      if (!model.isLens) return R_NNN_BASE_MM;
+      const p0 = coords[u], p1 = coords[v];
+      const mx = 0.5 * (p0[0] + p1[0]) - halfBox;
+      const my = 0.5 * (p0[1] + p1[1]) - halfBox;
+      const mz = 0.5 * (p0[2] + p1[2]) - halfBox;
+      const phi = phiLensProfile(Math.hypot(mx, my, mz), rMax, model.phi0, model.rc || 12.0);
+      const kFac = Math.sqrt(Math.max(0.05, 1.0 - 4.0 * phi * phi));
+      return R_NNN_BASE_MM * Math.sqrt(kFac);
+    });
+
+    const sphereSubdiv = is3Cell ? 1 : 2;
+    const cylSides = is3Cell ? 10 : 14;
+    const sph = makeIcosphereTemplate(sphereSubdiv);
+    const totalStruts = truss.nnEdges.length + truss.nnnEdges.length;
+    const totalTris = coords.length * sph.faces.length + totalStruts * cylSides * 4;
+    const positions = new Float32Array(totalTris * 9);
+    const normals = new Float32Array(totalTris * 9);
+    let ptr = 0;
+
+    function pushTri(x0, y0, z0, x1, y1, z1, x2, y2, z2) {
+      const ax = x1 - x0, ay = y1 - y0, az = z1 - z0;
+      const bx = x2 - x0, by = y2 - y0, bz = z2 - z0;
+      let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      positions[ptr] = x0; positions[ptr + 1] = y0; positions[ptr + 2] = z0;
+      positions[ptr + 3] = x1; positions[ptr + 4] = y1; positions[ptr + 5] = z1;
+      positions[ptr + 6] = x2; positions[ptr + 7] = y2; positions[ptr + 8] = z2;
+      normals[ptr] = nx; normals[ptr + 1] = ny; normals[ptr + 2] = nz;
+      normals[ptr + 3] = nx; normals[ptr + 4] = ny; normals[ptr + 5] = nz;
+      normals[ptr + 6] = nx; normals[ptr + 7] = ny; normals[ptr + 8] = nz;
+      ptr += 9;
+    }
+
+    // 1. Nodal spheres
+    for (let n = 0; n < coords.length; n++) {
+      const [cx, cy, cz] = coords[n];
+      const rad = nodeRadii[n];
+      for (let f = 0; f < sph.faces.length; f++) {
+        const [ia, ib, ic] = sph.faces[f];
+        const a = sph.verts[ia], b = sph.verts[ib], c = sph.verts[ic];
+        pushTri(
+          cx + a[0] * rad, cy + a[1] * rad, cz + a[2] * rad,
+          cx + b[0] * rad, cy + b[1] * rad, cz + b[2] * rad,
+          cx + c[0] * rad, cy + c[1] * rad, cz + c[2] * rad
+        );
+      }
+    }
+
+    // 2. Watertight capped struts
+    const cosA = new Float64Array(cylSides);
+    const sinA = new Float64Array(cylSides);
+    for (let k = 0; k < cylSides; k++) {
+      const ang = (2.0 * Math.PI * k) / cylSides;
+      cosA[k] = Math.cos(ang);
+      sinA[k] = Math.sin(ang);
+    }
+
+    function pushCylinder(p0, p1, radius) {
+      const dx = p1[0] - p0[0], dy = p1[1] - p0[1], dz = p1[2] - p0[2];
+      const len = Math.hypot(dx, dy, dz) || 1;
+      const zx = dx / len, zy = dy / len, zz = dz / len;
+      let rx = 1, ry = 0, rz = 0;
+      if (Math.abs(zx) >= 0.9) { rx = 0; ry = 1; rz = 0; }
+      let xx = zy * rz - zz * ry, xy = zz * rx - zx * rz, xz = zx * ry - zy * rx;
+      const xl = Math.hypot(xx, xy, xz) || 1;
+      xx /= xl; xy /= xl; xz /= xl;
+      const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+      for (let k = 0; k < cylSides; k++) {
+        const kn = (k + 1) % cylSides;
+        const ox0 = radius * (cosA[k] * xx + sinA[k] * yx);
+        const oy0 = radius * (cosA[k] * xy + sinA[k] * yy);
+        const oz0 = radius * (cosA[k] * xz + sinA[k] * yz);
+        const ox1 = radius * (cosA[kn] * xx + sinA[kn] * yx);
+        const oy1 = radius * (cosA[kn] * xy + sinA[kn] * yy);
+        const oz1 = radius * (cosA[kn] * xz + sinA[kn] * yz);
+        const a0x = p0[0] + ox0, a0y = p0[1] + oy0, a0z = p0[2] + oz0;
+        const a1x = p0[0] + ox1, a1y = p0[1] + oy1, a1z = p0[2] + oz1;
+        const b0x = p1[0] + ox0, b0y = p1[1] + oy0, b0z = p1[2] + oz0;
+        const b1x = p1[0] + ox1, b1y = p1[1] + oy1, b1z = p1[2] + oz1;
+        pushTri(a0x, a0y, a0z, a1x, a1y, a1z, b1x, b1y, b1z);
+        pushTri(a0x, a0y, a0z, b1x, b1y, b1z, b0x, b0y, b0z);
+        pushTri(p0[0], p0[1], p0[2], a1x, a1y, a1z, a0x, a0y, a0z);
+        pushTri(p1[0], p1[1], p1[2], b0x, b0y, b0z, b1x, b1y, b1z);
+      }
+    }
+
+    for (let e = 0; e < truss.nnEdges.length; e++) {
+      const [u, v] = truss.nnEdges[e];
+      pushCylinder(coords[u], coords[v], nnRadii[e]);
+    }
+    for (let e = 0; e < truss.nnnEdges.length; e++) {
+      const [u, v] = truss.nnnEdges[e];
+      pushCylinder(coords[u], coords[v], nnnRadii[e]);
+    }
+    return buildMeshData(positions, normals);
+  }
+
+  function exportMeshToBinarySTL(mesh, headerText) {
+    const nTris = mesh.triCount;
+    const buf = new ArrayBuffer(84 + nTris * 50);
+    const bytes = new Uint8Array(buf);
+    const hdr = (headerText || 'Zero-Kleinman Diamond Analog-GR Metamaterial').slice(0, 80);
+    for (let i = 0; i < hdr.length; i++) bytes[i] = hdr.charCodeAt(i);
+    const dv = new DataView(buf);
+    dv.setUint32(80, nTris, true);
+    let off = 84;
+    for (let i = 0; i < nTris; i++) {
+      const b = i * 9;
+      dv.setFloat32(off, mesh.normals[b], true);
+      dv.setFloat32(off + 4, mesh.normals[b + 1], true);
+      dv.setFloat32(off + 8, mesh.normals[b + 2], true);
+      dv.setFloat32(off + 12, mesh.positions[b], true);
+      dv.setFloat32(off + 16, mesh.positions[b + 1], true);
+      dv.setFloat32(off + 20, mesh.positions[b + 2], true);
+      dv.setFloat32(off + 24, mesh.positions[b + 3], true);
+      dv.setFloat32(off + 28, mesh.positions[b + 4], true);
+      dv.setFloat32(off + 32, mesh.positions[b + 5], true);
+      dv.setFloat32(off + 36, mesh.positions[b + 6], true);
+      dv.setFloat32(off + 40, mesh.positions[b + 7], true);
+      dv.setFloat32(off + 44, mesh.positions[b + 8], true);
+      dv.setUint16(off + 48, 0, true);
+      off += 50;
+    }
+    return new Blob([buf], { type: 'application/octet-stream' });
+  }
+
+  const MODELS = [
+    {
+      id: '03_einstein_grin_lens_72mm',
+      short: '03 · 72mm Einstein GRIN Lens',
+      tag: 'γ_PPN = +1',
+      desc: 'A-node centered · 279 nodes · 432 NN + 1,206 NNN struts',
+      file: '03_zero_kleinman_einstein_grin_lens_72mm.stl',
+      isLens: true,
+      isFlat: false,
+      phi0: 0.22,
+      rc: 12.0,
+      specs: {
+        'Bounding Box': '75.6 × 75.6 × 75.6 mm',
+        'Triangles': '167,904 (8.01 MB)',
+        'Nodes (A+B)': '279 (Ø 3.60 → 4.76 mm)',
+        'NN / NNN Struts': '432 / 1,206 (1,638 total)',
+        'Min NNN Strut Ø': '1.056 mm (SLS ≥ 0.8 ✓)',
+        'Fill Fraction': '9.83% (36.68 cm³)',
+        'Mass (PA12 / SLA)': '37.1 g / 43.3 g',
+        'Peak Index n_max': '1.6036 (Einstein γ=+1)',
+        'Peak Deflection': '44.31° at b = 9.0 mm',
+        'Central Shapiro ΔL': '+11.00 mm (32.1 µs air)'
+      },
+      tensor:
+        'Φ(r) = −0.22 / √(1 + (r/12mm)²)\n' +
+        'n_GR(r) = exp(−2Φ(r)) ∈ [1.00, 1.604]\n' +
+        'Kleinman dipole = 0.00e+00 (50/50 NN+NNN)\n' +
+        'Water 20.6 kHz (λ=72mm) · Air 4.76 kHz'
+    },
+    {
+      id: '01_unit_cell_24mm',
+      short: '01 · 24mm Isotropic Unit Cell',
+      tag: '50/50 NN+NNN',
+      desc: 'Fundamental cubic diamond cell · 18 nodes · 58 struts',
+      file: '01_zero_kleinman_unit_cell_24mm.stl',
+      isLens: false,
+      isFlat: true,
+      phi0: 0.0,
+      rc: 12.0,
+      specs: {
+        'Bounding Box': '27.6 × 27.6 × 27.6 mm',
+        'Triangles': '9,472 (463 KB)',
+        'Nodes (A+B)': '18 (Ø 3.60 mm uniform)',
+        'NN / NNN Struts': '16 / 42 (58 total)',
+        'NN / NNN Strut Ø': '2.400 / 1.084 mm',
+        'J₀ / K₀ Ratio': '0.125 (50% NN + 50% NNN)',
+        'Fill Fraction': '10.92% (1.51 cm³)',
+        'Mass (PA12 / SLA)': '1.53 g / 1.78 g',
+        'Kleinman Dipole': '0.00e+00 (exact)',
+        'Anisotropy (λ=3a_c)': '1.62% across [100/110/111]'
+      },
+      tensor:
+        'Stiffness Tensor K_◇ (isotropic):\n' +
+        '  [ 4.000   0.000   0.000 ]\n' +
+        '  [ 0.000   4.000   0.000 ]\n' +
+        '  [ 0.000   0.000   4.000 ]  Tr(δK)=0'
+    },
+    {
+      id: '02_spin2_hplus_cell_24mm',
+      short: '02 · 24mm Spin-2 h₊ Shear Cell',
+      tag: '±8.75% TT GW',
+      desc: 'Frozen traceless gravitational-wave shear · 0 Kleinman',
+      file: '02_zero_kleinman_spin2_hplus_cell_24mm.stl',
+      isLens: false,
+      isFlat: true,
+      phi0: 0.0,
+      rc: 12.0,
+      specs: {
+        'Bounding Box': '27.6 × 27.6 × 27.6 mm',
+        'Triangles': '9,472 (463 KB)',
+        'Nodes (A+B)': '18 (Ø 3.60 mm)',
+        'NN / NNN Struts': '16 / 42 (h₊ modulated)',
+        'Min NNN Strut Ø': '0.874 mm (SLS ≥ 0.8 ✓)',
+        'Max NNN Strut Ø': '1.260 mm (+35% J_NNN)',
+        'Fill Fraction': '10.92% (1.51 cm³)',
+        'Mass (PA12 / SLA)': '1.53 g / 1.78 g',
+        'Trace Residual': '0.00e+00 (exact TT)',
+        'Kleinman Dipole': '0.00e+00 (E-shear unlocked!)'
+      },
+      tensor:
+        'Frozen Spin-2 h₊ Tensor K_◇:\n' +
+        '  [ 4.350   0.000   0.000 ]  (+8.75%)\n' +
+        '  [ 0.000   3.650   0.000 ]  (−8.75%)\n' +
+        '  [ 0.000   0.000   4.000 ]  ( 0.00%)'
+    },
+    {
+      id: '04_flat_control_72mm',
+      short: '04 · 72mm Flat Vacuum Control',
+      tag: 'Φ = 0 Null',
+      desc: 'Uniform 3×3×3 control block for differential Shapiro test',
+      file: '04_zero_kleinman_flat_control_72mm.stl',
+      isLens: false,
+      isFlat: true,
+      phi0: 0.0,
+      rc: 12.0,
+      specs: {
+        'Bounding Box': '75.6 × 75.6 × 75.6 mm',
+        'Triangles': '167,904 (8.01 MB)',
+        'Nodes (A+B)': '279 (Ø 3.60 mm uniform)',
+        'NN / NNN Struts': '432 / 1,206 (1,638 total)',
+        'NN / NNN Strut Ø': '2.400 / 1.084 mm',
+        'Fill Fraction': '9.82% (36.64 cm³)',
+        'Mass (PA12 / SLA)': '37.0 g / 43.2 g',
+        'Refractive Index': 'n(r) ≡ 1.0000 (flat)',
+        'Ray Deflection': '0.000° (null control)',
+        'Shapiro Delay ΔL': '0.000 mm (reference)'
+      },
+      tensor:
+        'Flat Vacuum Control (Φ ≡ 0):\n' +
+        '  n(r) = 1.0000 everywhere\n' +
+        '  Differential test: Δt_lens − Δt_ctrl\n' +
+        '  isolates exact +32.1 µs GR Shapiro delay'
+    }
+  ];
+
+  // --- Minimal 3D Math Utilities ---
+  const mat4 = {
+    perspective(fovy, aspect, near, far) {
+      const f = 1.0 / Math.tan(fovy / 2);
+      const nf = 1 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, 2 * far * near * nf, 0
+      ]);
+    },
+    lookAt(eye, center, up) {
+      let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+      let len = Math.hypot(zx, zy, zz) || 1;
+      zx /= len; zy /= len; zz /= len;
+      let xx = up[1] * zz - up[2] * zy;
+      let xy = up[2] * zx - up[0] * zz;
+      let xz = up[0] * zy - up[1] * zx;
+      len = Math.hypot(xx, xy, xz) || 1;
+      xx /= len; xy /= len; xz /= len;
+      const yx = zy * xz - zz * xy;
+      const yy = zz * xx - zx * xz;
+      const yz = zx * xy - zy * xx;
+      return new Float32Array([
+        xx, yx, zx, 0,
+        xy, yy, zy, 0,
+        xz, yz, zz, 0,
+        -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+        -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+        -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+        1
+      ]);
+    },
+    mul(a, b) {
+      const out = new Float32Array(16);
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          out[j * 4 + i] =
+            a[0 * 4 + i] * b[j * 4 + 0] +
+            a[1 * 4 + i] * b[j * 4 + 1] +
+            a[2 * 4 + i] * b[j * 4 + 2] +
+            a[3 * 4 + i] * b[j * 4 + 3];
+        }
+      }
+      return out;
+    },
+    rotY(theta) {
+      const c = Math.cos(theta), s = Math.sin(theta);
+      return new Float32Array([
+        c, 0, -s, 0,
+        0, 1, 0, 0,
+        s, 0, c, 0,
+        0, 0, 0, 1
+      ]);
+    }
+  };
+
+  // --- Binary (and ASCII fallback) STL Parser ---
+  function parseSTL(buffer) {
+    const dv = new DataView(buffer);
+    let isBinary = false;
+    if (buffer.byteLength >= 84) {
+      const nTris = dv.getUint32(80, true);
+      if (84 + nTris * 50 === buffer.byteLength) isBinary = true;
+    }
+    if (!isBinary) {
+      // Fallback ASCII parser
+      const txt = new TextDecoder().decode(buffer);
+      const verts = [], norms = [];
+      let curN = [0, 0, 1];
+      for (const line of txt.split(/\r?\n/)) {
+        const s = line.trim();
+        if (s.startsWith('facet normal')) {
+          const p = s.split(/\s+/);
+          curN = [+p[2], +p[3], +p[4]];
+        } else if (s.startsWith('vertex')) {
+          const p = s.split(/\s+/);
+          verts.push(+p[1], +p[2], +p[3]);
+          norms.push(curN[0], curN[1], curN[2]);
+        }
+      }
+      return buildMeshData(new Float32Array(verts), new Float32Array(norms));
+    }
+
+    const nTris = dv.getUint32(80, true);
+    const positions = new Float32Array(nTris * 9);
+    const normals = new Float32Array(nTris * 9);
+    let offset = 84;
+    let pIdx = 0;
+
+    for (let i = 0; i < nTris; i++) {
+      let nx = dv.getFloat32(offset, true);
+      let ny = dv.getFloat32(offset + 4, true);
+      let nz = dv.getFloat32(offset + 8, true);
+      const v0x = dv.getFloat32(offset + 12, true);
+      const v0y = dv.getFloat32(offset + 16, true);
+      const v0z = dv.getFloat32(offset + 20, true);
+      const v1x = dv.getFloat32(offset + 24, true);
+      const v1y = dv.getFloat32(offset + 28, true);
+      const v1z = dv.getFloat32(offset + 32, true);
+      const v2x = dv.getFloat32(offset + 36, true);
+      const v2y = dv.getFloat32(offset + 40, true);
+      const v2z = dv.getFloat32(offset + 44, true);
+      offset += 50;
+
+      // Recompute exact geometric normal if missing/degenerate
+      const nLen = Math.hypot(nx, ny, nz);
+      if (nLen < 1e-6) {
+        const ax = v1x - v0x, ay = v1y - v0y, az = v1z - v0z;
+        const bx = v2x - v0x, by = v2y - v0y, bz = v2z - v0z;
+        nx = ay * bz - az * by;
+        ny = az * bx - ax * bz;
+        nz = ax * by - ay * bx;
+        const l = Math.hypot(nx, ny, nz) || 1;
+        nx /= l; ny /= l; nz /= l;
+      } else {
+        nx /= nLen; ny /= nLen; nz /= nLen;
+      }
+
+      positions[pIdx] = v0x; positions[pIdx + 1] = v0y; positions[pIdx + 2] = v0z;
+      positions[pIdx + 3] = v1x; positions[pIdx + 4] = v1y; positions[pIdx + 5] = v1z;
+      positions[pIdx + 6] = v2x; positions[pIdx + 7] = v2y; positions[pIdx + 8] = v2z;
+
+      normals[pIdx] = nx; normals[pIdx + 1] = ny; normals[pIdx + 2] = nz;
+      normals[pIdx + 3] = nx; normals[pIdx + 4] = ny; normals[pIdx + 5] = nz;
+      normals[pIdx + 6] = nx; normals[pIdx + 7] = ny; normals[pIdx + 8] = nz;
+      pIdx += 9;
+    }
+    return buildMeshData(positions, normals);
+  }
+
+  function buildMeshData(positions, normals) {
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (let i = 0; i < positions.length; i += 3) {
+      const x = positions[i], y = positions[i + 1], z = positions[i + 2];
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+    const cx = 0.5 * (minX + maxX);
+    const cy = 0.5 * (minY + maxY);
+    const cz = 0.5 * (minZ + maxZ);
+    const span = Math.max(maxX - minX, maxY - minY, maxZ - minZ) || 1;
+
+    // Center mesh around origin (in physical mm coordinates!)
+    for (let i = 0; i < positions.length; i += 3) {
+      positions[i] -= cx;
+      positions[i + 1] -= cy;
+      positions[i + 2] -= cz;
+    }
+
+    return {
+      positions,
+      normals,
+      vertexCount: positions.length / 3,
+      triCount: positions.length / 9,
+      halfSize: [0.5 * (maxX - minX), 0.5 * (maxY - minY), 0.5 * (maxZ - minZ)],
+      span
+    };
+  }
+
+  // --- Exact 3D RK4 Eikonal Ray Tracer matching EXP-LP-025 ---
+  // n(r) = exp(factor * phi0 / sqrt(1 + (r/rc)^2)), where factor = 2 (Einstein γ=+1), 1 (Newton γ=0), 0 (Weyl γ=-1)
+  function traceGeodesicRays(halfExtent, phi0, rc, factor) {
+    const impactParams = [-26, -19, -13, -9, -5, 5, 9, 13, 19, 26];
+    const zLayers = [0, -10, 10];
+    const lineVerts = [];
+    const rayPaths = [];
+
+    const xStart = -halfExtent * 1.48;
+    const xEnd = halfExtent * 1.48;
+    const ds = 0.45;
+    const maxSteps = Math.ceil((xEnd - xStart) / ds) + 120;
+
+    function gradLogN(x, y, z) {
+      if (factor === 0 || phi0 === 0) return [0, 0, 0];
+      const r2 = x * x + y * y + z * z;
+      // Smoothly taper outside the 72mm cube (same radial Plummer well inside lens)
+      const u = 1.0 + r2 / (rc * rc);
+      const coeff = -factor * phi0 / (rc * rc * Math.pow(u, 1.5));
+      // Smooth physical envelope outside lens radius R_max = halfExtent * 1.02
+      const r = Math.sqrt(r2);
+      const Rlim = halfExtent * 1.05;
+      let env = 1.0;
+      if (r > Rlim) {
+        const t = Math.min((r - Rlim) / 6.0, 1.0);
+        env = 1.0 - t * t * (3.0 - 2.0 * t);
+      }
+      return [coeff * x * env, coeff * y * env, coeff * z * env];
+    }
+
+    function deriv(state) {
+      const [x, y, z, tx, ty, tz] = state;
+      const [gx, gy, gz] = gradLogN(x, y, z);
+      const dot = gx * tx + gy * ty + gz * tz;
+      return [tx, ty, tz, gx - dot * tx, gy - dot * ty, gz - dot * tz];
+    }
+
+    for (const z0 of zLayers) {
+      for (const b of impactParams) {
+        // Keep central plane rich, offset planes sparser
+        if (z0 !== 0 && Math.abs(b) !== 9 && Math.abs(b) !== 19) continue;
+        let st = [xStart, b, z0, 1, 0, 0];
+        const pts = [[st[0], st[1], st[2]]];
+        for (let step = 0; step < maxSteps; step++) {
+          const k1 = deriv(st);
+          const s2 = st.map((v, i) => v + 0.5 * ds * k1[i]);
+          const k2 = deriv(s2);
+          const s3 = st.map((v, i) => v + 0.5 * ds * k2[i]);
+          const k3 = deriv(s3);
+          const s4 = st.map((v, i) => v + ds * k3[i]);
+          const k4 = deriv(s4);
+          for (let i = 0; i < 6; i++) {
+            st[i] += (ds / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+          }
+          const tLen = Math.hypot(st[3], st[4], st[5]) || 1;
+          st[3] /= tLen; st[4] /= tLen; st[5] /= tLen;
+          pts.push([st[0], st[1], st[2]]);
+          if (st[0] > xEnd || Math.hypot(st[0], st[1], st[2]) > halfExtent * 2.15) break;
+        }
+        rayPaths.push(pts);
+        for (let i = 0; i < pts.length - 1; i++) {
+          lineVerts.push(
+            pts[i][0], pts[i][1], pts[i][2],
+            pts[i + 1][0], pts[i + 1][1], pts[i + 1][2]
+          );
+        }
+      }
+    }
+    return { lineVerts: new Float32Array(lineVerts), rayPaths };
+  }
+
+  // --- WebGL2 Initialization ---
+  const canvas = document.getElementById('viewport');
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+  if (!gl) {
+    document.getElementById('loaderText').textContent = 'WebGL2 not available in this browser.';
+    return;
+  }
+
+  function compileShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(s));
+    }
+    return s;
+  }
+  function createProgram(vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(p));
+    }
+    return p;
+  }
+
+  const MESH_VS = `#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 aPos;
+    layout(location=1) in vec3 aNorm;
+    uniform mat4 uModel;
+    uniform mat4 uViewProj;
+    out vec3 vLocalPos;
+    out vec3 vWorldPos;
+    out vec3 vWorldNorm;
+    void main() {
+      vLocalPos = aPos;
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vWorldPos = wp.xyz;
+      vWorldNorm = normalize(mat3(uModel) * aNorm);
+      gl_Position = uViewProj * wp;
+    }
+  `;
+
+  const MESH_FS = `#version 300 es
+    precision highp float;
+    in vec3 vLocalPos;
+    in vec3 vWorldPos;
+    in vec3 vWorldNorm;
+    uniform vec3 uCamPos;
+    uniform int uShaderMode; // 0:metric, 1:pa12, 2:resin, 3:titanium, 4:xray, 5:normal
+    uniform int uClipAxis;
+    uniform float uClipPos;
+    uniform float uPhi0;
+    uniform float uRc;
+    uniform float uHalfSpan;
+    out vec4 fragColor;
+
+    vec3 metricPalette(float t) {
+      // Deep cobalt -> electric cyan -> solar gold -> magenta core
+      vec3 c0 = vec3(0.11, 0.24, 0.48);
+      vec3 c1 = vec3(0.08, 0.72, 0.90);
+      vec3 c2 = vec3(0.98, 0.74, 0.18);
+      vec3 c3 = vec3(0.95, 0.24, 0.56);
+      if (t < 0.35) return mix(c0, c1, t / 0.35);
+      if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);
+      return mix(c2, c3, (t - 0.72) / 0.28);
+    }
+
+    void main() {
+      float coord = (uClipAxis == 0) ? vLocalPos.x : ((uClipAxis == 1) ? vLocalPos.y : vLocalPos.z);
+      if (coord > uClipPos) discard;
+      float cutEdge = smoothstep(1.35, 0.0, uClipPos - coord);
+
+      vec3 N = normalize(gl_FrontFacing ? vWorldNorm : -vWorldNorm);
+      vec3 V = normalize(uCamPos - vWorldPos);
+      vec3 L1 = normalize(vec3(0.65, 0.85, 0.55));
+      vec3 L2 = normalize(vec3(-0.75, -0.30, 0.60));
+      vec3 L3 = normalize(vec3(0.0, 0.35, -0.95));
+
+      float diff1 = max(dot(N, L1), 0.0);
+      float diff2 = max(dot(N, L2), 0.0);
+      float diff3 = max(dot(N, L3), 0.0);
+      vec3 H1 = normalize(L1 + V);
+      vec3 H2 = normalize(L2 + V);
+      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+
+      float r = length(vLocalPos);
+      float radialAO = mix(0.62, 1.0, clamp(r / (uHalfSpan * 1.25), 0.0, 1.0));
+
+      vec3 col = vec3(0.5);
+      float alpha = 1.0;
+
+      if (uShaderMode == 0) {
+        // Spatial Metric Field n(r)
+        float t = 0.0;
+        if (uPhi0 > 0.001) {
+          float nVal = exp(2.0 * uPhi0 / sqrt(1.0 + (r * r) / (uRc * uRc)));
+          t = clamp((nVal - 1.08) / (exp(2.0 * uPhi0) - 1.08), 0.0, 1.0);
+        } else {
+          // Subtle geometric radial gradient for flat/unit cells
+          t = 0.22 + 0.38 * (1.0 - clamp(r / (uHalfSpan * 1.45), 0.0, 1.0));
+        }
+        vec3 base = metricPalette(t);
+        float spec = pow(max(dot(N, H1), 0.0), 48.0) * 0.55 + pow(max(dot(N, H2), 0.0), 24.0) * 0.18;
+        col = base * (0.24 + 0.72 * diff1 + 0.26 * diff2 + 0.18 * diff3) * radialAO
+            + vec3(0.85, 0.94, 1.0) * spec
+            + vec3(0.32, 0.78, 1.0) * fresnel * 0.36;
+        if (uPhi0 > 0.001) {
+          col += vec3(0.95, 0.35, 0.18) * pow(t, 3.0) * 0.22;
+        }
+      } else if (uShaderMode == 1) {
+        // SLS PA12 Sintered Nylon (warm off-white/slate matte)
+        vec3 base = vec3(0.76, 0.78, 0.80);
+        float spec = pow(max(dot(N, H1), 0.0), 14.0) * 0.14;
+        col = base * (0.26 + 0.70 * diff1 + 0.28 * diff2 + 0.16 * diff3) * radialAO + vec3(spec)
+            + vec3(0.18, 0.22, 0.28) * fresnel * 0.25;
+      } else if (uShaderMode == 2) {
+        // SLA Translucent Cyan-Teal Tough Resin
+        vec3 base = vec3(0.06, 0.62, 0.68);
+        float spec = pow(max(dot(N, H1), 0.0), 96.0) * 0.90 + pow(max(dot(N, H2), 0.0), 40.0) * 0.30;
+        col = base * (0.22 + 0.68 * diff1 + 0.25 * diff2) * radialAO
+            + vec3(0.85, 1.0, 1.0) * spec
+            + vec3(0.25, 0.95, 0.90) * fresnel * 0.65;
+        alpha = 0.86;
+      } else if (uShaderMode == 3) {
+        // Anodized Aerospace Titanium
+        vec3 base = vec3(0.42, 0.49, 0.60);
+        float spec = pow(max(dot(N, H1), 0.0), 72.0) * 1.15 + pow(max(dot(N, H2), 0.0), 32.0) * 0.45;
+        col = base * (0.18 + 0.64 * diff1 + 0.35 * diff2 + 0.22 * diff3) * radialAO
+            + vec3(0.92, 0.95, 1.0) * spec
+            + vec3(0.55, 0.72, 1.0) * fresnel * 0.55;
+      } else if (uShaderMode == 4) {
+        // Holographic X-Ray Blueprint
+        float edge = pow(1.0 - abs(dot(N, V)), 1.75);
+        col = mix(vec3(0.05, 0.35, 0.65), vec3(0.45, 0.95, 1.0), edge);
+        alpha = clamp(0.12 + 0.68 * edge, 0.08, 0.85);
+      } else {
+        // Geometric Surface Normals
+        col = 0.5 * N + 0.5;
+      }
+
+      // Highlight freshly sliced cross-section rim in glowing amber
+      if (uClipPos < uHalfSpan * 0.995) {
+        col = mix(col, vec3(1.0, 0.74, 0.22), cutEdge * 0.72);
+      }
+      if (!gl_FrontFacing && uShaderMode != 4) {
+        col = mix(col * 0.55, vec3(0.95, 0.48, 0.16), 0.38);
+      }
+
+      fragColor = vec4(col, alpha);
+    }
+  `;
+
+  const LINE_VS = `#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 aPos;
+    uniform mat4 uModel;
+    uniform mat4 uViewProj;
+    uniform float uPointSize;
+    void main() {
+      gl_Position = uViewProj * uModel * vec4(aPos, 1.0);
+      gl_PointSize = uPointSize;
+    }
+  `;
+
+  const LINE_FS = `#version 300 es
+    precision highp float;
+    uniform vec4 uColor;
+    uniform int uIsPoint;
+    out vec4 fragColor;
+    void main() {
+      if (uIsPoint == 1) {
+        vec2 c = gl_PointCoord - vec2(0.5);
+        float d = length(c);
+        if (d > 0.5) discard;
+        float glow = exp(-d * d * 12.0);
+        fragColor = vec4(uColor.rgb * (1.25 + 0.8 * glow), uColor.a * glow);
+      } else {
+        fragColor = uColor;
+      }
+    }
+  `;
+
+  const meshProg = createProgram(MESH_VS, MESH_FS);
+  const lineProg = createProgram(LINE_VS, LINE_FS);
+
+  // Mesh buffers
+  const meshVAO = gl.createVertexArray();
+  const posVBO = gl.createBuffer();
+  const normVBO = gl.createBuffer();
+
+  // Dynamic line & point buffers
+  const lineVAO = gl.createVertexArray();
+  const lineVBO = gl.createBuffer();
+  gl.bindVertexArray(lineVAO);
+  gl.bindBuffer(gl.ARRAY_BUFFER, lineVBO);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  // --- Viewer State ---
+  const state = {
+    activeModel: MODELS[0],
+    mesh: null,
+    meshCache: new Map(),
+    shaderMode: 0,
+    clipAxis: 2,
+    clipFrac: 1.0,
+    autoSpin: true,
+    showBox: true,
+    showGR: true,
+    showNewt: true,
+    showWeyl: false,
+    showPulses: true,
+    spinAngle: 0.32,
+    yaw: 0.62,
+    pitch: 0.42,
+    dist: 155,
+    target: [0, 0, 0],
+    rays: { gr: null, newt: null, weyl: null },
+    boxVerts: new Float32Array(0),
+    axisVerts: { x: new Float32Array(0), y: new Float32Array(0), z: new Float32Array(0) }
+  };
+
+  function uploadMesh(mesh) {
+    state.mesh = mesh;
+    gl.bindVertexArray(meshVAO);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, posVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, mesh.positions, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, normVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, mesh.normals, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindVertexArray(null);
+
+    // Build bounding box & axes
+    const [hx, hy, hz] = mesh.halfSize;
+    const b = [
+      -hx,-hy,-hz,  hx,-hy,-hz,   hx,-hy,-hz,  hx, hy,-hz,   hx, hy,-hz, -hx, hy,-hz,  -hx, hy,-hz, -hx,-hy,-hz,
+      -hx,-hy, hz,  hx,-hy, hz,   hx,-hy, hz,  hx, hy, hz,   hx, hy, hz, -hx, hy, hz,  -hx, hy, hz, -hx,-hy, hz,
+      -hx,-hy,-hz, -hx,-hy, hz,   hx,-hy,-hz,  hx,-hy, hz,   hx, hy,-hz,  hx, hy, hz,  -hx, hy,-hz, -hx, hy, hz
+    ];
+    state.boxVerts = new Float32Array(b);
+    const L = mesh.span * 0.72;
+    state.axisVerts.x = new Float32Array([0, 0, 0, L, 0, 0]);
+    state.axisVerts.y = new Float32Array([0, 0, 0, 0, L, 0]);
+    state.axisVerts.z = new Float32Array([0, 0, 0, 0, 0, L]);
+
+    // Camera distance fit
+    state.dist = mesh.span * 2.28;
+    state.target = [0, 0, 0];
+
+    // Trace exact 3D RK4 geodesics matching the active model
+    const halfMax = Math.max(hx, hy, hz);
+    const phi0 = state.activeModel.isLens ? state.activeModel.phi0 : 0.0;
+    const rc = state.activeModel.rc || 12.0;
+    state.rays.gr = traceGeodesicRays(halfMax, phi0, rc, 2);
+    state.rays.newt = traceGeodesicRays(halfMax, phi0, rc, 1);
+    state.rays.weyl = traceGeodesicRays(halfMax, phi0, rc, 0);
+
+    document.getElementById('badgeTris').textContent = `${mesh.triCount.toLocaleString()} tris`;
+  }
+
+  let activeBlobUrl = null;
+  async function selectModel(model) {
+    state.activeModel = model;
+    renderUIForModel(model);
+    const loader = document.getElementById('loader');
+    const loaderText = document.getElementById('loaderText');
+
+    if (state.meshCache.has(model.id)) {
+      uploadMesh(state.meshCache.get(model.id));
+      loader.classList.add('hidden');
+      return;
+    }
+
+    loader.classList.remove('hidden');
+    loaderText.textContent = `Synthesizing ${model.short} (EXP-LP-025 2-manifold geometry)…`;
+    await new Promise(r => requestAnimationFrame(r));
+    try {
+      const mesh = generateProceduralModelMesh(model);
+      state.meshCache.set(model.id, mesh);
+      uploadMesh(mesh);
+      loader.classList.add('hidden');
+    } catch (err) {
+      loaderText.textContent = `Could not generate ${model.file} (${err.message}). Use "Load Local .STL File" in the right panel.`;
+    }
+  }
+
+  function renderUIForModel(model) {
+    document.querySelectorAll('.model-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.id === model.id);
+    });
+    document.getElementById('badgeMetric').textContent = model.tag;
+    document.getElementById('peakDeflTag').textContent = model.isLens ? '44.3° peak' : '0.0° flat';
+    const dl = document.getElementById('downloadBtn');
+    dl.href = '#export-stl';
+    dl.download = model.file;
+
+    const specEl = document.getElementById('specTable');
+    specEl.innerHTML = '';
+    for (const [k, v] of Object.entries(model.specs)) {
+      const kd = document.createElement('div');
+      kd.className = 'k';
+      kd.textContent = k;
+      const vd = document.createElement('div');
+      vd.className = 'v' + (v.includes('✓') || v.includes('0.00e+00') ? ' good' : v.includes('44.31') || v.includes('1.6036') ? ' amber' : '');
+      vd.textContent = v;
+      specEl.appendChild(kd);
+      specEl.appendChild(vd);
+    }
+    document.getElementById('tensorBox').textContent = model.tensor;
+  }
+
+  // --- Populate Model Switcher ---
+  const modelListEl = document.getElementById('modelList');
+  MODELS.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'model-btn';
+    btn.dataset.id = m.id;
+    btn.innerHTML = `
+      <div class="m-top"><span>${m.short}</span><span class="m-tag">${m.tag}</span></div>
+      <div class="m-desc">${m.desc}</div>
+    `;
+    btn.addEventListener('click', () => selectModel(m));
+    modelListEl.appendChild(btn);
+  });
+
+  // --- Controls Wiring ---
+  const SHADER_MAP = { metric: 0, pa12: 1, resin: 2, titanium: 3, xray: 4, normal: 5 };
+  document.querySelectorAll('#shaderButtons .chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#shaderButtons .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.shaderMode = SHADER_MAP[btn.dataset.shader];
+    });
+  });
+
+  document.getElementById('chkSpin').addEventListener('change', e => state.autoSpin = e.target.checked);
+  document.getElementById('chkBox').addEventListener('change', e => state.showBox = e.target.checked);
+  document.getElementById('chkRaysGR').addEventListener('change', e => state.showGR = e.target.checked);
+  document.getElementById('chkRaysNewt').addEventListener('change', e => state.showNewt = e.target.checked);
+  document.getElementById('chkRaysWeyl').addEventListener('change', e => state.showWeyl = e.target.checked);
+  document.getElementById('chkPulses').addEventListener('change', e => state.showPulses = e.target.checked);
+
+  document.querySelectorAll('[data-axis]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-axis]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.clipAxis = parseInt(btn.dataset.axis, 10);
+    });
+  });
+
+  const sliceRange = document.getElementById('sliceRange');
+  const sliceVal = document.getElementById('sliceVal');
+  sliceRange.addEventListener('input', () => {
+    const pct = parseFloat(sliceRange.value);
+    state.clipFrac = pct / 100.0;
+    sliceVal.textContent = `${pct.toFixed(0)}%`;
+  });
+
+  document.getElementById('viewIso').addEventListener('click', () => {
+    state.yaw = 0.62; state.pitch = 0.42; state.spinAngle = 0.25;
+    state.clipFrac = 1.0; sliceRange.value = 100; sliceVal.textContent = '100%';
+    if (state.mesh) state.dist = state.mesh.span * 2.28;
+    state.target = [0, 0, 0];
+  });
+  document.getElementById('view111').addEventListener('click', () => {
+    state.yaw = Math.PI / 4; state.pitch = Math.atan(1 / Math.SQRT2); state.spinAngle = 0;
+    state.autoSpin = false; document.getElementById('chkSpin').checked = false;
+  });
+  document.getElementById('viewCore').addEventListener('click', () => {
+    state.clipAxis = 2;
+    document.querySelectorAll('[data-axis]').forEach(b => b.classList.toggle('active', b.dataset.axis === '2'));
+    state.clipFrac = 0.52; sliceRange.value = 52; sliceVal.textContent = '52%';
+    state.yaw = 0.35; state.pitch = 0.85; state.spinAngle = 0;
+    state.autoSpin = false; document.getElementById('chkSpin').checked = false;
+    if (state.mesh) state.dist = state.mesh.span * 1.48;
+  });
+
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('collapseBtn').addEventListener('click', () => sidebar.classList.add('collapsed'));
+  document.getElementById('toggleSidebarBtn').addEventListener('click', () => sidebar.classList.remove('collapsed'));
+
+  document.getElementById('downloadBtn').addEventListener('click', e => {
+    if (!state.mesh) { e.preventDefault(); return; }
+    e.preventDefault();
+    const blob = exportMeshToBinarySTL(state.mesh, `EXP-LP-025 ${state.activeModel.short}`);
+    if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+    activeBlobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = activeBlobUrl;
+    a.download = state.activeModel.file || 'zero_kleinman_metamaterial.stl';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  document.getElementById('fileInput').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const buf = await f.arrayBuffer();
+    const mesh = parseSTL(buf);
+    state.activeModel = {
+      id: 'custom', short: f.name, tag: 'Custom STL', desc: 'User-loaded local mesh',
+      file: f.name, isLens: f.name.includes('lens'), isFlat: false, phi0: 0.22, rc: 12.0,
+      specs: {
+        'File': f.name,
+        'Triangles': mesh.triCount.toLocaleString(),
+        'Size (mm)': mesh.halfSize.map(h => (2 * h).toFixed(1)).join(' × ')
+      },
+      tensor: 'Custom binary/ASCII STL loaded directly into WebGL2.'
+    };
+    renderUIForModel(state.activeModel);
+    uploadMesh(mesh);
+    document.getElementById('loader').classList.add('hidden');
+  });
+
+  // --- Pointer Orbit / Pan / Zoom ---
+  let dragging = false, panMode = false, lastX = 0, lastY = 0;
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true;
+    panMode = (e.button === 2) || e.shiftKey;
+    lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (panMode) {
+      const scale = state.dist * 0.0014;
+      const rightX = Math.cos(state.yaw), rightZ = -Math.sin(state.yaw);
+      state.target[0] -= rightX * dx * scale;
+      state.target[2] -= rightZ * dx * scale;
+      state.target[1] += dy * scale;
+    } else {
+      state.yaw -= dx * 0.007;
+      state.pitch = Math.max(-1.48, Math.min(1.48, state.pitch + dy * 0.007));
+    }
+  });
+  canvas.addEventListener('pointerup', e => {
+    dragging = false;
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const f = Math.exp(e.deltaY * 0.0012);
+    state.dist = Math.max(18, Math.min(480, state.dist * f));
+  }, { passive: false });
+
+  // --- Render Loop ---
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function drawLines(verts, color, modelMat, vpMat) {
+    if (!verts || verts.length === 0) return;
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, 'uModel'), false, modelMat);
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, 'uViewProj'), false, vpMat);
+    gl.uniform4fv(gl.getUniformLocation(lineProg, 'uColor'), color);
+    gl.uniform1i(gl.getUniformLocation(lineProg, 'uIsPoint'), 0);
+    gl.uniform1f(gl.getUniformLocation(lineProg, 'uPointSize'), 1.0);
+    gl.bindVertexArray(lineVAO);
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STREAM_DRAW);
+    gl.drawArrays(gl.LINES, 0, verts.length / 3);
+    gl.bindVertexArray(null);
+  }
+
+  function drawPulses(rayPaths, tSec, color, modelMat, vpMat) {
+    if (!rayPaths || rayPaths.length === 0) return;
+    const pts = [];
+    for (let r = 0; r < rayPaths.length; r++) {
+      const path = rayPaths[r];
+      const n = path.length;
+      if (n < 2) continue;
+      for (let k = 0; k < 2; k++) {
+        const u = ((tSec * 0.32 + r * 0.07 + k * 0.5) % 1.0) * (n - 1);
+        const idx = Math.floor(u);
+        const frac = u - idx;
+        const p0 = path[idx], p1 = path[Math.min(idx + 1, n - 1)];
+        pts.push(
+          p0[0] + (p1[0] - p0[0]) * frac,
+          p0[1] + (p1[1] - p0[1]) * frac,
+          p0[2] + (p1[2] - p0[2]) * frac
+        );
+      }
+    }
+    if (pts.length === 0) return;
+    const arr = new Float32Array(pts);
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, 'uModel'), false, modelMat);
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, 'uViewProj'), false, vpMat);
+    gl.uniform4fv(gl.getUniformLocation(lineProg, 'uColor'), color);
+    gl.uniform1i(gl.getUniformLocation(lineProg, 'uIsPoint'), 1);
+    gl.uniform1f(gl.getUniformLocation(lineProg, 'uPointSize'), 10.5 * Math.min(window.devicePixelRatio || 1, 2));
+    gl.bindVertexArray(lineVAO);
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STREAM_DRAW);
+    gl.drawArrays(gl.POINTS, 0, arr.length / 3);
+    gl.bindVertexArray(null);
+  }
+
+  let prevTime = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - prevTime) / 1000, 0.05);
+    prevTime = now;
+    if (state.autoSpin && !dragging) state.spinAngle += dt * 0.24;
+
+    resize();
+    gl.clearColor(0.027, 0.043, 0.078, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    if (state.mesh) {
+      const aspect = canvas.width / Math.max(canvas.height, 1);
+      const proj = mat4.perspective(42 * Math.PI / 180, aspect, 0.5, 1600);
+      // Offset camera target slightly right when sidebar is open so mesh sits centered in visible area
+      const sidebarOpen = !sidebar.classList.contains('collapsed') && window.innerWidth > 900;
+      const eye = [
+        state.target[0] + state.dist * Math.cos(state.pitch) * Math.sin(state.yaw),
+        state.target[1] + state.dist * Math.sin(state.pitch),
+        state.target[2] + state.dist * Math.cos(state.pitch) * Math.cos(state.yaw)
+      ];
+      const lookTarget = sidebarOpen
+        ? [state.target[0] + Math.cos(state.yaw) * state.mesh.span * 0.14, state.target[1], state.target[2] - Math.sin(state.yaw) * state.mesh.span * 0.14]
+        : state.target;
+      const view = mat4.lookAt(eye, lookTarget, [0, 1, 0]);
+      const vp = mat4.mul(proj, view);
+      const modelMat = mat4.rotY(state.spinAngle);
+
+      const halfA = state.mesh.halfSize[state.clipAxis];
+      const clipPos = -halfA + state.clipFrac * (2.0 * halfA) + (state.clipFrac >= 0.999 ? 2.0 : 0.0);
+
+      // 1. Draw Mesh
+      gl.useProgram(meshProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(meshProg, 'uModel'), false, modelMat);
+      gl.uniformMatrix4fv(gl.getUniformLocation(meshProg, 'uViewProj'), false, vp);
+      gl.uniform3fv(gl.getUniformLocation(meshProg, 'uCamPos'), eye);
+      gl.uniform1i(gl.getUniformLocation(meshProg, 'uShaderMode'), state.shaderMode);
+      gl.uniform1i(gl.getUniformLocation(meshProg, 'uClipAxis'), state.clipAxis);
+      gl.uniform1f(gl.getUniformLocation(meshProg, 'uClipPos'), clipPos);
+      gl.uniform1f(gl.getUniformLocation(meshProg, 'uPhi0'), state.activeModel.isLens ? state.activeModel.phi0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(meshProg, 'uRc'), state.activeModel.rc || 12.0);
+      gl.uniform1f(gl.getUniformLocation(meshProg, 'uHalfSpan'), Math.max(...state.mesh.halfSize));
+
+      const isTrans = (state.shaderMode === 2 || state.shaderMode === 4);
+      if (isTrans) {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, state.shaderMode === 4 ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthMask(state.shaderMode !== 4);
+      } else {
+        gl.disable(gl.BLEND);
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthMask(true);
+      }
+
+      gl.bindVertexArray(meshVAO);
+      gl.drawArrays(gl.TRIANGLES, 0, state.mesh.vertexCount);
+      gl.bindVertexArray(null);
+      gl.depthMask(true);
+
+      // 2. Draw Bounding Box & Axes
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      if (state.showBox) {
+        drawLines(state.boxVerts, [0.35, 0.58, 0.92, 0.24], modelMat, vp);
+        drawLines(state.axisVerts.x, [0.96, 0.36, 0.42, 0.72], modelMat, vp);
+        drawLines(state.axisVerts.y, [0.28, 0.86, 0.56, 0.72], modelMat, vp);
+        drawLines(state.axisVerts.z, [0.32, 0.68, 0.98, 0.72], modelMat, vp);
+      }
+
+      // 3. Draw Live RK4 Analog-GR Geodesics & Wavepacket Pulses
+      const tSec = now * 0.001;
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.depthMask(false);
+      if (state.showGR && state.rays.gr) {
+        drawLines(state.rays.gr.lineVerts, [1.0, 0.66, 0.14, 0.82], modelMat, vp);
+        if (state.showPulses) drawPulses(state.rays.gr.rayPaths, tSec, [1.0, 0.85, 0.35, 1.0], modelMat, vp);
+      }
+      if (state.showNewt && state.rays.newt) {
+        drawLines(state.rays.newt.lineVerts, [0.22, 0.76, 0.98, 0.58], modelMat, vp);
+        if (state.showPulses) drawPulses(state.rays.newt.rayPaths, tSec + 0.25, [0.55, 0.92, 1.0, 0.95], modelMat, vp);
+      }
+      if (state.showWeyl && state.rays.weyl) {
+        drawLines(state.rays.weyl.lineVerts, [0.22, 0.86, 0.62, 0.52], modelMat, vp);
+        if (state.showPulses) drawPulses(state.rays.weyl.rayPaths, tSec + 0.5, [0.45, 1.0, 0.78, 0.95], modelMat, vp);
+      }
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Boot with 72mm Einstein GRIN Lens
+  selectModel(MODELS[0]);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

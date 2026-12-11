@@ -16,17 +16,17 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
   <a href="{{ROOT}}/curriculum/">Toolkit</a>
   <span class="sep">&middot;</span>
-  <span class="section-num">new primer &middot; advanced</span>
+  <span class="section-num">primer &middot; advanced</span>
 </nav>
 
 <h1>Formal Proof, Type Checking &amp; Lean 4 Graphs<span class="subtitle">How mathematics checks itself line by line with zero unproven gaps</span></h1>
 
 <p class="lead">
-  Track 6 opens a verified graph of <strong id="lean-hero-nodes">{{LEAN_NODES}}</strong> Lean 4 declarations across <strong id="lean-hero-modules">{{LEAN_FILES}}</strong> modules. You do not need a computer-science background to inspect what it guarantees: here are the three ideas behind machine-checked proof, paired with a live interactive subgraph pulled straight from <code>data/lean_foundation.json</code>.
+  Track 6 opens a verified graph of <strong id="lean-hero-nodes">{{LEAN_PROVEN}}</strong> machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_SHORT}}) across <strong id="lean-hero-modules">{{LEAN_FILES}}</strong> files. You do not need a computer-science background to inspect what it guarantees: here are the three ideas behind machine-checked proof, paired with a live interactive subgraph pulled straight from <code>data/lean_foundation.json</code>.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -36,7 +36,7 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <ul style="margin-top:0.6em;">
-    <li><strong>Proposition (Type):</strong> a precise blueprint specification&mdash;for example, <em>&ldquo;for every coupling $K &gt; 0$, $I_1(K) &gt; 0$.&rdquo;</em></li>
+    <li><strong>Proposition (Type):</strong> a precise blueprint specification&mdash;for example, <em>&ldquo;for every coupling $K \gt 0$, $I_1(K) \gt 0$.&rdquo;</em></li>
     <li><strong>Proof (Term):</strong> an airtight step-by-step construction matching that blueprint, checked mechanically by Lean&rsquo;s trusted kernel.</li>
     <li><strong><code>sorry</code>:</strong> a placeholder &ldquo;IOU&rdquo; that skips a proof step. Any declaration containing <code>sorry</code> (or depending on one) fails Gate 2 CI. Here <strong><code>sorry = 0</code></strong> everywhere.</li>
     <li><strong><code>AXIOM_ALLOWLIST</code>:</strong> the three standard mathematical axioms allowed (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Any custom physics value&mdash;like $K_{\text{BKT}} = 2/\pi$&mdash;is quarantined as <code>kind: "assumed"</code> instead of disguised as a theorem.</li>
@@ -99,6 +99,6 @@
 <div class="flag-callout">
   <span class="flag-label">Layer 4 &middot; Live Registry Ledger &amp; Bridge to Track 6</span>
   <span class="status-pill proven">PROVEN (Lean 4)</span>
-  <span id="lean-ledger-summary">{{LEAN_NODES}} unified nodes ({{LEAN_PROVEN}} proven, {{LEAN_ASSUMED}} assumed = <code>Foundation.Rung1.K_BKT</code>, 0 <code>sorry</code>) across {{LEAN_FILES}} modules and {{LEAN_EDGES}} directed edges in <code>project-89/Foundation</code>.</span>
-  Explore the complete searchable {{LEAN_NODES}}-node DAG and Keystone Subgraph in <a href="{{ROOT}}/lean/">Track 6: Foundation Lean 4 Explorer</a>.
+  <span id="lean-ledger-summary">{{LEAN_PROVEN}} machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_DETAIL}}) across {{LEAN_FILES}} files and {{LEAN_EDGES}} directed edges in <code>project-89/Foundation</code>.</span>
+  Explore the complete searchable DAG and Keystone Subgraph in <a href="{{ROOT}}/lean/">Track 6: Foundation Lean 4 Explorer</a>.
 </div>

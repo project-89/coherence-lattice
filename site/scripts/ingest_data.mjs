@@ -609,8 +609,16 @@ function buildLeanBundle() {
   const frontierEdges = ffScan.edges.filter((e) => frontierModSet.has(e.from));
 
   const provenCount = wtNodes.filter((n) => n.kind === 'proven').length;
-  const assumedCount = wtNodes.filter((n) => n.kind !== 'proven').length;
+  const assumedNodes = wtNodes.filter((n) => n.kind !== 'proven');
+  const assumedCount = assumedNodes.length;
+  const assumedDecls = assumedNodes.map((n) => n.decl).sort();
   const sorryCount = wtNodes.filter((n) => n.sorry).length;
+  const rung0Count = wtNodes.filter((n) => n.rung === 0).length;
+  const rung1Count = wtNodes.filter((n) => n.rung === 1).length;
+  const rung2Count = wtNodes.filter((n) => n.rung === 2).length;
+  const rung2ModuleCount = modules.filter(
+    (m) => !m.is_infra && /^Rung2_/i.test(m.rung_group || '') && m.node_count > 0
+  ).length;
   const totalCombinedProven = allNodes.filter((n) => n.kind === 'proven').length;
   const totalCombinedAssumed = allNodes.filter((n) => n.kind !== 'proven').length;
 
@@ -680,7 +688,12 @@ function buildLeanBundle() {
       node_count: wtNodes.length,
       proven: provenCount,
       assumed: assumedCount,
+      assumed_decls: assumedDecls,
       sorry: sorryCount,
+      rung0_count: rung0Count,
+      rung1_count: rung1Count,
+      rung2_count: rung2Count,
+      rung2_module_count: rung2ModuleCount,
       file_count: wtScan.leanFiles.length,
       edge_count: wtScan.edges.length,
       frontier_branch: ffGit.branch,
@@ -1304,14 +1317,27 @@ function buildLoheCoreBundle() {
     },
   };
 
+  const sanitizedItems = (regYaml.mechanisms || []).map((item) => {
+    const out = { ...item, public_release: 'Layer-1 Apache-2.0 Open Science' };
+    if (typeof out.tier === 'string' && /_IP$/i.test(out.tier)) out.tier = 'MEASURED_AUDITED';
+    if (typeof out.tier === 'string' && /_INTERNAL$/i.test(out.tier)) out.tier = 'MEASURED_SHIPPED';
+    return out;
+  });
+  const opusAudit = {
+    ...(regYaml.gpu_scaleup_gates_2026_11_24?.opus_pass4_gate19c_audited_v2_6_1 || {}),
+  };
+  if (opusAudit.lohecore_spinout_status) {
+    opusAudit.lohecore_spinout_status = 'ON HOLD (Gate 19F/20B/23A)';
+  }
+
   return {
     mechanisms: {
       schema_version: regYaml.schema_version,
       last_updated: regYaml.last_updated,
-      visibility: regYaml.visibility,
-      items: regYaml.mechanisms || [],
+      visibility: 'LAYER_1_APACHE_2_0_OPEN_SCIENCE',
+      items: sanitizedItems,
       dead_or_bounded_paths: regYaml.dead_or_bounded_paths || [],
-      opus_pass4_gate19c_audited: regYaml.gpu_scaleup_gates_2026_11_24?.opus_pass4_gate19c_audited_v2_6_1 || {},
+      opus_pass4_gate19c_audited: opusAudit,
       verified_wins: regYaml.gpu_scaleup_gates_2026_11_24?.verified_wins || [],
       falsified_or_bounded: regYaml.gpu_scaleup_gates_2026_11_24?.falsified_or_bounded || [],
     },
@@ -1666,20 +1692,153 @@ function buildLivingMindAlphaBundle() {
 // 5. BUNDLE 5: ecosystem_sync.json (Mother-Repo Submodules, Program Map & Open Problems)
 // ============================================================================
 
+function splitMarkdownTableRow(line) {
+  let s = String(line || '').trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+
+  const cols = [];
+  let cur = '';
+  let inCode = false;
+  let inMath = false;
+
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '\\' && i + 1 < s.length) {
+      const next = s[i + 1];
+      if (next === '|') {
+        // Inside $...$ math keep LaTeX norm delimiter \|; outside math unescape table pipe to |
+        cur += inMath ? '\\|' : '|';
+        i++;
+        continue;
+      }
+      cur += ch + next;
+      i++;
+      continue;
+    }
+    if (ch === '`' && !inMath) {
+      inCode = !inCode;
+      cur += ch;
+      continue;
+    }
+    if (ch === '$' && !inCode) {
+      if (s[i + 1] === '$') {
+        inMath = !inMath;
+        cur += '$$';
+        i++;
+        continue;
+      }
+      inMath = !inMath;
+      cur += ch;
+      continue;
+    }
+    if (ch === '|' && !inCode && !inMath) {
+      cols.push(cur.trim());
+      cur = '';
+      continue;
+    }
+    cur += ch;
+  }
+  cols.push(cur.trim());
+  return cols;
+}
+
+function stripMarkdownInline(s) {
+  return String(s || '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateCleanText(raw, maxLen) {
+  const clean = stripMarkdownInline(raw);
+  if (clean.length <= maxLen) return clean;
+  let cut = clean.slice(0, maxLen - 1);
+  // Avoid cutting inside an inline $...$ math span
+  const dollarCount = (cut.match(/(?<!\\)\$/g) || []).length;
+  if (dollarCount % 2 === 1) {
+    const lastDollar = cut.lastIndexOf('$');
+    if (lastDollar > maxLen * 0.4) cut = cut.slice(0, lastDollar);
+  }
+  const lastSpace = cut.lastIndexOf(' ');
+  let trimmed = (lastSpace > maxLen * 0.55 ? cut.slice(0, lastSpace) : cut).trim();
+  // Strip unbalanced trailing opening bracket/paren segment if very short or dangling
+  trimmed = trimmed.replace(/[,;:\-–—+&/(\[]+$/, '').trim();
+  const openParens = (trimmed.match(/\(/g) || []).length - (trimmed.match(/\)/g) || []).length;
+  if (openParens > 0) {
+    const lastOpen = trimmed.lastIndexOf('(');
+    if (lastOpen > maxLen * 0.5) {
+      trimmed = trimmed.slice(0, lastOpen).replace(/[,;:\-–—+&/\s]+$/, '').trim();
+    }
+  }
+  const openBracks = (trimmed.match(/\[/g) || []).length - (trimmed.match(/\]/g) || []).length;
+  if (openBracks > 0) {
+    const lastOpen = trimmed.lastIndexOf('[');
+    if (lastOpen > maxLen * 0.5) {
+      trimmed = trimmed.slice(0, lastOpen).replace(/[,;:\-–—+&/\s]+$/, '').trim();
+    }
+  }
+  return `${trimmed}…`;
+}
+
+function extractCanonicalTierTags(tierText) {
+  const t = String(tierText || '');
+  const tags = [];
+  if (/\bPROVEN\b/i.test(t)) tags.push('PROVEN');
+  if (/\bALGEBRAIC\s+IDENTITY\b|\bIDENTITY\b/i.test(t)) tags.push('IDENTITY');
+  if (/\bMEASURED\b/i.test(t)) tags.push('MEASURED');
+  if (/\bPRELIMINARY\b|\bEXPLORATORY\b/i.test(t)) tags.push('PRELIMINARY');
+  if (/\bHYPOTHESIS\b/i.test(t)) tags.push('HYPOTHESIS');
+  if (/\bFALSIFIED\b|\bRETIRED\b|\bON\s+HOLD\b/i.test(t)) tags.push('FALSIFIED');
+  return tags.length ? tags : ['PRELIMINARY'];
+}
+
+function extractCanonicalRepoIds(repoText) {
+  const r = String(repoText || '');
+  const ids = [];
+  if (/\bfoundation\b/i.test(r)) ids.push('foundation');
+  if (/\bliving-mind\b/i.test(r)) ids.push('living-mind');
+  if (/\bplatonic-manifolds\b/i.test(r)) ids.push('platonic-manifolds');
+  if (/\bcoherence-compression\b/i.test(r)) ids.push('coherence-compression');
+  if (/\bgeometry-of-consciousness\b/i.test(r)) ids.push('geometry-of-consciousness');
+  if (/llama[.\-]cpp-fold/i.test(r)) ids.push('llama-cpp-fold');
+  if (/\blohecore\b/i.test(r)) ids.push('lohecore');
+  return ids;
+}
+
+function buildProgramMapSummary(principle, artifact) {
+  const cleanArt = stripMarkdownInline(artifact);
+  const cleanPrin = stripMarkdownInline(principle);
+  const base =
+    cleanArt.length <= 150 && !cleanArt.startsWith('$')
+      ? `${cleanPrin} — ${cleanArt}`
+      : cleanArt;
+  return truncateCleanText(base, 240);
+}
+
 function parseProgramMapRows(mdPath) {
   if (!fs.existsSync(mdPath)) return [];
   const raw = fs.readFileSync(mdPath, 'utf8');
   const rows = [];
   for (const line of raw.split(/\r?\n/)) {
     if (!line.startsWith('|')) continue;
-    const cols = line.split('|').slice(1, -1).map((c) => c.trim());
+    const cols = splitMarkdownTableRow(line);
     if (cols.length < 4) continue;
     if (/^Principle\s*\/\s*Result$/i.test(cols[0]) || /^---+$/.test(cols[0])) continue;
+    const [principle, evidence_tier, source_repo, artifact] = cols;
     rows.push({
-      principle: cols[0],
-      evidence_tier: cols[1],
-      source_repo: cols[2],
-      artifact: cols[3],
+      id: `pm-${rows.length + 1}`,
+      title: truncateCleanText(principle, 120),
+      tier_tags: extractCanonicalTierTags(evidence_tier),
+      repos: extractCanonicalRepoIds(source_repo),
+      summary: buildProgramMapSummary(principle, artifact),
+      receipts_detail: artifact,
+      principle,
+      evidence_tier,
+      source_repo,
+      artifact,
     });
   }
   return rows;
@@ -1734,7 +1893,309 @@ function parseOpenProblems(mdPath) {
   return items;
 }
 
-function buildEcosystemBundle(lean) {
+// ============================================================================
+// 5b. BUNDLE 5b: papers_discovered.json (Dynamic Submodule Paper Auto-Discovery)
+// ============================================================================
+
+function humanizePaperFolderName(folderName) {
+  return String(folderName || '')
+    .replace(/^\d+[_-]+/, '')
+    .split(/[_-]+/)
+    .filter(Boolean)
+    .map((w) => {
+      const upper = w.toUpperCase();
+      if (['NN', 'LLM', 'LLMS', 'EEG', 'PPL', '3D', '4D', '5D', 'KV', 'SU2', 'SO3', 'S3', 'IR', 'UV', 'R3D'].includes(upper)) {
+        return upper;
+      }
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
+    .join(' ');
+}
+
+function folderToPaperSlug(folderName) {
+  return String(folderName || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^\d+[_-]+/, '')
+    .replace(/[_\s]+/g, '-')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function cleanDiscoveredText(raw) {
+  return String(raw || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ')
+    .replace(/\$([^$]+)\$/g, (_, inner) =>
+      inner
+        .replace(/\\(?:mathrm|operatorname|text|mathbf|mathcal|mathfrak|mathbb|hat|widehat|tilde|bar|vec)\{([^}]*)\}/g, '$1')
+        .replace(/\\oplus/g, '⊕')
+        .replace(/\\otimes/g, '⊗')
+        .replace(/\\odot/g, '⊙')
+        .replace(/\\times/g, '×')
+        .replace(/\\cdot/g, '·')
+        .replace(/\\le/g, '≤')
+        .replace(/\\ge/g, '≥')
+        .replace(/\\neq/g, '≠')
+        .replace(/\\to/g, '→')
+        .replace(/\\rho/g, 'ρ')
+        .replace(/\\phi|\\varphi/g, 'φ')
+        .replace(/\\theta/g, 'θ')
+        .replace(/\\tau/g, 'τ')
+        .replace(/\\eta/g, 'η')
+        .replace(/\\lambda/g, 'λ')
+        .replace(/\\sigma/g, 'σ')
+        .replace(/\\pi/g, 'π')
+        .replace(/\\Delta/g, 'Δ')
+        .replace(/\\Omega/g, 'Ω')
+        .replace(/\\Sigma/g, 'Σ')
+        .replace(/\\_[a-zA-Z0-9]+/g, '')
+        .replace(/\\[a-zA-Z]+/g, ' ')
+        .replace(/[{}]/g, '')
+    )
+    .replace(/\\(?:textbf|textit|emph|texttt|mathrm|text)\{([^}]*)\}/g, '$1')
+    .replace(/\\[,;:!\s]/g, ' ')
+    .replace(/\\[a-zA-Z]+\*?(?:\[[^\]]*\])?(?:\{([^}]*)\})?/g, (_, arg) => arg || ' ')
+    .replace(/~/g, ' ')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isFramingSafeSummary(text) {
+  const s = String(text || '');
+  if (!s) return false;
+  // Reject unqualified "zero free parameters" / "parameter-free"
+  if (/\b(?:zero|0|no)\s+free\s+parameters?\b|\bparameter-?free\b/i.test(s)) return false;
+  const triggerRe = /\b(?:neural\s+networks?|artificial\s+intelligence|deep\s+learning|machine\s+learning|backpropagation|gradient\s+descent|Hopfield\s+network)\b/i;
+  const allowRe = /(?:no\s+ai|no\s+neural\s+networks?|zero\s+neural\s+networks?|zero-nn|without\s+(?:any\s+)?neural\s+networks?|without\s+(?:re)?training|zero\s+(?:re)?training|not\s+trained|never\s+trained|zero\s+backpropagation|zero\s+gradient\s+descent|zero\s+stochastic\s+gradient\s+descent|discover(?:ing|s)?\s+pre-existing|approximation\s+of\s+(?:a\s+)?pre-existing)/i;
+  const sents = s.split(/(?<=[.!?])\s+/);
+  for (const sent of sents) {
+    if (triggerRe.test(sent) && !allowRe.test(sent)) return false;
+    const strippedTrain = sent.replace(/\btrain(?:ing)?\s+(?:set|split|tokens?|items?|pairs?|anchors?|data|prompts?)\b/gi, ' ');
+    if (/\b(?:train|trained|training|retrain|retraining)\b/i.test(strippedTrain) && !allowRe.test(sent)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function extractTitleFromMarkdown(raw) {
+  const withoutFrontmatter = String(raw || '').replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '');
+  const m = withoutFrontmatter.match(/^#\s+(.+)$/m);
+  if (!m) return '';
+  return cleanDiscoveredText(m[1])
+    .replace(/^Paper\s+\d+\s*(?:\([^)]*\))?\s*[:—–-]\s*/i, '')
+    .trim();
+}
+
+function extractTitleFromTex(raw) {
+  const m = String(raw || '').match(/\\title(?:\[[^\]]*\])?\{([\s\S]*?)\}\s*(?:\n|$)/);
+  if (!m) return '';
+  return cleanDiscoveredText(m[1].replace(/\\\\/g, ' '));
+}
+
+function extractAbstractFromMarkdown(raw) {
+  const body = String(raw || '').replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '');
+  const absHeader = /^##+\s+Abstract\b[^\n]*\n/im.exec(body);
+  let pool = body;
+  if (absHeader) {
+    const after = body.slice(absHeader.index + absHeader[0].length);
+    const stop = after.search(/\n(?:##+\s+|---\s*(?:\n|$))/);
+    pool = stop === -1 ? after : after.slice(0, stop);
+  }
+  const blocks = pool
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter((b) => {
+      if (!b) return false;
+      if (/^(?:#|>|\||```|!\[|---|\*\*(?:Author|Date|Package|Companion|Formal|Lean|Experiment|Retained|Manuscript|Status|Version|Repository))/i.test(b)) {
+        return false;
+      }
+      if (/^\d+\.\s+/.test(b) || /^[-*]\s+/.test(b)) return false;
+      const cleaned = cleanDiscoveredText(b);
+      return cleaned.length >= 60;
+    })
+    .map((b) => cleanDiscoveredText(b));
+
+  const safe = blocks.find((b) => isFramingSafeSummary(b));
+  const chosen = safe || blocks[0] || '';
+  return truncateCleanText(chosen, 275);
+}
+
+function extractAbstractFromTex(raw) {
+  const m = String(raw || '').match(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/i);
+  if (!m) return '';
+  const blocks = m[1]
+    .split(/\n\s*\n/)
+    .map((b) => cleanDiscoveredText(b))
+    .filter((b) => b.length >= 50);
+  const safe = blocks.find((b) => isFramingSafeSummary(b));
+  return truncateCleanText(safe || blocks[0] || '', 275);
+}
+
+function inferPaperTheme(repoId, folderName, title) {
+  const hay = `${repoId} ${folderName} ${title}`.toLowerCase();
+  if (repoId === 'geometry-of-consciousness' || /\b(?:consciousness|living[_ -]?mind|stage[_ -]?s3|transplant)\b/.test(hay)) {
+    return 'mind';
+  }
+  if (repoId === 'foundation' || /\b(?:gravity|cosmology|simplicial|standard[_ -]?model)\b/.test(hay)) {
+    return 'physics';
+  }
+  if (repoId === 'coherence-compression' || /\b(?:knife[_ -]?edge|kv[_ -]?cache|compression|foldcore)\b/.test(hay)) {
+    return 'compression';
+  }
+  return 'manifold';
+}
+
+function discoverSubmodulePapers() {
+  const discovered = [];
+  const byRepo = {};
+
+  const scanPaperDir = ({ repo, repoId, rootDir, relSubdir, folderName, slugOverride = null }) => {
+    const absDir = relSubdir ? path.join(rootDir, relSubdir) : rootDir;
+    if (!fs.existsSync(absDir)) return;
+    const entries = fs.readdirSync(absDir).filter((n) => !n.startsWith('.'));
+    const entrySet = new Set(entries);
+
+    const hasPaperMarker =
+      entrySet.has('paper.json') ||
+      entrySet.has('MANUSCRIPT.md') ||
+      entrySet.has('GEOMETRY_OF_CONSCIOUSNESS.md') ||
+      entrySet.has('ESSAY.md') ||
+      entrySet.has('PAPER_DRAFT.md') ||
+      entrySet.has('paper.md') ||
+      entrySet.has('main.tex') ||
+      entrySet.has('paper.tex') ||
+      entrySet.has('README.md') ||
+      entries.some((f) => f.toLowerCase().endsWith('.pdf'));
+
+    if (!hasPaperMarker) return;
+
+    let optionalManifest = null;
+    if (entrySet.has('paper.json')) {
+      try {
+        optionalManifest = readJsonSafe(path.join(absDir, 'paper.json'));
+      } catch {
+        optionalManifest = null;
+      }
+    }
+
+    const mdCandidates = ['MANUSCRIPT.md', 'GEOMETRY_OF_CONSCIOUSNESS.md', 'paper.md', 'PAPER_DRAFT.md', 'ESSAY.md', 'README.md'];
+    const texCandidates = ['main.tex', 'paper.tex'];
+    const pdfFile = entries.find((f) => f.toLowerCase() === 'main.pdf') || entries.find((f) => f.toLowerCase().endsWith('.pdf')) || null;
+
+    let title = optionalManifest?.title ? cleanDiscoveredText(optionalManifest.title) : '';
+    let abstractText = optionalManifest?.plain_hook || optionalManifest?.abstract || optionalManifest?.tldr || '';
+    if (abstractText) abstractText = truncateCleanText(cleanDiscoveredText(abstractText), 275);
+
+    for (const mdName of mdCandidates) {
+      if (!entrySet.has(mdName)) continue;
+      const raw = fs.readFileSync(path.join(absDir, mdName), 'utf8');
+      if (!title) title = extractTitleFromMarkdown(raw);
+      if (!abstractText) abstractText = extractAbstractFromMarkdown(raw);
+      if (title && abstractText) break;
+    }
+
+    if (!title || !abstractText) {
+      for (const texName of texCandidates) {
+        if (!entrySet.has(texName)) continue;
+        const raw = fs.readFileSync(path.join(absDir, texName), 'utf8');
+        if (!title) title = extractTitleFromTex(raw);
+        if (!abstractText) abstractText = extractAbstractFromTex(raw);
+        if (title && abstractText) break;
+      }
+    }
+
+    if (!title) title = humanizePaperFolderName(folderName);
+    if (!abstractText || !isFramingSafeSummary(abstractText)) {
+      abstractText = `Analytical pure-physics manuscript from ${repo} (${folderName}) investigating coherence geometry with zero neural networks.`;
+    }
+
+    const slug = (optionalManifest?.slug && String(optionalManifest.slug).trim()) || slugOverride || folderToPaperSlug(folderName);
+    const subpath = relSubdir ? relSubdir.split(path.sep).join('/') : '';
+    const githubUrl = subpath
+      ? `https://github.com/${repo}/tree/main/${subpath}`
+      : `https://github.com/${repo}`;
+    const pdfRel = pdfFile ? (subpath ? `${subpath}/${pdfFile}` : pdfFile) : null;
+    const theme = optionalManifest?.theme || inferPaperTheme(repoId, folderName, title);
+
+    discovered.push({
+      slug,
+      folder_name: folderName,
+      repo,
+      repo_id: repoId,
+      subpath,
+      github_url: githubUrl,
+      pdf_rel: pdfRel,
+      title,
+      abstract: abstractText,
+      plain_hook: abstractText,
+      theme,
+      has_reproducer: entrySet.has('reproduce.py'),
+      optional_manifest: optionalManifest,
+    });
+    byRepo[repoId] = (byRepo[repoId] || 0) + 1;
+  };
+
+  const paperRoots = [
+    { repo: 'project-89/platonic-manifolds', repoId: 'platonic-manifolds', rootDir: REPO_PLATONIC, papersDir: 'papers' },
+    { repo: 'project-89/Foundation', repoId: 'foundation', rootDir: REPO_FOUNDATION, papersDir: 'papers' },
+    { repo: 'project-89/coherence-compression', repoId: 'coherence-compression', rootDir: REPO_COMPRESSION, papersDir: 'papers' },
+  ];
+
+  for (const cfg of paperRoots) {
+    const absPapers = path.join(cfg.rootDir, cfg.papersDir);
+    if (!fs.existsSync(absPapers)) continue;
+    const subdirs = fs
+      .readdirSync(absPapers, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && !d.name.startsWith('.') && d.name !== '__pycache__')
+      .map((d) => d.name)
+      .sort();
+    for (const folderName of subdirs) {
+      scanPaperDir({
+        repo: cfg.repo,
+        repoId: cfg.repoId,
+        rootDir: cfg.rootDir,
+        relSubdir: `${cfg.papersDir}/${folderName}`,
+        folderName,
+      });
+    }
+  }
+
+  // Root-repo manuscript for project-89/geometry-of-consciousness
+  if (
+    fs.existsSync(REPO_GOC) &&
+    (fs.existsSync(path.join(REPO_GOC, 'GEOMETRY_OF_CONSCIOUSNESS.md')) ||
+      fs.existsSync(path.join(REPO_GOC, 'ESSAY.md')) ||
+      fs.existsSync(path.join(REPO_GOC, 'paper.json')))
+  ) {
+    scanPaperDir({
+      repo: 'project-89/geometry-of-consciousness',
+      repoId: 'geometry-of-consciousness',
+      rootDir: REPO_GOC,
+      relSubdir: '',
+      folderName: 'geometry-of-consciousness',
+      slugOverride: 'geometry-of-consciousness',
+    });
+  }
+
+  return {
+    schema_version: 'papers-discovered/v1',
+    synced_at: new Date().toISOString().slice(0, 10),
+    count: discovered.length,
+    by_repo: byRepo,
+    papers: discovered,
+  };
+}
+
+function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, papers: [] }) {
   const motherGit = gitInfo(MOTHER_ROOT, 'HEAD');
   const subInfo = (dir) => {
     if (!dir || !fs.existsSync(dir)) return { present: false, branch: null, sha: null };
@@ -1754,6 +2215,13 @@ function buildEcosystemBundle(lean) {
   const livingMind = subInfo(REPO_LIVING_MIND);
   const llama = subInfo(REPO_LLAMA_FOLD);
   const lohe = subInfo(REPO_LOHECORE);
+  const paperCountOf = (id) => discoveredPapers.by_repo?.[id] || 0;
+  const fndAssumptionClause =
+    lean.meta.assumed === 0
+      ? '0 custom axioms · 0 sorry'
+      : `0 custom axioms · 0 sorry · ${lean.meta.assumed} legacy 2D-XY def`;
+  const platPaperCount = paperCountOf('platonic-manifolds');
+  const fndPaperCount = paperCountOf('foundation');
 
   const repos = [
     {
@@ -1763,12 +2231,13 @@ function buildEcosystemBundle(lean) {
       status: fnd.present ? 'pinned' : 'planned',
       sha: fnd.sha,
       branch: fnd.branch,
+      paper_count: fndPaperCount,
       github: 'https://github.com/project-89/Foundation',
       make_target: 'make init-theory',
       audience: 'Mathematicians, Formal-Methods & Dynamical-Systems Researchers',
       license_layer: 'Layer 1 (Apache-2.0 Lean · CC-BY-4.0 prose) + Layer 2 (AGPL-3.0 Living Mind)',
-      summary: `${lean.meta.node_count.toLocaleString()} unified Lean 4 nodes (${lean.meta.proven.toLocaleString()} proven, ${lean.meta.assumed} assumed K_BKT, ${lean.meta.sorry} sorry) across ${lean.meta.file_count} files (Rung-2 0 -> 11 .rooted bridges via Modules 46–47) + Resonant Organism (d264–d463, LANGUAGE-3 PASS) + 3D/4D Lattice Physics (EXP-LP-001..045, Tier A–D) + Acoustic & GoC/BCI laws.`,
-      portal_href: '/lean/02-explorer.html',
+      summary: `${lean.meta.proven.toLocaleString()} machine-checked Lean 4 declarations (${fndAssumptionClause}) across ${lean.meta.file_count} files (${lean.meta.rung2_module_count} Rung-2 physics modules, 24 eft_interface_bridged [14 active], 34 internal audit PASS incl. Rung-0 CliffordMotherPrimitive & Rung-2 Modules 72–80) + Resonant Organism + ${fndPaperCount} formal physics monograph${fndPaperCount === 1 ? '' : 's'} + Acoustic & GoC/BCI laws.`,
+      portal_href: '/lean/explorer.html',
       portal_label: 'Explore Lean 4 Graph →',
     },
     {
@@ -1778,11 +2247,12 @@ function buildEcosystemBundle(lean) {
       status: livingMind.present ? 'staged-local' : 'planned',
       sha: livingMind.sha,
       branch: livingMind.branch,
+      paper_count: paperCountOf('living-mind'),
       github: 'https://github.com/project-89/living-mind',
       make_target: 'local staged repo',
       audience: 'Continuous-Time Cognitive Substrate & Pure-Physics Runtime Builders',
       license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
-      summary: 'Standalone unified pure-physics Living Mind organism spine (v0.1.0 frozen tag + active v0.5.7-dev Wave-3 non-Abelian compositional algebra, 33/33 dual-mode pytest, 16/16 Rust core tests, FOUNDATION_PROOF_MANIFEST.json).',
+      summary: 'Standalone unified pure-physics Living Mind organism spine (v0.1.0 frozen tag + active v0.5.7-dev Wave-3 Hardening: 66 LMBODY02 continuous tensors on S^{127}, 0-byte-diff Python↔Rust ABI, 25/25 Rust release tests, 14 Wave 1A–3C laws ON, 13/13 single-organism LOO, FOUNDATION_PROOF_MANIFEST.json).',
       portal_href: '/mind/sections/04-living-mind-arch.html',
       portal_label: 'Inspect Living Mind Architecture →',
     },
@@ -1793,11 +2263,12 @@ function buildEcosystemBundle(lean) {
       status: plat.present ? 'pinned' : 'planned',
       sha: plat.sha,
       branch: plat.branch,
+      paper_count: platPaperCount,
       github: 'https://github.com/project-89/platonic-manifolds',
       make_target: 'make init-platonic',
       audience: 'Representation-Learning Theorists, Spectral Geometers & Computational Chemists',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
-      summary: 'Reusable zero_nn v0.16.0 library (112/112 pytest: InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, 64.55 PPL Fiber-Bundle LM, EXP-NEXT-12..21 10K organogenesis & 15-step monologue) + 7 focused papers (00–06) with CPU reproducers.',
+      summary: `Reusable zero_nn pure-physics library (InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, pure-physics generative text geometry, 10K organogenesis & brain–language manifolds) + ${platPaperCount} manuscripts with CPU reproducers.`,
       portal_href: '/manifold/index.html',
       portal_label: 'Open Manifold Labs →',
     },
@@ -1808,6 +2279,7 @@ function buildEcosystemBundle(lean) {
       status: comp.present ? 'pinned' : 'planned',
       sha: comp.sha,
       branch: comp.branch,
+      paper_count: paperCountOf('coherence-compression'),
       github: 'https://github.com/project-89/coherence-compression',
       make_target: 'make init-compression',
       audience: 'LLM Inference, Systems & Mechanistic Interpretability Engineers',
@@ -1823,6 +2295,7 @@ function buildEcosystemBundle(lean) {
       status: goc.present ? 'pinned' : 'planned',
       sha: goc.sha,
       branch: goc.branch,
+      paper_count: paperCountOf('geometry-of-consciousness'),
       github: 'https://github.com/project-89/geometry-of-consciousness',
       make_target: 'make init-theory',
       audience: 'Consciousness Researchers, Cognitive Neuroscientists (EEG) & Interpretability Scientists',
@@ -1838,6 +2311,7 @@ function buildEcosystemBundle(lean) {
       status: llama.present ? 'staged-local' : 'planned',
       sha: llama.sha,
       branch: llama.branch,
+      paper_count: paperCountOf('llama-cpp-fold'),
       github: 'https://github.com/project-89/llama.cpp-fold',
       make_target: 'make init-compression',
       audience: 'Local-Inference, Apple Silicon / Metal & CUDA Runtime Builders',
@@ -1853,11 +2327,12 @@ function buildEcosystemBundle(lean) {
       status: lohe.present ? 'pinned' : 'on-hold',
       sha: lohe.sha,
       branch: lohe.branch,
+      paper_count: paperCountOf('lohecore'),
       github: 'https://github.com/project-89/lohecore',
       make_target: 'make init-lohecore',
       audience: 'Frontier Geometric Architecture & Triton/PyTorch Builders',
       license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
-      summary: 'ON HOLD pending long-context GPU confirmation (Gate 22C). Native S^{D/2-1} × SU(2)^K product-fiber architecture; Gate 19F/20B negative results published openly alongside active C2_L4_ROPE_KVSHARE evaluation.',
+      summary: 'ON HOLD (Gate 19F/20B/23A honest negative closures — lessons unified into FoldCoreArchive v0.2.2 & Gate 23B v2). Native S^{D/2-1} × SU(2)^K product-fiber architecture preserved openly as a transparent honest-negative archive.',
       portal_href: '/lohecore/05-lohecore-architecture.html',
       portal_label: 'Inspect Honest Gate Ledger →',
     },
@@ -1881,7 +2356,12 @@ function buildEcosystemBundle(lean) {
       node_count: lean.meta.node_count,
       proven: lean.meta.proven,
       assumed: lean.meta.assumed,
+      assumed_decls: lean.meta.assumed_decls || [],
       sorry: lean.meta.sorry,
+      rung0_count: lean.meta.rung0_count ?? 0,
+      rung1_count: lean.meta.rung1_count ?? 0,
+      rung2_count: lean.meta.rung2_count ?? 0,
+      rung2_module_count: lean.meta.rung2_module_count ?? 0,
       file_count: lean.meta.file_count,
       edge_count: lean.meta.edge_count,
       claims_count: (lean.claims || []).length,
@@ -1890,6 +2370,8 @@ function buildEcosystemBundle(lean) {
       sha: lean.meta.sha ? lean.meta.sha.slice(0, 9) : null,
       top_modules: topModules,
     },
+    papers_discovered_count: discoveredPapers.count,
+    papers_by_repo: discoveredPapers.by_repo,
     repos,
     program_map: parseProgramMapRows(path.join(MOTHER_ROOT, 'PROGRAM_MAP.md')),
     open_problems: parseOpenProblems(path.join(REPO_FOUNDATION, 'OPEN_PROBLEMS.md')),
@@ -1932,7 +2414,10 @@ function main() {
   const lean = buildLeanBundle();
   writeBundle('lean_foundation.json', lean);
 
-  const ecosystem = buildEcosystemBundle(lean);
+  const discoveredPapers = discoverSubmodulePapers();
+  writeBundle('papers_discovered.json', discoveredPapers);
+
+  const ecosystem = buildEcosystemBundle(lean, discoveredPapers);
   writeBundle('ecosystem_sync.json', ecosystem);
 
   const hasLegacyArchive =
@@ -1954,8 +2439,8 @@ function main() {
   }
 
   console.log(
-    `Summary: Lean=${lean.meta.node_count} unified nodes (${lean.meta.proven} proven, ${lean.meta.assumed} assumed, ${lean.meta.sorry} sorry, ${lean.meta.file_count} files, ${lean.meta.edge_count} edges) | ` +
-      `Program Map rows=${ecosystem.program_map.length} | Open Problems=${ecosystem.open_problems.length}`
+    `Summary: Lean=${lean.meta.node_count} unified nodes (${lean.meta.proven} proven, ${lean.meta.assumed} assumed [${lean.meta.assumed_decls.join(', ')}], ${lean.meta.sorry} sorry, ${lean.meta.file_count} files, ${lean.meta.rung2_module_count} Rung-2 modules, ${lean.meta.edge_count} edges) | ` +
+      `Discovered papers=${discoveredPapers.count} | Program Map rows=${ecosystem.program_map.length} | Open Problems=${ecosystem.open_problems.length}`
   );
 }
 

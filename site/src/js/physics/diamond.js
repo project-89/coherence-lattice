@@ -4,7 +4,7 @@ import "./glossary_terms.js";
    Powered by shared lattice3d.js & common.js.
    ================================================================ */
 
-import { palette, setupHiDPICanvas, runWhenVisible } from '../common.js';
+import { palette, setupHiDPICanvas, runWhenVisible, redrawOnTheme } from '../common.js';
 import {
   makeCamera, attachCameraControls, renderScene,
   diamondAtoms, diamondBonds, buildLatticeScene,
@@ -16,7 +16,6 @@ function initLatticeSelector() {
   if (!c) return;
 
   const cam = makeCamera({ yaw: 0.65, pitch: 0.42, distance: 8.2, focalLength: 480 });
-  attachCameraControls(c, cam);
 
   const INFO = {
     square: { title: '2D Square (z = 4, d = 2)', note: 'z = 4, only 2D — no 3D chirality or Dirac fermion topology.' },
@@ -32,15 +31,6 @@ function initLatticeSelector() {
   const noteEl = document.getElementById('lat-note');
   if (noteEl) noteEl.textContent = INFO.diamond.note;
 
-  document.querySelectorAll('[data-lat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      curKey = btn.dataset.lat;
-      cur = buildLatticeScene(curKey);
-      document.querySelectorAll('[data-lat]').forEach((b) => b.classList.toggle('active', b === btn));
-      if (noteEl) noteEl.textContent = INFO[curKey].note;
-    });
-  });
-
   const ctx = setupHiDPICanvas(c, 580, 340);
 
   function frame() {
@@ -50,7 +40,7 @@ function initLatticeSelector() {
 
     const atoms = cur.atoms.map((a) => ({
       ...a,
-      color: a.sublattice === 'A' ? P.accent : (a.sublattice === 'B' ? P.blue : P.green),
+      color: a.sublattice === 'A' ? P.seriesA : (a.sublattice === 'B' ? P.seriesB : P.green),
       radius: 0.16
     }));
     const bonds = cur.bonds.map((b) => ({ a: b.a, b: b.b, color: P.axis, width: 1.5 }));
@@ -63,28 +53,30 @@ function initLatticeSelector() {
     ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText(`atoms: ${atoms.length}   bonds: ${bonds.length}   drag to orbit`, 18, 326);
   }
-  runWhenVisible(c, frame);
+
+  attachCameraControls(c, cam, { onChange: frame });
+  document.querySelectorAll('[data-lat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curKey = btn.dataset.lat;
+      cur = buildLatticeScene(curKey);
+      document.querySelectorAll('[data-lat]').forEach((b) => b.classList.toggle('active', b === btn));
+      if (noteEl) noteEl.textContent = INFO[curKey].note;
+      frame();
+    });
+  });
+  redrawOnTheme(frame);
+  frame();
 }
 
 function initDiamondTour() {
   const c = document.getElementById('c-dia-tour');
   if (!c) return;
   const cam = makeCamera({ yaw: 0.55, pitch: 0.38, distance: 6.2, focalLength: 460 });
-  attachCameraControls(c, cam);
 
   const rawAtoms = diamondAtoms({ nCells: 2, a: 1 });
   const rawBonds = diamondBonds(rawAtoms, { a: 1 });
   const tet = centralTetrahedron({ atoms: rawAtoms, bonds: rawBonds });
   let mode = 'sublattice';
-
-  document.querySelectorAll('[data-tour]').forEach((b) => {
-    b.addEventListener('click', () => {
-      mode = b.dataset.tour;
-      document.querySelectorAll('[data-tour]').forEach((x) => x.classList.toggle('active', x === b));
-      if (mode === '111') orientCameraAlongAxis(cam, [1, 1, 1]);
-      else { cam.yaw = 0.55; cam.pitch = 0.38; }
-    });
-  });
 
   const ctx = setupHiDPICanvas(c, 560, 320);
 
@@ -94,7 +86,7 @@ function initDiamondTour() {
     ctx.fillRect(0, 0, 560, 320);
 
     const atoms = rawAtoms.map((a, idx) => {
-      let col = a.sublattice === 'A' ? P.accent : P.blue;
+      let col = a.sublattice === 'A' ? P.seriesA : P.seriesB;
       let r = 0.13;
       if (mode === 'tet') {
         const inTet = tet && tet.neighbours.has(idx);
@@ -102,7 +94,7 @@ function initDiamondTour() {
         r = inTet ? 0.17 : 0.07;
       } else if (mode === '111') {
         const proj = a.pos[0] + a.pos[1] + a.pos[2];
-        col = Math.round(proj * 2) % 2 === 0 ? P.accent : P.blue;
+        col = Math.round(proj * 2) % 2 === 0 ? P.seriesA : P.seriesB;
       }
       return { pos: a.pos, color: col, radius: r };
     });
@@ -121,13 +113,25 @@ function initDiamondTour() {
     ctx.fillStyle = P.text;
     ctx.font = '600 12px system-ui, -apple-system, sans-serif';
     const labels = {
-      sublattice: 'Two interpenetrating FCC sublattices (A = orange, B = blue)',
+      sublattice: 'Two interpenetrating FCC sublattices (A = amber, B = teal)',
       tet: 'sp³ tetrahedral local neighborhood (z = 4, 109.47°)',
       '111': 'Looking along [111] — staggered honeycomb layers & girth-6 hexagons'
     };
     ctx.fillText(labels[mode] || '', 16, 24);
   }
-  runWhenVisible(c, frame);
+
+  attachCameraControls(c, cam, { onChange: frame });
+  document.querySelectorAll('[data-tour]').forEach((b) => {
+    b.addEventListener('click', () => {
+      mode = b.dataset.tour;
+      document.querySelectorAll('[data-tour]').forEach((x) => x.classList.toggle('active', x === b));
+      if (mode === '111') orientCameraAlongAxis(cam, [1, 1, 1]);
+      else { cam.yaw = 0.55; cam.pitch = 0.38; }
+      frame();
+    });
+  });
+  redrawOnTheme(frame);
+  frame();
 }
 
 function initVortexLine() {

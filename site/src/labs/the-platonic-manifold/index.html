@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Platonic Manifold — Project 89 · Coherence Lattice</title>
+<meta name="description" content="Independent language models converge on the same hidden geometry. Much of it can be computed straight from plain English with coupled-oscillator physics: no neural network, zero backpropagation." />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<style>
+@font-face {
+  font-family: "Newsreader Variable";
+  src: url("../../vendor/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  src: url("../../vendor/fonts/newsreader-latin-opsz-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../../vendor/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../../vendor/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --ink-strong: #1b1f23;
+  --ink: #3f4650;
+  --ink-muted: #6b7280;
+  --ink-subtle: #9ca3af;
+  --stroke: #e5e7eb;
+  --stroke-strong: #d1d5db;
+  --accent: #0f766e;
+  --danger: #c2410c;
+  --gold: #d97706;
+  --font-display: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: #cde6e3;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease, text-decoration-color 0.15s ease;
+}
+a:hover {
+  opacity: 0.78;
+  text-decoration-color: var(--accent);
+}
+
+/* Quiet top hairline navigation */
+.top-strip {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--stroke);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.top-strip a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.top-strip a:hover { color: var(--ink-strong); opacity: 1; }
+.top-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* Single centered editorial reading column (720px content width for commanding frameless figures) */
+article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 20px 76px;
+}
+
+.post-meta {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.2vw, 46px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: var(--ink-strong);
+  margin: 0 0 12px;
+}
+
+.subhead {
+  font-size: 20px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+.byline {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+}
+.byline strong { color: var(--ink-strong); font-weight: 500; }
+
+.dek {
+  font-size: 18.5px;
+  line-height: 1.64;
+  color: var(--ink-strong);
+  margin: 0 0 26px;
+}
+
+p { margin: 0 0 20px; }
+strong { color: var(--ink-strong); font-weight: 600; }
+
+h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(23px, 3.5vw, 28px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  color: var(--ink-strong);
+  margin: 56px 0 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+h2 .num {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+h3 {
+  font-size: 18.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin: 34px 0 14px;
+}
+
+ul.dash-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 24px;
+}
+ul.dash-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 13px;
+}
+ul.dash-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--ink-subtle);
+  font-weight: 500;
+}
+
+/* Frameless interactive figures directly on pure white */
+figure.stage {
+  margin: 28px 0 38px;
+  padding: 0;
+}
+
+.stage-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #ffffff;
+  cursor: grab;
+  user-select: none;
+}
+.stage-canvas-box:active { cursor: grabbing; }
+.stage-canvas-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stage-canvas-box.live-box {
+  height: 410px;
+}
+
+.hero-live-num {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  text-align: right;
+  pointer-events: none;
+}
+.hero-live-num .big {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-live-num .lbl {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.hover-tip {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  max-width: 78%;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-strong);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3px 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.hover-tip.show { opacity: 1; }
+
+.drag-whisper {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  font-size: 12px;
+  color: var(--ink-subtle);
+  pointer-events: none;
+}
+
+/* Minimal Plato's Key stepper bar */
+.anim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.anim-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke-strong);
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.anim-step:hover { border-color: var(--ink-muted); color: var(--ink-strong); }
+.anim-step .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.anim-step.active { border-color: var(--accent); color: var(--ink-strong); }
+.anim-step.active .step-num { background: var(--accent); color: #ffffff; }
+.anim-step.danger.active { border-color: var(--danger); color: var(--danger); }
+.anim-step.danger.active .step-num { background: var(--danger); color: #ffffff; }
+
+.play-btn {
+  margin-left: auto;
+  width: 34px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--stroke-strong);
+  background: #ffffff;
+  color: var(--ink-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+}
+.play-btn:hover { border-color: var(--ink-strong); }
+
+.anim-cap {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+figcaption {
+  font-size: 13.5px;
+  line-height: 1.54;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Figure 2: Frameless Similarity Tiles (NO globe!) */
+.tiles-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.tiles-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 540px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+.tile-col {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.tile-canvas-wrap {
+  margin-top: auto;
+}
+.tile-head {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 3px;
+}
+.tile-head.good { color: var(--accent); }
+.tile-head.bad { color: var(--danger); }
+.tile-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.tile-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 1px solid #eceff2;
+  cursor: crosshair;
+}
+.tile-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.tile-hover-readout {
+  min-height: 46px;
+  margin: 12px 0 4px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+.tile-hover-readout strong { color: var(--ink-strong); font-weight: 600; }
+
+.scale-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px auto 6px;
+  max-width: 540px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.scale-inline input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.scale-inline .scale-val {
+  font-family: var(--font-mono);
+  min-width: 90px;
+  text-align: right;
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+/* Figure 3: Ultra-clean borderless live sentence bar */
+.live-input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1.5px solid var(--stroke-strong);
+  padding: 6px 0 8px;
+  margin: 10px 0 8px;
+  transition: border-color 0.15s ease;
+}
+.live-input-row:focus-within { border-bottom-color: var(--accent); }
+.live-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  color: var(--ink-strong);
+  padding: 2px 0;
+}
+.live-input::placeholder { color: var(--ink-subtle); }
+.live-go {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.live-go:hover { opacity: 0.75; }
+
+.sample-links {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.sample-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: #cde6e3;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.sample-link:hover { opacity: 0.75; }
+
+.live-readout {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 4px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.live-readout strong { color: var(--accent); font-weight: 500; }
+.live-readout.broken strong { color: var(--danger); }
+
+.live-neighbors {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.live-neighbors li {
+  padding: 5px 0;
+  border-top: 1px solid #f3f4f6;
+}
+.live-neighbors li:first-child { border-top: 0; }
+.nbr-topic {
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-right: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Figure 4: Pure crisp SVG */
+.stage-svg-box { width: 100%; background: #ffffff; }
+.stage-svg-box svg { display: block; width: 100%; height: auto; }
+.pin-row {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.pin-row.visible { display: flex; flex-wrap: wrap; }
+.pin-btn {
+  border: 1px solid var(--stroke-strong);
+  background: #ffffff;
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.pin-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.pin-btn.zero.active {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Quiet footer */
+.post-footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--stroke);
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .stage-canvas-box { height: 370px; }
+  .stage-canvas-box.live-box { height: 320px; }
+  .tiles-row-3 { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; }
+  .tiles-row-2 { grid-template-columns: 1fr; max-width: 280px; }
+  .play-btn { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-strip" aria-label="Coherence Lattice navigation">
+  <a href="../../">&larr; Coherence Lattice</a>
+  <div class="top-links">
+    <a href="../../papers/the-platonic-manifold.pdf">Paper</a>
+    <a href="../../papers/the-platonic-manifold/">Receipts</a>
+    <a href="../../lean/explorer.html">Lean proofs</a>
+    <a href="https://colab.research.google.com/github/project-89/platonic-manifolds/blob/main/notebooks/the_platonic_manifold_quickstart.ipynb" target="_blank" rel="noopener">Notebook</a>
+  </div>
+</nav>
+
+<article>
+  <p class="post-meta">Dec 10, 2026 &middot; 7 min read</p>
+  <h1>The Platonic Manifold</h1>
+  <p class="subhead">Independent language models converge on the same hidden geometry. Much of it can be computed straight from plain English with coupled-oscillator physics: no neural network, zero backpropagation, one CPU.</p>
+  <p class="byline"><strong>Michael Sharpe</strong> &middot; Project 89</p>
+
+  <p class="dek">
+    <em>Plato’s Key</em> showed that independent, frozen language models arrive at the same hidden geometry, differing only by a rigid rotation. That leaves a fork. Either the shape is a by-product of how modern models are built, or it was already in the structure of language, waiting to be found. One test separates the two: build the shape with no neural network at all, and see whether it fits.
+  </p>
+
+  <p class="dek">
+    It fits. A coupled-oscillator system, settled on one CPU over 200 million tokens of books and web text with no Wikipedia in them, puts the true match in its top ten for <strong>600 of 600</strong> held-out sentences in OpenAI’s embedding model and for <strong>more than 98%</strong> of 2,000 held-out words in GPT-2’s vocabulary. Rotated into five frozen open models, maps built this way steer what those models answer—and sharpen along smooth, front-loaded data and width curves with zero neural networks.
+  </p>
+
+  <p class="dek">
+    What does <em>Plato’s Key</em> open? <strong>The Platonic Manifold.</strong>
+  </p>
+
+  <!-- FIGURE 1: HERO SURFACE GLOBE WITH THREADS, LIVE SCORE & REAL RIGID ROTATION -->
+  <figure class="stage" id="fig1">
+    <div class="stage-canvas-box" id="heroCanvasWrap">
+      <canvas id="heroCanvas" aria-label="400 real sentences on the surface of a 3D sphere settling from a tangled hairball into ten topic knots, then rigidly rotating onto OpenAI embeddings"></canvas>
+      <div class="hero-live-num" id="heroLiveNum">
+        <div class="big" id="heroScoreVal">10.8%</div>
+        <div class="lbl" id="heroScoreLbl">top-10 match to OpenAI</div>
+      </div>
+      <div class="hover-tip" id="heroHoverTip"></div>
+      <span class="drag-whisper" id="heroDragHint">Drag to rotate</span>
+    </div>
+    <div class="anim-bar" id="heroBar">
+      <button type="button" class="anim-step active" data-step="0"><span class="step-num">1</span>Tangled text</button>
+      <button type="button" class="anim-step" data-step="1"><span class="step-num">2</span>Physics settles</button>
+      <button type="button" class="anim-step" data-step="2"><span class="step-num">3</span>Rotate onto OpenAI</button>
+      <button type="button" class="play-btn" id="heroPlayBtn" aria-label="Play or pause animation">&#10074;&#10074;</button>
+    </div>
+    <p class="anim-cap" id="heroStepCap"><strong>Tangled text.</strong> 400 real science sentences, scattered across a sphere. Thin lines join sentences that share meaningful words.</p>
+    <figcaption>
+      <strong>Figure 1.</strong> 400 sentences from ten topics, shown as a 3-D shadow of their real 128-dimensional positions. Scores are measured in all 128 dimensions, on sentences the rotation never saw. Hover a dot to read its sentence.
+    </figcaption>
+  </figure>
+
+  <!-- SECTION 1 -->
+  <h2><span class="num">1</span>The same shape, from plain English</h2>
+
+  <p>
+    Start from raw text. Treat each word or sentence as a compass needle on a high-dimensional sphere. Needles that share words pull toward each other; crowding pushes them apart so they spread out. There are no layers, no attention heads, and zero backpropagation—just coupled oscillators relaxing to rest.
+  </p>
+
+  <p>
+    Then fit one rigid rotation from a set of paired examples, and ask a simple question about examples the rotation never saw: is the true match among the ten nearest neighbors in the real model’s space?
+  </p>
+
+  <p>
+    Built from about 50 million tokens of Wikipedia, the settled map already says yes almost every time: for <strong>97–98 of every 100</strong> unseen sentences in OpenAI’s <code>text-embedding-3-large</code>, and 95–98 for Google’s Gemini, E5 and BGE, against about 2 for a random rotation. Hold out an entire subject while fitting the rotation and it still scores 86–93. Newer embedders sit closer to this physics map than older ones like MPNet.
+  </p>
+
+  <p>
+    Then we fed it more English. Across a 300-fold sweep, from 1 million to 300 million tokens of books, web and math text mixed with Wikipedia articles, the match climbs steadily, reaching <strong>99.7%</strong> of held-out GPT-2 words and <strong>600 of 600</strong> held-out OpenAI sentences. Remove Wikipedia entirely, leaving 200 million tokens with none in them, and almost nothing changes: <strong>99.6%</strong> and <strong>600 of 600</strong>. Those top-line numbers come from the oscillator system’s one-shot mathematical twin; the oscillator solver itself, with no shortcut, scores 98.5% and 600 of 600.
+  </p>
+
+  <p>
+    With zero neural networks, the map also holds its own against pretrained encoders built for this job. Pointed at the internal representations of five frozen 7–9B language models, the 300M-token map finds the right entity among its ten nearest for <strong>82%</strong> of held-out entities (81% with no Wikipedia in its source text). At its widest setting, that edges past two 335-million-parameter pretrained embedders scored the same way: E5-large (80%) and BGE-large (79%).
+  </p>
+
+  <!-- SECTION 2 -->
+  <h2><span class="num">2</span>It steers running models</h2>
+
+  <p>
+    Matching a frozen table is one thing. Changing what a running model says is another. <em>Plato’s Key</em> tested this with a swap: ask a model about one entity, splice in a different “donor” entity’s internal representation partway up the network, and check whether the answer flips to the donor’s. We ran the same kind of test, except the donor comes from our physics map, rotated once into each model and injected about a quarter of the way up five frozen open models: Falcon, Gemma, Llama, Mistral and Qwen.
+  </p>
+
+  <p>
+    We started with a hard case: a small hand-built map of 1,775 entities from a fact graph, blindfolded so that no answer words, nationalities, or place and language names remain. Across 2,190 live swaps it flipped answers <strong>24.6%</strong> of the time, against 2.9% for a same-subject control, and the result is significant on each of the five models on its own. Lift the blindfold and it doubles, to 49.3%.
+  </p>
+
+  <p>
+    There is a catch. Replacing each entity with the average of its answer class scores 24.8%, the same as the map. The blindfolded small map was steering models to the right <em>kind</em> of answer, not yet the specific one. It also can’t orient itself unaided: with zero labelled example pairs it knows every angle between its regions but not which region is which, and steering sits at chance. Sixteen pairs are enough to lock it in.
+  </p>
+
+  <!-- FIGURE 2 (old #fig4): STEERING + PINS -->
+  <figure class="stage" id="fig4">
+    <div class="stage-svg-box" id="fig4Svg"></div>
+    <div class="pin-row" id="pinRow">
+      <span>Labelled pairs (“pins”):</span>
+      <button type="button" class="pin-btn zero" data-pidx="0">0 pins</button>
+      <button type="button" class="pin-btn active" data-pidx="1">16 pins</button>
+      <button type="button" class="pin-btn" data-pidx="4">128 pins</button>
+      <button type="button" class="pin-btn" data-pidx="5">900 pins</button>
+    </div>
+    <div class="anim-bar" id="fig4Bar">
+      <button type="button" class="anim-step active" data-chart="steering"><span class="step-num">1</span>Steer five live models</button>
+      <button type="button" class="anim-step" data-chart="anchors"><span class="step-num">2</span>How many labelled pairs?</button>
+      <button type="button" class="play-btn" id="fig4PlayBtn" aria-label="Toggle steering and pin views">&#9654;</button>
+    </div>
+    <p class="anim-cap" id="fig4Cap"><strong>Steer five live models.</strong> Blindfolded physics coordinates flip answers in all five models far more often than a same-subject control (24.6% vs. 2.9%), and about as often as their answer-class average (24.8%): the right kind of answer, not yet the specific one.</p>
+    <figcaption>
+      <strong>Figure 2.</strong> The top is a schematic. Bars are measured across 2,190 live swaps on five frozen 7–9B models, using a 1,775-entity fact graph with answers, nationalities, places and languages removed. Control: a random donor from the same subject area. Class average: each entity replaced by its answer class’s mean position. Pins: the same map oriented with 0 to 900 labelled pairs.
+    </figcaption>
+  </figure>
+
+  <p>
+    Then the question that matters: can plain running English, with no curated facts at all, get there by volume? <strong>Our hypothesis is that a pre-existing relational geometry may help drive neural scaling itself:</strong> language carries a multi-scale spectrum of word relationships; adding text contracts statistical sampling noise so finer axes resolve into view, and widening the map gives those directions room to sit cleanly instead of crowding together. If so, scaling plain English with zero neural networks should visibly sharpen both alignment and steering inside running models.
+  </p>
+
+  <p>
+    It does, with a clear shape. We built the map from the 300M-token stream in Section 1 and placed each entity by reading its Wikipedia article through the map. Width is the dominant lever: steering climbs from <strong>20.7%</strong> at 32 dimensions to <strong>45.8%</strong> at 768. More text adds a real but shallower, front-loaded lift—from 32.2% to 38.2% between 1M and 300M tokens (most of the gain arriving by 20M, rather than a single-slope power law). The oscillator solver itself stays within a fraction of a point of its one-shot twin (43.5% at 512 dimensions).
+  </p>
+
+  <p>
+    For scale: splicing in the model’s <em>own</em> hidden state for the donor (the self-swap reference from <em>Plato’s Key</em>, measured here on our cohort) flips 57.4%. The English map reaches <strong>80%</strong> of that. Because a Wikipedia article can name the answer, read 80% as an upper reference; with answers blindfolded out of that text, steering levels off near 28%. Fusing the English map with the small curated graph reaches 51.6%, or <strong>90%</strong> of self-swap.
+  </p>
+
+  <p>
+    Scale also bought two things the small map couldn’t do. Reading off an entity’s <em>name alone</em>, with no article at all, steers <strong>26.6%</strong> (vs. 1.9% for the control). Every test fact is one all five models already know, so this mostly shows the map identifying the entity while the model supplies the fact from its own weights. And the English map now beats its own answer-class average: 38.2% vs. 31.1% with article text, 24.9% vs. 19.0% blindfolded. Whether it reaches the exact entity, not just a finer slice of its class, is still open (Boundary 1).
+  </p>
+
+  <!-- FIGURE 3 (old #fig5): ZERO-NN SCALING LAWS -->
+  <figure class="stage" id="fig5">
+    <div class="stage-svg-box" id="fig5Svg"></div>
+    <div class="anim-bar" id="fig5Bar">
+      <button type="button" class="anim-step active" data-sview="dim"><span class="step-num">1</span>Wider map</button>
+      <button type="button" class="anim-step" data-sview="tokens"><span class="step-num">2</span>More text</button>
+      <button type="button" class="anim-step" data-sview="models"><span class="step-num">3</span>Bigger AI</button>
+      <button type="button" class="anim-step" data-sview="oracle"><span class="step-num">4</span>Against self-swap</button>
+      <button type="button" class="play-btn" id="fig5PlayBtn" aria-label="Cycle scaling views">&#9654;</button>
+    </div>
+    <p class="anim-cap" id="fig5Cap"><strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). Blindfolded, steering levels off near <strong>28%</strong>.</p>
+    <figcaption>
+      <strong>Figure 3.</strong> Tabs 1, 2, and 4 scale our pure-physics map across a nested English stream (books, web and math text mixed 2:1 with WikiText-103) with zero neural networks and no knowledge base (2,185 live swaps per point across five frozen 7–9B models; 2,000 held-out GPT-2 words and 600 held-out sentences). Tab 3 (<strong>Bigger AI</strong>) flips the experiment: holding our zero-Wikipedia physics maps fixed and scaling frozen model families across size at a locked 192-dimensional rotation width (Pythia 70M–6.9B on identical data, 388 held-out entities; Qwen2.5 0.5B–7B live steering, 274 unanimous swaps). Solid lines show the one-shot twin; diamonds show the oscillator solver. Hover or tap any point for exact numbers.
+    </figcaption>
+  </figure>
+
+  <!-- SECTION 3 -->
+  <h2><span class="num">3</span>One balance, no knob</h2>
+
+  <p>
+    Why doesn’t the map collapse? Any method that spreads concepts over a sphere faces a tug-of-war. If pull wins, every concept crowds into a handful of directions and everything looks alike. Force every direction to carry equal weight instead (the assumption behind standard uniqueness proofs) and quiet noise gets amplified until the structure washes out.
+  </p>
+
+  <p>
+    Most methods settle the fight with a hand-set push strength. That knob breaks whenever the graph grows or its connections strengthen, which is exactly what happens as you feed in more text. We replace it with a single self-tuning quantity, <strong>Coherence Capital</strong>, which balances alignment against the number of independent directions the map uses. Multiply every connection by a million and the resting map doesn’t move, to machine precision.
+  </p>
+
+  <p>
+    Coherence Capital also turns out to be a meeting point. Several familiar recipes (second-order contrastive learning, spherical oscillators, diffusion maps, heat kernels, matrix resolvents) are one algebraic family, which we prove in Lean 4, and in our benchmarks they land on the same plateau.
+  </p>
+
+  <!-- FIGURE 4 (old #fig2): SENTENCE SIMILARITY TILES -->
+  <figure class="stage" id="fig2">
+    <div id="tilesStage"></div>
+    <div class="scale-inline" id="tileScaleWrap" style="display:none;">
+      <span>Make every connection stronger</span>
+      <input type="range" id="tileScaleSlider" min="0" max="6" step="1" value="6" aria-label="Connection scale multiplier" />
+      <span class="scale-val" id="tileScaleVal">1,000,000&times;</span>
+    </div>
+    <div class="tile-hover-readout" id="tileHoverReadout">
+      Hover a row in any square to see that sentence and its nearest neighbors.
+    </div>
+    <div class="anim-bar" id="tileBar">
+      <button type="button" class="anim-step active" data-tmode="three"><span class="step-num">1</span>Three regimes</button>
+      <button type="button" class="anim-step" data-tmode="scale"><span class="step-num">2</span>Scale test: 1&times; &rarr; 1,000,000&times;</button>
+    </div>
+    <p class="anim-cap" id="tileCap"><strong>Three regimes.</strong> Similarity among 100 real sentences, sorted by topic. Too much pull: one smeared block (3.8 effective directions). Coherence Capital: ten clean topic tiles (85.7). Every direction forced equal: the tiles fade into static.</p>
+    <figcaption>
+      <strong>Figure 4.</strong> Real similarity grids, 10 sentences per topic, sorted by subject (darker = more similar). Under a million-fold rescaling, Coherence Capital drifts by at most 1.2&times;10<sup>&minus;15</sup> while a hand-set push collapses. On our five-model benchmark, forcing every direction equal drops the match from 59.3% to 50.3% (see Boundary 4).
+    </figcaption>
+  </figure>
+
+  <!-- SECTION 4 -->
+  <h2><span class="num">4</span>A map that grows one idea at a time</h2>
+
+  <p>
+    A map is only useful if it can take in new ideas. The standard way to build one is a single big calculation over everything at once. Add one sentence and you redo it all (2.6 seconds here). Worse, the redrawn map comes back turned and flipped, so yesterday’s rotation into the language model no longer fits: matches fall from <strong>98% to 7%</strong>.
+  </p>
+
+  <p>
+    Physics offers a better way. Hold the existing map still, and a new sentence feels only the pull of sentences that share its words and the push of everything already there. It slides into place in <strong>under a millisecond</strong> (0.17 ms here; 1.5 ms per word on the full 50,000-word English map), and no existing point moves. Try it below. Your browser runs the same settling dynamics, with no server and no neural network.
+  </p>
+
+  <!-- FIGURE 5 (old #fig3): DROP IN VS REDRAW THE WHOLE MAP -->
+  <figure class="stage" id="fig3">
+    <div class="stage-canvas-box live-box" id="liveCanvasWrap">
+      <canvas id="liveCanvas" aria-label="Live in-browser settling of a new sentence onto the fixed 3D globe versus redrawing the whole map and shattering alignment"></canvas>
+      <span class="drag-whisper">Drag to rotate</span>
+    </div>
+
+    <div class="anim-bar" id="liveBar">
+      <button type="button" class="anim-step active" data-live="frozen"><span class="step-num">1</span>Drop one idea in (under 1 ms)</button>
+      <button type="button" class="anim-step danger" data-live="redraw"><span class="step-num">2</span>Redraw the whole map instead</button>
+    </div>
+
+    <div class="live-input-row">
+      <input type="text" id="liveInput" class="live-input" placeholder="Type any science sentence and press Enter…" aria-label="Sentence to drop into the manifold" />
+      <button type="button" id="liveGoBtn" class="live-go">Drop in &rarr;</button>
+    </div>
+    <div class="sample-links" id="sampleLinks"></div>
+    <div class="live-readout" id="liveReadout">Settling…</div>
+    <ul class="live-neighbors" id="liveNeighbors"></ul>
+
+    <figcaption>
+      <strong>Figure 5.</strong> Your sentence settles live in your browser onto 400 fixed sentences: no server, no GPU, no neural network. Amber threads show the pull from sentences that share its words. No existing dot moves, and the new point lands close to where a full rebuild would put it. Step 2 shows what a full rebuild does to the rotation.
+    </figcaption>
+  </figure>
+
+  <!-- SECTION 5: WHAT THIS MEANS -->
+  <h2><span class="num">5</span>What this means</h2>
+
+  <p>
+    Until now, the only way to see this shared geometry—and the way it sharpens with data and width—was to optimize billions of parameters inside frozen models and peer in. That made both the shape and its resolution curves look like artifacts of deep architectures rather than a pre-existing natural geometry.
+  </p>
+
+  <p>
+    These results point to a concrete hypothesis: <strong>part of what scaling accomplishes may be less about networks inventing geometry from scratch, and more about larger models resolving a natural structure already sitting in the data.</strong> Adding text shrinks statistical noise (most steeply in the first 20 million tokens, then tapering); widening the representation gives the resolved directions room to sit cleanly. On one CPU, with zero backpropagation, a substantial core of that geometry can be computed directly, checked line by line in <strong>209 machine-verified Lean 4 nodes</strong>, sharpened from 1 million to 300 million tokens (and verified on a 1-billion-token multi-domain atlas), and extended one idea at a time in under a millisecond.
+  </p>
+
+  <p>
+    We also ran the flip test: hold our pure-physics maps completely fixed and scale the <em>language model</em> instead, at a locked comparison width so bigger models get no extra projection capacity. Across the Pythia family from 70 million to 6.9 billion parameters—all built on the exact same text—entity alignment climbs smoothly toward our fixed 0%-Wikipedia map from <strong>43.8% to 70.6%</strong> (+26.8 points, and +25.8 points blindfolded), moving in step with cross-model alignment to Qwen2.5-7B (+21.1 points). Across the Qwen2.5 family (0.5B to 7B), which already starts saturated on static entity lookup, live blindfolded steering climbs monotonically from <strong>18.3% to 27.4%</strong>, and our strictly 0%-Wikipedia map steers all four sizes live at 38–45% (against under 2% for a same-subject control). Still, frozen models agree with one another more tightly than they agree with count-only maps so far, and pooling choices matter on sentence benchmarks.
+  </p>
+
+  <h3>Five boundaries we keep in plain view</h3>
+
+  <ul class="dash-list">
+    <li><strong>Answer class, out-of-domain drop, and entity granularity.</strong> The small blindfolded map steered as well as its answer-class average (24.6% vs. 24.8%), and holding an entire subject domain out of the rotation fit drops live steering sharply to 6.2% (0% on cities; 3.2% holding out entity types). On the 300M English map, continuous coordinates beat their own class average (+5.8 points blindfolded, +7.1 with article text), while the sharper test against a different entity with the <em>same</em> answer doesn’t hold after multiplicity correction (+3.8 points, raw <em>p</em> = 0.026, adjusted <em>p</em> = 0.28). Entity-level steering is suggested, not shown.</li>
+    <li><strong>The readout can see the answer.</strong> “No Wikipedia” describes the text the map is built from. To place an entity we read its Wikipedia article, which can name the answer, so every steering headline sits next to its blindfolded result (45.8% vs. 28.3%). A leak test that predicts answers from coordinates alone scores identically with and without Wikipedia in the source text (30.7% both). Self-swap is a reference, not a ceiling: an answer-class oracle scores 60.4%.</li>
+    <li><strong>Language statistics, not physical reality.</strong> English text shows that a substantial core of the shared shape—and its data-and-width scaling curve—lives in how words relate. It does not prove that models converge on physical reality, and it doesn’t rule out a role for architecture in how fast or how completely a neural model approaches that shape. We test physical grounding separately, in 3-D molecular fields and brain recordings. Similarity also depends on context (color vs. size), which points past any single fixed geometry.</li>
+    <li><strong>Flattening helps or hurts, depending on noise.</strong> Forcing every direction equal cut our small-graph five-model score from 59.3% to 50.3%, because it amplifies noisy trailing directions. At 300M tokens, where the kept directions are mostly signal, a plain unweighted version ties or slightly leads (38.9% vs. 38.2% steering at 256 dimensions; 44.6% vs. 43.7% at 512), as classic word-vector studies found.</li>
+    <li><strong>Transformers aren’t literally oscillators.</strong> We prove in Lean 4 that layer-normalization blocks cannot be slices of a reversible continuous flow. Reading attention as coupled oscillators is a guiding hypothesis, not a theorem.</li>
+  </ul>
+
+  <footer class="post-footer">
+    <div class="footer-links">
+      <a href="../../papers/the-platonic-manifold.pdf">Read the paper (PDF)</a>
+      <a href="../../papers/the-platonic-manifold/">Equations, receipts &amp; BibTeX</a>
+      <a href="../../lean/explorer.html">209 Lean 4 nodes (0 sorry)</a>
+      <a href="https://colab.research.google.com/github/project-89/platonic-manifolds/blob/main/notebooks/the_platonic_manifold_quickstart.ipynb" target="_blank" rel="noopener">Run it yourself: 60-second CPU notebook</a>
+      <a href="../../manifold/">Manifold Track</a>
+    </div>
+    <div>
+      Every plotted number on this page comes from audited CPU and multi-model experiments, each traceable to one of 15 SHA-256-checked receipts. No mockups, no external CDNs.
+    </div>
+  </footer>
+</article>
+
+<script src="app.js"></script>
+</body>
+</html>

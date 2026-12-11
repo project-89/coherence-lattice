@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Coherence Cosmos — 1M Live Oscillators · Atoms & Molecules</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000000;
+    color: #e8f1ff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #cosmos-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+  #cosmos-canvas:active { cursor: grabbing; }
+
+  /* Iconic Ultra-Minimal One-Line Monospace Telemetry (no box, floats cleanly over black space) */
+  #hud-line {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 14px;
+    right: 176px;
+    z-index: 10;
+    font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    font-size: clamp(10px, 2.5vw, 12px);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: rgba(226, 240, 255, 0.84);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95), 0 0 2px #000;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .portal-back-link {
+    position: fixed;
+    top: max(9px, env(safe-area-inset-top));
+    right: 14px;
+    z-index: 120;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(8, 13, 24, 0.72);
+    border: 1px solid rgba(150, 200, 255, 0.22);
+    color: #dce8ff;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.78;
+    transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .portal-back-link:hover,
+  .portal-back-link:focus-visible {
+    opacity: 1;
+    background: rgba(12, 20, 36, 0.92);
+    border-color: rgba(100, 184, 190, 0.65);
+    color: #ffffff;
+    outline: none;
+  }
+
+  /* Whisper-Thin Bottom-Center Floating Control Strip (auto-dims when idle!) */
+  .dock-wrap {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  body.cinema .dock-wrap {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 7px;
+    border-radius: 999px;
+    background: rgba(6, 10, 18, 0.56);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(150, 200, 255, 0.13);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+    opacity: 0.44;
+    transition: opacity 0.22s ease, background 0.22s ease;
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bar::-webkit-scrollbar { display: none; }
+  .dock-wrap:hover .bar,
+  .bar:focus-within {
+    opacity: 1.0;
+    background: rgba(8, 13, 24, 0.78);
+  }
+
+  .sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(160, 200, 255, 0.16);
+    margin: 0 3px;
+    flex-shrink: 0;
+  }
+
+  button.btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(212, 228, 252, 0.84);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 550;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.btn:hover:not(:disabled) {
+    background: rgba(120, 190, 255, 0.14);
+    color: #ffffff;
+  }
+  button.btn.active {
+    background: rgba(28, 225, 255, 0.18);
+    border-color: rgba(60, 232, 255, 0.48);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(28, 225, 255, 0.18);
+  }
+  button.btn.snow {
+    color: #9bf2ff;
+  }
+  button.btn.size {
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    padding: 5px 7px;
+  }
+  button.btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* Compact Settings Popover (HIDDEN BY DEFAULT!) */
+  .settings-drawer {
+    width: 280px;
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: rgba(8, 12, 22, 0.86);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(150, 200, 255, 0.18);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .settings-drawer.open {
+    display: flex;
+  }
+
+  .s-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .s-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #b4c8e6;
+  }
+  .s-head span:last-child {
+    font-family: "SF Mono", ui-monospace, monospace;
+    color: #7eeeff;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(150, 195, 255, 0.22);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #3beeff;
+    box-shadow: 0 0 8px rgba(45, 232, 255, 0.75);
+    border: 1.5px solid #040914;
+    cursor: pointer;
+  }
+
+  .s-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid rgba(150, 195, 255, 0.12);
+    font-size: 10px;
+    color: #7d96bd;
+  }
+
+  /* Compact Optional 1-Tap Field Guide Card (HIDDEN BY DEFAULT!) */
+  .help-drawer {
+    width: min(320px, calc(100vw - 24px));
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: rgba(8, 12, 22, 0.88);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(150, 200, 255, 0.18);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.78);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: #cdddf5;
+  }
+  .help-drawer.open { display: flex; }
+  .h-title {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8eeeff;
+  }
+  .h-item { display: flex; align-items: flex-start; gap: 8px; }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .dot-gold { background: #ffb833; box-shadow: 0 0 8px #ffb833; }
+  .dot-crimson { background: #ff1e7a; box-shadow: 0 0 8px #ff1e7a; }
+  .dot-cyan { background: #26f2ff; box-shadow: 0 0 8px #26f2ff; }
+  .dot-violet { background: #9b5cff; box-shadow: 0 0 8px #9b5cff; }
+  .h-note {
+    padding-top: 6px;
+    border-top: 1px solid rgba(150, 195, 255, 0.12);
+    font-size: 10.5px;
+    color: #8da6cc;
+  }
+
+  .error-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+  }
+  .error-overlay.hidden { display: none; }
+  .error-card {
+    max-width: 520px;
+    padding: 22px 26px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 70, 120, 0.45);
+    background: #0d0812;
+  }
+  .error-card h2 { font-size: 16px; color: #ff70a0; margin-bottom: 8px; }
+  .error-card pre {
+    font-size: 12px;
+    color: #dce8ff;
+    white-space: pre-wrap;
+    font-family: "SF Mono", ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cosmos-canvas"></canvas>
+
+<!-- Single-line minimal telemetry floating cleanly over pitch-black space -->
+<div id="hud-line">initializing 1,048,576 oscillators...</div>
+<a class="portal-back-link" href="../../learn/04-native-in-the-universe.html" aria-label="Return to Coherence Lattice Lesson 04">&larr; Coherence Lattice</a>
+
+<!-- Bottom-center whisper-thin floating dock (auto-dims when idle; H toggles pure cinema mode) -->
+<div class="dock-wrap">
+  <div class="help-drawer" id="help-drawer">
+    <div class="h-title">4-Law Continuous Field Guide</div>
+    <div class="h-item"><span class="dot dot-gold"></span><div><strong>Solar Gold — Protons (Q = +1):</strong> Topological Skyrmion knots of spin field <em>n</em>; attract electrons &amp; antiprotons across space.</div></div>
+    <div class="h-item"><span class="dot dot-crimson"></span><div><strong>Crimson — Antiprotons (Q = −1):</strong> Opposite-winding knots; curve opposite in <em>B<sub>z</sub></em> and annihilate protons into photon shockrings.</div></div>
+    <div class="h-item"><span class="dot dot-cyan"></span><div><strong>Electric Cyan — Quantum Electrons (ψ<sub>e</sub>):</strong> Cubic–quintic wavepackets; glide free, get captured into orbitals, &amp; form H₂ covalent bridges.</div></div>
+    <div class="h-item"><span class="dot dot-violet"></span><div><strong>Electric Violet — EM Photons (A₀):</strong> Live long-range light waves emitted by orbiting dipoles &amp; annihilation flashes.</div></div>
+    <div class="h-note">Zero AI, zero particle arrays — pure frictionless continuous field PDEs. Tap <strong>+ Proton</strong> then <strong>↻</strong> to drop free <strong>e⁻</strong> electrons!</div>
+  </div>
+
+  <div class="settings-drawer" id="settings-drawer">
+    <div class="s-row">
+      <div class="s-head"><span>Substeps / Frame</span><span id="val-substeps">5</span></div>
+      <input type="range" id="slider-substeps" min="1" max="12" step="1" value="5" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>Nuclear Damping γ</span><span id="val-gamma">0.000</span></div>
+      <input type="range" id="slider-gamma" min="0" max="0.8" step="0.004" value="0.000" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>Coulomb Coupling q_p</span><span id="val-coulomb">7.0</span></div>
+      <input type="range" id="slider-coulomb" min="0" max="16" step="0.5" value="7.0" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>Electron Binding q_e</span><span id="val-electron">1.05</span></div>
+      <input type="range" id="slider-electron" min="0.4" max="2.0" step="0.05" value="1.05" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>Magnetic Field B₀</span><span id="val-mag">0.14</span></div>
+      <input type="range" id="slider-mag" min="-0.40" max="0.40" step="0.02" value="0.14" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>Exposure</span><span id="val-exposure">1.18</span></div>
+      <input type="range" id="slider-exposure" min="0.5" max="2.2" step="0.02" value="1.18" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>Orbital Shell Crispness</span><span id="val-rings">1.05</span></div>
+      <input type="range" id="slider-rings" min="0.2" max="2.2" step="0.05" value="1.05" />
+    </div>
+    <div class="s-row">
+      <div class="s-head"><span>EM Photon Shockrings</span><span id="val-ripples">0.95</span></div>
+      <input type="range" id="slider-ripples" min="0" max="2.0" step="0.05" value="0.95" />
+    </div>
+    <div class="s-foot">
+      <button class="btn" id="btn-palette">Palette: Abyss</button>
+      <span>Pinch/Scroll zoom · Shift+Click drop · H cinema</span>
+    </div>
+  </div>
+
+  <div class="bar">
+    <button class="btn active" data-preset="0" title="Pure random Cosmic Snow -> Moving Protons, Atoms & Molecules (1)">Genesis</button>
+    <button class="btn" data-preset="1" title="Zero-friction thermal soup: Free e- capture, H2 pairing & annihilation (2)">Reaction Lab</button>
+    <button class="btn" data-preset="2" title="Close-up: Orbiting H2, Antibonding, Free e- Capture & Annihilation (3)">H₂ Bond Lab</button>
+    <button class="btn" data-preset="3" title="Swirling Atoms & Antiproton beams colliding into violet shockrings (4)">Collider</button>
+    <div class="sep"></div>
+    <button class="btn snow" id="btn-snow" title="Fresh random Big Bang snow seed (S)">❄ Snow</button>
+    <button class="btn" id="btn-brush" title="Toggle tap-to-drop mode (Shift+Click always drops)">+ Proton</button>
+    <button class="btn" id="btn-brush-next" title="Cycle drop type (+Proton / -Anti / e- Electron / 2p Atom / Photon) [B]" style="padding:5px 7px;">↻</button>
+    <div class="sep"></div>
+    <button class="btn size" data-size="256" title="65,536 oscillators (ultra-light mobile)">65k</button>
+    <button class="btn size" data-size="512" title="262,144 oscillators (60 FPS mobile sweet spot)">262k</button>
+    <button class="btn size active" data-size="1024" title="1,048,576 live oscillators">1.05M</button>
+    <button class="btn size" data-size="1536" title="2,359,296 live oscillators">2.36M</button>
+    <div class="sep"></div>
+    <button class="btn" id="btn-pause" title="Pause / Resume (Space)">⏸</button>
+    <button class="btn" id="btn-help" title="Color & physics field guide">?</button>
+    <button class="btn" id="btn-gear" title="Physics & visual tuning">⚙</button>
+  </div>
+</div>
+
+<div class="error-overlay hidden" id="error-overlay">
+  <div class="error-card">
+    <h2 id="error-title">WebGPU Error</h2>
+    <pre id="error-detail"></pre>
+  </div>
+</div>
+
+<script type="module" src="./main.js?v=3"></script>
+</body>
+</html>

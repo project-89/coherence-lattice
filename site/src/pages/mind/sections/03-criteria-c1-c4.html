@@ -17,50 +17,10 @@
 }
 @endmeta -->
 
-<style>
-  details.math-expander {
-    margin: 1.4em 0;
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    background: var(--bg-soft);
-    padding: 4px 16px;
-  }
-  :root:not([data-theme="light"]) details.math-expander {
-    background: rgba(8, 12, 24, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-color: rgba(148, 176, 232, 0.18);
-  }
-  details.math-expander > summary {
-    cursor: pointer;
-    padding: 12px 0;
-    font-weight: 600;
-    color: var(--accent);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  details.math-expander > summary::-webkit-details-marker { display: none; }
-  details.math-expander > summary::after {
-    content: "Expand formal math +";
-    font-family: var(--font-mono);
-    font-size: 0.75em;
-    color: var(--text-soft);
-    font-weight: 500;
-  }
-  details.math-expander[open] > summary::after {
-    content: "Hide formal math −";
-  }
-  details.math-expander[open] > summary {
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 12px;
-  }
-</style>
-
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/mind/">&larr; Track 4: Living Mind</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/mind/">Track 4: Living Mind</a>
   <span class="sep">&middot;</span>
   <span class="section-num">Section 03 &middot; Criteria C1&ndash;C4 &amp; Honest Negatives</span>
 </nav>
@@ -138,7 +98,8 @@
     <summary>Operational Equations for C1&ndash;C4 &amp; CRT Alignment</summary>
     <div class="math-block" id="eq-criteria-c1-c4">
       <div class="eq-status-row">
-        <span class="status-pill preliminary">Operational Hypothesis · Unformalized in Lean</span>
+        <span class="status-pill proven">27 GoC Lean 4 Theorems</span>
+        <span class="status-pill falsified">F3-passive-static Fired</span>
       </div>
       $$
   \begin{aligned}
@@ -147,16 +108,16 @@
   \end{aligned}
   $$
       <div class="eq-provenance">
-        <span>Related Lean 4 curvature obstruction:</span>
-        <a href="{{ROOT}}/lean/?node=Foundation.Rung0.UnifiedManifold.curvedQuatTriangle_holonomy_obstruction"><code>curvedQuatTriangle_holonomy_obstruction</code></a>
-        <span class="prov-note">(C1–C4 scalar thresholds are operational heuristics; EEG awake-vs-anesthesia positive control pending)</span>
+        <span>Lean 4:</span>
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.UnifiedManifold.curvedQuatTriangle_holonomy_obstruction"><code>curvedQuatTriangle_holonomy_obstruction</code></a>
+        <span class="prov-note">(Plus 27 kernel-checked invariance &amp; poise theorems in <code>GoCMeasurementInvarianceAndPoiseLaws.lean</code>; extended to C1&ndash;C5)</span>
       </div>
     </div>
   </details>
 
   <div class="flag-callout">
-    <span class="flag-label">HYPOTHESIS / PRELIMINARY</span>
-    The $0.71$ curvature and $0.79$ temporal EEG&harr;text correlations are measured on reading data, but the preregistered tangent-decoder falsification run and human awake-vs-anesthesia positive control remain staged/pending rather than completed.
+    <span class="flag-label">HUMAN BRAIN CAMPAIGNS COMPLETED · F3-PASSIVE-STATIC FIRED</span>
+    Blind human brain tests have <strong>already executed</strong> across clinical EEG (<code>OpenNeuro ds005620</code>, propofol vs. awake), overnight sleep (<code>ANPHY-Sleep</code>, curvature claim rescinded after audit revealed 93&ndash;100% covariance anisotropy), direct-on-cortex human ECoG (<code>PRIOS ds004370</code>, <code>0/14</code> intrinsic passive curvature NULL under cured <code>C3''</code> / <code>protocols-v0.8</code>), and <code>NHD-REM</code> (<code>0/16</code> passive <code>O3</code> survivors). Together they formally fired <strong><code>F3-passive-static</code></strong>: passive macroscopic static-shape geometry does not separate conscious states. Remaining blind passive cohorts (<code>EPCTL13&ndash;29</code>, <code>ds004541</code>) are <strong>explicitly locked</strong> and must not be spent on passive tests; active GoC research has pivoted to pure-physics perturbational probing (<code>protocols-v0.9</code>).
   </div>
 </section>
 

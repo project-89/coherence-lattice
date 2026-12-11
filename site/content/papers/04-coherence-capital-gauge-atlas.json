@@ -9,14 +9,47 @@
   "repo_path": "platonic-manifolds/papers/04_coherence_capital_gauge_atlas/",
   "status_class": "proven",
   "status_label": "PROVEN (Lean 4) · OPUS 5.5 + FABLE 5.2 PASS",
-  "title": "Scale-Invariant Coherence Capital, Procrustes Gauge & 50K Fiber-Bundle Hybrid Language Modeling",
-  "subtitle": "Literal C_p = I_φ · PR^p unification, analytical O(d) gauge transport, 50,257-token WikiText-103 Gibbs hybrids, and compositional algebra closure",
+  "title": "Coherence Capital, Procrustes Gauge & 50K Fiber-Bundle LM",
+  "subtitle": "Scale-invariant C_p = I_φ · PR^p unification, analytical O(d) gauge transport, 50,257-token WikiText-103 Fiber-Bundle Gibbs hybrids, and compositional algebra closure",
+  "plain_hook": "Uniting scale-invariant Coherence Capital with non-commuting word-order rotations to build a full 50,257-word pure-physics language atlas.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "A static bag of word positions cannot tell \"dog bites man\" from \"man bites dog.\" Can pure coherence physics scale up to a full English vocabulary while capturing word order through geometry alone?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Maximizing scale-invariant Coherence Capital unifies local harmony with effective dimension across a million-fold change in coupling scale, building a 50,257-word English atlas directly from co-occurrence geometry. Pairing that invariant base sphere with closed-form orthogonal fiber rotations preserves non-commuting word order and beats classical statistical language baselines with zero neural weights."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "Separating what concepts are (the base sphere) from how syntax rotates them (the non-commuting fiber) gives pure geometry genuine linguistic structure. The study also documents exact limits openly, distinguishing semantic base gains from syntax lift and flagging cross-domain antonym transfer as an explicit null."
+    }
+  ],
+  "visual_caption": "A shared semantic base sphere paired with non-commuting orthogonal fiber loops, separating what words mean from the order in which they act.",
+  "pdf_url": "",
   "tldr": "Unifies Coherence Capital C_p(Z) = I_φ(Z) · PR(Z)^p directly with scale-invariant Nematic Lohe physics (19 Lean 4 theorems, 0.00 pp drift across 10^6× coupling scale), builds a zero-parameter 50,257-word English atlas (95.40% Top-10 on held-out GPT-2 wte), and pairs analytical Orthogonal Procrustes O(d) gauge transport with exact Chen–Goodman Kneser–Ney counts in a zero-NN Fiber-Bundle Gibbs hybrid beating MKN-3 (99.47 → 85.82 PPL) and recursive MKN-4 (82.14 → 76.51 PPL) across 20/20 disjoint WikiText-103 chunks.",
   "metrics": [
-    { "label": "Coupling Scale Invariance", "value": "0.00 pp / 10^6×", "note": "Exact p = 1/2 Nyström self-tuning fixed point" },
-    { "label": "50K WikiText-103 MKN-3 Hybrid", "value": "99.47 → 85.82 PPL", "note": "20/20 chunks, p_holm12 = 2.29e-05 (zero neural weights)" },
-    { "label": "Order-4 Recursive MKN-4 Hybrid", "value": "82.14 → 76.51 PPL", "note": "-5.63 PPL across 20/20 disjoint test chunks" },
-    { "label": "CPU Audit & Receipt Verifier", "value": "0.07 s", "note": "Verifies 7/7 SHA-256 receipts (Opus 5.5 R2 PASS)" }
+    {
+      "label": "Coupling Scale Invariance",
+      "value": "0.00 pp / 10^6×",
+      "note": "Exact p = 1/2 Nyström self-tuning fixed point"
+    },
+    {
+      "label": "50K WikiText-103 MKN-3 Hybrid",
+      "value": "99.47 → 85.82 PPL",
+      "note": "20/20 chunks, p_holm12 = 2.29e-05 (zero neural weights)"
+    },
+    {
+      "label": "Order-4 Recursive MKN-4 Hybrid",
+      "value": "82.14 → 76.51 PPL",
+      "note": "-5.63 PPL across 20/20 disjoint test chunks"
+    },
+    {
+      "label": "CPU Audit & Receipt Verifier",
+      "value": "0.07 s",
+      "note": "Verifies 7/7 SHA-256 receipts (Opus 5.5 R2 PASS)"
+    }
   ],
   "core_equation_id": "eq-paper-coherence-atlas",
   "core_equation_badge": "PROVEN (Lean 4) · CoherenceCapitalLohe",

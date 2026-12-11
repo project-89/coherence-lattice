@@ -7,7 +7,7 @@
   "description": "Plain-language Layer 1-4 introduction to Lean 4 formal verification, AXIOM_ALLOWLIST.txt, sorry: 0, reachesSpine, rung monotonicity, and the HARD BOUNDARY between mathematical deduction and empirical reality.",
   "wide": false,
   "prev": { "label": "Track 6 Overview", "href": "/lean/" },
-  "next": { "label": "02 · Full Registry & Organs", "href": "/lean/sections/02-registry-explorer.html" },
+  "next": { "label": "02 · Canonical Registry & Explorer", "href": "/lean/explorer.html" },
   "prerequisites": [
     { "label": "Formal Proof & Lean Primer", "href": "/curriculum/sections/formal-proof-lean.html" }
   ],
@@ -17,7 +17,9 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/lean/">&larr; Track 6: Foundation Lean 4</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/lean/">Track 6: Foundation Lean 4</a>
   <span class="sep">&middot;</span>
   <span class="section-num">Section 01 &middot; Formal Logic Primer</span>
 </nav>
@@ -41,7 +43,7 @@
 </ul>
 
 <p>
-  Whenever an author tries to skip a hard proof step, Lean requires writing the keyword <code>sorry</code>—and flags the file. Across all <strong>{{LEAN_NODES}} unified declarations</strong> in <code>project-89/Foundation</code> (<code>main @ {{LEAN_SHA}}</code>), there are <strong>{{LEAN_PROVEN}} proven theorems</strong>, <strong>{{LEAN_ASSUMED}} explicitly assumed physical constant</strong> (<code>K_BKT = 2/π</code>), <strong>0 custom Lean axioms</strong>, and <strong><code>sorry: 0</code></strong>.
+  Whenever an author tries to skip a hard proof step, Lean requires writing the keyword <code>sorry</code>—and flags the file. In <code>project-89/Foundation</code> (<code>main @ {{LEAN_SHA}}</code>), there are <strong>{{LEAN_PROVEN}} machine-checked Lean 4 theorems</strong> ({{LEAN_ASSUMPTION_DETAIL}}).
 </p>
 
 <details class="math-expander">
@@ -90,17 +92,17 @@
       <tr>
         <td><code>project-89/Foundation</code></td>
         <td><code>main @ {{LEAN_SHA}}</code></td>
-        <td>{{LEAN_NODES}} nodes ({{LEAN_PROVEN}} proven, {{LEAN_ASSUMED}} assumed, 0 <code>sorry</code>)</td>
-        <td>Canonical unified spine across {{LEAN_FILES}} <code>.lean</code> files and {{LEAN_EDGES}} module import edges. <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.energy_unit_eq_kuramoto">Inspect spine node &rarr;</a></td>
+        <td>{{LEAN_PROVEN}} machine-checked theorems ({{LEAN_ASSUMPTION_SHORT}}, <span class="nowrap">0 <code>sorry</code></span>)</td>
+        <td>Canonical unified spine across {{LEAN_FILES}} <code>.lean</code> files and {{LEAN_EDGES}} module import edges: Modules 1&ndash;47 (incl. 11 Rung-2 <code>.rooted</code> bridges in Modules 46&ndash;47), 9 Acoustic modules (189 nodes), 27 GoC &amp; 51 BCI theorems. <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.Spine.energy_unit_eq_kuramoto">Inspect spine node &rarr;</a></td>
       </tr>
       <tr>
         <td>Living Mind &amp; Obstruction Modules</td>
         <td>Unified in <code>main</code></td>
-        <td>Waves 7–14 merged</td>
-        <td>Includes non-Abelian obstruction, delayed-credit, fiber-bundle curvature, and Wave-14 transport theorems (e.g., <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.BinaryTetrahedralObstruction.binaryTetrahedralToSU2_injective"><code>BinaryTetrahedralObstruction</code></a>, <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.WorkingContextDelayedCredit.gated_ctx_invariant_of_gate_false"><code>WorkingContextDelayedCredit</code></a>).</td>
+        <td>Waves 7&ndash;26 merged (2,650 nodes)</td>
+        <td>Includes non-Abelian obstruction, delayed-credit, fiber-bundle curvature, compositional algebra, and Waves 24&ndash;26 unanimous Dual-Family theorems (e.g., <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.BinaryTetrahedralObstruction.binaryTetrahedralToSU2_injective"><code>BinaryTetrahedralObstruction</code></a>, <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.WorkingContextDelayedCredit.gated_ctx_invariant_of_gate_false"><code>WorkingContextDelayedCredit</code></a>).</td>
       </tr>
       <tr>
-        <td><a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a></td>
+        <td><a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code></a></td>
         <td>Rung 1 (EM / 2D)</td>
         <td><code>kind: "assumed"</code></td>
         <td>Explicitly marks $K_{\text{BKT}} = 2/\pi$ as an imported Kosterlitz marginality premise, not a CLR theorem.</td>
@@ -108,8 +110,8 @@
       <tr>
         <td><code>reachesSpine</code> &amp; Rung Monotonicity</td>
         <td>Rung 0 &rarr; 1 &rarr; 2</td>
-        <td>Checked across 58 keystones</td>
-        <td>Ensures Rung 0 substrate theorems never sneak in Rung 1/2 physical assumptions.</td>
+        <td>Checked across 78 keystones</td>
+        <td>Ensures Rung 0 substrate theorems never sneak in Rung 1/2 physical assumptions, while tracking all 11 Rung-2 <code>.rooted</code> Mother-Primitive bridges.</td>
       </tr>
     </tbody>
   </table>
@@ -141,7 +143,7 @@ wireEquation('eq-lean-verify', {
     pronounce: '"zero sorry"',
     description: 'Guarantees zero unproven placeholders anywhere in the proof term or its transitive dependencies.',
     link: '/lean/sections/02-registry-explorer.html',
-    linkLabel: 'Inspect all {{LEAN_NODES}} nodes →',
+    linkLabel: 'Inspect all {{LEAN_PROVEN}} theorems →',
   },
   rung: {
     name: 'Rung Monotonicity (Rung 0 ≤ Rung 1 ≤ Rung 2)',

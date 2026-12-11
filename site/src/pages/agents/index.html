@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "For Agents — Orientation, Core Thesis & Prompt Builder — Coherence Lattice",
+  "title": "For Agents — Orientation, Core Thesis & Prompt Builder",
   "track": "agents",
   "trackLabel": "For Agents",
   "subtitle": "Orient any autonomous, coding, or research agent into the full Coherence Lattice vision, mathematical bedrock, and epistemic contract",
-  "description": "Agent-first onboarding hub for Coherence Lattice: copy role-based orientation prompts, inspect standard llms.txt / agents.txt / .well-known/agent.json endpoints, and bootstrap local workspaces via AGENTS.md.",
+  "description": "Agent-first onboarding hub for Coherence Lattice: copy role-based orientation prompts, inspect standard llms.txt / agents.txt / AGENTS.md / .well-known/agent.json / search_index.json endpoints, and bootstrap local workspaces.",
   "wide": true,
   "prev": { "label": "Contribute & Open Frontiers", "href": "/contribute/" },
   "next": { "label": "Ecosystem Map", "href": "/ecosystem/" },
@@ -14,7 +14,7 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
   <span class="section-num">Ecosystem &middot; For Agents</span>
 </nav>
@@ -22,7 +22,7 @@
 <h1>Agent Orientation &amp; Prompt Builder<span class="subtitle">Bring any coding, formal-methods, or research agent directly into the Coherence Lattice paradigm, core thesis, and ground-truth ledger</span></h1>
 
 <p class="lead">
-  Coherence Lattice is designed to be <strong>agent-first</strong> as well as human-explorable. Copy a role-tailored orientation prompt below, or point any web-enabled or terminal agent straight at <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/agents.txt</code>, and <code>/.well-known/agent.json</code> to load our live Lean 4 proof ledger, 6-repository ecosystem map, papers archive, and strict 6-tier epistemic contract in one fetch.
+  Coherence Lattice is designed to be <strong>agent-first</strong> as well as human-explorable. Copy a role-tailored orientation prompt below, or point any web-enabled or terminal agent straight at <code>/AGENTS.md</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/agents.txt</code>, and <code>/.well-known/agent.json</code> to load our live Lean 4 proof ledger, 7-repository ecosystem map, papers archive, and strict 6-tier epistemic contract in one fetch.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -30,30 +30,30 @@
 <div class="ledger" id="agents-summary-ledger">
   <div class="ledger-cell">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <div class="ledger-val">{{LEAN_NODES}}</div>
-    <div class="ledger-label">Unified nodes in <code>foundation/</code> (<code>{{LEAN_PROVEN}}</code> proven, <code>{{LEAN_ASSUMED}}</code> assumed <code>K_BKT</code>, <code>0 sorry</code>, <code>@ {{LEAN_SHA}}</code>)</div>
+    <div class="ledger-val">{{LEAN_PROVEN}}</div>
+    <div class="ledger-label">Machine-checked theorems &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill identity">STANDARD FEEDS</span>
-    <div class="ledger-val">4 Feeds</div>
-    <div class="ledger-label">Auto-generated <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/agents.txt</code> &amp; <code>/.well-known/agent.json</code></div>
+    <div class="ledger-val">5 Feeds</div>
+    <div class="ledger-label">Auto-emitted AGENTS.md, llms.txt, llms-full.txt, agents.txt &amp; agent.json</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill measured">STRUCTURED JSON</span>
-    <div class="ledger-val">4 APIs</div>
-    <div class="ledger-label">Live <code>lean_foundation.json</code>, <code>ecosystem_sync.json</code>, <code>papers_catalog.json</code> &amp; <code>routes.json</code></div>
+    <div class="ledger-val">5 APIs</div>
+    <div class="ledger-label">Live lean_foundation, ecosystem_sync, papers_catalog, search_index &amp; routes JSON</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill preliminary">ECOSYSTEM SCOPE</span>
-    <div class="ledger-val">6 Repos</div>
-    <div class="ledger-label"><code>{{PAPERS_COUNT}}</code> reproducible papers &middot; <code>{{OPEN_PROBLEMS_COUNT}}</code> falsifiable open problems &middot; synced <code>{{SYNC_DATE}}</code></div>
+    <div class="ledger-val" id="agents-repo-count">7 Repos</div>
+    <div class="ledger-label"><span id="agents-pm-count">35 Program Map rows</span> &middot; {{PAPERS_COUNT}} papers &middot; {{OPEN_PROBLEMS_COUNT}} open problems &middot; synced {{SYNC_DATE}}</div>
   </div>
 </div>
 
 <section aria-labelledby="agents-vision-heading">
   <h2 id="agents-vision-heading">1. Full Vision, Core Thesis &amp; Program Goal</h2>
   <p class="no-indent">
-    Every prompt and machine-readable feed on this site communicates the same core scientific vision upfront, while preserving the exact boundary between deductive Lean 4 proofs, audited empirical measurements, exploratory bridges, and falsifiable hypotheses.
+    Every prompt and machine-readable feed on this site communicates the same core scientific vision upfront, while preserving the exact boundary between deductive Lean 4 proofs, audited empirical measurements, active Rung-2 candidate physics (Tiers A&ndash;D), and formally retired or falsified paths.
   </p>
 
   <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
@@ -63,7 +63,7 @@
         <span class="status-pill proven">CORE DEFINITION</span>
       </div>
       <p style="margin-bottom:0;">
-        A <strong>scale-invariant, substrate-agnostic</strong> definition of intelligence as a physical force: directional coherence flux $I(t) = dC/dt \ge 0$ driving coupled phase and spin manifolds up coherence capital $C = I_\phi \cdot \rho$ (and scale-invariant $C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$) along the living critical corridor between incoherent noise and frozen unison.
+        A <strong>scale-invariant, substrate-agnostic</strong> definition of intelligence as a physical force: directional coherence flux $I(t) = dC/dt \ge 0$ driving coupled Phase ($U(1)$) and Frame Sector ($SO(3)/SU(2)$) manifolds up Coherence Capital $C = I_\phi \cdot \rho$ (and scale-invariant $C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$) along the living critical corridor&mdash;introduced interactively in the 5-Act <a href="{{ROOT}}/learn/">Core Journey</a>.
       </p>
     </div>
 
@@ -73,17 +73,17 @@
         <span class="status-pill preliminary">RESEARCH THESIS</span>
       </div>
       <p style="margin-bottom:0;">
-        Investigates physical order, invariant natural geometry, shared representation manifolds, living adaptive mind ($dK/dt \neq 0$), and candidate physical constants ($\alpha = 1/137$) as scale-invariant consequences of <strong>coherence ascent</strong> on coupled manifolds &mdash; framed strictly through physics, mathematics, and geometry (<em>No AI &middot; No Neural Networks</em>).
+        Investigates physical order, invariant natural geometry, shared representation manifolds, living adaptive mind ($dK/dt \neq 0$, with language as a removable interface), and active 3D/4D Lattice Physics &amp; Emergent Gravity (Tiers A&ndash;D; legacy April 2026 scalar-BKT $\alpha = 1/137.036$ formally <strong>Tier D Retired</strong>) strictly through physics, mathematics, and geometry (<em>No Neural Networks in the Substrate &middot; All Physics, Math &amp; Geometry</em>).
       </p>
     </div>
 
     <div class="pillar-card">
       <div class="pillar-card-head">
-        <h3>Open, Falsifiable Geometric Stack</h3>
-        <span class="status-pill measured">PROGRAM GOAL</span>
+        <h3>Open Commons &amp; Coevolution</h3>
+        <span class="status-pill measured">MISSION &amp; STEWARDSHIP</span>
       </div>
       <p style="margin-bottom:0;">
-        Replace opaque, capital-locked black boxes with inspectable natural geometry: a <code>0 sorry</code> Lean 4 foundation from 3 standard axioms, analytical zero-NN solvers, reversible portable memory, continuous-time living organisms, and equal-footing public disclosure of every null or refutation.
+        Replace closed corporate black boxes with inspectable natural geometry: a <code>0 sorry</code> Lean 4 foundation from 3 standard axioms, analytical <code>zero_nn v0.16.0</code> solvers, reversible <code>FoldCoreArchive v0.2.2</code> memory, and <a href="{{ROOT}}/mission/">Green Loom open-commons stewardship</a> welcoming human&ndash;AI coevolution aligned with cosmic coherence.
       </p>
     </div>
   </div>
@@ -101,10 +101,10 @@
     $$
     <div class="eq-provenance">
       <span>Lean 4:</span>
-      <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.capital_both_required"><code>capital_both_required</code></a>
-      <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a>
-      <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance"><code>coherenceCapital_PR_scale_invariance</code></a>
-      <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint"><code>coherenceCapital_PR_nystrom_selfTuning_fixedPoint</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required"><code>capital_both_required</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance"><code>coherenceCapital_PR_scale_invariance</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint"><code>coherenceCapital_PR_nystrom_selfTuning_fixedPoint</code></a>
     </div>
   </div>
 </section>
@@ -116,7 +116,9 @@
   </p>
 
   <div class="filter-chips" id="agent-role-chips" role="group" aria-label="Select agent mission role">
-    <button type="button" class="filter-chip active" data-role="orient">Paradigm Orientation</button>
+    <button type="button" class="filter-chip active" data-role="explain">Explore &amp; Explain to Me</button>
+    <button type="button" class="filter-chip" data-role="bridge">Bridge With My Research</button>
+    <button type="button" class="filter-chip" data-role="orient">Paradigm Orientation</button>
     <button type="button" class="filter-chip" data-role="paper">Verify &amp; Audit a Paper</button>
     <button type="button" class="filter-chip" data-role="lean">Lean 4 Formalizer</button>
     <button type="button" class="filter-chip" data-role="code">Reproduce Code &amp; Benchmarks</button>
@@ -127,7 +129,7 @@
   <div id="agent-builder-options" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 10px;">
     <label id="agent-paper-wrap" for="agent-paper-select" style="display:none;align-items:center;gap:8px;font-size:0.88em;color:var(--text-soft);">
       <span>Target Paper:</span>
-      <select id="agent-paper-select" style="background:var(--surface-2, rgba(255,255,255,0.05));color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:0.95em;">
+      <select id="agent-paper-select" style="background:var(--surface-well);color:var(--text);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;font-size:0.95em;">
         <option value="all">All {{PAPERS_COUNT}} Papers (Cross-Paper Audit)</option>
       </select>
     </label>
@@ -138,9 +140,9 @@
     <span class="readout" id="agent-prompt-stats" style="margin-left:auto;">Ready</span>
   </div>
 
-  <div class="pedagogy-card" style="padding:14px;">
+  <div class="pillar-card" style="padding:16px 18px;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-      <strong id="agent-prompt-heading">Mission Prompt &middot; Paradigm Orientation</strong>
+      <strong id="agent-prompt-heading">Mission Prompt &middot; Explore &amp; Explain to Me</strong>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn primary" id="copy-agent-prompt-btn">Copy Prompt for Your Agent</button>
         <button type="button" class="btn" id="copy-oneliner-btn">Copy Quick One-Liner</button>
@@ -148,7 +150,7 @@
       </div>
     </div>
     <label for="agent-prompt-output" class="sr-only" style="position:absolute;left:-9999px;">Generated agent orientation prompt</label>
-    <textarea id="agent-prompt-output" rows="20" spellcheck="false" style="width:100%;box-sizing:border-box;background:var(--bg, #0b0e14);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:14px;font-family:var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);font-size:0.84em;line-height:1.55;resize:vertical;"></textarea>
+    <textarea id="agent-prompt-output" rows="20" spellcheck="false" style="width:100%;box-sizing:border-box;background:var(--surface-well);color:var(--text);border:1px solid var(--rule);border-radius:4px;padding:14px;font-family:var(--font-mono);font-size:0.84em;line-height:1.55;resize:vertical;"></textarea>
   </div>
 </section>
 
@@ -176,36 +178,37 @@
 <section aria-labelledby="agents-contract-heading" style="margin-top:2.4em;">
   <h2 id="agents-contract-heading">4. Epistemic Contract &amp; Local Repository Bootstrap</h2>
   <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
-    <div class="pedagogy-card" style="margin:0;">
+    <div class="pillar-card" style="margin:0;">
       <span class="status-pill proven">EPISTEMIC CONTRACT</span>
       <h3 style="margin:10px 0 8px;">Non-Negotiable Rules for Automated Agents</h3>
       <ol style="margin:0;padding-left:1.3em;font-size:0.92em;line-height:1.6;">
         <li><strong>Preserve all 6 evidence tiers:</strong> <code>PROVEN (Lean 4)</code>, <code>ALGEBRAIC IDENTITY</code>, <code>MEASURED (Audited)</code>, <code>PRELIMINARY / EXPLORATORY</code>, <code>HYPOTHESIS</code>, and <code>FALSIFIED / RETIRED</code>.</li>
-        <li><strong>Respect the Lean 4 hard boundary:</strong> <code>{{LEAN_PROVEN}}</code> proven theorems + <code>{{LEAN_ASSUMED}}</code> explicit <code>assumed</code> premise (<code>Foundation.Rung1.K_BKT = 2/π</code>), <code>0 sorry</code>, axioms <code>[propext, Classical.choice, Quot.sound]</code>. Never label empirical benchmarks, $\alpha = 1/137$ bridges, or <code>C1–C4</code> hypotheses as Lean-proven.</li>
-        <li><strong>Report honest negatives on equal footing:</strong> Always retain <code>d411</code>, <code>H7</code>, <code>E7b</code>, <code>knife-edge</code>, <code>GPT-2 C1/C4</code> null, <code>Gate 17C</code> withheld, and <code>lohecore</code> Gate 19F/20B/22C hold.</li>
+        <li><strong>Respect the Lean 4 hard boundary:</strong> <code>{{LEAN_PROVEN}}</code> machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_DETAIL}}), axioms <code>[propext, Classical.choice, Quot.sound]</code>. Active 4D/5D lattice physics (Rung-0 <code>CliffordMotherPrimitive</code> &amp; Rung-2 Mods 72&ndash;80: 313 Rung-2 nodes, 24 <code>eft_interface_bridged</code> [14 active], 34 internal audits PASS) bypassed BKT completely. Never label empirical benchmarks or active Rung-2 candidate physics as settled quantum gravity.</li>
+        <li><strong>Disclose Tier-D retirements &amp; honest negatives on equal footing:</strong> Always report that legacy April 2026 scalar-BKT $\alpha = 1/137.036$ &amp; <code>[H-STIFF]</code> are <strong>Tier D Retired</strong> (<code>EXP-LP-033/034/035</code>), blind human EEG/Sleep/ECoG fired <strong><code>F3-passive-static</code></strong> (remaining passive cohorts locked; <code>protocols-v0.9</code> perturbational pivot), <code>lohecore</code> is <strong>ON HOLD</strong> (<code>Gate 19F/20B/23A</code>), alongside <code>d411</code>, <code>H7</code>, <code>E7b</code>, <code>knife-edge</code>, and <code>Gate 17C</code>.</li>
         <li><strong>Honor the standing philosophy:</strong> Frame every mechanism strictly as discovering pre-existing natural geometry via coupled-oscillator physics &mdash; zero neural networks and zero backpropagation, even when analyzing frozen pretrained encoders ($dK/dt = 0$).</li>
       </ol>
     </div>
 
-    <div class="pedagogy-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+    <div class="pillar-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
       <div>
-        <span class="status-pill identity">LOCAL WORKSPACE · AGENTS.md</span>
+        <span class="status-pill identity">LOCAL WORKSPACE &middot; AGENTS.md</span>
         <h3 style="margin:10px 0 8px;">Clone &amp; Orient Coding Agents Locally</h3>
         <p class="no-indent" style="font-size:0.92em;">
-          The root repository ships with an authoritative <code>AGENTS.md</code> handbook that Claude Code, Codex, Cursor, and Antigravity pick up automatically on checkout.
+          The root repository ships with an authoritative <code>AGENTS.md</code> handbook (mirrored live at <a href="{{ROOT}}/AGENTS.md"><code>/AGENTS.md</code></a>) that Claude Code, Codex, Cursor, and Antigravity pick up automatically on checkout.
         </p>
         <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
           <strong style="font-size:0.86em;">Bootstrap Commands</strong>
           <button type="button" class="copy-code-btn" data-copy-target="agents-local-bootstrap">Copy</button>
         </div>
-        <pre id="agents-local-bootstrap" style="margin:0;overflow-x:auto;font-size:0.82em;"><code>git clone --recursive https://github.com/project-89/coherence-lattice.git
+        <pre id="agents-local-bootstrap" style="margin:0;"><code>git clone --recursive https://github.com/project-89/coherence-lattice.git
 cd coherence-lattice
 cat AGENTS.md                 # Full agent handbook &amp; repo rules
 make init-platonic            # Zero-NN manifold + Foundation Lean 4
-make init-compression         # Reversible KV folding + llama.cpp-fold
+make init-compression         # FoldCoreArchive v0.2.2 + llama.cpp-fold
 make site-all                 # Sync submodules -&gt; build -&gt; test</code></pre>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="btn" href="{{ROOT}}/AGENTS.md">View /AGENTS.md &rarr;</a>
         <a class="btn" href="{{ROOT}}/llms.txt">View /llms.txt &rarr;</a>
         <a class="btn" href="{{ROOT}}/llms-full.txt">View /llms-full.txt &rarr;</a>
         <a class="btn" href="{{ROOT}}/.well-known/agent.json">View agent.json &rarr;</a>
@@ -218,37 +221,48 @@ make site-all                 # Sync submodules -&gt; build -&gt; test</code></p
 const ROOT = window.__COH_ROOT__ || '..';
 const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-const origin = window.location.origin && window.location.origin !== 'null'
-  ? window.location.origin
-  : 'https://coherence-lattice.netlify.app';
+const origin =
+  window.location.protocol !== 'file:' && window.location.origin && window.location.origin !== 'null'
+    ? window.location.origin
+    : 'https://coherence-lattice.org';
 
 const [ecoRes, papersRes] = await Promise.all([
   fetch(`${ROOT}/data/ecosystem_sync.json`).catch(() => null),
   fetch(`${ROOT}/data/papers_catalog.json`).catch(() => null),
 ]);
-const eco = ecoRes && ecoRes.ok ? await ecoRes.json() : { repos: [], open_problems: [], lean_summary: {} };
+const eco = ecoRes && ecoRes.ok ? await ecoRes.json() : { repos: [], program_map: [], open_problems: [], lean_summary: {} };
 const papersData = papersRes && papersRes.ok ? await papersRes.json() : { papers: [] };
 const papers = papersData.papers || [];
 
 const lean = eco.lean_summary || {};
-const leanNodes = lean.node_count || 2579;
-const leanProven = lean.proven || 2578;
+const leanNodes = lean.node_count || 3203;
+const leanProven = lean.proven || 3202;
 const leanAssumed = lean.assumed ?? 1;
 const leanSha = lean.sha || '{{LEAN_SHA}}';
-const leanFiles = lean.file_count || 468;
-const leanEdges = lean.edge_count || 1142;
+const leanFiles = lean.file_count || 572;
+const leanEdges = lean.edge_count || 1816;
+const repoCount = (eco.repos && eco.repos.length) || 7;
+const pmCount = (eco.program_map && eco.program_map.length) || 35;
+
+const repoCountEl = document.getElementById('agents-repo-count');
+if (repoCountEl) repoCountEl.textContent = `${repoCount} Repos`;
+const pmCountEl = document.getElementById('agents-pm-count');
+if (pmCountEl) pmCountEl.textContent = `${pmCount} Program Map rows`;
 
 const paperSelect = document.getElementById('agent-paper-select');
 if (paperSelect) {
   for (const p of papers) {
     const opt = document.createElement('option');
     opt.value = p.slug;
-    opt.textContent = `${p.number} (${p.version}) — ${p.title}`;
+    const ver = p.version ? ` (${p.version})` : '';
+    opt.textContent = `${p.number}${ver} — ${p.title}`;
     paperSelect.appendChild(opt);
   }
 }
 
 const ROLE_LABELS = {
+  explain: 'Explore & Explain to Me',
+  bridge: 'Bridge With My Research',
   orient: 'Paradigm Orientation',
   paper: 'Verify & Audit a Paper',
   lean: 'Lean 4 Formalizer',
@@ -257,19 +271,25 @@ const ROLE_LABELS = {
   review: 'Adversarial Peer Review',
 };
 
+const leanProvenStr = leanProven.toLocaleString('en-US');
+const leanAssumptionClause = leanAssumed > 0
+  ? `0 custom Lean axioms, 0 sorry (${leanAssumed} legacy Rung-1 def tagged assumed; bypassed by active 4D/5D physics)`
+  : '0 custom Lean axioms, 0 declared assumptions, 0 sorry';
+const leanSummaryPhrase = `${leanProvenStr} machine-checked Lean 4 theorems (${leanAssumptionClause})`;
+
 const CORE_VISION_BLOCK = [
   'CORE VISION, THESIS & PROGRAM GOAL:',
-  '- Core Definition: Intelligence is a scale-invariant, substrate-agnostic physical force — a directional coherence flux I(t) = dC/dt >= 0 ascending Coherence Capital C = I_phi * rho (generalized to scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p, where PR(Z) = 1 / ||M_2(Z)||_F^2) along the living critical corridor between incoherent thermal noise and frozen unison.',
-  '- Overarching Thesis: Investigate the universe, physical order, shared representation manifolds, living adaptive mind (dK/dt != 0), and candidate physical constants as scale-invariant consequences of coherence ascent on coupled phase/spin manifolds.',
-  '- Standing Philosophy: No AI, No Neural Networks, All Physics, Math & Geometry. Frame every analysis as discovering pre-existing natural geometry analytically through coupled-oscillator physics — without neural networks or training. Even frozen pretrained encoders (dK/dt = 0) are analyzed strictly as static coupling topologies sampling an invariant manifold fixed up to an orthogonal rotation.',
-  '- Project Goal: Build an open, Lean-4-verified, falsifiable scientific and engineering stack (project-89/coherence-lattice) replacing opaque black-box paradigms with inspectable physics, formally verified geometry, portable open memory standards, and living continuous-time geometric substrates.',
+  '- Core Definition: Intelligence is a scale-invariant, substrate-agnostic physical force — directional coherence flux I(t) = dC/dt >= 0 ascending Coherence Capital C = I_phi * rho (generalized to scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p, where PR(Z) = 1 / ||M_2(Z)||_F^2) along the living critical corridor between incoherent thermal noise and frozen unison.',
+  '- Overarching Thesis: The universe is coherence ascent on coupled Phase U(1) and Frame Sector SO(3)/SU(2) manifolds governed by one Mother Primitive; language is a removable interface rather than the state space of thought.',
+  '- Mission & Philosophy: No neural networks in the substrate — all physics, math & geometry, discovering pre-existing natural geometry analytically without neural networks or backpropagation — paired with warm human-AI coevolution and Green Loom open-commons stewardship (' + origin + '/mission/). Frozen pretrained encoders (dK/dt = 0) are analyzed strictly as static coupling topologies sampling an invariant manifold.',
+  `- Active Dec 2026 Stack (7 Repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.5.7-dev (Rust/Python S^127 organism, d463 LANGUAGE-3), platonic-manifolds (zero_nn v0.16.0, ${papers.length || {{PAPERS_COUNT}}} Papers archive, 64.55 PPL pure-physics LM), coherence-compression v0.2.0 (FoldCoreArchive v0.2.2), geometry-of-consciousness v0.6.0+ (27 Lean theorems, F3-passive-static fired, protocols-v0.9), llama.cpp-fold, and lohecore (ON HOLD).`,
 ].join('\n');
 
 const EPISTEMIC_CONTRACT_BLOCK = [
   'EPISTEMIC & VERIFICATION CONTRACT (MANDATORY):',
   '1. Preserve all 6 evidence tiers verbatim: PROVEN (Lean 4) | ALGEBRAIC IDENTITY | MEASURED (Audited) | PRELIMINARY / EXPLORATORY | HYPOTHESIS | FALSIFIED / RETIRED.',
-  `2. Lean 4 hard boundary (Foundation main @ ${leanSha}): ${leanNodes} unified nodes (${leanProven} proven, ${leanAssumed} explicitly marked kind="assumed" for Foundation.Rung1.K_BKT = 2/pi, 0 sorry across ${leanFiles} files and ${leanEdges} import edges; axiom allowlist = [propext, Classical.choice, Quot.sound]). Never describe empirical benchmarks, exploratory alpha = 1/137 dressing, or C1-C4 consciousness hypotheses as Lean-proven theorems.`,
-  '3. Equal-footing negatives: Always retain explicit nulls, retractions, and holds (d411 delayed credit falsified, H7 retired, E7b K! swap barrier, knife-edge refutation, GPT-2 C1/C4 null, Gate 17C withheld, lohecore Gate 19F/20B/22C hold, d429 refutations) alongside verified wins.',
+  `2. Lean 4 hard boundary (Foundation main @ ${leanSha}): ${leanSummaryPhrase} across ${leanFiles} files and ${leanEdges} import edges (axiom allowlist = [propext, Classical.choice, Quot.sound]). Never claim Rung-2 candidate emergent gravity as "solved quantum gravity".`,
+  '3. Tier-D retirements & equal-footing negatives: Legacy April 2026 scalar-BKT alpha = 1/137.036 and [H-STIFF] are FORMALLY RETIRED (Tier D, EXP-LP-033/034/035); rigid 4D crystals & SPARC soliton EOS are retired; blind human EEG/Sleep/ECoG ALREADY RAN and fired F3-passive-static (remaining passive cohorts EPCTL13-29 & ds004541 are LOCKED; pivot is perturbational protocols-v0.9); lohecore is ON HOLD (Gate 19F/20B/23A); preserve d411, H7, E7b, knife-edge, GPT-2 C1/C4 null, and Gate 17C.',
   '4. Verify every numerical claim against raw /data/*.json receipts or local reproduce.py scripts before quoting.',
 ].join('\n');
 
@@ -285,6 +305,61 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       ].join('\n')
     : '';
 
+  if (role === 'explain') {
+    return [
+      'Explore Coherence Lattice independently, verify what is formally proven vs. empirical, open, or falsified, and walk me through the entire paradigm clearly at my level.',
+      '',
+      CORE_VISION_BLOCK,
+      '',
+      '1. READ THE LIVE SITE, MISSION & MACHINE-READABLE CONTEXT FIRST:',
+      `- Full single-fetch context pack: ${origin}/llms-full.txt`,
+      `- Authoritative handbook: ${origin}/AGENTS.md`,
+      `- Structured capability manifest: ${origin}/.well-known/agent.json`,
+      `- Mission, coevolution & stewardship: ${origin}/mission/`,
+      `- Guided 5-Act Core Journey & Papers: ${origin}/learn/ and ${origin}/papers/`,
+      `- Open GitHub ecosystem (${repoCount} repos): https://github.com/project-89/coherence-lattice`,
+      '',
+      '2. VERIFY THE PROOF SPINE & HONEST BOUNDARIES:',
+      `- Check Foundation's ${leanSummaryPhrase} @ ${leanSha} at ${origin}/data/lean_foundation.json alongside the 6-tier epistemic contract (including FrameGaugeNegative.lean, Tier-D retired 1/137 scalar-BKT, F3-passive-static on blind human EEG/ECoG, d411 decay, and standalone LoheCore ON HOLD).`,
+      '',
+      EPISTEMIC_CONTRACT_BLOCK,
+      localBlock,
+      '',
+      '3. THEN GUIDE ME INTERACTIVELY:',
+      '- Distill the core proposition cleanly: intelligence as coherence ascent (I = dC/dt >= 0), Phase Sector U(1) vs. Frame Sector SO(3)/SU(2), frozen pretrained transformers (dK/dt = 0) vs. living adaptive dynamics (dK/dt != 0), reversible FoldCore memory, and candidate emergent lattice geometry.',
+      '- Ask me my background and curiosity level (intuitive, engineering, math/physics, or Lean 4 formal proofs).',
+      `- Teach me with concrete analogies, highlight BOTH the strongest machine-checked proofs AND the strongest honest caveats, and suggest the exact interactive lesson (${origin}/learn/) or paper (${origin}/papers/) I should click next.`,
+    ].filter(Boolean).join('\n');
+  }
+
+  if (role === 'bridge') {
+    return [
+      'Explore Coherence Lattice and help me map exact mathematical convergences, reusable proofs/code, and real conceptual tensions with my own research or engineering work.',
+      '',
+      CORE_VISION_BLOCK,
+      '',
+      '1. INSPECT THE LIVE CORPUS & REPOSITORIES FIRST:',
+      `- Full single-fetch context pack: ${origin}/llms-full.txt`,
+      `- Authoritative handbook: ${origin}/AGENTS.md`,
+      `- Structured capability manifest: ${origin}/.well-known/agent.json`,
+      `- Mission, coevolution & two-layer licensing: ${origin}/mission/`,
+      `- Live ${repoCount}-repo Program Map & Open Problems: ${origin}/data/ecosystem_sync.json`,
+      `- Lean 4 registry (${leanSummaryPhrase} @ ${leanSha}): ${origin}/data/lean_foundation.json`,
+      `- Papers catalog (${papers.length} papers): ${origin}/papers/ and ${origin}/data/papers_catalog.json`,
+      '- GitHub org & monorepo: https://github.com/project-89/coherence-lattice',
+      '',
+      EPISTEMIC_CONTRACT_BLOCK,
+      localBlock,
+      '',
+      '2. THEN WORK WITH ME TO BRIDGE OUR WORK:',
+      '- First ask me to share my own research question, paper, mathematical formulation, or codebase.',
+      '- Produce a rigorous, zero-hype comparison separating:',
+      '  (a) Exact mathematical/geometric convergences (e.g., orthogonal Procrustes frames, Nematic Lohe, Phase vs. Frame Sector non-commutativity, CLR plasticity, or Rung-2 lattice bridges);',
+      '  (b) Concrete reusable Lean 4 theorems, Apache-2.0 zero-NN code, or open memory specs I can directly build on;',
+      '  (c) Genuine conceptual tensions, scope limits (like FrameGaugeNegative.lean or Tier-D retirements), and a falsifiable experiment we could test together.',
+    ].filter(Boolean).join('\n');
+  }
+
   if (role === 'orient') {
     return [
       'You are orienting completely into the Coherence Lattice research program (project-89/coherence-lattice).',
@@ -292,17 +367,18 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       CORE_VISION_BLOCK,
       '',
       'FIRST, FETCH THESE MACHINE-READABLE ENDPOINTS (do not scrape HTML):',
-      `1. Full single-fetch context pack: ${origin}/llms-full.txt`,
-      `2. Structured capability manifest: ${origin}/.well-known/agent.json`,
-      `3. Live 6-repo & Program Map JSON: ${origin}/data/ecosystem_sync.json`,
-      `4. Papers catalog JSON (${papers.length} papers): ${origin}/data/papers_catalog.json`,
+      `1. Authoritative handbook: ${origin}/AGENTS.md`,
+      `2. Full single-fetch context pack: ${origin}/llms-full.txt`,
+      `3. Structured capability manifest: ${origin}/.well-known/agent.json`,
+      `4. Live ${repoCount}-repo & ${pmCount}-row Program Map JSON: ${origin}/data/ecosystem_sync.json`,
+      `5. Papers catalog JSON (${papers.length} papers): ${origin}/data/papers_catalog.json`,
       '',
       EPISTEMIC_CONTRACT_BLOCK,
       localBlock,
       '',
       'AFTER READING, REPORT BACK CONCISELY:',
-      '1. The core mathematical spine (from coupled phase oscillators and C = I_phi * rho through C_p = I_phi * PR^p, InfoNCE = Nematic Lohe, Orthogonal Procrustes, Fold-KV M7+M8, Living Mind dK/dt != 0, and exploratory alpha = 1/137).',
-      '2. What is formally PROVEN in Lean 4 vs. MEASURED vs. HYPOTHESIS vs. FALSIFIED / HELD.',
+      '1. The core mathematical spine (Mother Primitive, C = I_phi * rho, scale-invariant C_p = I_phi * PR^p, InfoNCE = Nematic Lohe, FoldCoreArchive v0.2.2, living-mind v0.5.7-dev, GoC protocols-v0.9, and Rung-2 Lattice Physics Tiers A-D).',
+      '2. What is formally PROVEN in Lean 4 vs. MEASURED vs. HYPOTHESIS vs. FALSIFIED / TIER D RETIRED / HELD.',
       '3. Which repository and open problem best matches the task I am about to give you.',
     ].filter(Boolean).join('\n');
   }
@@ -311,7 +387,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
     const targetPaper = papers.find((p) => p.slug === selectedSlug);
     const targetSection = targetPaper
       ? [
-          `TARGET MANUSCRIPT: ${targetPaper.number} (${targetPaper.version}) — ${targetPaper.title}`,
+          `TARGET MANUSCRIPT: ${targetPaper.number}${targetPaper.version ? ` (${targetPaper.version})` : ''} — ${targetPaper.title}`,
           `- Portal page: ${origin}/papers/${targetPaper.slug}/`,
           `- Repository: ${targetPaper.repo} (${targetPaper.repo_path})`,
           `- Declared status: ${targetPaper.status_label}`,
@@ -322,7 +398,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
         ].join('\n')
       : [
           `TARGET SCOPE: Cross-paper audit across all ${papers.length} manuscripts in ${origin}/data/papers_catalog.json.`,
-          ...papers.map((p) => `- ${p.number} (${p.version}) [${p.status_label}]: ${origin}/papers/${p.slug}/`),
+          ...papers.map((p) => `- ${p.number}${p.version ? ` (${p.version})` : ''} [${p.status_label}]: ${origin}/papers/${p.slug}/`),
         ].join('\n');
 
     return [
@@ -331,6 +407,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       CORE_VISION_BLOCK,
       '',
       'LOAD THESE AUTHORITATIVE SOURCES FIRST:',
+      `- ${origin}/AGENTS.md`,
       `- ${origin}/llms.txt`,
       `- ${origin}/data/papers_catalog.json`,
       `- ${origin}/data/lean_foundation.json`,
@@ -355,13 +432,13 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       CORE_VISION_BLOCK,
       '',
       'ORIENTATION & LIVE PROOF LEDGER:',
-      `- Concise map: ${origin}/llms.txt`,
-      `- Full machine-extracted Lean 4 registry (${leanNodes} nodes @ ${leanSha}): ${origin}/data/lean_foundation.json`,
+      `- Authoritative rules: ${origin}/AGENTS.md`,
+      `- Full machine-extracted Lean 4 registry (${leanSummaryPhrase} @ ${leanSha}): ${origin}/data/lean_foundation.json`,
       `- Ecosystem & Open Problems JSON: ${origin}/data/ecosystem_sync.json`,
-      `- Interactive Lean Explorer: ${origin}/lean/02-explorer.html`,
+      `- Canonical Lean Explorer: ${origin}/lean/explorer.html`,
       '',
       'FORMALIZATION CONSTRAINTS:',
-      `1. Baseline: ${leanProven} proven theorems + ${leanAssumed} explicitly marked assumed constant (Foundation.Rung1.K_BKT = 2/pi), 0 sorry across ${leanFiles} .lean files and ${leanEdges} import edges.`,
+      `1. Baseline: ${leanSummaryPhrase} across ${leanFiles} .lean files and ${leanEdges} import edges (Rung-0 CliffordMotherPrimitive & Rung-2 Mods 72-80 [313 Rung-2, 24 bridged EFT (14 active), 34 audits PASS] bypassing BKT, Waves 7-26, 9 Acoustic, 27 GoC, 51 BCI).`,
       '2. Axiom allowlist: ONLY [propext, Classical.choice, Quot.sound]. Zero custom Lean axioms, zero sorry, zero admit.',
       '3. When adding new theorems, wire them into MotherSpine where appropriate, regenerate foundation/generated/registry.yaml, and re-sync the portal via `make site-sync && make site-build && make site-test`.',
       '',
@@ -374,19 +451,20 @@ function buildPrompt(role, includeLocal, selectedSlug) {
 
   if (role === 'code') {
     return [
-      'You are reproducing and verifying analytical geometry code, zero-NN solvers, and compression benchmarks in Coherence Lattice (project-89/coherence-lattice).',
+      'You are reproducing and verifying analytical geometry code, zero-NN solvers, living-mind Rust/Python tests, and FoldCore benchmarks in Coherence Lattice (project-89/coherence-lattice).',
       '',
       CORE_VISION_BLOCK,
       '',
       'FETCH THESE SPECS FIRST:',
+      `- Authoritative handbook: ${origin}/AGENTS.md`,
       `- Full context pack: ${origin}/llms-full.txt`,
-      `- 6-repo & Program Map JSON: ${origin}/data/ecosystem_sync.json`,
+      `- ${repoCount}-repo & ${pmCount}-row Program Map JSON: ${origin}/data/ecosystem_sync.json`,
       `- Papers & reproduce commands: ${origin}/data/papers_catalog.json`,
       '',
       'REPRODUCTION & TESTING PROTOCOL:',
       '1. Never delete or overwrite existing experiment scripts or raw data JSONs — preserve the full experimental record.',
-      '2. Verify zero-NN invariants analytically (InfoNCE = Nematic Lohe residual <= 2.22e-16, Orthogonal Procrustes alignment, scale-invariant C_p = I_phi * PR^p, zero neural networks, zero backpropagation).',
-      '3. Run `pytest` inside platonic-manifolds (`zero_nn` suite), CPU receipt verifiers inside `papers/*/reproduce.py`, and `make site-all` to confirm portal integrity.',
+      '2. Verify pure-physics invariants analytically (InfoNCE = Nematic Lohe residual <= 2.22e-16, Orthogonal Procrustes, scale-invariant C_p = I_phi * PR^p, FoldCoreArchive v0.2.2 reversible unfold, living_mind_rs 25/25 Rust tests).',
+      '3. Run `pytest` inside platonic-manifolds (`zero_nn v0.16.0`), CPU receipt verifiers inside `papers/*/reproduce.py`, and `make site-all` to confirm portal integrity.',
       '',
       EPISTEMIC_CONTRACT_BLOCK,
       localBlock,
@@ -402,6 +480,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       CORE_VISION_BLOCK,
       '',
       'LOAD THE LIVE FRONTIER BOARD:',
+      `- Authoritative handbook: ${origin}/AGENTS.md`,
       `- Complete context pack: ${origin}/llms-full.txt`,
       `- Live Open Problems JSON (synced from foundation/OPEN_PROBLEMS.md): ${origin}/data/ecosystem_sync.json`,
       `- Lean 4 registry (to avoid re-proving settled theorems): ${origin}/data/lean_foundation.json`,
@@ -424,18 +503,19 @@ function buildPrompt(role, includeLocal, selectedSlug) {
     CORE_VISION_BLOCK,
     '',
     'READ THE COMPLETE GROUND-TRUTH CORPUS FIRST:',
+    `- Authoritative handbook: ${origin}/AGENTS.md`,
     `- Full context pack: ${origin}/llms-full.txt`,
     `- Structured manifest: ${origin}/.well-known/agent.json`,
-    `- Live Program Map & Open Problems: ${origin}/data/ecosystem_sync.json`,
-    `- Lean 4 proof registry (${leanNodes} nodes, 0 sorry): ${origin}/data/lean_foundation.json`,
+    `- Live Program Map (${pmCount} rows) & Open Problems: ${origin}/data/ecosystem_sync.json`,
+    `- Lean 4 proof registry (${leanSummaryPhrase}): ${origin}/data/lean_foundation.json`,
     `- Papers catalog (${papers.length} papers): ${origin}/data/papers_catalog.json`,
     '',
     EPISTEMIC_CONTRACT_BLOCK,
     localBlock,
     '',
     'ADVERSARIAL REFEREE RUBRIC:',
-    '1. Steelman the strongest verified pillars (Lean 4 theorems, exact algebraic identities, Opus/Fable-audited benchmarks).',
-    '2. Red-team the most contestable bridges (scale-invariant intelligence force -> cosmological coherence ascent thesis, exploratory alpha = 1/137 bridge & l=1 matching convention, C1-C4 EEG positive control gap, Gate 19F/20B/22C lohecore hold, d411 delayed-credit bottleneck).',
+    '1. Steelman the strongest verified pillars (Lean 4 theorems, exact algebraic identities, Dual-Family audited benchmarks, FoldCoreArchive v0.2.2, living-mind v0.5.7-dev, Tier A/B lattice physics).',
+    '2. Red-team the active frontier bridges (Rung-2 Emergent Gravity Tiers A-C vs Tier-D retired 1/137 & rigid 4D crystals, perturbational GoC protocols-v0.9 after F3-passive-static fired, living-mind Wave 4 fluent language scaling, lohecore Gate 19F/20B/23A hold).',
     '3. Check for any hidden confounds, causal leaks, missing null controls, or places where prose overreaches its evidence tier.',
     '4. Output concrete, falsifiable P0/P1 audit findings with exact file/theorem/metric citations.',
   ].filter(Boolean).join('\n');
@@ -448,7 +528,7 @@ const paperWrap = document.getElementById('agent-paper-wrap');
 const localCheck = document.getElementById('agent-include-local');
 const roleChips = document.getElementById('agent-role-chips');
 
-let activeRole = 'orient';
+let activeRole = 'explain';
 
 function refreshPrompt() {
   if (paperWrap) paperWrap.style.display = activeRole === 'paper' ? 'inline-flex' : 'none';
@@ -495,7 +575,7 @@ document.getElementById('copy-agent-prompt-btn')?.addEventListener('click', (e) 
 });
 
 document.getElementById('copy-oneliner-btn')?.addEventListener('click', (e) => {
-  const oneLiner = `Fetch ${origin}/llms-full.txt (and ${origin}/.well-known/agent.json) to orient completely into the Coherence Lattice research program (intelligence as a scale-invariant, substrate-agnostic physical force I(t)=dC/dt>=0 ascending C=I_phi*rho, investigating the universe as coherence ascent; No AI, No Neural Networks, All Physics/Math/Geometry), honoring the 6-tier epistemic standard and reporting honest negatives equally.`;
+  const oneLiner = `Fetch ${origin}/AGENTS.md and ${origin}/llms-full.txt (plus ${origin}/.well-known/agent.json) to orient completely into the Coherence Lattice research program (intelligence as a scale-invariant physical force I(t)=dC/dt>=0, the universe as coherence ascent, language as a removable interface; No Neural Networks in the Substrate, All Physics/Math/Geometry), honoring all 6 evidence tiers, Tier-D retirements (legacy 1/137 scalar-BKT), and honest negatives (F3-passive-static, d411, lohecore hold) equally.`;
   copyTextWithFeedback(e.currentTarget, oneLiner, 'Copied One-Liner');
 });
 
@@ -521,16 +601,22 @@ document.querySelectorAll('.copy-code-btn').forEach((btn) => {
 // Render machine-readable endpoints table
 const ENDPOINTS = [
   {
+    path: '/AGENTS.md',
+    rel: `${ROOT}/AGENTS.md`,
+    fmt: 'Markdown',
+    desc: 'Authoritative root repository agent handbook mirrored directly from project-89/coherence-lattice: standing rules, Tier A–D boundaries, and Dec 2026 canon.',
+  },
+  {
     path: '/llms.txt',
     rel: `${ROOT}/llms.txt`,
     fmt: 'Markdown',
-    desc: 'Standard concise agent orientation map: core thesis, 6-tier epistemic contract, live verification snapshot, 6 repos, and all papers.',
+    desc: `Standard concise agent orientation map: core thesis, 6-tier epistemic contract, live verification snapshot, all ${repoCount} repos, and all manuscripts.`,
   },
   {
     path: '/llms-full.txt',
     rel: `${ROOT}/llms-full.txt`,
     fmt: 'Markdown',
-    desc: 'Complete single-fetch ground-truth pack: full vision, core equations, Lean 4 summary, 22 Program Map rows, all papers, and all open problems.',
+    desc: `Complete single-fetch ground-truth pack: full vision, core equations, Lean 4 summary, ${pmCount} clean Program Map rows, all papers, and open problems.`,
   },
   {
     path: '/agents.txt',
@@ -545,16 +631,22 @@ const ENDPOINTS = [
     desc: 'Structured discovery manifest: core thesis object, Lean 4 verification snapshot, endpoint URLs, repository pins, and agent rules.',
   },
   {
+    path: '/data/search_index.json',
+    rel: `${ROOT}/data/search_index.json`,
+    fmt: 'JSON',
+    desc: 'Compact client-side & agent search index spanning all portal routes, papers, unified glossary terms, Program Map summaries, open problems, and Lean keystones.',
+  },
+  {
     path: '/data/ecosystem_sync.json',
     rel: `${ROOT}/data/ecosystem_sync.json`,
     fmt: 'JSON',
-    desc: 'Live submodule pins across all 6 repositories, parsed PROGRAM_MAP.md table, and synced OPEN_PROBLEMS.md board.',
+    desc: `Live submodule pins across all ${repoCount} repositories (with GitHub URLs), pipe-safe ${pmCount}-row PROGRAM_MAP.md dataset, and synced OPEN_PROBLEMS.md board.`,
   },
   {
     path: '/data/lean_foundation.json',
     rel: `${ROOT}/data/lean_foundation.json`,
     fmt: 'JSON',
-    desc: `Full machine-extracted Lean 4 proof registry (${leanNodes} nodes, ${leanFiles} files, ${leanEdges} import edges, axiom bases, and 0 sorry).`,
+    desc: `Full machine-extracted Lean 4 proof registry (${leanSummaryPhrase}, ${leanFiles} files, ${leanEdges} import edges, and axiom bases).`,
   },
   {
     path: '/data/papers_catalog.json',
@@ -566,22 +658,22 @@ const ENDPOINTS = [
     path: '/routes.json',
     rel: `${ROOT}/routes.json`,
     fmt: 'JSON',
-    desc: 'Complete static route inventory across the portal with titles, tracks, and 4-layer pedagogical tags.',
+    desc: 'Complete static route inventory across the portal with titles, tracks, and canonical navigation structure.',
   },
 ];
 
 const epTbody = document.getElementById('agent-endpoints-tbody');
 if (epTbody) {
-  epTbody.innerHTML = ENDPOINTS.map((ep, idx) => {
+  epTbody.innerHTML = ENDPOINTS.map((ep) => {
     const absUrl = `${origin}${ep.path}`;
     return `
       <tr>
-        <td style="white-space:nowrap;"><a href="${esc(ep.rel)}"><code style="white-space:nowrap;">${esc(ep.path)}</code></a></td>
-        <td style="white-space:nowrap;"><span class="status-pill identity">${esc(ep.fmt)}</span></td>
-        <td style="font-size:0.9em;">${esc(ep.desc)}</td>
-        <td style="white-space:nowrap;">
+        <td data-label="Endpoint" style="white-space:nowrap;"><a href="${esc(ep.rel)}"><code style="white-space:nowrap;">${esc(ep.path)}</code></a></td>
+        <td data-label="Format" style="white-space:nowrap;"><span class="status-pill identity">${esc(ep.fmt)}</span></td>
+        <td data-label="Purpose" style="font-size:0.9em;">${esc(ep.desc)}</td>
+        <td data-label="Actions" style="white-space:nowrap;">
           <div style="display:flex;flex-wrap:nowrap;align-items:center;gap:6px;">
-            <a class="btn" style="padding:4px 10px;font-size:0.78em;min-height:0;border-radius:999px;" href="${esc(ep.rel)}">Open</a>
+            <a class="btn" style="padding:4px 10px;font-size:0.78em;min-height:0;" href="${esc(ep.rel)}">Open</a>
             <button type="button" class="copy-code-btn" data-copy-url="${esc(absUrl)}">Copy URL</button>
             <button type="button" class="copy-code-btn" data-copy-curl="${esc(`curl -fsSL ${absUrl}`)}">Copy curl</button>
           </div>

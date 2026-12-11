@@ -109,7 +109,7 @@ function initWaveVsVortex() {
       for (let x = 0; x < 10; x++) {
         const px = 34 + x * 23, py = 52 + y * 23;
         const th = 0.5 * Math.sin(x * 0.65 - phase);
-        ctx.strokeStyle = P.blue;
+        ctx.strokeStyle = P.seriesB;
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(th) * 9, py - Math.sin(th) * 9); ctx.stroke();
       }
@@ -121,7 +121,7 @@ function initWaveVsVortex() {
       for (let x = 0; x < 10; x++) {
         const px = 318 + x * 23, py = 52 + y * 23;
         const th = Math.atan2(y - 3, x - 4.5) + phase * 0.4;
-        ctx.strokeStyle = Math.hypot(x - 4.5, y - 3) < 1.2 ? P.vortex : P.accent;
+        ctx.strokeStyle = Math.hypot(x - 4.5, y - 3) < 1.2 ? P.vortex : P.seriesA;
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(th) * 9, py - Math.sin(th) * 9); ctx.stroke();
       }
@@ -152,7 +152,7 @@ function initChirality() {
     ctx.strokeStyle = P.axis;
     ctx.beginPath(); ctx.moveTo(60, cy); ctx.lineTo(480, cy); ctx.stroke();
 
-    ctx.strokeStyle = handed > 0 ? P.accent : P.blue;
+    ctx.strokeStyle = handed > 0 ? P.seriesA : P.seriesB;
     ctx.lineWidth = 3;
     ctx.beginPath();
     for (let i = 0; i <= 180; i++) {

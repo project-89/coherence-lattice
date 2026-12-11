@@ -2,13 +2,13 @@
  * Interactive Foundation Lean 4 Three-View Explorer
  * Hydrates directly from ${window.__COH_ROOT__ || '.'}/data/lean_foundation.json
  *   - Story-First Proof Spine ("From 3 Standard Axioms to a Living Mind")
- *   - View A (dag): Macro Escalation & Module DAG (hiding 0-node/infra Meta plumbing by default)
- *   - View B (keystone): 58-Node Keystone Paradigm Spine Subgraph
- *   - View C (registry): Searchable & filterable 2,092-node (+57 frontier) Registry
+ *   - View A (dag): Architectural Blueprint Module Constellation (hiding 0-node/infra Meta plumbing by default)
+ *   - View B (keystone): Dynamic Keystone Paradigm Spine Subgraph
+ *   - View C (registry): Searchable & filterable Unified Registry (all verified nodes across all .lean files)
  * Supports deep-linking via ?node=<decl> or #node=<decl>.
  */
 
-import { palette, renderMath, wireEquation, getTheme } from '../common.js';
+import { palette, renderMath, wireEquation, getTheme, refreshPaletteCache } from '../common.js';
 import {
   STORY_STAGES,
   getTheoremEnrichment,
@@ -23,96 +23,92 @@ const resolveUrl = (href) => {
   return href.startsWith('/') ? `${root}${href}` : href;
 };
 
-function leanObsPalette() {
-  const dark = getTheme() !== 'light';
-  return dark
-    ? {
-        dark: true,
-        bg: '#05060b',
-        bgInner: '#0d1328',
-        pillBg: 'rgba(12, 18, 36, 0.90)',
-        pillSelBg: 'rgba(24, 34, 62, 0.96)',
-        gold: '#f0c060',
-        goldBright: '#ffcf70',
-        cyan: '#38d9ff',
-        violet: '#7c6cff',
-        emerald: '#4de09d',
-        amber: '#ffb84d',
-        text: '#f3f5f9',
-        textSoft: '#9aa4b8',
-        textFaint: '#72809b',
-        grid: 'rgba(128, 152, 206, 0.16)',
-        edgeBase: 'rgba(128, 152, 206, 0.24)',
-      }
-    : {
-        dark: false,
-        bg: '#fbf8f0',
-        bgInner: '#ffffff',
-        pillBg: '#ffffff',
-        pillSelBg: '#fff5dc',
-        gold: '#b87412',
-        goldBright: '#c97a0e',
-        cyan: '#1565a8',
-        violet: '#6246d6',
-        emerald: '#1b7a4b',
-        amber: '#b8561c',
-        text: '#1e2430',
-        textSoft: '#4b5568',
-        textFaint: '#6b7280',
-        grid: 'rgba(60, 72, 96, 0.16)',
-        edgeBase: 'rgba(60, 72, 96, 0.22)',
-      };
+function breakLeanIdent(str) {
+  return escapeHtml(str).replaceAll('.', '.<wbr>');
 }
 
-function appendObservatorySvgDefs(svg, width, height, prefix, obs) {
+function leanObsPalette() {
+  refreshPaletteCache();
+  const dark = getTheme() !== 'light';
+  const P = palette;
+  return {
+    dark,
+    bg: P.bg,
+    surface: P.surface || P.bgSoft,
+    pillBg: P.surface || P.bgSoft,
+    pillSelBg: P.surfaceWell || P.bgSoft,
+    rule: P.rule,
+    ruleStrong: P.ruleStrong || P.axis,
+    gold: P.brass || P.gold,
+    goldBright: P.seriesA || P.brass || P.gold,
+    cyan: P.seriesB || P.accent,
+    violet: P.purple,
+    emerald: P.green,
+    amber: P.seriesA || P.orange,
+    text: P.text,
+    textSoft: P.textSoft,
+    textFaint: P.textFaint,
+    grid: dark ? 'rgba(133, 145, 160, 0.14)' : 'rgba(23, 27, 32, 0.08)',
+    edgeBase: dark ? 'rgba(133, 145, 160, 0.30)' : 'rgba(23, 27, 32, 0.24)',
+  };
+}
+
+function appendBlueprintSvgDefs(svg, width, height, prefix, obs) {
   const defs = svgEl('defs');
 
-  const sky = svgEl('radialGradient', { id: `${prefix}-sky`, cx: '50%', cy: '42%', r: '72%' });
-  sky.appendChild(svgEl('stop', { offset: '0%', 'stop-color': obs.bgInner }));
-  sky.appendChild(svgEl('stop', { offset: '100%', 'stop-color': obs.bg }));
-  defs.appendChild(sky);
+  // Subtle architectural monograph drafting grid (zero fake sci-fi stars, zero neon blur filters!)
+  const pat = svgEl('pattern', {
+    id: `${prefix}-grid`,
+    width: 32,
+    height: 32,
+    patternUnits: 'userSpaceOnUse',
+  });
+  pat.appendChild(
+    svgEl('path', {
+      d: 'M 32 0 L 0 0 0 32',
+      fill: 'none',
+      stroke: obs.grid,
+      'stroke-width': 0.75,
+    })
+  );
+  defs.appendChild(pat);
 
-  const spineGrad = svgEl('linearGradient', { id: `${prefix}-spine-grad`, x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
-  spineGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': obs.goldBright }));
+  const spineGrad = svgEl('linearGradient', {
+    id: `${prefix}-spine-grad`,
+    x1: '0%',
+    y1: '0%',
+    x2: '100%',
+    y2: '100%',
+  });
+  spineGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': obs.gold }));
   spineGrad.appendChild(svgEl('stop', { offset: '55%', 'stop-color': obs.cyan }));
-  spineGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': obs.gold }));
+  spineGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': obs.emerald }));
   defs.appendChild(spineGrad);
 
-  for (const [id, std] of [
-    [`${prefix}-glow-gold`, 3.2],
-    [`${prefix}-glow-cyan`, 2.6],
-  ]) {
-    const f = svgEl('filter', { id, x: '-35%', y: '-35%', width: '170%', height: '170%' });
-    f.appendChild(svgEl('feGaussianBlur', { stdDeviation: std, result: 'blur' }));
-    const merge = svgEl('feMerge');
-    merge.appendChild(svgEl('feMergeNode', { in: 'blur' }));
-    merge.appendChild(svgEl('feMergeNode', { in: 'SourceGraphic' }));
-    f.appendChild(merge);
-    defs.appendChild(f);
-  }
   svg.appendChild(defs);
 
-  svg.appendChild(svgEl('rect', { x: 0, y: 0, width, height, fill: `url(#${prefix}-sky)`, rx: 10 }));
-
-  if (obs.dark) {
-    const starLayer = svgEl('g', { 'pointer-events': 'none' });
-    let seed = (Math.round(width) * 73856093) ^ (Math.round(height) * 19349663) ^ 4207;
-    const rand = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    const count = Math.min(70, Math.max(32, Math.round((width * height) / 11000)));
-    for (let i = 0; i < count; i++) {
-      const sx = 16 + rand() * (width - 32);
-      const sy = 16 + rand() * (height - 32);
-      const r = 0.5 + rand() * 1.1;
-      const al = 0.14 + rand() * 0.34;
-      const tint = rand();
-      const fill = tint > 0.82 ? obs.gold : tint > 0.62 ? obs.cyan : '#f3f5f9';
-      starLayer.appendChild(svgEl('circle', { cx: sx.toFixed(1), cy: sy.toFixed(1), r: r.toFixed(2), fill, opacity: al.toFixed(2) }));
-    }
-    svg.appendChild(starLayer);
-  }
+  // Clean theme-native architectural blueprint plate
+  svg.appendChild(
+    svgEl('rect', {
+      x: 0,
+      y: 0,
+      width,
+      height,
+      fill: obs.bg,
+      rx: 4,
+    })
+  );
+  svg.appendChild(
+    svgEl('rect', {
+      x: 0,
+      y: 0,
+      width,
+      height,
+      fill: `url(#${prefix}-grid)`,
+      rx: 4,
+      'pointer-events': 'none',
+    })
+  );
 }
 
 function smartShortName(name, maxLen = 32) {
@@ -161,17 +157,17 @@ function injectScopedStyles() {
       gap: 14px 20px;
       padding: 16px 20px;
       margin: 1.2em 0 1.6em;
-      background: var(--bg-soft);
-      border: 1px solid var(--panel-border);
-      border-left: 4px solid var(--status-proven);
-      border-radius: 8px;
+      background: var(--surface, var(--bg-soft));
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--status-proven);
+      border-radius: 4px;
     }
     .axiom-banner-main {
       flex: 1 1 360px;
       min-width: 0;
     }
     .axiom-banner-title {
-      font-size: 1.04em;
+      font-size: 1.02em;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 4px;
@@ -184,36 +180,37 @@ function injectScopedStyles() {
     .axiom-banner-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px 12px;
       align-items: center;
     }
     .story-spine {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-      gap: 10px;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
       margin: 1.1em 0 1.6em;
+      overflow: hidden;
     }
     .story-stage-card {
       text-align: left;
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding: 12px 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      padding: 13px 15px;
+      background: var(--surface, var(--bg-soft));
+      border: none;
+      border-radius: 0;
       cursor: pointer;
-      transition: border-color 0.14s, transform 0.12s, background 0.14s;
+      transition: background 0.14s ease, box-shadow 0.14s ease;
       color: var(--text);
     }
     .story-stage-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-      background: var(--bg);
+      background: var(--surface-well, var(--bg));
     }
     .story-stage-card.active {
-      border-color: var(--accent);
-      box-shadow: inset 3px 0 0 var(--accent);
+      box-shadow: inset 3px 0 0 var(--brass, var(--accent));
       background: var(--bg);
     }
     .story-stage-head {
@@ -228,7 +225,7 @@ function injectScopedStyles() {
       font-size: 0.7em;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--brass, var(--accent));
     }
     .story-stage-stat {
       font-family: var(--font-mono);
@@ -238,12 +235,12 @@ function injectScopedStyles() {
     .story-stage-title {
       font-weight: 600;
       font-size: 0.94em;
-      line-height: 1.25;
+      line-height: 1.28;
     }
     .story-stage-desc {
       font-size: 0.8em;
       color: var(--text-soft);
-      line-height: 1.4;
+      line-height: 1.42;
     }
     .lean-dag-toolbar {
       display: flex;
@@ -252,17 +249,17 @@ function injectScopedStyles() {
       justify-content: space-between;
       gap: 10px 16px;
       padding: 12px 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
+      background: var(--surface, var(--bg-soft));
+      border: 1px solid var(--rule);
+      border-radius: 4px;
       margin: 12px 0 10px;
       font-size: 0.88em;
     }
     .lean-dag-stage {
       position: relative;
       background: var(--bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
       overflow: hidden;
       margin: 10px 0 14px;
       touch-action: none;
@@ -282,8 +279,8 @@ function injectScopedStyles() {
         touch-action: pan-x pan-y;
       }
       .lean-dag-stage svg {
-        min-width: 1100px;
-        width: 1100px;
+        min-width: 1040px;
+        width: 1040px;
       }
     }
     .lean-stage-hint {
@@ -292,9 +289,9 @@ function injectScopedStyles() {
       font-family: var(--font-mono);
       font-size: 0.72em;
       color: var(--text-faint);
-      background: var(--bg-soft);
+      background: var(--surface, var(--bg-soft));
       border-top: 1px solid var(--rule);
-      padding: 4px 12px;
+      padding: 5px 12px;
       pointer-events: none;
     }
     .lean-inspector-grid {
@@ -304,10 +301,10 @@ function injectScopedStyles() {
       margin-top: 10px;
     }
     .lean-inspector-section {
-      padding: 10px 12px;
+      padding: 11px 14px;
       background: var(--bg);
       border: 1px solid var(--rule);
-      border-radius: 6px;
+      border-radius: 4px;
     }
     .lean-inspector-label {
       font-family: var(--font-mono);
@@ -320,9 +317,9 @@ function injectScopedStyles() {
     .lean-code {
       margin: 0;
       padding: 10px 12px;
-      background: var(--bg-soft);
+      background: var(--surface-well, var(--bg-soft));
       border: 1px solid var(--rule);
-      border-radius: 5px;
+      border-radius: 4px;
       font-family: var(--font-mono);
       font-size: 0.82em;
       line-height: 1.48;
@@ -336,10 +333,10 @@ function injectScopedStyles() {
       padding: 0;
       font-size: 1em;
     }
-    .lean-kw { color: var(--c-purple); font-weight: 600; }
-    .lean-ty { color: var(--c-blue); }
-    .lean-cm { color: var(--text-faint); font-style: italic; }
-    .lean-sym { color: var(--c-orange); }
+    .lean-kw { color: var(--lean-kw, var(--c-purple)); font-weight: 600; }
+    .lean-ty { color: var(--lean-ty, var(--accent)); }
+    .lean-cm { color: var(--lean-cm, var(--text-faint)); font-style: italic; }
+    .lean-sym { color: var(--lean-sym, var(--brass, var(--c-orange))); }
     .lean-axiom-badge {
       display: inline-flex;
       flex-wrap: wrap;
@@ -347,15 +344,13 @@ function injectScopedStyles() {
       gap: 6px;
       font-family: var(--font-mono);
       font-size: 0.76em;
-      padding: 5px 10px;
-      border-radius: 5px;
-      background: rgba(109, 196, 143, 0.12);
-      border: 1px solid rgba(109, 196, 143, 0.35);
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: var(--surface-well, var(--bg-soft));
+      border: 1px solid var(--rule-strong, var(--rule));
       color: var(--status-proven);
     }
     .lean-axiom-badge.assumed {
-      background: rgba(195, 141, 247, 0.14);
-      border-color: rgba(195, 141, 247, 0.4);
       color: var(--status-preliminary);
     }
     .lean-exhibit-links {
@@ -368,60 +363,46 @@ function injectScopedStyles() {
       font-family: var(--font-mono);
       font-size: 0.78em;
       padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--bg-soft);
-      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      background: var(--surface, var(--bg-soft));
+      border: 1px solid var(--rule);
       color: var(--accent);
-      border-bottom: 1px solid var(--panel-border);
+      text-decoration: none;
     }
     .lean-exhibit-link:hover {
       border-color: var(--accent);
-      background: var(--highlight);
-    }
-    .math-expander {
-      margin: 10px 0;
-      padding: 8px 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      font-size: 0.88em;
-    }
-    .math-expander summary {
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.82em;
-      color: var(--accent);
+      background: var(--surface-well, var(--highlight));
     }
     #lean-registry-table {
-      min-width: 820px;
+      width: 100%;
+      table-layout: fixed;
+      min-width: 720px;
+      border-collapse: collapse;
     }
     #lean-registry-table th,
     #lean-registry-table td {
-      padding: 11px 12px;
+      padding: 10px 10px;
+      vertical-align: top;
       overflow-wrap: break-word;
       word-break: normal;
     }
     #lean-registry-table th:nth-child(1),
-    #lean-registry-table td:nth-child(1) { min-width: 240px; max-width: 340px; }
+    #lean-registry-table td:nth-child(1) { width: 33%; }
     #lean-registry-table td:nth-child(1) code { overflow-wrap: anywhere; }
     #lean-registry-table th:nth-child(2),
-    #lean-registry-table td:nth-child(2) { min-width: 70px; white-space: nowrap; }
+    #lean-registry-table td:nth-child(2) { width: 8%; white-space: nowrap; }
     #lean-registry-table th:nth-child(3),
-    #lean-registry-table td:nth-child(3) { min-width: 82px; white-space: nowrap; }
+    #lean-registry-table td:nth-child(3) { width: 9%; white-space: nowrap; }
     #lean-registry-table th:nth-child(4),
-    #lean-registry-table td:nth-child(4) { min-width: 108px; white-space: nowrap; }
+    #lean-registry-table td:nth-child(4) { width: 11%; }
     #lean-registry-table th:nth-child(5),
-    #lean-registry-table td:nth-child(5) { min-width: 155px; max-width: 200px; }
+    #lean-registry-table td:nth-child(5) { width: 18%; }
     #lean-registry-table th:nth-child(6),
-    #lean-registry-table td:nth-child(6) { min-width: 145px; max-width: 190px; }
-    #lean-registry-table td:nth-child(n+2) code,
-    #lean-registry-table th code {
-      overflow-wrap: break-word;
-      word-break: normal;
-    }
+    #lean-registry-table td:nth-child(6) { width: 21%; }
+    #lean-registry-table td:nth-child(6) code { overflow-wrap: anywhere; }
     tr.lean-row-selected {
-      background: var(--highlight);
-      box-shadow: inset 3px 0 0 var(--accent);
+      background: var(--surface-well, var(--highlight));
+      box-shadow: inset 3px 0 0 var(--brass, var(--accent));
     }
     .lean-dep-list {
       margin-top: 8px;
@@ -438,97 +419,14 @@ function injectScopedStyles() {
       gap: 8px;
       align-items: center;
     }
-    .lean-node-dim { opacity: 0.32; transition: opacity 0.14s; }
-    .lean-edge-dim { opacity: 0.12; transition: opacity 0.14s; }
-    .lean-edge-hi { opacity: 0.9; stroke-width: 2.2; transition: opacity 0.14s; }
-
-    /* Deep-Space Observatory / Planetarium palette in Dark mode */
-    :root:not([data-theme="light"]) .axiom-banner {
-      background: rgba(8, 12, 24, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-color: rgba(56, 217, 255, 0.24);
-      border-left: 4px solid #4de09d;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
-    }
-    :root:not([data-theme="light"]) .story-stage-card {
-      background: rgba(10, 15, 30, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-color: rgba(148, 176, 232, 0.18);
-      color: #f3f5f9;
-    }
-    :root:not([data-theme="light"]) .story-stage-card:hover {
-      border-color: rgba(56, 217, 255, 0.55);
-      background: rgba(16, 24, 48, 0.88);
-      box-shadow: 0 0 18px rgba(56, 217, 255, 0.14);
-    }
-    :root:not([data-theme="light"]) .story-stage-card.active {
-      border-color: #f0c060;
-      box-shadow: inset 3px 0 0 #f0c060, 0 0 20px rgba(240, 192, 96, 0.18);
-      background: rgba(18, 26, 52, 0.92);
-    }
-    :root:not([data-theme="light"]) .story-stage-step { color: #f0c060; }
-    :root:not([data-theme="light"]) .lean-dag-toolbar {
-      background: rgba(8, 12, 24, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-color: rgba(148, 176, 232, 0.20);
-      border-radius: 10px;
-    }
-    :root:not([data-theme="light"]) .lean-dag-stage {
-      background: #05060b;
-      border-color: rgba(56, 217, 255, 0.24);
-      border-radius: 12px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 0 32px rgba(56, 217, 255, 0.05);
-    }
-    :root:not([data-theme="light"]) .lean-stage-hint {
-      background: #080b16;
-      border-top-color: rgba(148, 176, 232, 0.16);
-      color: #9aa4b8;
-    }
-    :root:not([data-theme="light"]) .lean-inspector-section {
-      background: rgba(5, 6, 11, 0.68);
-      border-color: rgba(148, 176, 232, 0.16);
-      border-radius: 8px;
-    }
-    :root:not([data-theme="light"]) .lean-code {
-      background: #05060b;
-      border-color: rgba(56, 217, 255, 0.18);
-      color: #f3f5f9;
-    }
-    :root:not([data-theme="light"]) .lean-kw { color: #7c6cff; }
-    :root:not([data-theme="light"]) .lean-ty { color: #38d9ff; }
-    :root:not([data-theme="light"]) .lean-sym { color: #f0c060; }
-    :root:not([data-theme="light"]) .lean-cm { color: #7e8aa3; }
-    :root:not([data-theme="light"]) .lean-axiom-badge {
-      background: rgba(77, 224, 157, 0.12);
-      border-color: rgba(77, 224, 157, 0.42);
-      color: #4de09d;
-    }
-    :root:not([data-theme="light"]) .lean-axiom-badge.assumed {
-      background: rgba(240, 192, 96, 0.14);
-      border-color: rgba(240, 192, 96, 0.48);
-      color: #f0c060;
-    }
-    :root:not([data-theme="light"]) .lean-exhibit-link {
-      background: rgba(12, 18, 36, 0.85);
-      border-color: rgba(56, 217, 255, 0.25);
-      color: #38d9ff;
-    }
-    :root:not([data-theme="light"]) .lean-exhibit-link:hover {
-      border-color: #f0c060;
-      color: #f0c060;
-      background: rgba(240, 192, 96, 0.12);
-    }
-    :root:not([data-theme="light"]) tr.lean-row-selected {
-      background: rgba(240, 192, 96, 0.12);
-      box-shadow: inset 3px 0 0 #f0c060;
-    }
-    :root:not([data-theme="light"]) .math-expander {
-      background: rgba(8, 12, 24, 0.78);
-      border-color: rgba(148, 176, 232, 0.18);
-    }
+    /* Zero-flicker SVG class transitions */
+    .lean-svg-node { cursor: pointer; transition: opacity 0.14s ease; }
+    .lean-svg-node.is-dim { opacity: 0.28; }
+    .lean-svg-edge { transition: opacity 0.14s ease, stroke-width 0.14s ease; pointer-events: none; }
+    .lean-svg-edge.is-dim { opacity: 0.08 !important; }
+    .lean-svg-edge.is-hi { opacity: 0.92 !important; stroke-width: 2.2 !important; }
+    .lean-spine-arc { transition: opacity 0.14s ease; pointer-events: none; }
+    .lean-spine-arc.is-dim { opacity: 0.32 !important; }
   `;
   document.head?.appendChild(st);
 }
@@ -756,10 +654,10 @@ export async function mountLeanExplorer(rootEl) {
             <select id="dag-group-filter">
               <option value="all">Full Mathematical Spine (Spine → Rung 2)</option>
               <option value="SpinePrimitives">Spine Primitives (MotherPrimitive, Kuramoto, Bessel, CLR)</option>
-              <option value="Rung0_Substrate">Rung 0 · Substrate &amp; Manifold Modules</option>
+              <option value="Rung0_Substrate">Rung 0 · Substrate, Manifold, Acoustic &amp; GoC Modules</option>
               <option value="Rung1_EM_2D">Rung 1 · 2D EM / K_BKT Wall</option>
-              <option value="Rung2_Matter_3D">Rung 2 · 3D Diamond &amp; Matter (7 modules)</option>
-              <option value="Frontier">Frontier +57 Obstructions (6 modules)</option>
+              <option value="Rung2_Matter_3D">Rung 2 · 3D/4D Matter &amp; Emergent Gravity</option>
+              <option value="Frontier">Frontier Overlay Modules</option>
             </select>
           </div>
           <label class="lean-check">
@@ -791,14 +689,14 @@ export async function mountLeanExplorer(rootEl) {
           <div class="control" style="max-width:300px;">
             <label for="ks-pillar-filter"><span>Paradigm Pillar Filter</span></label>
             <select id="ks-pillar-filter">
-              <option value="all">All 58 Keystone Theorems</option>
+              <option value="all">All Keystone Theorems</option>
               <option value="bessel">Rung 1–2 · Bessel, BKT &amp; Diamond z=4</option>
               <option value="manifold">Rung 0 · Platonic Rotation &amp; Zero-NN</option>
               <option value="lohe">Rung 0 · Lohe, Kuramoto &amp; Runtime</option>
               <option value="mind">Frontier · Living Mind &amp; Physics Claims</option>
             </select>
           </div>
-          <span class="readout" id="ks-badge">58 keystones</span>
+          <span class="readout" id="ks-badge">Keystones</span>
           <div class="lean-zoom-group">
             <button type="button" id="ks-zoom-in" aria-label="Zoom in Keystone">+</button>
             <button type="button" id="ks-zoom-out" aria-label="Zoom out Keystone">&minus;</button>
@@ -835,7 +733,7 @@ export async function mountLeanExplorer(rootEl) {
             <label for="lean-filter-kind"><span>Verification Kind</span></label>
             <select id="lean-filter-kind" data-lean-filter="kind">
               <option value="all">All Kinds (proven + assumed)</option>
-              <option value="proven">proven (2,091 canonical)</option>
+              <option value="proven">proven</option>
               <option value="assumed">assumed (1 explicit premise)</option>
             </select>
           </div>
@@ -843,17 +741,17 @@ export async function mountLeanExplorer(rootEl) {
             <label for="lean-filter-root"><span>Root Category</span></label>
             <select id="lean-filter-root" data-lean-filter="root">
               <option value="all">All Roots</option>
-              <option value="spine">spine (144)</option>
-              <option value="rooted">rooted (303)</option>
-              <option value="mathematics">mathematics (1,254)</option>
-              <option value="unrooted">unrooted (307)</option>
-              <option value="controller">controller (102)</option>
-              <option value="scaffold">scaffold (39)</option>
+              <option value="spine">spine</option>
+              <option value="rooted">rooted</option>
+              <option value="mathematics">mathematics</option>
+              <option value="unrooted">unrooted</option>
+              <option value="controller">controller</option>
+              <option value="scaffold">scaffold</option>
             </select>
           </div>
           <label class="lean-check">
             <input type="checkbox" id="lean-filter-frontier" data-frontier-toggle checked>
-            <span>Include +57 <code>foundation-frontier</code> overlay</span>
+            <span>Include <code>foundation-frontier</code> overlay</span>
           </label>
         </div>
 
@@ -948,13 +846,26 @@ export async function mountLeanExplorer(rootEl) {
   }
 
   const tabDag = rootEl.querySelector('#lean-tab-dag');
-  if (tabDag) tabDag.textContent = `View A · Module Constellation (${fileCount} / ${edgeCount.toLocaleString()})`;
+  if (tabDag) tabDag.textContent = `View A · Module Constellation (${fileCount} files / ${edgeCount.toLocaleString()} edges)`;
   const tabKs = rootEl.querySelector('#lean-tab-keystone');
   if (tabKs) tabKs.textContent = `View B · Keystone Subgraph (${keystoneIds.length})`;
   const tabReg = rootEl.querySelector('#lean-tab-registry');
   if (tabReg) tabReg.textContent = `View C · Verified Registry (${totalNodes.toLocaleString()})`;
 
-  // Dynamically hydrate root/kind filter counts & hide legacy frontier controls when unified
+  // Dynamically hydrate Keystone filter, DAG group counts, Story Spine stats & Registry counts
+  const ksAllOpt = rootEl.querySelector('#ks-pillar-filter option[value="all"]');
+  if (ksAllOpt) ksAllOpt.textContent = `All ${keystoneIds.length} Keystone Theorems`;
+  const ksBadgeEl = rootEl.querySelector('#ks-badge');
+  if (ksBadgeEl) ksBadgeEl.textContent = `${keystoneIds.length} keystones`;
+
+  const rung0ModCount = allModules.filter((m) => m.rung_group === 'Rung0_Substrate' && !m.is_infra && !m.is_zero_node).length;
+  const rung2ModCount = allModules.filter((m) => m.rung_group === 'Rung2_Matter_3D' && !m.is_infra && !m.is_zero_node).length;
+  const infraTotalCount = allModules.filter((m) => m.is_infra || m.is_zero_node).length;
+  const dagRung0Opt = rootEl.querySelector('#dag-group-filter option[value="Rung0_Substrate"]');
+  if (dagRung0Opt) dagRung0Opt.textContent = `Rung 0 · Substrate, Manifold, Acoustic & GoC (${rung0ModCount} active modules)`;
+  const dagRung2Opt = rootEl.querySelector('#dag-group-filter option[value="Rung2_Matter_3D"]');
+  if (dagRung2Opt) dagRung2Opt.textContent = `Rung 2 · 3D/4D Matter & Emergent Gravity (${rung2ModCount} active modules)`;
+
   const kindProvenOpt = rootEl.querySelector('#lean-filter-kind option[value="proven"]');
   if (kindProvenOpt) kindProvenOpt.textContent = `proven (${totalProven.toLocaleString()})`;
   const rootCounts = new Map();
@@ -965,6 +876,21 @@ export async function mountLeanExplorer(rootEl) {
       opt.textContent = `${opt.value} (${c.toLocaleString()})`;
     }
   });
+
+  // Sync Story Spine stat badges with live lean_foundation.json totals
+  const stageStats = {
+    spine: `${(rootCounts.get('spine') || 0).toLocaleString()} spine nodes`,
+    oscillators: `${(rootCounts.get('rooted') || 0).toLocaleString()} rooted theorems`,
+    manifold: `${rung0ModCount} Rung-0 modules`,
+    living_mind: `${totalNodes.toLocaleString()} unified nodes`,
+    bkt_wall: `${totalAssumed} assumed premise`,
+    matter_3d: `${rung2ModCount} Rung-2 modules`,
+  };
+  for (const [id, txt] of Object.entries(stageStats)) {
+    const statEl = rootEl.querySelector(`[data-story-stage="${id}"] .story-stage-stat`);
+    if (statEl) statEl.textContent = txt;
+  }
+
   if (frontierCount === 0) {
     const fChk = rootEl.querySelector('#lean-filter-frontier')?.closest('label');
     if (fChk) fChk.style.display = 'none';
@@ -1011,7 +937,7 @@ export async function mountLeanExplorer(rootEl) {
   };
 
   // =========================================================================
-  // VIEW A: Deep-Space Observatory Module Constellation (Hides Meta (0) by default)
+  // VIEW A: Architectural Blueprint Module Constellation (Zero-Flicker Class Highlight)
   // =========================================================================
   const DAG_W = 1120;
   let dagContentH = 620;
@@ -1023,6 +949,10 @@ export async function mountLeanExplorer(rootEl) {
   let dagView = { zoom: 1, panX: 0, panY: 0 };
   let selectedDagMod = null;
   let hoveredDagMod = null;
+  let dagNodeRefs = new Map();
+  let dagEdgeRefs = [];
+  let dagSpineEl = null;
+  let dagObsCache = leanObsPalette();
 
   const isSpineMod = (m) =>
     /\.MotherPrimitive$|\.MotherSpine$|\.MotherSpineSU2SL$|\.Spine$|\.Kuramoto$|\.Bessel$|\.BesselFamily$|\.R0Monotone$|\.R0Interval$|\.CLR$/.test(
@@ -1030,7 +960,43 @@ export async function mountLeanExplorer(rootEl) {
     );
 
   const isManifoldMod = (m) =>
-    /PlatonicProcrustes|ZeroNNFrontier|AnswerBalance|OrthogonalHub|UnifiedManifold/.test(m.id);
+    /PlatonicProcrustes|ZeroNNFrontier|AnswerBalance|OrthogonalHub|UnifiedManifold|SpectralResolutionScaling|CoherenceCapitalPlatonicLohe|SpectralLoheNystromDuality|CausalBurgShermanMorrison/.test(m.id);
+
+  function updateDagHighlight() {
+    const obs = dagObsCache;
+    const activeMod = hoveredDagMod || selectedDagMod;
+    const neighborSet = new Set();
+    if (activeMod) {
+      neighborSet.add(activeMod);
+      const outs = outEdges.get(activeMod) || [];
+      const ins = inEdges.get(activeMod) || [];
+      for (const id of outs) neighborSet.add(id);
+      for (const id of ins) neighborSet.add(id);
+    }
+
+    for (const item of dagEdgeRefs) {
+      const isHi = Boolean(activeMod && (item.from === activeMod || item.to === activeMod));
+      item.el.classList.toggle('is-hi', isHi);
+      item.el.classList.toggle('is-dim', Boolean(activeMod && !isHi));
+      item.el.setAttribute('stroke', isHi ? (item.from === activeMod ? obs.goldBright : obs.cyan) : obs.edgeBase);
+    }
+
+    if (dagSpineEl) {
+      dagSpineEl.classList.toggle('is-dim', Boolean(activeMod));
+    }
+
+    for (const [id, ref] of dagNodeRefs) {
+      const isSelected = selectedDagMod === id;
+      const isHovered = hoveredDagMod === id;
+      const isDim = Boolean(activeMod && !neighborSet.has(id));
+      ref.g.classList.toggle('is-dim', isDim);
+      ref.rect.setAttribute('fill', isSelected ? obs.pillSelBg : obs.pillBg);
+      ref.rect.setAttribute('stroke', isSelected || isHovered ? obs.goldBright : ref.baseStroke);
+      ref.rect.setAttribute('stroke-width', String(isSelected ? 2.4 : isHovered ? 2.1 : ref.baseWidth));
+      ref.text.setAttribute('fill', isSelected ? obs.goldBright : obs.text);
+      ref.text.setAttribute('font-weight', isSelected || ref.isSpineNode ? '700' : '500');
+    }
+  }
 
   function applyDagViewBox() {
     const w = DAG_W / dagView.zoom;
@@ -1196,7 +1162,7 @@ export async function mountLeanExplorer(rootEl) {
 
     const pos = new Map();
     const picked = [];
-    const tierTopPad = 48;
+    const tierTopPad = 56;
     const rowStep = 56;
 
     let curY = tierTopPad;
@@ -1212,7 +1178,7 @@ export async function mountLeanExplorer(rootEl) {
         const rowItems = Math.min(perRow, tier.mods.length - row * perRow);
         const slotW = (DAG_W - 64) / Math.max(1, rowItems);
         const x = 32 + (col + 0.5) * slotW;
-        const y = curY + 24 + row * rowStep;
+        const y = curY + 28 + row * rowStep;
         const maxChars = Math.max(24, Math.floor((slotW - 44) / 6.4));
         const short = smartShortName(m.id.split('.').slice(-1)[0], maxChars);
         const label = `${short} · ${m.node_count}`;
@@ -1220,11 +1186,15 @@ export async function mountLeanExplorer(rootEl) {
         pos.set(m.id, { x, y, w: pillW, h: 32, tier, label, mod: m });
         picked.push(m);
       });
-      curY += 32 + rows * rowStep + 24;
+      curY += 36 + rows * rowStep + 22;
     }
 
     dagContentH = Math.max(240, curY + 28);
-    appendObservatorySvgDefs(dagSvg, DAG_W, dagContentH, 'dag', obs);
+    dagObsCache = obs;
+    dagNodeRefs = new Map();
+    dagEdgeRefs = [];
+    dagSpineEl = null;
+    appendBlueprintSvgDefs(dagSvg, DAG_W, dagContentH, 'dag', obs);
 
     for (const { tier, headerY } of tierLayoutMeta) {
       dagSvg.appendChild(
@@ -1232,10 +1202,10 @@ export async function mountLeanExplorer(rootEl) {
           'text',
           {
             x: 28,
-            y: headerY - 14,
+            y: headerY - 12,
             fill: tier.color,
-            'font-family': 'SF Mono, monospace',
-            'font-size': 11.5,
+            'font-family': 'IBM Plex Mono, SF Mono, Menlo, monospace',
+            'font-size': 11,
             'font-weight': 600,
           },
           tier.label
@@ -1244,24 +1214,13 @@ export async function mountLeanExplorer(rootEl) {
       dagSvg.appendChild(
         svgEl('line', {
           x1: 28,
-          y1: headerY - 6,
+          y1: headerY - 4,
           x2: DAG_W - 28,
-          y2: headerY - 6,
-          stroke: obs.grid,
+          y2: headerY - 4,
+          stroke: obs.rule,
           'stroke-width': 1,
-          'stroke-dasharray': '3 4',
         })
       );
-    }
-
-    const activeMod = hoveredDagMod || selectedDagMod;
-    const neighborSet = new Set();
-    if (activeMod) {
-      neighborSet.add(activeMod);
-      for (const e of allEdges) {
-        if (e.from === activeMod) neighborSet.add(e.to);
-        if (e.to === activeMod) neighborSet.add(e.from);
-      }
     }
 
     const edgeLayer = svgEl('g');
@@ -1274,18 +1233,16 @@ export async function mountLeanExplorer(rootEl) {
       const ctrlOffset = Math.max(26, Math.abs(dy) * 0.45);
       const c1y = p1.y + (dy >= 0 ? ctrlOffset : -ctrlOffset);
       const c2y = p2.y - (dy >= 0 ? ctrlOffset : -ctrlOffset);
-      const isHi = activeMod && (e.from === activeMod || e.to === activeMod);
-      const strokeC = isHi ? (e.from === activeMod ? obs.goldBright : obs.cyan) : obs.edgeBase;
-      edgeLayer.appendChild(
-        svgEl('path', {
-          d: `M ${p1.x} ${p1.y} C ${p1.x} ${c1y}, ${p2.x} ${c2y}, ${p2.x} ${p2.y}`,
-          fill: 'none',
-          stroke: strokeC,
-          'stroke-width': isHi ? 2.4 : 1.15,
-          opacity: activeMod ? (isHi ? 0.94 : 0.08) : 0.24,
-          filter: isHi && obs.dark ? 'url(#dag-glow-cyan)' : null,
-        })
-      );
+      const pathEl = svgEl('path', {
+        class: 'lean-svg-edge',
+        d: `M ${p1.x} ${p1.y} C ${p1.x} ${c1y}, ${p2.x} ${c2y}, ${p2.x} ${p2.y}`,
+        fill: 'none',
+        stroke: obs.edgeBase,
+        'stroke-width': 1.15,
+        opacity: 0.34,
+      });
+      edgeLayer.appendChild(pathEl);
+      dagEdgeRefs.push({ el: pathEl, from: e.from, to: e.to });
       drawnEdges++;
     }
     dagSvg.appendChild(edgeLayer);
@@ -1295,7 +1252,7 @@ export async function mountLeanExplorer(rootEl) {
       (m) => /\.MotherPrimitive$/.test(m.id),
       (m) => /\.Spine$|\.MotherSpine$/.test(m.id),
       (m) => /\.CLR$|\.Bessel$/.test(m.id),
-      (m) => /PlatonicProcrustes|ZeroNNFrontier|UnifiedManifold/.test(m.id),
+      (m) => /PlatonicProcrustes|ZeroNNFrontier|UnifiedManifold|SpectralResolutionScaling/.test(m.id),
     ]
       .map((pred) => picked.find((m) => pred(m) && pos.has(m.id)))
       .filter(Boolean)
@@ -1310,16 +1267,15 @@ export async function mountLeanExplorer(rootEl) {
         const midY = (a.y + b.y) * 0.5;
         dPath += ` C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`;
       }
-      spineGroup.appendChild(
-        svgEl('path', {
-          d: dPath,
-          fill: 'none',
-          stroke: 'url(#dag-spine-grad)',
-          'stroke-width': 3.2,
-          opacity: activeMod ? 0.42 : 0.88,
-          filter: obs.dark ? 'url(#dag-glow-gold)' : null,
-        })
-      );
+      dagSpineEl = svgEl('path', {
+        class: 'lean-spine-arc',
+        d: dPath,
+        fill: 'none',
+        stroke: 'url(#dag-spine-grad)',
+        'stroke-width': 2.6,
+        opacity: 0.85,
+      });
+      spineGroup.appendChild(dagSpineEl);
       dagSvg.appendChild(spineGroup);
     }
 
@@ -1327,74 +1283,69 @@ export async function mountLeanExplorer(rootEl) {
     for (const m of picked) {
       const p = pos.get(m.id);
       if (!p) continue;
-      const isSelected = selectedDagMod === m.id;
       const isSpineNode = isSpineMod(m);
       const isObstruction = /Obstruction|DelayedCredit|Binding|Homeostat/.test(m.id) || m.frontier_only;
       const isAssumedMod = /Critical$|Rung1_EM_2D/.test(m.id) || m.rung_group === 'Rung1_EM_2D';
-      const isDim = activeMod && !neighborSet.has(m.id);
 
-      const strokeCol = isSelected
-        ? obs.goldBright
-        : isObstruction
-          ? obs.violet
-          : isAssumedMod
-            ? obs.amber
-            : isSpineNode
-              ? obs.gold
-              : p.tier.color;
+      const baseStroke = isObstruction
+        ? obs.violet
+        : isAssumedMod
+          ? obs.amber
+          : isSpineNode
+            ? obs.gold
+            : p.tier.color;
+      const baseWidth = isSpineNode ? 1.8 : 1.25;
 
       const g = svgEl('g', {
-        style: 'cursor:pointer',
+        class: 'lean-svg-node',
         'data-svg-node': m.id,
-        opacity: isDim ? '0.30' : '1',
       });
       g.appendChild(svgEl('title', {}, `${m.id} (${m.node_count} declarations)`));
-      g.appendChild(
-        svgEl('rect', {
-          x: p.x - p.w / 2,
-          y: p.y - p.h / 2,
-          width: p.w,
-          height: p.h,
-          rx: 16,
-          fill: isSelected ? obs.pillSelBg : obs.pillBg,
-          stroke: strokeCol,
-          'stroke-width': isSelected ? 2.6 : isSpineNode ? 1.9 : 1.4,
-          'stroke-dasharray': isAssumedMod ? '4 2' : null,
-          filter: (isSelected || isSpineNode) && obs.dark ? 'url(#dag-glow-gold)' : null,
-        })
+      const rect = svgEl('rect', {
+        x: p.x - p.w / 2,
+        y: p.y - p.h / 2,
+        width: p.w,
+        height: p.h,
+        rx: 4,
+        fill: obs.pillBg,
+        stroke: baseStroke,
+        'stroke-width': baseWidth,
+        'stroke-dasharray': isAssumedMod ? '4 2' : null,
+      });
+      const text = svgEl(
+        'text',
+        {
+          x: p.x,
+          y: p.y + 4,
+          'text-anchor': 'middle',
+          fill: obs.text,
+          'font-family': 'IBM Plex Mono, SF Mono, Menlo, monospace',
+          'font-size': 10.2,
+          'font-weight': isSpineNode ? 700 : 500,
+        },
+        p.label
       );
-      g.appendChild(
-        svgEl(
-          'text',
-          {
-            x: p.x,
-            y: p.y + 4,
-            'text-anchor': 'middle',
-            fill: isSelected ? obs.goldBright : obs.text,
-            'font-family': 'SF Mono, monospace',
-            'font-size': 10.2,
-            'font-weight': isSelected || isSpineNode ? 700 : 500,
-          },
-          p.label
-        )
-      );
+      g.appendChild(rect);
+      g.appendChild(text);
+
+      dagNodeRefs.set(m.id, { g, rect, text, baseStroke, baseWidth, isSpineNode });
 
       g.addEventListener('mouseenter', () => {
         if (hoveredDagMod !== m.id) {
           hoveredDagMod = m.id;
-          renderDag();
+          updateDagHighlight();
         }
       });
       g.addEventListener('mouseleave', () => {
         if (hoveredDagMod === m.id) {
           hoveredDagMod = null;
-          renderDag();
+          updateDagHighlight();
         }
       });
       g.addEventListener('click', (ev) => {
         ev.stopPropagation();
         selectedDagMod = m.id;
-        renderDag();
+        updateDagHighlight();
         inspectDagModule(m);
       });
       nodeLayer.appendChild(g);
@@ -1408,12 +1359,13 @@ export async function mountLeanExplorer(rootEl) {
           x: 28,
           y: dagContentH - 12,
           fill: obs.textFaint,
-          'font-family': 'SF Mono, monospace',
-          'font-size': 10.5,
+          'font-family': 'IBM Plex Mono, SF Mono, Menlo, monospace',
+          'font-size': 10.2,
         },
-        `Constellation: ${picked.length} modules (${drawnEdges} direct import edges visible out of ${edges.length} canonical; ${showInfra ? 'including' : 'hiding'} 71 infra/0-node files) · Gold/Cyan = Mother Spine · Violet = Obstructions`
+        `Constellation: ${picked.length} highlighted modules of ${fileCount} files (${drawnEdges} direct edges of ${edgeCount.toLocaleString()} total; ${showInfra ? 'including' : 'hiding'} ${infraTotalCount} tooling/0-node files)`
       )
     );
+    updateDagHighlight();
     applyDagViewBox();
   }
 
@@ -1427,7 +1379,7 @@ export async function mountLeanExplorer(rootEl) {
   });
 
   // =========================================================================
-  // VIEW B: Deep-Space Observatory 58-Node Keystone Subgraph
+  // VIEW B: Architectural Blueprint Keystone Subgraph (Zero-Flicker Class Highlight)
   // =========================================================================
   const KS_W = 1120;
   let ksContentH = 680;
@@ -1438,6 +1390,37 @@ export async function mountLeanExplorer(rootEl) {
   let ksView = { zoom: 1, panX: 0, panY: 0 };
   let selectedKsDecl = null;
   let hoveredKsDecl = null;
+  let ksNodeRefs = new Map();
+  let ksEdgeRefs = [];
+  let ksSpineEl = null;
+  let ksObsCache = leanObsPalette();
+
+  function updateKsHighlight() {
+    const obs = ksObsCache;
+    const activeDecl = hoveredKsDecl || selectedKsDecl;
+    const activeMod = activeDecl ? nodeByDecl.get(activeDecl)?.module : null;
+
+    for (const item of ksEdgeRefs) {
+      const isHi = Boolean(activeMod && (item.from === activeMod || item.to === activeMod));
+      item.el.classList.toggle('is-hi', isHi);
+      item.el.classList.toggle('is-dim', Boolean(activeMod && !isHi));
+      item.el.setAttribute('stroke', isHi ? obs.goldBright : obs.edgeBase);
+    }
+
+    if (ksSpineEl) {
+      ksSpineEl.classList.toggle('is-dim', Boolean(activeMod));
+    }
+
+    for (const [decl, ref] of ksNodeRefs) {
+      const isSelected = selectedKsDecl === decl;
+      const isHovered = hoveredKsDecl === decl;
+      ref.rect.setAttribute('fill', isSelected ? obs.pillSelBg : obs.pillBg);
+      ref.rect.setAttribute('stroke', isSelected || isHovered ? obs.goldBright : ref.baseStroke);
+      ref.rect.setAttribute('stroke-width', String(isSelected ? 2.4 : isHovered ? 2.1 : ref.baseWidth));
+      ref.text.setAttribute('fill', isSelected ? obs.goldBright : obs.text);
+      ref.text.setAttribute('font-weight', isSelected || ref.isSpineKey ? '700' : '500');
+    }
+  }
 
   function applyKsViewBox() {
     const w = KS_W / ksView.zoom;
@@ -1472,7 +1455,7 @@ export async function mountLeanExplorer(rootEl) {
 
   function classifyKeystone(decl) {
     if (/Bessel|Rung1|Rung2|diamond|bravais|CoherenceSelection|K_BKT|alpha/i.test(decl)) return 'bessel';
-    if (/PlatonicProcrustes|ZeroNNFrontier|AnswerBalance|UnifiedManifold/i.test(decl)) return 'manifold';
+    if (/PlatonicProcrustes|ZeroNNFrontier|AnswerBalance|UnifiedManifold|SpectralResolutionScaling|CoherenceCapital|SpectralLoheNystrom|CausalBurg/i.test(decl)) return 'manifold';
     if (/kuramoto|binding|qlro|fluid|FlatFold|OrthogonalHub|fixedpoints|clamps|differentiation|MotherPrimitive|Spine/i.test(decl)) return 'lohe';
     return 'mind';
   }
@@ -1534,7 +1517,11 @@ export async function mountLeanExplorer(rootEl) {
     }
 
     ksContentH = Math.max(220, curY + 24);
-    appendObservatorySvgDefs(ksSvg, KS_W, ksContentH, 'ks', obs);
+    ksObsCache = obs;
+    ksNodeRefs = new Map();
+    ksEdgeRefs = [];
+    ksSpineEl = null;
+    appendBlueprintSvgDefs(ksSvg, KS_W, ksContentH, 'ks', obs);
 
     for (const { lane, arr, headerY } of laneLayoutMeta) {
       ksSvg.appendChild(
@@ -1544,8 +1531,8 @@ export async function mountLeanExplorer(rootEl) {
             x: 28,
             y: headerY - 12,
             fill: lane.color,
-            'font-family': 'SF Mono, monospace',
-            'font-size': 11.5,
+            'font-family': 'IBM Plex Mono, SF Mono, Menlo, monospace',
+            'font-size': 11,
             'font-weight': 600,
           },
           `${lane.title} (${arr.length})`
@@ -1557,15 +1544,11 @@ export async function mountLeanExplorer(rootEl) {
           y1: headerY - 4,
           x2: KS_W - 28,
           y2: headerY - 4,
-          stroke: obs.grid,
+          stroke: obs.rule,
           'stroke-width': 1,
-          'stroke-dasharray': '3 4',
         })
       );
     }
-
-    const activeDecl = hoveredKsDecl || selectedKsDecl;
-    const activeMod = activeDecl ? nodeByDecl.get(activeDecl)?.module : null;
 
     const modToKeystones = new Map();
     for (const n of ksNodes) {
@@ -1579,18 +1562,17 @@ export async function mountLeanExplorer(rootEl) {
       const p1 = kPos.get(fromList[0]);
       const p2 = kPos.get(toList[0]);
       if (!p1 || !p2) continue;
-      const isHi = activeMod && (e.from === activeMod || e.to === activeMod);
       const cy = (p1.y + p2.y) / 2;
-      ksSvg.appendChild(
-        svgEl('path', {
-          d: `M ${p1.x} ${p1.y} C ${p1.x} ${cy}, ${p2.x} ${cy}, ${p2.x} ${p2.y}`,
-          fill: 'none',
-          stroke: isHi ? obs.goldBright : obs.edgeBase,
-          'stroke-width': isHi ? 2.2 : 1.1,
-          opacity: activeMod ? (isHi ? 0.92 : 0.08) : 0.22,
-          filter: isHi && obs.dark ? 'url(#ks-glow-cyan)' : null,
-        })
-      );
+      const pathEl = svgEl('path', {
+        class: 'lean-svg-edge',
+        d: `M ${p1.x} ${p1.y} C ${p1.x} ${cy}, ${p2.x} ${cy}, ${p2.x} ${p2.y}`,
+        fill: 'none',
+        stroke: obs.edgeBase,
+        'stroke-width': 1.1,
+        opacity: 0.30,
+      });
+      ksSvg.appendChild(pathEl);
+      ksEdgeRefs.push({ el: pathEl, from: e.from, to: e.to });
     }
 
     // Mother Spine Arc across keystones if visible
@@ -1609,81 +1591,81 @@ export async function mountLeanExplorer(rootEl) {
         const midY = (a.y + b.y) * 0.5;
         spPath += ` C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`;
       }
-      ksSvg.appendChild(
-        svgEl('path', {
-          d: spPath,
-          fill: 'none',
-          stroke: 'url(#ks-spine-grad)',
-          'stroke-width': 2.8,
-          opacity: activeMod ? 0.36 : 0.78,
-          filter: obs.dark ? 'url(#ks-glow-gold)' : null,
-          'pointer-events': 'none',
-        })
-      );
+      ksSpineEl = svgEl('path', {
+        class: 'lean-spine-arc',
+        d: spPath,
+        fill: 'none',
+        stroke: 'url(#ks-spine-grad)',
+        'stroke-width': 2.5,
+        opacity: 0.80,
+      });
+      ksSvg.appendChild(ksSpineEl);
     }
 
     for (const n of ksNodes) {
       const p = kPos.get(n.decl);
       if (!p) continue;
       const isAssumed = n.kind === 'assumed';
-      const isSelected = selectedKsDecl === n.decl;
       const isSpineKey = spineKeyDecls.includes(n.decl);
-      const g = svgEl('g', { style: 'cursor:pointer', 'data-svg-node': n.decl });
+      const baseStroke = isAssumed ? obs.amber : p.color;
+      const baseWidth = isAssumed ? 2.0 : isSpineKey ? 1.8 : 1.25;
+
+      const g = svgEl('g', { class: 'lean-svg-node', 'data-svg-node': n.decl });
       const tipMeta = getTheoremEnrichment(n);
       const tipText = tipMeta.plainHtml
         ? `${n.decl} — ${tipMeta.plainHtml}`
         : `${n.decl} (Rung ${n.rung} · ${n.kind} · ${n.module})`;
       g.appendChild(svgEl('title', {}, tipText));
-      g.appendChild(
-        svgEl('rect', {
-          x: p.x - p.w / 2,
-          y: p.y - p.h / 2,
-          width: p.w,
-          height: p.h,
-          rx: 14,
-          fill: isSelected ? obs.pillSelBg : obs.pillBg,
-          stroke: isSelected ? obs.goldBright : isAssumed ? obs.amber : p.color,
-          'stroke-width': isSelected ? 2.6 : isAssumed ? 2.2 : isSpineKey ? 1.9 : 1.4,
-          'stroke-dasharray': isAssumed ? '4 2' : null,
-          filter: (isSelected || isSpineKey) && obs.dark ? 'url(#ks-glow-gold)' : null,
-        })
+      const rect = svgEl('rect', {
+        x: p.x - p.w / 2,
+        y: p.y - p.h / 2,
+        width: p.w,
+        height: p.h,
+        rx: 4,
+        fill: obs.pillBg,
+        stroke: baseStroke,
+        'stroke-width': baseWidth,
+        'stroke-dasharray': isAssumed ? '4 2' : null,
+      });
+      const text = svgEl(
+        'text',
+        {
+          x: p.x,
+          y: p.y + 3.5,
+          'text-anchor': 'middle',
+          fill: obs.text,
+          'font-family': 'IBM Plex Mono, SF Mono, Menlo, monospace',
+          'font-size': 9.4,
+          'font-weight': isSpineKey ? 700 : 500,
+        },
+        p.short
       );
-      g.appendChild(
-        svgEl(
-          'text',
-          {
-            x: p.x,
-            y: p.y + 3.5,
-            'text-anchor': 'middle',
-            fill: isSelected ? obs.goldBright : obs.text,
-            'font-family': 'SF Mono, monospace',
-            'font-size': 9.4,
-            'font-weight': isSelected || isSpineKey ? 700 : 500,
-          },
-          p.short
-        )
-      );
+      g.appendChild(rect);
+      g.appendChild(text);
+
+      ksNodeRefs.set(n.decl, { g, rect, text, baseStroke, baseWidth, isSpineKey });
 
       g.addEventListener('mouseenter', () => {
         if (hoveredKsDecl !== n.decl) {
           hoveredKsDecl = n.decl;
-          renderKeystone();
+          updateKsHighlight();
         }
       });
       g.addEventListener('mouseleave', () => {
         if (hoveredKsDecl === n.decl) {
           hoveredKsDecl = null;
-          renderKeystone();
+          updateKsHighlight();
         }
       });
       g.addEventListener('click', (ev) => {
         ev.stopPropagation();
         selectedKsDecl = n.decl;
-        renderKeystone();
+        updateKsHighlight();
         inspectKeystoneNode(n);
       });
       ksSvg.appendChild(g);
     }
+    updateKsHighlight();
     applyKsViewBox();
   }
 
@@ -1759,7 +1741,9 @@ export async function mountLeanExplorer(rootEl) {
 
     if (countEl) {
       const fCount = filtered.filter((n) => n.frontier_only).length;
-      countEl.textContent = `${filtered.length.toLocaleString()} nodes (${fCount} frontier)`;
+      countEl.textContent = frontierCount > 0
+        ? `${filtered.length.toLocaleString()} nodes (${fCount} frontier)`
+        : `${filtered.length.toLocaleString()} declarations`;
     }
     if (pageInfo) {
       const rangeStart = filtered.length ? start + 1 : 0;
@@ -1773,17 +1757,18 @@ export async function mountLeanExplorer(rootEl) {
       .map((n, idx) => {
         const kindCls = n.kind === 'assumed' ? 'preliminary' : 'proven';
         const frontierBadge = n.frontier_only
-          ? ' <span class="status-pill measured" title="feat/living-mind-frontier overlay">+57 frontier</span>'
+          ? ' <span class="status-pill measured" title="frontier overlay">frontier</span>'
           : '';
         const rowCls = selectedDecl === n.decl ? ' class="lean-row-selected"' : '';
+        const shortMod = String(n.module || '').replace(/^Foundation\./, '');
         return `
           <tr data-reg-idx="${start + idx}" data-decl="${escapeHtml(n.decl)}"${rowCls} style="cursor:pointer;">
-            <td><code>${escapeHtml(n.decl)}</code>${frontierBadge}<div style="font-size:0.83em;color:var(--text-soft);margin-top:2px;">${escapeHtml(n.title)}</div></td>
+            <td><code>${breakLeanIdent(n.decl)}</code>${frontierBadge}<div style="font-size:0.83em;color:var(--text-soft);margin-top:2px;">${escapeHtml(n.title)}</div></td>
             <td>Rung ${n.rung}</td>
             <td><span class="status-pill ${kindCls}">${escapeHtml(n.kind)}</span></td>
             <td><code>${escapeHtml(n.root)}</code></td>
             <td><code>${escapeHtml((n.axiom_basis || []).join(', '))}</code> &middot; <code>sorry: ${String(n.sorry)}</code></td>
-            <td><code>${escapeHtml(n.module)}</code></td>
+            <td title="${escapeHtml(n.module)}"><code>${breakLeanIdent(shortMod)}</code></td>
           </tr>
         `;
       })
@@ -1815,7 +1800,7 @@ export async function mountLeanExplorer(rootEl) {
         regInsp.hidden = false;
         regInsp.innerHTML = `
           <div><strong>Declaration not found:</strong> <code>${escapeHtml(target)}</code></div>
-          <p style="margin:6px 0 0;color:var(--text-soft);">Showing registry search results for <code>${escapeHtml(target)}</code> across all 2,092 + 57 nodes.</p>
+          <p style="margin:6px 0 0;color:var(--text-soft);">Showing registry search results for <code>${escapeHtml(target)}</code> across all ${totalNodes.toLocaleString()} verified nodes (${fileCount} files).</p>
         `;
       }
       return;

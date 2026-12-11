@@ -9,14 +9,47 @@
   "repo_path": "platonic-manifolds/papers/02_3d_molecular_resonance/",
   "status_class": "measured",
   "status_label": "MEASURED · OPUS + FABLE AUDITED",
-  "title": "Do E(3)-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds?",
-  "subtitle": "Clean-room R3D v0–v3 Debye X-ray & Darboux molecular fields, 91 Lean 4 theorems, live 5-LLM steering, and honest PSD–localization limits",
+  "title": "3D Molecular Electron-Density & Electrostatic Resonance",
+  "subtitle": "Do E(3)-invariant 3D electron-density and electrostatic spectra beat 2D molecular graphs on novel scaffolds? Clean-room R3D v0–v3 Debye X-ray & Darboux fields, 91 Lean 4 theorems, live 5-LLM steering, and honest PSD–localization limits",
+  "plain_hook": "Testing whether pure 3D electron-density and electrostatic fields beat 2D molecular graphs on novel drug scaffolds—with honest, audited boundaries.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "Molecules live in three-dimensional space as clouds of electrons and electric charge. If we compute those physical 3D fields analytically from first principles, do they outperform standard 2D chemical bond graphs on unfamiliar drug scaffolds?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Backed by 91 formal Lean 4 theorems, clean-room 3D Debye electron-density and electrostatic spectra reveal two clear geometric laws: local molecular frames face a sharp trade-off between spatial sharpness and positive-definite averaging, while regularized diffusion geometry beats rank-saturated oscillator equilibria by over 7 percentage points."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "Scientific honesty matters most when an intuitive hypothesis meets a real ceiling. Pure 2D bond graphs still steer frozen language models strongly and outperform standalone 3D fields on broad scaffold splits, charting exactly where 3D physical resonance helps and where further physics is needed."
+    }
+  ],
+  "visual_caption": "A tumbling 3D molecular skeleton surrounded by concentric harmonic electron-density shells that stay invariant under every rotation and reflection.",
+  "pdf_url": "",
   "tldr": "Tests pure physical 3D electron-density and electrostatic fields (E7c + R3D v0–v3) against 2D molecular graphs across N = 1,011 FDA drugs and N = 597 ChEMBL single-protein bioisosteres, backed by 91 Lean 4 theorems (MolecularFieldGeometry + DarbouxEnsembleGeometry). Finds that standalone 3D still trails 2D graphs on broad splits while establishing two sharp discoveries: a PSD–localization trade-off for Darboux local frames and a +7.08 to +7.99 pp win for regularized Diffusion Nyström over rank-saturated Nematic Lohe.",
   "metrics": [
-    { "label": "E7c 2D Pure-SMILES Steering", "value": "34.68% vs 2.03%", "note": "Live 5-LLM cross-modal alignment (zero chemistry weights)" },
-    { "label": "Lean 4 Companion Proofs", "value": "91 Theorems", "note": "MolecularFieldGeometry (50) + DarbouxEnsemble (41)" },
-    { "label": "Diffusion Nyström vs Lohe", "value": "+7.08 to +7.99 pp", "note": "V3-H7 p_holm7 ≤ 0.0007 (replicated on strict PSD)" },
-    { "label": "Honest Standalone 3D Audit", "value": "2/7 Holm PASS", "note": "Standalone 3D still trails 2D (-4.55/-11.19 pp)" }
+    {
+      "label": "E7c 2D Pure-SMILES Steering",
+      "value": "34.68% vs 2.03%",
+      "note": "Live 5-LLM cross-modal alignment (zero chemistry weights)"
+    },
+    {
+      "label": "Lean 4 Companion Proofs",
+      "value": "91 Theorems",
+      "note": "MolecularFieldGeometry (50) + DarbouxEnsemble (41)"
+    },
+    {
+      "label": "Diffusion Nyström vs Lohe",
+      "value": "+7.08 to +7.99 pp",
+      "note": "V3-H7 p_holm7 ≤ 0.0007 (replicated on strict PSD)"
+    },
+    {
+      "label": "Honest Standalone 3D Audit",
+      "value": "2/7 Holm PASS",
+      "note": "Standalone 3D still trails 2D (-4.55/-11.19 pp)"
+    }
   ],
   "core_equation_id": "eq-paper-r3d-molecular",
   "core_equation_badge": "PHYSICS DEFINITION · T1–T8 + 91 LEAN THMS",

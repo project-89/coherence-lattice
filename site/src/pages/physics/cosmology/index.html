@@ -1,0 +1,260 @@
+<!-- @meta
+{
+  "title": "Early-to-Late Cosmology Across the Modular Two-Stage Benchmark",
+  "track": "physics",
+  "trackLabel": "Track 5 · Ch 03 · Early-to-Late Cosmology",
+  "subtitle": "Seven cosmic epochs in Paper 07 R10-R2 (Mods 56–61, 64, 67, 69–70, 73, 77–80; EXP-LP-023–076): exact Stage-2 Branch-B coexistence dilution Δ_dil = 2.7543 (retiring 9.61, #30), joint CMB–leptogenesis JP-A / JP-B (3.12–3.29σ below ACT+Planck+DESI n_s), scanned LISA deflagration SNR ≤ 1,120.5 (retiring naive 2.7e6, #31), 152.2 μeV axion DM on 7-layer while 6-layer overproduces (#32), 1–10% singlet kill (#33), JUNO/DESI neutrinos, and Stage-IV weak lensing",
+  "description": "Ch 03 (Modules 56–61, 64, 67, 69–70, 73, 77–80; EXP-LP-023–076): exact Branch-B coexistence Δ_dil = 2.7543, living-vacuum m_K = 3.132e13 GeV & joint JP-A/JP-B CMB–leptogenesis fits (3.12–3.29σ below ACT+Planck+DESI n_s), scanned coexistence LISA SNR ≤ 1,120.5, post-inflationary N_DW=1 152.2 μeV axion DM on 7-layer vs. 6-layer overproduction, LZ24 1–10% heavy singlet kill, JUNO/DESI neutrinos, and F(K_DE)R weak lensing.",
+  "wide": true,
+  "prerequisites": [
+    { "label": "Ch 02 · Standard Model & Flavor", "href": "/physics/standard-model/" },
+    { "label": "Track 5 · Physics & Cosmology Hub", "href": "/physics/" }
+  ],
+  "layerTags": ["intuition", "formalism", "evidence", "boundary"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/physics/">Track 5 &middot; Physics &amp; Cosmology</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">chapter 03 &middot; early-to-late cosmology</span>
+</nav>
+
+<h1>Early-to-Late Cosmology &amp; Coexistence Audits (Paper 07 R10-R2)<span class="subtitle">Seven cosmic epochs on the Modular Two-Stage Living Benchmark: exact Stage-2 Branch-B FRW coexistence dilution $\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$ (#30), living-vacuum $m_K = 3.132\times 10^{13}\,\mathrm{GeV}$ joint CMB&ndash;leptogenesis points <strong>JP-A / JP-B</strong> ($3.12\text{--}3.29\sigma$ below ACT+Planck+DESI $n_s$), scanned LISA deflagration $\mathrm{SNR}\le 1{,}120.5$ (#31), $152.2\,\mu\mathrm{eV}$ post-inflationary axion DM on 7-layer vs.\ 6-layer overproduction (#32), JUNO/DESI neutrinos, and Stage-IV weak lensing</span></h1>
+
+<p class="lead">
+  A unified framework cannot address particle physics near the TeV scale and leave cosmology disconnected&mdash;nor can it hide tensions when cosmological bounds push back. Modules <code>56&ndash;61, 64, 67, 69&ndash;70, 73, 77&ndash;80</code> and <code>EXP-LP-023b&ndash;076</code> trace seven epochs from the smooth Euclidean $S^4$ South Pole ($t = 0$) to late-time dark energy ($t_0 = 13.80\,\text{Gyr}$), replacing R9&rsquo;s open $\Delta_{\mathrm{dil}}$ and runaway LISA estimates with <strong>Stage-2 Branch-B exact FRW coexistence dilution ($\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$, retiring naive $9.61$, Tier-D #30)</strong>, <strong>scanned coexistence LISA deflagration ($\mathrm{SNR}\le 1{,}120.5$, retiring naive $2.7\times 10^6$, #31; absent in Branch A)</strong>, explicit joint CMB&ndash;reheating&ndash;leptogenesis points <strong>JP-A / JP-B</strong> ($3.12\text{--}3.29\sigma$ below ACT+Planck+DESI $n_s$), and a quantitative post-inflationary $N_{\mathrm{DW}}=1$ axion audit ($152.2\,\mu\mathrm{eV}$ on 7-layer while literal 6-layer overproduces $10.5\text{--}105\times$, #32).
+</p>
+
+{{PEDAGOGY_BOX}}
+
+<div class="ledger">
+  <div class="ledger-cell">
+    <span class="status-pill measured">Post-Inf. Axion &middot; 075 &middot; #32</span>
+    <div class="ledger-val">152.2 &mu;eV (7-Layer)</div>
+    <div class="ledger-label">Literal $N_5^{\mathrm{self}}=6$ ($f_a=M_{\mathrm{PQ}}$) overproduces $10.5\text{--}105\times$ (#32); 7-layer hits $152.2\,\mu\mathrm{eV}$ ($R_{\mathrm{top}}=3.03, d_{\min}=12$; 6-vs-7 wall tension open)</div>
+  </div>
+  <div class="ledger-cell">
+    <span class="status-pill preliminary">Joint CMB &amp; ACT Tension &middot; 075B</span>
+    <div class="ledger-val">n<sub>s</sub> = 0.9631&ndash;0.9637</div>
+    <div class="ledger-label">Living-vacuum $m_K=3.132\times 10^{13}\,\mathrm{GeV}$ JP-A / JP-B ($r=0.0038\text{--}0.0039$) sit <strong>$3.12\text{--}3.29\sigma$ below ACT+Planck+DESI</strong> ($0.9743\pm 0.0034$); low-$\xi_K=1.7$ contrast $0.9707$</div>
+  </div>
+  <div class="ledger-cell">
+    <span class="status-pill proven">Coexistence &Delta;<sub>dil</sub> &amp; LISA &middot; 075B</span>
+    <div class="ledger-val">&Delta;<sub>dil</sub> = 2.754 &middot; SNR &le; 1,120</div>
+    <div class="ledger-label">Stage-2 Branch B ($N=15$): exact FRW $\Delta_{\mathrm{dil}}^{\mathrm{coex}}=2.7543$ (#30) &amp; deflagration LISA $\mathrm{SNR}\le 1{,}120.5$ ($v_w\le 0.10$, retiring $2.7\times 10^6$, #31; absent in Branch A)</div>
+  </div>
+  <div class="ledger-cell">
+    <span class="status-pill measured">Tier B &middot; JUNO + DESI + F(K<sub>DE</sub>)R</span>
+    <div class="ledger-val">59.65 meV &middot; &Sigma;&minus;1 = &minus;1.283%</div>
+    <div class="ledger-label">Zero-SUSY <code>NH-1a</code> hits JUNO $-0.07\sigma$ ($\sum m_\nu=59.65\,\text{meV}$, $\delta_{\mathrm{CP}}^\ell=254.1^\circ$; holo C2 $59.52\,\text{meV}$, $239.2^\circ$); Stage-IV weak lensing $2.6\text{--}5.1\sigma$</div>
+  </div>
+</div>
+
+<section aria-labelledby="cosmo-genesis">
+  <h2 id="cosmo-genesis">1. No-Boundary $S^4$ Genesis, $F_{\text{Bessel}}(K)$ Inflation &amp; 2-Loop Radiative RG Corridor</h2>
+  <p>
+    Replacing the classical FRW initial singularity with a smooth Euclidean $4$-hemisphere $S^4_+$ ($a_E(\tau) = R\sin(\tau/R)$, $a_E(0) = 0, a_E'(0) = 1, a_E''(0) = 0$) glues with exact $C^1$ continuity at the equator onto Lorentzian de Sitter expansion $a_L(t) = R\cosh(t/R)$ (Module <code>57</code>, <code>EXP-LP-055</code>). Combining Gibbons&ndash;Hawking horizon entropy $S_{\text{dS}} = 8\pi^2 \bar{M}_{\text{Pl}}^2/H^2$ with the tensor spectrum yields the exact universal law $S_{\text{dS}} \cdot A_s \cdot r = 16$ ($S_{\text{dS}} = 2.175\times 10^{12}$ on the plateau). Note that the late-time dark-energy scalar $K_{\mathrm{DE}}$ is kept explicitly distinct from the early-universe inflaton $K$, with their UV relation left open.
+  </p>
+
+  <div class="equation-block" id="eq-cosmo-inflation">
+    <div class="eq-status-row">
+      <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 57, 61 &amp; 64</span>
+    </div>
+    $$
+    \begin{aligned}
+      \htmlData{symbol=S_dS}{\htmlClass{eq-symbol struct}{S_{\mathrm{dS}}}} \cdot \htmlData{symbol=A_s_prim}{\htmlClass{eq-symbol param}{A_s}} \cdot \htmlData{symbol=r_tensor}{\htmlClass{eq-symbol state}{r}} &= 16, \qquad \Omega(\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}) = 1 + \xi\,\htmlData{symbol=F_Bessel}{\htmlClass{eq-symbol struct}{F_{\mathrm{Bessel}}(K)}}, \qquad \frac{\Lambda_{\mathrm{Metric}}}{H_{\mathrm{inf}}} = 769.9, \qquad \frac{\Lambda_{\mathrm{Metric}}}{V_0^{1/4}} = 1.445 \gt 1
+    \end{aligned}
+    $$
+    <p class="eq-prompt">Click or press Enter on any colored symbol to inspect the no-boundary entropy law and Metric unitarity corridor.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">
+      <span class="label">Honest Sakharov $R^2$ No-Go &amp; Metric Unitarity</span>
+      Module <code>61</code> first rules out minimal 1-loop Sakharov induced $R^2$ inflation directly (matching Planck $A_s$ requires $N_{\text{eff}} = 1.106\times 10^{12}$, Module 61 floor $\gt 9.87\times 10^{11}$, exceeding Witness B&rsquo;s $\sim 838$ bulk species by $\gt 5\times 10^8\times$). Instead, a posited conformal-kinetic coupling $\Omega(K) = 1 + \xi_K^{\mathrm{UV}} F_{\text{Bessel}}(K)$ clears the conservative Metric unitarity boundary (with $\xi_K^{\mathrm{UV}} \in [10, 30]$ delivering $10\times\text{--}30\times$ Metric margin vs. $1.445\times$ at the earlier $\xi_K = 212.83$ benchmark). Post-inflation reheating reaches $T_{\text{reh}}^{\text{inf}} = 2.93\times 10^9\text{--}1.06\times 10^{10}\,\text{GeV} \gg T_c' \approx 5.02\,\text{TeV}$, ensuring an initially melted $K = 0$ $\mathrm{AdS}_5$ black-brane phase.
+    </div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.NoBoundaryGenesisStarobinskyInflationAndReheating.hartle_hawking_s4_no_boundary_gluing_and_ds_action"><code>hartle_hawking_s4_no_boundary_gluing</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.GenerationUniquenessInflationUnitarityAndDarkEnergyClosure.primordial_horizon_sakharov_nogo_and_unitarity_corridor"><code>primordial_horizon_sakharov_nogo_and_unitarity_corridor</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.holographic_5d_running_and_qcd_weak_coupling_percolation"><code>holographic_5d_running_and_qcd_weak_coupling_percolation</code></a>
+    </div>
+  </div>
+
+  <figure class="paper-figure">
+    <img src="{{ROOT}}/images/physics/fig63_no_boundary_genesis_coherence_inflation_and_reheating.png" alt="No-boundary S4 genesis, F_Bessel(K) plateau inflation, CMB vs Planck/ACT, and coupled reheating Boltzmann ODE" loading="lazy">
+    <figcaption>
+      <strong>Figure 63 (<code>EXP-LP-055</code>, Module 57):</strong> Euclidean $S^4$ South-Pole smoothness and $C^1$ Wick gluing, non-minimal $F_{\text{Bessel}}(K)$ plateau inflation against Planck 2018+BK18 and ACT DR6+DESI, cross-epoch supercooling shift $\Delta N_{\text{SC}}$, and live coupled reheating Boltzmann ODEs heating into the melted $K = 0$ $\mathrm{AdS}_5$ black-brane vacuum.
+    </figcaption>
+  </figure>
+
+  <h3 id="cosmo-rg-r5">2-Loop Inflaton RG Ceiling, Heavy WIMP-Inflaton Kill &amp; Radiative Portal&ndash;Seesaw Corridor (Module <code>69</code>, <code>EXP-LP-066</code>)</h3>
+
+  <div class="flag-callout">
+    <span class="flag-label">TIER-D RETIREMENTS #16 &amp; #17 (MODULE 69, EXP-LP-066) &middot; PERTURBATIVE RG &xi;<sub>K</sub> = 213 &amp; SINGLE-FIELD WIMP INFLATON</span>
+    <p style="margin:0;">
+      <strong>Tier-D #16 (Perturbative RG $\xi_K^{\mathrm{RG}}$ ceiling $\le 1.47$):</strong> Exact Buchbinder&ndash;Odintsov&ndash;Shapiro exponential RG envelopes ($\xi \lt 19/6$) and live 12-variable 2-loop RGEs across $(\lambda_P, y_N) \in [10^{-5}, 0.5]^2$ prove that starting from $|\xi_0| \le 1$ caps strictly at <strong>$\max\xi_K^{\mathrm{RG}}(\mu_{\mathrm{inf}}) \le 1.18$ ($n_P = 4$) / $1.47$ ($n_P = 10$)</strong>&mdash;permanently retiring any perturbative 1-/2-loop RG origin of $\xi_K = 213$. Any $\xi_K^{\mathrm{UV}} \in [10, 30]$ must enter as a separate UV/species matching input (declared open).<br>
+      <strong>Tier-D #17 (Single-field Metric inflaton = heavy Higgs-portal WIMP):</strong> Running 2-loop radiative $\lambda_K$ upward over $\Delta t = 28.9$ $e$-folds ($M_{\mathrm{IR}} \to \mu_{\mathrm{inf}}$) enforces a conservative Metric unitarity ceiling $\lambda_{HS} \le 5.02\times 10^{-3}$ ($\le 1.0\times 10^{-2}$ at the canonically normalized $\xi_K \lt 615$ wall), ruling out heavy thermal WIMP identification $S = K$. (In R6, official HEPData LZ 2024 independently kills the heavy $3.45\text{--}19.96\,\text{TeV}$ thermal singlet window even for separate $S \ne K$; Tier-D #19 below.)
+    </p>
+  </div>
+
+  <p>
+    Setting bare $\lambda_K(\mu_0) = 0$ at a matching scale $\mu_0$ trades bare $\lambda_K$ for $\mu_0$ (with a Coleman&ndash;Weinberg instability below $\mu_0$ flagged as open) and generates $\lambda_K(\mu_{\mathrm{inf}}) \gt 0$ radiatively via portal running ($2 n_P \lambda_P^2 \gt 4 n_N y_N^4$). Coupling radiative $\lambda_K(\lambda_P, y_N)$ to live Liddle&ndash;Leach reheating (with intermediate-condensate supercooling shift $\Delta N_{\mathrm{SC}} = 0.47\text{--}1.16$, center $0.754$) defines a two-sided corridor bounded below by BK18 ($r \lt 0.036$) and above by Metric unitarity:
+  </p>
+  <ul>
+    <li><strong>Two-Sided Radiative Corridor $\lambda_P \in [1.7\times 10^{-5}, 6.2\times 10^{-3}]$:</strong> Specifically $[1.69\times 10^{-5}, 6.18\times 10^{-3}]$ for $w_{\mathrm{rh}} = 1/3$ ($[1.88\times 10^{-5}, 6.18\times 10^{-3}]$ for $w_{\mathrm{rh}} = 0$).</li>
+    <li><strong>UV/Species Matching Branch $\xi_K^{\mathrm{UV}} = 20$ ($10\times\text{--}30\times$ Metric Margin) &amp; $3.12\text{--}3.29\sigma$ ACT-Ext Tension (<code>EXP-LP-075B</code>):</strong> Expanding around the living-vacuum minimum $K_0 = K_{4\mathrm{D}} = 1.474270$ ($m_K = 3.132\times 10^{13}\,\mathrm{GeV}$, shifted-field portal scale $v_K = 10^{14}\,\mathrm{GeV}$) with Stage-2 Branch-B exact FRW coexistence dilution $\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$ ($\Delta N_{\mathrm{PT}} = 0.6015$) yields explicit joint CMB&ndash;leptogenesis points <strong>JP-A</strong> ($n_s = 0.9631, r = 0.00388$, <strong>$-3.29\sigma$</strong> vs.\ ACT DR6+Planck+lensing+DESI $0.9743 \pm 0.0034$) and conditional unthermalized-Stage-2 reference <strong>JP-B</strong> ($n_s = 0.9637, r = 0.00377$, <strong>$-3.12\sigma$</strong>), while 3-RHN vacuum stability ($6 y_N^4 \lt n_P \lambda_P^2$) bounds $M_R = y_N v_K \lesssim (1.29\text{--}2.22)\times 10^{13}\,\text{GeV}$.</li>
+    <li><strong>Linear-Bessel ACT-DR6 Branch ($n_s = 0.9707, r = 0.0071$):</strong> Near the lower end of the corridor ($\lambda_P = 5\times 10^{-5}, \xi_K^{\mathrm{UV}} = 1.69, w_{\mathrm{rh}} = 1/3$), the linear-Bessel branch reaches <strong>$n_s = 0.9707, r = 0.0071$</strong> ($-1.11\sigma$ from ACT DR6 alone). <em>Honest caveat:</em> the UV origins of $\lambda_P$, $\xi_K^{\mathrm{UV}}$ (without species-loop $\lambda_K$ overshoot), and Coleman&ndash;Weinberg stabilization below $\mu_0$ all remain explicitly open.</li>
+  </ul>
+
+  <div class="equation-block" id="eq-cosmo-rg-corridor">
+    <div class="eq-status-row">
+      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 69 (Conditional EFT Interface)</span>
+    </div>
+    $$
+    \begin{aligned}
+      \max\xi_{\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}}^{\mathrm{RG}} \le 1.47 \ll 213, \qquad \lambda_P \in \bigl[1.7\times 10^{-5},\; 6.2\times 10^{-3}\bigr] \;\Longrightarrow\; \htmlData{symbol=r_tensor}{\htmlClass{eq-symbol state}{r}} = 0.0035\text{--}0.0071, \qquad 6 y_N^4 \lt n_P \lambda_P^2 \;\Longrightarrow\; M_R \lesssim (1.3\text{--}2.2)\times 10^{13}\,\mathrm{GeV}
+    \end{aligned}
+    $$
+    <p class="eq-prompt">Click or press Enter on any colored symbol to inspect the radiative portal&ndash;seesaw corridor and primordial tensor target.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.rg_nonminimal_exponential_ceiling_and_conformal_invariance"><code>rg_nonminimal_exponential_ceiling_and_conformal_invariance</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.planck_ridge_unitarity_corridor_and_portal_seesaw_stability"><code>planck_ridge_unitarity_corridor_and_portal_seesaw_stability</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.portal_reheating_liddle_leach_shift_and_ns_r_monotonicity"><code>portal_reheating_liddle_leach_shift_and_ns_r_monotonicity</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.inflaton_rg_unitarity_and_seesaw_substrate_bridge"><code>inflaton_rg_unitarity_and_seesaw_substrate_bridge</code></a>
+    </div>
+  </div>
+
+  <figure class="paper-figure">
+    <img src="{{ROOT}}/images/physics/fig74_inflaton_2loop_rg_nonminimal_ceiling_and_seesaw_amplitude_lock.png" alt="Two-loop inflaton RG non-minimal ceiling, heavy WIMP-inflaton kill, and radiative portal-seesaw corridor" loading="lazy">
+    <figcaption>
+      <strong>Figure 74 (<code>EXP-LP-066</code>, Module 69):</strong> Top: live 12-variable 2-loop RGE ceiling capping $\xi_K^{\mathrm{RG}}(\mu_{\mathrm{inf}}) \le 1.18\text{--}1.47 \ll 213$ (Tier-D #16), and 2D $(\lambda_P, y_N)$ radiative stability/unitarity phase map bounding 3-RHN $M_R \lesssim (1.3\text{--}2.2)\times 10^{13}\,\text{GeV}$ while killing single-field heavy WIMP inflation $S = K$ (Tier-D #17). Bottom: two-sided radiative corridor $\lambda_P \in [1.7\times 10^{-5}, 6.2\times 10^{-3}]$ from BK18 to Metric unitarity, UV/species branch $\xi_K^{\mathrm{UV}} \in [10, 30]$ ($n_s = 0.964\text{--}0.965, r = 0.0035\text{--}0.0038$), and linear-Bessel ACT-DR6 branch ($\lambda_P = 5\times 10^{-5}, \xi_K^{\mathrm{UV}} = 1.69, n_s = 0.9707, r = 0.0071$).
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="cosmo-gw">
+  <h2 id="cosmo-gw">2. ACT DR6 Kill of Bare QCD Percolation &amp; Weakly Coupled $N = 15$ ($k/M_5 = 0.889 \lt 1$) Custodial Trigger</h2>
+
+  <div class="flag-callout">
+    <span class="flag-label">TIER-D RETIREMENT #14 (MODULE 64, EXP-LP-061) &middot; BARE QCD-TRIGGERED PERCOLATION KILLED BY ACT DR6</span>
+    <p style="margin:0;">
+      In R3.1, single-copy $N = 5.85$ percolation sat in the strongly coupled 5D gravity regime ($k/M_5 = 1.66\text{--}2.75 \gt 1$). Pushing directly to weakly coupled $N = 15$ ($k/M_5 = 0.889 \lt 1$) with a <strong>bare QCD nucleation trigger</strong> ($T_{\mathrm{nuc}} = 0.232\,\text{GeV}$) over-supercools the universe by $\Delta N_{\mathrm{SC}} = 7.35\text{--}8.97$ $e$-folds, dragging the CMB tilt down to $n_s = 0.955\text{--}0.960$&mdash;<strong>excluded by ACT DR6+Planck+lensing+DESI at $-4.3\sigma$ to $-5.7\sigma$</strong> (while instantaneous reheating also exceeds $T_c'$ for $N \ge 6.16$). Bare QCD-triggered supercooled percolation is therefore <strong>permanently retired to Tier D</strong>.
+    </p>
+  </div>
+
+  <p>
+    <strong>Intermediate-Condensate Percolation Reparameterization &amp; Benchmark II Thermal History ($N = 15$, Modules <code>64 &amp; 67</code>, <code>EXP-LP-061 &amp; 064</code>):</strong> In Benchmark II, intermediate composite-Higgs condensation parameterizes the percolation trigger via <strong>$\Lambda_{\mathrm{conf}} = c_{\mathrm{cond}} f_H \in [122, 244]\,\text{GeV}$</strong> ($c_{\mathrm{cond}} \in [1/18, 1/9]$, central $183\,\text{GeV}$; counted as 1 continuous EFT input) at weakly coupled <strong>$N = 15$ ($k/M_5 = 0.889 \lt 1$)</strong>&mdash;shaving <strong>$-6.60$ $e$-folds</strong> relative to Module 64&rsquo;s bare QCD baseline (<strong>$\Delta N_{\mathrm{SC}} = 0.47\text{--}1.16$</strong>, center $0.754$ at $c_{\mathrm{cond}} = 1/12$). <strong>Benchmark II thermal history:</strong> at $N = 15, \Lambda_{\mathrm{IR}} = 4.4\,\text{TeV}$, Eq. $T_c'$ gives <strong>$T_c' \approx 0.925\,\text{TeV}$</strong> and instantaneous reheating $T_{\mathrm{rh}}^{\mathrm{inst}} \approx 1.534\,\text{TeV}$ (or $0.362 / 0.601\,\text{TeV}$ in <code>064</code>&rsquo;s normalization)&mdash;yielding a universal ratio <strong>$T_{\mathrm{rh}}^{\mathrm{inst}} / T_c' = 1.66 \gt 1$</strong>, which requires a mixed-phase plateau or delayed radion decay ($\Gamma_\chi \lt H_{\mathrm{vac}}$) to prevent immediate re-melting, and leaves <strong>Benchmark II baryogenesis open</strong>:
+  </p>
+  <ul>
+    <li><strong>Stage-2 Branch-B Coexistence Dilution ($\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$) &amp; Scanned Deflagration LISA Signal (<code>EXP-LP-075B</code>, <a href="{{ROOT}}/physics/standard-model/#sm-two-stage-hopping">Fig.&nbsp;83b</a>; Tier-D #30 &amp; #31):</strong> In R10-R2, Stage-2 Branch A (4D small-$N$ hypercolor $Sp(4)/SU(4)/SU(3)_{\mathrm{TC}}$) has $\Delta_{\mathrm{dil}}\approx 1$ and no coexistence plateau or LISA signal. In Stage-2 Branch B (holographic $N=15$, $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$), because $T_{\mathrm{rh}}^{\mathrm{inst}}/T_c' = 1.719 \gt 1$ ($\alpha_{\mathrm{nuc}} = 6.52$), prompt-decay bubbles enter a coexistence plateau with exact FRW entropy dilution <strong>$\Delta_{\mathrm{dil}}^{\mathrm{coex}} = \frac{1}{4}[(T_c'/T_n)^3 + 3 T_n/T_c'] = 2.754265$</strong> ($\Delta N_{\mathrm{PT}} = 0.6015$; retiring naive cubic $9.61$ and unphysical $0.405 \lt 1$ in <strong>Tier-D #30</strong>) and subsonic deflagrations ($v_w \ll c_s$). Across scanned $(v_w \le 0.10, \beta/H \ge 10)$ at aligned $f_H = 5.99\,\mathrm{TeV}$, coexistence LISA <strong>$\mathrm{SNR} = 1{,}120.5$</strong> ($v_w=0.10, \beta/H=10, 18.9\,\mathrm{mHz}$) down to $16.4$ ($0.05, 10$) and $2.52\times 10^{-4}$ ($0.05, 100$), formally retiring naive runaway $v_w=1$ LISA estimates ($2.4\text{--}2.7\times 10^6$, <strong>Tier-D #31</strong>).</li>
+    <li><strong>Historical Baseline &amp; Sphaleron Washout (<code>EXP-LP-054</code>, Fig.&nbsp;62):</strong> Earlier thick-wall <code>DOP853</code> bounce shooting (Derrick virial error $\le 1.78\times 10^{-6}$, confined-SM $T_c' \approx 5.02\,\text{TeV}$ vs. $T_{\mathrm{rh}} = 4.85\,\text{TeV}$) established the baseline CNR phase map and confirmed that post-crystallization reheating above $T_{\mathrm{EW}} = 131.7\,\text{GeV}$ washes out cold electroweak baryogenesis, directing baryogenesis to post-crystallization TeV $(B - L)$ leptogenesis in Benchmark I.</li>
+  </ul>
+
+  <figure class="paper-figure">
+    <img src="{{ROOT}}/images/physics/fig62_cosmic_coherence_ascent_bounce_gw_lisa_and_baryogenesis.png" alt="AdS5 Hawking-Page cosmic crystallization O(3)/O(4) bounces, CNR phase map, and LISA/ET/CE stochastic GW spectra" loading="lazy">
+    <figcaption>
+      <strong>Figure 62 (<code>EXP-LP-054</code>, Module 56):</strong> Baseline thick-wall $O(3)/O(4)$ dilaton bounce profiles (virial error $\le 1.78\times 10^{-6}$), Creminelli&ndash;Nicolis&ndash;Rattazzi eternal-inflation phase map, Caprini 2020 stochastic GW spectra against LISA, DECIGO, ET-D, CE-40km, and LIGO O5, and the post-reheating sphaleron washout audit (upgraded to weakly coupled $N = 15, k/M_5 = 0.889 \lt 1$ custodial-trigger percolation in Module 64/67, Figs.&nbsp;69 &amp; 72).
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="cosmo-dm">
+  <h2 id="cosmo-dm">3. Official HEPData LZ 2024 Kill of Heavy Singlet Dark Matter (Tier-D #19) &amp; Surviving $m_h/2$ Funnel / FIMP</h2>
+
+  <div class="flag-callout">
+    <span class="flag-label">TIER-D RETIREMENT #19 (R6, EXP-LP-067 PART 2) &middot; OFFICIAL HEPDATA LZ 2024 RETIRES HEAVY 3.45&ndash;19.96 TeV SINGLET DM</span>
+    <p style="margin:0;">
+      In R1&ndash;R5 (<code>EXP-LP-056</code>, Fig.&nbsp;64), an outdated LZ 2022 curve left an apparent perturbative heavy thermal singlet window at $3.45\text{--}19.96\,\text{TeV}$ on the plateau $\sigma_{\mathrm{SI}}^{\mathrm{plateau}} = 8.34\text{--}8.76\times 10^{-46}\,\text{cm}^2$. Checking directly against the <strong>official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) dataset (<code>10.17182/hepdata.155182</code>)</strong> in <code>EXP-LP-067</code> Part 2 (<a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75B</a>)&mdash;whose bound reaches <strong>$3.056\times 10^{-47}\,\text{cm}^2$ at $1\,\text{TeV}$ ($7.92\times$ stronger than LZ 2022)</strong>&mdash;pushes the heavy-singlet reopening threshold all the way up to <strong>$m_S^{\min} = 30.22\,\text{TeV}$</strong> ($f_N = 0.30$; $22.47\,\text{TeV}$ at $f_N = 0.26$), excluding $19.96\,\text{TeV}$ ($\lambda_{HS} = 2\pi$) by $1.49\times$ and $\lambda_{HS} = 4\pi/3$ by $2.20\times$. <strong>The entire $3.45\text{--}19.96\,\text{TeV}$ heavy thermal Higgs-portal singlet DM window is therefore permanently RETIRED (Tier-D #19)</strong>, leaving <strong>only</strong> two viable singlet regimes: the narrow <strong>$m_h/2 \approx 62.6\,\text{GeV}$ Higgs-resonance funnel ($[59.15, 62.63]\,\text{GeV}$)</strong> and <strong>FIMP freeze-in ($\lambda_{HS} = 2.38\times 10^{-11}$ at $100\,\text{GeV}$)</strong>.
+    </p>
+  </div>
+
+  <p>
+    Witness B&rsquo;s unique $n_1 = 1$ real $\mathbb{Z}_2$-odd scalar singlet $S$ couples through the Higgs portal $-\frac{1}{2}\lambda_{HS} S^2 |H|^2$. While the mass-independent heavy-singlet cancellation $\sigma_{\text{SI}}^{\text{plateau}} = 8.34\text{--}8.76\times 10^{-46}\,\text{cm}^2$ remains a verified algebraic identity (Module <code>58</code>), official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) now excludes the entire perturbative heavy branch below $30.22\,\text{TeV}$:
+  </p>
+
+  <div class="equation-block" id="eq-cosmo-dm-lepto">
+    <div class="eq-status-row">
+      <span class="status-pill falsified">Heavy Plateau Retired (LZ 2024 #19)</span>
+      <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 58&ndash;60</span>
+    </div>
+    $$
+    \begin{aligned}
+      \htmlData{symbol=sigma_SI_plat}{\htmlClass{eq-symbol struct}{\sigma_{\mathrm{SI}}^{\mathrm{plateau}}}} &= \frac{4 f_N^2 m_N^4}{m_h^4}\,\frac{c_{\mathrm{th}}}{\Omega_{\mathrm{obs}} h^2} = 8.342 \times 10^{-46}\,\mathrm{cm}^2\;\;\text{(LZ24: }m_S^{\min} = 30.22\,\mathrm{TeV}\text{)}, \qquad \htmlData{symbol=DeltaM_rad}{\htmlClass{eq-symbol op}{\frac{\Delta M_{\mathrm{rad}}}{\Gamma_N}}} = \frac{c_{\mathrm{RG}}}{\pi}\ln\!\left(\frac{M_U}{M_R}\right) = 10.204 \;\Longrightarrow\; \htmlData{symbol=eta_B}{\htmlClass{eq-symbol state}{\eta_B}} = 6.120 \times 10^{-10}
+    \end{aligned}
+    $$
+    <p class="eq-prompt">Click or press Enter on any colored symbol to inspect the LZ-retired heavy plateau and Benchmark I leptogenesis lock.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.DarkMatterFreezeOutSupercoolingDilutionAndDirectDetection.higgs_portal_singlet_relic_invariant_lz_reopening_and_unitarity"><code>higgs_portal_singlet_relic_invariant</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.DarkMatterFreezeOutSupercoolingDilutionAndDirectDetection.clr_coherence_dark_matter_survival_and_dilution_bridge"><code>clr_coherence_dark_matter_survival_and_dilution_bridge</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.NeutrinoSeesawPmnsAndResonantLeptogenesis.clr_coherence_neutrino_leptogenesis_cosmology_closure_bridge"><code>clr_coherence_neutrino_leptogenesis_cosmology_closure_bridge</code></a>
+    </div>
+  </div>
+
+  <ul>
+    <li><strong>Post-Inflationary $N_{\mathrm{DW}} = 1$ Modular PQ Axion Audit (6-Layer Overproduction vs.\ 7-Layer $152.2\,\mu\mathrm{eV}$) &amp; $1\%\text{--}10\%$ Singlet Kill (<code>EXP-LP-075 &amp; 075B</code>, <a href="{{ROOT}}/physics/standard-model/#sm-two-stage-hopping">Figs.&nbsp;83 &amp; 83b</a>; Tier-D #32 &amp; #33):</strong> Because Stage-2 TeV confinement precedes QCD axion oscillation ($T_c' \gg T_{\mathrm{osc}}$), there is zero axion dilution. On literal Stage 1A $N_5^{\mathrm{self}} = 6$, $f_a = M_{\mathrm{PQ}} = 7.29\times 10^{11}\,\mathrm{GeV}$ overproduces post-inflationary $N_{\mathrm{DW}} = 1$ axion DM by <strong>$10.5\times\text{--}105.3\times$ (Tier-D #32</strong>; post-hoc $M_{\mathrm{PQ}}/(2\pi)$ still overproduces at $R_{\mathrm{top}} \ge 1$). Stepping to unquenched <strong>$N_5^{\mathrm{self}} = 7$ hits $f_a = 3.75\times 10^{10}\,\mathrm{GeV}$ ($m_a = 152.2\,\mu\mathrm{eV}, R_{\mathrm{top}} = 3.03, d_{\min} = 12$)</strong> cleanly inside the $40\text{--}450\,\mu\mathrm{eV}$ MADMAX/ALPHA/BREAD simulation union ($d_{\min} = 11\text{--}13$), leaving the $19.5\times$ $N_5^{\mathrm{self}} = 6$ vs.\ $7$ Stage-1 wall tension explicitly open. Simultaneously, official LZ 2024 excludes perturbative $1\%\text{--}10\%$ subdominant heavy thermal singlets by $4.9\times\text{--}35.6\times$ (<strong>Tier-D #33</strong>), leaving zero-overcounting 100% DM partitions <strong>Option A</strong> ($100\%$ PQ axion) and <strong>Option B</strong> ($90\%$ PQ axion $+ 10\%$ FIMP freeze-in $\lambda_{HS} = 2.38\times 10^{-11}$; Binder cBE $m_h/2$ funnel $[60.0, 62.625]\,\mathrm{GeV}$ alt.).</li>
+    <li><strong>Honest $\Sigma_3$ Re-Thermalization Cliff &amp; PBH Microlensing:</strong> Any stable $22.27\,\text{TeV}$ triplet $\Sigma_3$ hits a sharp re-thermalization cliff above $T_{\text{rh}}^{\text{cliff}} = 0.817\,\text{TeV}$ and overcloses by $72.7\times$ (forcing $\Sigma_3$ and $\Sigma_8$ to decay promptly before BBN). Supercooled PBHs form at $M_H(4.85\,\text{TeV}) = 2.02\times 10^{-9}\,M_\odot$ with $f_{\text{PBH}} = 1.24\times 10^{-5} \ll 1.20\times 10^{-2}$ at $\delta_c = 0.50$ (clearing Subaru HSC while noting exponential sensitivity to $\delta_c$).</li>
+  </ul>
+
+  <figure class="paper-figure">
+    <img src="{{ROOT}}/images/physics/fig64_dark_matter_singlet_boltzmann_supercooling_and_pbh.png" alt="Historical EXP-LP-056 Boltzmann freeze-out of singlet dark matter (heavy window subsequently retired by official HEPData LZ 2024 in EXP-LP-067 Fig. 75B)" loading="lazy">
+    <figcaption>
+      <strong>Figure 64 (<code>EXP-LP-056</code>, Module 58 &mdash; Heavy Thermal Window Retired in R6 by <code>EXP-LP-067</code> <a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75B</a>):</strong> Live 4-channel <code>Radau</code> Boltzmann freeze-out of the $\mathrm{Str}[1]=0$ real singlet $S$, FIMP freeze-in, the $0.817\,\text{TeV}$ $\Sigma_3$ re-thermalization cliff, and Gouttenoire&ndash;Volansky PBH separation against Subaru HSC. Retained for provenance: updating from LZ 2022 to official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$, $7.92\times$ stronger) in <code>EXP-LP-067</code> retires the $3.45\text{--}19.96\,\text{TeV}$ heavy window (Tier-D #19, $m_S^{\min} = 30.22\,\text{TeV}$), leaving only the $m_h/2 \approx 62.6\,\text{GeV}$ resonance funnel and FIMP freeze-in alive.
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="cosmo-neutrinos">
+  <h2 id="cosmo-neutrinos">4. JUNO 2025 &amp; DESI DR2 Neutrino Clearance + Joint CMB&ndash;Leptogenesis Points (Mods <code>70, 78&ndash;80</code>, <code>EXP-LP-068/074/075B/076</code>)</h2>
+  <p>
+    In Module <code>67</code> / <code>EXP-LP-064</code> Part 3 (<a href="{{ROOT}}/physics/standard-model/#sm-modular-r5">Fig.&nbsp;72</a>), our calibrated DESI DR2 + Planck 2018 + CMB Lensing surrogate disfavors minimal weight-2 $A_4$ ($\sum m_\nu = 151.4\,\text{meV}$) at $4.0\text{--}5.1\sigma$ in $F(K_{\mathrm{DE}})R$ ($5.2\sigma$ in flat $\Lambda\text{CDM}$; Tier-D #15). Both active R10 flavor branches match <strong>JUNO&rsquo;s first $\sin^2\theta_{12}$ measurement</strong> within $0.07\sigma$ and cleanly clear published DESI DR2 flat-$\Lambda\text{CDM}$ ($64.2\,\text{meV}$): zero-SUSY Maa&szlig; <strong><code>NH-1a</code></strong> gives <strong>$\sum m_\nu = 59.65\,\text{meV}$</strong>, JUNO $-0.07\sigma$ standalone / $-0.03\sigma$ NuFIT 6.1, $m_{\beta\beta} = 3.07\,\text{meV}$, $\delta_{\mathrm{CP}}^\ell = 254.1^\circ$; holomorphic <strong>C1/C2</strong> gives <strong>$59.52\,\text{meV}$</strong>, JUNO $+0.01\sigma/+0.07\sigma$, $m_{\beta\beta} = 1.47\,\text{meV}$, $\delta_{\mathrm{CP}}^\ell = 239.2^\circ$. Full Einstein&ndash;Boltzmann evaluation remains open.
+  </p>
+  <p>
+    <strong>Joint CMB&ndash;Reheating&ndash;Leptogenesis Working Points (<code>EXP-LP-075B &amp; 076</code>, <a href="{{ROOT}}/physics/standard-model/#sm-two-stage-hopping">Figs.&nbsp;83b &amp; 84</a>):</strong> Spontaneous $\mathrm{Re}\,\tau \lt 0$ locks $\mathrm{sgn}(\eta_B)\cdot\mathrm{sgn}(\sin\delta_{\mathrm{CP}}^\ell) \lt 0$ with <strong>zero explicit CP phases</strong> across both holomorphic and Maa&szlig; branches. With Stage-2 Branch-B exact FRW coexistence dilution $\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$ and living-vacuum $m_K = 3.132\times 10^{13}\,\mathrm{GeV}$, <code>EXP-LP-075B</code> constructs explicit joint points fitting Planck <strong>$\eta_B = 6.12\times 10^{-10}$</strong>: self-consistent Branch-B non-thermal $K \to N_1 N_1$ <strong>JP-A</strong> ($M_1 = 5\times 10^{12}\,\mathrm{GeV}, n_s = 0.9631, r = 0.00388$) and conditional unthermalized-Stage-2 holomorphic SM thermal reference <strong>JP-B</strong> ($M_1 = 7.00\times 10^{11}\,\mathrm{GeV} \approx M_{\mathrm{PQ}}, n_s = 0.9637, r = 0.00377$), while zero-SUSY <code>NH-1a</code> fits $\eta_B$ at SM thermal $M_1 = 9.05\times 10^{12}\,\mathrm{GeV}$ or BB non-thermal $5.00\times 10^{12}\,\mathrm{GeV}$ (leaving UV origin of $v_K = 10^{14}\,\mathrm{GeV}$, Stage-1 melting at $H_*\approx 21 M_{\mathrm{PQ}}$, and pre-inflationary $\pm\tau$ vs.\ post-inflationary PQ timing open).
+  </p>
+
+  <figure class="paper-figure">
+    <img src="{{ROOT}}/images/physics/fig65_neutrino_seesaw_pmns_0nbb_and_resonant_leptogenesis.png" alt="10000-trial warped PMNS anarchy, 0nbb lobster plot with LEGEND-1000/nEXO, and live Boltzmann resonant leptogenesis" loading="lazy">
+    <figcaption>
+      <strong>Figure 65 (<code>EXP-LP-057</code>, Module 59):</strong> Baseline 10,000-trial warped Dirac ($99.8\%$ NO) and TeV Majorana seesaw ($96.6\%$ NO) PMNS distributions vs. NuFIT 6.0, $0\nu\beta\beta$ lobster plot with LEGEND-1000/nEXO reach ($S_4 \cong \Gamma_4 \subset S_5$ Branch I predicts $\sum m_\nu = 70.2\,\text{meV}$ and $m_{\beta\beta} = 2.90\,\text{meV}$), and Benchmark I stiff <code>Radau</code> Boltzmann trajectories fitted to $\eta_B = 6.12\times 10^{-10}$ (Benchmark II leptogenesis open).
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="cosmo-dark-energy">
+  <h2 id="cosmo-dark-energy">5. Exact Kaloper&ndash;Padilla Sign No-Go vs. Ghost-Free $F(K_{\mathrm{DE}})R$ Dark Energy &amp; Stage-IV Weak Lensing</h2>
+  <p>
+    Bare Kaloper&ndash;Padilla vacuum sequestering fails on an exact general-relativistic sign obstruction: the Einstein trace for pressureless dust plus $\Lambda$ is $R = \kappa(\rho_m + 4\rho_\Lambda)$, so imposing $\langle R \rangle_{4V} = 0$ forces a <strong>strictly negative residual vacuum energy $\rho_\Lambda^{\text{res}} = -\frac{1}{4}\langle \rho_m \rangle_{4V} \lt 0$</strong>! Even under a sign-flipped turnaround ansatz $\rho_\Lambda = +\frac{1}{4}\langle\rho_m\rangle_{4V}$, Module <code>61</code> proves $\sinh(2u_*) = 3 u_*$ ($u_* = 0.811066$), capping $\Omega_\Lambda \le \Omega_\Lambda^{\max} = 0.44914$ (excluded at $32.3\sigma$ Planck 2018 / $47.2\sigma$ Planck+DESI). Bare Kaloper&ndash;Padilla sequestering is permanently retired (Tier-D #5), leaving the <strong>full $\Lambda_{\text{obs}}$ magnitude ($V_0$) explicitly open</strong>. Allowing a separate infrared coherence scalar $K_{\mathrm{DE}}(z) \ne K$ to roll in ghost-free Jordan-frame $F(K_{\mathrm{DE}})R$ gravity ($F(K_{\mathrm{DE}}) = 1 + \alpha_F F_{\text{Bessel}}(K_{\mathrm{DE}})$, $Q_s \ge F \ge 1$, $c_s^2 = c_T^2 \equiv 1$, landing at $K_{\mathrm{DE}}(0) = 0 \implies \omega_{\text{BD}}(0) = \infty$ via a why-now shooting condition; one-loop Oklo clock protection against the $1.3\%$ $F$-shift remains open) yields an apparent phantom crossing $w_{\text{eff}} \lt -1$ at $z \gt 1.072$ and is statistically <strong>competitive with CPL at equal $k = 5$</strong> (<code>EXP-LP-023e</code>: $|\Delta\text{AIC}| \le 1.51$), pairing with QCD-anomaly-free $E=12, N=0$ birefringence (LiteBIRD $\beta_{\text{reio}}/\beta_{\text{rec}} = 0.61\text{--}0.63$) and a realistic <strong>$2.6\text{--}5.1\sigma$ Stage-IV weak-lensing test</strong> ($\Sigma - 1 = -1.283\%$ at $z = 1$, $0.5\%\text{--}0.25\%$ precision, degenerate with $\sigma_8$ unless broken via RSD/multi-probe tomography):
+  </p>
+
+  <div class="equation-block" id="eq-cosmo-void">
+    <div class="eq-status-row">
+      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 61 &amp; EXP-LP-023e/059</span>
+    </div>
+    $$
+    \begin{aligned}
+      \rho_\Lambda^{\mathrm{res}} = -\tfrac{1}{4}\langle \rho_m \rangle_{4V} \lt 0 \;\; (\Omega_\Lambda^{\max} = 0.44914), \qquad \htmlData{symbol=Sigma_void}{\htmlClass{eq-symbol state}{\Sigma(1)}} - 1 = \frac{1}{\htmlData{symbol=F_Bessel}{\htmlClass{eq-symbol struct}{F(K_{\mathrm{DE}}(1))}}} - 1 = -1.283\% \;\; (-1.612\%\text{ at }z = 1.5)
+    \end{aligned}
+    $$
+    <p class="eq-prompt">Click or press Enter on any colored symbol to inspect the retired KP sign no-go and Stage-IV weak-lensing discriminator.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-provenance">
+      <span>Lean 4:</span>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.GenerationUniquenessInflationUnitarityAndDarkEnergyClosure.kaloper_padilla_ceiling_phantom_crossing_and_void_lensing_discriminator"><code>kaloper_padilla_ceiling_phantom_crossing_and_void_lensing_discriminator</code></a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.GenerationUniquenessInflationUnitarityAndDarkEnergyClosure.clr_final_theoretical_closures_master_bridge"><code>clr_final_theoretical_closures_master_bridge</code></a>
+    </div>
+  </div>
+
+  <figure class="paper-figure">
+    <img src="{{ROOT}}/images/physics/fig67_generation_uniqueness_inflation_unitarity_and_dark_energy_closure.png" alt="Summary diagnostics: conditional generation uniqueness, Metric vs Palatini inflation unitarity, retired Kaloper-Padilla bound vs F(K)R dark energy, and Stage-IV weak lensing" loading="lazy">
+    <figcaption>
+      <strong>Figure 67 (<code>EXP-LP-059</code>, Module 61):</strong> Summary diagnostics across the cosmic timeline: conditional $(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$ generation&ndash;spectrum census, 2D Metric vs. Palatini $F_{\text{Bessel}}(K)$ inflation&ndash;reheating unitarity map, retired Kaloper&ndash;Padilla turnaround bound ($\Omega_\Lambda \le 0.4491$; exact sign no-go $\rho_\Lambda^{\text{res}} = -\frac{1}{4}\langle\rho_m\rangle \lt 0$) vs. coupled Jordan-frame $F(K_{\mathrm{DE}})R$ phantom crossing, and the global unscreened Stage-IV weak-lensing offset $\Sigma - 1 = -1.283\%$ at $z = 1$ ($2.6\text{--}5.1\sigma$ at $0.5\text{--}0.25\%$ precision with Euclid + DESI DR4 + LSST + SO).
+    </figcaption>
+  </figure>
+</section>

@@ -20,15 +20,19 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
   <span class="section-num">track 3 &middot; transformer anatomy &amp; lohecore</span>
 </nav>
 
 <h1>Transformer Anatomy, Compression &amp; LoheCore<span class="subtitle">Why frozen attention weights ($dK/dt = 0$) form a fiber bundle on a sphere—and how analytical geometry compresses and transports memory without neural network retraining</span></h1>
 
+<div class="track-bridge-bar">
+  Want the plain-English intuition first? Take the 7-minute visual guide: <a href="{{ROOT}}/learn/03-transformers-and-meaning.html">Lesson 03 &mdash; Transformers &amp; Meaning &rarr;</a>
+</div>
+
 <p class="lead">
-  A frozen pretrained transformer ($dK/dt = 0$) is not a black box executing opaque heuristics: read term by term, it is a discrete-time <dfn class="glossary-term" data-term="manifold">spherical oscillator</dfn> system whose <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LN shell</dfn> normalizes token directions onto $S^{D-1}$, whose <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> frequencies act as a $U(1)^{d_h/2}$ gauge connection along sequence position, and whose effective dynamics collapse onto a low-dimensional manifold inside a much wider fiber bundle. This track replaces every legacy mock curve and heuristic rule with measured spectra, analytical $U(1)$ <dfn class="glossary-term" data-term="ir_radar">IR-Radar</dfn> compression, <dfn class="glossary-term" data-term="sqrt_whitening">Gate 18</dfn> cross-tokenizer memory transport, and the audited <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> architecture—alongside every falsification and structural boundary.
+  Inside a frozen pretrained transformer ($dK/dt = 0$), every connection weight stays fixed in stone during reading. Look beneath the surface and it behaves like a spherical globe of coupled rhythms: each layer nudges word directions across a shared unit sphere while position rotations act like tiny clock hands keeping track of order. Below, we unpack that <dfn class="glossary-term" data-term="manifold">spherical manifold</dfn> quantitatively&mdash;connecting the <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LN shell</dfn> on $S^{D-1}$, <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> $U(1)^{d_h/2}$ gauge transport, measured spectra, analytical $U(1)$ <dfn class="glossary-term" data-term="ir_radar">IR-Radar</dfn> compression, <dfn class="glossary-term" data-term="sqrt_whitening">Gate 18</dfn> cross-tokenizer memory transport, and the audited <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> architecture&mdash;alongside every falsification and structural boundary.
 </p>
 
 {{PEDAGOGY_BOX}}

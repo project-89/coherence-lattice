@@ -11,12 +11,45 @@
   "status_label": "PROVEN (Lean 4) · FABLE R4 PASS",
   "title": "The Analytical Shape of Shared Representations",
   "subtitle": "InfoNCE ≡ Nematic Lohe physics, spectral water-filling ceilings, live 5-LLM steering (E6 v4), and the E7b K! symmetry barrier",
+  "plain_hook": "The shared geometry of language emerges analytically from coupled oscillators on a sphere—no neural networks or gradient descent required.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "Why do independent large language systems keep converging onto the exact same spherical shape of meaning, and can we derive that geometry directly from physics instead of brute-force optimization?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Machine-checked proofs show that second-order contrastive alignment is algebraically identical to Nematic Lohe coupled-oscillator physics on a unit sphere. Solving that spherical equilibrium directly—with zero neural networks and zero gradient descent—recovers the shared manifold of five independent frozen language models and causally steers all five."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "This reframes shared representations as discovering a pre-existing geometric equilibrium rather than sculpting arbitrary weights. It also exposes exact mathematical boundaries, including why unanchored cross-domain alignment hits a factorial symmetry barrier and how full-rank kernels cure rank collapse."
+    }
+  ],
+  "visual_caption": "Coupled unit vectors relaxing across a sphere under Nematic Lohe physics, settling naturally onto a balanced invariant ring without a single learned weight.",
+  "pdf_url": "",
   "tldr": "Proves algebraically and in Lean 4 that second-order InfoNCE contrastive geometry is identical to Nematic Lohe coupled-oscillator physics on the hypersphere S^{D-1} (analytic error = 0; Float64 roundoff ≤ 2.22e-16). Constructs zero-NN analytical manifolds matching five independent frozen LLMs (66.55%–68.61% plateau) and causally steering all five recipients (E6 v4: 24.61% vs. 2.92% null) while proving the exact K! unanchored domain-swap barrier.",
   "metrics": [
-    { "label": "InfoNCE ≡ Nematic Lohe", "value": "≤ 2.22e-16", "note": "Exact Lean 4 algebraic identity (Float64 roundoff)" },
-    { "label": "Higham NCM Correspondence", "value": "CKA 0.9991", "note": "Zero-gradient projection onto correlation cone" },
-    { "label": "E6 v4 Live 5-LLM Steering", "value": "24.61% vs 2.92%", "note": "Replicated across 5/5 frozen recipient LLMs" },
-    { "label": "CPU Verifier Runtime", "value": "0.02 s", "note": "1-command pure NumPy + SciPy reproducer" }
+    {
+      "label": "InfoNCE ≡ Nematic Lohe",
+      "value": "≤ 2.22e-16",
+      "note": "Exact Lean 4 algebraic identity (Float64 roundoff)"
+    },
+    {
+      "label": "Higham NCM Correspondence",
+      "value": "CKA 0.9991",
+      "note": "Zero-gradient projection onto correlation cone"
+    },
+    {
+      "label": "E6 v4 Live 5-LLM Steering",
+      "value": "24.61% vs 2.92%",
+      "note": "Replicated across 5/5 frozen recipient LLMs"
+    },
+    {
+      "label": "CPU Verifier Runtime",
+      "value": "0.02 s",
+      "note": "1-command pure NumPy + SciPy reproducer"
+    }
   ],
   "core_equation_id": "eq-paper-zero-nn",
   "core_equation_badge": "PROVEN (Lean 4) · ZeroNNFrontier",

@@ -1,12 +1,12 @@
 <!-- @meta
 {
-  "title": "Mathematical Toolkit (Curriculum)",
+  "title": "Curriculum — 13 Deep Math Modules + 5 Plain-Geometry Cosmos Modules",
   "track": "curriculum",
-  "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "From a single tone to the hypersphere, SVD/Procrustes, free energy, and Lean 4 graphs — assuming zero prior math",
-  "description": "Three-tier interactive mathematical toolkit: Beginner (sound workshop, rotations), Intermediate (topology, frozen transformer anatomy, gauge holonomy, graph spectra, von Mises, SO(D), SVD & Procrustes, free energy & entropy), and Advanced (Lohe hypersphere, living K, BKT transition, coarse-graining, formal proof & Lean 4).",
+  "trackLabel": "Curriculum & Toolkit",
+  "subtitle": "Eighteen interactive modules: thirteen deep mathematical derivations plus five zero-jargon plain-geometry lessons covering the entire physics & cosmology story",
+  "description": "Coherence Lattice Interactive Curriculum (18 modules): 13 deep math modules (sound, rotations, topology, transformers, holonomy, graph spectra, von Mises, SO(D), SVD/Procrustes, free energy, Lohe hypersphere, living K, BKT, RG, Lean 4) plus Part IV: The Universe in Plain Geometry (5 zero-math interactive physics & cosmology lessons).",
   "wide": true,
-  "prev": { "label": "Glossary & Prerequisites", "href": "/glossary.html" },
+  "prev": { "label": "Core Journey (5 Lessons)", "href": "/learn/" },
   "next": { "label": "00. Phase, Beats & Sync", "href": "/curriculum/sections/00-phase-and-sound.html" },
   "prerequisites": [],
   "layerTags": ["intuition", "interactive", "formalism", "evidence"],
@@ -15,26 +15,33 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Paradigm Home</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
-  <span class="section-num">Track 0 &middot; Mathematical Toolkit</span>
+  <a href="{{ROOT}}/learn/">Core Journey</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Advanced Math &amp; Physics Class</span>
 </nav>
 
-<h1>Mathematical Toolkit<span class="subtitle">From a single tone to hyperspheres, Procrustes, free energy, and Lean 4 — assuming zero prior math</span></h1>
+<h1>Interactive Math &amp; Physics Curriculum<span class="subtitle">Thirteen deep mathematical modules plus five zero-jargon plain-geometry lessons on the universe from $t = 0$ to today</span></h1>
 
 <p class="lead">
-  The unified paradigm moves through real geometry, statistical physics, and machine-checked formalization. Whenever a word stops you&mdash;<em>phase</em>, <em>rotation</em>, <em>holonomy</em>, <em>Fiedler vector</em>, <em>singular value</em>, <em>free energy</em>, or <em><code>sorry: 0</code></em>&mdash;this toolkit builds that idea from physical intuition first, lets you hear or drag it live, and puts the formal notation last.
+  This class holds the complete mathematical engine beneath Coherence Lattice&mdash;from audible beating tones and 2D Chladni wave plates to graph Laplacians, gauge holonomy, closed-form Procrustes rotations, BKT vortex unbinding, renormalization flows, and Lean 4 formal verification.
 </p>
+
+<div class="predict-card">
+  <div class="predict-kicker">New to Coherence Lattice?</div>
+  <p class="no-indent">
+    Start with our calm, five-lesson <a href="{{ROOT}}/learn/"><strong>Core Journey (~35 minutes, no prerequisites)</strong></a> to feel the full arc first&mdash;from the Coherence Theorem and 3D Frames to Transformers, Universe Lattices, and the Living Mind&mdash;then return here whenever you want to derive a tool in full mathematical detail.
+  </p>
+</div>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="tier-beginner">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:1.8em 0 0.4em;">
-    <span class="layer-badge intuition">Tier 1 &middot; Beginner</span>
-    <h2 id="tier-beginner" style="margin:0;">Hear It First</h2>
-  </div>
+  <div class="beat-kicker" style="margin-top:2rem;">Foundations &middot; Part I</div>
+  <h2 id="tier-beginner" style="margin-top:0.2rem;">Hear &amp; Touch the Geometry</h2>
   <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
-    Phase, sound, resonance, and rigid shape. Zero math prerequisites; ears recommended.
+    Phase, resonance, standing wave patterns, and rigid isometry. No prerequisites; ears recommended.
   </p>
 
   <div class="card-grid">
@@ -65,12 +72,10 @@
 </section>
 
 <section aria-labelledby="tier-intermediate">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2.2em 0 0.4em;">
-    <span class="layer-badge formalism">Tier 2 &middot; Intermediate</span>
-    <h2 id="tier-intermediate" style="margin:0;">The Language of Structure</h2>
-  </div>
+  <div class="beat-kicker" style="margin-top:2.4rem;">Structure &amp; Symmetry &middot; Part II</div>
+  <h2 id="tier-intermediate" style="margin-top:0.2rem;">The Language of Geometry</h2>
   <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
-    One geometric or physical tool per module, connecting intuitive pictures directly to Tracks 1&ndash;5.
+    One geometric or physical tool per module, connecting intuitive pictures directly to every research track.
   </p>
 
   <div class="card-grid">
@@ -124,7 +129,7 @@
 
     <a class="pillar-card" href="{{ROOT}}/curriculum/sections/svd-procrustes.html">
       <div class="pillar-card-head">
-        <h3>NEW &middot; SVD &amp; Procrustes</h3>
+        <h3>SVD &amp; Procrustes</h3>
         <span class="card-meta">Closed-Form</span>
       </div>
       <p>Rotate&ndash;stretch&ndash;rotate ($A = U\Sigma V^\top$), participation ratio $d_{\text{eff}}$, and exact Procrustes solver $Q^\star = UV^\top$.</p>
@@ -132,7 +137,7 @@
 
     <a class="pillar-card" href="{{ROOT}}/curriculum/sections/free-energy-entropy.html">
       <div class="pillar-card-head">
-        <h3>NEW &middot; Free Energy &amp; Entropy</h3>
+        <h3>Free Energy &amp; Entropy</h3>
         <span class="card-meta">$F = E - TS$</span>
       </div>
       <p>From ink in water to $F = E - TS$, polar vs. nematic liquid-crystal order, and $C = I_\phi \cdot \rho$ vs. $\|C\|_F^2$.</p>
@@ -141,12 +146,10 @@
 </section>
 
 <section aria-labelledby="tier-advanced">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2.2em 0 0.4em;">
-    <span class="layer-badge evidence">Tier 3 &middot; Advanced</span>
-    <h2 id="tier-advanced" style="margin:0;">The Frontier&rsquo;s Mathematics</h2>
-  </div>
+  <div class="beat-kicker" style="margin-top:2.4rem;">Frontier Dynamics &amp; Proofs &middot; Part III</div>
+  <h2 id="tier-advanced" style="margin-top:0.2rem;">Hyperspheres, Critical Walls &amp; Lean 4</h2>
   <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
-    Where the toolkit meets the Core Law, critical phase walls, scale invariance, and machine-checked Lean 4 verification.
+    Where the toolkit meets living couplings, critical phase transitions, renormalization fixed points, and machine-checked verification.
   </p>
 
   <div class="card-grid">
@@ -184,10 +187,68 @@
 
     <a class="pillar-card" href="{{ROOT}}/curriculum/sections/formal-proof-lean.html">
       <div class="pillar-card-head">
-        <h3>NEW &middot; Formal Proof &amp; Lean 4</h3>
+        <h3>Formal Proof &amp; Lean 4</h3>
         <span class="status-pill proven">0 sorry</span>
       </div>
       <p>Plain-language guide to propositions, <code>AXIOM_ALLOWLIST</code>, <code>sorry: 0</code>, and live <code>lean_foundation.json</code> proof DAG traversal.</p>
+    </a>
+  </div>
+</section>
+
+<section aria-labelledby="tier-cosmos">
+  <div class="beat-kicker" style="margin-top:2.4rem;">Zero-Math Physics &amp; Cosmology &middot; Part IV</div>
+  <h2 id="tier-cosmos" style="margin-top:0.2rem;">The Universe in Plain Geometry</h2>
+  <p class="no-indent" style="color:var(--text-soft);font-style:italic;">
+    Five approachable, zero-prerequisite interactive lessons telling the complete Coherence Lattice physics &amp; cosmology story with live browser toys, analogies, and candid falsification scoreboards.
+  </p>
+
+  <div class="card-grid">
+    <a class="pillar-card" href="{{ROOT}}/curriculum/cosmos/">
+      <div class="pillar-card-head">
+        <h3>Part IV Hub &middot; Plain Geometry</h3>
+        <span class="card-meta">5 Lessons</span>
+      </div>
+      <p>Start here for the calm, zero-jargon roadmap spanning living liquid-crystal spacetime, black holes, 3 families, cosmic history, and 2026&ndash;2040 tests.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/cosmos/01-liquid-crystal-spacetime.html">
+      <div class="pillar-card-head">
+        <h3>12. Liquid-Crystal Spacetime</h3>
+        <span class="card-meta">GW Toy</span>
+      </div>
+      <p>Toggle Rigid Solid Crystal vs. Living Liquid Crystal to see why LIGO GW170817 rules out rigid grids and how fluidized bonds bend gravity smoothly.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/cosmos/02-black-holes-cosmic-hard-drives.html">
+      <div class="pillar-card-head">
+        <h3>13. Black Holes as Hard Drives</h3>
+        <span class="card-meta">Page Curve</span>
+      </div>
+      <p>Drop a secret diary bit into a finite Coherence Core, slide past 50% Page time, and watch every bit return unitarily via the Hayden&ndash;Preskill mirror.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/cosmos/03-cosmic-sudoku-three-families.html">
+      <div class="pillar-card-head">
+        <h3>14. The Cosmic Sudoku (3 Families)</h3>
+        <span class="card-meta">(3, 7, 5, 1)</span>
+      </div>
+      <p>Test 2, 3, 4, and 5 families against force unification and proton decay, then slide particles down the warped 5D hallway mass dial.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/cosmos/04-cosmic-timeline.html">
+      <div class="pillar-card-head">
+        <h3>15. From $t = 0$ to Today</h3>
+        <span class="card-meta">6 Cosmic Eras</span>
+      </div>
+      <p>Scrub across 13.8 billion years from a smooth no-boundary start through inflation, matter beating antimatter, dark matter, neutrinos, and dark energy.</p>
+    </a>
+
+    <a class="pillar-card" href="{{ROOT}}/curriculum/cosmos/05-how-to-prove-us-wrong.html">
+      <div class="pillar-card-head">
+        <h3>16. How to Prove Us Wrong</h3>
+        <span class="card-meta">2026&ndash;2040</span>
+      </div>
+      <p>Explore the upcoming detectors (LIGO O5, LISA, MADMAX/ALPHA, DUNE/JUNO/Hyper-K, JILA/ACME III, XLZD, Euclid/DESI) that can kill our framework, plus 35 retired ideas &amp; 4 open frontiers.</p>
     </a>
   </div>
 </section>

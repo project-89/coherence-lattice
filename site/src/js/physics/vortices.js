@@ -4,7 +4,7 @@ import "./glossary_terms.js";
    Ported cleanly to common.js & fiedler.js.
    ================================================================ */
 
-import { palette, setupHiDPICanvas, makeTunable, runWhenVisible } from '../common.js';
+import { palette, setupHiDPICanvas, makeTunable, runWhenVisible, redrawOnTheme } from '../common.js';
 import { computeFiedler, gridLaplacian, gridFiedlerSensitivity } from '../fiedler.js';
 
 function wrapPi(a) {
@@ -82,7 +82,7 @@ function initLoop() {
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(th[i]) * 11, py - Math.sin(th[i]) * 11); ctx.stroke();
     }
 
-    ctx.fillStyle = Q === 0 ? P.textSoft : (Q > 0 ? P.vortex : P.blue);
+    ctx.fillStyle = Q === 0 ? P.textSoft : (Q > 0 ? P.seriesA : P.seriesB);
     ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.fillText(`Q = ${Q >= 0 ? '+' : ''}${Q}`, cx, cy + 7);
@@ -100,7 +100,7 @@ function initLoop() {
     for (let i = 0; i < N; i++) {
       const d = wrapPi(th[(i + 1) % N] - th[i]);
       const bh = (d / Math.PI) * (rh / 2 - 12);
-      ctx.fillStyle = d >= 0 ? P.accent : P.blue;
+      ctx.fillStyle = d >= 0 ? P.seriesA : P.seriesB;
       if (bh >= 0) ctx.fillRect(rx + i * bw + 2, ry + rh / 2 - bh, bw - 4, bh);
       else ctx.fillRect(rx + i * bw + 2, ry + rh / 2, bw - 4, -bh);
     }
@@ -110,8 +110,7 @@ function initLoop() {
     }
   }
   setCharge(1);
-  runWhenVisible(c, draw);
-  document.addEventListener('themechange', draw);
+  redrawOnTheme(draw);
 }
 
 function initVortexAnatomy() {
@@ -169,11 +168,11 @@ function initVortexAnatomy() {
         if (q > 0) pPlus++;
         if (q < 0) pMinus++;
         if (q !== 0) {
-          ctx.fillStyle = q > 0 ? P.vortex : P.blue;
+          ctx.fillStyle = q > 0 ? P.seriesA : P.seriesB;
           ctx.globalAlpha = 0.25;
           ctx.fillRect(gx + x * cell, gy + y * cell, cell, cell);
           ctx.globalAlpha = 1;
-          ctx.fillStyle = q > 0 ? P.vortex : P.blue;
+          ctx.fillStyle = q > 0 ? P.seriesA : P.seriesB;
           ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
           ctx.textAlign = 'center';
           ctx.fillText(q > 0 ? '+' : '−', gx + (x + 0.5) * cell, gy + (y + 0.72) * cell);
@@ -207,10 +206,10 @@ function initVortexAnatomy() {
     ctx.fillText('Single vortices radiate log-energy;', rx, 122);
     ctx.fillText('bound +/− pairs screen each other.', rx, 140);
 
-    ctx.fillStyle = P.vortex;
+    ctx.fillStyle = P.seriesA;
     ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText(`+1 vortices: ${pPlus}`, rx, 184);
-    ctx.fillStyle = P.blue;
+    ctx.fillStyle = P.seriesB;
     ctx.fillText(`−1 antivortices: ${pMinus}`, rx, 206);
     ctx.fillStyle = P.text;
     ctx.fillText(`Net charge Q = ${pPlus - pMinus}`, rx, 228);
@@ -219,8 +218,8 @@ function initVortexAnatomy() {
       ro.innerHTML = `<span>+1 cores: <strong>${pPlus}</strong></span><span>−1 cores: <strong>${pMinus}</strong></span><span>Total Q = <strong>${pPlus - pMinus}</strong></span>`;
     }
   }
-  runWhenVisible(c, draw);
-  document.addEventListener('themechange', draw);
+  draw();
+  redrawOnTheme(draw);
 }
 
 function initNucleation() {
@@ -299,7 +298,7 @@ function initNucleation() {
         if (q !== 0) {
           ctx.fillStyle = '#ffffff';
           ctx.beginPath(); ctx.arc(gx + (x + 0.5) * cell, gy + (y + 0.5) * cell, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = q > 0 ? P.vortex : P.blue;
+          ctx.fillStyle = q > 0 ? P.seriesA : P.seriesB;
           ctx.beginPath(); ctx.arc(gx + (x + 0.5) * cell, gy + (y + 0.5) * cell, 3, 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -313,9 +312,9 @@ function initNucleation() {
     ctx.font = '12px system-ui, -apple-system, sans-serif';
     ctx.fillText(`K = ${K.toFixed(2)}  (K_BKT = 2/π ≈ 0.64)`, rx, 74);
     ctx.fillText(K < 0.64 ? 'Free vortex plasma regime' : 'Bound pairs / quasi-long-range order', rx, 98);
-    ctx.fillStyle = P.vortex;
+    ctx.fillStyle = P.seriesA;
     ctx.fillText(`+1 defects: ${pPlus}`, rx, 140);
-    ctx.fillStyle = P.blue;
+    ctx.fillStyle = P.seriesB;
     ctx.fillText(`−1 defects: ${pMinus}`, rx, 162);
 
     if (ro) {

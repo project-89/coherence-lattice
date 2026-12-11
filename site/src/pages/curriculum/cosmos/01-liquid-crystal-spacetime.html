@@ -1,0 +1,125 @@
+<!-- @meta
+{
+  "title": "12. Spacetime as a Living Liquid Crystal",
+  "track": "curriculum",
+  "trackLabel": "Part IV · Universe in Plain Geometry",
+  "subtitle": "Why empty space cannot be a rigid solid grid like diamond, and how melting static rigidity turns spacetime into a living liquid crystal that bends gravity smoothly",
+  "description": "Zero-jargon interactive lesson: launch + and × polarized gravitational waves through a Rigid Solid Crystal vs. a Living Liquid Crystal to see why LIGO GW170817 rules out fixed crystals and how fluidized lattices restore smooth gravity.",
+  "prerequisites": [],
+  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
+  "scripts": ["/js/curriculum/cosmos_toys.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/">Curriculum</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/cosmos/">Part IV &middot; Plain Geometry</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Lesson 12 / 16</span>
+</nav>
+
+<h1>12. Spacetime as a Living Liquid Crystal<span class="subtitle">Why a frozen crystal grid fails gravitational-wave detectors on day one&mdash;and how melting rigid stiffness lets space stay smooth to waves while still curving around stars</span></h1>
+
+<p class="lead">
+  If you picture space as being made of tiny building blocks, the first image that comes to mind is a neat solid crystal&mdash;like a 3D chessboard or the atomic grid inside a diamond. It feels clean and intuitive. There is just one fatal problem: <strong>nature already proved empty space is not a rigid crystal</strong>.
+</p>
+
+<h2>The Crystal Trap: Waves That Split in Two</h2>
+
+<p>
+  Drop a pebble into a calm pond and ripples spread out in perfect circles. Now imagine ripples traveling through a rigid crystal like quartz or calcite. Because the crystal has fixed horizontal, vertical, and diagonal axes, waves vibrating along one crystal axis move at a <em>different speed</em> than waves vibrating along a diagonal axis. Physicists call this splitting <strong>birefringence</strong>.
+</p>
+
+<p>
+  Gravitational waves come in two stretching shapes (called <strong>polarizations</strong>): a <strong>plus (<code>+</code>)</strong> shape that stretches up-down then left-right, and a <strong>cross (<code>&times;</code>)</strong> shape tilted by 45 degrees. If spacetime were a rigid 4D crystal, those two shapes would separate in flight&mdash;one arriving far ahead of the other. In 2017, when the Laser Interferometer Gravitational-Wave Observatory (<strong>LIGO</strong>) detected ripples from two colliding neutron stars (an event named GW170817), the waves traveled 130 million light-years and arrived cleanly together, ruling out rigid 4D crystal grids by more than ten trillion times.
+</p>
+
+<div class="predict-card">
+  <div class="predict-kicker">Pause &amp; Predict</div>
+  <p class="no-indent">
+    Look at the simulation below, starting in <strong>Rigid Solid Crystal</strong> mode. Watch what happens to the blue (<code>+</code>) and amber (<code>&times;</code>) ripples as they cross the grid. Now predict: if we let the lattice bonds constantly rewire so no fixed direction is preferred&mdash;melting it into a <strong>Living Liquid Crystal</strong>&mdash;will the two waves still split apart, or will they lock back together while still bending around the central mass well? Switch modes and test your prediction!
+  </p>
+</div>
+
+<figure class="interactive-panel learn-toy-stage" id="fig-cosmos-lc">
+  <canvas id="canvas-cosmos-lc" width="740" height="370" aria-label="Interactive comparison of + and × gravitational waves splitting inside a Rigid Solid Crystal versus traveling in lockstep across a Living Liquid Crystal"></canvas>
+  <div class="learn-controls-bar">
+    <div class="control-actions">
+      <button type="button" id="lc-mode-rigid" class="primary">Rigid Solid Crystal</button>
+      <button type="button" id="lc-mode-liquid">Living Liquid Crystal</button>
+      <button type="button" id="lc-launch">Launch Wave</button>
+    </div>
+    <div class="control">
+      <label for="lc-well-slider"><span>Central Mass Well</span> <span class="val" id="lc-well-val">55%</span></label>
+      <input id="lc-well-slider" type="range" min="0" max="100" step="1" value="55">
+    </div>
+  </div>
+  <div class="learn-status-line" id="lc-status" aria-live="polite">
+    Comparing rigid crystal wave splitting against living liquid-crystal lockstep propagation.
+  </div>
+  <figcaption>
+    <strong>Interactive Toy #1:</strong> Blue (<code>+</code>) and amber (<code>&times;</code>) stretching ripples cross the lattice toward the LIGO detector. Rigid crystal axes split their speeds by 5&ndash;34% (ruled out!). Letting the liquid-crystal bonds constantly rewire melts away rigid sideways stiffness (static shear) so both wave shapes arrive in exact lockstep while curving smoothly around mass.
+  </figcaption>
+</figure>
+
+<h2>The Liquid-Crystal Cure</h2>
+
+<p>
+  Think of the liquid crystal inside a television screen or a flock of starlings. Locally, every neighbor still coordinates cleanly with the exact same number of neighbors (five bonds meeting at every point in four dimensions, forming a balanced <code>4-Diamond</code> local neighborhood). Globally, however, the network continuously rewires so there is <strong>no permanent grid axis</strong> anywhere in space.
+</p>
+
+<p>
+  That simple shift solves two opposite problems at once: flat space loses its rigid sideways stiffness (static shear), so gravitational waves glide through with zero splitting, yet curving the fabric around a star or planet still costs real elastic bending energy&mdash;giving smooth, Einstein-like gravity.
+</p>
+
+<p>
+  Our large-volume stress tests also uncovered two sobering lessons about <strong>time and gravity</strong>: purely timeless 4D soups of triangles inevitably crumple into knots or wispy branches, and an apparent tree-gauge $1/r^2$ gravity signal turned out to be a random-rotation artifact caught by our own white-noise null test (now retired to Tier D). On an imposed causal time-layered grid, the lattice&rsquo;s 4D-vs.-5D bond mismatch fixes two of three CDT gravity couplings (with the volume coupling re-tuned), while proving a true massless continuum spin-2 graviton remains an open frontier.
+</p>
+
+<div class="equation-block" id="eq-cosmos-lc">
+  <div class="eq-status-row">
+    <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 47</span>
+    <span class="status-pill preliminary">Candidate Framework</span>
+  </div>
+  $$
+  \begin{aligned}
+  \htmlData{symbol=H_simplex}{\htmlClass{eq-symbol op}{H\!\left(\tfrac{4}{5},\hat{e}_a\right)}} &= -\tfrac{8}{5}\,\htmlData{symbol=P_minus}{\htmlClass{eq-symbol struct}{P_-(\hat{e}_a)}}, \qquad \htmlData{symbol=g_mu_nu}{\htmlClass{eq-symbol struct}{g_{\mu\nu}(x)}} \;\longleftarrow\; \text{fluidized elasticity of}\; \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}
+  \end{aligned}
+  $$
+  <p class="eq-prompt">Click or hover any colored symbol to see what each piece means in everyday language.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In plain English</span>
+    Every local node connects cleanly to its neighbors via a unique non-backtracking rule ($r = 4/5$) that prevents unstable &ldquo;ghost&rdquo; waves, while letting the bond network ($K_{ij}$) constantly flow erases rigid crystal axes so long waves feel only a smooth curved geometry $g_{\mu\nu}$.
+  </div>
+  <div class="eq-provenance">
+    <span>Technical Deep Dive:</span>
+    <a href="{{ROOT}}/physics/gravity/">Ch 01 &middot; 4D Simplicial Gravity &amp; Black Holes &rarr;</a>
+  </div>
+</div>
+
+<h2>30-Second Check</h2>
+
+<section class="recall-check" data-recall-id="cosmos-01" data-answer="b" aria-labelledby="recall-cosmos-01-q">
+  <div class="recall-kicker">Check Your Intuition</div>
+  <h3 class="recall-question" id="recall-cosmos-01-q">Why did our own math force us to retire rigid 4D crystal spacetime and move to a fluidized liquid crystal?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Not quite — rigid crystals actually allow waves to travel just fine, but they split the two wave polarizations (+ and ×) into different speeds!">
+      Because gravitational waves cannot move at all through a rigid crystal.
+    </button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Spot on! Rigid crystal axes act like calcite and split + and × gravitational waves by 5%–34% — immediately ruled out by LIGO. Melting static shear into a living liquid crystal erases that split while keeping gravity smooth.">
+      Because rigid crystal axes split + and &times; gravitational waves into different speeds&mdash;which LIGO ruled out&mdash;whereas a fluidized liquid crystal keeps them locked together.
+    </button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Actually, a living liquid crystal keeps local bond coordination (five neighbors per 4D point) intact — it melts only the frozen long-range crystal axes.">
+      Because liquid crystals have zero local neighbors or structure at all.
+    </button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<p class="no-indent" style="margin-top:2rem;">
+  Now that spacetime is a living, bounded-density fabric instead of an infinitely divisible sheet, what happens when a giant star collapses inside it? Step into <a href="{{ROOT}}/curriculum/cosmos/02-black-holes-cosmic-hard-drives.html"><strong>Lesson 13: Black Holes as Cosmic Hard Drives &rarr;</strong></a>
+</p>

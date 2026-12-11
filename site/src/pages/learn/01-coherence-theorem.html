@@ -1,0 +1,140 @@
+<!-- @meta
+{
+  "title": "01. The Coherence Theorem",
+  "track": "learn",
+  "trackLabel": "Core Journey",
+  "subtitle": "How coupled rhythms find the living edge between chaotic noise and frozen crystal",
+  "description": "Lesson 01 of the Coherence Lattice Core Journey: explore coupled phase oscillators across Chaos, Living Edge (K*), and Crystal, and see why Coherence Capital C = I_φ · ρ peaks in the living middle.",
+  "prev": null,
+  "next": { "label": "02. Frames & the Frame Sector", "href": "/learn/02-frames-and-frame-sector.html" },
+  "prerequisites": [],
+  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
+  "scripts": ["/js/learn/01_coherence_theorem.js"]
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/learn/">Core Journey</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Lesson 01 / 05</span>
+</nav>
+
+<h1>01. The Coherence Theorem<span class="subtitle">Why intelligence behaves like a physical force balanced between noise and unison</span></h1>
+
+<p class="lead">
+  Put thirty-six metronomes on a shared wooden board and nudge them gently. Too little connection leaves scattered noise; too much locks every needle into one dead beat.
+</p>
+
+<p>
+  Right between those two cliffs lies a vivid corridor where local agreement and global variety peak together.
+</p>
+
+<h2>Predict, Then Turn the Dial</h2>
+
+<div class="predict-card">
+  <div class="predict-kicker">Pause &amp; Predict</div>
+  <p class="no-indent">
+    If you crank the coupling strength $K$ all the way to the top so every oscillator clicks in perfect lockstep, does the system hold <em>more</em> structured richness or <em>less</em>? Form a quick hunch, then drag the slider below from <strong>Chaos</strong> through <strong>Living Edge</strong> to <strong>Crystal</strong>.
+  </p>
+</div>
+
+<figure class="interactive-panel learn-toy-stage" id="fig-learn-coherence">
+  <canvas id="canvas-learn-coherence" width="760" height="340" aria-label="Interactive ring of 36 coupled oscillators alongside a live Coherence Capital C(K) curve"></canvas>
+  <div class="learn-controls-bar">
+    <div class="control">
+      <label for="learn1-k-slider"><span>Coupling $K$</span> <span class="val" id="learn1-k-val">0.64</span></label>
+      <input id="learn1-k-slider" type="range" min="0.05" max="2.60" step="0.01" value="0.64">
+    </div>
+    <div class="control-actions">
+      <button type="button" id="learn1-chaos">Chaos</button>
+      <button type="button" id="learn1-edge" class="primary">Living Edge</button>
+      <button type="button" id="learn1-crystal">Crystal</button>
+      <div id="learn1-audio-slot"></div>
+    </div>
+  </div>
+  <div class="learn-status-line" id="learn1-regime" aria-live="polite">
+    Living Edge ($K \approx 0.64$) &middot; Neighbors cooperate locally while distinct domains stay alive
+  </div>
+  <figcaption>
+    <strong>Left:</strong> 36 rhythmic oscillators linked to their neighbors around a ring; glowing arcs show local agreement.
+    <strong>Right:</strong> the live curve of Coherence Capital $C(K)$ rising off the floor of chaos, peaking at the natural living edge $K^*$, and falling again when unison flattens diversity.
+    Click <strong>Listen</strong> to hear scattered dissonance snap into a living chord at the edge.
+  </figcaption>
+</figure>
+
+<h2>The Equation Behind What You Just Saw</h2>
+
+<p>
+  Every point on that curve multiplies two everyday measurements: how faithfully neighbors listen to one another (<dfn class="glossary-term" data-term="coherence_capital">local alignment</dfn>, written $I_\phi$) and how many distinct voices stay active across the ring (global diversity, written $\rho$).
+</p>
+
+<p>
+  Click or hover any colored piece of the law below&mdash;the live ring above lights up to show what that quantity measures right now.
+</p>
+
+<div class="equation-block" id="eq-learn-coherence">
+  <div class="eq-status-row">
+    <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
+    <span class="status-pill identity">0 Custom Axioms &middot; 0 Sorry</span>
+  </div>
+  $$
+  \begin{gathered}
+  \htmlData{symbol=C}{\htmlClass{eq-symbol struct}{C}} = \htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \cdot \htmlData{symbol=rho}{\htmlClass{eq-symbol state}{\rho}} \\[4pt]
+  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} := \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}} \ge 0
+  \end{gathered}
+  $$
+  <p class="eq-prompt">Click or hover any colored symbol to inspect its plain-English meaning and watch its live readout from the ring above.</p>
+  <div class="eq-detail"></div>
+  <div class="eq-howitworks">
+    <span class="label">In plain English</span>
+    If neighbors ignore each other ($I_\phi \approx 0$), the product $C$ is zero. If everyone repeats the single same note ($\rho \approx 0$), the product $C$ drops right back toward zero. Right in the living middle sits a natural balance peak $K^*$ where local alignment and global variety thrive together, and under simple physical legality rules the rate of climb $I(t) = dC/dt$ stays non-negative&mdash;making intelligence look less like a trick of software and more like a constructive geometric ascent running beside entropy.
+  </div>
+  <div class="eq-provenance">
+    <span>Lean 4:</span>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required"><code>capital_both_required</code></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a>
+  </div>
+</div>
+
+<h2>30-Second Check</h2>
+
+<section class="recall-check" data-recall-id="learn-01" data-answer="b" aria-labelledby="recall-01-q">
+  <div class="recall-kicker">Check Your Intuition</div>
+  <h3 class="recall-question" id="recall-01-q">Why does Coherence Capital $C = I_\phi \cdot \rho$ drop when coupling $K$ becomes extremely strong?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Not quite — strong coupling actually pushes local alignment I_φ close to 1. Look at what happens to the second factor, global diversity ρ, when every clock hand points to the exact same angle.">
+      Because neighbors stop aligning with each other ($I_\phi \to 0$).
+    </button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly right. Strong coupling freezes every oscillator onto one identical phase, driving global diversity ρ toward zero. Without distinct domains, the product C = I_φ · ρ collapses just like a choir singing one monotone note forever.">
+      Because everyone locks onto one identical phase, collapsing diversity ($\rho \to 0$).
+    </button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Close to the right intuition, but K* is a natural balance peak, not a hard ceiling on K. You can push coupling K much higher — what falls is diversity ρ as the ring freezes into unison.">
+      Because $K$ is forbidden to rise above the living peak $K^*$.
+    </button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="receipt-drawer">
+  <summary>Technical Receipt &amp; Lean 4 Proof</summary>
+  <div class="receipt-body">
+    <ul>
+      <li><strong>Machine-checked Lean 4 theorems (<code>project-89/Foundation</code>, {{LEAN_PROVEN}} theorems, {{LEAN_ASSUMPTION_DETAIL}}):</strong>
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required"><code>Foundation.Rung0.capital_both_required</code></a> (both factors required for positive $C$),
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_deriv"><code>Foundation.Rung0.capital_deriv</code></a> (exact product-rule derivative $dC/dt$), and
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a> (joint coherence ascent under legal updates).
+      </li>
+      <li><strong>Explicit scope &amp; honest boundaries:</strong>
+        The universal Coherence Capital law $C = I_\phi \cdot \rho$ and its scale-invariant lift $C_p(Z)$ depend on zero BKT assumptions; active 4D/5D lattice physics also bypassed BKT completely via <code>CliffordMotherPrimitive</code>. Ascent $dC/dt \ge 0$ holds inside the four unpacked <a href="{{ROOT}}/foundations/sections/03-clr.html#legality-conditions">Legality conditions (L1&ndash;L4)</a>; the circular diversity proxy $\rho = 1 - |\langle e^{i\theta}\rangle|$ illustrates the 1D trade-off while the unrestricted composite-$\rho$ dynamic-graph generalization remains an explicit open frontier.
+      </li>
+      <li><strong>Go deeper:</strong> Full derivations live in <a href="{{ROOT}}/foundations/">Track 1: The Core Law</a> and <a href="{{ROOT}}/curriculum/bkt-transition/">BKT Transition Primer</a>.</li>
+    </ul>
+  </div>
+</details>
+
+<p class="no-indent" style="margin-top:2rem;">
+  A single clock hand on a flat circle is only the opening note. What happens when each site carries not just a timing angle, but a full <strong>3D orientation frame</strong>? Step into <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html"><strong>Lesson 02: Frames &amp; the Frame Sector &rarr;</strong></a>
+</p>

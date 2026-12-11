@@ -1,0 +1,1474 @@
+{
+  "schema_version": "glossary/v1",
+  "updated": "2026-12-05",
+  "count": 76,
+  "tracks": [
+    "Core Law & Math",
+    "Manifolds & Zero-NN",
+    "Compression & Memory",
+    "Living Mind & GoC",
+    "Lattice Physics",
+    "Lean 4 Proofs"
+  ],
+  "terms": [
+    {
+      "key": "diamond-lattice",
+      "term": "3D Diamond Lattice (z = 4, Girth 6)",
+      "track": "Lattice Physics",
+      "status_class": "proven",
+      "status_label": "PROVEN SKELETON (Module 42)",
+      "intuition": "Unique 3D crystal uniting $sp^3$ tetrahedral coordination ($z = d + 1 = 4$), bipartite A/B sublattices, and girth-6 chair hexagons. Serves as the formal skeleton for both Zero-Kleinman analog-GR metamaterials and the unique $r = 4/5$ simplex-projector fermion.",
+      "formal_tex": "\\htmlData{symbol=z_coord}{\\htmlClass{eq-symbol param}{z = 4}} = \\htmlData{symbol=dim_d}{\\htmlClass{eq-symbol param}{d}} + 1, \\qquad \\mathrm{girth} = 6, \\qquad \\htmlData{symbol=span_R3}{\\htmlClass{eq-symbol struct}{\\mathrm{span}_{\\mathbb{R}^3}}}",
+      "link": "/physics/index.html",
+      "link_label": "Active Lattice Physics (Tiers A–D)",
+      "lean_decls": [
+        "Foundation.Rung2.SimplexProjectorAndLiquidCrystalGravity.simplex_projector_r45_algebra_chair_hex_trace_and_inversion"
+      ],
+      "lean_note": "Module 42 & 47 diamond skeleton proven; legacy April 2026 scalar-BKT 1/137 dressing retired to Tier D",
+      "used_in": [
+        "Lattice Physics (Tiers A–D)",
+        "Archived α Monograph"
+      ]
+    },
+    {
+      "key": "ir_radar",
+      "term": "Analytical U(1) IR-Radar & Fold-KV (M7+M8)",
+      "track": "Compression & Memory",
+      "status_class": "measured",
+      "status_label": "MEASURED (Opus-Audited)",
+      "intuition": "Block-averaging RoPE keys over $B$ tokens attenuates fast UV frequencies via the Dirichlet sinc kernel while keeping slow IR modes as a 54-byte compass that reversibly unfolds exact 3-bit cold pages ($\\mathrm{KL} = 8.8\\times 10^{-4}$).",
+      "formal_tex": "\\htmlData{symbol=UV_band}{\\htmlClass{eq-symbol param}{\\theta_m B \\lt \\pi/2}} \\;\\text{(IR compass)}, \\qquad \\htmlData{symbol=tree_depth}{\\htmlClass{eq-symbol struct}{d \\le \\lfloor\\log_c(T)\\rfloor}}",
+      "link": "/lohecore/03-fold-kv-and-ir-radar.html",
+      "link_label": "Track 3 §03 (Fold-KV & IR-Radar)",
+      "lean_decls": [
+        "Foundation.Rung0.contraction_depth_le_log"
+      ],
+      "lean_note": "Logarithmic contraction depth proven in FlatFoldRuntime.lean; KL=8.8e−4 measured in Gate 16A",
+      "used_in": [
+        "Compression & Memory",
+        "llama.cpp-fold"
+      ]
+    },
+    {
+      "key": "fiber_bundle_gauge",
+      "term": "Attention Fiber Bundle & GL Gauge Invariance",
+      "track": "Compression & Memory",
+      "status_class": "identity",
+      "status_label": "ALGEBRAIC IDENTITY",
+      "intuition": "Sequence positions form the base space while content vectors live in per-position fibers linked by RoPE. Value–output blocks obey $W_V W_O = (W_V G)(G^{-1} W_O)$ for any invertible $G \\in \\mathrm{GL}(d_h, \\mathbb{R})$.",
+      "formal_tex": "\\htmlData{symbol=val_Vx}{\\htmlClass{eq-symbol struct}{W_V W_O}} = (\\htmlData{symbol=val_Vx}{\\htmlClass{eq-symbol struct}{W_V}} G)(G^{-1} \\htmlData{symbol=val_Vx}{\\htmlClass{eq-symbol struct}{W_O}}), \\qquad G \\in \\mathrm{GL}(d_h, \\mathbb{R})",
+      "link": "/lohecore/02-spectral-collapse-and-bundle.html",
+      "link_label": "Track 3 §02 (Bundle & Spectra)",
+      "lean_decls": [],
+      "lean_note": "Exact bilinear gauge symmetry of value-output attention blocks",
+      "used_in": [
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "attention_residual_shell",
+      "term": "Attention Head, Residual Stream & LayerNorm Shell",
+      "track": "Compression & Memory",
+      "status_class": "proven",
+      "status_label": "TANGENTIAL IDENTITY PROVEN",
+      "intuition": "In oscillator geometry: LayerNorm projects each token onto the unit hypersphere $S^{D-1}$; the residual stream is the shared medium; attention heads act as row-normalized directed Lohe couplings pulling states toward weighted neighbors.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=x_layer}{\\htmlClass{eq-symbol state}{x_i^{(\\ell+1)}}} &= \\htmlData{symbol=norm_op}{\\htmlClass{eq-symbol op}{\\mathrm{Norm}}}\\!\\big(\\htmlData{symbol=x_layer}{\\htmlClass{eq-symbol state}{x_i^{(\\ell)}}} + \\htmlData{symbol=dx_attn}{\\htmlClass{eq-symbol state}{\\Delta x_i^{(\\ell)}}}\\big) \\\\ \\htmlData{symbol=dx_attn}{\\htmlClass{eq-symbol state}{\\Delta x_i^{(\\ell)}}} &= \\sum_j \\htmlData{symbol=softmax_qk}{\\htmlClass{eq-symbol param}{\\mathrm{softmax}(Q_i K_j^\\top)}}\\, \\htmlData{symbol=val_Vx}{\\htmlClass{eq-symbol struct}{V x_j^{(\\ell)}}} \\end{aligned}",
+      "link": "/curriculum/inside-a-transformer/",
+      "link_label": "Inside a Transformer Primer",
+      "lean_decls": [
+        "Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"
+      ],
+      "lean_note": "Exact tangential identity proven; non-reciprocal XFER remains open",
+      "used_in": [
+        "Inside a Transformer",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "fiber_bundle",
+      "term": "Base ⊕ Fiber Bundle (Semantic Base + Gauge Fiber)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · 64.55 PPL LM",
+      "intuition": "Separates static concept coordinates (the Base sphere $S^{D-1}$) from relational role and syntax transformations (the Fiber in $O(d)$ or $\\mathrm{SU}(2)$). Powers pure-physics Fiber-Bundle language modeling ($64.55$ PPL with zero neural networks) and Space $\\oplus$ Gauge metriplectic ascent.",
+      "formal_tex": "(\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_t}} \\in \\htmlData{symbol=sphere_S}{\\htmlClass{eq-symbol struct}{S^{D-1}}}) \\;\\oplus\\; (\\htmlData{symbol=Rw_gauge}{\\htmlClass{eq-symbol op}{R_w^\\star}} \\in O(d)), \\qquad \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_{t+1}}} = \\htmlData{symbol=Rw_gauge}{\\htmlClass{eq-symbol op}{R_w^\\star}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_t}}",
+      "link": "/papers/coherence-capital-gauge-atlas/",
+      "link_label": "Paper 04 · Fiber-Bundle Atlas",
+      "lean_decls": [
+        "Foundation.Rung0.UnifiedGaugeMetriplecticAscent.unified_space_gauge_metriplectic_ascent_and_capital_legality",
+        "Foundation.Rung0.BipartiteFiberFoldingVsEMA.nondegenerate_nonzero_token_fiber_bundle_separation"
+      ],
+      "lean_note": "Lean Modules 25–26 & Wave 14 (zero neural weights)",
+      "used_in": [
+        "Paper 04",
+        "Paper 05",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "bipartite",
+      "term": "Bipartite Lattice (A/B Sublattices)",
+      "track": "Lattice Physics",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "A graph whose vertices partition into two disjoint sets $A$ and $B$ so every bond joins $A$ to $B$, eliminating odd frustration loops and supporting checkerboard gauge symmetries.",
+      "formal_tex": "V = A \\sqcup B, \\qquad E \\subseteq A \\times B, \\qquad \\htmlData{symbol=z_coord}{\\htmlClass{eq-symbol param}{z}} = \\htmlData{symbol=dim_d}{\\htmlClass{eq-symbol param}{d}} + 1 = 4",
+      "link": "/physics/index.html",
+      "link_label": "Lattice Physics Hub",
+      "lean_decls": [
+        "Foundation.Rung2.SakharovInducedConformalGravity.diamond_sakharov_induced_speed_identity_and_bipartite_checkerboard_gauge"
+      ],
+      "lean_note": "Bipartite checkerboard gauge verified in SakharovInducedConformalGravity.lean",
+      "used_in": [
+        "Lattice Physics",
+        "Living Mind (Centered EP)"
+      ]
+    },
+    {
+      "key": "bistability",
+      "term": "Bistability (Warm vs. Cold Bond Survival)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Existence of two stable equilibria at the same frequency detuning—one extinguished ($K = 0$) and one phase-locked ($K^* > 0$)—so trajectory history decides whether a memory bond survives.",
+      "formal_tex": "\\htmlData{symbol=Kdot}{\\htmlClass{eq-symbol state}{\\dot{K}}} = 0 \\;\\text{ at }\\; \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}} = 0 \\;\\text{ and }\\; \\htmlData{symbol=Kstar}{\\htmlClass{eq-symbol param}{K^*}} > 0 \\quad (\\htmlData{symbol=r_param}{\\htmlClass{eq-symbol param}{r}} \\cdot \\htmlData{symbol=c_align}{\\htmlClass{eq-symbol state}{c}} > 4)",
+      "link": "/curriculum/living-k/sections/02-the-rule.html",
+      "link_label": "Living K §02",
+      "lean_decls": [
+        "Foundation.Rung0.LatchWindow.bistable_zeros_iff",
+        "Foundation.Rung0.CoherenceLandscape.clrPotential_hessian_pos_at_fixedPoint"
+      ],
+      "lean_note": "Bistable roots & positive well Hessian verified in Lean 4",
+      "used_in": [
+        "Core Law §03",
+        "Living K",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "stuart_landau",
+      "term": "Bistable Stuart–Landau Amplitude–Phase Oscillators",
+      "track": "Living Mind & GoC",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · LIVING MIND C0",
+      "intuition": "Coupled oscillators carrying both continuous amplitude $a_i$ and phase $\\theta_i$ with smooth Hill lit-only lateral inhibition. Replaces discrete argmax with physical $1$-lit ignition vs. $0$-lit silence at $10{,}240+$ basins in living-mind v0.5.7-dev.",
+      "formal_tex": "\\dot{\\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_i}}} = \\!\\left(\\htmlData{symbol=mu_sl}{\\htmlClass{eq-symbol param}{\\mu_i}} - \\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_i}}^2 - \\htmlData{symbol=gamma_nem}{\\htmlClass{eq-symbol param}{\\gamma_{\\text{hom}}}}\\sum_{j \\neq i} g_{\\text{lit}}(\\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_j}}^2)\\,\\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_j}}^2\\right)\\!\\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_i}}",
+      "link": "/mind/sections/04-living-mind-arch.html",
+      "link_label": "Living Mind §04 (Organism C0)",
+      "lean_decls": [
+        "Foundation.Rung0.SpineStuartLandau.amplitude_coherence_ascent_on_spine",
+        "Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"
+      ],
+      "lean_note": "Amplitude–phase coherence ascent proven in SpineStuartLandau.lean & AmplitudeJointCoherenceAscent.lean",
+      "used_in": [
+        "Living Mind v0.5.7",
+        "EXP-NEXT-20/21"
+      ]
+    },
+    {
+      "key": "bkt",
+      "term": "BKT Transition (2/π Threshold)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "THEORETICAL THRESHOLD · ASSUMED IN LEAN",
+      "intuition": "The Berezinskii–Kosterlitz–Thouless critical coupling $K_{\\text{BKT}} = 2/\\pi$ separating bound vortex–antivortex quasi-long-range order from unbound thermal chaos in 2D phase fields.",
+      "formal_tex": "\\htmlData{symbol=KBKT}{\\htmlClass{eq-symbol param}{K_{\\text{BKT}}}} = \\frac{2}{\\pi} \\approx 0.63662, \\qquad \\htmlData{symbol=FR}{\\htmlClass{eq-symbol struct}{F(R)}} = (\\pi \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}} - 2\\htmlData{symbol=T_temp}{\\htmlClass{eq-symbol param}{T}})\\,\\htmlData{symbol=lnRa}{\\htmlClass{eq-symbol struct}{\\ln(R/a)}}",
+      "link": "/curriculum/bkt-transition/",
+      "link_label": "BKT Transition Primer",
+      "lean_decls": [
+        "Foundation.Rung1.K_BKT"
+      ],
+      "lean_note": "K_BKT = 2/π is the single explicitly marked .assumed node in Foundation",
+      "used_in": [
+        "Track 0 (BKT)",
+        "Living Mind",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "bkt-wall",
+      "term": "BKT Wall (Vortex Unbinding Boundary)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "STATISTICAL MECHANICS BOUNDARY",
+      "intuition": "Exact topological unbinding threshold where the logarithmic elastic cost $\\pi K\\ln(R/a)$ of a free vortex balances its positional entropy $2\\ln(R/a)$.",
+      "formal_tex": "\\htmlData{symbol=Evortex}{\\htmlClass{eq-symbol struct}{E_{\\text{vortex}}(R)}} = \\pi \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}}\\,\\htmlData{symbol=lnRa}{\\htmlClass{eq-symbol struct}{\\ln(R/a)}} = \\htmlData{symbol=T_temp}{\\htmlClass{eq-symbol param}{T}}\\,\\htmlData{symbol=SR}{\\htmlClass{eq-symbol struct}{S(R)}} \\iff \\frac{\\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}}}{\\htmlData{symbol=T_temp}{\\htmlClass{eq-symbol param}{T}}} = \\htmlData{symbol=KBKT}{\\htmlClass{eq-symbol param}{\\frac{2}{\\pi}}}",
+      "link": "/curriculum/bkt-transition/sections/03-the-wall.html",
+      "link_label": "BKT Primer §03 (The Wall)",
+      "lean_decls": [
+        "Foundation.Rung1.K_BKT"
+      ],
+      "lean_note": "BKT unbinding wall explicitly isolated as Rung-1 assumption K_BKT",
+      "used_in": [
+        "BKT Primer",
+        "Living Mind",
+        "Archived α Study"
+      ]
+    },
+    {
+      "key": "causal_prefix_c",
+      "term": "Causal Prefix Nematic Tensor (Inclusive)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "measured",
+      "status_label": "MEASURED (0.0e+00 Leak)",
+      "intuition": "Running rank-one sum $C_{\\le t} = \\frac{1}{t}\\sum_{\\tau \\le t} z_\\tau z_\\tau^\\top$ inducing nematic anti-collapse repulsion across depth without ever peeking at future tokens (strict $0.0\\times 10^0$ future leak).",
+      "formal_tex": "\\htmlData{symbol=Clt}{\\htmlClass{eq-symbol struct}{C_{\\le t}}} = \\frac{1}{t}\\sum_{\\tau \\le t} \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_\\tau}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_\\tau^\\top}}",
+      "link": "/lohecore/05-lohecore-architecture.html",
+      "link_label": "Track 3 §05 (Causal Prefix)",
+      "lean_decls": [],
+      "lean_note": "Inclusive prefix convention C_≤t (see strict-past C_<t for causal steering)",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "causal_prefix",
+      "term": "Causal Prefix Second Moment (Strict-Past)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "measured",
+      "status_label": "MEASURED (90.8% Anti-Collapse)",
+      "intuition": "Strict-past running sum $C_{\\lt t} = \\sum_{s \\lt t} w_s z_s z_s^\\top$ maintaining exact causality ($0.0\\times 10^0$ future leak) while preventing rank-1 collapse during online geometric steering.",
+      "formal_tex": "\\htmlData{symbol=Clt}{\\htmlClass{eq-symbol struct}{C_{\\lt t}}} = \\sum_{s \\lt t} w_s\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_s}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_s^\\top}}",
+      "link": "/manifold/03-causal-steering-e1-e5.html",
+      "link_label": "Manifold §03 (Causal Steering)",
+      "lean_decls": [
+        "Foundation.Rung0.AnswerBalance.dirCut_spares_orthogonal"
+      ],
+      "lean_note": "Strict-past causality verified to 0.0e+00 leak",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 01"
+      ]
+    },
+    {
+      "key": "sherman_morrison",
+      "term": "Causal Sherman–Morrison Precision & MDL",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Exact $O(D^2)$ rank-1 update of the regularized precision matrix $A^{-1}$ as each new observation $u$ arrives—zero matrix inversions—paired with Matrix Determinant Lemma log-det volume gain for D-optimal active anchor selection.",
+      "formal_tex": "\\begin{aligned} (\\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A}} + \\htmlData{symbol=rank1_u}{\\htmlClass{eq-symbol state}{uu^\\top}})^{-1} &= \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A^{-1}}} - \\htmlData{symbol=sherman_m}{\\htmlClass{eq-symbol op}{\\frac{A^{-1}uu^\\top A^{-1}}{1 + u^\\top A^{-1}u}}} \\\\ \\htmlData{symbol=logdet_gain}{\\htmlClass{eq-symbol struct}{\\Delta\\log\\det(A + uu^\\top)}} &= \\log(1 + u^\\top \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A^{-1}}} u) \\end{aligned}",
+      "link": "/papers/living-platonic-dynamics/",
+      "link_label": "Paper 03 · Living Platonic Dynamics",
+      "lean_decls": [
+        "Foundation.Rung0.CausalBurgSM.causal_shermanMorrison_strict_causality",
+        "Foundation.Rung0.CausalBurgSM.causal_burg_logDet_telescoping_info_gain"
+      ],
+      "lean_note": "19 Lean 4 theorems in CausalBurgShermanMorrison.lean (0 sorry)",
+      "used_in": [
+        "Paper 03",
+        "FoldCoreArchive",
+        "Zero-NN BCI"
+      ]
+    },
+    {
+      "key": "dead-zone",
+      "term": "CLR Dead Zone (r · c ≤ 4)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "The subcritical alignment regime $\\cos(\\Delta\\theta) \\le 4/r$ where the CLR bond potential $V(K)$ has only one minimum at $K^* = 0$, causing weakly resonant bonds to dissolve cleanly.",
+      "formal_tex": "\\htmlData{symbol=r_param}{\\htmlClass{eq-symbol param}{r}} \\cdot \\htmlData{symbol=c_align}{\\htmlClass{eq-symbol state}{c}} \\le 4 \\iff \\htmlData{symbol=cos_dth}{\\htmlClass{eq-symbol op}{\\cos(\\Delta\\theta)}} \\le \\frac{4}{\\htmlData{symbol=r_param}{\\htmlClass{eq-symbol param}{r}}} \\implies \\htmlData{symbol=Kstar}{\\htmlClass{eq-symbol param}{K^*}} = 0",
+      "link": "/curriculum/living-k/sections/02-the-rule.html",
+      "link_label": "Living K §02",
+      "lean_decls": [
+        "Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"
+      ],
+      "lean_note": "Exact supercritical bifurcation threshold r·c > 4 proven in Lean 4",
+      "used_in": [
+        "Core Law §03",
+        "Living K"
+      ]
+    },
+    {
+      "key": "coarse-graining",
+      "term": "Coarse-Graining & Renormalization Group (RG)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "DEFINITION / EMPIRICAL",
+      "intuition": "Grouping adjacent microscopic sites into super-sites and rescaling so short-range jitter averages out while large-scale invariant physics survives. Explains both critical universality and IR-radar KV folding.",
+      "formal_tex": "\\htmlData{symbol=Rb}{\\htmlClass{eq-symbol op}{\\mathcal{R}_b}}: (\\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}, \\htmlData{symbol=theta}{\\htmlClass{eq-symbol state}{\\theta_i}}) \\mapsto \\htmlData{symbol=K_coarse}{\\htmlClass{eq-symbol struct}{(K'_{IJ}, \\Theta_I)}}",
+      "link": "/curriculum/coarse-graining/sections/01-squinting.html",
+      "link_label": "Coarse-Graining Primer",
+      "lean_decls": [],
+      "lean_note": "Standard RG definition; Fold-KV Semantic IVF is empirical",
+      "used_in": [
+        "Compression & Memory",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "coherence_capital",
+      "term": "Coherence Capital (C = Iφ · ρ)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Local phase alignment multiplied by structural diversity ($C = I_\\phi \\cdot \\rho$). It vanishes in both thermal noise and frozen unison, peaking inside the living corridor where coherent domains coexist; its high-dimensional generalization is scale-invariant $C_p(Z) = I_\\phi(Z) \\cdot \\mathrm{PR}(Z)^p$.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{C}} &= \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_{\\phi}}} \\cdot \\htmlData{symbol=rho}{\\htmlClass{eq-symbol state}{\\rho}}, \\qquad \\htmlData{symbol=It}{\\htmlClass{eq-symbol op}{I(t)}} = \\htmlData{symbol=dCdt}{\\htmlClass{eq-symbol op}{\\frac{dC}{dt}}} \\ge 0 \\\\ \\htmlData{symbol=rho}{\\htmlClass{eq-symbol state}{\\rho}} &= 1 - \\htmlData{symbol=PAS}{\\htmlClass{eq-symbol state}{\\left|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}\\right|}} \\end{aligned}",
+      "link": "/foundations/sections/02-capital.html",
+      "link_label": "Core Law §02–04",
+      "lean_decls": [
+        "Foundation.Rung0.capital_both_required",
+        "Foundation.Rung0.UniversalCoherence.pasCapital_monotone_of_kuramotoFlow"
+      ],
+      "lean_note": "Circular diversity ρ is a normalized proxy; scale-invariant PR^p proven in CoherenceCapitalPlatonicLohe",
+      "used_in": [
+        "Core Law",
+        "Living Mind",
+        "Manifolds & Zero-NN"
+      ]
+    },
+    {
+      "key": "clr",
+      "term": "Coherent Learning Rule (CLR)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Canonical local bond dynamics combining the Shannon gradient flow down $V(K) = K^2/r - c\\ln I_0(K)$ with the topological Fiedler bridge channel $S_{ij}$. Bonds aligned above the supercritical threshold $r\\cdot c > 4$ lock at $K^* > 0$, while mismatched bonds decay to zero (simplified logistic forms are didactic approximations).",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=Kdot}{\\htmlClass{eq-symbol state}{\\dot{K}_{ij}}} &= \\htmlData{symbol=eta}{\\htmlClass{eq-symbol param}{\\eta}}\\!\\left[\\htmlData{symbol=R0}{\\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\\,\\htmlData{symbol=cos_dth}{\\htmlClass{eq-symbol op}{\\cos(\\Delta\\theta_{ij})}} - \\frac{2\\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}}{\\htmlData{symbol=r_param}{\\htmlClass{eq-symbol param}{r}}}\\right] + \\htmlData{symbol=eta}{\\htmlClass{eq-symbol param}{\\eta}}\\,\\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_\\phi}}\\,\\htmlData{symbol=v2gap}{\\htmlClass{eq-symbol struct}{S_{ij}}} \\\\ \\htmlData{symbol=VK}{\\htmlClass{eq-symbol struct}{V(K)}} &= \\frac{\\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K^2}}}{\\htmlData{symbol=r_param}{\\htmlClass{eq-symbol param}{r}}} - \\htmlData{symbol=c_align}{\\htmlClass{eq-symbol state}{c}}\\,\\htmlData{symbol=lnI0}{\\htmlClass{eq-symbol op}{\\ln I_0(K)}} \\end{aligned}",
+      "link": "/foundations/sections/03-clr.html",
+      "link_label": "Core Law §03 (CLR)",
+      "lean_decls": [
+        "Foundation.Rung0.Spine.clr_eq_clrDrift",
+        "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential",
+        "Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"
+      ],
+      "lean_note": "Canonical von Mises gradient + Fiedler channel verified with 0 sorry",
+      "used_in": [
+        "Core Law §03",
+        "Living Mind",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "frame",
+      "term": "Coordinate Frame (Local Triad)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · ISOMETRY",
+      "intuition": "An orthonormal set of orientation axes $R_i \\in \\mathrm{SO}(3)$ or $Q \\in O(D)$ attached to a site or observer. Two models or observers can share the exact same underlying geometry while orienting their coordinate frames differently—snapping into agreement via one rigid orthogonal rotation $Q^* \\in O(D)$.",
+      "formal_tex": "\\htmlData{symbol=Q_star}{\\htmlClass{eq-symbol struct}{Q^*}} \\in O(D), \\qquad \\htmlData{symbol=R_A}{\\htmlClass{eq-symbol op}{R_i}} \\in \\mathrm{SO}(3), \\qquad \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|A - B Q^{*\\top}\\|_F}} = \\min",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · Frames & Frame Sector",
+      "lean_decls": [
+        "Foundation.Rung0.PlatonicProcrustes.isOrthogonal_iff_mem_orthogonalGroup",
+        "Foundation.Rung0.PlatonicProcrustes.gram_invariant_of_linearIsometryEquiv",
+        "Foundation.Rung2.darbouxFrame_mem_SO3"
+      ],
+      "lean_note": "Orthogonal frame isometries and SO(3) Darboux triads verified in PlatonicProcrustes.lean & Rung 2",
+      "used_in": [
+        "Core Journey §02",
+        "Core Journey §03",
+        "Paper 00"
+      ]
+    },
+    {
+      "key": "deff",
+      "term": "Effective Dimension & Singular Values",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "ALGEBRAIC / EMPIRICAL",
+      "intuition": "Every linear map rotates, stretches along perpendicular axes by singular values $\\sigma_i$, and rotates again. Effective dimension $d_{\\text{eff}} = (\\sum_i \\sigma_i^2)^2 / \\sum_i \\sigma_i^4$ counts how many independent directions are actually active.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=svd_A}{\\htmlClass{eq-symbol state}{A}} &= \\htmlData{symbol=USVt}{\\htmlClass{eq-symbol struct}{U \\Sigma V^\\top}} \\\\ \\htmlData{symbol=deff}{\\htmlClass{eq-symbol struct}{d_{\\text{eff}}}} &= \\frac{\\left(\\sum_i \\htmlData{symbol=sigma_i}{\\htmlClass{eq-symbol param}{\\sigma_i}}^2\\right)^2}{\\sum_i \\htmlData{symbol=sigma_i}{\\htmlClass{eq-symbol param}{\\sigma_i}}^4} \\end{aligned}",
+      "link": "/curriculum/sections/svd-procrustes.html",
+      "link_label": "SVD & Procrustes Primer",
+      "lean_decls": [],
+      "lean_note": "Identical to participation ratio PR(Z) on unit-norm Gram spectra",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "eigenmode",
+      "term": "Eigenmode (Natural Standing Wave)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "LINEAR ALGEBRA",
+      "intuition": "A natural collective standing-wave shape $v_k$ of a coupled system that oscillates or relaxes independently at its own characteristic frequency without leaking energy into other modes.",
+      "formal_tex": "\\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}}\\,\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k}} = \\htmlData{symbol=lamk}{\\htmlClass{eq-symbol param}{\\lambda_k}}\\,\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k}}, \\qquad \\omega_k \\propto \\sqrt{\\htmlData{symbol=lamk}{\\htmlClass{eq-symbol param}{\\lambda_k}}}",
+      "link": "/curriculum/graphs-spectra/sections/01-modes.html",
+      "link_label": "Graphs & Spectra §01",
+      "lean_decls": [],
+      "lean_note": "Standard spectral mode decomposition",
+      "used_in": [
+        "Sound Workshop",
+        "Graphs & Spectra"
+      ]
+    },
+    {
+      "key": "eigenvalue",
+      "term": "Eigenvalue (Mode Stiffness)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "LINEAR ALGEBRA",
+      "intuition": "The scalar stiffness or decay factor $\\lambda_k$ multiplying an eigenvector under operator $L$; for coupled spring and oscillator networks, mode pitch scales as $\\sqrt{\\lambda_k}$.",
+      "formal_tex": "\\htmlData{symbol=lamk}{\\htmlClass{eq-symbol param}{\\lambda_k}} = \\frac{\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k^\\top}}\\,\\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}}\\,\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k}}}{\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k^\\top v_k}}} \\ge 0",
+      "link": "/curriculum/graphs-spectra/sections/01-modes.html",
+      "link_label": "Graphs & Spectra §01",
+      "lean_decls": [],
+      "lean_note": "Rayleigh quotient characterization of symmetric eigenvalues",
+      "used_in": [
+        "Graphs & Spectra",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "eigenvector",
+      "term": "Eigenvector (Operator Invariant Direction)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "LINEAR ALGEBRA",
+      "intuition": "A spatial pattern across a graph or matrix whose direction stays unchanged under a linear operator $L$, scaling only in amplitude by its eigenvalue $\\lambda_k$.",
+      "formal_tex": "\\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}}\\,\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k}} = \\htmlData{symbol=lamk}{\\htmlClass{eq-symbol param}{\\lambda_k}}\\,\\htmlData{symbol=vk}{\\htmlClass{eq-symbol state}{v_k}}, \\qquad \\htmlData{symbol=inner_vu}{\\htmlClass{eq-symbol op}{\\langle v_j, v_k\\rangle}} = \\delta_{jk}",
+      "link": "/curriculum/graphs-spectra/sections/01-modes.html",
+      "link_label": "Graphs & Spectra §01",
+      "lean_decls": [],
+      "lean_note": "Orthonormal eigenbasis of symmetric operators",
+      "used_in": [
+        "Graphs & Spectra",
+        "SVD & Procrustes"
+      ]
+    },
+    {
+      "key": "sakharov_gravity",
+      "term": "Emergent Sakharov Linearized Gravity (PPN γ = +1)",
+      "track": "Lattice Physics",
+      "status_class": "preliminary",
+      "status_label": "CANDIDATE FRAMEWORK · 11 ROOTED BRIDGES",
+      "intuition": "Fluctuating coupled oscillators on a Zero-Kleinman diamond or 600-cell lattice induce effective metric elasticity matching linearized Einstein–Hilbert gravity with $\\gamma_{\\text{PPN}} = +1$ ($2\\times$ Einstein light deflection vs. $1\\times$ Newtonian). Strictly presented as a Tier A–D candidate framework, not solved quantum gravity.",
+      "formal_tex": "\\htmlData{symbol=gamma_PPN}{\\htmlClass{eq-symbol struct}{\\gamma_{\\text{PPN}}}} = +1, \\qquad M_{\\text{Pl}}^2(\\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}}) = \\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{\\mathrm{capital}}}(\\htmlData{symbol=R0}{\\htmlClass{eq-symbol state}{R_0(K)}}, \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}})",
+      "link": "/physics/index.html",
+      "link_label": "Active Lattice Physics (Tiers A–D)",
+      "lean_decls": [
+        "Foundation.Rung2.ZeroKleinmanSymanzikElasticAndLinearizedEinstein.linearized_einstein_bianchi_ppn_gamma_one_and_4b1f_supertrace",
+        "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge3_emergent_diamond_acoustic_zero_kleinman_and_sakharov_from_spine"
+      ],
+      "lean_note": "11 .rooted Rung-2 bridges in Modules 46–47; strict Tier A–D separation enforced",
+      "used_in": [
+        "Lattice Physics",
+        "Foundation Modules 28–47"
+      ]
+    },
+    {
+      "key": "fiedler-mode",
+      "term": "Fiedler Mode (Lowest Nonzero Laplacian Eigenmode)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "SPECTRAL GRAPH IDENTITY",
+      "intuition": "The lowest nonzero eigenmode $(\\lambda_2, v_2)$ of the graph Laplacian $L = D - K$, separating a coupled network cleanly across its tightest structural bottleneck.",
+      "formal_tex": "\\htmlData{symbol=lam2}{\\htmlClass{eq-symbol param}{\\lambda_2}} = \\min_{v \\perp \\mathbf{1},\\, \\|v\\|_2 = 1} \\htmlData{symbol=v2_vec}{\\htmlClass{eq-symbol state}{v^\\top}}\\,\\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}}\\,\\htmlData{symbol=v2_vec}{\\htmlClass{eq-symbol state}{v}}",
+      "link": "/curriculum/graphs-spectra/sections/03-fiedler.html",
+      "link_label": "Graphs & Spectra §03",
+      "lean_decls": [
+        "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_fiedler_instability"
+      ],
+      "lean_note": "Fiedler cut sensitivity powers structural CLR bridge repair",
+      "used_in": [
+        "Graphs & Spectra",
+        "Core Law §03"
+      ]
+    },
+    {
+      "key": "fiedler",
+      "term": "Fiedler Vector & Algebraic Connectivity (v₂, λ₂)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "DIRICHLET ENERGY PROVEN",
+      "intuition": "The slowest non-constant vibration mode of the weighted graph Laplacian $L = D - K$. Its sign switches across the graph’s weakest cut, letting the CLR Fiedler channel rescue load-bearing bridges.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}} &= \\htmlData{symbol=degD}{\\htmlClass{eq-symbol struct}{D}} - \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K}}, \\qquad \\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}}\\,\\htmlData{symbol=v2_vec}{\\htmlClass{eq-symbol state}{v_2}} = \\htmlData{symbol=lam2}{\\htmlClass{eq-symbol param}{\\lambda_2}}\\,\\htmlData{symbol=v2_vec}{\\htmlClass{eq-symbol state}{v_2}} \\\\ \\htmlData{symbol=dlam2dK}{\\htmlClass{eq-symbol op}{\\frac{\\partial\\lambda_2}{\\partial K_{ij}}}} &= \\htmlData{symbol=v2gap}{\\htmlClass{eq-symbol struct}{(v_{2,i} - v_{2,j})^2}} \\end{aligned}",
+      "link": "/curriculum/graphs-spectra/",
+      "link_label": "Graphs & Spectra Primer",
+      "lean_decls": [
+        "Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"
+      ],
+      "lean_note": "Coupling Dirichlet energy identity verified in Lean 4",
+      "used_in": [
+        "Core Law §03",
+        "Manifolds & Zero-NN",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "fine-structure",
+      "term": "Fine-Structure Scalar-BKT Study (α ≈ 1/137.036 — Retired Tier D)",
+      "track": "Lattice Physics",
+      "status_class": "falsified",
+      "status_label": "TIER D · RETIRED (EXP-LP-033/034/035)",
+      "intuition": "Historical April 2026 exploratory study pairing tetrahedral diamond factor $R_0(2/\\pi)^4$ with a scalar-BKT dressing ($137.03204$ bare; $137.035999$ within-scheme LCE). Formally retired to Tier D in EXP-LP-033/034/035 (alongside [H-STIFF]); preserved intact for transparent history while only the Module 42 lattice skeleton survives.",
+      "formal_tex": "\\htmlData{symbol=alpha_bkt}{\\htmlClass{eq-symbol struct}{\\alpha_{\\text{BKT}}}} = \\htmlData{symbol=R0_fourth}{\\htmlClass{eq-symbol state}{R_0(2/\\pi)^4}} \\cdot \\htmlData{symbol=pi_over_4}{\\htmlClass{eq-symbol param}{(\\pi/4)^{e^{-1/2} + \\alpha/(2\\pi)}}} \\quad \\text{(Tier D Retired)}",
+      "link": "/physics/alpha/index.html",
+      "link_label": "Tier-D Historical Archive (/physics/alpha/)",
+      "lean_decls": [
+        "Foundation.Bessel.R0_two_div_pi_bound",
+        "Foundation.Rung1.K_BKT"
+      ],
+      "lean_note": "Retired Dec 2026 (EXP-LP-033/034/035); matching scale l=1 was a convention, not a derivation",
+      "used_in": [
+        "Tier-D Historical Archive"
+      ]
+    },
+    {
+      "key": "foldcore_archive",
+      "term": "FoldCoreArchive v0.2.2 (Protocol 5 Reversible Cold Memory)",
+      "track": "Compression & Memory",
+      "status_class": "proven",
+      "status_label": "PROVEN + DUAL-FAMILY PASS",
+      "intuition": "Pure-physics reversible hot/cold virtual memory (Organ 12, zero neural networks or argmax) achieving exact $0.0$ $I_{\\text{outer}}$ drift on unfold, $0.9919$ 4-day sleep retention, and bit-exact $956\\,\\text{KB}$ $O(64)$ portable vault transfer across organisms.",
+      "formal_tex": "\\htmlData{symbol=F_fold}{\\htmlClass{eq-symbol op}{\\mathrm{FoldCore}}}: \\; (\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{Z_{\\text{hot}}}}, \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A^{-1}}}) \\;\\longleftrightarrow\\; \\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{O(d)}}\\text{-Vault}, \\qquad \\Delta I_{\\text{outer}} = 0",
+      "link": "/lohecore/03-fold-kv-and-ir-radar.html",
+      "link_label": "Track 3 · FoldCore Virtual Memory",
+      "lean_decls": [
+        "Foundation.Rung0.FoldCoreGaugeCapitalBridge.foldCore_cold_index_coherence_capital_radar_law",
+        "Foundation.Rung0.FoldCoreGaugeCapitalBridge.knifeEdge_twoFact_collision_error_and_nested_frontier_law"
+      ],
+      "lean_note": "coherence-compression v0.2.0 (Exp 33/33B Dual-Family PASS) & Lean Module 23",
+      "used_in": [
+        "Compression & Memory",
+        "Living Mind v0.5.7",
+        "EXP-NEXT-21"
+      ]
+    },
+    {
+      "key": "frame_gauge_negative",
+      "term": "Frame Capacity Boundary (FrameGaugeNegative)",
+      "track": "Lean 4 Proofs",
+      "status_class": "proven",
+      "status_label": "PROVEN BOUNDARY (Lean 4)",
+      "intuition": "Machine-checked Lean 4 honest boundary proving why lifting 1D phases into $\\mathrm{SU}(2)$ frames does NOT multiply associative memory capacity: isometric frame lifts preserve cue overlaps (lift_preserves_overlap), unit normalization passes on $1 - 1/D$ of crosstalk ($3/4$ for quaternion frames vs. $1/2$ for $U(1)$, causing $4\\times$ vs. $2\\times$ overlap mixing via mixture_fixed_point), and a single stored pattern carries zero holonomy on every closed walk (singlePattern_holonomy_zero).",
+      "formal_tex": "\\langle \\htmlData{symbol=U_i}{\\htmlClass{eq-symbol state}{u_1(\\theta_a) h}},\\, \\htmlData{symbol=U_j}{\\htmlClass{eq-symbol state}{u_1(\\theta_b) h}}\\rangle = \\htmlData{symbol=cos_dth}{\\htmlClass{eq-symbol state}{\\cos(\\theta_a - \\theta_b)}}, \\qquad \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}}_{\\text{1-pat}} = 0",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · Honest Capacity Boundary",
+      "lean_decls": [
+        "Foundation.Rung0.FrameGaugeNegative.lift_preserves_overlap",
+        "Foundation.Rung0.FrameGaugeNegative.crosstalk_gain_complex",
+        "Foundation.Rung0.FrameGaugeNegative.mixture_fixed_point",
+        "Foundation.Rung0.FrameGaugeNegative.singlePattern_holonomy_zero"
+      ],
+      "lean_note": "FrameGaugeNegative.lean: frames unlock order, spinor parity & 3D topology, NOT free Hebbian capacity",
+      "used_in": [
+        "Core Journey §02",
+        "Foundation Lean 4",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "frame_sector",
+      "term": "Frame Sector (SO(3) / SU(2))",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · MOTHER PRIMITIVE",
+      "intuition": "The non-Abelian matrix-oscillator sector lifting 1D clock phases to full 3D orientation frames $U_i \\in \\mathrm{SU}(2)$ via MotherPrimitive.lean. Unlocks order-sensitive non-commutativity, the $720^\\circ$ spinor double cover, and 3D Hopf Skyrmions ($\\pi_3$), while honestly respecting FrameGaugeNegative.lean (does NOT multiply associative memory capacity).",
+      "formal_tex": "\\htmlData{symbol=H_mother}{\\htmlClass{eq-symbol struct}{H_G(U)}} = -\\sum_{i,j} \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}\\,\\htmlData{symbol=ReTr}{\\htmlClass{eq-symbol op}{\\operatorname{Re}\\operatorname{Tr}}}\\!\\left(\\htmlData{symbol=U_i}{\\htmlClass{eq-symbol state}{U_i^\\dagger}}\\,\\htmlData{symbol=R_ij}{\\htmlClass{eq-symbol struct}{R_{ij}}}\\,\\htmlData{symbol=U_j}{\\htmlClass{eq-symbol state}{U_j}}\\right)",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · Frames & Frame Sector",
+      "lean_decls": [
+        "Foundation.Rung0.motherEnergy_bond_symm",
+        "Foundation.Rung0.MotherSpine.motherEnergy_su2_eq_su2TwistedEnergy",
+        "Foundation.Rung0.FrameGaugeNegative.lift_preserves_overlap",
+        "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"
+      ],
+      "lean_note": "MotherPrimitive.lean + MotherSpine.lean + Module 46; capacity scope bounded in FrameGaugeNegative.lean",
+      "used_in": [
+        "Core Journey §02",
+        "Core Journey §04",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "free_energy",
+      "term": "Free Energy & Entropy (F = E − TS)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "THERMODYNAMIC IDENTITY",
+      "intuition": "The tug-of-war between alignment energy $E$ and thermal phase entropy $TS$. Minimizing $F$ governs vortex unbinding at $K_{\\text{BKT}}$ and nematic separation on hyperspheres.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=F_helm}{\\htmlClass{eq-symbol struct}{F}} &= \\htmlData{symbol=E_energy}{\\htmlClass{eq-symbol state}{E}} - \\htmlData{symbol=T_temp}{\\htmlClass{eq-symbol param}{T}}\\,\\htmlData{symbol=S_ent}{\\htmlClass{eq-symbol state}{S}} \\\\ \\htmlData{symbol=F_BKT}{\\htmlClass{eq-symbol struct}{F_{\\text{BKT}}}} &= (\\pi \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}} - 2\\htmlData{symbol=T_temp}{\\htmlClass{eq-symbol param}{T}})\\,\\htmlData{symbol=L_over_a}{\\htmlClass{eq-symbol struct}{\\ln(L/a)}} \\end{aligned}",
+      "link": "/curriculum/sections/free-energy-entropy.html",
+      "link_label": "Free Energy & Entropy Primer",
+      "lean_decls": [],
+      "lean_note": "Standard statistical mechanics identity",
+      "used_in": [
+        "Core Law §03",
+        "Manifolds & Zero-NN",
+        "BKT Primer"
+      ]
+    },
+    {
+      "key": "online_retraction",
+      "term": "Frozen-Bath Sphere Retraction",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Single-step tangent projection and spherical renormalization placing a new query onto $S^{D-1}$ against a frozen anchor bath with exact $0.0$ anchor drift and $0.60\\,\\text{ms}$ latency ($1{,}626.6\\times$ faster than re-solving).",
+      "formal_tex": "\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z^{(t+1)}}} = \\htmlData{symbol=retract}{\\htmlClass{eq-symbol op}{\\mathrm{retract}}}\\!\\big(\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z^{(t)}}} + \\htmlData{symbol=eta}{\\htmlClass{eq-symbol param}{\\eta}}\\,\\htmlData{symbol=PTx}{\\htmlClass{eq-symbol op}{P_T}}(\\htmlData{symbol=grad_g}{\\htmlClass{eq-symbol state}{g}})\\big), \\qquad \\Delta \\htmlData{symbol=M2_norm}{\\htmlClass{eq-symbol struct}{M_2}}(\\htmlData{symbol=anc_state}{\\htmlClass{eq-symbol struct}{\\mathrm{anc}}}) = 0",
+      "link": "/manifold/04-zero-nn-frontier-e6-e7.html",
+      "link_label": "Manifold §04 (Online Retraction)",
+      "lean_decls": [
+        "Foundation.Rung0.ZeroNNFrontier.retraction_on_sphere"
+      ],
+      "lean_note": "Norm preservation & zero anchor drift proven in ZeroNNFrontierTheorems.lean",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 01",
+        "Paper 03"
+      ]
+    },
+    {
+      "key": "gauge",
+      "term": "Gauge Choice (Local Reference Frame)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "GAUGE SYMMETRY",
+      "intuition": "An arbitrary site-by-site choice of local coordinate axes used to measure phases or fiber vectors. Physical observables such as holonomy, inner products, and Gram spectra remain strictly invariant under gauge relabeling.",
+      "formal_tex": "\\htmlData{symbol=theta}{\\htmlClass{eq-symbol state}{\\theta'_i}} = \\htmlData{symbol=theta}{\\htmlClass{eq-symbol state}{\\theta_i}} + \\htmlData{symbol=chi_gauge}{\\htmlClass{eq-symbol param}{\\chi_i}}, \\qquad \\htmlData{symbol=Aij}{\\htmlClass{eq-symbol param}{A'_{ij}}} = \\htmlData{symbol=Aij}{\\htmlClass{eq-symbol param}{A_{ij}}} + \\htmlData{symbol=chi_gauge}{\\htmlClass{eq-symbol param}{\\chi_j}} - \\htmlData{symbol=chi_gauge}{\\htmlClass{eq-symbol param}{\\chi_i}}",
+      "link": "/curriculum/gauge-holonomy/sections/02-gauge.html",
+      "link_label": "Gauge & Holonomy §02",
+      "lean_decls": [
+        "Foundation.Rung0.GaugeCoherenceCapitalAndMetriplecticDynamics.coherenceCapital_gauge_invariance_and_metriplectic_split"
+      ],
+      "lean_note": "Gauge invariance of Space⊕Gauge Coherence Capital proven in Lean 4 Module 25",
+      "used_in": [
+        "Gauge & Holonomy",
+        "Manifolds & Zero-NN",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "connection",
+      "term": "Gauge Connection (Neighbor Transport Rule)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "DIFFERENTIAL GEOMETRY",
+      "intuition": "The local dictionary translating phases ($A_{ij}$) or fiber vectors ($R_{ij}$) from one site’s reference frame to its neighbor’s frame so directional derivatives and closed-loop holonomy are well-defined across curved manifolds.",
+      "formal_tex": "\\htmlData{symbol=loop_inv}{\\htmlClass{eq-symbol struct}{\\sum_{\\gamma}(\\theta_j - \\theta_i - A_{ij})}}, \\qquad \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} = \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right)",
+      "link": "/curriculum/gauge-holonomy/sections/02-gauge.html",
+      "link_label": "Gauge & Holonomy §02",
+      "lean_decls": [],
+      "lean_note": "Abelian U(1) connection A_ij and non-Abelian matrix connection R_ij",
+      "used_in": [
+        "Gauge & Holonomy",
+        "Manifolds & Zero-NN",
+        "Living Mind & GoC"
+      ]
+    },
+    {
+      "key": "laplacian",
+      "term": "Graph Laplacian (L = D − K)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "The symmetric operator measuring how far each node’s state sits from the weighted average of its neighbors. Its eigenvalues $\\lambda_k \\ge 0$ set relaxation rates and vibrational stiffnesses.",
+      "formal_tex": "\\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}} = \\htmlData{symbol=degD}{\\htmlClass{eq-symbol struct}{D}} - \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K}}, \\qquad \\htmlData{symbol=Ex_dir}{\\htmlClass{eq-symbol struct}{E(x)}} = \\frac{1}{2} x^\\top \\htmlData{symbol=Lap}{\\htmlClass{eq-symbol op}{L}} x = \\frac{1}{2}\\sum_{i,j} \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}(x_i - x_j)^2",
+      "link": "/curriculum/graphs-spectra/sections/02-laplacian.html",
+      "link_label": "Graphs & Spectra §02",
+      "lean_decls": [
+        "Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"
+      ],
+      "lean_note": "Dirichlet energy equals degree sum minus Lohe Hamiltonian in Lean 4",
+      "used_in": [
+        "Graphs & Spectra",
+        "Core Law §03",
+        "Manifolds & Zero-NN"
+      ]
+    },
+    {
+      "key": "higham_ncm",
+      "term": "Higham Nearest Correlation Matrix (NCM)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "measured",
+      "status_label": "MEASURED (CKA 0.9991)",
+      "intuition": "Projecting an empirical similarity matrix onto the convex cone of positive-semidefinite unit-diagonal correlation matrices—matching Nematic Lohe equilibrium to $\\mathrm{CKA} = 0.9991$ with zero gradient descent.",
+      "formal_tex": "\\min_{\\substack{\\htmlData{symbol=NCM_X}{\\htmlClass{eq-symbol struct}{X \\succeq 0}} \\\\ \\mathrm{diag}(X)=\\mathbf{1}}} \\|\\htmlData{symbol=NCM_X}{\\htmlClass{eq-symbol struct}{X}} - \\htmlData{symbol=gram_G}{\\htmlClass{eq-symbol state}{G}}\\|_F",
+      "link": "/manifold/02-nematic-lohe-equivalence.html",
+      "link_label": "Manifold §02",
+      "lean_decls": [],
+      "lean_note": "Measured numerical cone correspondence (CKA = 0.9991)",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 01"
+      ]
+    },
+    {
+      "key": "holonomy",
+      "term": "Holonomy & Shape Criteria (C1–C5)",
+      "track": "Living Mind & GoC",
+      "status_class": "hypothesis",
+      "status_label": "27 LEAN THMS · EMPIRICAL HYPOTHESIS",
+      "intuition": "Net rotation accumulated when parallel-transporting a frame around a closed loop in curved space. GoC operationalizes reflexive shape via C1–C5 (loops, winding, curved holonomy, poise, self-modeling); human EEG/ECoG campaigns fired F3-passive-static, motivating perturbational protocols-v0.9.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} &= \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right), \\qquad \\|\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} - I\\| > \\htmlData{symbol=delta_hol}{\\htmlClass{eq-symbol param}{\\delta}} \\\\ \\htmlData{symbol=C1_crit}{\\htmlClass{eq-symbol state}{C_1}} &\\land \\htmlData{symbol=C2_crit}{\\htmlClass{eq-symbol struct}{C_2}} \\land \\htmlData{symbol=C3_crit}{\\htmlClass{eq-symbol param}{C_3}} \\land \\htmlData{symbol=C4_crit}{\\htmlClass{eq-symbol op}{C_4}} \\end{aligned}",
+      "link": "/mind/sections/02-holonomy-strange-loop.html",
+      "link_label": "Living Mind §02–03 (Holonomy & GoC)",
+      "lean_decls": [
+        "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.so_k_holonomy_trace_defect_nonneg_and_basis_invariant",
+        "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_sphere_exact_positive"
+      ],
+      "lean_note": "27 GoC invariance & poise theorems in Lean 4; passive static EEG/ECoG falsified (F3-passive-static)",
+      "used_in": [
+        "Living Mind & GoC",
+        "Paper 06 (GoC v4.4)"
+      ]
+    },
+    {
+      "key": "hopf_map",
+      "term": "Hopf Map (n(U) = U σ₃ U†)",
+      "track": "Lattice Physics",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4 · Bridge 8)",
+      "intuition": "Smooth projection sending an $\\mathrm{SU}(2)$ unit-quaternion orientation frame onto a 3D unit sphere vector $\\mathbf{n}(U) = U\\sigma_3 U^\\dagger \\in S^2$. Generates topologically protected 3D Skyrmion textures directly from the Frame Sector Mother Primitive.",
+      "formal_tex": "\\htmlData{symbol=n_hopf}{\\htmlClass{eq-symbol state}{\\mathbf{n}(U)}} = \\htmlData{symbol=U_i}{\\htmlClass{eq-symbol state}{U}}\\,\\sigma_3\\,\\htmlData{symbol=U_i}{\\htmlClass{eq-symbol state}{U^\\dagger}} \\in S^2, \\qquad \\htmlData{symbol=Q_skyrm}{\\htmlClass{eq-symbol struct}{Q_{\\text{skyrm}}}} \\in \\htmlData{symbol=Z_int}{\\htmlClass{eq-symbol struct}{\\mathbb{Z}}}",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · Hopf Skyrmions",
+      "lean_decls": [
+        "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"
+      ],
+      "lean_note": "Verified in MotherPrimitivePhysicsBridges.lean (Module 46 Bridge 8)",
+      "used_in": [
+        "Core Journey §02",
+        "Core Journey §04",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "symmetry_barrier",
+      "term": "K! Permutation Symmetry Barrier (E7b)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "On an unlabeled $K$-domain graph with $N = 0$ anchors, all $K!$ domain relabelings preserve intrinsic geometry identically—proving why purely unsupervised Gromov–Wasserstein alignment is bounded at chance ($3.84\\%$ vs. $4.11\\%$).",
+      "formal_tex": "\\htmlData{symbol=SK_perm}{\\htmlClass{eq-symbol struct}{S_K}} \\hookrightarrow \\htmlData{symbol=AutG}{\\htmlClass{eq-symbol struct}{\\mathrm{Aut}(G)}}, \\qquad |\\htmlData{symbol=SK_perm}{\\htmlClass{eq-symbol struct}{S_K}}| = K!",
+      "link": "/manifold/04-zero-nn-frontier-e6-e7.html",
+      "link_label": "Manifold §04 (E7b Barrier)",
+      "lean_decls": [
+        "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"
+      ],
+      "lean_note": "Symmetry obstruction proven in ZeroNNFrontierTheorems.lean & verified in E7b",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 01"
+      ]
+    },
+    {
+      "key": "lean_sorry",
+      "term": "Lean 4 Node, Axiom Basis & sorry: 0",
+      "track": "Lean 4 Proofs",
+      "status_class": "proven",
+      "status_label": "KERNEL VERIFIED (3,203 Nodes)",
+      "intuition": "A machine-checked theorem or definition in project-89/Foundation verified line-by-line by the Lean 4 kernel against only the 3 standard mathematical axioms $\\{\\mathrm{propext},\\, \\mathrm{Classical.choice},\\, \\mathrm{Quot.sound}\\}$ with zero sorry gaps ($3{,}202$ proven = $3{,}184$ theorems/lemmas + $18$ supporting defs, plus $1$ explicitly isolated Rung-1 def $K_{\\text{BKT}} = 2/\\pi$ across $572$ tracked files).",
+      "formal_tex": "\\htmlData{symbol=lean_ver}{\\htmlClass{eq-symbol struct}{\\mathrm{verified}(n)}} \\iff \\htmlData{symbol=axioms_std}{\\htmlClass{eq-symbol param}{\\mathrm{axiom\\_basis} \\subseteq \\mathrm{ALLOWLIST}}} \\;\\land\\; \\htmlData{symbol=sorry_zero}{\\htmlClass{eq-symbol op}{\\mathrm{sorry} = \\mathrm{false}}}",
+      "link": "/lean/explorer.html",
+      "link_label": "Foundation Lean 4 Explorer (3,203 Nodes)",
+      "lean_decls": [
+        "Foundation.Rung0.Spine.clr_eq_clrDrift"
+      ],
+      "lean_note": "3,202 proven (3,184 thms + 18 defs), 1 isolated Rung-1 def (K_BKT), 0 sorry across 572 tracked Lean 4 files (313 Rung-2, 24 eft_interface_bridged [14 active], 34 internal audit PASS)",
+      "used_in": [
+        "Lean 4 Proofs",
+        "All Research Pillars"
+      ]
+    },
+    {
+      "key": "legality",
+      "term": "Legality Conditions (L1–L4)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "The four explicit dynamical conditions defining the corridor where coherence ascent holds: (L1) positive coherence floor $I_\\phi \\ge \\varepsilon_I > 0$, (L2) bounded frequency drift around collective frame $\\Omega$, (L3) reciprocal, capacity-bounded local couplings ($K_{ij} = K_{ji}$, budget $r$) yielding energy descent $dH/dt \\le 0$, and (L4) bounded stochastic noise with positive Fiedler connectivity $\\lambda_2 > 0$.",
+      "formal_tex": "\\begin{aligned} &\\htmlData{symbol=L1_floor}{\\htmlClass{eq-symbol state}{\\text{L1: } I_\\phi(t) \\ge \\varepsilon_I > 0}}, \\quad \\htmlData{symbol=L2_drift}{\\htmlClass{eq-symbol param}{\\text{L2: } \\|\\dot{\\phi} - \\Omega\\mathbf{1}\\| \\le \\delta_\\phi}}, \\\\ &\\htmlData{symbol=L3_descent}{\\htmlClass{eq-symbol op}{\\text{L3: } dH/dt \\le 0\\;(K_{ij}=K_{ji},\\,r)}}, \\quad \\htmlData{symbol=L4_noise}{\\htmlClass{eq-symbol struct}{\\text{L4: } \\|\\xi\\| \\le \\sigma_{\\max},\\;\\lambda_2 > 0}} \\end{aligned}",
+      "link": "/foundations/sections/03-clr.html#legality-conditions",
+      "link_label": "Core Law §03 (Legality L1–L4)",
+      "lean_decls": [
+        "Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"
+      ],
+      "lean_note": "Stuart–Landau & Space⊕Gauge ascent proven; unrestricted dynamic-graph scalar ρ remains open",
+      "used_in": [
+        "Core Law §03–04",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "lohe-model",
+      "term": "Lohe Model (Hypersphere Kuramoto)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Max Lohe’s 2009 generalization of Kuramoto oscillators from $S^1$ to arbitrary unit hyperspheres $S^{D-1}$, projecting neighbor pulls onto each vector’s tangent plane.",
+      "formal_tex": "\\htmlData{symbol=xdot}{\\htmlClass{eq-symbol state}{\\dot{x}_i}} = \\htmlData{symbol=Omega_skew}{\\htmlClass{eq-symbol param}{\\Omega_i}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{x_i}} + \\sum_j \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}\\,\\htmlData{symbol=PTx}{\\htmlClass{eq-symbol op}{P_{T_{x_i}}}}(\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{x_j}})",
+      "link": "/curriculum/lohe-hypersphere/",
+      "link_label": "Lohe Hypersphere Primer",
+      "lean_decls": [
+        "Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"
+      ],
+      "lean_note": "Directed Lohe field & tangent sphere invariance verified in Lean 4",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Compression & Memory",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "lohecore_su2",
+      "term": "LoheCore SU(2) Fiber (ON HOLD — Gate 19F/20B/23A)",
+      "track": "Compression & Memory",
+      "status_class": "falsified",
+      "status_label": "SU(2) PROVEN · SPIN-OUT ON HOLD",
+      "intuition": "Clean-slate product manifold $S^{D/2-1} \\times \\mathrm{SU}(2)^{D/8}$ pairing a spherical semantic base with quaternionic spinor routing fibers. Standalone spin-out is permanently ON HOLD after honest negative closures in Gates 19F, 20B, and 23A; its geometric lessons unified into FoldCoreArchive v0.2.2.",
+      "formal_tex": "\\htmlData{symbol=MLC}{\\htmlClass{eq-symbol struct}{\\mathcal{M}_{\\text{LC}}}} = \\htmlData{symbol=sphere_S}{\\htmlClass{eq-symbol state}{S^{D/2 - 1}}} \\times \\htmlData{symbol=SU2_grp}{\\htmlClass{eq-symbol struct}{\\mathrm{SU}(2)^{D/8}}}",
+      "link": "/lohecore/05-lohecore-architecture.html",
+      "link_label": "Track 3 §05 (Honest Hold Archive)",
+      "lean_decls": [
+        "Foundation.Rung0.SpineSU2.su2Flow_retractionStep_mem_SU2"
+      ],
+      "lean_note": "SU(2) flow invariance proven in Lean 4; standalone spin-out ON HOLD (Gates 19F/20B/23A)",
+      "used_in": [
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "manifold",
+      "term": "Manifold (ℳ)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "MATHEMATICAL DEFINITION",
+      "intuition": "A smooth space that looks flat up close (like $\\mathbb{R}^k$) even when globally curved or looped—such as a unit hypersphere $S^{D-1}$, a torus $T^2$, or a rotation group $\\mathrm{SO}(d)$.",
+      "formal_tex": "\\htmlData{symbol=manifold_M}{\\htmlClass{eq-symbol struct}{\\mathcal{M}}} \\text{ locally } \\htmlData{symbol=homeo_Rk}{\\htmlClass{eq-symbol struct}{\\mathbb{R}^k}}, \\qquad \\htmlData{symbol=sphere_S}{\\htmlClass{eq-symbol struct}{S^{D-1}}} = \\{\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{x \\in \\mathbb{R}^D}} : \\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|x\\|_2 = 1}}\\}",
+      "link": "/curriculum/topology-manifolds/",
+      "link_label": "Topology & Manifolds Primer",
+      "lean_decls": [],
+      "lean_note": "Standard differential-topology definition",
+      "used_in": [
+        "Track 0",
+        "Manifolds & Zero-NN",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "mother_primitive",
+      "term": "Mother Primitive (Universal Group Hamiltonian)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "One universal group-covariant interaction energy over site states $U_i$ and isometric bond links $R_{ij}$ in $U(1)$, $\\mathrm{SU}(2)$, or $O(d)$. Specializing the group recovers classical Kuramoto oscillators, hypersphere Lohe manifolds, Living Mind dynamics, and 11 rooted Rung-2 lattice-physics bridges.",
+      "formal_tex": "\\htmlData{symbol=H_mother}{\\htmlClass{eq-symbol struct}{H_G(U)}} = -\\sum_{i,j} \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}\\,\\operatorname{Re}\\operatorname{Tr}\\!\\left(\\htmlData{symbol=U_mat}{\\htmlClass{eq-symbol state}{U_i^\\dagger}}\\,\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_{ij}}}\\,\\htmlData{symbol=U_mat}{\\htmlClass{eq-symbol state}{U_j}}\\right)",
+      "link": "/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto",
+      "link_label": "Foundation Lean 4 Spine",
+      "lean_decls": [
+        "Foundation.Rung0.motherEnergy_u1_eq_kuramoto",
+        "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge3_emergent_diamond_acoustic_zero_kleinman_and_sakharov_from_spine"
+      ],
+      "lean_note": "144 spine + 440 rooted nodes descend from MotherPrimitive.lean (Modules 46–47 add 11 Rung-2 bridges)",
+      "used_in": [
+        "Core Law",
+        "Manifolds & Zero-NN",
+        "Living Mind",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "nematic_lohe",
+      "term": "Nematic Lohe Dynamics & InfoNCE Identity",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "IDENTITY PROVEN (Lean 4)",
+      "intuition": "Sign-invariant coupled-oscillator alignment on $S^{D-1}$ minimizing the quadratic quadrupole potential—algebraically identical to second-order InfoNCE contrastive geometry (analytic error $= 0$; Float64 $\\le 2.22\\times 10^{-16}$) with zero neural networks.",
+      "formal_tex": "\\htmlData{symbol=Phi_nem}{\\htmlClass{eq-symbol struct}{\\Phi_{\\text{nem}}(X)}} = \\sum_{i,j} \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}(\\htmlData{symbol=dot_uv}{\\htmlClass{eq-symbol state}{x_i^\\top x_j}})^2 \\;\\iff\\; \\htmlData{symbol=InfoNCE2}{\\htmlClass{eq-symbol op}{\\mathcal{L}_{\\text{InfoNCE}}^{(2)}}}",
+      "link": "/manifold/02-nematic-lohe-equivalence.html",
+      "link_label": "Manifold §02 (Nematic Lohe)",
+      "lean_decls": [
+        "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"
+      ],
+      "lean_note": "Exact algebraic identity verified in Lean 4 (ZeroNNFrontierTheorems.lean)",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 01",
+        "Paper 04"
+      ]
+    },
+    {
+      "key": "non_abelian_transport",
+      "term": "Non-Abelian Gauge Transport & Super-Node Folding",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · MEASURED",
+      "intuition": "Ordered orthogonal or spinor transformations where sequence order changes the outcome ($R_a R_b \\neq R_b R_a$), distinguishing \"dog bites man\" from \"man bites dog\" where commuting Abelian clocks collapse to chance. Nested clauses fold associatively into one operator $R_{\\text{super}}$.",
+      "formal_tex": "\\htmlData{symbol=R_super}{\\htmlClass{eq-symbol op}{R_{\\text{super}}}} = \\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_k}} \\cdots \\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_2}}\\,\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_1}} \\in O(d), \\qquad [\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_a}}, \\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_b}}] \\neq 0",
+      "link": "/papers/coherence-capital-gauge-atlas/",
+      "link_label": "Paper 04 & Paper 05",
+      "lean_decls": [
+        "Foundation.Rung0.NonAbelianGaugeFoldAndChannelCompetition.localRotMean_vs_abelianAffine_swap_hierarchy",
+        "Foundation.Rung0.NonAbelianGaugeFoldAndChannelCompetition.so_rodrigues_involution_and_S3_nonabelian_separation"
+      ],
+      "lean_note": "Module 24 proves Abelian swap collapse vs non-Abelian separation (100% vs 50% DOF-matched)",
+      "used_in": [
+        "Paper 04",
+        "Paper 05",
+        "Living Mind Wave 3C"
+      ]
+    },
+    {
+      "key": "non_commutativity",
+      "term": "Non-Commutative Frame Order",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Rotating a 3D frame around axis A then axis B lands in a different orientation than rotating around B then A ($R_A R_B \\neq R_B R_A$). This geometric order sensitivity is why non-Abelian frames distinguish \"dog bites man\" from \"man bites dog\" while commuting $U(1)$ phases erase order.",
+      "formal_tex": "\\htmlData{symbol=R_A}{\\htmlClass{eq-symbol op}{R_A}}\\,\\htmlData{symbol=R_B}{\\htmlClass{eq-symbol op}{R_B}} \\neq \\htmlData{symbol=R_B}{\\htmlClass{eq-symbol op}{R_B}}\\,\\htmlData{symbol=R_A}{\\htmlClass{eq-symbol op}{R_A}}, \\qquad \\htmlData{symbol=comm_Aij}{\\htmlClass{eq-symbol struct}{\\|[R_A, R_B]\\|_F}} > 0",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · Pitch vs. Yaw Toy",
+      "lean_decls": [
+        "Foundation.Rung0.SpinorPolarityDoubleCover.spinor_nonabelian_commutator_antipodal",
+        "Foundation.Rung0.GaugeCoherenceCapitalAndMetriplecticDynamics.gaugeSector_coherenceCapital_nonabelian_separation",
+        "Foundation.Rung0.NonAbelianGaugeFoldAndChannelCompetition.so_rodrigues_involution_and_S3_nonabelian_separation"
+      ],
+      "lean_note": "Non-Abelian separation vs. commuting Abelian subalgebras verified across Rung 0 modules",
+      "used_in": [
+        "Core Journey §02",
+        "Core Journey §03",
+        "Paper 04",
+        "Paper 05"
+      ]
+    },
+    {
+      "key": "baby_skyrmion",
+      "term": "O(3) Baby Skyrmion Topological Soliton",
+      "track": "Lattice Physics",
+      "status_class": "preliminary",
+      "status_label": "PRELIMINARY / EXPLORATORY",
+      "intuition": "A localized, particle-like spin texture in a 2D unit-vector field $\\mathbf{n}(x, y) \\in S^2$ protected by a quantized integer wrapping degree $Q_{\\text{skyrm}} \\in \\mathbb{Z}$. Simulated live across 1M–2.36M oscillators in WebGPU Cosmos.",
+      "formal_tex": "\\htmlData{symbol=Q_skyrm}{\\htmlClass{eq-symbol struct}{Q_{\\text{skyrm}}}} = \\frac{1}{4\\pi}\\iint \\mathbf{n} \\cdot (\\partial_x \\mathbf{n} \\times \\partial_y \\mathbf{n})\\,dx\\,dy \\in \\htmlData{symbol=Z_int}{\\htmlClass{eq-symbol struct}{\\mathbb{Z}}}",
+      "link": "/physics/index.html",
+      "link_label": "Lattice Physics & WebGPU Cosmos",
+      "lean_decls": [],
+      "lean_note": "Continuous-field topological soliton explored in foundation/experiments/lattice_physics/webgpu_cosmos/",
+      "used_in": [
+        "Lattice Physics",
+        "Demos"
+      ]
+    },
+    {
+      "key": "procrustes",
+      "term": "Orthogonal Procrustes & Platonic Rotation (Q⋆, D*)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "OPTIMALITY PROVEN (Lean 4)",
+      "intuition": "Closed-form rigid rotation $Q^\\star = UV^\\top \\in O(D)$ minimizing $\\|AQ - B\\|_F$ between two representation frames without stretching distances. Independent embedders match at 99.3% on a shared $D^* \\approx 109\\text{–}134$ subspace.",
+      "formal_tex": "\\begin{aligned} \\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|A Q - B\\|_F}} = \\htmlData{symbol=UVt}{\\htmlClass{eq-symbol struct}{U V^\\top}} \\\\ \\htmlData{symbol=AtB}{\\htmlClass{eq-symbol state}{A^\\top B}} &= \\htmlData{symbol=USVt}{\\htmlClass{eq-symbol struct}{U \\Sigma V^\\top}} \\end{aligned}",
+      "link": "/curriculum/sections/svd-procrustes.html",
+      "link_label": "SVD & Procrustes Primer",
+      "lean_decls": [
+        "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
+      ],
+      "lean_note": "Exact optimality proven in Lean 4; 99.3% cross-encoder retrieval is measured (requires paired anchors)",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Compression & Memory",
+        "Paper 00"
+      ]
+    },
+    {
+      "key": "parallel-transport",
+      "term": "Parallel Transport",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "DIFFERENTIAL GEOMETRY",
+      "intuition": "Sliding a tangent vector along a curve on a curved manifold without twisting it locally. On curved spaces, walking around a closed loop still rotates the vector upon return.",
+      "formal_tex": "\\htmlData{symbol=nabla_v}{\\htmlClass{eq-symbol op}{\\nabla_{\\dot{\\gamma}} v}} = 0 \\quad \\Longrightarrow \\quad \\htmlData{symbol=dth_hol}{\\htmlClass{eq-symbol struct}{\\Delta\\theta_{\\text{hol}}(\\gamma)}} = \\htmlData{symbol=gauss_curv}{\\htmlClass{eq-symbol struct}{\\iint_\\Omega K_G\\,dA}}",
+      "link": "/curriculum/gauge-holonomy/sections/01-parallel-transport.html",
+      "link_label": "Gauge & Holonomy §01",
+      "lean_decls": [],
+      "lean_note": "Levi-Civita transport & Gauss–Bonnet relation",
+      "used_in": [
+        "Gauge & Holonomy",
+        "Living Mind & GoC"
+      ]
+    },
+    {
+      "key": "participation_ratio",
+      "term": "Participation Ratio (PR)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "Measures how many independent orthogonal directions a unit-sphere ensemble actually spans, from $1$ (rank-1 collapse) to $D$ (full isotropy). Replaces circular 2D diversity $\\rho$ when scaling Coherence Capital onto high-dimensional hyperspheres $S^{D-1}$.",
+      "formal_tex": "\\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}} = \\frac{1}{\\htmlData{symbol=M2_norm}{\\htmlClass{eq-symbol struct}{\\|M_2(Z)\\|_F^2}}} = \\frac{\\left(\\sum_i \\htmlData{symbol=sigma_i}{\\htmlClass{eq-symbol param}{\\sigma_i}}^2\\right)^2}{\\sum_i \\htmlData{symbol=sigma_i}{\\htmlClass{eq-symbol param}{\\sigma_i}}^4} \\in [1, \\htmlData{symbol=dim_D}{\\htmlClass{eq-symbol param}{D}}]",
+      "link": "/curriculum/sections/svd-procrustes.html",
+      "link_label": "SVD & Procrustes Primer",
+      "lean_decls": [
+        "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_both_required_and_pos"
+      ],
+      "lean_note": "Bounds 1 ≤ PR(Z) ≤ D verified in Lean 4",
+      "used_in": [
+        "Core Law",
+        "Paper 04",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "perturbational_goc",
+      "term": "Perturbational GoC (protocols-v0.9 & F3-passive-static)",
+      "track": "Living Mind & GoC",
+      "status_class": "hypothesis",
+      "status_label": "F3-PASSIVE-STATIC FIRED · v0.9 PROTOTYPE",
+      "intuition": "Blind human EEG (ds005620), ANPHY-Sleep, direct-cortex PRIOS ECoG ($0/14$ curvature NULL), and NHD-REM ($0/16$ passive O3 survivors) formally fired F3-passive-static. Lean 4 proves passive covariance cannot see rotational drift, motivating active perturbational protocols-v0.9 ($98/100$ sens., $0/220$ FPR synthetic) while untouched blind cohorts stay locked.",
+      "formal_tex": "\\htmlData{symbol=I_pert}{\\htmlClass{eq-symbol op}{\\mathcal{I}_{\\text{pert}}}} \\;\\text{detects}\\; \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} \\neq I \\quad \\text{where static } \\Sigma \\text{ cannot see } A - A^\\top",
+      "link": "/papers/geometry-of-consciousness/",
+      "link_label": "GoC Preprint v4.4 (protocols-v0.9)",
+      "lean_decls": [
+        "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov",
+        "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.car_balanced_dipole_cancels_first_harmonic_pas"
+      ],
+      "lean_note": "27 Lean 4 theorems explain passive obstructions; Stage 2 clinical/LLM perturbational validation open",
+      "used_in": [
+        "Paper 06 (GoC v4.4)",
+        "Living Mind & GoC"
+      ]
+    },
+    {
+      "key": "pas",
+      "term": "Phase Alignment Score (PAS) & Liquid-Crystal Poise",
+      "track": "Living Mind & GoC",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · CGAT RETIRED",
+      "intuition": "Global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The liquid-crystal poise corridor sits in $\\mathrm{PAS} \\in (0.60, 0.90)$, regulated continuously by smooth $C^1$ Stuart–Landau differential poise without hardcoded switches (retiring legacy Nov 2025 CGAT).",
+      "formal_tex": "\\htmlData{symbol=PAS}{\\htmlClass{eq-symbol struct}{\\mathrm{PAS}}} = \\left|\\htmlData{symbol=mean_res}{\\htmlClass{eq-symbol op}{\\frac{1}{N}\\sum_{j=1}^N}} \\htmlData{symbol=exp_ith}{\\htmlClass{eq-symbol state}{e^{i\\theta_j}}}\\right| \\in (0.60, 0.90)",
+      "link": "/mind/sections/01-the-edge.html",
+      "link_label": "Living Mind §01 (The Edge)",
+      "lean_decls": [
+        "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.two_mode_stuart_landau_coexistence_poise_window",
+        "Foundation.Rung0.UniversalCoherence.pasCapital_monotone_of_kuramotoFlow"
+      ],
+      "lean_note": "Smooth C¹ poise proven in GoCMeasurementInvarianceAndPoiseLaws.lean; legacy CGAT retired",
+      "used_in": [
+        "Core Law",
+        "Living Mind & GoC"
+      ]
+    },
+    {
+      "key": "phase_sector",
+      "term": "Phase Sector (U(1))",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4) · d = 1 LIMIT",
+      "intuition": "The $d = 1$ Abelian restriction of the Mother Primitive where each site carries a single clock-hand angle $\\theta_i \\in S^1$ ($U_i = e^{i\\theta_i}$). Governs classical Kuramoto synchronization, Coherence Capital $C = I_\\phi \\cdot \\rho$, and 2D vortices classified by $\\pi_1(S^1) = \\mathbb{Z}$.",
+      "formal_tex": "\\htmlData{symbol=U_mat}{\\htmlClass{eq-symbol state}{U_i = e^{i\\theta_i}}} \\in U(1) \\implies \\htmlData{symbol=E_kura}{\\htmlClass{eq-symbol struct}{H_{U(1)}(\\theta)}} = -\\sum_{i,j} \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}\\,\\htmlData{symbol=cos_dth}{\\htmlClass{eq-symbol state}{\\cos(\\theta_j - \\theta_i)}}, \\qquad \\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{C}} = \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_\\phi}}\\cdot\\htmlData{symbol=rho}{\\htmlClass{eq-symbol state}{\\rho}}",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · Phase vs. Frame Sector",
+      "lean_decls": [
+        "Foundation.Rung0.motherEnergy_u1_eq_kuramoto",
+        "Foundation.Rung0.MotherSpine.motherEnergy_u1_eq_cartesianEnergy"
+      ],
+      "lean_note": "Exact d = 1 specialization proven in MotherPrimitive.lean & MotherSpine.lean",
+      "used_in": [
+        "Core Journey §01",
+        "Core Journey §02",
+        "Core Law"
+      ]
+    },
+    {
+      "key": "platonic_centroid",
+      "term": "Platonic Centroid (C*)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "measured",
+      "status_label": "MEASURED (Audited)",
+      "intuition": "$L_2$-normalized Fréchet average of $K$ independently aligned representations inside a shared orthogonal hub chart, cancelling vendor-private noise across black-box donors (Paper 06).",
+      "formal_tex": "C^*_i = \\htmlData{symbol=norm_op}{\\htmlClass{eq-symbol op}{\\mathrm{Norm}}}\\!\\left(\\frac{1}{K}\\sum_{m=1}^K \\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q_m^\\star}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_i^{(m)}}}\\right)",
+      "link": "/manifold/01-platonic-rotation.html",
+      "link_label": "Manifold §01 (Platonic Rotation)",
+      "lean_decls": [
+        "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
+      ],
+      "lean_note": "Cross-company rival-operator cancellation reaches 75.56% Soft-Gated with 0.0 Byzantine weight",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 00",
+        "Paper 06"
+      ]
+    },
+    {
+      "key": "pre_ln_shell",
+      "term": "Pre-LN Sphere Shell",
+      "track": "Compression & Memory",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "In Pre-LayerNorm transformers, residual norm $\\|x_\\ell\\|$ grows $10\\times\\text{–}100\\times$ with depth while RMSNorm/LayerNorm projects directions onto the unit sphere $S^{D-1}$ before every coupling block—matching a sphere retraction-Euler step.",
+      "formal_tex": "\\htmlData{symbol=x_layer}{\\htmlClass{eq-symbol state}{\\hat{x}_\\ell}} = \\htmlData{symbol=norm_op}{\\htmlClass{eq-symbol op}{\\mathrm{Norm}}}(\\htmlData{symbol=x_layer}{\\htmlClass{eq-symbol state}{x_\\ell}}) \\in \\htmlData{symbol=sphere_S}{\\htmlClass{eq-symbol struct}{S^{D-1}}}",
+      "link": "/curriculum/inside-a-transformer/sections/04-sphere.html",
+      "link_label": "Inside a Transformer §04",
+      "lean_decls": [
+        "Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"
+      ],
+      "lean_note": "Sphere retraction equivalence verified in NormalizedResidualRetraction.lean",
+      "used_in": [
+        "Inside a Transformer",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "quasi-long-range-order",
+      "term": "Quasi-Long-Range Order (QLRO)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "STATISTICAL MECHANICS PHASE",
+      "intuition": "Order above $K_{\\text{BKT}} = 2/\\pi$ where tightly bound vortex–antivortex pairs cancel far-field distortion, so correlations decay algebraically (power-law) rather than exponentially.",
+      "formal_tex": "\\htmlData{symbol=qlro_exp}{\\htmlClass{eq-symbol state}{\\langle e^{i\\theta}\\rangle}} = \\exp\\!\\left(-\\frac{1}{2}\\htmlData{symbol=Var_th}{\\htmlClass{eq-symbol param}{\\mathrm{Var}(\\theta)}}\\right), \\qquad \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}} > \\htmlData{symbol=KBKT}{\\htmlClass{eq-symbol param}{K_{\\text{BKT}}}}",
+      "link": "/curriculum/bkt-transition/sections/03-the-wall.html",
+      "link_label": "BKT Primer §03",
+      "lean_decls": [],
+      "lean_note": "Spin-wave Gaussian fluctuation bound formalized in Foundation",
+      "used_in": [
+        "BKT Primer",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "quenched",
+      "term": "Quenched Coupling (dK/dt = 0)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "DYNAMICAL REGIME",
+      "intuition": "Holding couplings $K_{ij}$ frozen while phases evolve. Exact for a static transformer inference pass, and valid up to horizon $\\tau_{\\text{valid}} \\sim O(\\eta^{-1})$ when bond adaptation is much slower than phase settling.",
+      "formal_tex": "\\htmlData{symbol=Kdot}{\\htmlClass{eq-symbol state}{\\frac{dK_{ij}}{dt}}} = 0, \\qquad \\htmlData{symbol=tau_valid}{\\htmlClass{eq-symbol struct}{\\tau_{\\text{valid}}}} \\sim O(\\htmlData{symbol=eta}{\\htmlClass{eq-symbol param}{\\eta}}^{-1})",
+      "link": "/curriculum/living-k/sections/01-quenched.html",
+      "link_label": "Living K §01",
+      "lean_decls": [],
+      "lean_note": "Separates frozen-weight substrates (dK/dt = 0) from living organisms (dK/dt ≠ 0)",
+      "used_in": [
+        "Living K",
+        "Living Mind & GoC",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "r3d",
+      "term": "R3D (E(3)-Invariant 3D Molecular Electron Density)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "proven",
+      "status_label": "91 LEAN THMS · R3D v0–v3.2",
+      "intuition": "Pure-physics 3D molecular geometry combining Waasmaier–Kirfel Debye X-ray scattering $P_\\rho(k)$, electrostatic spectra, and local Darboux frames invariant under all rigid 3D motions $E(3)$. Verified across $N=1{,}011$ FDA and $N=597$ ChEMBL single-protein bioisosteres with 91 Lean 4 theorems.",
+      "formal_tex": "\\htmlData{symbol=Prho}{\\htmlClass{eq-symbol struct}{P_\\rho(k)}} \\propto \\sum_{i,j} \\htmlData{symbol=fik}{\\htmlClass{eq-symbol param}{f_i(k)}}\\,\\htmlData{symbol=fik}{\\htmlClass{eq-symbol param}{f_j(k)}}\\,\\htmlData{symbol=sinc_op}{\\htmlClass{eq-symbol op}{\\mathrm{sinc}}}(\\htmlData{symbol=k_wave}{\\htmlClass{eq-symbol param}{k}}\\,\\htmlData{symbol=rij_dist}{\\htmlClass{eq-symbol state}{r_{ij}}}), \\qquad \\forall g \\in \\htmlData{symbol=E3_group}{\\htmlClass{eq-symbol struct}{E(3)}}",
+      "link": "/manifold/05-molecular-electron-density-r3d.html",
+      "link_label": "Manifold §05 (R3D Chemistry)",
+      "lean_decls": [
+        "Foundation.Rung2.carbo_bounds",
+        "Foundation.Rung2.boltzmannEnsembleKernel_posSemidef"
+      ],
+      "lean_note": "91 Lean 4 theorems (MolecularFieldGeometry 50 + DarbouxEnsembleGeometry 41); standalone 3D still candidly trails 2D (−4.55/−11.19 pp)",
+      "used_in": [
+        "Manifolds & Zero-NN",
+        "Paper 02"
+      ]
+    },
+    {
+      "key": "relative_write_norm",
+      "term": "Relative Write Norm (M1: Δθ ≈ ‖w‖/‖x‖)",
+      "track": "Compression & Memory",
+      "status_class": "measured",
+      "status_label": "MEASURED (AUC 0.75–0.90)",
+      "intuition": "Geodesic angular step induced by an attention head write vector $w$ on a residual state of norm $\\|x\\|$. Achieves $0.75\\text{–}0.90$ head-ablation AUC across corpora, paired with constant mean-bias folding.",
+      "formal_tex": "\\htmlData{symbol=dtheta}{\\htmlClass{eq-symbol state}{\\Delta\\theta_h}} \\approx \\frac{\\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|w_h\\|_2}}}{\\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|x_\\ell\\|_2}}}",
+      "link": "/lohecore/01-transformer-anatomy.html",
+      "link_label": "Track 3 §01 (Transformer Anatomy)",
+      "lean_decls": [],
+      "lean_note": "Measured in Gates 2 & 7 across GPT-2, SmolLM2, and Qwen3-8B",
+      "used_in": [
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "fixed-point",
+      "term": "Renormalization Fixed Point (K*, ℋ*)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "RENORMALIZATION DEFINITION",
+      "intuition": "A coupling or effective law unchanged under coarse-graining ($\\mathcal{R}_b(K^*) = K^*$). Trivial fixed points mark pure chaos or frozen crystal; unstable fixed points pin phase transitions.",
+      "formal_tex": "\\htmlData{symbol=Rb}{\\htmlClass{eq-symbol op}{\\mathcal{R}_b}}(\\htmlData{symbol=Kstar}{\\htmlClass{eq-symbol param}{K^*}}) = \\htmlData{symbol=Kstar}{\\htmlClass{eq-symbol param}{K^*}}, \\qquad \\htmlData{symbol=lim_n}{\\htmlClass{eq-symbol op}{\\lim_{n\\to\\infty} \\mathcal{R}_b^n}}(H) = \\htmlData{symbol=Hstar}{\\htmlClass{eq-symbol struct}{\\mathcal{H}^*}}",
+      "link": "/curriculum/coarse-graining/sections/02-flows.html",
+      "link_label": "Coarse-Graining §02",
+      "lean_decls": [],
+      "lean_note": "Standard RG fixed-point definition",
+      "used_in": [
+        "Coarse-Graining",
+        "BKT Transition"
+      ]
+    },
+    {
+      "key": "semantic_ivf",
+      "term": "RG Semantic IVF (4.74× Scan Reduction)",
+      "track": "Compression & Memory",
+      "status_class": "measured",
+      "status_label": "MEASURED (Gate 16A)",
+      "intuition": "Clustering fine $B = 32$ IR centroids semantically avoids the needle dilution of contiguous coarse trees, holding $20/20$ strict recall while scanning $4.74\\times$ fewer cold-memory nodes.",
+      "formal_tex": "\\htmlData{symbol=Rb}{\\htmlClass{eq-symbol op}{\\mathcal{R}_{\\text{IVF}}}}: \\; 1016 \\;\\longrightarrow\\; 214.3\\;\\text{nodes} \\;\\; (4.74\\times\\;\\text{reduction},\\; \\htmlData{symbol=contraction_c}{\\htmlClass{eq-symbol param}{c > 1}})",
+      "link": "/lohecore/03-fold-kv-and-ir-radar.html",
+      "link_label": "Track 3 §03 (Semantic IVF)",
+      "lean_decls": [],
+      "lean_note": "Measured on 32K Qwen3-8B streaming benchmark (Gate 16A)",
+      "used_in": [
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "rope_u1",
+      "term": "RoPE U(1) Gauge Connection",
+      "track": "Compression & Memory",
+      "status_class": "identity",
+      "status_label": "ALGEBRAIC + EMPIRICAL",
+      "intuition": "Rotary Position Embedding spins each 2D head plane $m$ like a clock hand at frequency $\\theta_m$, turning sequence offset $(n - m)$ into exact $U(1)$ parallel transport.",
+      "formal_tex": "\\htmlData{symbol=RoPE_R}{\\htmlClass{eq-symbol op}{R(\\theta_m \\cdot t)}} \\in U(1)^{d_h/2}, \\qquad \\htmlData{symbol=UV_band}{\\htmlClass{eq-symbol param}{\\theta_m B \\ge \\pi/2}} \\;\\text{(UV/IR cutoff)}",
+      "link": "/lohecore/01-transformer-anatomy.html",
+      "link_label": "Track 3 §01 (RoPE Anatomy)",
+      "lean_decls": [],
+      "lean_note": "Exact planar U(1) rotation group action",
+      "used_in": [
+        "Compression & Memory",
+        "Gauge & Holonomy"
+      ]
+    },
+    {
+      "key": "scale_invariant_cp",
+      "term": "Scale-Invariant Coherence Capital (Cp)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "High-dimensional Coherence Capital pairing spherical alignment $I_\\phi(Z)$ with the participation ratio $\\mathrm{PR}(Z)^p$. Rescaling couplings by $10^6\\times$ produces $0.00\\,\\text{pp}$ drift, and $p = 1/2$ pins the self-tuning Nyström equilibrium governing the 50,257-word English atlas.",
+      "formal_tex": "\\htmlData{symbol=Cp_scale}{\\htmlClass{eq-symbol struct}{C_p(Z)}} = \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_\\phi(Z)}} \\cdot \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}}^{\\htmlData{symbol=p_exp}{\\htmlClass{eq-symbol param}{p}}}, \\qquad \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}} = \\frac{1}{\\htmlData{symbol=M2_norm}{\\htmlClass{eq-symbol struct}{\\|M_2(Z)\\|_F^2}}}",
+      "link": "/papers/coherence-capital-gauge-atlas/",
+      "link_label": "Paper 04 · Coherence Capital Atlas",
+      "lean_decls": [
+        "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance",
+        "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint"
+      ],
+      "lean_note": "19 Lean 4 theorems in CoherenceCapitalPlatonicLohe.lean (0 sorry)",
+      "used_in": [
+        "Paper 04",
+        "Manifolds & Zero-NN",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "spontaneous_organogenesis",
+      "term": "Spontaneous Organogenesis (Operator Commutant)",
+      "track": "Manifolds & Zero-NN",
+      "status_class": "measured",
+      "status_label": "MEASURED (ARI = 1.0000 at 10K)",
+      "intuition": "Feeding a dense, Haar-scrambled stream of $\\mathrm{SO}(64)$ operators with zero labels or hand-drawn walls spontaneously splits into independent functional organs via the operator-commutant graph $A_{ij}$, reaching $\\mathrm{ARI} = 1.0000$ across $10{,}240$ oscillators with $1{,}524\\times$ sparse CSC RAM compression.",
+      "formal_tex": "\\htmlData{symbol=comm_Aij}{\\htmlClass{eq-symbol struct}{A_{ij}}} = \\|[\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_i}}, \\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_j}}]\\|_F^2 + \\|(\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_i}} - I)(\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_j}} - I)\\|_F^2",
+      "link": "/mind/sections/04-living-mind-arch.html",
+      "link_label": "Living Mind §04 (Organogenesis)",
+      "lean_decls": [],
+      "lean_note": "EXP-NEXT-19/20 & living-mind v0.5.7 L3b (Cold Post-Run R2 PASS: 0 P0 / 0 P1)",
+      "used_in": [
+        "Living Mind v0.5.7",
+        "zero_nn v0.15.0"
+      ]
+    },
+    {
+      "key": "sqrt_whitening",
+      "term": "Square-Root Whitening & Cross-Tokenizer Memory (Gate 18)",
+      "track": "Compression & Memory",
+      "status_class": "measured",
+      "status_label": "MEASURED (198/200 = 99.0%)",
+      "intuition": "Rescaling anisotropic covariance by $\\Sigma^{-1/2}$ before Orthogonal Procrustes $Q^\\star = UV^\\top$ aligns independent architectures and tokenizers (Qwen3-8B $\\leftrightarrow$ Llama-3-8B) to $99.0\\%$ Top-1 at $D = 128$.",
+      "formal_tex": "\\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} = \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|\\Sigma_A^{-1/2} A Q - \\Sigma_B^{-1/2} B\\|_F}}",
+      "link": "/lohecore/04-gate18-portable-memory.html",
+      "link_label": "Track 3 §04 (Gate 18)",
+      "lean_decls": [
+        "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
+      ],
+      "lean_note": "198/200 (99.0%) cross-tokenizer retrieval; Gate 18A Test 2 honest negative disclosed",
+      "used_in": [
+        "Compression & Memory",
+        "FoldCoreArchive"
+      ]
+    },
+    {
+      "key": "double_cover_su2",
+      "term": "SU(2) Double Cover (720° Spin)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4 · Bridge 7)",
+      "intuition": "The unit-quaternion 3-sphere $\\mathrm{SU}(2) \\cong S^3$ wraps twice around physical 3D rotations $\\mathrm{SO}(3)$: turning a tethered frame $360^\\circ$ returns the physical object to its starting posture yet flips the spinor sign $U \\mapsto -U$, while a full $720^\\circ$ turn untwists the belt cleanly back to $+I$.",
+      "formal_tex": "\\htmlData{symbol=SU2_grp}{\\htmlClass{eq-symbol struct}{\\mathrm{SU}(2)}} \\cong S^3 \\xrightarrow{\\,2:1\\,} \\mathrm{SO}(3), \\qquad \\htmlData{symbol=U_i}{\\htmlClass{eq-symbol state}{U(2\\pi)}} = -I, \\qquad \\htmlData{symbol=U_i}{\\htmlClass{eq-symbol state}{U(4\\pi)}} = +I",
+      "link": "/learn/02-frames-and-frame-sector.html",
+      "link_label": "Core Journey §02 · 720° Spinor Belt Toy",
+      "lean_decls": [
+        "Foundation.Rung2.BellChshTsirelsonAndSpinDoubleCover.su2_quaternion_so3_double_cover_kernel_surjectivity_and_spinor_rotation",
+        "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge7_spin_double_cover_lorentz_and_center_symmetry_on_spine_su2",
+        "Foundation.Rung0.SpinorPolarityDoubleCover.spinor_polarity_loop_parity"
+      ],
+      "lean_note": "Exact 2:1 kernel {+1, -1} and loop-parity spinor separation verified in Lean 4",
+      "used_in": [
+        "Core Journey §02",
+        "Lattice Physics",
+        "Living Mind"
+      ]
+    },
+    {
+      "key": "tangent-space",
+      "term": "Tangent Space on the Hypersphere",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "PROVEN (Lean 4)",
+      "intuition": "The flat $(D-1)$-dimensional hyperplane of velocities perpendicular to unit vector $x$ on $S^{D-1}$, obtained cleanly via the orthogonal projector $P_{T_x}(v) = v - (x \\cdot v)\\,x$.",
+      "formal_tex": "\\htmlData{symbol=PTx}{\\htmlClass{eq-symbol op}{P_{T_x S^{D-1}}(v)}} = v - (\\htmlData{symbol=dot_uv}{\\htmlClass{eq-symbol state}{x \\cdot v}})\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{x}}, \\qquad \\htmlData{symbol=PTx}{\\htmlClass{eq-symbol op}{P_{T_x}}}^2 = \\htmlData{symbol=PTx}{\\htmlClass{eq-symbol op}{P_{T_x}}}",
+      "link": "/curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html",
+      "link_label": "Lohe Hypersphere §01",
+      "lean_decls": [
+        "Foundation.Rung0.tangentProj_idem",
+        "Foundation.Rung0.tangentProj_tangent"
+      ],
+      "lean_note": "Idempotence & tangency proven in MotherPrimitive.lean",
+      "used_in": [
+        "Lohe Hypersphere",
+        "Manifolds & Zero-NN",
+        "Compression & Memory"
+      ]
+    },
+    {
+      "key": "tier_d_retired",
+      "term": "Tier-D Retired & Falsified Paths (Honesty Ledger)",
+      "track": "Lattice Physics",
+      "status_class": "falsified",
+      "status_label": "FALSIFIED / RETIRED ARCHIVE",
+      "intuition": "Permanent public registry of every path tested and formally retired across the program: legacy scalar-BKT $1/137$ & [H-STIFF] (EXP-LP-033–035), Nov 2025 hardcoded CGAT, rigid 4D crystal gravity (EXP-LP-037/042/043), SPARC soliton EOS (EXP-LP-038), passive static EEG/ECoG GoC (F3-passive-static), lossy KV Knife-Edge, d411, and standalone LoheCore (Gates 19F/20B/23A).",
+      "formal_tex": "\\text{Pre-registered Kill} \\;\\implies\\; \\htmlData{symbol=alpha_bkt}{\\htmlClass{eq-symbol struct}{\\text{Tier D Archive}}} \\;\\land\\; \\htmlData{symbol=shadow_decode}{\\htmlClass{eq-symbol struct}{\\text{Zero Silent Deletions}}}",
+      "link": "/physics/index.html",
+      "link_label": "Lattice Physics · Tier D Ledger",
+      "lean_decls": [
+        "Foundation.Rung2.SimplexProjectorAndLiquidCrystalGravity.spherical_design_4d_separation_and_rank6_obstruction"
+      ],
+      "lean_note": "Every retirement is preserved permanently alongside the stronger physics that replaced it",
+      "used_in": [
+        "Lattice Physics",
+        "Ecosystem Ledger",
+        "Living Mind & GoC"
+      ]
+    },
+    {
+      "key": "vortex",
+      "term": "Topological Vortex (Quantized Winding)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "TOPOLOGICAL DEFECT",
+      "intuition": "A point or loop defect in a phase field around which angles wind by a nonzero integer multiple $2\\pi q_k$ ($\\pm 1, \\pm 2, \\dots$). Local nudges can move its core, never erase its quantized winding charge.",
+      "formal_tex": "\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=gradth}{\\htmlClass{eq-symbol state}{\\nabla\\theta}} \\cdot \\htmlData{symbol=dl}{\\htmlClass{eq-symbol op}{d\\ell}} = \\htmlData{symbol=twopi}{\\htmlClass{eq-symbol param}{2\\pi}} \\sum_{k \\in \\mathrm{int}(\\gamma)} \\htmlData{symbol=qk}{\\htmlClass{eq-symbol struct}{q_k}}, \\qquad \\htmlData{symbol=qk}{\\htmlClass{eq-symbol struct}{q_k}} \\in \\htmlData{symbol=Z_int}{\\htmlClass{eq-symbol struct}{\\mathbb{Z}}}",
+      "link": "/curriculum/bkt-transition/sections/01-vortices.html",
+      "link_label": "BKT Primer §01 (Vortices)",
+      "lean_decls": [],
+      "lean_note": "Standard topological winding defect on S¹ fields",
+      "used_in": [
+        "BKT Primer",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "topology",
+      "term": "Topology & Fundamental Group (π₁)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "MATHEMATICAL DEFINITION",
+      "intuition": "The study of invariants that survive smooth stretching and bending without cutting—counting holes, loops, and vortices. $\\pi_1$ is trivial on $S^2$ and $\\mathbb{Z}^2$ on the torus $T^2$.",
+      "formal_tex": "\\htmlData{symbol=pi1}{\\htmlClass{eq-symbol struct}{\\pi_1(\\mathcal{M})}}, \\qquad \\htmlData{symbol=H1}{\\htmlClass{eq-symbol struct}{H_1(\\mathcal{M})}}, \\qquad \\htmlData{symbol=euler_chi}{\\htmlClass{eq-symbol struct}{\\chi}} = 2 - 2\\htmlData{symbol=genus_g}{\\htmlClass{eq-symbol param}{g}}",
+      "link": "/curriculum/topology-manifolds/",
+      "link_label": "Topology & Manifolds Primer",
+      "lean_decls": [],
+      "lean_note": "Standard algebraic-topology invariants",
+      "used_in": [
+        "Living Mind & GoC",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "universality",
+      "term": "Universality",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "STATISTICAL PHYSICS PRINCIPLE",
+      "intuition": "Different microscopic rules flowing to the exact same coarse-grained fixed point $\\mathcal{H}^*$, sharing identical macroscopic exponents determined solely by symmetry and spatial dimension.",
+      "formal_tex": "\\htmlData{symbol=lim_n}{\\htmlClass{eq-symbol op}{\\lim_{n\\to\\infty} \\mathcal{R}_b^n}}(H_A) = \\htmlData{symbol=lim_n}{\\htmlClass{eq-symbol op}{\\lim_{n\\to\\infty} \\mathcal{R}_b^n}}(H_B) = \\htmlData{symbol=Hstar}{\\htmlClass{eq-symbol struct}{\\mathcal{H}^*}}",
+      "link": "/curriculum/coarse-graining/sections/03-universality.html",
+      "link_label": "Coarse-Graining §03",
+      "lean_decls": [],
+      "lean_note": "Demonstrated interactively comparing thermal Ising vs majority-vote flows",
+      "used_in": [
+        "Coarse-Graining",
+        "Lattice Physics"
+      ]
+    },
+    {
+      "key": "voluntary_gate",
+      "term": "Voluntary Mouth Gate",
+      "track": "Living Mind & GoC",
+      "status_class": "measured",
+      "status_label": "MEASURED (AUROC = 1.0000)",
+      "intuition": "Label-free Stuart–Landau gate $g_{\\text{speak}}$ driven by internal $\\mathrm{SO}(12)_{\\text{self}}$ coherence inside living-mind v0.5.7-dev. Opens ($\\approx 0.93$) on grounded familiar attractors and stays physically closed ($0.00$) on out-of-distribution queries—yielding $0$ hallucinations across $600$ grounded ticks.",
+      "formal_tex": "\\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\in (0, 1): \\quad \\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_{\\text{self}}}} \\text{ grounded} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\approx 0.93, \\quad \\text{OOD} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\to 0",
+      "link": "/mind/sections/04-living-mind-arch.html",
+      "link_label": "Living Mind §04 (Voluntary Gate)",
+      "lean_decls": [
+        "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.balanced_clearing_preserves_immediate_confab_suppression"
+      ],
+      "lean_note": "EXP-NEXT-21 Fam 2 (AUROC = 1.0000, 0 hallucinations) & living-mind v0.5.7",
+      "used_in": [
+        "Living Mind v0.5.7",
+        "EXP-NEXT-21"
+      ]
+    },
+    {
+      "key": "r0",
+      "term": "Von Mises Order Parameter R₀(K)",
+      "track": "Core Law & Math",
+      "status_class": "proven",
+      "status_label": "R₀ PROVEN · K_BKT ASSUMED",
+      "intuition": "The exact thermal average alignment $\\langle\\cos\\theta\\rangle$ of a circular oscillator in a coupling potential of strength $K$, equal to the modified Bessel ratio $I_1(K)/I_0(K)$. At $K_{\\text{BKT}} = 2/\\pi$, $R_0 \\approx 0.30320246$.",
+      "formal_tex": "\\htmlData{symbol=R0}{\\htmlClass{eq-symbol state}{R_0(K)}} = \\frac{\\htmlData{symbol=I1_bessel}{\\htmlClass{eq-symbol op}{I_1(K)}}}{\\htmlData{symbol=I0_bessel}{\\htmlClass{eq-symbol op}{I_0(K)}}}, \\qquad \\htmlData{symbol=R0}{\\htmlClass{eq-symbol state}{R_0(2/\\pi)}} = \\htmlData{symbol=tau_star}{\\htmlClass{eq-symbol struct}{0.30320246\\dots}}",
+      "link": "/curriculum/sections/06-von-mises.html",
+      "link_label": "Von Mises Primer",
+      "lean_decls": [
+        "Foundation.Bessel.R0_two_div_pi_bound",
+        "Foundation.Rung1.K_BKT"
+      ],
+      "lean_note": "R₀ monotonicity & 2/π numerical enclosure proven in Lean 4; K_BKT assumed",
+      "used_in": [
+        "Core Law §03",
+        "Lattice Physics",
+        "Foundation.Bessel"
+      ]
+    },
+    {
+      "key": "winding_number",
+      "term": "Winding Number & First Homology (w, H₁)",
+      "track": "Core Law & Math",
+      "status_class": "identity",
+      "status_label": "MATHEMATICAL DEFINITION",
+      "intuition": "Counts the exact integer number of times a closed phase loop wraps around a circle or hole—quantized in $\\mathbb{Z}$ so small continuous perturbations cannot erase it.",
+      "formal_tex": "\\htmlData{symbol=winding_w}{\\htmlClass{eq-symbol struct}{w}} = \\frac{1}{\\htmlData{symbol=twopi}{\\htmlClass{eq-symbol param}{2\\pi}}}\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=dtheta}{\\htmlClass{eq-symbol state}{d\\theta}} \\in \\htmlData{symbol=Z_int}{\\htmlClass{eq-symbol struct}{\\mathbb{Z}}}, \\qquad \\htmlData{symbol=pi1}{\\htmlClass{eq-symbol struct}{\\pi_1(S^1)}} \\cong \\htmlData{symbol=H1}{\\htmlClass{eq-symbol struct}{H_1(S^1;\\mathbb{Z})}}",
+      "link": "/curriculum/topology-manifolds/sections/03-counting-loops.html",
+      "link_label": "Counting Loops Primer",
+      "lean_decls": [],
+      "lean_note": "Standard algebraic-topology loop invariant",
+      "used_in": [
+        "Living Mind & GoC",
+        "BKT Vortices"
+      ]
+    },
+    {
+      "key": "zero_kleinman",
+      "term": "Zero-Kleinman Analog-GR Metamaterial (Tier A .STL)",
+      "track": "Lattice Physics",
+      "status_class": "measured",
+      "status_label": "TIER A · 3D-PRINTABLE CLASSICAL HARDWARE",
+      "intuition": "Diamond-lattice acoustic metamaterial geometry eliminating internal bond-bending Kleinman drift so classical elastic waves follow curved analog-GR geodesics ($\\gamma_{\\text{PPN}} = +1$, $44.3^\\circ$ peak deflection). Ships as 4 watertight 3D-printable .STL lenses (EXP-LP-025).",
+      "formal_tex": "\\htmlData{symbol=gamma_PPN}{\\htmlClass{eq-symbol struct}{\\gamma_{\\text{PPN}}^{\\text{lens}}}} = +1 \\;\\;\\text{via}\\;\\; \\htmlData{symbol=z_coord}{\\htmlClass{eq-symbol param}{z = 4}}\\;\\text{Zero-Kleinman diamond}",
+      "link": "/physics/index.html",
+      "link_label": "Lattice Physics · Tier A Hardware",
+      "lean_decls": [
+        "Foundation.Rung2.ZeroKleinmanSymanzikElasticAndLinearizedEinstein.zero_kleinman_6d_metric_span_spin2_and_adm_light_cone"
+      ],
+      "lean_note": "Classical analog-GR acoustic hardware (Tier A); strictly distinct from vacuum gravity claims",
+      "used_in": [
+        "Lattice Physics (Tier A)",
+        "Metamaterial Viewer"
+      ]
+    }
+  ]
+}

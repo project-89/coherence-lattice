@@ -11,12 +11,45 @@
   "status_label": "MEASURED · 99.3% TOP-1",
   "title": "The Platonic Rotation",
   "subtitle": "Constructive orthogonal alignment between independent frozen text encoders on the unit hypersphere",
+  "plain_hook": "Different language systems organize meaning into the exact same underlying shape, separated only by a single rigid rotation.",
+  "plain_concepts": [
+    {
+      "heading": "The Question",
+      "body": "When two completely independent language encoders read the same ideas in different dimensions, do they invent unrelated private worlds—or are they simply looking at the same geometric map from different angles?"
+    },
+    {
+      "heading": "The Geometric Discovery",
+      "body": "Measuring across seven independent encoders reveals that their concept clouds match almost identically up to one rigid, distance-preserving orthogonal rotation. A single closed-form turn aligns Google and OpenAI embeddings to 99.3% held-out accuracy inside a shared geometric core of roughly 110 to 134 dimensions."
+    },
+    {
+      "heading": "Why It Matters",
+      "body": "Meaning behaves less like a private code and more like a shared Platonic landscape that higher-capacity encoders converge toward more centrally. Yet a rigid turn still requires paired landmarks—without anchors, exact symmetry swaps block alignment, setting the stage for the physics of Paper 01."
+    }
+  ],
+  "visual_caption": "Two independently oriented 3D constellations of meaning rotating smoothly until one rigid orthogonal turn snaps every paired landmark into alignment.",
+  "pdf_url": "",
   "tldr": "Independent frozen text encoders with different dimensions and architectures encode the same corpus as rotated copies of one shared relational geometry. A single closed-form orthogonal rotation Q* ∈ O(D) aligns Gemini-001 (768d) and OpenAI text-embedding-3-large (3072d) to 99.3% held-out top-1 retrieval inside a shared D* ≈ 109–134 subspace.",
   "metrics": [
-    { "label": "Held-Out Top-1 Retrieval", "value": "99.3%", "note": "Gemini-001 (768d) ↔ OpenAI-3-large (3072d)" },
-    { "label": "Shared Intrinsic Rank D*", "value": "109 – 134", "note": "Remaining axes carry encoder-specific noise" },
-    { "label": "Encoder Family Tested", "value": "7 Encoders", "note": "Monotone centrality scaling (+0.022/decade)" },
-    { "label": "New Metric Introduced", "value": "PCS", "note": "Label-free Platonic Centroid Score ∈ [0, 1]" }
+    {
+      "label": "Held-Out Top-1 Retrieval",
+      "value": "99.3%",
+      "note": "Gemini-001 (768d) ↔ OpenAI-3-large (3072d)"
+    },
+    {
+      "label": "Shared Intrinsic Rank D*",
+      "value": "109 – 134",
+      "note": "Remaining axes carry encoder-specific noise"
+    },
+    {
+      "label": "Encoder Family Tested",
+      "value": "7 Encoders",
+      "note": "Monotone centrality scaling (+0.022/decade)"
+    },
+    {
+      "label": "New Metric Introduced",
+      "value": "PCS",
+      "note": "Label-free Platonic Centroid Score ∈ [0, 1]"
+    }
   ],
   "core_equation_id": "eq-paper-platonic-rotation",
   "core_equation_badge": "PROVEN (Lean 4) · Optimality",

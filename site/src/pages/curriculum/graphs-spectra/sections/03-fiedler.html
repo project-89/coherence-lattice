@@ -2,7 +2,7 @@
 {
   "title": "The Fiedler Mode: The Network's Early Warning",
   "track": "curriculum",
-  "trackLabel": "Track 0 · Curriculum",
+  "trackLabel": "Track 0 · Toolkit",
   "subtitle": "The gentlest genuine disagreement finds the bottleneck every time — and λ₂ warns before the cut",
   "description": "Visualize the Fiedler eigenvector v₂ on barbell, ring, and grid graphs, slide a bridge weight down continuously to watch λ₂ → 0, and sever the bridge to hear the chord collapse.",
   "prev": { "label": "02 · The Laplacian", "href": "/curriculum/graphs-spectra/sections/02-laplacian.html" },
@@ -16,7 +16,9 @@
 @endmeta -->
 
 <nav class="breadcrumb">
-  <a href="{{ROOT}}/curriculum/graphs-spectra/">&larr; graphs &amp; spectra</a>
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <a href="{{ROOT}}/curriculum/graphs-spectra/">Graphs &amp; Spectra</a>
   <span class="sep">&middot;</span>
   <span class="section-num">section 03 / 03 &middot; intermediate</span>
 </nav>
@@ -26,7 +28,7 @@
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Exclude the zero-cost uniform mode $\lambda_0 = 0$. What is the <em>cheapest genuine way</em> a network can disagree with itself? Mode 1, with eigenvalue $\lambda_2$: the <dfn class="glossary-term" data-term="fiedler-mode">Fiedler mode</dfn> (algebraic connectivity). Because cheapest means stretching as few, as weak, edges as possible, the Fiedler eigenvector automatically paints the network's structural bottleneck &mdash; and $\lambda_2$ acts as a continuous early-warning meter before fragmentation occurs.</p>
+<p class="lead">Exclude the zero-cost uniform mode $\lambda_1 = 0$ (constant across all nodes). What is the <em>cheapest genuine way</em> a network can disagree with itself? The second eigenmode, with eigenvalue $\lambda_2$ and eigenvector $v_2$: the <dfn class="glossary-term" data-term="fiedler-mode">Fiedler mode</dfn> (algebraic connectivity). Because cheapest means stretching as few, as weak, edges as possible, the Fiedler eigenvector automatically paints the network's structural bottleneck &mdash; and $\lambda_2$ acts as a continuous early-warning meter before fragmentation occurs.</p>
 
 <h2>1. The split-finder on three very different graphs</h2>
 

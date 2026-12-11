@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "description": "Single declarative navigation, contextual sidebar tree, and symmetric pagination manifest for Coherence Lattice.",
+  "pillars": {
+    "learn": {
+      "id": "learn",
+      "label": "Learn",
+      "href": "/learn/",
+      "tracks": ["learn", "foundations", "curriculum"],
+      "groups": [
+        {
+          "id": "learn-core-journey",
+          "label": "Core Journey (5)",
+          "track": "learn",
+          "collapsible": true,
+          "open": true,
+          "items": [
+            { "route": "learn/index.html", "label": "Core Journey Hub", "isHub": true },
+            { "route": "learn/01-coherence-theorem.html", "label": "01 · The Coherence Theorem" },
+            { "route": "learn/02-frames-and-frame-sector.html", "label": "02 · Frames & the Frame Sector" },
+            { "route": "learn/03-transformers-and-meaning.html", "label": "03 · Transformers & Meaning" },
+            { "route": "learn/04-native-in-the-universe.html", "label": "04 · Native in the Universe" },
+            { "route": "learn/05-native-in-the-living-mind.html", "label": "05 · Native in the Living Mind" }
+          ]
+        },
+        {
+          "id": "track-1-foundations",
+          "label": "Track 1 · Core Law",
+          "track": "foundations",
+          "collapsible": true,
+          "open": false,
+          "items": [
+            { "route": "foundations/index.html", "label": "Core Law Overview", "isHub": true },
+            { "route": "foundations/sections/01-oscillators.html", "label": "01 · Oscillators on a Graph" },
+            { "route": "foundations/sections/02-capital.html", "label": "02 · Coherence Capital" },
+            { "route": "foundations/sections/03-clr.html", "label": "03 · Coherent Learning Rule" },
+            { "route": "foundations/sections/04-coherence-theorem.html", "label": "04 · Arrow of Coherence" },
+            { "route": "foundations/sections/05-memory-basins.html", "label": "05 · Memory & Basins" }
+          ]
+        },
+        {
+          "id": "track-0-advanced-math",
+          "label": "Advanced Math (13)",
+          "track": "curriculum",
+          "collapsible": true,
+          "open": false,
+          "items": [
+            { "route": "curriculum/index.html", "label": "Advanced Math Overview", "isHub": true },
+            { "route": "curriculum/sections/00-phase-and-sound.html", "label": "00 · Phase, Beats & Sync" },
+            {
+              "route": "curriculum/sound-workshop/index.html",
+              "label": "Sound Workshop",
+              "children": [
+                { "route": "curriculum/sound-workshop/sections/01-harmonograph.html", "label": "01 · The Harmonograph" },
+                { "route": "curriculum/sound-workshop/sections/02-chladni.html", "label": "02 · Chladni Plates" },
+                { "route": "curriculum/sound-workshop/sections/03-why-the-pattern.html", "label": "03 · Why the Pattern" },
+                { "route": "curriculum/sound-workshop/sections/04-chladni-lab.html", "label": "04 · The Chladni Lab" }
+              ]
+            },
+            { "route": "curriculum/sections/01-rotations.html", "label": "01 · Rotations & Dot Products" },
+            {
+              "route": "curriculum/topology-manifolds/index.html",
+              "label": "02 · Topology & Manifolds",
+              "children": [
+                { "route": "curriculum/topology-manifolds/sections/01-topology.html", "label": "01 · Topology" },
+                { "route": "curriculum/topology-manifolds/sections/02-manifolds.html", "label": "02 · Manifolds" },
+                { "route": "curriculum/topology-manifolds/sections/03-counting-loops.html", "label": "03 · Counting Loops" }
+              ]
+            },
+            {
+              "route": "curriculum/inside-a-transformer/index.html",
+              "label": "03 · Inside a Transformer",
+              "children": [
+                { "route": "curriculum/inside-a-transformer/sections/01-tokens.html", "label": "01 · Tokens & Embeddings" },
+                { "route": "curriculum/inside-a-transformer/sections/02-attention.html", "label": "02 · Attention" },
+                { "route": "curriculum/inside-a-transformer/sections/03-residual-stream.html", "label": "03 · The Residual Stream" },
+                { "route": "curriculum/inside-a-transformer/sections/04-sphere.html", "label": "04 · LayerNorm & Sphere" }
+              ]
+            },
+            {
+              "route": "curriculum/gauge-holonomy/index.html",
+              "label": "04 · Gauge & Holonomy",
+              "children": [
+                { "route": "curriculum/gauge-holonomy/sections/01-parallel-transport.html", "label": "01 · Parallel Transport" },
+                { "route": "curriculum/gauge-holonomy/sections/02-gauge.html", "label": "02 · Local Gauge" },
+                { "route": "curriculum/gauge-holonomy/sections/03-holonomy.html", "label": "03 · Holonomy" }
+              ]
+            },
+            {
+              "route": "curriculum/graphs-spectra/index.html",
+              "label": "05 · Graphs & Spectra",
+              "children": [
+                { "route": "curriculum/graphs-spectra/sections/01-modes.html", "label": "01 · Normal Modes" },
+                { "route": "curriculum/graphs-spectra/sections/02-laplacian.html", "label": "02 · The Laplacian" },
+                { "route": "curriculum/graphs-spectra/sections/03-fiedler.html", "label": "03 · The Fiedler Mode" }
+              ]
+            },
+            { "route": "curriculum/sections/06-von-mises.html", "label": "06 · The von Mises Circle" },
+            { "route": "curriculum/sections/07-rotation-groups.html", "label": "07 · Rotation Groups SO(D)" },
+            { "route": "curriculum/sections/svd-procrustes.html", "label": "SVD & Orthogonal Procrustes" },
+            { "route": "curriculum/sections/free-energy-entropy.html", "label": "Free Energy & Entropy" },
+            {
+              "route": "curriculum/lohe-hypersphere/index.html",
+              "label": "08 · Lohe on S^(D−1)",
+              "children": [
+                { "route": "curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html", "label": "01 · The Sphere" },
+                { "route": "curriculum/lohe-hypersphere/sections/02-effective-coupling.html", "label": "02 · Effective Coupling" },
+                { "route": "curriculum/lohe-hypersphere/sections/03-tokens-as-paths.html", "label": "03 · Tokens as Paths" }
+              ]
+            },
+            {
+              "route": "curriculum/living-k/index.html",
+              "label": "09 · Living K_ij(t)",
+              "children": [
+                { "route": "curriculum/living-k/sections/01-quenched.html", "label": "01 · Quenched Approximation" },
+                { "route": "curriculum/living-k/sections/02-the-rule.html", "label": "02 · The Rule in Motion" },
+                { "route": "curriculum/living-k/sections/03-repair.html", "label": "03 · Bridge Self-Repair" }
+              ]
+            },
+            {
+              "route": "curriculum/bkt-transition/index.html",
+              "label": "10 · The BKT Transition",
+              "children": [
+                { "route": "curriculum/bkt-transition/sections/01-vortices.html", "label": "01 · Phase Vortices" },
+                { "route": "curriculum/bkt-transition/sections/02-the-argument.html", "label": "02 · Energy vs. Entropy" },
+                { "route": "curriculum/bkt-transition/sections/03-the-wall.html", "label": "03 · The Wall at 2/π" }
+              ]
+            },
+            {
+              "route": "curriculum/coarse-graining/index.html",
+              "label": "11 · Coarse-Graining & RG",
+              "children": [
+                { "route": "curriculum/coarse-graining/sections/01-squinting.html", "label": "01 · Squinting Across Scales" },
+                { "route": "curriculum/coarse-graining/sections/02-flows.html", "label": "02 · RG Flows" },
+                { "route": "curriculum/coarse-graining/sections/03-universality.html", "label": "03 · Universality" }
+              ]
+            },
+            { "route": "curriculum/sections/formal-proof-lean.html", "label": "Formal Proof & Lean 4" }
+          ]
+        },
+        {
+          "id": "track-0-cosmos-plain",
+          "label": "Universe in Plain Geometry (5)",
+          "track": "curriculum",
+          "collapsible": true,
+          "open": false,
+          "items": [
+            { "route": "curriculum/cosmos/index.html", "label": "Universe in Plain Geometry", "isHub": true },
+            { "route": "curriculum/cosmos/01-liquid-crystal-spacetime.html", "label": "12 · Liquid-Crystal Spacetime" },
+            { "route": "curriculum/cosmos/02-black-holes-cosmic-hard-drives.html", "label": "13 · Black Holes as Hard Drives" },
+            { "route": "curriculum/cosmos/03-cosmic-sudoku-three-families.html", "label": "14 · Cosmic Sudoku (3 Families)" },
+            { "route": "curriculum/cosmos/04-cosmic-timeline.html", "label": "15 · From t = 0 to Today" },
+            { "route": "curriculum/cosmos/05-how-to-prove-us-wrong.html", "label": "16 · How to Prove Us Wrong" }
+          ]
+        }
+      ]
+    },
+    "research": {
+      "id": "research",
+      "label": "Research",
+      "href": "/manifold/",
+      "tracks": ["manifold", "lohecore", "mind", "physics"],
+      "groups": [
+        {
+          "id": "track-2-manifold",
+          "label": "Track 2 · Zero-NN Manifold",
+          "track": "manifold",
+          "collapsible": true,
+          "items": [
+            { "route": "manifold/index.html", "label": "Manifold Overview", "isHub": true },
+            { "route": "manifold/01-platonic-rotation.html", "label": "01 · Platonic Rotation" },
+            { "route": "manifold/02-nematic-lohe-equivalence.html", "label": "02 · Nematic Lohe Equivalence" },
+            { "route": "manifold/03-causal-steering-e1-e5.html", "label": "03 · Causal Steering (E1–E5)" },
+            { "route": "manifold/04-zero-nn-frontier-e6-e7.html", "label": "04 · Zero-NN Frontier (E6–E7)" },
+            { "route": "manifold/05-molecular-electron-density-r3d.html", "label": "05 · Chemistry & R3D Density" }
+          ]
+        },
+        {
+          "id": "track-3-lohecore",
+          "label": "Track 3 · FoldCore & LoheCore",
+          "track": "lohecore",
+          "collapsible": true,
+          "items": [
+            { "route": "lohecore/index.html", "label": "Anatomy & Compression Hub", "isHub": true },
+            { "route": "lohecore/01-transformer-anatomy.html", "label": "01 · Transformer Sphere Anatomy" },
+            { "route": "lohecore/02-spectral-collapse-and-bundle.html", "label": "02 · Spectral Collapse & Bundle" },
+            { "route": "lohecore/03-fold-kv-and-ir-radar.html", "label": "03 · Fold-KV & IR-Radar" },
+            { "route": "lohecore/04-gate18-portable-memory.html", "label": "04 · Gate 18 Portable Memory" },
+            { "route": "lohecore/05-lohecore-architecture.html", "label": "05 · LoheCore Ledger (On Hold)" }
+          ]
+        },
+        {
+          "id": "track-4-mind",
+          "label": "Track 4 · Living Mind & GoC",
+          "track": "mind",
+          "collapsible": true,
+          "items": [
+            { "route": "mind/index.html", "label": "Living Mind Overview", "isHub": true },
+            { "route": "mind/sections/01-the-edge.html", "label": "01 · The Edge & Open Flux" },
+            { "route": "mind/sections/02-holonomy-strange-loop.html", "label": "02 · Holonomy & Strange Loops" },
+            { "route": "mind/sections/03-criteria-c1-c4.html", "label": "03 · Criteria C1–C5 & GoC" },
+            { "route": "mind/sections/04-living-mind-arch.html", "label": "04 · Living Mind Architecture" }
+          ]
+        },
+        {
+          "id": "track-5-physics",
+          "label": "Track 5 · Physics & Cosmology",
+          "track": "physics",
+          "collapsible": true,
+          "items": [
+            { "route": "physics/index.html", "label": "Physics & Cosmology Hub", "isHub": true },
+            { "route": "physics/gravity/index.html", "label": "01 · 4D Gravity & Black Holes" },
+            { "route": "physics/standard-model/index.html", "label": "02 · Standard Model & Flavor" },
+            { "route": "physics/cosmology/index.html", "label": "03 · Early-to-Late Cosmology" },
+            { "route": "physics/falsification/index.html", "label": "04 · Falsification & Frontier" }
+          ]
+        },
+        {
+          "id": "observatory-labs",
+          "label": "Observatory Labs",
+          "track": "labs",
+          "collapsible": true,
+          "open": true,
+          "items": [
+            { "route": "labs/the-platonic-manifold/index.html", "label": "The Platonic Manifold (Essay)", "num": "✦" },
+            { "route": "labs/webgpu-cosmos/index.html", "label": "Million-Oscillator Vortex Sky", "num": "◈" },
+            { "route": "labs/webgpu-universe/index.html", "label": "Diamond-Lattice Wave Sandbox", "num": "◈" },
+            { "route": "labs/metamaterial-viewer/index.html", "label": "Analog-GR Metamaterial 3D", "num": "◇" },
+            { "route": "labs/what-shape-is-a-mind.html", "label": "What Shape Is a Mind?", "num": "○" }
+          ]
+        },
+        {
+          "id": "archive-alpha",
+          "label": "Retired Archive (Tier D)",
+          "track": "physics",
+          "archived": true,
+          "collapsible": true,
+          "items": [
+            { "route": "physics/alpha/index.html", "label": "Archived α = 1/137 Monograph", "isHub": true },
+            { "route": "physics/alpha/sections/01-prelude.html", "label": "01 · Prelude" },
+            { "route": "physics/alpha/sections/05-binary-field.html", "label": "05 · The Binary Field" },
+            { "route": "physics/alpha/sections/06-plm-npd.html", "label": "06 · PLM & NPD" },
+            { "route": "physics/alpha/sections/07-vortices.html", "label": "07 · Phase Vortices" },
+            { "route": "physics/alpha/sections/08-diamond.html", "label": "08 · Why Diamond" },
+            { "route": "physics/alpha/sections/09-electron.html", "label": "09 · What Is an Electron?" },
+            { "route": "physics/alpha/sections/10-fermion.html", "label": "10 · Lattice Fermion" },
+            { "route": "physics/alpha/sections/11-bkt-wall.html", "label": "11 · The BKT Wall" },
+            { "route": "physics/alpha/sections/12-living-vs-static.html", "label": "12 · Living vs. Static" },
+            { "route": "physics/alpha/sections/13-alpha-formula.html", "label": "13 · The α Formula" },
+            { "route": "physics/alpha/sections/14-dimension.html", "label": "14 · Why d = 3?" },
+            { "route": "physics/alpha/sections/15-lce.html", "label": "15 · Linked-Cluster Expansion" },
+            { "route": "physics/alpha/sections/16-g-factor.html", "label": "16 · Electron g-Factor" },
+            { "route": "physics/alpha/sections/17-coda.html", "label": "17 · Physics Coda" }
+          ]
+        }
+      ]
+    },
+    "proofs": {
+      "id": "proofs",
+      "label": "Proofs",
+      "href": "/lean/",
+      "tracks": ["lean"],
+      "groups": [
+        {
+          "id": "track-6-lean",
+          "label": "Track 6 · Foundation Lean 4",
+          "track": "lean",
+          "items": [
+            { "route": "lean/index.html", "label": "Lean 4 Hub & Spine", "isHub": true },
+            { "route": "lean/primer.html", "label": "01 · Lean 4 Proof Primer" },
+            { "route": "lean/explorer.html", "label": "02 · Registry & Proof Explorer" }
+          ]
+        }
+      ]
+    },
+    "papers": {
+      "id": "papers",
+      "label": "Papers",
+      "href": "/papers/",
+      "tracks": ["papers"],
+      "dynamicPapers": true,
+      "groups": [
+        {
+          "id": "papers-hub",
+          "label": "Papers & Preprints",
+          "track": "papers",
+          "items": [
+            { "route": "papers/index.html", "label": "Papers Archive Hub", "num": "§" }
+          ]
+        },
+        {
+          "id": "papers-manuscripts",
+          "label": "Manuscripts",
+          "track": "papers",
+          "autoPopulate": true,
+          "items": []
+        }
+      ]
+    },
+    "ecosystem": {
+      "id": "ecosystem",
+      "label": "Ecosystem",
+      "href": "/ecosystem/",
+      "tracks": ["ecosystem", "mission", "demos", "contribute", "glossary", "agents"],
+      "groups": [
+        {
+          "id": "ecosystem-hubs",
+          "label": "Ecosystem & Reference",
+          "track": "ecosystem",
+          "items": [
+            { "route": "mission/index.html", "label": "Mission & Values", "num": "✧" },
+            { "route": "ecosystem/index.html", "label": "Ecosystem Map & 7 Repos", "num": "◈" },
+            { "route": "demos/index.html", "label": "Interactive Demos Gallery", "num": "▷" },
+            { "route": "contribute/index.html", "label": "Contribute & Open Problems", "num": "+" },
+            { "route": "glossary.html", "label": "Glossary & Prerequisites", "num": "?" },
+            { "route": "agents/index.html", "label": "For Agents (llms.txt)", "num": "»" }
+          ]
+        }
+      ]
+    }
+  },
+  "routeAliases": {
+    "lean/01-formal-spine.html": "lean/primer.html",
+    "lean/sections/01-lean-primer.html": "lean/primer.html",
+    "lean/02-explorer.html": "lean/explorer.html",
+    "lean/sections/02-registry-explorer.html": "lean/explorer.html"
+  },
+  "neutralTopbarRoutes": [
+    "mission/index.html"
+  ],
+  "sidebarHeadOverrides": {
+    "mission/index.html": {
+      "kicker": "About",
+      "title": "Mission & Values"
+    }
+  },
+  "hubSuppressNav": [
+    "index.html",
+    "learn/index.html",
+    "mission/index.html",
+    "ecosystem/index.html",
+    "demos/index.html",
+    "contribute/index.html",
+    "agents/index.html",
+    "glossary.html",
+    "papers/index.html"
+  ],
+  "hubSuppressPedagogy": [
+    "index.html",
+    "learn/index.html",
+    "mission/index.html",
+    "ecosystem/index.html",
+    "demos/index.html",
+    "contribute/index.html",
+    "agents/index.html",
+    "glossary.html",
+    "papers/index.html",
+    "lean/explorer.html",
+    "lean/02-explorer.html",
+    "lean/sections/02-registry-explorer.html"
+  ],
+  "chains": {
+    "learn_core": {
+      "label": "Core Journey (5 Guided Lessons)",
+      "routes": [
+        "learn/01-coherence-theorem.html",
+        "learn/02-frames-and-frame-sector.html",
+        "learn/03-transformers-and-meaning.html",
+        "learn/04-native-in-the-universe.html",
+        "learn/05-native-in-the-living-mind.html"
+      ]
+    },
+    "course": {
+      "label": "Unified Curriculum & Research Progression",
+      "routes": [
+        "curriculum/index.html",
+        "curriculum/sections/00-phase-and-sound.html",
+        "curriculum/sound-workshop/index.html",
+        "curriculum/sound-workshop/sections/01-harmonograph.html",
+        "curriculum/sound-workshop/sections/02-chladni.html",
+        "curriculum/sound-workshop/sections/03-why-the-pattern.html",
+        "curriculum/sound-workshop/sections/04-chladni-lab.html",
+        "curriculum/sections/01-rotations.html",
+        "curriculum/topology-manifolds/index.html",
+        "curriculum/topology-manifolds/sections/01-topology.html",
+        "curriculum/topology-manifolds/sections/02-manifolds.html",
+        "curriculum/topology-manifolds/sections/03-counting-loops.html",
+        "curriculum/inside-a-transformer/index.html",
+        "curriculum/inside-a-transformer/sections/01-tokens.html",
+        "curriculum/inside-a-transformer/sections/02-attention.html",
+        "curriculum/inside-a-transformer/sections/03-residual-stream.html",
+        "curriculum/inside-a-transformer/sections/04-sphere.html",
+        "curriculum/gauge-holonomy/index.html",
+        "curriculum/gauge-holonomy/sections/01-parallel-transport.html",
+        "curriculum/gauge-holonomy/sections/02-gauge.html",
+        "curriculum/gauge-holonomy/sections/03-holonomy.html",
+        "curriculum/graphs-spectra/index.html",
+        "curriculum/graphs-spectra/sections/01-modes.html",
+        "curriculum/graphs-spectra/sections/02-laplacian.html",
+        "curriculum/graphs-spectra/sections/03-fiedler.html",
+        "curriculum/sections/06-von-mises.html",
+        "curriculum/sections/07-rotation-groups.html",
+        "curriculum/sections/svd-procrustes.html",
+        "curriculum/sections/free-energy-entropy.html",
+        "curriculum/lohe-hypersphere/index.html",
+        "curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html",
+        "curriculum/lohe-hypersphere/sections/02-effective-coupling.html",
+        "curriculum/lohe-hypersphere/sections/03-tokens-as-paths.html",
+        "curriculum/living-k/index.html",
+        "curriculum/living-k/sections/01-quenched.html",
+        "curriculum/living-k/sections/02-the-rule.html",
+        "curriculum/living-k/sections/03-repair.html",
+        "curriculum/bkt-transition/index.html",
+        "curriculum/bkt-transition/sections/01-vortices.html",
+        "curriculum/bkt-transition/sections/02-the-argument.html",
+        "curriculum/bkt-transition/sections/03-the-wall.html",
+        "curriculum/coarse-graining/index.html",
+        "curriculum/coarse-graining/sections/01-squinting.html",
+        "curriculum/coarse-graining/sections/02-flows.html",
+        "curriculum/coarse-graining/sections/03-universality.html",
+        "curriculum/sections/formal-proof-lean.html",
+        "curriculum/cosmos/index.html",
+        "curriculum/cosmos/01-liquid-crystal-spacetime.html",
+        "curriculum/cosmos/02-black-holes-cosmic-hard-drives.html",
+        "curriculum/cosmos/03-cosmic-sudoku-three-families.html",
+        "curriculum/cosmos/04-cosmic-timeline.html",
+        "curriculum/cosmos/05-how-to-prove-us-wrong.html",
+        "foundations/index.html",
+        "foundations/sections/01-oscillators.html",
+        "foundations/sections/02-capital.html",
+        "foundations/sections/03-clr.html",
+        "foundations/sections/04-coherence-theorem.html",
+        "foundations/sections/05-memory-basins.html",
+        "manifold/index.html",
+        "manifold/01-platonic-rotation.html",
+        "manifold/02-nematic-lohe-equivalence.html",
+        "manifold/03-causal-steering-e1-e5.html",
+        "manifold/04-zero-nn-frontier-e6-e7.html",
+        "manifold/05-molecular-electron-density-r3d.html",
+        "lohecore/index.html",
+        "lohecore/01-transformer-anatomy.html",
+        "lohecore/02-spectral-collapse-and-bundle.html",
+        "lohecore/03-fold-kv-and-ir-radar.html",
+        "lohecore/04-gate18-portable-memory.html",
+        "lohecore/05-lohecore-architecture.html",
+        "mind/index.html",
+        "mind/sections/01-the-edge.html",
+        "mind/sections/02-holonomy-strange-loop.html",
+        "mind/sections/03-criteria-c1-c4.html",
+        "mind/sections/04-living-mind-arch.html",
+        "physics/index.html",
+        "physics/gravity/index.html",
+        "physics/standard-model/index.html",
+        "physics/cosmology/index.html",
+        "physics/falsification/index.html",
+        "lean/index.html",
+        "lean/primer.html",
+        "lean/explorer.html"
+      ]
+    },
+    "archive_alpha": {
+      "label": "Historical Archive · Tier D Retired α = 1/137 Monograph",
+      "archived": true,
+      "routes": [
+        "physics/alpha/index.html",
+        "physics/alpha/sections/01-prelude.html",
+        "physics/alpha/sections/05-binary-field.html",
+        "physics/alpha/sections/06-plm-npd.html",
+        "physics/alpha/sections/07-vortices.html",
+        "physics/alpha/sections/08-diamond.html",
+        "physics/alpha/sections/09-electron.html",
+        "physics/alpha/sections/10-fermion.html",
+        "physics/alpha/sections/11-bkt-wall.html",
+        "physics/alpha/sections/12-living-vs-static.html",
+        "physics/alpha/sections/13-alpha-formula.html",
+        "physics/alpha/sections/14-dimension.html",
+        "physics/alpha/sections/15-lce.html",
+        "physics/alpha/sections/16-g-factor.html",
+        "physics/alpha/sections/17-coda.html"
+      ]
+    },
+    "lean_legacy_root": {
+      "label": "Legacy Lean 4 Alias Chain",
+      "routes": [
+        "lean/01-formal-spine.html",
+        "lean/02-explorer.html"
+      ]
+    },
+    "lean_legacy_sections": {
+      "label": "Legacy Lean 4 Sections Alias Chain",
+      "routes": [
+        "lean/sections/01-lean-primer.html",
+        "lean/sections/02-registry-explorer.html"
+      ]
+    }
+  },
+  "upParents": {
+    "learn/index.html": { "route": "index.html", "label": "Home" },
+    "mission/index.html": { "route": "index.html", "label": "Home" },
+    "curriculum/index.html": { "route": "index.html", "label": "Home" },
+    "curriculum/sound-workshop/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/topology-manifolds/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/inside-a-transformer/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/gauge-holonomy/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/graphs-spectra/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/lohe-hypersphere/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/living-k/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/bkt-transition/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/coarse-graining/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/cosmos/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "foundations/index.html": { "route": "index.html", "label": "Home" },
+    "manifold/index.html": { "route": "index.html", "label": "Home" },
+    "lohecore/index.html": { "route": "index.html", "label": "Home" },
+    "mind/index.html": { "route": "index.html", "label": "Home" },
+    "physics/index.html": { "route": "index.html", "label": "Home" },
+    "physics/alpha/index.html": { "route": "physics/index.html", "label": "Physics & Cosmology" },
+    "lean/index.html": { "route": "index.html", "label": "Home" }
+  },
+  "prefixParents": [
+    { "prefix": "learn/", "route": "learn/index.html", "label": "Core Journey" },
+    { "prefix": "curriculum/sound-workshop/sections/", "route": "curriculum/sound-workshop/index.html", "label": "Sound Workshop" },
+    { "prefix": "curriculum/topology-manifolds/sections/", "route": "curriculum/topology-manifolds/index.html", "label": "Topology & Manifolds" },
+    { "prefix": "curriculum/inside-a-transformer/sections/", "route": "curriculum/inside-a-transformer/index.html", "label": "Inside a Transformer" },
+    { "prefix": "curriculum/gauge-holonomy/sections/", "route": "curriculum/gauge-holonomy/index.html", "label": "Gauge & Holonomy" },
+    { "prefix": "curriculum/graphs-spectra/sections/", "route": "curriculum/graphs-spectra/index.html", "label": "Graphs & Spectra" },
+    { "prefix": "curriculum/lohe-hypersphere/sections/", "route": "curriculum/lohe-hypersphere/index.html", "label": "Lohe on S^(D−1)" },
+    { "prefix": "curriculum/living-k/sections/", "route": "curriculum/living-k/index.html", "label": "Living K_ij(t)" },
+    { "prefix": "curriculum/bkt-transition/sections/", "route": "curriculum/bkt-transition/index.html", "label": "The BKT Transition" },
+    { "prefix": "curriculum/coarse-graining/sections/", "route": "curriculum/coarse-graining/index.html", "label": "Coarse-Graining & RG" },
+    { "prefix": "curriculum/cosmos/", "route": "curriculum/cosmos/index.html", "label": "Part IV · Plain Geometry" },
+    { "prefix": "curriculum/", "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    { "prefix": "foundations/", "route": "foundations/index.html", "label": "Track 1 · Core Law" },
+    { "prefix": "manifold/", "route": "manifold/index.html", "label": "Track 2 · Zero-NN Manifold" },
+    { "prefix": "lohecore/", "route": "lohecore/index.html", "label": "Track 3 · FoldCore & LoheCore" },
+    { "prefix": "mind/", "route": "mind/index.html", "label": "Track 4 · Living Mind & GoC" },
+    { "prefix": "physics/alpha/", "route": "physics/alpha/index.html", "label": "Archived α = 1/137 Monograph" },
+    { "prefix": "physics/", "route": "physics/index.html", "label": "Physics & Cosmology" },
+    { "prefix": "lean/", "route": "lean/index.html", "label": "Foundation Lean 4" },
+    { "prefix": "papers/", "route": "papers/index.html", "label": "Papers Archive" }
+  ]
+}

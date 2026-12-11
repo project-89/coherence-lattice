@@ -401,8 +401,8 @@ function computeDebyeBlocksJS(mol, distMat) {
         xLabel: 'Momentum Transfer k = 4π sin(θ)/λ [Å⁻¹]',
         yLabel: isD1 ? 'log P_ρ(k)' : 'S_q(k)',
         title: isD1
-          ? `Debye IAM Electron-Density Spectrum (k ∈ [0.3, 6.0] Å⁻¹)`
-          : `Electrostatic Charge Structure Factor S_q(k)`,
+          ? `Debye IAM Spectrum (k ∈ [0.3, 6.0] Å⁻¹)`
+          : `Electrostatic Structure Factor S_q(k)`,
         yFmt: (v) => v.toFixed(1),
       });
 
@@ -528,7 +528,7 @@ function computeDebyeBlocksJS(mol, distMat) {
           yMax: rows.length,
           xLabel: 'Held-out Drug-Class Steering Accuracy (n = 79)',
           yLabel: '',
-          title: 'E7c Pure-SMILES 2D Graph → 5 Frozen LLMs (34.68% vs 2.03% Null)',
+          title: 'E7c 2D SMILES → 5 Frozen LLMs (34.68% vs 2.03%)',
           xFmt: (v) => `${Math.round(v * 100)}%`,
         });
 

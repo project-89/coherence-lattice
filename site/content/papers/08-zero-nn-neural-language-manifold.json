@@ -9,24 +9,24 @@
   "repo_path": "platonic-manifolds/papers/08_zero_nn_neural_language_manifold/",
   "status_class": "proven",
   "status_label": "PROVEN (69 Lean) · AUDITED",
-  "title": "Zero-NN Neural–Language Manifold & Chiral Gauge EEG",
-  "subtitle": "69 kernel-verified Lean 4 theorems (Edges 1–17), causal inner speech & cross-human fMRI into Living Mind, spatiotemporal brain-field lifting, and non-Abelian su(2)_L ⊕ su(2)_R scalp EEG",
-  "plain_hook": "Discovering shared neural and linguistic geometry analytically—from intracortical inner speech and 3-human fMRI to 4D chiral gauge scalp EEG—with zero neural networks and explicit physical limits.",
+  "title": "Zero-NN Brain–Language Manifold & Chiral Gauge EEG",
+  "subtitle": "69 machine-checked Lean 4 theorems (Edges 1–17), causal inner speech & cross-human fMRI into Living Mind, spatiotemporal brain-field lifting, and non-Abelian su(2)_L ⊕ su(2)_R scalp EEG",
+  "plain_hook": "Discovering shared brain and linguistic geometry analytically—from inner speech and cross-human fMRI to 4D chiral gauge scalp EEG—with zero neural networks and explicit physical limits.",
   "plain_concepts": [
     {
       "heading": "The Question",
-      "body": "Must decoding inner speech, aligning language across different human brains, or stabilizing consumer dry-contact EEG across hardware rely on opaque deep networks—or do neural activity and language share pre-existing analytical geometry?"
+      "body": "Must decoding inner speech, aligning meaning across different human brains, or stabilizing consumer dry-contact EEG across headsets rely on opaque black-box fitting—or do brain activity and language share pre-existing analytical geometry?"
     },
     {
       "heading": "The Geometric Discovery",
-      "body": "Formalizing 69 Lean 4 boundary laws before experiment reveals exact analytical bridges: a pure-physics articulatory manifold decodes causal inner speech at 0.4889 WER, zero-label Dual-Gram transport aligns language across unseen humans at 67.5%–70.0% 2-way accuracy, 16-channel earcup-plus-arch headphones match 64-channel lab caps on motor imagery, traveling-wave Wiener lifting reconstructs unobserved scalp fields in Delta and Alpha, and per-channel gain-invariant 4D chiral gauge curvature boosts cross-hardware Muse 2 zero-shot AUC from 0.776 to 0.880 (80.4% causal zero-label online; 0.960 with 8s/class prior shrinkage)."
+      "body": "Backed by 69 machine-checked Lean 4 theorems proven ahead of experiment, pure-physics geometry decodes causal inner speech, aligns language across unseen humans without labels, matches 64-channel lab caps using 16-channel headphones, reconstructs unobserved scalp waves, and lifts cross-headset dry EEG stability through gain-invariant 4D chiral gauge curvature."
     },
     {
       "heading": "Why It Matters",
-      "body": "Treating neural decoding as physics rather than black-box fitting exposes both what works with zero neural weights and where nature draws hard walls—verifying the Data Processing Inequality, the 4-channel crown blind spot, lagged connectivity fabrication traps, passive scalp-EEG speech nulls, and global-gauge lateralization trade-offs openly alongside every positive result."
+      "body": "Treating brain–language decoding as analytical physics exposes both what works with zero neural weights and exactly where nature draws hard walls—verifying information-processing bounds, four-channel crown blind spots, lagged-connectivity fabrication traps, and passive scalp-EEG speech nulls openly alongside every positive result."
     }
   ],
-  "visual_caption": "Coupled neural-to-language geometry: isometric cross-human Dual-Gram transport, spatiotemporal traveling-wave brain-field lifting, and non-Abelian 4D chiral gauge curvature on the 3-sphere.",
+  "visual_caption": "Coupled brain-to-language geometry: isometric cross-human transport, traveling-wave scalp-field lifting, and non-Abelian 4D chiral gauge curvature on the three-sphere.",
   "pdf_url": "",
   "tldr": "69 Lean 4 thms (Edges 1–17) + 29 audits: 0.4889 WER speech, 75.9% fMRI, L1 lifting & L2 0.880/0.960 Muse 2 EEG.",
   "metrics": [
