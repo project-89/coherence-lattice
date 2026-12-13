@@ -11,7 +11,7 @@
   "status_class": "proven",
   "status_label": "{{LEAN_PROVEN}} LEAN PROVEN · {{LEAN_ASSUMPTION_SHORT}} · 175 PP. ARCHIVE",
   "title": "The Living Coherence Lattice: Verification & Falsification Archive",
-  "subtitle": "Complete 175-Page Master Verification Archive (R10-R2; Companion to 28-Page Standalone Paper 07A) — 1-Page Concepts & Notation Guide, Appendix C Archived Historical Strata, 37 figures, 224 refs, 0 LaTeX warnings, {{LEAN_NODES}} Lean 4 nodes ({{LEAN_PROVEN}} proven, 572 tracked files, 313 Rung-2, 24 eft_interface_bridged [14 active], 34 internal audits PASS incl. Rung-0 CliffordMotherPrimitive & Rung-2 Mods 72–80), 71 flagship audits (EXP-LP-020–076), and 35 Tier-D retirements",
+  "subtitle": "Complete 175-Page Master Verification Archive (R10-R2; Companion to 28-Page Standalone Paper 07A) — 1-Page Concepts & Notation Guide, Appendix C Archived Historical Strata, 37 figures, 224 refs, 0 LaTeX warnings, {{LEAN_NODES}} Lean 4 nodes ({{LEAN_PROVEN}} proven, {{LEAN_FILES}} tracked files, {{LEAN_RUNG2_NODES}} Rung-2, 24 eft_interface_bridged [14 active], 34 internal audits PASS incl. Rung-0 CliffordMotherPrimitive & Rung-2 Mods 72–80), 71 flagship audits (EXP-LP-020–076), and 35 Tier-D retirements",
   "plain_hook": "What survives when a living coupled-oscillator lattice (dK/dt ≠ 0) is pushed through two-stage warped/flat 5D SU(5) benchmarks, zero-SUSY polyharmonic Maaß flavor, JUNO/ACT/LZ24 data, and 35 permanently archived retirements?",
   "plain_concepts": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "heading": "The Geometric Discovery",
-      "body": "Across 175 pages (with a 1-page Concepts & Notation Guide, Appendix C archived historical strata, and the companion 28-page standalone Paper 07A), 37 figures, 224 citations, 71 flagship audits (of 94 total), and {{LEAN_NODES}} Lean 4 declarations ({{LEAN_PROVEN}} proven across 572 tracked files, 313 Rung-2, 24 eft_interface_bridged [14 active], 34 internal audits PASS, 0 sorry), hopping-shifted 5D SU(5) stays alive (α_EM^-1(0) = 130.9–147.1 across conventions), and zero-SUSY weight-(-2) polyharmonic Maaß SU(5) × S_4 widens the spontaneous-CP band 3.09× matched-y / 30.76× raw (11.38%) while fitting all 19 flavor observables (0 phases, JUNO -0.07σ) in 17 flat (NH-1a) or 18 warped (NH-2) inputs alongside 16-input holomorphic C2."
+      "body": "Across 175 pages (with a 1-page Concepts & Notation Guide, Appendix C archived historical strata, and the companion 28-page standalone Paper 07A), 37 figures, 224 citations, 71 flagship audits (of 94 total), and {{LEAN_NODES}} Lean 4 declarations ({{LEAN_PROVEN}} proven across {{LEAN_FILES}} tracked files, {{LEAN_RUNG2_NODES}} Rung-2, 24 eft_interface_bridged [14 active], 34 internal audits PASS, 0 sorry), hopping-shifted 5D SU(5) stays alive (α_EM^-1(0) = 130.9–147.1 across conventions), and zero-SUSY weight-(-2) polyharmonic Maaß SU(5) × S_4 widens the spontaneous-CP band 3.09× matched-y / 30.76× raw (11.38%) while fitting all 19 flavor observables (0 phases, JUNO -0.07σ) in 17 flat (NH-1a) or 18 warped (NH-2) inputs alongside 16-input holomorphic C2."
     },
     {
       "heading": "Radical Epistemic Honesty",
@@ -33,8 +33,8 @@
   "metrics": [
     {
       "label": "Lean 4 Corpus",
-      "value": "{{LEAN_NODES}} Nodes · 572 Files",
-      "note": "{{LEAN_PROVEN}} proven (3,184 thms + 18 defs) + 1 isolated Rung-1 def K_BKT; 0 sorry; 313 Rung-2; 24 eft_interface_bridged (14 active, Mods 62–80); 34 internal audits PASS"
+      "value": "{{LEAN_NODES}} Nodes · {{LEAN_FILES}} Files",
+      "note": "{{LEAN_PROVEN}} proven + 1 isolated Rung-1 def K_BKT; 0 sorry; {{LEAN_RUNG2_NODES}} Rung-2; 24 eft_interface_bridged (14 active, Mods 62–80); 34 internal audits PASS"
     },
     {
       "label": "Paper 07 R10-R2",

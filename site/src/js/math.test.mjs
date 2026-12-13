@@ -1032,7 +1032,7 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     feedWaveErrs.push('agent.json missing interactive_labs');
   }
   check(
-    'Agent feeds (llms.txt, llms-full.txt, agents.txt & .well-known/agent.json) expose /mission/, /learn/, Frame Sector lesson, 12 papers & /labs/',
+    'Agent feeds (llms.txt, llms-full.txt, agents.txt & .well-known/agent.json) expose /mission/, /learn/, Frame Sector lesson, paper catalog & /labs/',
     feedWaveErrs.length === 0,
     feedWaveErrs.join(' | ')
   );
@@ -1289,8 +1289,8 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
         !papersHubRawForSidebar.includes('<span class="nav-num">00</span>') ||
         !papersHubRawForSidebar.includes('<span class="nav-num">F</span>') ||
         !papersHubRawForSidebar.includes('<span class="nav-num">v4.4</span>') ||
-        !papersHubRawForSidebar.includes('<span class="nav-num">NEW</span>')) {
-      sidebarErrs.push('papers/index.html missing compact paper rail badges (★, 00, F, v4.4, NEW)');
+        !['07B', '07C', '07D'].every(n => papersHubRawForSidebar.includes(`<span class="nav-num">${n}</span>`))) {
+      sidebarErrs.push('papers/index.html missing compact paper rail badges (★, 00, F, v4.4, 07B–07D)');
     }
     if (papersHubRawForSidebar.includes('<span class="nav-title">Paper 00 · ')) {
       sidebarErrs.push('papers/index.html still has redundant "Paper 00 · " inside .nav-title');
@@ -1300,6 +1300,62 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     'Uniform 2-column sidebar tree: .sidebar-group-items guide wrapper, hub markers, split 01..16 / subitem rails & compact Papers badges',
     sidebarErrs.length === 0,
     sidebarErrs.join(' | ')
+  );
+
+  // 5j. Launch hygiene: OG/Twitter social cards, og-card.png, robots.txt, sitemap.xml, 404.html, LF _redirects, 0 .DS_Store in dist/
+  const launchErrs = [];
+  for (const reqFile of ['og-card.png', 'robots.txt', 'sitemap.xml', '404.html', '_redirects']) {
+    if (!fs.existsSync(path.join(distDir, reqFile))) launchErrs.push(`missing dist/${reqFile}`);
+  }
+  const distIndexHtml = fs.existsSync(path.join(distDir, 'index.html'))
+    ? fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')
+    : '';
+  for (const metaTok of ['rel="canonical"', 'property="og:image"', 'og-card.png', 'name="twitter:card"', 'summary_large_image']) {
+    if (!distIndexHtml.includes(metaTok)) launchErrs.push(`dist/index.html missing ${metaTok}`);
+  }
+  const dist404Html = fs.existsSync(path.join(distDir, '404.html'))
+    ? fs.readFileSync(path.join(distDir, '404.html'), 'utf8')
+    : '';
+  if (!dist404Html.includes('content="noindex"')) launchErrs.push('dist/404.html missing robots noindex');
+  const distSitemap = fs.existsSync(path.join(distDir, 'sitemap.xml'))
+    ? fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8')
+    : '';
+  if (!distSitemap.includes('<urlset') || distSitemap.includes('/404.html')) {
+    launchErrs.push('dist/sitemap.xml invalid or includes 404.html');
+  }
+  const distRedirects = fs.existsSync(path.join(distDir, '_redirects'))
+    ? fs.readFileSync(path.join(distDir, '_redirects'), 'utf8')
+    : '';
+  if (distRedirects.includes('\r')) launchErrs.push('dist/_redirects contains stray CR (CRLF)');
+  const walkAllDist = (d) =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+      const full = path.join(d, e.name);
+      return e.isDirectory() ? walkAllDist(full) : [e.name];
+    });
+  if (walkAllDist(distDir).some((n) => n === '.DS_Store' || n === 'Thumbs.db')) {
+    launchErrs.push('dist/ contains .DS_Store or Thumbs.db');
+  }
+  // Verify 0 broken local href/src links across every built HTML file
+  const walkDistPaths = (d) =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+      const full = path.join(d, e.name);
+      return e.isDirectory() ? walkDistPaths(full) : [full];
+    });
+  for (const fp of walkDistPaths(distDir).filter((f) => f.endsWith('.html'))) {
+    const raw = fs.readFileSync(fp, 'utf8');
+    for (const m of raw.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const u = m[1].split('#')[0].split('?')[0];
+      if (!u || /^(https?:|mailto:|data:|javascript:|\$)/i.test(u) || u.includes('${')) continue;
+      const res = u.startsWith('/') ? path.join(distDir, u) : path.resolve(path.dirname(fp), u);
+      if (!fs.existsSync(res) && !fs.existsSync(path.join(res, 'index.html'))) {
+        launchErrs.push(`broken local link in ${path.relative(distDir, fp)} -> ${m[1]}`);
+      }
+    }
+  }
+  check(
+    'Launch hygiene: OG/Twitter social cards, og-card.png, robots.txt, sitemap.xml, branded 404.html, LF _redirects, 0 .DS_Store & 0 broken local links in dist/',
+    launchErrs.length === 0,
+    launchErrs.slice(0, 6).join(' | ')
   );
 }
 

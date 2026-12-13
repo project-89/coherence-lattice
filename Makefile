@@ -1,5 +1,6 @@
 .PHONY: init-platonic init-compression init-theory init-lohecore init-all \
-        site-sync site-build site-test site-check site-qa site-dev site-all
+        site-sync site-build site-test site-check site-qa site-dev site-all \
+        install-hooks hygiene-test
 
 init-platonic:
 	git submodule update --init --recursive platonic-manifolds foundation
@@ -15,6 +16,13 @@ init-lohecore:
 
 init-all:
 	git submodule update --init --recursive
+
+install-hooks:
+	test -x .githooks/pre-commit
+	git config --local core.hooksPath .githooks
+
+hygiene-test:
+	python3 -I -B .githooks/test_hygiene.py
 
 # --- Ecosystem Web Portal (site/) ---
 

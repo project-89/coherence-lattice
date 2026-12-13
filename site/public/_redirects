@@ -87,3 +87,5 @@
 # Flagship Drop 1 short URL -> interactive essay
 /the-platonic-manifold                              /labs/the-platonic-manifold/            301
 /the-platonic-manifold/                             /labs/the-platonic-manifold/            301
+
+/papers/07d-living-coupling-5d-hmc-anisotropy-unification/ /papers/07d-living-gauge-unification-closure/ 301

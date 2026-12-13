@@ -4,7 +4,7 @@
   "track": "contribute",
   "trackLabel": "Contribute",
   "subtitle": "Where mathematicians, physicists, systems engineers, neuroscientists, and agents can jump in — with concrete falsifiable problems",
-  "description": "Contributor map and live expandable Open Problems board synced from Foundation/OPEN_PROBLEMS.md across Lean 4 formalization, Living Mind organisms, Zero-NN v0.16.0 manifolds, FoldCoreArchive v0.2.2 compression, perturbational GoC protocols-v0.9, and interactive web exhibits.",
+  "description": "Contributor map and live expandable Open Problems board synced from Foundation/OPEN_PROBLEMS.md across Lean 4 formalization, Living Mind organisms, Zero-NN v0.17.0 manifolds, FoldCoreArchive v0.2.2 compression, perturbational GoC protocols-v0.9, and interactive web exhibits.",
   "wide": true,
   "prev": { "label": "Interactive Demos", "href": "/demos/" },
   "next": { "label": "Foundation Lean 4", "href": "/lean/" },
@@ -48,7 +48,7 @@
         <h3>Dynamical-Systems &amp; Living Mind Builders</h3>
         <span class="status-pill measured">living-mind</span>
       </div>
-      <p>Extend standalone <code>living-mind v0.5.7-dev</code> (Rust <code>living_mind_rs</code> ABI, 14 live laws, <code>d463 LANGUAGE-3</code>) toward Wave 4 fluent language (<code>50K</code> Ear + <code>O(256)</code> Mouth), multi-hop autonomous unfolding, and Wave 5 Pi/Analog hardware.</p>
+      <p>Study <code>living-mind v0.34.0-dev</code> and the Wave 34C null. See the <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a> for upcoming experiments and runtime verification work.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html">Organ Architecture &rarr;</a> &middot;
         <a href="https://github.com/project-89/living-mind" target="_blank" rel="noopener">GitHub &#8599;</a>
@@ -60,7 +60,7 @@
         <h3>Spectral Geometers &amp; Computational Chemists</h3>
         <span class="status-pill proven">platonic-manifolds</span>
       </div>
-      <p>Extend <code>zero_nn v0.16.0</code> across biology, acoustics, BCI/EEG, and 3D molecular ensembles (<code>R3D v3/v3.2</code>, 91 Lean theorems), scale <code>64.55</code> PPL Fiber-Bundle LMs &amp; 10K Organogenesis, or audit our <strong>{{PAPERS_COUNT}} Papers</strong>.</p>
+      <p>Extend <code>zero_nn v0.17.0</code> across biology, acoustics, BCI/EEG, and 3D molecular ensembles (<code>R3D v3/v3.2</code>, 91 Lean theorems), scale <code>64.55</code> PPL Fiber-Bundle LMs &amp; 10K Organogenesis, or audit our <strong>{{PAPERS_COUNT}} Papers</strong>.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <code>make init-platonic &amp;&amp; pytest</code> &middot;
         <a href="{{ROOT}}/papers/">Read {{PAPERS_COUNT}} Papers &rarr;</a> &middot;
@@ -140,6 +140,8 @@
 </section>
 
 <script type="module">
+import { renderMath } from '../js/common.js';
+
 const ROOT = window.__COH_ROOT__ || '..';
 const OPEN_PROBLEMS_GH = 'https://github.com/project-89/Foundation/blob/main/OPEN_PROBLEMS.md';
 const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -203,6 +205,9 @@ function render() {
       </article>`;
       })
       .join('');
+    // The data request may finish after the page-wide KaTeX pass. Filtering
+    // also replaces the cards, so hydrate each newly rendered list.
+    renderMath(listEl);
   }
 }
 

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git starts pre-commit in the worktree root, with the index being committed.
+exec python3 -I -B .githooks/hygiene.py --staged

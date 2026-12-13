@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { attachCollectors, scrollToBoot, sleep } from '../browser.mjs';
 import { inspectPageDom } from '../discover.mjs';
 import { decodePng, distinctColors, nonBlankRatio } from '../png.mjs';
@@ -252,6 +253,13 @@ export async function runTier1({ site, server, page, options }) {
       return list;
     });
 
+    if (/^\/papers\/(?:the-platonic-manifold\/)?(?:index\.html)?$/.test(r.urlPath)) {
+      const selector = 'canvas[data-paper-visual="the-platonic-manifold"]';
+      const sentences = await page.evaluate(sel => document.querySelector(sel)?.dataset.sentenceCount, selector);
+      addCheck(r.urlPath, 'flagship-real-sentences', sentences === '400',
+        `Flagship dataset contains ${sentences || 'no'} loaded sentences`);
+    }
+
     if (canvasMeta.length > 0) {
       const canvasFailures = [];
       for (const cm of canvasMeta) {
@@ -377,13 +385,29 @@ export async function runTier1({ site, server, page, options }) {
         brokenLinks.push(`${info.pathname} -> HTTP ${res.status} (from ${[...info.sources][0]})`);
         continue;
       }
+      if (info.hashes.size > 0 && info.pathname.endsWith('.pdf')) {
+        // PDF open parameters refer to physical pages, not HTML IDs.
+        const metadata = execFileSync('pdfinfo', ['-'], {
+          input: Buffer.from(await res.arrayBuffer()), encoding: 'utf8', env: { ...process.env, LC_ALL: 'C' },
+        });
+        const pages = Number(/^Pages:\s*(\d+)/m.exec(metadata)?.[1]);
+        for (const h of info.hashes) {
+          const pageNumber = Number(/^page=([1-9]\d*)$/.exec(h)?.[1]);
+          if (!(pageNumber <= pages)) brokenLinks.push(`${info.pathname}#${h} invalid PDF page (${pages} pages)`);
+        }
+        continue;
+      }
       if (info.hashes.size > 0) {
         const html = await res.text();
         for (const h of info.hashes) {
           const escaped = h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const idRe = new RegExp(`(?:id|name)\\s*=\\s*["']${escaped}["']`);
           if (!idRe.test(html)) {
-            brokenLinks.push(`${info.pathname}#${h} anchor missing (from ${[...info.sources][0]})`);
+            // A client-rendered index can create anchors after fetching its data.
+            await page.goto(`${server.baseUrl}${info.pathname}#${h}`, { waitUntil: 'networkidle0' });
+            if (!await page.evaluate(id => !!document.getElementById(id), decodeURIComponent(h))) {
+              brokenLinks.push(`${info.pathname}#${h} anchor missing (from ${[...info.sources][0]})`);
+            }
           }
         }
       }

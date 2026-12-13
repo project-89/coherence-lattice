@@ -7,17 +7,36 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  verify-paper-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify changed pins and all v1 receipts against leaf bytes
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node site/scripts/verify_paper_sources.mjs --checkout
+
   build-and-test-site:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout mother repo
         uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: site/package-lock.json
 
@@ -37,9 +56,9 @@ jobs:
         working-directory: site
         run: npm test
 
-      - name: Check submodule-to-data sync drift (warning-only)
+      - name: Require committed snapshots to match pins
         working-directory: site
-        run: npm run check:sync
+        run: npm run check:sync -- --strict
 
       - name: Upload built portal artifact
         uses: actions/upload-artifact@v4

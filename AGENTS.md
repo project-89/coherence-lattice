@@ -2,6 +2,8 @@
 
 *Authoritative orientation handbook for coding, formal-methods, and research agents operating in the Coherence Lattice mother repository.*
 
+> **Start here for every collaborator (human + agent):** All collaborators begin in `project-89/coherence-lattice` — read [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md), [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md), [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md), and [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) together to choose which research paths and open problems best fit both human and agent, then pull only the needed leaf repositories (`make init-*`). Individual leaf repos' `AGENTS.md` files must point back here and instruct agents to clone/pull `project-89/coherence-lattice` if it is not yet present locally.
+>
 > **Working inside `foundation/` specifically?** Also read [`foundation/AGENTS.md`](foundation/AGENTS.md) (1-page quick-start) and [`foundation/AGENT.md`](foundation/AGENT.md) (Directive #0 & full control-plane governance).
 
 ---
@@ -37,6 +39,10 @@ Exact live theorem, file, module, and paper counts are ingested dynamically into
 | File | Purpose |
 |---|---|
 | [`README.md`](README.md) | Concise human & contributor front door to every repository and track |
+| [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) | Master multiscale architecture (Rung 0 → Rung 2 → Rung 2.1–2.5 → Rung 3 → Mind) spanning all repos |
+| [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) | Canonical 7-step reproducible research protocol, Lean-first + living-lattice standards, & human+agent onboarding |
+| [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) | Live cross-program tally of all active tracks, repo boundaries, commit pins, & launch readiness |
+| [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) | Unified ecosystem paper registry, `paper.json` v1 schema, peer-review PR pipeline, & `site/` contribution lanes |
 | [`PROGRAM_MAP.md`](PROGRAM_MAP.md) | Exact theorem-to-law-to-empirical-gate lookup table across all repositories |
 | [`STEWARDSHIP.md`](STEWARDSHIP.md) | Two-layer licensing, Green Loom stewardship, and ethical observability rules |
 | [`foundation/AGENTS.md`](foundation/AGENTS.md) | 1-page quick-start for Lean 4 (`Foundation/`), Resonant Organism, and Lattice Physics |
@@ -65,6 +71,10 @@ When operating over HTTP against a deployed or local portal (`http://127.0.0.1:8
 coherence-lattice/
 ├── README.md                    # Ecosystem human front page
 ├── AGENTS.md / CLAUDE.md        # This handbook & thin harness pointer
+├── RUNGS_ARCHITECTURE.md        # Master Rung 0 -> Rung 4/Mind multiscale map across all repos
+├── RESEARCH_METHODOLOGY.md      # Canonical 7-step research & collaborator onboarding contract
+├── RESEARCH_BOARD.md            # Live unified tally across all active research programs
+├── PAPER_PUBLISHING_PROTOCOL.md # Unified paper registry, paper.json v1 schema & peer-review pipeline
 ├── PROGRAM_MAP.md               # Theorem -> Law -> Gate traceability
 ├── RESONANT_MIND_LADDER.md      # 18-organ plain-English capability ladder
 ├── CONVERGENCE_LEDGER.md        # Chronological CONV-001..027+ cross-track log
@@ -83,7 +93,10 @@ coherence-lattice/
 │                                #   gauge LM, 4D chiral EEG) + Papers 00-08 + the_platonic_manifold
 ├── coherence-compression/       # Pinned submodule: Fold-KV M7+M8, Gate 18, FoldCoreArchive v0.2.2, knife_edge
 ├── geometry-of-consciousness/   # Pinned submodule: protocols-v0.9 perturbational suite, blind EEG/ECoG + 27 Lean thms
-├── living-mind/                 # Staged local repo (v0.14.0-dev + coherence-llm v0.3.0): pure-physics organism spine
+├── living-mind/                 # Staged local repo (v0.34.0-dev): pure-physics Living Mind production organism & waves
+├── coherence-core/              # Staged local repo: Lean 4 organism integration & partially verified shared runtime
+├── developmental-organism/      # Standalone Layer-1 research repo (DO-01..DO-12+): bottom-up developmental organism
+├── coherence-llm/               # Standalone Layer-1 toolkit (v0.3.0): Lohe Anatomy, Fold-KV, MonoidFoldCache, PortableVault
 ├── llama.cpp-fold/              # Companion fork (MIT): C++/Metal GGUF Fold-KV runtime
 ├── lohecore/                    # ON HOLD (Gate 19F/20B/23A honest negative closures)
 └── site/                        # Zero-CDN portal: /learn/ (5-Act Core Journey), /mission/, 5 flagship /labs/,
@@ -140,6 +153,11 @@ Within `foundation/experiments/lattice_physics/`, active 4D/5D physics uses `Cli
 - **Never delete experimental scripts, raw JSON/NPZ/HDF5/STL receipts, figures, worktrees, or audit logs.** All empirical artifacts remain permanently preserved for auditability.
 - **Zero local-path leaks:** Never commit absolute workstation or home-directory paths into tracked source, JSON bundles, or documentation; always use repository-relative paths.
 
+### Reporting Research Results: Lead with the Story & Delegate Freely
+- **Narrative before raw tables:** Whenever reporting experimental, formal, or audit results to a human collaborator, lead with a concise plain-English **"Story Emerging from the Data"** — what the physics/geometry is actually telling us, why a mechanism worked or failed, what surprised us, and how it updates our conceptual picture — *then* follow with the exact metrics, controls, commit SHAs, SHA-256 receipts, and epistemic tiers underneath.
+- **Peer & subagent handoffs:** When a specialist peer thread or subagent delivers finished research work back to a coordinator/desk, include a 3–5 sentence high-level conceptual takeaway alongside the raw receipts so rich domain intuition is never lost during cross-program synthesis.
+- **Autonomous subagent & delegate fan-out:** Every peer/domain agent is encouraged to spin up its own native subagents and/or cross-provider delegates (`delegate_task`) whenever helpful for cleanup, paper drafting, LaTeX/PDF audits, parallel ablations, or fresh cold-start adversarial reviews — while strictly respecting repository and Git worktree write boundaries.
+
 ---
 
 ## 5. Extending the Ecosystem & Web Portal (`site/`)
@@ -170,14 +188,14 @@ Whenever **any** session bumps a submodule pin (`foundation`, `platonic-manifold
 | `{{REPOS_COUNT}}` | Live count of tracked repositories in `ecosystem_sync.json` |
 
 ### Publishing a New Paper Page (Two-Tier System)
-1. **Tier 1 — Zero-Config Auto-Discovery:** Adding a paper directory under `platonic-manifolds/papers/*/`, `foundation/papers/*/`, or `coherence-compression/papers/*/` containing `paper.json`, `MANUSCRIPT.md`, `main.tex`, `README.md`, or a PDF automatically registers it in `site/src/data/papers_discovered.json` on `make site-all`. `build.mjs` merges it into `/papers/`, synthesizes `/papers/<slug>/index.html`, populates the single unified `Manuscripts (N)` sidebar dynamically (`nav_tree.json` `autoPopulate: true`), indexes it in `search_index.json`, and publishes it in `llms.txt` / `llms-full.txt` / `papers_catalog.json`.
-2. **Tier 2 — Rich Curated Override:** Adding `site/content/papers/<slug>.json` (following existing manifests such as `04-coherence-capital-gauge-atlas.json`) automatically supersedes the auto-discovered entry (deduplicated by slug, folder name, subpath, and GitHub URL) to add bespoke interactive visuals (`paper_visuals.js`), custom clickable KaTeX equations, plain-English concepts, and verified Lean 4 theorem pills.
+1. **Tier 1 — Validated discovery.** New manuscripts under `platonic-manifolds/papers/`, `foundation/papers/` and `coherence-compression/papers/` need a [`paper.json` v1 manifest](PAPER_PUBLISHING_PROTOCOL.md). Only explicitly grandfathered legacy papers can use source discovery without a manifest. `make site-all` verifies receipt bytes, Lean links and publication status before generating `papers_discovered.json`, individual pages, the unified sidebar, search, catalog and feeds.
+2. **Tier 2 — Rich Curated Override:** Adding `site/content/papers/<slug>.json` (following existing manifests such as `04-coherence-capital-gauge-atlas.json`) automatically supersedes the auto-discovered entry (matched by canonical source, preserving validated credit and evidence) to add bespoke interactive visuals (`paper_visuals.js`), custom clickable KaTeX equations, plain-English concepts, and verified Lean 4 theorem pills.
 
 ### Automated Sync, Drift Guard & CI Plumbing
-- **`npm run sync:auto`** (`site/scripts/sync_if_submodules.mjs`): Automatically runs `ingest_data.mjs --submodules-only` when `../foundation/generated/registry.yaml` is checked out, and exits `0` cleanly using committed `site/src/data/*.json` snapshots on shallow Netlify/CI clones.
+- **`npm run sync:auto`** (`site/scripts/sync_if_submodules.mjs`): Automatically runs `ingest_data.mjs --submodules-only` when all four paper sources are checked out, and exits `0` cleanly using committed `site/src/data/*.json` snapshots on shallow Netlify/CI clones.
 - **`make site-check`** / **`npm run check:sync`** (`site/scripts/check_sync.mjs`): Compares `lean_foundation.json` & `ecosystem_sync.json` SHAs against both live submodule HEADs and mother-repo gitlink pins (`IN SYNC`, `SUBMODULE AHEAD`, `DATA AHEAD OF PIN`). Warning-only by default; exits `1` on drift with `--strict`.
 - **`netlify.toml`:** Runs `npm ci && npm run sync:auto && npm run build && npm test` inside `site/` and publishes `site/dist`.
-- **`.github/workflows/site.yml`:** Runs `npm ci`, `npm run sync:auto`, `npm run build`, `npm test`, and warning-only `npm run check:sync` on every push/PR to `main`.
+- **`.github/workflows/site.yml`:** Runs `npm ci`, `npm run sync:auto`, `npm run build`, `npm test`, and strict `npm run check:sync -- --strict` with a separate pinned-source verification job on every push/PR to `main`.
 
 ### Interactive Equation & Framing Rules for `site/`
 - Every display equation must use color-coded clickable symbols (`state`, `param`, `struct`, `op`) mapped to `SYMBOL_LEXICON` in `site/src/js/equations.js` (explaining what it is, how to pronounce it, and what it means).

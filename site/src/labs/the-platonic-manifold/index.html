@@ -4,7 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The Platonic Manifold — Project 89 · Coherence Lattice</title>
-<meta name="description" content="Independent language models converge on the same hidden geometry. Much of it can be computed straight from plain English with coupled-oscillator physics: no neural network, zero backpropagation." />
+<meta name="description" content="Watch 400 scientific sentences settle into a map. Test how well the map matches a language model and see where the comparison breaks down." />
+<link rel="canonical" href="{{SITE_ORIGIN}}/labs/the-platonic-manifold/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Coherence Lattice" />
+<meta property="og:url" content="{{SITE_ORIGIN}}/labs/the-platonic-manifold/" />
+<meta property="og:title" content="The Platonic Manifold — An interactive essay" />
+<meta property="og:description" content="Watch 400 scientific sentences settle into a map. Test how well the map matches a language model and see where the comparison breaks down." />
+<meta property="og:image" content="{{SITE_ORIGIN}}/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Coherence Lattice, home of The Platonic Manifold interactive essay" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Platonic Manifold — An interactive essay" />
+<meta name="twitter:description" content="Watch 400 scientific sentences settle into a map. Test how well the map matches a language model and see where the comparison breaks down." />
+<meta name="twitter:image" content="{{SITE_ORIGIN}}/og-card.png" />
+<meta name="twitter:image:alt" content="Coherence Lattice, home of The Platonic Manifold interactive essay" />
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
 <style>
 @font-face {
@@ -582,15 +597,15 @@ figcaption {
 <article>
   <p class="post-meta">Dec 10, 2026 &middot; 7 min read</p>
   <h1>The Platonic Manifold</h1>
-  <p class="subhead">Independent language models converge on the same hidden geometry. Much of it can be computed straight from plain English with coupled-oscillator physics: no neural network, zero backpropagation, one CPU.</p>
+  <p class="subhead">What can word counts tell us about the geometry of a language model? Watch a map emerge from plain English using coupled oscillators on one CPU.</p>
   <p class="byline"><strong>Michael Sharpe</strong> &middot; Project 89</p>
 
   <p class="dek">
-    <em>Plato’s Key</em> showed that independent, frozen language models arrive at the same hidden geometry, differing only by a rigid rotation. That leaves a fork. Either the shape is a by-product of how modern models are built, or it was already in the structure of language, waiting to be found. One test separates the two: build the shape with no neural network at all, and see whether it fits.
+    <em>Plato’s Key</em> showed that a single rotation can align representations in different language models. Is the match a consequence of the models’ design? To test how much comes from language itself, we built a map from text without training a neural network.
   </p>
 
   <p class="dek">
-    It fits. A coupled-oscillator system, settled on one CPU over 200 million tokens of books and web text with no Wikipedia in them, puts the true match in its top ten for <strong>600 of 600</strong> held-out sentences in OpenAI’s embedding model and for <strong>more than 98%</strong> of 2,000 held-out words in GPT-2’s vocabulary. Rotated into five frozen open models, maps built this way steer what those models answer—and sharpen along smooth, front-loaded data and width curves with zero neural networks.
+    <strong>MEASURED (Audited).</strong> A coupled-oscillator system, settled on one CPU over 200 million tokens of books and web text with no Wikipedia in them, puts the true match in its top ten for <strong>600 of 600</strong> held-out sentences in OpenAI’s embedding model and for <strong>more than 98%</strong> of 2,000 held-out words in GPT-2’s vocabulary. Rotated into five frozen open models, maps built this way steer what those models answer—and sharpen along smooth, front-loaded data and width curves with zero neural networks.
   </p>
 
   <p class="dek">
@@ -640,7 +655,11 @@ figcaption {
   </p>
 
   <p>
-    With zero neural networks, the map also holds its own against pretrained encoders built for this job. Pointed at the internal representations of five frozen 7–9B language models, the 300M-token map finds the right entity among its ten nearest for <strong>82%</strong> of held-out entities (81% with no Wikipedia in its source text). At its widest setting, that edges past two 335-million-parameter pretrained embedders scored the same way: E5-large (80%) and BGE-large (79%).
+    We also compared the 300M-token map with five frozen language models. At 768 dimensions, the correct entity appeared first in 39.0% of tests and in the top ten in 83.2% of tests across 388 held-out entities.
+  </p>
+
+  <p>
+    <strong>How far does the match go?</strong> <a href="../../papers/the-platonic-manifold.pdf#page=33">Section 6.6</a> fixes the rotation width at 192 and uses one layer a quarter of the way through each model. Across Pythia sizes, a global measure of alignment (calibrated CKA) rose from 0.267 to 0.478. How we read the model matters. Averaging over tokens made sentence retrieval decline with size. Reading the last token reversed that trend. These tests use known pairs within language. They leave alignment across vision and language open.
   </p>
 
   <!-- SECTION 2 -->
@@ -684,11 +703,14 @@ figcaption {
   </p>
 
   <p>
-    It does, with a clear shape. We built the map from the 300M-token stream in Section 1 and placed each entity by reading its Wikipedia article through the map. Width is the dominant lever: steering climbs from <strong>20.7%</strong> at 32 dimensions to <strong>45.8%</strong> at 768. More text adds a real but shallower, front-loaded lift—from 32.2% to 38.2% between 1M and 300M tokens (most of the gain arriving by 20M, rather than a single-slope power law). The oscillator solver itself stays within a fraction of a point of its one-shot twin (43.5% at 512 dimensions).
+    It does, with a clear shape. We built the map from the 300M-token stream in Section 1 and placed each entity by reading its Wikipedia article through the map. Across 437 matched swaps per model, steering rose from <strong>20.7%</strong> at 32 dimensions to <strong>45.8%</strong> at 768. At the same width it reached <strong>28.3%</strong> with the answer hidden. The model’s own state provided a <strong>57.4%</strong> reference. More text adds a real but shallower, front-loaded lift—from 32.2% to 38.2% between 1M and 300M tokens (most of the gain arriving by 20M, rather than a single-slope power law). The oscillator solver itself stays within a fraction of a point of its one-shot twin (43.5% at 512 dimensions).
   </p>
 
   <p>
-    For scale: splicing in the model’s <em>own</em> hidden state for the donor (the self-swap reference from <em>Plato’s Key</em>, measured here on our cohort) flips 57.4%. The English map reaches <strong>80%</strong> of that. Because a Wikipedia article can name the answer, read 80% as an upper reference; with answers blindfolded out of that text, steering levels off near 28%. Fusing the English map with the small curated graph reaches 51.6%, or <strong>90%</strong> of self-swap.
+    <strong>MEASURED (Audited).</strong> An article can name the answer, which helps explain the gap between full and blindfolded steering. In the self-swap reference, the model supplies the donor’s hidden state. The full English map achieves about 80% of that reference.
+  </p>
+  <p>
+    <strong>PRELIMINARY / EXPLORATORY.</strong> Combining the English map with a small curated graph reached 51.6% steering. The graph alone reached 48.6%.
   </p>
 
   <p>
@@ -705,7 +727,7 @@ figcaption {
       <button type="button" class="anim-step" data-sview="oracle"><span class="step-num">4</span>Against self-swap</button>
       <button type="button" class="play-btn" id="fig5PlayBtn" aria-label="Cycle scaling views">&#9654;</button>
     </div>
-    <p class="anim-cap" id="fig5Cap"><strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). Blindfolded, steering levels off near <strong>28%</strong>.</p>
+    <p class="anim-cap" id="fig5Cap"><strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). At 768 dimensions the blindfolded result is <strong>28.3%</strong> and self-swap reaches 57.4%.</p>
     <figcaption>
       <strong>Figure 3.</strong> Tabs 1, 2, and 4 scale our pure-physics map across a nested English stream (books, web and math text mixed 2:1 with WikiText-103) with zero neural networks and no knowledge base (2,185 live swaps per point across five frozen 7–9B models; 2,000 held-out GPT-2 words and 600 held-out sentences). Tab 3 (<strong>Bigger AI</strong>) flips the experiment: holding our zero-Wikipedia physics maps fixed and scaling frozen model families across size at a locked 192-dimensional rotation width (Pythia 70M–6.9B on identical data, 388 held-out entities; Qwen2.5 0.5B–7B live steering, 274 unanimous swaps). Solid lines show the one-shot twin; diamonds show the oscillator solver. Hover or tap any point for exact numbers.
     </figcaption>
@@ -723,7 +745,7 @@ figcaption {
   </p>
 
   <p>
-    Coherence Capital also turns out to be a meeting point. Several familiar recipes (second-order contrastive learning, spherical oscillators, diffusion maps, heat kernels, matrix resolvents) are one algebraic family, which we prove in Lean 4, and in our benchmarks they land on the same plateau.
+    <strong>ALGEBRAIC IDENTITY.</strong> The second-order contrastive expression splits into a mean term and a nematic term. <strong>PROVEN (Lean 4).</strong> The <a href="../../papers/the-platonic-manifold/">linked declarations</a> include this identity and scale invariance under their stated hypotheses. Retrieval rates are separate experiments.
   </p>
 
   <!-- FIGURE 4 (old #fig2): SENTENCE SIMILARITY TILES -->
@@ -755,7 +777,7 @@ figcaption {
   </p>
 
   <p>
-    Physics offers a better way. Hold the existing map still, and a new sentence feels only the pull of sentences that share its words and the push of everything already there. It slides into place in <strong>under a millisecond</strong> (0.17 ms here; 1.5 ms per word on the full 50,000-word English map), and no existing point moves. Try it below. Your browser runs the same settling dynamics, with no server and no neural network.
+    Physics offers a better way. Hold the existing map still, and a new sentence feels only the pull of sentences that share its words and the push of everything already there. In the 600-sentence benchmark, settling took <strong>0.171 ms per sentence</strong> with zero drift of the existing points. The 50,000-word map took 1.523 ms per word. Browser timing varies by device. Try it below. Your browser runs the same settling dynamics, with no server and no neural network.
   </p>
 
   <!-- FIGURE 5 (old #fig3): DROP IN VS REDRAW THE WHOLE MAP -->
@@ -766,7 +788,7 @@ figcaption {
     </div>
 
     <div class="anim-bar" id="liveBar">
-      <button type="button" class="anim-step active" data-live="frozen"><span class="step-num">1</span>Drop one idea in (under 1 ms)</button>
+      <button type="button" class="anim-step active" data-live="frozen"><span class="step-num">1</span>Drop one idea in</button>
       <button type="button" class="anim-step danger" data-live="redraw"><span class="step-num">2</span>Redraw the whole map instead</button>
     </div>
 
@@ -812,7 +834,7 @@ figcaption {
     <div class="footer-links">
       <a href="../../papers/the-platonic-manifold.pdf">Read the paper (PDF)</a>
       <a href="../../papers/the-platonic-manifold/">Equations, receipts &amp; BibTeX</a>
-      <a href="../../lean/explorer.html">209 Lean 4 nodes (0 sorry)</a>
+      <a href="../../lean/explorer.html">Explore the Lean 4 proofs</a>
       <a href="https://colab.research.google.com/github/project-89/platonic-manifolds/blob/main/notebooks/the_platonic_manifold_quickstart.ipynb" target="_blank" rel="noopener">Run it yourself: 60-second CPU notebook</a>
       <a href="../../manifold/">Manifold Track</a>
     </div>

@@ -3,8 +3,8 @@
   "title": "Ecosystem Map & Program Atlas",
   "track": "ecosystem",
   "trackLabel": "Ecosystem Map",
-  "subtitle": "One entry point across all 7 repositories, direct GitHub links, live pinned commits, compact 35-row program map, and two-layer open stewardship",
-  "description": "Live map of project-89/coherence-lattice and its 7 track repositories (Foundation, living-mind, platonic-manifolds, coherence-compression, geometry-of-consciousness, llama.cpp-fold, lohecore), synced directly from PROGRAM_MAP.md and pinned git submodules.",
+  "subtitle": "One entry point across all {{REPOS_COUNT}} repositories, direct GitHub links, live pinned commits, compact {{PROGRAM_MAP_COUNT}}-row program map, and two-layer open stewardship",
+  "description": "Live map of project-89/coherence-lattice and its {{REPOS_COUNT}} track repositories (Foundation, living-mind, coherence-core, coherence-llm, developmental-organism, platonic-manifolds, coherence-compression, geometry-of-consciousness, llama.cpp-fold, lohecore), synced directly from PROGRAM_MAP.md and pinned git submodules.",
   "wide": true,
   "prev": { "label": "Paradigm Home", "href": "/" },
   "next": { "label": "Papers Hub", "href": "/papers/" },
@@ -16,13 +16,13 @@
 <nav class="breadcrumb">
   <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
-  <span class="section-num">Ecosystem &middot; Mother Repo &amp; 7 Track Repositories</span>
+  <span class="section-num">Ecosystem &middot; Mother Repo &amp; {{REPOS_COUNT}} Track Repositories</span>
 </nav>
 
 <h1>Coherence Lattice Ecosystem Atlas<span class="subtitle">Seven discipline-native repositories unified under one mother repo, one Lean 4 bedrock, and one six-tier evidence standard</span></h1>
 
 <p class="lead">
-  <a href="https://github.com/project-89/coherence-lattice" target="_blank" rel="noopener"><code>project-89/coherence-lattice</code> &#8599;</a> unifies formal Lean 4 proofs, the standalone <code>living-mind</code> organism, zero-NN analytical manifolds, reversible <code>FoldCoreArchive</code> memory, C++/Metal runtimes, and falsifiable consciousness protocols. Clone everything with <code>git clone --recursive</code> or copy a single repository target below.
+  <a href="https://github.com/project-89/coherence-lattice" target="_blank" rel="noopener"><code>project-89/coherence-lattice</code> &#8599;</a> unifies formal Lean 4 proofs, the standalone <code>living-mind</code> organism, zero-NN analytical manifolds, reversible <code>FoldCoreArchive</code> memory, C++/Metal runtimes, and falsifiable consciousness protocols. Fetch the pinned components with <code>git clone --recursive</code> or copy a single repository target below.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -31,16 +31,16 @@
   <div class="ledger-cell">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
     <div class="ledger-val">{{LEAN_PROVEN}}</div>
-    <div class="ledger-label">Machine-checked theorems &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
+    <div class="ledger-label">Machine-checked declarations &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill identity">REPOSITORIES</span>
-    <div class="ledger-val" id="eco-repo-total">7 Repositories</div>
-    <div class="ledger-label" id="eco-repo-breakdown">4 pinned submodules &middot; 1 staged local &middot; 1 planned &middot; 1 on hold</div>
+    <div class="ledger-val" id="eco-repo-total">{{REPOS_COUNT}} Repositories</div>
+    <div class="ledger-label" id="eco-repo-breakdown">4 pinned submodules &middot; standalone projects and companions below</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill measured">PROGRAM MAP</span>
-    <div class="ledger-val" id="eco-pm-total">35 Entries</div>
+    <div class="ledger-val" id="eco-pm-total">{{PROGRAM_MAP_COUNT}} Entries</div>
     <div class="ledger-label">Pipe-safe theorem-to-gate ledger synced from root PROGRAM_MAP.md</div>
   </div>
   <div class="ledger-cell">
@@ -51,9 +51,9 @@
 </div>
 
 <section aria-labelledby="eco-repos-heading">
-  <h2 id="eco-repos-heading">1. Seven Track Repositories (<span id="eco-repos-heading-count">7</span> Submodules &amp; Companions)</h2>
+  <h2 id="eco-repos-heading">1. Track Repositories (<span id="eco-repos-heading-count">{{REPOS_COUNT}}</span> Submodules &amp; Companions)</h2>
   <p class="no-indent">
-    Hydrated directly from <code>data/ecosystem_sync.json</code> (synced <code>{{SYNC_DATE}}</code>). Every card links straight to GitHub and offers 1-click copy for local setup.
+    Hydrated directly from <code>data/ecosystem_sync.json</code> (synced <code>{{SYNC_DATE}}</code>). Pinned projects include checkout instructions. Standalone projects link to the research board.
   </p>
   <div id="eco-repo-grid" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;" aria-live="polite">
     <div class="pillar-card">Loading live submodule registry from <code>data/ecosystem_sync.json</code>&hellip;</div>
@@ -62,24 +62,24 @@
 
 <section aria-labelledby="eco-map-heading" style="margin-top:2.2em;">
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;">
-    <h2 id="eco-map-heading" style="margin-bottom:0.25em;">2. Compact Program Map (<span id="eco-pm-heading-count">35</span> Rows &middot; Expandable Receipts)</h2>
+    <h2 id="eco-map-heading" style="margin-bottom:0.25em;">2. Compact Program Map (<span id="eco-pm-heading-count">{{PROGRAM_MAP_COUNT}}</span> Rows &middot; Expandable Receipts)</h2>
     <div style="display:flex;gap:8px;align-items:center;">
       <button type="button" class="copy-code-btn" id="pm-toggle-all">Expand All</button>
       <a class="copy-code-btn" href="https://github.com/project-89/coherence-lattice/blob/main/PROGRAM_MAP.md" target="_blank" rel="noopener" style="text-decoration:none;">PROGRAM_MAP.md &#8599;</a>
     </div>
   </div>
   <p class="no-indent" style="margin-bottom:10px;">
-    Click any row to reveal full statistical receipts and artifact pointers. Filter across all 7 repositories or by evidence tier (including <strong>Falsified / Retired / Held</strong>).
+    Click any row to reveal full statistical receipts and artifact pointers. Filter mapped results by repository or by evidence tier (including <strong>Falsified / Retired / Held</strong>).
   </p>
 
   <div class="search-bar" style="margin-bottom:10px;">
     <label for="pm-search" class="sr-only" style="position:absolute;left:-9999px;">Filter program map</label>
-    <input id="pm-search" class="search-input" type="search" placeholder="Search 35 entries (e.g., Procrustes, FoldCore, d463, EXP-LP, F3-passive-static, retired)..." autocomplete="off">
+    <input id="pm-search" class="search-input" type="search" placeholder="Search {{PROGRAM_MAP_COUNT}} entries (e.g., Procrustes, FoldCore, d463, EXP-LP, F3-passive-static, retired)..." autocomplete="off">
     <span class="readout" id="pm-count">Loading rows&hellip;</span>
   </div>
 
   <div class="filter-chips" id="pm-repo-filters" role="group" aria-label="Filter program map by repository" style="margin-bottom:8px;">
-    <button type="button" class="filter-chip active" data-repo="all">All 7 Repos</button>
+    <button type="button" class="filter-chip active" data-repo="all">All mapped repos</button>
     <button type="button" class="filter-chip" data-repo="foundation">Foundation</button>
     <button type="button" class="filter-chip" data-repo="living-mind">living-mind</button>
     <button type="button" class="filter-chip" data-repo="platonic-manifolds">platonic-manifolds</button>

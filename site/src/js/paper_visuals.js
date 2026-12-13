@@ -1,5 +1,5 @@
 /**
- * paper_visuals.js — 9 Bespoke Living Geometric Paper Visualizations (+ graceful fallback)
+ * paper_visuals.js — Paper visualizations for the archive and individual papers
  *
  * Hydrates every `canvas[data-paper-visual="<slug>"]` (`data-variant="card"` or `"hero"`)
  * across `/papers/` and all individual `/papers/<slug>/` pages.
@@ -1220,7 +1220,7 @@ function makePhysicsCosmology(isHero, pointer) {
     ctx.globalAlpha = 1;
 
     if (isHero) {
-      drawHeroTag(ctx, w, h, '4D LIQUID-CRYSTAL SIMPLEX · WITNESS B (3,7,5,1)', '3,096 Lean 4 Nodes · t = 0 \u2192 13.8 Gyr');
+      drawHeroTag(ctx, w, h, '4D LIQUID-CRYSTAL SIMPLEX · WITNESS B (3,7,5,1)', 't = 0 \u2192 13.8 Gyr');
     }
   };
 }
@@ -1254,7 +1254,48 @@ function makeDefaultPaperVisual(isHero, pointer) {
   };
 }
 
+// Replay the essay's saved snapshots. Interpolate positions only. Retrieval
+// scores always belong to a recorded step, never a synthetic intermediate.
+function makePlatonicManifold(isHero, pointer, { meta, hero, points_meta }) {
+  const { frames, edges } = hero;
+  const { dom_ids } = points_meta;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let elapsed = 0, last = performance.now();
+  return (ctx, w, h, advance) => {
+    const now = performance.now();
+    if (advance && !reduced) elapsed += Math.min(now - last, 80);
+    last = now;
+    const phase = reduced ? 1 : Math.min(1, (elapsed % 12000) / 9000);
+    const t = phase * (frames.length - 1);
+    const a = frames[Math.floor(t)], b = frames[Math.ceil(t)];
+    const mix = t - Math.floor(t);
+    const light = getTheme() === 'light';
+    ctx.fillStyle = wellBg(light);
+    ctx.fillRect(0, 0, w, h);
+    const yaw = elapsed * 0.00017 + pointer.smoothX;
+    const project = v => proj3(v, yaw, pointer.smoothY, 4, Math.min(w, h) * 1.68, w / 2, h / 2);
+    drawSphereWire(ctx, project);
+    const points = a.pts.map((v, i) => project(v.map((x, j) => x + mix * (b.pts[i][j] - x))));
+    const colors = meta.topics.map((_, i) => phaseColor(2 * Math.PI * i / meta.topics.length, light));
+    ctx.beginPath();
+    for (const [i, j] of edges) {
+      ctx.moveTo(points[i][0], points[i][1]);
+      ctx.lineTo(points[j][0], points[j][1]);
+    }
+    ctx.strokeStyle = palette.grid;
+    ctx.stroke();
+    points.forEach(([x, y, depth], i) => {
+      ctx.fillStyle = colors[dom_ids[i]];
+      ctx.beginPath();
+      ctx.arc(x, y, (isHero ? 9 : 6) / depth, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+    if (isHero) drawHeroTag(ctx, w, h, `${points.length} SENTENCES · STEP ${a.step}`, `OpenAI top 10 · ${a.openai_t10}%`);
+  };
+}
+
 const PAPER_FACTORIES = {
+  'the-platonic-manifold': makePlatonicManifold,
   'platonic-rotation': makePlatonicRotation,
   'zero-nn-platonic-manifold': makeZeroNNManifold,
   '3d-molecular-resonance': makeMolecularResonance,
@@ -1269,10 +1310,29 @@ const PAPER_FACTORIES = {
 };
 
 function bootPaperVisuals() {
-  document.querySelectorAll('canvas[data-paper-visual]').forEach((canvas) => {
+  let replay;
+  document.querySelectorAll('canvas[data-paper-visual]').forEach(async (canvas) => {
     const slug = canvas.dataset.paperVisual || '';
     const factory = PAPER_FACTORIES[slug] || makeDefaultPaperVisual;
-    mountPaperCanvas(canvas, factory);
+    if (factory !== makePlatonicManifold) return mountPaperCanvas(canvas, factory);
+    try {
+      const url = new URL('../labs/the-platonic-manifold/data/manifold_demo_data.json', import.meta.url);
+      replay ??= fetch(url).then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      });
+      const data = await replay;
+      const count = data.meta.n_points;
+      if (!data.hero.frames.length || data.points_meta.dom_ids.length !== count ||
+          data.hero.frames.some(frame => frame.pts.length !== count)) {
+        throw new Error('Incomplete sentence snapshots');
+      }
+      canvas.dataset.sentenceCount = count;
+      canvas.setAttribute('aria-label', `${count} sentences grouped by topic over ${data.hero.frames.length} recorded snapshots`);
+      mountPaperCanvas(canvas, (isHero, pointer) => factory(isHero, pointer, data));
+    } catch {
+      canvas.replaceWith('Sentence replay unavailable. See the paper for the recorded results.');
+    }
   });
 }
 

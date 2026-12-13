@@ -1,0 +1,42 @@
+<!-- @meta {
+  "title": "Page Not Found",
+  "subtitle": "This coordinate isn't on the Coherence Lattice — jump back to the overview, core journey, or search the full portal.",
+  "description": "404 — Page not found on the Coherence Lattice portal.",
+  "track": "home",
+  "trackLabel": "Not Found",
+  "noSidebar": true,
+  "robots": "noindex",
+  "layerTags": [],
+  "scripts": []
+}
+@endmeta -->
+
+<section style="max-width: 680px; margin: 48px auto 64px; text-align: left;">
+  <div class="hero-kicker" style="margin-bottom: 12px;">404 &middot; OFF THE LATTICE</div>
+  <h1 style="margin-top: 0;">This coordinate isn&rsquo;t on the lattice.</h1>
+  <p class="lead">
+    The page you followed may have moved or the URL may have a typo. Every legacy chapter URL redirects automatically, and you can jump straight to any lesson, paper, or Lean 4 proof below.
+  </p>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px;">
+    <a class="btn primary" href="{{ROOT}}/index.html">Return Home &rarr;</a>
+    <a class="btn" href="{{ROOT}}/learn/">Start Learning</a>
+    <a class="btn" href="{{ROOT}}/papers/">Papers Archive</a>
+    <button type="button" class="btn" id="notfound-search-btn">Search Portal</button>
+  </div>
+  <div class="callout">
+    <strong>Looking for machine-readable entry points?</strong>
+    <p style="margin-bottom: 0;">
+      Start at <a href="{{ROOT}}/llms.txt"><code>/llms.txt</code></a>,
+      <a href="{{ROOT}}/AGENTS.md"><code>/AGENTS.md</code></a>,
+      <a href="{{ROOT}}/data/papers_catalog.json"><code>/data/papers_catalog.json</code></a>, or
+      <a href="{{ROOT}}/lean/explorer.html">the Lean 4 Explorer</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+document.getElementById('notfound-search-btn')?.addEventListener('click', () => {
+  const trigger = document.querySelector('#search-trigger, [data-search-open], .topbar-search-btn');
+  if (trigger) trigger.click();
+});
+</script>

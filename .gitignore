@@ -7,3 +7,11 @@ site/qa/artifacts/
 # Local sibling git worktrees (preserved on disk; never delete)
 wt-*/
 
+
+# Preserved local launch media and original session archives
+/Voice-*.zip
+/Coherence-Session-Source-*.zip
+/film/
+/film_cathedral/
+/film_continuity/
+/film_humanity/

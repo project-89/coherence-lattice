@@ -7,61 +7,62 @@
   "track": "Manifold & Zero-NN",
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/the_platonic_manifold/",
-  "status_class": "proven",
-  "status_label": "PROVEN (209 Lean 4 Nodes · 300 Thms · 0 sorry) · LIVE 5-LLM SCALING VERIFIED",
+  "status_class": "measured",
+  "status_label": "MEASURED (Audited)",
   "title": "The Platonic Manifold",
-  "subtitle": "Coherence Capital ascent, algebraic unification, zero-NN resolution scaling (1M → 300M / 1B tokens), live 5-LLM steering, and sub-millisecond settling without neural networks",
-  "plain_hook": "What does Plato's Key open? The Platonic Manifold — built with zero neural networks, sharpening with scale to 300M tokens, steering five live LLMs at 80% of their own self-swap reference (90% with a small fact graph added), and updated in under a millisecond.",
+  "subtitle": "How far can word co-occurrence and a single rotation take us into a language model?",
+  "plain_hook": "Can a map built from word counts change what a language model says? Five models each faced 437 matched swaps. The map changed the answer 45.8% of the time with the full article and 28.3% with the answer hidden. Swapping in the model’s own reference state reached 57.4%.",
   "plain_concepts": [
     {
-      "heading": "The Question",
-      "body": "Plato’s Key showed that independent language models share a hidden geometry up to one rigid rotation. Is that shared shape merely a byproduct of similar transformer architectures—or an intrinsic geometric equilibrium we can build analytically from coupled-oscillator physics with zero neural networks, and watch sharpen with scale?"
+      "heading": "From text to a map",
+      "body": "Start with words that appear together. Let their positions settle, then use a set of known pairs to rotate the map into a frozen model’s coordinates. Hold back some pairs. Can the rotated map still find their partners?"
     },
     {
-      "heading": "The Geometric Discovery",
-      "body": "Across 209 machine-checked Lean 4 nodes (300 theorems/lemmas, 0 sorry), five analytical constructions collapse into one unified equilibrium governed by scale-invariant Coherence Capital. Sweeping 1M to 300M English tokens (2:1 non-Wikipedia / WikiText-103, zero neural networks, zero Wikidata; plus a 1B multi-domain atlas and per-item paired cluster-bootstrap CIs) across 32 to 1,024 dimensions, rigid-rotation alignment climbs along a front-loaded concave curve (not a single-slope power law) to 99.7% among 2,000 held-out GPT-2 words (768D), 100.0% among 600 held-out OpenAI-3-large sentences, and 39.0% Top-1 / 83.2% Top-10 among 388 held-out entities across five frozen 7B–9B LLMs (at 768D; 1B multi-domain atlas reaches 40.6% / 83.1% unredacted and 27.0% blindfolded T1). Live 5-LLM causal steering rises primarily with width (20.7% → 45.8% from 32D to 768D = 80% of the 57.4% self-swap reference; object-class oracle 60.4%), alongside 48.6% for the small curated graph and 51.6% (90%) under exploratory fusion."
+      "heading": "What the controls reveal",
+      "body": "In a 50M-token test, scrambling the text dropped GPT-2 word retrieval at rank one from 91.6% to 0.25%. Yet averaging random word vectors still retrieved 71.0% of the OpenAI sentences at rank one. Shared vocabulary alone can make pooled texts look remarkably alike."
     },
     {
-      "heading": "Why It Matters",
-      "body": "Resolution scaling does not belong exclusively to neural optimization: growing the corpus contracts sampling noise (most steeply in the first 20M tokens) and widening the chart gives resolved axes room to sit cleanly, while the settled atlas stays fixed at 100–200 MB even at 1B–10B tokens. Every verified boundary stays in plain view: corpus gains are front-loaded (~2 pp/decade, not a power law) and LLM-to-LLM alignment (94.8% comb) remains higher than count-only maps; held-out domain steering drops sharply (6.2% LORFO, 0% cities; 3.2% LOTO); Dark Memory lift shrinks from +12.3 pp (vs. Haar) to +8.0 pp (vs. shuffled); a 50M two-level corpus scramble collapses single-word GPT-2 alignment to pure chance (91.6% → 0.25% T1) while revealing a high zero-corpus random-vector word-bag floor on pooled texts (71.0% OpenAI T1; 28.2%/72.4% 5-LLM unredacted) that intact relational geometry beats by +24.3 pp OpenAI T1, +10.6/+10.2 pp 5-LLM, and +13.9/+36.9 pp entity-name-only; same-answer peer contrasts do not survive 11-way Holm correction; unweighted singular vectors match or lead on the 300M truncated SVD; unanchored globes need 16 pins to break factorial symmetry; and normalized transformer blocks cannot be reversible continuous flows."
+      "heading": "Where the match breaks",
+      "body": "Holding out a subject domain cut steering to 6.2%, with 0% for cities. The test against a different entity with the same answer failed after correction for 11 comparisons. Section 6.6 limits the finding to anchored alignment within language. Cross-modal convergence remains open."
     }
   ],
-  "visual_caption": "400 real scientific sentences crystallizing out of random noise under zero-knob Coherence Capital physics, rotating onto OpenAI embeddings, and scaling across 1M–300M English tokens into live 5-LLM steering.",
+  "visual_caption": "Replay of 400 scientific sentences across 34 saved snapshots, colored by topic. Positions interpolate between snapshots. The top-10 retrieval score comes from the indicated step. Move the pointer to turn the view.",
   "pdf_url": "/papers/the-platonic-manifold.pdf",
-  "tldr": "Unified flagship paper answering what Plato's Key opens and engaging the December 2026 PRH Debates: proves across 209 Lean 4 nodes (300 theorems/lemmas, 0 sorry) that 5 contrastive, spectral, and oscillator constructions unify under 10^6× scale-invariant Coherence Capital C_p = I_φ · PR^p alongside a stylized T×D spectral-resolution model. Scaling a 2:1 non-Wikipedia / WikiText-103 stream from 1M to 300M tokens (plus a 1B multi-domain atlas and strictly 0%-Wikipedia ablation) follows a front-loaded concave curve reaching 99.7% GPT-2 wte (2,000 held-out words, 768D), 100.0% OpenAI-3-large (600 held-out sentences, both SVD and Zero-SVD Coherence Capital), and 39.0% Top-1 / 83.2% Top-10 across 5 frozen 7B–9B LLMs (388 held-out entities, 768D; 1B atlas 40.6% / 83.1% unredacted, 27.0% blindfolded T1). On the complementary 10-model parameter-size ladder (locked d_proj=192), Pythia 70M→6.9B converges monotonically toward fixed 0%-Wikipedia (+26.8 pp, ρ=1.00) and 1B blindfolded (+25.8 pp) zero-NN manifolds alongside Qwen2.5-7B (+21.1 pp), while live blindfolded steering climbs monotonically across Qwen2.5 0.5B→7B (18.3%→27.4%, p=2.5e-4) and 0%-Wikipedia coordinates steer 4/4 Qwen2.5 sizes live (38.3%–45.3%, p<10^-28). Live 5-LLM causal steering reaches 45.8% from 300M English (79.8% of 57.4% self-swap; 60.4% object-class oracle) and 51.6% exploratory fused (89.9%; 26.6% entity-name-only), while settling new concepts behind a frozen key in 0.16–1.52 ms with exact 0.0 anchor drift.",
+  "tldr": "The Platonic Manifold tests whether word counts predict the geometry of frozen language models. Across 437 matched swaps, five-model steering reached 45.8% unredacted and 28.3% blindfolded, against a 57.4% self-swap reference. The Lean proofs cover mathematical statements under explicit assumptions. Steering and retrieval are empirical tests.",
   "metrics": [
     {
-      "label": "300M Cross-Model Alignment",
+      "label": "Top-10 retrieval · 300M tokens",
       "value": "99.7% / 100%",
-      "note": "GPT-2 wte (99.7% @ 768D), OpenAI-3-large (100% SVD & Zero-SVD CC), 5 LLMs (83.2% @ 768D)"
+      "note": "MEASURED (Audited) · 2,000 held-out GPT-2 words and 600 held-out OpenAI sentences, respectively."
     },
     {
-      "label": "Live 5-LLM Steering",
-      "value": "45.8% / 51.6%",
-      "note": "300M English (45.8% = 80% of 57.4% self-swap); small graph 48.6%; exploratory fused 51.6% (90%)"
+      "label": "Five-model steering",
+      "value": "45.8% / 28.3%",
+      "note": "MEASURED (Audited) · Unredacted and blindfolded, respectively. Self-swap reached 57.4% on 437 matched swaps."
     },
     {
-      "label": "Coupling Scale Invariance",
-      "value": "0.00 pp / 10^6×",
-      "note": "Zero-knob Coherence Capital (vs. fixed-γ collapse to 4.74%)"
+      "label": "Text and graph combined",
+      "value": "51.6%",
+      "note": "PRELIMINARY / EXPLORATORY · The small curated graph alone reached 48.6%."
     },
     {
-      "label": "Sub-ms Frozen-Key Settling",
-      "value": "0.16–1.52 ms",
-      "note": "Exact 0.0 anchor drift (recomputed eigh collapses to 2.22%)"
+      "label": "Frozen-key settling",
+      "value": "0.171 ms",
+      "note": "MEASURED (Audited) · Per sentence in the 600-sentence test. The 50K-word map took 1.523 ms per word."
     }
   ],
   "core_equation_id": "eq-paper-platonic-manifold",
-  "core_equation_badge": "PROVEN (209 Lean 4 Nodes · 300 Thms) · Unified Flagship",
+  "core_equation_badge": "PROVEN (Lean 4) · Scale invariance and spectral resolution under the stated hypotheses",
   "core_equation_badge_class": "proven",
   "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{C_p(Z)}} &= \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_\\phi(Z)}} \\cdot \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}}^{\\htmlData{symbol=p_exp}{\\htmlClass{eq-symbol param}{p}}}, \\qquad D^\\star(T) = \\bigl|\\{k : \\lambda_k^2 > \\sigma^2 / T\\}\\bigr|, \\\\\n\\htmlData{symbol=Rw_gauge}{\\htmlClass{eq-symbol op}{R^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{R \\in O(D)}}} \\sum_i \\|R\\, \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_i}} - h_i\\|_2^2\n\\end{aligned}",
   "key_findings": [
-    "Five-way analytical unification + stylized scaling spine (209 Lean 4 nodes, 300 theorems/lemmas, 0 sorry): 2nd-order InfoNCE ≡ Nematic Lohe (≤ 2.22e-16), Higham NCM (CKA 0.9991), Diffusion Nyström, Heat Kernel, Burg Resolvent, zero-knob Coherence Capital C_p = I_φ · PR^p, and T×D spectral-resolution model.",
-    "Zero-NN scaling (1M → 300M English tokens × D = 32..1024, zero Wikidata; verified under 0%-Wikipedia non-Wiki control): alignment reaches 99.7% GPT-2 wte (768D), 100.0% OpenAI-3-large (both Spectral & Zero-SVD Coherence Capital), and 39.0% T1 / 83.2% T10 across 5 frozen 7B–9B LLMs at 768D (40.6% / 83.0% at 1024D, d_proj=256).",
-    "Live 5-LLM causal steering rises with T (+6.00 to +10.30 pp pooled spectral; Zero-SVD CC +7.87 / +10.11 pp with a 0.32 pp dip at 100M) and D (20.7% → 45.8% unredacted = 80% of 57.4% self-swap reference; 12.9% → 28.3% blindfolded), steers at 26.6% from entity names alone (no per-entity text), reaches 51.6% under exploratory fusion (90% of self-swap vs. 48.6% small graph alone), and beats matched k-means class quantization (+7.14 pp unredacted p_holm16 < 0.0032; +5.81 pp blindfolded raw p = 0.0004, p_holm16 = 0.0064).",
-    "10-model parameter-size ladder (locked d_proj=192, ell=floor(0.25 L)): Pythia 70M→6.9B converges monotonically toward fixed 0%-Wikipedia (+26.8 pp, ρ=1.00, p=2.9e-21) and 1B blindfolded (+25.8 pp, p=2.9e-20) zero-NN manifolds alongside cross-family Qwen2.5-7B (+21.1 pp); Qwen2.5 0.5B→7B is statically plateau-saturated (70.9%–74.0%), while live blindfolded steering climbs monotonically (18.3%→27.4%, p=2.5e-4) and strictly 0%-Wikipedia coordinates steer 4/4 Qwen2.5 sizes live (38.3%–45.3%, p<10^-28).",
-    "Two-level 50M 0%-Wikipedia corpus-scramble & random-BoW floor audit (16th SHA-256 receipt): Global Scramble collapses single-word GPT-2 alignment completely to chance (91.6%/99.3% → 0.25%/0.90%; Zero-SVD CC 81.0%/97.1% → 0.15%/1.05%) and Within-Doc Scramble cuts GPT-2 T1 by −62.8 pp (28.9%/56.7%); on pooled texts, Global Scramble falls at or below a zero-corpus IID random-vector word-bag floor (71.0%/92.7% OpenAI; 28.2%/72.4% 5-LLM), while intact relational geometry lifts +24.3 pp OpenAI T1, +10.6/+10.2 pp 5-LLM unredacted, and +13.9/+36.9 pp entity-name-only above that floor.",
-    "Sub-millisecond frozen-key survival (0.16–1.52 ms/item, exact 0.0 anchor drift, 0.0 future leakage) plus exact O(D)×S_K symmetry breaking (16 anchors unlocks 5/5 LLMs)."
+    "PROVEN (Lean 4) · The paper registers {{FLAGSHIP_NODES}} nodes and {{FLAGSHIP_THEOREMS}} theorems and lemmas. The cited results include scale invariance and optimal dimension under a stylized spectral model.",
+    "ALGEBRAIC IDENTITY · The second-order contrastive InfoNCE expression equals the mean term plus the nematic term. The reported floating-point residual is at most 2.22 × 10⁻¹⁶.",
+    "MEASURED (Audited) · On 300M English tokens at 768 dimensions, five frozen language models retrieved 39.0% of 388 held-out entities at rank one and 83.2% in the top ten. Corpus gains were steepest in the first 20M tokens.",
+    "MEASURED (Audited) · Across five models, widening the map from 32 to 768 dimensions raised unredacted steering from 20.7% to 45.8% and blindfolded steering from 12.9% to 28.3%. The 57.4% self-swap rate is a reference. The object-class oracle reached 60.4%.",
+    "PRELIMINARY / EXPLORATORY · Combining the English map with the small curated graph reached 51.6% steering. The graph alone reached 48.6%.",
+    "FALSIFIED / RETIRED · The test for steering to a specific entity failed the 11-way Holm correction. Holding out entity types reduced steering to 3.2%.",
+    "MEASURED (Audited) · Section 6.6 fixes projection width at 192 and samples a single layer one quarter of the way through each model. Across Pythia sizes, calibrated global CKA rose from 0.267 to 0.478. Sentence retrieval declined with mean pooling but rose with last-token readout."
   ],
   "lean_decls": [
     "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic",
@@ -76,5 +77,12 @@
     "href": "/labs/the-platonic-manifold/"
   },
   "reproduce_cmd": "cd coherence-lattice/platonic-manifolds\npip install -e .\ncd papers/the_platonic_manifold && python reproduce.py",
-  "bibtex": "@misc{sharpe2026platonic_manifold,\n  author = {Sharpe, Michael},\n  title  = {The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models},\n  year   = {2026},\n  version = {1.1.0},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/the\\_platonic\\_manifold)}\n}"
+  "bibtex": "@misc{sharpe2026platonic_manifold,\n  author = {Sharpe, Michael},\n  title  = {The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models},\n  year   = {2026},\n  version = {1.1.0},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/the\\_platonic\\_manifold)}\n}",
+  "evidence_tiers": [
+    "PROVEN (Lean 4)",
+    "ALGEBRAIC IDENTITY",
+    "MEASURED (Audited)",
+    "PRELIMINARY / EXPLORATORY",
+    "FALSIFIED / RETIRED"
+  ]
 }

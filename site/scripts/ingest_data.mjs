@@ -11,6 +11,7 @@
  */
 
 import fs from 'node:fs';
+import { readPaper, texTitle, isHeld, flagshipTotals } from './paper_manifest.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -37,7 +38,6 @@ const REPO_COMPRESSION = fs.existsSync(path.join(MOTHER_ROOT, 'coherence-compres
 const REPO_GOC = fs.existsSync(path.join(MOTHER_ROOT, 'geometry-of-consciousness'))
   ? path.join(MOTHER_ROOT, 'geometry-of-consciousness')
   : path.join(COHERENCE_ROOT, 'papers', 'standalone', 'geometry-of-consciousness');
-const REPO_LIVING_MIND = path.join(MOTHER_ROOT, 'living-mind');
 const REPO_LLAMA_FOLD = fs.existsSync(path.join(MOTHER_ROOT, 'llama.cpp-fold'))
   ? path.join(MOTHER_ROOT, 'llama.cpp-fold')
   : path.join(COHERENCE_ROOT, 'llama.cpp');
@@ -1996,9 +1996,7 @@ function extractTitleFromMarkdown(raw) {
 }
 
 function extractTitleFromTex(raw) {
-  const m = String(raw || '').match(/\\title(?:\[[^\]]*\])?\{([\s\S]*?)\}\s*(?:\n|$)/);
-  if (!m) return '';
-  return cleanDiscoveredText(m[1].replace(/\\\\/g, ' '));
+  return cleanDiscoveredText(texTitle(raw));
 }
 
 function extractAbstractFromMarkdown(raw) {
@@ -2054,7 +2052,8 @@ function inferPaperTheme(repoId, folderName, title) {
   return 'manifold';
 }
 
-function discoverSubmodulePapers() {
+function discoverSubmodulePapers(lean) {
+  const proven = new Set(lean.nodes.filter(n => n.kind === 'proven').map(n => n.decl));
   const discovered = [];
   const byRepo = {};
 
@@ -2077,14 +2076,20 @@ function discoverSubmodulePapers() {
       entries.some((f) => f.toLowerCase().endsWith('.pdf'));
 
     if (!hasPaperMarker) return;
-
-    let optionalManifest = null;
-    if (entrySet.has('paper.json')) {
-      try {
-        optionalManifest = readJsonSafe(path.join(absDir, 'paper.json'));
-      } catch {
-        optionalManifest = null;
+    // Never scrape a linked file from elsewhere on a contributor or CI machine.
+    for (const file of entries) {
+      if (/^(?:paper\.json|.*\.(?:md|tex|pdf))$/i.test(file) && fs.lstatSync(path.join(absDir, file)).isSymbolicLink()) {
+        throw new Error(`Linked paper asset in ${repo}/${relSubdir}`);
       }
+    }
+
+    // Paper 09 remains embargoed pending owner review, including on local research branches.
+    if (repoId === 'platonic-manifolds' && isHeld(folderName)) return;
+    let optionalManifest;
+    try {
+      optionalManifest = readPaper({ repoId, folderName, entries: entrySet, root: rootDir, repo, subpath: relSubdir, proven });
+    } catch (err) {
+      throw new Error(`${repo}/${relSubdir}/paper.json: ${err.message}`);
     }
 
     const mdCandidates = ['MANUSCRIPT.md', 'GEOMETRY_OF_CONSCIOUSNESS.md', 'paper.md', 'PAPER_DRAFT.md', 'ESSAY.md', 'README.md'];
@@ -2118,13 +2123,18 @@ function discoverSubmodulePapers() {
       abstractText = `Analytical pure-physics manuscript from ${repo} (${folderName}) investigating coherence geometry with zero neural networks.`;
     }
 
-    const slug = (optionalManifest?.slug && String(optionalManifest.slug).trim()) || slugOverride || folderToPaperSlug(folderName);
+    const is07D = repoId === 'foundation' && folderName === '07d_living_coupling_5d_hmc_anisotropy_unification';
+    const slug = is07D ? '07d-living-gauge-unification-closure' : optionalManifest?.slug || slugOverride || folderToPaperSlug(folderName);
+    if (discovered.some(p => p.slug === slug) || (optionalManifest && optionalManifest.slug !== slug)) {
+      throw new Error(`Duplicate or conflicting paper slug ${slug}`);
+    }
+    const revision = gitInfo(rootDir).sha;
     const subpath = relSubdir ? relSubdir.split(path.sep).join('/') : '';
     const githubUrl = subpath
-      ? `https://github.com/${repo}/tree/main/${subpath}`
+      ? `https://github.com/${repo}/tree/${revision}/${subpath}`
       : `https://github.com/${repo}`;
     const pdfRel = pdfFile ? (subpath ? `${subpath}/${pdfFile}` : pdfFile) : null;
-    const theme = optionalManifest?.theme || inferPaperTheme(repoId, folderName, title);
+    const theme = inferPaperTheme(repoId, folderName, title);
 
     discovered.push({
       slug,
@@ -2133,7 +2143,12 @@ function discoverSubmodulePapers() {
       repo_id: repoId,
       subpath,
       github_url: githubUrl,
+      revision,
       pdf_rel: pdfRel,
+      evidence_tiers: optionalManifest?.evidence_tiers || (
+        repoId === 'foundation' ? ['PROVEN (Lean 4)', 'PRELIMINARY / EXPLORATORY'] :
+        folderName === '07_pure_physics_low_ppl_text_geometry' ? ['MEASURED (Audited)'] : []
+      ),
       title,
       abstract: abstractText,
       plain_hook: abstractText,
@@ -2212,7 +2227,6 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
   const plat = subInfo(REPO_PLATONIC);
   const comp = subInfo(REPO_COMPRESSION);
   const goc = subInfo(REPO_GOC);
-  const livingMind = subInfo(REPO_LIVING_MIND);
   const llama = subInfo(REPO_LLAMA_FOLD);
   const lohe = subInfo(REPO_LOHECORE);
   const paperCountOf = (id) => discoveredPapers.by_repo?.[id] || 0;
@@ -2236,7 +2250,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       make_target: 'make init-theory',
       audience: 'Mathematicians, Formal-Methods & Dynamical-Systems Researchers',
       license_layer: 'Layer 1 (Apache-2.0 Lean · CC-BY-4.0 prose) + Layer 2 (AGPL-3.0 Living Mind)',
-      summary: `${lean.meta.proven.toLocaleString()} machine-checked Lean 4 declarations (${fndAssumptionClause}) across ${lean.meta.file_count} files (${lean.meta.rung2_module_count} Rung-2 physics modules, 24 eft_interface_bridged [14 active], 34 internal audit PASS incl. Rung-0 CliffordMotherPrimitive & Rung-2 Modules 72–80) + Resonant Organism + ${fndPaperCount} formal physics monograph${fndPaperCount === 1 ? '' : 's'} + Acoustic & GoC/BCI laws.`,
+      summary: `${lean.meta.node_count.toLocaleString('en-US')} registered nodes, ${lean.meta.proven.toLocaleString('en-US')} proven (${fndAssumptionClause}) in ${lean.meta.file_count} files. Papers 07A–07D separate the Lean results from candidate physics.`,
       portal_href: '/lean/explorer.html',
       portal_label: 'Explore Lean 4 Graph →',
     },
@@ -2244,17 +2258,35 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       id: 'living-mind',
       name: 'project-89/living-mind',
       submodule_path: 'living-mind',
-      status: livingMind.present ? 'staged-local' : 'planned',
-      sha: livingMind.sha,
-      branch: livingMind.branch,
+      status: 'staged-local',
+      sha: null,
+      branch: null,
       paper_count: paperCountOf('living-mind'),
-      github: 'https://github.com/project-89/living-mind',
+      github: null,
       make_target: 'local staged repo',
       audience: 'Continuous-Time Cognitive Substrate & Pure-Physics Runtime Builders',
       license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
-      summary: 'Standalone unified pure-physics Living Mind organism spine (v0.1.0 frozen tag + active v0.5.7-dev Wave-3 Hardening: 66 LMBODY02 continuous tensors on S^{127}, 0-byte-diff Python↔Rust ABI, 25/25 Rust release tests, 14 Wave 1A–3C laws ON, 13/13 single-organism LOO, FOUNDATION_PROOF_MANIFEST.json).',
+      summary: 'Living Mind v0.34.0-dev. Continuous-time organism with plastic coupling. Wave 34C retained a null result. Runtime behavior remains empirical.',
       portal_href: '/mind/sections/04-living-mind-arch.html',
       portal_label: 'Inspect Living Mind Architecture →',
+    },
+    {
+      id: 'coherence-core', name: 'project-89/coherence-core', status: 'staged-local',
+      summary: 'Shared runtime with a partially verified Lean integration. Foundation revision and CI verification pending.',
+      license_layer: 'Shared runtime · release pending', audience: 'Lean and runtime engineers',
+      portal_href: '/RESEARCH_BOARD.md', portal_label: 'Read integration status →',
+    },
+    {
+      id: 'coherence-llm', name: 'project-89/coherence-llm', status: 'staged-local',
+      summary: 'coherence-llm v0.3.0. Lohe Anatomy, Fold-KV, MonoidFoldCache and PortableVault for inspecting frozen transformers.',
+      license_layer: 'Layer 1 · standalone toolkit', audience: 'Inference engineers',
+      portal_href: '/RESEARCH_BOARD.md', portal_label: 'Read toolkit status →',
+    },
+    {
+      id: 'developmental-organism', name: 'project-89/developmental-organism', status: 'staged-local',
+      summary: 'Standalone bottom-up development experiments. DO-12 missed its registered dose and score criteria.',
+      license_layer: 'Layer 1 · standalone research', audience: 'Developmental dynamics researchers',
+      portal_href: '/RESEARCH_BOARD.md', portal_label: 'Read experimental scope →',
     },
     {
       id: 'platonic-manifolds',
@@ -2268,7 +2300,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       make_target: 'make init-platonic',
       audience: 'Representation-Learning Theorists, Spectral Geometers & Computational Chemists',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
-      summary: `Reusable zero_nn pure-physics library (InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, pure-physics generative text geometry, 10K organogenesis & brain–language manifolds) + ${platPaperCount} manuscripts with CPU reproducers.`,
+      summary: `zero_nn v0.17.0 analytical library (InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, pure-physics generative text geometry, 10K organogenesis & brain–language manifolds) + ${platPaperCount} manuscripts with CPU reproducers.`,
       portal_href: '/manifold/index.html',
       portal_label: 'Open Manifold Labs →',
     },
@@ -2300,7 +2332,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       make_target: 'make init-theory',
       audience: 'Consciousness Researchers, Cognitive Neuroscientists (EEG) & Interpretability Scientists',
       license_layer: 'Layer 1 (CC-BY-4.0 preprint/site/protocols) + Layer 2 (AGPL-3.0 suite)',
-      summary: 'v0.6.0+: Falsifiable closed/curved/poised/self-modeling criteria (C1–C5), blind ds005620 EEG/TMS-EEG, blind ANPHY-Sleep, blind PRIOS direct-cortex ECoG (protocols-v0.8), NHD-REM (F3-passive-static fired), Pythia-410M Arm B, and 27 Lean 4 theorems.',
+      summary: 'v0.6.0+: Falsifiable closed/curved/poised/self-modeling criteria (C1–C5), blind ds005620 EEG/TMS-EEG, blind ANPHY-Sleep, blind PRIOS direct-cortex ECoG (protocols-v0.9), NHD-REM (F3-passive-static fired), Pythia-410M Arm B, and 27 Lean 4 theorems.',
       portal_href: '/mind/index.html',
       portal_label: 'Open Living Mind & GoC →',
     },
@@ -2370,6 +2402,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       sha: lean.meta.sha ? lean.meta.sha.slice(0, 9) : null,
       top_modules: topModules,
     },
+    flagship: flagshipTotals(fs.readFileSync(path.join(REPO_PLATONIC, 'papers/the_platonic_manifold/main.tex'), 'utf8')),
     papers_discovered_count: discoveredPapers.count,
     papers_by_repo: discoveredPapers.by_repo,
     repos,
@@ -2411,13 +2444,17 @@ function main() {
   const args = new Set(process.argv.slice(2));
   const submodulesOnly = args.has('--submodules-only');
   console.log('Ingesting verified ground-truth bundles into site/src/data/ ...');
+  if (submodulesOnly) {
+    for (const file of ['foundation/generated/registry.yaml', 'platonic-manifolds/papers',
+      'coherence-compression/papers', 'geometry-of-consciousness/GEOMETRY_OF_CONSCIOUSNESS.md']) {
+      if (!fs.existsSync(path.join(MOTHER_ROOT, file))) throw new Error(`Missing ${file}. Run make init-all before syncing.`);
+    }
+  }
   const lean = buildLeanBundle();
-  writeBundle('lean_foundation.json', lean);
-
-  const discoveredPapers = discoverSubmodulePapers();
-  writeBundle('papers_discovered.json', discoveredPapers);
-
+  const discoveredPapers = discoverSubmodulePapers(lean);
   const ecosystem = buildEcosystemBundle(lean, discoveredPapers);
+  writeBundle('lean_foundation.json', lean);
+  writeBundle('papers_discovered.json', discoveredPapers);
   writeBundle('ecosystem_sync.json', ecosystem);
 
   const hasLegacyArchive =

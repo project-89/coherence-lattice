@@ -610,7 +610,7 @@
   }
 
   // =========================================================================
-  // FIGURE 3: DROP ONE IDEA IN (< 1 ms) VS REDRAW THE WHOLE MAP (SHATTER)
+  // FIGURE 3: DROP ONE IDEA IN VS REDRAW THE WHOLE MAP (SHATTER)
   // =========================================================================
   function initLiveEngine() {
     const eng = DATA.live_engine;
@@ -878,7 +878,7 @@
         if (redrawMode) {
           redrawAnim = 0.0;
           readout.classList.add("broken");
-          readout.innerHTML = `Redrew the whole map (2.6 s vs. 0.17 ms) &middot; <strong>Every dot leaves its ring</strong> &middot; Matches fall <strong>98.2% &rarr; 6.7%</strong>`;
+          readout.innerHTML = `Benchmark replay (2.6 s to redraw vs. 0.171 ms per sentence) &middot; <strong>Every dot leaves its ring</strong> &middot; Matches fall <strong>98.2% &rarr; 6.7%</strong>`;
         } else {
           settleSentenceLive(input.value.trim() || eng.sample_prompts[0].text);
         }
@@ -1408,7 +1408,7 @@
       svg += `</svg>`;
       chartSlot.innerHTML = svg;
       wireTips();
-      capEl.innerHTML = `<strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). Blindfolded, steering levels off near <strong>28%</strong>.`;
+      capEl.innerHTML = `<strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). At 768 dimensions the blindfolded result is <strong>28.3%</strong> and self-swap reaches 57.4%.`;
     }
 
     function renderTokensSVG() {
@@ -1697,7 +1697,7 @@
       }
       chartSlot.innerHTML = svg;
       wireTips();
-      capEl.innerHTML = `<strong>Against self-swap.</strong> On the same 437 swaps, the English map reaches <strong>45.8%</strong>, 80% of splicing in the model’s own hidden state (57.4%). It reads each entity’s Wikipedia article, which can name the answer; blindfolded, it reaches 28.3%. The small curated graph scores 48.6%, and fusing the two reaches <strong>51.6%</strong> (90%). An answer-class oracle scores 60.4%.`;
+      capEl.innerHTML = `<strong>Against self-swap.</strong> On the same 437 swaps, the English map reaches <strong>45.8%</strong>, 80% of splicing in the model’s own hidden state (57.4%). It reads each entity’s Wikipedia article, which can name the answer; blindfolded, it reaches 28.3%. The small curated graph scores 48.6% and an answer-class oracle scores 60.4%. <strong>PRELIMINARY / EXPLORATORY.</strong> Fusing the graph and map reaches 51.6%.`;
     }
 
     function renderCurrent() {

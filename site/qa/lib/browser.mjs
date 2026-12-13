@@ -36,23 +36,7 @@ export function resolveChromePath(explicitPath) {
   );
 }
 
-export async function launchBrowser({ browserPath, timeoutMs = 30000 } = {}) {
-  const executablePath = resolveChromePath(browserPath);
-  const browser = await puppeteer.launch({
-    executablePath,
-    headless: 'new',
-    timeout: timeoutMs,
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-dev-shm-usage',
-      '--disable-gpu',
-      '--force-device-scale-factor=1',
-      '--window-size=1280,800',
-    ],
-  });
-  return { browser, executablePath };
-}
+export { launchWebGLBrowser as launchBrowser };
 
 export async function launchWebGLBrowser({ browserPath, timeoutMs = 30000 } = {}) {
   const executablePath = resolveChromePath(browserPath);

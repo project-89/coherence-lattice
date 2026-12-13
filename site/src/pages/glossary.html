@@ -155,6 +155,7 @@ function render(targetHashKey = '') {
         <details class="math-expander" data-glossary-eq="1" style="margin:6px 0 2px;" ${openDrawer ? 'open' : ''}>
           <summary style="padding:5px 0 5px 22px;font-size:0.78rem;">Formal equation &amp; symbols</summary>
           <div class="math-block" style="margin:6px 0 2px;">
+            <span class="status-pill ${esc(t.status_class)}">${esc(t.status_label)}</span>
             $$${esc(t.formal_tex)}$$
             ${provLine}
           </div>
@@ -186,15 +187,8 @@ function render(targetHashKey = '') {
   // Render inline KaTeX in intuition paragraphs immediately
   listEl.querySelectorAll('.glossary-intuition').forEach((p) => renderMath(p));
 
-  // Hydrate any initially open drawers (hash target, narrow search, or Expand All)
-  listEl.querySelectorAll('details[data-glossary-eq][open]').forEach((d) => hydrateEquationDrawer(d));
-
-  // Lazy-render KaTeX + wireEquation when a user opens any collapsed drawer
-  listEl.querySelectorAll('details[data-glossary-eq]').forEach((d) => {
-    d.addEventListener('toggle', () => {
-      if (d.open) hydrateEquationDrawer(d);
-    });
-  });
+  // Keep the entire index readable and wired, including deep links to closed drawers.
+  listEl.querySelectorAll('details[data-glossary-eq]').forEach(hydrateEquationDrawer);
 
   if (targetHashKey) {
     const targetEl = document.getElementById(targetHashKey) || listEl.querySelector(`[data-key="${CSS.escape(targetHashKey)}"]`);

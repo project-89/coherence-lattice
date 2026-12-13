@@ -9,12 +9,21 @@
 
 ---
 
+## Start with The Platonic Manifold
+
+[Read the paper](site/public/papers/the-platonic-manifold.pdf) · [Explore the 400-sentence essay](https://lattice.project89.org/labs/the-platonic-manifold/) · [Inspect the formal registry](site/src/data/lean_foundation.json)
+
+Can a map built from word counts help steer a frozen language model? The [flagship paper](https://lattice.project89.org/papers/the-platonic-manifold/) reports the measurement alongside controls that weaken the effect. The accompanying [Foundation](foundation/) release lets readers check exactly which mathematical steps have Lean proofs. The paper's 15 modules list 300 theorems and 209 registered nodes. Experimental performance is measured separately.
+
 ## Choose Your Entry Point
 
 | Audience | Repository / Track | Current Verified Scope (exact live counts in `site/src/data/*.json`) | License Layer |
 |---|---|---|---|
-| **Mathematicians, Formal-Methods & Physics Researchers** | **[`foundation/`](foundation/)** (`project-89/Foundation`) | **`3,185` machine-checked Lean 4 theorems** (`0` custom axioms, `0 sorry`, `568` `.lean` files, `56` active Rung-2 physics modules; exact live snapshot in `site/src/data/lean_foundation.json`); **Resonant Organism** (`d264–d463+`, incl. `d402_mute_home_partB` PASS, `d463` `LANGUAGE-3: PASS`, & immutable `0`-credit rejections); **4D/5D Lattice Physics & Emergent Gravity** (`experiments/lattice_physics/`, active `CliffordMotherPrimitive` Modules `73–75` & `EXP-LP-071`–`071E` bypassing 2D BKT, Tier-A `.STL` Zero-Kleinman analog-GR metamaterials, Tier-B DESI/GWOSC/Planck/LiteBIRD audits, Tier-D retirements); **Acoustic Oscillator Synthesis**; **GoC & BCI laws**. | `Apache-2.0` (Lean) · `CC-BY-4.0` (prose) · `AGPL-3.0-only` (code) |
-| **Living Mind Runtime Builders** | **[`living-mind/`](living-mind/)** *(staged local repo, `v0.14.0-dev` + `coherence-llm v0.3.0`)* | Standalone unified pure-physics Living Mind organism spine (`ResonantEpisodeVault`, `C1` Hebbian triggers, Consensus `PoE`, `Strike Depression`, `sepRatio` OOD gate, `FOUNDATION_PROOF_MANIFEST.json`, plus opt-in `K2–K4` continuous-sensory / BCI grounding hooks `sensory_grounding_enabled`, `sensory_specificity_weight`, `sensory_grounding_public_only` defaulting to `False`/`0.0`). | `AGPL-3.0-only` + Commercial Dual License |
+| **Formal methods and physics** | [Foundation](foundation/) | At `b107e4a45` the [registry](site/src/data/lean_foundation.json) contains **3,249 nodes** across 586 files. Lean verifies 3,248 declarations with zero `sorry` and no custom axioms. One legacy Rung-1 definition is marked assumed. Papers [07A](foundation/papers/07a_living_5d_gauge_flavor_slabs/), [07B](foundation/papers/07b_living_4d_simplicial_gravity/), [07C](foundation/papers/07c_living_vacuum_cosmology_axion_leptogenesis/) and [07D](foundation/papers/07d_living_coupling_5d_hmc_anisotropy_unification/) present candidate physics alongside explicit limitations. | Layer 1 |
+| **Living Mind runtime** | `living-mind v0.34.0-dev` | Continuous-time organism with plastic coupling. Wave 34C found no improvement in returning-document perplexity. [Study status](RESEARCH_BOARD.md) | Layer 2 |
+| **Runtime verification** | `coherence-core` | Partially verified shared runtime. The [integration track](RESEARCH_BOARD.md) records the Foundation dependency and CI gate. | Local integration |
+| **Transformer tooling** | `coherence-llm v0.3.0` | Standalone Lohe Anatomy, Fold-KV, MonoidFoldCache and PortableVault toolkit. [Toolkit status](RESEARCH_BOARD.md) | Layer 1 |
+| **Developmental dynamics** | `developmental-organism` | Standalone research repository. DO-12 missed its registered primary endpoint. [Results and controls](RESEARCH_BOARD.md) | Layer 1 |
 | **Representation-Learning Theorists, Spectral Geometers, Chemists & BCI Physicists** | **[`platonic-manifolds/`](platonic-manifolds/)** (`project-89/platonic-manifolds`) | Reusable **`zero_nn v0.17.0`** library (`InfoNCE ≡ Nematic Lohe`, `50K` Coherence Capital & Procrustes gauge transport, pure-physics generative gauge LM `73.81` sealed WT-103 PPL, `EXP-NEXT-12`–`21`), **Papers `00`–`08` + `the_platonic_manifold`**, and the audited **Zero-NN Brain ↔ Language Manifold & 4D Chiral Gauge EEG suite** ([`experiments/zero_nn_eeg_manifold/README.md`](platonic-manifolds/experiments/zero_nn_eeg_manifold/README.md), [`papers/08_zero_nn_neural_language_manifold/`](platonic-manifolds/papers/08_zero_nn_neural_language_manifold/MANUSCRIPT.md): `Pilots A–L2`, `45` JSON receipts, `29` Cold Audits, backed by Lean 4 theorems in `foundation/Foundation/Rung0_Substrate/`). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
 | **LLM Inference, Compression & `FoldCoreArchive` Engineers** | **[`coherence-compression/`](coherence-compression/)** (`v0.2.0`) | Paired Transformer & Video-DiT dynamical anatomy, `M7+M8` 100%-compressed streaming virtual memory, `64K` re-basing, `Gate 18` cross-tokenizer portable memory (`99%`), `knife_edge` falsification report, and **Pure-Physics Protocol 5 `FoldCoreArchive v0.2.2`** (`Exp 33`/`33B` locked 20-seed Dual-Family PASS). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
 | **Neuroscience & Consciousness Researchers** | **[`geometry-of-consciousness/`](geometry-of-consciousness/)** (`v0.6.0+`) | Falsifiable closed/curved/poised/self-modeling framework (`C1–C5`), active perturbational **`protocols-v0.9`**, blind `ds005620` EEG/TMS-EEG, blind `ANPHY-Sleep` double dissociation, blind `PRIOS` direct-cortex ECoG, NHD-REM (`F3-passive-static` fired `0/16` passive survivors), Opus-audited `Pythia-410M` Arm B, and **27 Lean 4 theorems** (`GoCMeasurementInvarianceAndPoiseLaws.lean`). | `CC-BY-4.0` (papers/site/protocols) · `AGPL-3.0-only` (code) |
@@ -29,6 +38,10 @@
 | Document / Directory | Role |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) & [`CLAUDE.md`](CLAUDE.md) | Ecosystem-wide agent handbook (core thesis, geometric canon, 6-tier epistemic standard, dynamic build token contract, submodule sync protocol) and thin harness pointer. |
+| [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) | How the mathematical, physical and organism layers fit together. |
+| [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) | How to register a falsifiable question, preserve evidence and report negative findings. |
+| [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) | Active projects, local-only repositories, owners and open problems. |
+| [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) | Paper metadata, open peer reviews, interactive lessons and lab submissions. |
 | [`PROGRAM_MAP.md`](PROGRAM_MAP.md) | Exact theorem → dynamical law → empirical gate → code lookup table across all ecosystem repositories. |
 | [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md) | Plain-English, non-authoritative capability ladder mapping all 18 `LM-ARCH-V3` Living Mind organs across tracks (formal credit lives in `foundation/generated/program_status.md`). |
 | [`site/`](site/) | Static, zero-CDN Netlify-ready **Coherence Lattice Explorable & Ecosystem Portal** (`netlify.toml`): **5-Act Guided Core Journey** (`/learn/`), **Mission & Values** (`/mission/`), **5 embedded zero-CDN flagship interactive labs** (`/labs/`), live synced **Lean 4 Explorer** (`/lean/explorer.html`), dynamically merged & auto-discovered **`/papers/` archive** (`13` manuscripts), Ecosystem Map (`/ecosystem/`), Demos (`/demos/`), Open Problems (`/contribute/`), and Agent Hub (`/agents/`, `/llms.txt`, `/llms-full.txt`, `/agents.txt`, `/.well-known/agent.json`). |
@@ -45,11 +58,17 @@
 Build, sync, check drift, or preview the static web portal directly from the pinned submodules (deploys on Netlify via [`netlify.toml`](netlify.toml) and CI via [`.github/workflows/site.yml`](.github/workflows/site.yml), both running `npm run sync:auto`):
 
 ```bash
+make install-hooks      # Enable staged path and credential checks in this clone
+make hygiene-test       # Exercise the release checks in isolated repositories
+npm ci --prefix site
+npm ci --prefix site/qa
+make init-all           # Required for a full sync. Snapshot builds can skip this step.
 make site-sync          # Re-ingest live Lean 4 + auto-discovered submodule papers + PROGRAM_MAP + OPEN_PROBLEMS
 make site-build         # Compile static portal + agent feeds into site/dist/ (zero external CDNs)
 make site-test          # Run math, Lean integrity, paper-manifest, interactive-equation & leak tests
 make site-check         # Compare submodule HEADs & gitlink pins against site/src/data/*.json (drift guard)
 make site-all           # site-sync -> site-build -> site-test
+make site-qa            # Check the portal in Chrome with Poppler pdfinfo for PDF links
 make site-dev           # Serve no-cache local preview at http://127.0.0.1:8140/
 ```
 

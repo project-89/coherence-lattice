@@ -8,6 +8,7 @@
  */
 
 import fs from 'node:fs';
+import { TIERS, validatePaper, isHeld, paperCredits, applyPaperMetadata } from './paper_manifest.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +23,7 @@ const PAGES_DIR = path.join(SRC_DIR, 'pages');
 const PARTIALS_DIR = path.join(SRC_DIR, 'partials');
 const PUBLIC_DIR = path.join(EXPLORABLE_ROOT, 'public');
 const DIST_DIR = path.join(EXPLORABLE_ROOT, 'dist');
+const SITE_ORIGIN = (process.env.SITE_URL || process.env.URL || 'https://lattice.project89.org').replace(/\/+$/, '');
 const NODE_MODULES_DIR = path.join(EXPLORABLE_ROOT, 'node_modules');
 const KATEX_DIST_DIR = path.join(NODE_MODULES_DIR, 'katex', 'dist');
 
@@ -122,6 +124,7 @@ function walkFiles(dir, filterFn = () => true) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (ent.name === '.DS_Store' || ent.name === 'Thumbs.db') continue;
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) {
       out.push(...walkFiles(full, filterFn));
@@ -342,15 +345,13 @@ function copyVendoredFonts() {
   return copied;
 }
 
-function copyRootAgentsMd() {
-  const srcAgents = path.join(REPO_ROOT, 'AGENTS.md');
-  if (!fs.existsSync(srcAgents)) {
-    throw new Error(`Missing root AGENTS.md at ${srcAgents}`);
+function copyRootGuides() {
+  for (const guide of ['AGENTS', 'RUNGS_ARCHITECTURE', 'RESEARCH_BOARD', 'RESEARCH_METHODOLOGY', 'PAPER_PUBLISHING_PROTOCOL']) {
+    fs.copyFileSync(path.join(REPO_ROOT, guide + '.md'), path.join(DIST_DIR, guide + '.md'));
   }
-  fs.copyFileSync(srcAgents, path.join(DIST_DIR, 'AGENTS.md'));
 }
 
-function copyLabs() {
+function copyLabs(tokens) {
   const srcLabs = path.join(SRC_DIR, 'labs');
   const dstLabs = path.join(DIST_DIR, 'labs');
   const labRoutes = new Set();
@@ -375,9 +376,12 @@ function copyLabs() {
         }
       }
     }
-    fs.copyFileSync(filePath, outPath);
     if (rel.endsWith('.html')) {
+      const html = applyTokens(fs.readFileSync(filePath, 'utf8'), tokens);
+      fs.writeFileSync(outPath, html.replaceAll('{{SITE_ORIGIN}}', escapeHtml(SITE_ORIGIN)));
       labRoutes.add(`labs/${rel}`);
+    } else {
+      fs.copyFileSync(filePath, outPath);
     }
   }
   return labRoutes;
@@ -863,15 +867,15 @@ function loadBuildTokens(papersCount) {
   if (fs.existsSync(ecoPath)) {
     eco = JSON.parse(fs.readFileSync(ecoPath, 'utf8')) || {};
   }
-  const nodes = Number(leanMeta.node_count ?? 3203);
-  const proven = Number(leanMeta.proven ?? 3202);
+  const nodes = Number(leanMeta.node_count);
+  const proven = Number(leanMeta.proven);
   const assumedDecls = Array.isArray(leanMeta.assumed_decls)
     ? leanMeta.assumed_decls
     : (lean.nodes || []).filter((n) => n.kind === 'assumed').map((n) => n.decl);
   const assumed = Number(leanMeta.assumed ?? assumedDecls.length ?? 0);
   const sorry = Number(leanMeta.sorry ?? 0);
-  const files = Number(leanMeta.file_count ?? 572);
-  const edges = Number(leanMeta.edge_count ?? 1816);
+  const files = Number(leanMeta.file_count);
+  const edges = Number(leanMeta.edge_count);
   const rung2Modules = Number(
     leanMeta.rung2_module_count ??
       (lean.modules || []).filter((m) => /^Foundation\.Rung2_/.test(m.id || '') && (m.node_count ?? 0) > 0).length
@@ -886,6 +890,9 @@ function loadBuildTokens(papersCount) {
       ? '0 custom Lean axioms · 0 declared assumptions · 0 sorry'
       : `0 custom Lean axioms · 0 sorry (${assumed} legacy Rung-1 def tagged assumed; bypassed by active 4D/5D physics)`;
   return {
+    '{{FLAGSHIP_THEOREMS}}': String(eco.flagship.theorems),
+    '{{FLAGSHIP_NODES}}': String(eco.flagship.nodes),
+    '{{LEAN_RUNG2_NODES}}': String(leanMeta.rung2_count),
     '{{LEAN_NODES}}': nodes.toLocaleString('en-US'),
     '{{LEAN_PROVEN}}': proven.toLocaleString('en-US'),
     '{{LEAN_ASSUMED}}': String(assumed),
@@ -898,9 +905,9 @@ function loadBuildTokens(papersCount) {
     '{{LEAN_SHA}}': sha,
     '{{SYNC_DATE}}': eco.synced_at || new Date().toISOString().slice(0, 10),
     '{{PAPERS_COUNT}}': String(papersCount),
-    '{{OPEN_PROBLEMS_COUNT}}': String((eco.open_problems || []).length || 16),
-    '{{REPOS_COUNT}}': String((eco.repos || []).length || 7),
-    '{{PROGRAM_MAP_COUNT}}': String((eco.program_map || []).length || 35),
+    '{{OPEN_PROBLEMS_COUNT}}': String((eco.open_problems || []).length),
+    '{{REPOS_COUNT}}': String((eco.repos || []).length),
+    '{{PROGRAM_MAP_COUNT}}': String((eco.program_map || []).length),
   };
 }
 
@@ -960,187 +967,76 @@ function sanitizeDiscoveredProse(str) {
     .trim();
 }
 
-function synthesizeDiscoveredManifest(d, fallbackIdx) {
-  const opt = d.optional_manifest && typeof d.optional_manifest === 'object' ? d.optional_manifest : {};
-  const rawSlug = opt.slug || d.slug || d.folder_name || `paper-discovered-${fallbackIdx + 1}`;
-  const slug = String(rawSlug)
-    .toLowerCase()
-    .replace(/_/g, '-')
-    .replace(/[^a-z0-9-]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  const rawTitle = String(opt.title || d.title || d.folder_name || slug)
-    .replace(/^Paper\s+\d+\s*[—–:-]\s*/i, '')
-    .trim();
-  const cleanFullTitle = sanitizeDiscoveredProse(rawTitle) || slug;
-  const colonIdx = cleanFullTitle.indexOf(':');
-  const hasCleanColonSplit = cleanFullTitle.length > 64 && colonIdx >= 12 && colonIdx <= 64;
-  const conciseTitle = hasCleanColonSplit
-    ? cleanFullTitle.slice(0, colonIdx).trim()
-    : truncateText(cleanFullTitle, 64);
-  const titleAfterColon = hasCleanColonSplit ? cleanFullTitle.slice(colonIdx + 1).trim() : '';
-  const track = opt.track || themeToPaperTrack(d.theme);
-  const repo = opt.repo || d.repo || 'project-89/coherence-lattice';
-  const subpath = opt.repo_path || d.subpath || '';
-  const ghUrl = opt.github_url || d.github_url || inferPaperGithubUrl({ repo, repo_path: subpath });
-  const rawHook = opt.plain_hook || d.plain_hook || d.abstract || '';
-  const cleanHook =
-    sanitizeDiscoveredProse(rawHook) ||
-    `Auto-synced manuscript from ${repo} exploring ${cleanFullTitle} through inspectable coherence geometry.`;
-  const safeHook = cleanHook.length >= 24 ? cleanHook : `${cleanHook} — auto-synced directly from ${repo}.`;
-  const bibKey = `sharpe2026_${slug.replace(/[^a-z0-9]+/g, '_')}`;
-
-  const defaultConcepts = [
-    {
-      heading: 'What This Manuscript Investigates',
-      body: truncateText(safeHook, 240),
-    },
-    {
-      heading: 'Pure-Geometry & Open-Receipt Method',
-      body: `Synced automatically from ${repo} (${subpath || 'repository root'}). All derivations, figures, and verification receipts are published openly alongside the Coherence Lattice mathematical spine.`,
-    },
-    {
-      heading: 'Inspect & Reproduce Locally',
-      body: d.has_reproducer
-        ? `Includes a runnable reproduce.py script in ${subpath} so independent readers can verify every table and figure directly on CPU.`
-        : `Read the full source manuscript, figures, and supporting notebooks directly in ${repo} on GitHub.`,
-    },
-  ];
-
-  const defaultMetrics = [
-    { label: 'Discovery', value: 'Auto-Synced', note: `Synced live from ${repo}` },
-    { label: 'Track', value: track, note: 'Merged automatically into the unified archive' },
-    {
-      label: 'Reproducibility',
-      value: d.has_reproducer ? 'reproduce.py' : 'Open Source',
-      note: d.has_reproducer ? 'Runnable verification script present in submodule' : 'Source manuscript & receipts on GitHub',
-    },
-  ];
-
-  const defaultCoreEq =
-    '\\htmlClass{eq-symbol eq-c}{\\htmlData{symbol=C}{C}} = \\htmlClass{eq-symbol eq-iphi}{\\htmlData{symbol=Iphi}{I_{\\varphi}}} \\cdot \\htmlClass{eq-symbol eq-rho}{\\htmlData{symbol=rho}{\\rho}}';
-
+function synthesizeDiscoveredManifest(d, index) {
+  const { slug, repo, subpath, github_url: url, revision } = d;
+  const title = sanitizeDiscoveredProse(d.title);
+  const hook = sanitizeDiscoveredProse(d.plain_hook || d.abstract);
+  const tiers = d.evidence_tiers?.length ? d.evidence_tiers : ['PRELIMINARY / EXPLORATORY'];
+  const physics = d.repo_id === 'foundation';
+  const number = d.folder_name.match(/^(\d+[a-z]?)_/i)?.[1]?.toUpperCase();
+  const scope = physics
+    ? 'Candidate framework. Lean verifies specific mathematical statements under their premises. The proposed physical interpretation remains exploratory.'
+    : 'Use the manuscript and its controls to judge the scope of each finding.';
   return {
-    slug,
-    order: opt.order ?? (typeof d.order === 'number' ? d.order : 8.5 + fallbackIdx * 0.1),
-    number: opt.number || 'Auto-Synced',
-    version: opt.version || 'Submodule Sync',
-    title: conciseTitle,
-    subtitle:
-      opt.subtitle ||
-      truncateText(titleAfterColon || (cleanFullTitle.length > conciseTitle.length ? cleanFullTitle : safeHook), 180),
-    track,
-    status_label: opt.status_label || 'Auto-Synced Manuscript',
-    status_class: opt.status_class || 'preliminary',
-    badge: opt.badge || 'Auto-Synced Manuscript',
-    auto_discovered: true,
-    visual_kind: opt.visual_kind || d.theme || 'manifold',
-    date: opt.date || d.date || '',
-    repo,
-    repo_path: subpath,
-    github_url: ghUrl,
-    pdf_url: opt.pdf_url || d.pdf_rel || '',
-    plain_hook: truncateText(safeHook, 260),
-    visual_caption:
-      opt.visual_caption ||
-      `Coupled phase geometry on the unit sphere — auto-synced manuscript (${subpath || repo}).`,
-    plain_concepts: Array.isArray(opt.plain_concepts) && opt.plain_concepts.length === 3 ? opt.plain_concepts : defaultConcepts,
-    tldr: opt.tldr || truncateText(safeHook, 280),
-    core_equation_id: opt.core_equation_id || `eq-paper-${slug}`,
-    core_equation_badge: opt.core_equation_badge || 'Universal Coherence Capital',
-    core_equation_badge_class: opt.core_equation_badge_class || 'proven',
-    core_equation_tex: opt.core_equation_tex || defaultCoreEq,
-    metrics: Array.isArray(opt.metrics) && opt.metrics.length ? opt.metrics : defaultMetrics,
-    key_findings:
-      Array.isArray(opt.key_findings) && opt.key_findings.length
-        ? opt.key_findings
-        : [
-            `Auto-discovered from submodule path ${subpath || repo} during site data ingestion.`,
-            d.has_reproducer
-              ? `Includes runnable verification script at ${subpath}/reproduce.py.`
-              : `Full manuscript source available at ${ghUrl}.`,
-          ],
-    lean_decls: Array.isArray(opt.lean_decls) ? opt.lean_decls : [],
-    reproduce_cmd:
-      opt.reproduce_cmd ||
-      (d.has_reproducer
-        ? `python3 ${subpath.replace(/\/+$/, '')}/reproduce.py`
-        : `# View full manuscript and source receipts at:\n# ${ghUrl}`),
-    bibtex:
-      opt.bibtex ||
-      `@misc{${bibKey},\n  title={${cleanFullTitle}},\n  author={Sharpe, Michael and Coherence Lattice Contributors},\n  year={2026},\n  howpublished={\\url{${ghUrl}}}\n}`,
+    slug, repo, repo_path: subpath, github_url: url, revision,
+    order: 8.5 + index * 0.1, number: number ? `Paper ${number}` : 'Manuscript',
+    version: revision.slice(0, 9),
+    title: title.split(': ')[0], subtitle: title.split(': ').slice(1).join(': ') || hook,
+    track: themeToPaperTrack(d.theme),
+    status_label: tiers.join(' · '), status_class: TIERS.get(tiers.at(-1)), evidence_tiers: tiers,
+    auto_discovered: true, visual_kind: d.theme, plain_hook: hook,
+    pdf_url: d.pdf_rel ? `https://github.com/${repo}/blob/${revision}/${d.pdf_rel}` : '',
+    visual_caption: 'Illustration of coupled phases. See the manuscript for measured results.',
+    plain_concepts: [
+      { heading: 'Research question', body: hook },
+      { heading: 'Scope of the evidence', body: scope },
+      { heading: 'Inspect the source', body: `${repo} · ${subpath} · ${revision.slice(0, 9)}` },
+    ],
+    tldr: hook, key_findings: [scope], lean_decls: [],
+    reproduce_cmd: d.has_reproducer ? `python3 ${subpath}/reproduce.py` : `# See manuscript methods at ${url}`,
+    bibtex: `@misc{${slug},\n  title={${title}},\n  author={Sharpe, Michael},\n  year={2026},\n  url={${url}}\n}`,
   };
 }
 
 function loadPaperManifests() {
-  const curated = [];
-  if (fs.existsSync(PAPERS_CONTENT_DIR)) {
-    const files = fs
-      .readdirSync(PAPERS_CONTENT_DIR)
-      .filter((f) => f.endsWith('.json'))
-      .sort();
-    for (const f of files) {
-      curated.push(JSON.parse(fs.readFileSync(path.join(PAPERS_CONTENT_DIR, f), 'utf8')));
+  const curated = fs.readdirSync(PAPERS_CONTENT_DIR).filter(f => f.endsWith('.json')).sort()
+    .map(f => JSON.parse(fs.readFileSync(path.join(PAPERS_CONTENT_DIR, f), 'utf8')));
+  const readData = file => JSON.parse(fs.readFileSync(path.join(SRC_DIR, 'data', file), 'utf8'));
+  const { papers } = readData('papers_discovered.json');
+  const proven = new Set(readData('lean_foundation.json').nodes.filter(n => n.kind === 'proven').map(n => n.decl));
+  const seen = new Set();
+  const result = [...curated];
+  for (const d of papers) {
+    const key = normalizePaperKey(d.slug);
+    if (!key || seen.has(key) || isHeld(d.slug) || isHeld(d.folder_name) ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug) || !/^[a-f0-9]{40}$/.test(d.revision)) {
+      throw new Error(`Invalid, duplicate or held manuscript ${d.slug}`);
+    }
+    seen.add(key);
+    const source = normalizePaperSubpath(`https://github.com/${d.repo}/${d.subpath}`);
+    const p = curated.find(c => normalizePaperSubpath(inferPaperGithubUrl(c)) === source);
+    if (!p && curated.some(c => normalizePaperKey(c.slug) === key)) throw new Error(`Conflicting source for ${d.slug}`);
+    const page = p || synthesizeDiscoveredManifest(d, result.length - curated.length);
+    if (!p) result.push(page);
+    page.revision = d.revision;
+    page.github_url = d.github_url;
+    if (d.optional_manifest != null) {
+      const m = validatePaper(d.optional_manifest, { repo: d.repo, subpath: d.subpath, proven });
+      if (m.slug !== d.slug || m.slug !== page.slug) throw new Error(`Conflicting slug for ${d.subpath}`);
+      applyPaperMetadata(page, m, d.revision);
     }
   }
-
-  const seenSlugs = new Set();
-  const seenNormKeys = new Set();
-  const seenSubpaths = new Set();
-  for (const p of curated) {
-    if (p.slug) {
-      seenSlugs.add(String(p.slug).toLowerCase());
-      seenNormKeys.add(normalizePaperKey(p.slug));
+  const slugs = new Set();
+  for (const p of result) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) || slugs.has(p.slug) || isHeld(p.slug) || isHeld(path.basename(p.repo_path || '')) ||
+        /draft|unverified/i.test([p.status, p.status_label, p.version].join(' '))) {
+      throw new Error(`Duplicate or unapproved paper ${p.slug}`);
     }
-    if (p.repo_path) {
-      seenSubpaths.add(normalizePaperSubpath(p.repo_path));
-      const base = path.posix.basename(String(p.repo_path).replace(/\/+$/, ''));
-      if (base) seenNormKeys.add(normalizePaperKey(base));
-    }
-    const ghNorm = normalizePaperSubpath(inferPaperGithubUrl(p));
-    if (ghNorm) seenSubpaths.add(ghNorm);
+    slugs.add(p.slug);
   }
-
-  const discoveredPath = path.join(SRC_DIR, 'data', 'papers_discovered.json');
-  const autoDiscovered = [];
-  if (fs.existsSync(discoveredPath)) {
-    try {
-      const rawDisc = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
-      const list = Array.isArray(rawDisc) ? rawDisc : rawDisc.papers || [];
-      let synthIdx = 0;
-      for (const d of list) {
-        const dSlug = String(d.slug || '').toLowerCase();
-        const dKey = normalizePaperKey(d.slug || d.folder_name || '');
-        const dFolderKey = normalizePaperKey(d.folder_name || '');
-        const dSub = normalizePaperSubpath(d.subpath || d.repo_path || '');
-        const dGh = normalizePaperSubpath(d.github_url || '');
-        const isDuplicate =
-          (dSlug && seenSlugs.has(dSlug)) ||
-          (dKey && seenNormKeys.has(dKey)) ||
-          (dFolderKey && seenNormKeys.has(dFolderKey)) ||
-          (dSub && seenSubpaths.has(dSub)) ||
-          (dGh && seenSubpaths.has(dGh));
-        if (isDuplicate) continue;
-        const synthesized = synthesizeDiscoveredManifest(d, synthIdx++);
-        if (seenSlugs.has(synthesized.slug)) continue;
-        seenSlugs.add(synthesized.slug);
-        if (dKey) seenNormKeys.add(dKey);
-        if (dSub) seenSubpaths.add(dSub);
-        autoDiscovered.push(synthesized);
-      }
-    } catch (err) {
-      console.warn(`  [warn] Could not parse src/data/papers_discovered.json: ${err.message}`);
-    }
-  }
-
-  return [...curated, ...autoDiscovered].sort((a, b) => {
-    const ord = (a.order ?? 999) - (b.order ?? 999);
-    if (ord !== 0) return ord;
-    if (a.slug === 'the-platonic-manifold') return -1;
-    if (b.slug === 'the-platonic-manifold') return 1;
-    return String(a.slug || '').localeCompare(String(b.slug || ''));
-  });
+  return result.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.slug.localeCompare(b.slug));
 }
+
 
 function inferPaperGithubUrl(p) {
   if (p.github_url) return p.github_url;
@@ -1186,7 +1082,7 @@ function paperDotClass(statusClass) {
 }
 
 function paperQuietStatusLabel(p) {
-  if (p.auto_discovered) return p.badge || 'Auto-Synced Manuscript';
+  if (p.evidence_tiers?.length || p.auto_discovered) return p.status_label;
   const sc = String(p.status_class || '').toLowerCase();
   if (sc === 'proven') return 'Lean 4 Verified';
   if (sc === 'identity') return 'Exact Identity';
@@ -1276,7 +1172,8 @@ function buildPaperPages(papers, canonicalLeanExplorerPath) {
 <details class="receipt-drawer">
   <summary>How New Manuscripts Join This Archive</summary>
   <p class="no-indent" style="margin-bottom:0;">
-    Each manuscript lives in its canonical repository (<code>platonic-manifolds/papers/*</code>, <code>coherence-compression/papers/*</code>, or <code>geometry-of-consciousness/</code>) and registers one manifest JSON under <code>site/content/papers/</code>. Running <code>make site-build</code> automatically generates its permanent URL, wires its live geometric figure and interactive color-coded equation, verifies every Lean 4 theorem link, and publishes it to this gallery.
+    Submit a manuscript and <code>paper.json</code> to the owning repository. Papers live under <code>papers/</code> in Foundation, platonic-manifolds and coherence-compression. Geometry of Consciousness maintains its paper at the repository root.
+    The <a href="{{ROOT}}/PAPER_PUBLISHING_PROTOCOL.md">publishing protocol</a> explains how to submit a signed-off preprint, peer review or replication with receipt hashes. A separate portal PR can add a curated visual, lesson or interactive lab.
   </p>
 </details>
 
@@ -1438,7 +1335,8 @@ ${conceptsHtml}
     : ''
 }
 
-<section aria-labelledby="paper-eq-heading">
+${paperCredits(p, escapeHtml)}
+${p.core_equation_tex ? `<section aria-labelledby="paper-eq-heading">
   <h2 id="paper-eq-heading">Interactive Core Equation</h2>
   <div class="math-block" id="${escapeHtml(p.core_equation_id)}">
     <div class="eq-status-row">
@@ -1451,14 +1349,14 @@ ${conceptsHtml}
       ${leanLinksHtml}
     </div>
   </div>
-</section>
+</section>` : (p.lean_decls?.length ? `<p>${leanLinksHtml}</p>` : '')}
 
-<section aria-labelledby="paper-metrics-heading">
+${metricsHtml ? `<section aria-labelledby="paper-metrics-heading">
   <h2 id="paper-metrics-heading">Key Verified Numbers</h2>
   <div class="ledger">
 ${metricsHtml}
   </div>
-</section>
+</section>` : ''}
 
 <section class="paper-technical-stack" aria-label="Technical receipts, local reproduction, and citation">
   <details class="receipt-drawer">
@@ -1477,7 +1375,7 @@ ${findingsHtml}
   <details class="receipt-drawer">
     <summary>Reproduce Locally &amp; Audit With an Agent (<code>${escapeHtml(p.repo_path)}</code>)</summary>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-      <strong>1-Command Local Reproducer</strong>
+      <strong>${p.reproduce_cmd.startsWith('#') ? 'Source and methods' : 'Local reproduction'}</strong>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="copy-code-btn" data-copy-target="repro-code">Copy Command</button>
         <button type="button" class="btn" id="copy-paper-agent-btn">Copy Agent Audit Prompt</button>
@@ -1575,6 +1473,7 @@ document.getElementById('copy-paper-agent-btn')?.addEventListener('click', async
       relPath: `papers/${p.slug}/index.html`,
       meta: {
         title: `${p.number}: ${p.title}`,
+        author: p.authors?.map(a => a.name).join(', '),
         track: 'papers',
         trackLabel: 'Papers Hub',
         subtitle: p.subtitle,
@@ -1846,7 +1745,7 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
   const pagesIdx = [];
   for (const page of parsedPages) {
     const { relPath, meta, body } = page;
-    if (aliasRoutes.has(relPath)) continue; // Avoid duplicate hits for legacy Lean aliases
+    if (aliasRoutes.has(relPath) || relPath === '404.html' || meta.robots === 'noindex') continue; // Avoid duplicate hits & 404
     const url = relPath === 'index.html' ? '/' : '/' + relPath.replace(/\/index\.html$/, '/');
     // Strip <script> and <style> before extracting <h2> headings so template literals are never indexed
     const cleanBody = applyTokens(
@@ -2007,7 +1906,7 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
       program_map_count: programMapIdx.length,
       lean_keystones_count: leanKeystonesIdx.length,
       lean_modules_count: leanModulesIdx.length,
-      lean_total: Number(lean.meta?.node_count || 3203),
+      lean_total: Number(lean.meta?.node_count),
     },
     pages: pagesIdx,
     papers: papersIdx,
@@ -2098,12 +1997,12 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `- Every claim across all ${repoCount} repositories uses one shared 6-tier evidence scale:`,
     '  `PROVEN (Lean 4)` | `ALGEBRAIC IDENTITY` | `MEASURED (Audited)` | `PRELIMINARY / EXPLORATORY` | `HYPOTHESIS` | `FALSIFIED / RETIRED`.',
     `- **Hard Boundary:** Lean 4 checks deductive necessity from 3 standard axioms (\`propext\`, \`Classical.choice\`, \`Quot.sound\`) — ${assumedDisclosure}. Never claim empirical benchmarks, Candidate Framework lattice physics, or consciousness hypotheses (\`C1-C5\`) as Lean-proven theorems.`,
-    '- **Tier-D Retirements & Active Lattice Physics:** Legacy April 2026 scalar-BKT `alpha = 1/137.036` (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid periodic 4D crystal gravity (`A_4/B_4/F_4`), Nov 2025 `CGAT`, and 35 total Tier-D pathways are formally **RETIRED** (archived at `/physics/alpha/` & `/physics/falsification/`). Active Living-Lattice 4D/5D Physics (28-pp. standalone Paper 07A + 175-pp. Paper 07 R10-R2 Archive, Tiers A–C: `CliffordMotherPrimitive`, `CliffordCLR`, Modules 72–80, `EXP-LP-020`–`076`, Modular Two-Stage Benchmark, Zero-SUSY Maass `SU(5) x S_4`, 3D-printable `.STL` Zero-Kleinman lenses, JUNO/DESI/LIGO/ACT audits) lives at `/physics/`.',
+    '- **Tier-D Retirements & Active Lattice Physics:** Legacy April 2026 scalar-BKT `alpha = 1/137.036` (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid periodic 4D crystal gravity (`A_4/B_4/F_4`), Nov 2025 `CGAT`, and 35 total Tier-D pathways are formally **RETIRED** (archived at `/physics/alpha/` & `/physics/falsification/`). Active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, Tiers A–C: `CliffordMotherPrimitive`, `CliffordCLR`, Modules 72–80, `EXP-LP-020`–`076`, Modular Two-Stage Benchmark, Zero-SUSY Maass `SU(5) x S_4`, 3D-printable `.STL` Zero-Kleinman lenses, JUNO/DESI/LIGO/ACT audits) lives at `/physics/`.',
     '- **Equal-Footing Negatives:** Falsifications, powered nulls, and holds (`d411`, `H7`, `E7b`, `knife-edge`, `GPT-2 C1/C4`, `GoC F3-passive-static` `0/16` survivors on blind human EEG/ECoG, `lohecore` Gate 19F/20B/23A hold, `d429` refutations, and Tier-D retirements) are first-class scientific results and must be reported accurately alongside verified wins.',
     '',
     `## Live Verification Snapshot (Synced ${syncDate})`,
-    `- **Lean 4 Formal Core:** \`project-89/Foundation\` (\`main @ ${leanSha}\`) — **${leanProven} machine-checked Lean 4 theorems** (${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules, 27 GoC theorems, 51 BCI theorems).`,
-    `- **Ecosystem Repositories:** ${repoCount} tracked repositories (including \`living-mind v0.5.7-dev\` Rust/Python organism spine, \`zero_nn v0.16.0\`, \`FoldCoreArchive v0.2.2\`, \`GoC v0.6.0+\`), ${programMapCount} Program Map entries.`,
+    `- **Lean 4 Formal Core:** \`project-89/Foundation\` (\`main @ ${leanSha}\`) — **${leanProven} machine-checked Lean 4 declarations** (${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules, 27 GoC theorems, 51 BCI theorems).`,
+    `- **Ecosystem Repositories:** ${repoCount} tracked repositories (including \`living-mind v0.34.0-dev\` organism, coherence-core, coherence-llm v0.3.0, developmental-organism, \`zero_nn v0.17.0\`, \`FoldCoreArchive v0.2.2\`, \`GoC protocols-v0.9\`), ${programMapCount} Program Map entries.`,
     `- **Site Portal:** ${routesManifest.length} static routes (offline-ready, self-hosted typography, zero external CDNs), every display equation color-coded and interactive.`,
     `- **Papers Archive:** ${papers.length} dedicated shareable paper pages with GitHub links, reproducers, and BibTeX.`,
     `- **Open Frontiers:** ${openProblemsCount} concrete falsifiable problems synced from \`foundation/OPEN_PROBLEMS.md\`.`,
@@ -2133,9 +2032,9 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `- \`${leanExplorerUrl}\` — Interactive \`${leanNodes}\`-Node Lean 4 Constellation, Keystone Spine & Searchable Registry`,
     '- `/curriculum/` — Advanced Math & Physics Class (13 Deep Modules)',
     '- `/foundations/` — Track 1: The Core Law (Oscillators, Coherence Capital, CLR, Coherence Theorem, Memory Basins)',
-    '- `/manifold/` — Track 2: Zero-NN Analytical Manifold (`zero_nn v0.16.0`, Platonic Rotation, Nematic Lohe, `R3D`)',
+    '- `/manifold/` — Track 2: Zero-NN Analytical Manifold (`zero_nn v0.17.0`, Platonic Rotation, Nematic Lohe, `R3D`)',
     '- `/lohecore/` — Track 3: Transformer Anatomy, Fold-KV `M7+M8`, `FoldCoreArchive v0.2.2`, Gate 18 & `LoheCore` (On Hold)',
-    '- `/mind/` — Track 4: Living Mind (`living-mind v0.5.7-dev`, `dK/dt != 0`), Holonomy & Geometry of Consciousness (`GoC v0.6.0+`)',
+    '- `/mind/` — Track 4: Living Mind (`living-mind v0.34.0-dev`, `dK/dt != 0`), Holonomy & Geometry of Consciousness (`GoC protocols-v0.9`)',
     `- \`/physics/\` — Track 5: 5-Page Physics & Cosmology Track (28-pp. standalone Paper 07A \`/papers/living-5d-gauge-flavor-slabs/\` + 175-pp. Paper 07 R10-R2 Archive, 37 figs, 224 refs, ${leanRung2Modules} Rung-2 Lean modules, 24 \`eft_interface_bridged\` [14 active], 34 internal audit PASS, \`CliffordMotherPrimitive\` & \`CliffordCLR\` Mods 72–80, \`EXP-LP-020\`–\`076\`, 4D Gravity \`/physics/gravity/\`, Standard Model \`/physics/standard-model/\`, Cosmology \`/physics/cosmology/\`, Falsification & 35 Tier-D Ledger \`/physics/falsification/\`)`,
     '- `/physics/alpha/` — Historical Archive (Tier D · Retired April 2026 scalar-BKT `alpha = 1/137` monograph)',
     '- `/glossary.html` — Unified Interactive Mathematical Glossary & Prerequisite Map',
@@ -2147,7 +2046,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '',
     `## Repositories (${repoCount} in \`project-89/coherence-lattice\`)`,
     ...repos.map(
-      (r) => `- \`${r.name}\` [${r.status}${r.sha ? ' @ ' + r.sha : ''}] (${r.make_target}): ${sanitizeEpistemicFeedLine(r.summary)}`
+      (r) => `- \`${r.name}\` [${r.status}${r.sha ? ' @ ' + r.sha : ''}] (${r.make_target || 'standalone'}): ${sanitizeEpistemicFeedLine(r.summary)}`
     ),
     '',
     '## Papers (`/papers/<slug>/`)',
@@ -2202,7 +2101,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '',
     '## 3. Foundation Lean 4 Formal Bedrock',
     `- Repository: \`project-89/Foundation\` (\`main @ ${leanSha}\`)`,
-    `- Machine-Checked Lean 4 Theorems: **${leanProven}** (${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules).`,
+    `- Machine-Checked Lean 4 Declarations: **${leanProven}** (${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules).`,
     '- Axiom Allowlist: `[propext, Classical.choice, Quot.sound]` (0 custom Lean axioms).',
     '- Highest-Density Verified Modules:',
     ...(eco.lean_summary?.top_modules || []).slice(0, 12).map(
@@ -2217,7 +2116,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '',
     ...repos.map(
       (r) =>
-        `### ${r.name} [${r.status}${r.sha ? ' @ ' + r.sha : ''}]\n- **GitHub:** ${r.github || 'https://github.com/' + r.name} | **Checkout:** \`${r.make_target}\` | **License:** ${r.license_layer} | **Portal:** \`${r.portal_href}\`\n- **Summary:** ${sanitizeEpistemicFeedLine(r.summary)}\n`
+        `### ${r.name} [${r.status}${r.sha ? ' @ ' + r.sha : ''}]\n- **GitHub:** ${r.github || 'local only'} | **Checkout:** \`${r.make_target || 'standalone'}\` | **License:** ${r.license_layer} | **Portal:** \`${r.portal_href}\`\n- **Summary:** ${sanitizeEpistemicFeedLine(r.summary)}\n`
     ),
     `## 5. Program Map (${programMapCount} Entries — Concise Summaries; Full Receipts in \`/data/ecosystem_sync.json\`)`,
     ...programMap.map((row, idx) => {
@@ -2237,22 +2136,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     }),
     '',
     `## 6. Published & Staged Papers Archive (${papers.length} Manuscripts)`,
-    ...papers.map((p) => {
-      const verTag = p.version && !String(p.number || '').includes(String(p.version)) ? ` (${p.version})` : '';
-      const mets = (p.metrics || []).slice(0, 2).map((m) => `${m.label}: ${m.value}`).join(' | ');
-      const leans = (p.lean_decls || []).length
-        ? p.lean_decls.slice(0, 2).join(', ') + (p.lean_decls.length > 2 ? ` (+${p.lean_decls.length - 2} more)` : '')
-        : 'None (empirical / operational scope)';
-      return [
-        `### ${p.number}${verTag}: ${p.title}`,
-        `- **URL:** \`/papers/${p.slug}/\` | **GitHub:** ${inferPaperGithubUrl(p)}`,
-        `- **Status:** ${p.status_label} | **Repo:** \`${p.repo}\` (\`${p.repo_path}\`)`,
-        `- **TL;DR:** ${sanitizeEpistemicFeedLine(truncateText(p.tldr || '', 120))}`,
-        `- **Key Metrics:** ${mets}`,
-        `- **Lean 4 Declarations:** ${leans}`,
-        '',
-      ].join('\n');
-    }),
+    'See `/data/papers_catalog.json` for versioned sources, receipt links, metrics and declaration IDs.',
+    ...papers.map(p => [
+      `### ${p.number} · ${p.title}`,
+      `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.revision?.slice(0, 9) || p.version}`,
+      `- ${sanitizeEpistemicFeedLine(truncateText(p.tldr || '', 120))}`,
+      '',
+    ].join('\n')),
     `## 7. Open Problems & Collaborator Frontiers (${openProblemsCount} Items — \`foundation/OPEN_PROBLEMS.md\`)`,
     ...openProblems.map(
       (op, idx) =>
@@ -2266,7 +2156,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
     'cd coherence-lattice',
     'make init-platonic      # platonic-manifolds + foundation',
-    'make init-compression   # coherence-compression + llama.cpp-fold',
+    'make init-compression   # coherence-compression',
     'make init-theory        # foundation + geometry-of-consciousness',
     'make site-all           # sync submodules -> build static portal -> run verification tests',
     '```',
@@ -2276,7 +2166,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   // 3. /agents.txt (Plain-text agent discovery & contract)
   const agentsTxt = [
     '# agents.txt — Coherence Lattice Ecosystem (project-89/coherence-lattice)',
-    `# Auto-generated: ${syncDate} | Foundation Lean 4: main @ ${leanSha} (${leanProven} theorems, ${leanAssumptionShort}, ${leanNodes} nodes, ${leanSorry} sorry) | ${repoCount} repos | ${papers.length} papers | ${programMapCount} Program Map entries`,
+    `# Auto-generated: ${syncDate} | Foundation Lean 4: main @ ${leanSha} (${leanProven} proven declarations, ${leanAssumptionShort}, ${leanNodes} nodes, ${leanSorry} sorry) | ${repoCount} repos | ${papers.length} papers | ${programMapCount} Program Map entries`,
     '',
     'Project: Coherence Lattice',
     'Organization: Project 89 / Green Loom Association',
@@ -2310,7 +2200,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Rule-1: Preserve the 6-tier evidence grading scale (PROVEN (Lean 4) | ALGEBRAIC IDENTITY | MEASURED | PRELIMINARY | HYPOTHESIS | FALSIFIED / RETIRED).',
     'Rule-2: Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], rigid 4D crystals, and Nov 2025 CGAT are Tier-D RETIRED (archived at /physics/alpha/); active Lattice Physics (Tiers A-C) lives at /physics/. Never represent Candidate Framework gravity or C1-C5 consciousness hypotheses as Lean-proven theorems.',
     'Rule-3: Report Lean 4 provenance accurately: ' + leanProven + ' machine-checked theorems with ' + assumedDisclosure + '.',
-    'Rule-4: Report explicit negatives, nulls, and holds (Tier-D retirements, GoC F3-passive-static 0/16 blind human EEG/ECoG survivors, lohecore Gate 19F/20B/23A hold, d411, H7, E7b, knife-edge, GPT-2 null) with equal fidelity alongside verified wins such as living-mind v0.5.7-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.16.0, and FoldCoreArchive v0.2.2.',
+    'Rule-4: Report explicit negatives, nulls, and holds (Tier-D retirements, GoC F3-passive-static 0/16 blind human EEG/ECoG survivors, lohecore Gate 19F/20B/23A hold, d411, H7, E7b, knife-edge, GPT-2 null) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
     'Rule-5: Verify numerical claims against /data/*.json receipts or local reproduce.py scripts before quoting.',
     'License-Layer-1: Apache-2.0 (Lean proofs & open science code), CC-BY-4.0 (papers, docs, audits), MIT (llama.cpp-fold)',
     'License-Layer-2: AGPL-3.0-only + Commercial Dual License (living-mind, GoC executable suite, LoheCore)',
@@ -2345,13 +2235,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     verification_snapshot: {
       foundation_branch: leanMeta.branch || 'main',
       foundation_sha: leanSha,
-      lean_nodes: Number(leanMeta.node_count ?? 3203),
-      lean_proven: Number(leanMeta.proven ?? 3202),
+      lean_nodes: Number(leanMeta.node_count),
+      lean_proven: Number(leanMeta.proven),
       lean_assumed: assumedCount,
       lean_assumed_decls: assumedDecls,
       lean_sorry: Number(leanMeta.sorry ?? 0),
-      lean_files: Number(leanMeta.file_count ?? 572),
-      lean_edges: Number(leanMeta.edge_count ?? 1816),
+      lean_files: Number(leanMeta.file_count),
+      lean_edges: Number(leanMeta.edge_count),
       lean_rung2_modules: Number(leanRung2Modules),
       lean_assumption_short: leanAssumptionShort,
       axiom_allowlist: ['propext', 'Classical.choice', 'Quot.sound'],
@@ -2389,7 +2279,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     repositories: repos.map((r) => ({
       id: r.id,
       name: r.name,
-      github: r.github || `https://github.com/${r.name}`,
+      github: r.github || null,
       submodule_path: r.submodule_path,
       status: r.status,
       sha: r.sha,
@@ -2399,8 +2289,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     agent_rules: [
       'Prefer /AGENTS.md, /llms.txt, /llms-full.txt, and /data/*.json over scraping HTML.',
       'Strictly distinguish Lean-4-proven theorems from algebraic identities, audited measurements, exploratory hypotheses, and falsified or retired paths.',
-      'Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], Nov 2025 CGAT, and 35 total Tier-D pathways are formally RETIRED (archived at /physics/alpha/ & /physics/falsification/); active Living-Lattice 4D/5D Physics (28-pp. standalone Paper 07A + 175-pp. Paper 07 R10-R2 Archive, CliffordMotherPrimitive, CliffordCLR, Modules 72-80, Tiers A-C) lives at /physics/.',
-      `Lean 4 core has ${assumedDisclosure}; report negative results and holds (d411, H7, E7b, knife-edge, GPT-2 null, GoC F3-passive-static 0/16, lohecore Gate 19F/20B/23A hold) transparently alongside verified milestones (living-mind v0.5.7-dev, zero_nn, FoldCoreArchive v0.2.2).`,
+      'Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], Nov 2025 CGAT, and 35 total Tier-D pathways are formally RETIRED (archived at /physics/alpha/ & /physics/falsification/); active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, CliffordMotherPrimitive, CliffordCLR, Modules 72-80, Tiers A-C) lives at /physics/.',
+      `Lean 4 core has ${assumedDisclosure}; report negative results and holds (d411, H7, E7b, knife-edge, GPT-2 null, GoC F3-passive-static 0/16, lohecore Gate 19F/20B/23A hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2).`,
       'Frame analyses strictly in terms of physics, mathematics, and natural geometry.',
     ],
   };
@@ -2436,18 +2326,24 @@ function build() {
 
   const katexFontCount = copyVendoredKatex();
   const uiFontCount = copyVendoredFonts();
-  copyRootAgentsMd();
+  copyRootGuides();
 
   copyDir(path.join(SRC_DIR, 'styles'), path.join(DIST_DIR, 'styles'));
   copyDir(path.join(SRC_DIR, 'js'), path.join(DIST_DIR, 'js'), (_f, name) => !name.endsWith('.test.mjs'));
   copyDir(path.join(SRC_DIR, 'data'), path.join(DIST_DIR, 'data'));
   copyDir(PUBLIC_DIR, DIST_DIR);
-  const labRouteSet = copyLabs();
 
   const navTree = loadNavTree();
   const rawPapers = loadPaperManifests();
   const buildTokens = loadBuildTokens(rawPapers.length);
+  const labRouteSet = copyLabs(buildTokens);
   const papers = applyTokensDeep(rawPapers, buildTokens);
+  for (const p of papers) {
+    const href = p.interactive_exhibit?.href;
+    if (href?.startsWith('/labs/') && !labRouteSet.has(href.slice(1).replace(/\/$/, '/index.html'))) {
+      throw new Error(`Unknown lab for ${p.slug}: ${href}`);
+    }
+  }
   if (papers.length) {
     ensureDir(path.join(DIST_DIR, 'data'));
     fs.writeFileSync(
@@ -2510,12 +2406,21 @@ function build() {
     }
 
     const shellClass = meta.noSidebar ? ' no-sidebar' : '';
+    const canonicalPath = relPath === 'index.html' ? '/' : '/' + relPath.replace(/\/index\.html$/, '/');
+    const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+    const ogType = relPath === 'index.html' || relPath.endsWith('/index.html') && !relPath.startsWith('papers/') ? 'website' : 'article';
+    const robotsMeta = meta.robots ? `\n<meta name="robots" content="${escapeHtml(meta.robots)}">` : '';
     const headHtml = applyTokens(
       headTpl
         .replaceAll('{{SHELL_CLASS}}', shellClass)
         .replaceAll('{{PAGE_TITLE}}', escapeHtml(pageTitle))
+        .replaceAll('{{PAGE_AUTHOR}}', escapeHtml(meta.author || 'Michael Sharpe'))
         .replaceAll('{{TITLE}}', escapeHtml(stripBrandSuffix(meta.title)))
-        .replaceAll('{{DESCRIPTION}}', escapeHtml(meta.description || meta.subtitle || stripBrandSuffix(meta.title))),
+        .replaceAll('{{DESCRIPTION}}', escapeHtml(meta.description || meta.subtitle || stripBrandSuffix(meta.title)))
+        .replaceAll('{{CANONICAL_URL}}', escapeHtml(canonicalUrl))
+        .replaceAll('{{OG_TYPE}}', ogType)
+        .replaceAll('{{OG_IMAGE_URL}}', escapeHtml(`${SITE_ORIGIN}/og-card.png`))
+        .replaceAll('{{ROBOTS_META}}', robotsMeta),
       buildTokens
     );
 
@@ -2599,13 +2504,15 @@ function build() {
     const outPath = path.join(DIST_DIR, relPath);
     ensureDir(path.dirname(outPath));
     fs.writeFileSync(outPath, fullHtml, 'utf8');
-    routesManifest.push({
-      route: '/' + (relPath === 'index.html' ? '' : relPath),
-      title: stripBrandSuffix(meta.title),
-      track: meta.track,
-      pillar: pillarId,
-      layerTags: meta.layerTags,
-    });
+    if (relPath !== '404.html' && meta.robots !== 'noindex') {
+      routesManifest.push({
+        route: '/' + (relPath === 'index.html' ? '' : relPath),
+        title: stripBrandSuffix(meta.title),
+        track: meta.track,
+        pillar: pillarId,
+        layerTags: meta.layerTags,
+      });
+    }
   }
 
   fs.writeFileSync(
@@ -2613,6 +2520,48 @@ function build() {
     JSON.stringify({ generated_at: new Date().toISOString(), routes: routesManifest }, null, 2) + '\n',
     'utf8'
   );
+
+  // Emit robots.txt & sitemap.xml for clean search/agent crawling
+  const aliasSet = new Set(Object.keys(navTree.routeAliases || {}));
+  const sitemapDate = new Date().toISOString().slice(0, 10);
+  const sitemapUrls = [];
+  const seenSitemap = new Set();
+  for (const r of routesManifest) {
+    const rel = r.route === '/' ? 'index.html' : r.route.replace(/^\//, '');
+    if (aliasSet.has(rel)) continue;
+    const cleanUrl = `${SITE_ORIGIN}${r.route.replace(/\/index\.html$/, '/')}`;
+    if (seenSitemap.has(cleanUrl)) continue;
+    seenSitemap.add(cleanUrl);
+    const priority = r.route === '/' ? '1.0' : (r.route.startsWith('/learn/') || r.route.startsWith('/papers/') || r.route === '/mission/index.html') ? '0.9' : '0.7';
+    sitemapUrls.push({ loc: cleanUrl, priority });
+  }
+  for (const lab of FLAGSHIP_LABS) {
+    if (!labRouteSet.has(lab.route)) continue;
+    const cleanUrl = `${SITE_ORIGIN}${lab.url}`;
+    if (!seenSitemap.has(cleanUrl)) {
+      seenSitemap.add(cleanUrl);
+      sitemapUrls.push({ loc: cleanUrl, priority: '0.8' });
+    }
+  }
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls.map((u) => `  <url><loc>${escapeHtml(u.loc)}</loc><lastmod>${sitemapDate}</lastmod><priority>${u.priority}</priority></url>`),
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  const robotsTxt = [
+    '# Coherence Lattice Ecosystem Portal',
+    '# Machine-readable agent orientation: /llms.txt, /llms-full.txt, /AGENTS.md, /agents.txt, /.well-known/agent.json',
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
   const ecoPath = path.join(SRC_DIR, 'data', 'ecosystem_sync.json');
   const leanPath = path.join(SRC_DIR, 'data', 'lean_foundation.json');

@@ -610,6 +610,9 @@ function runGitPreservationAudit(rootWorkspaceDir) {
   const monorepoRoot = path.resolve(latticeDir, '..', '..');
 
   const reposToCheck = [];
+  const splitLayout = fs.existsSync(path.join(latticeDir, '.gitmodules')) &&
+    fs.existsSync(path.join(latticeDir, 'site/src/data/ecosystem_sync.json'));
+  if (splitLayout) reposToCheck.push({ label: 'coherence-lattice', dir: latticeDir, requireClean: false });
   if (fs.existsSync(path.join(monorepoRoot, '.git'))) {
     reposToCheck.push({ label: 'parent-monorepo', dir: monorepoRoot, requireClean: false });
   }
@@ -688,6 +691,29 @@ function runGitPreservationAudit(rootWorkspaceDir) {
       ? 'Frozen standalone repos (coherence_lattice_alpha, geometry-of-consciousness) 100% clean'
       : dirtyFrozen.join(' | ')
   );
+
+  // The split repository carries the original empirical bundles, PDFs and demo data.
+  // Preserve their exact Git bytes. The historical monorepo retains its 85-page checks.
+  if (splitLayout) {
+    const assets = [
+      'site/src/data/e1_e7_manifold.json',
+      'site/src/data/lohecore_compression.json',
+      'site/src/data/living_mind_alpha.json',
+      'site/src/labs/the-platonic-manifold/data/manifold_demo_data.json',
+      'site/public/papers/the-platonic-manifold.pdf',
+      'site/public/papers/07a-living-5d-gauge-flavor-slabs.pdf',
+      'site/public/papers/07-coherence-lattice-physics-cosmology.pdf',
+    ];
+    const changed = assets.filter(file => {
+      if (!fs.existsSync(path.join(latticeDir, file))) return true;
+      const head = gitCmd(latticeDir, ['rev-parse', 'HEAD:' + file]);
+      return gitCmd(latticeDir, ['hash-object', '--', file]) !== head ||
+        gitCmd(latticeDir, ['rev-parse', ':' + file]) !== head;
+    });
+    add('release-receipts-and-manuscripts-preserved', !changed.length,
+      changed.length ? changed.join(', ') : `Verified ${assets.length} assets against Git HEAD and index`);
+    return checks;
+  }
 
   // Sentinel experimental files & legacy 85-page HTML count
   const sentinels = [
@@ -1328,7 +1354,13 @@ export async function runTier4({ site, server, page, options }) {
         throw new Error('Home page missing paradigm-first hero text');
       }
 
-      const glossaryLink = await page.$('a[href*="glossary"]');
+      const visibleLink = async selector => {
+        for (const link of await page.$$(selector)) {
+          if (await link.isVisible()) return link;
+        }
+        return null;
+      };
+      const glossaryLink = await visibleLink('a[href$="glossary.html"]');
       if (!glossaryLink) throw new Error('Home missing link to Glossary');
       await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), glossaryLink.click()]);
 
@@ -1338,7 +1370,7 @@ export async function runTier4({ site, server, page, options }) {
       }
 
       // Navigate to Curriculum
-      const currLink = await page.$('a[href*="curriculum"]');
+      const currLink = await visibleLink('a[href$="curriculum/"], a[href$="curriculum/index.html"]');
       if (currLink) {
         await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), currLink.click()]);
       } else {

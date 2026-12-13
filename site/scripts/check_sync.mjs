@@ -82,6 +82,7 @@ if (!fs.existsSync(leanPath) || !fs.existsSync(ecoPath)) {
 const lean = JSON.parse(fs.readFileSync(leanPath, 'utf8'));
 const eco = JSON.parse(fs.readFileSync(ecoPath, 'utf8'));
 const pins = getPinnedGitlinks();
+if (strict && !pins.size) throw new Error('Cannot verify pins without mother-repository gitlinks');
 
 const ecoBySubpath = new Map();
 for (const r of eco.repos || []) {

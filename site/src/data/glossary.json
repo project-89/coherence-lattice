@@ -753,15 +753,15 @@
       "term": "Lean 4 Node, Axiom Basis & sorry: 0",
       "track": "Lean 4 Proofs",
       "status_class": "proven",
-      "status_label": "KERNEL VERIFIED (3,203 Nodes)",
-      "intuition": "A machine-checked theorem or definition in project-89/Foundation verified line-by-line by the Lean 4 kernel against only the 3 standard mathematical axioms $\\{\\mathrm{propext},\\, \\mathrm{Classical.choice},\\, \\mathrm{Quot.sound}\\}$ with zero sorry gaps ($3{,}202$ proven = $3{,}184$ theorems/lemmas + $18$ supporting defs, plus $1$ explicitly isolated Rung-1 def $K_{\\text{BKT}} = 2/\\pi$ across $572$ tracked files).",
+      "status_label": "KERNEL VERIFIED",
+      "intuition": "A machine-checked theorem or definition in project-89/Foundation verified line-by-line by the Lean 4 kernel against only the 3 standard mathematical axioms $\\{\\mathrm{propext},\\, \\mathrm{Classical.choice},\\, \\mathrm{Quot.sound}\\}$ with zero sorry gaps. The explorer reports any assumed declarations separately.",
       "formal_tex": "\\htmlData{symbol=lean_ver}{\\htmlClass{eq-symbol struct}{\\mathrm{verified}(n)}} \\iff \\htmlData{symbol=axioms_std}{\\htmlClass{eq-symbol param}{\\mathrm{axiom\\_basis} \\subseteq \\mathrm{ALLOWLIST}}} \\;\\land\\; \\htmlData{symbol=sorry_zero}{\\htmlClass{eq-symbol op}{\\mathrm{sorry} = \\mathrm{false}}}",
       "link": "/lean/explorer.html",
-      "link_label": "Foundation Lean 4 Explorer (3,203 Nodes)",
+      "link_label": "Foundation Lean 4 Explorer",
       "lean_decls": [
         "Foundation.Rung0.Spine.clr_eq_clrDrift"
       ],
-      "lean_note": "3,202 proven (3,184 thms + 18 defs), 1 isolated Rung-1 def (K_BKT), 0 sorry across 572 tracked Lean 4 files (313 Rung-2, 24 eft_interface_bridged [14 active], 34 internal audit PASS)",
+      "lean_note": "See the registry for current proven and assumed counts. The legacy Rung-1 K_BKT definition is listed separately.",
       "used_in": [
         "Lean 4 Proofs",
         "All Research Pillars"

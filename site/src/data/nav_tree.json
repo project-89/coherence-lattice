@@ -326,7 +326,8 @@
     "lean/sections/02-registry-explorer.html": "lean/explorer.html"
   },
   "neutralTopbarRoutes": [
-    "mission/index.html"
+    "mission/index.html",
+    "404.html"
   ],
   "sidebarHeadOverrides": {
     "mission/index.html": {
@@ -343,7 +344,8 @@
     "contribute/index.html",
     "agents/index.html",
     "glossary.html",
-    "papers/index.html"
+    "papers/index.html",
+    "404.html"
   ],
   "hubSuppressPedagogy": [
     "index.html",
@@ -357,7 +359,8 @@
     "papers/index.html",
     "lean/explorer.html",
     "lean/02-explorer.html",
-    "lean/sections/02-registry-explorer.html"
+    "lean/sections/02-registry-explorer.html",
+    "404.html"
   ],
   "chains": {
     "learn_core": {
