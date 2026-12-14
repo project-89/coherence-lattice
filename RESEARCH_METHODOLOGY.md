@@ -57,10 +57,11 @@ Every positive claim must survive matched controls on identical histories and co
 - **State-Continuity & Arm Isolation:** Fork independent state clones *before* the first lookup, verify read-only probes mutate zero state bits, and test reversed arm orders.
 - **Full Compute & Abstention Accounting:** Log wall-clock time, queries, cold unfolds, and keep abstentions/refusals in the denominator.
 
-### Step 4 — Fresh Cold-Start Adversarial Pre-Run Review
+### Step 4 — Fresh Cold-Start Adversarial Pre-Run Review (Bounded & Reachable-Science Only)
 Before launching expensive or confirmatory runs, submit the uncommitted code, tests, and experiment driver to **fresh cold-start adversarial referee(s)** with zero shared brainstorming history:
-- Audit math/physics invariants, causal controls, split provenance, epistemic packet/digest binding, AST/purity rules, and compute accounting.
-- Resolve all `P0`/`P1` blockers and lock regression tests *before* executing the full benchmark.
+- **Audit reachable science only:** Audit math/physics invariants, causal controls, split provenance, clean-`HEAD` digest binding, AST/purity rules, numerical/statistical bugs, and exact summary recomputation from raw per-world/per-trial rows.
+- **No receipt-forgery scope creep:** Provenance is already established by clean Git `HEAD` verification, `pre_run_bundle_sha256` / `.sha256` sidecars, summary recomputation, and deterministic replay from the locked commit. Authors MUST NOT bloat verdict evaluators or preregistration specs with algebraic "physical realizability" / Gram-SVD anti-forgery solvers for serialized JSON, and referees MUST NOT raise `P0`/`P1` blockers based on impossible hand-edited JSON counterexamples that cannot be produced by running the locked code (treat defensive validator edge cases as non-blocking `P2` notes at most).
+- **Hard round cap & stop-spinning circuit breaker:** Resolve reachable `P0`/`P1` defects and lock regression tests within **2 review rounds** (R1 full audit → R2 fix check; **3 rounds hard ceiling** only if R2 reveals a genuinely new defect in core physics, math, Lean proofs, or split isolation). If the core physics/math/Lean files have **not changed across 2 consecutive rounds** and remaining findings sit exclusively in receipt-validator, serialization, or harness edge cases, **stop red-teaming immediately**, log minor notes as non-blocking, lock the commit, and execute the experiment.
 
 ### Step 5 — Deterministic Execution & Immutable Provenance
 Every completed run commits or archives:

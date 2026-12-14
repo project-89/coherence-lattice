@@ -4,9 +4,14 @@ site/node_modules/
 site/qa/node_modules/
 site/qa/artifacts/
 
-# Local sibling git worktrees (preserved on disk; never delete)
+# Local sibling git worktrees (preserved on disk; never delete; prefer placing new worktrees outside mother repo)
 wt-*/
 
+# Nested standalone companion Git repositories (not submodules in .gitmodules)
+/coherence-core/
+/coherence-llm/
+/developmental-organism/
+/living-mind/
 
 # Preserved local launch media and original session archives
 /Voice-*.zip
