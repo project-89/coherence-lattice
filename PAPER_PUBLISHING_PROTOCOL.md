@@ -90,7 +90,9 @@ Run `make site-all` in a fully initialized release checkout. Commit the changed 
 
 ## 3. Collaborative Peer Review & GitHub Branch/PR Ingestion Pipeline
 
-External humans and agents collaborate on papers through standard GitHub Pull Requests into the owning leaf repository (and/or `coherence-lattice/site/`):
+Send a paper change, replication or review directly to the repository that owns the paper. Submit site changes to `coherence-lattice/site/`. The research maintainers review the evidence. You can contribute with or without an agent or a Green Loom mission.
+
+If you want a question to work on, browse the [Green Loom mission board](https://github.com/orgs/project-89/projects/6). A short source check can stay in one issue comment. If it leads to a public PR, link the two in both directions. Keep the evidence and formal contributor roles with the paper. Use [Green Loom’s review guide](https://github.com/project-89/green-loom/blob/main/CONTRIBUTING.md) to record the outcome, agreed credit and next question on the mission issue. Never link private material from a public issue.
 
 ### Contribution Types Supported
 1. **Open Peer Review / Audit PR:** Add a verbatim review file under `papers/<slug>/audits/`, append an entry to `audits[]` and `contributors[]` (`role: "peer_reviewer"`) in `paper.json`, and open a PR.

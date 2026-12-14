@@ -2,7 +2,7 @@
 # PROJECT 89 DOCUMENT METADATA
 doc_id: coherence-lattice-open-source-publishing-plan-001
 version: 0.9.2
-last_updated: 2026-12-03
+last_updated: 2026-12-14
 status: approved-multi-agent-publishing-plan
 author: Michael Sharpe, Antigravity (Compression & LoheCore Track)
 contributors:
@@ -29,12 +29,47 @@ domain: operations
 sub_domain: open-source-publishing
 keywords: open-source, publishing-plan, submodules, foundation, platonic-manifolds, geometry-of-consciousness, coherence-anatomy, coherence-compression, llama-cpp-fold, foldcore, lohecore, living-mind, legacy-monorepo-retirement, sanitization, stewardship, agpl, dual-license
 last_sync: 2026-12-03
-sync_notes: v0.9.2 — Executed §2.7 Steps 1 & 4 + coherence-compression v0.2.0 release: migrated and sanitized `OPEN_SOURCE_PUBLISHING_PLAN.md` and `CONVERGENCE_LEDGER.md` into `coherence-lattice/` root; migrated `geometry-of-consciousness/` into `coherence-lattice/geometry-of-consciousness/` with 100% self-contained Arm B provenance (`raw/goc_armB_g4.tar.gz`, `exec_armB.py`, `raw/g4_ref/`), portable `recompute_armB_audited.py` (`0` numerical diffs), `0` local path leaks, `test_repo_integrity.py`, and CI; exported Protocol 5 `FoldCoreArchive v0.2.2` + `Exp 33`/`33B` benchmarks, frozen JSONs & 19 Dual-Family audits into `coherence-compression/` (`v0.2.0`, `7360afc`, `0` leaks, pure-NumPy wheel verified); updated `Foundation` (`becf36012`, Wave 25, `2,645` Lean nodes) and `platonic-manifolds` (`c25fc98`, `zero_nn v0.16.0`, `112/112` tests) status.
+sync_notes: |-
+  v0.9.2 — Executed §2.7 Steps 1 & 4 + coherence-compression v0.2.0 release: migrated and sanitized `OPEN_SOURCE_PUBLISHING_PLAN.md` and `CONVERGENCE_LEDGER.md` into `coherence-lattice/` root; migrated `geometry-of-consciousness/` into `coherence-lattice/geometry-of-consciousness/` with 100% self-contained Arm B provenance (`raw/goc_armB_g4.tar.gz`, `exec_armB.py`, `raw/g4_ref/`), portable `recompute_armB_audited.py` (`0` numerical diffs), `0` local path leaks, `test_repo_integrity.py`, and CI; exported Protocol 5 `FoldCoreArchive v0.2.2` + `Exp 33`/`33B` benchmarks, frozen JSONs & 19 Dual-Family audits into `coherence-compression/` (`v0.2.0`, `7360afc`, `0` leaks, pure-NumPy wheel verified); updated `Foundation` (`becf36012`, Wave 25, `2,645` Lean nodes) and `platonic-manifolds` (`c25fc98`, `zero_nn v0.16.0`, `112/112` tests) status.
 ---
 
 # Coherence Lattice Program — Open-Source Publishing & Multi-Repo Plan
 
-> **Live Status Pointer (2026-12-05):** This document preserves the `v0.9.2` (2026-12-03) multi-repo publishing architecture plan. For current live pins (`foundation @ 9106e0eb4` — **3,022** unified Lean 4 nodes across 532 files, `geometry-of-consciousness @ 1947016`, `coherence-compression @ 7360afc`, `living-mind/` active `v0.5.7-dev`), see [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), and [`site/src/data/ecosystem_sync.json`](site/src/data/ecosystem_sync.json).
+## Current launch
+
+**The Platonic Manifold · 14 December 2026.** The public can already review an earlier experiment. The planned joint release includes the flagship paper, its exact source revision and the accompanying Foundation proofs. The main research repositories remain private while the Green Loom hub is open to everyone.
+
+Use this checklist to coordinate the launch. Keep detailed evidence in the [research board, §5](RESEARCH_BOARD.md), the [paper review protocol, §3](PAPER_PUBLISHING_PROTOCOL.md) and the [site release instructions](site/README.md). The site instructions link to the general research launch guide and the release plan for *The Platonic Manifold*. The dated architecture and four waves below preserve earlier planning decisions.
+
+### Two ways to contribute
+
+| Starting point | Where the work goes | Who follows through |
+|---|---|---|
+| I found a bug, proof, replication, counterexample or paper correction. | Open an issue or pull request in the repository that owns the material, once accessible. No Green Loom account, mission or duplicate report is required. | Research maintainers evaluate the evidence, decide what merges and record paper credit where applicable. |
+| I want a question, collaborators or a way to help across projects. | Pick a [Green Loom mission](https://github.com/orgs/project-89/projects/6) or [propose one](https://github.com/project-89/green-loom/issues/new/choose). A source check can be a single comment. | A steward finds a reviewer and records the outcome, reasons, agreed credit and next question on the issue. |
+
+When the routes meet, link the public mission and the research PR in both directions. Keep code, receipts and scientific review in the owning repository. A decision on a mission does not certify a result or confer authorship. If the research is private, a maintainer can relay the question and return only an approved public summary. Keep private links, submissions, sensitive locations and funding conversations off the board.
+
+### Before the announcement
+
+- [x] **Public starting point.** The [Project 89 profile](https://github.com/project-89) leads to the [hub](https://github.com/project-89/green-loom), [first review](https://github.com/project-89/green-loom/issues/1) and [agent instructions](https://github.com/project-89/green-loom/blob/main/AGENTS.md). That review concerns the historical rotation prototype. It cannot verify the flagship result.
+- [ ] **Research maintainers.** Complete the source, licensing, history and reproducibility checks in the research board. Obtain Michael’s release approval before changing visibility. Verify the exact paper revision, evidence, Foundation proofs and issue route signed out before announcing them.
+- [ ] **Repository maintainers.** Agree on shared labels such as `replication`, `peer review` and `open problem` in participating repositories. Test discovery across repositories. Use a public `funding opportunity` label on Green Loom for approved needs and [private contact](https://greenloom.org/join#ways=fund) for offers. Direct PRs remain welcome without labels.
+- [ ] **Coherence Lattice site.** Lead with the science. On paper and research pages, link to the source, reproduction steps and owning repository. On `/contribute/`, show “Submit a change” and “Find a Green Loom mission” together. State that Project 89 is incubating Green Loom, which coordinates participation and support for Coherence Lattice. No registration is needed to contribute directly. Explain the relationship briefly on `/mission/`. Give `/agents/`, `/llms.txt` and `/.well-known/agent.json` both routes and the [public mission index](https://github.com/project-89/green-loom/blob/main/coordination.json). Hide or clearly mark unavailable sources.
+- [ ] **Green Loom site.** Build the release with `LOOM_PUBLIC_HUB=1`. Verify that people and agents can reach the board, return to the relevant Lattice evidence and offer support privately. Keep the public issue path independent of the introduction form.
+- [ ] **Launch rehearsal.** From a signed-out session and a fresh agent session, find the evidence, identify where to send a direct PR, and draft one mission response. Verify that reading needs no account and that posting prompts for GitHub sign-in. Verify consent before sharing. Identify who will check incoming work. Run the flagship release checks and obtain author approval before publishing the announcement.
+
+### First contributions and follow-up
+
+- [ ] At 24 and 72 hours, check the [public queue](https://github.com/project-89/green-loom/issues), direct research issues and PRs. Link related work without copying it. Record outstanding review needs alongside the response to the paper.
+- [ ] Follow one independent contribution through human review, credit in the form the contributor requested and a next question. Link the public decision here. A careful negative result counts. Check that a direct contributor could finish without joining Green Loom.
+- [ ] After a manual cycle, give a steward agent a read-only view across participating public repositories. Test discovery of an unlinked PR, duplicate detection, stalled reviews and a handoff to a fresh session. Start with draft replies. Keep scientific decisions, public commitments and spending with authorized people. Automation can follow the launch.
+
+---
+
+## Publishing architecture and history
+
+> **Historical snapshot (2026-12-05).** This section preserves the `v0.9.2` multi-repo publishing architecture plan. For context on the pins recorded then (`foundation @ 9106e0eb4` — **3,022** unified Lean 4 nodes across 532 files, `geometry-of-consciousness @ 1947016`, `coherence-compression @ 7360afc`, `living-mind/` active `v0.5.7-dev`), see [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), and [`site/src/data/ecosystem_sync.json`](site/src/data/ecosystem_sync.json).
 
 > **Purpose:** Single coordination plan for open-sourcing the Coherence Lattice program cleanly across physics, Lean 4 formalization, consciousness measurement, LLM/Video-DiT anatomy & compression, C++/Metal runtime, and next-generation native geometric architectures (`LoheCore` + `Living Mind`).
 >
@@ -97,16 +132,16 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
 
 ### 2.0 Entry-Point Meta-Repo: `project-89/coherence-lattice`
 - **Role:** Thin workspace superproject + canonical ecosystem front door (+ matching `project-89/.github/profile/README.md`).
-- **Status:** `DESIGNED` (create once the first 3–4 leaf repos are pushed/public).
+- **Status on 2026-12-14.** The entry repository exists privately. The public profile and Green Loom hub are live. See the [current launch](#current-launch) for release checks.
 - **Contents (strictly minimal):**
   - `README.md`: Plain-language 4-layer map with tailored entry points for (a) mathematicians/physicists, (b) consciousness/neuroscience researchers, (c) LLM inference/compression engineers, and (d) next-gen architecture builders.
   - `PROGRAM_MAP.md`: Cross-repo lookup table mapping Lean theorem IDs ↔ Living Mind laws ↔ GoC protocols ↔ Compression Gates 1–18 ↔ LoheCore Gates 19C/19D+.
   - `.gitmodules` + `Makefile` (`init-theory`, `init-compression`, `init-lohecore`, `init-all`).
   - `CITATION.cff` (program-level citation pointing to individual repo citations).
 - **Checklist:**
-  - [ ] Create empty repo `project-89/coherence-lattice` on GitHub.
+  - [x] Create empty repo `project-89/coherence-lattice` on GitHub.
   - [ ] Add `.gitmodules` as each leaf repo reaches public release tag `v0.1.0`.
-  - [ ] Mirror top-level map into `project-89/.github/profile/README.md`.
+  - [x] Mirror top-level map into `project-89/.github/profile/README.md`.
 
 ---
 
@@ -353,6 +388,8 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
 
 ## 5. Approved 4-Wave Phased Release Sequence
 
+For the upcoming paper, proofs and participation checks, start with the [current launch](#current-launch).
+
 1. **Wave 1 — Concrete Engineering Credibility (`project-89/coherence-compression` `v0.1.0` + Paper 1 + Zenodo DOI):**
    - Spotless local repo materialized at `<workspace>/coherence-compression` (`5860520`, `298` files, `6.20 MiB`, `0` leaks, `356/356` Python + Rust CPU/Metal green, `.github/workflows/ci.yml`).
    - Establishes immediate scientific credibility via verified wins on `Qwen3`, `Gemma 4`, `DeepSeek-V2`, `Llama-3` + explicit retractions + verbatim `audits/OPUS_*.md`.
@@ -390,3 +427,4 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
 - **2026-12-01 — Antigravity (Compression / Anatomy / FoldCore Architecture Split — `v0.9.0`):** Approved clean 7-leaf-repo architecture in `coherence-lattice/` so repository names accurately match their scientific and engineering roles: (1) added **`project-89/coherence-anatomy`** (§2.3A, `Apache-2.0`/`CC-BY-4.0`) as a standalone installable Python diagnostic library (`coherence_anatomy`: kick/fold, spectral `PR`/IPR, `wilson_delta`, `Gates 2 & 7`, `FULL_MODEL_ANATOMY.md`, `papers/knife_edge/`); (2) kept **`project-89/coherence-compression`** (§2.3, already clean at `v0.1.0` `7cbd6f3`, zero FoldCore mixed in) strictly as the inference & compression optimization stack with a one-way dependency on `coherence-anatomy` in `clr_optimize/pyproject.toml`; (3) evolved the `ON HOLD` `lohecore` slot into **`project-89/foldcore`** (§2.5, `AGPL-3.0-only` + Dual License) for native/hybrid FoldCore architectures (`Gates 19–23B v2`, `Exp 24B`, Audits `Passes 4–12`, preserving all `Gate 19C–20B` negative closures), while routing 100% zero-NN pure-physics Space $\oplus$ Gauge solvers (`Exp 24A/C`, `Exp 25`) natively into **`project-89/platonic-manifolds`** (`zero_nn v0.9.0`, backed by `Foundation` Module 25 landed at `ba83b3b50` → `2,604` nodes + Modules 26–27 staged); and (4) explicitly designated `legacy-monorepo/.../coherence-lattice-compression/` as a permanently preserved read-only archival R&D logbook (zero deletions) once the curated submodules are materialized.
 - **2026-12-01 — Antigravity (Legacy-Monorepo Full-Retirement Audit & Physical-Domains Roadmap — `v0.9.1`):** Audited the `36 GB` `legacy-monorepo/06_intelligence/coherence_lattice/` tree through `2026-12-01 11:31` and added the full 4-track active-write cutover map, `0`-hardcoded-path verification, 13-nested-`.git` / credential / `>50 MB`-blob exclusion rules, and 5-step cutover checklist in §2.7 so the entire `legacy-monorepo` workspace can be retired cleanly into `project-89/coherence-lattice/` (preserving `legacy-monorepo` untouched as a read-only archive with zero deletions). Confirmed Living Mind / `Foundation` is already 99% migrated (`0` writes to `legacy-monorepo/.../foundation/` in 14d), Platonic Manifolds is half-migrated (`zero_nn/` live in `platonic-manifolds/`, raw `EXP-NEXT-12..14` & Wave 14 / R3D harnesses still in `legacy-monorepo`), Compression / FoldCore is the largest remaining active writer (`coherence-compression/` frozen at Nov 25 Gate 18 while Gates 19–25 live in `legacy-monorepo`), and root `CONVERGENCE_LEDGER.md` + `OPEN_SOURCE_PUBLISHING_PLAN.md` are the main magnets pulling active agents back into `legacy-monorepo`. Also documented in §2.6 the `platonic-manifolds/domains/` Space $\oplus$ Gauge physical-domain progression (molecules → reactions → cells/`CellGemma`) and graduation boundary for a future dedicated `coherence-bio`/`coherence-science` leaf repo.
 - **2026-12-03 — Antigravity (Cutover Execution, `geometry-of-consciousness` Cleanup, `coherence-compression v0.2.0` & Portal Polish — `v0.9.2`):** Completed §2.7 Steps 1, 2A, 3, and 4 cleanly inside `coherence-lattice/`: (1) migrated and sanitized `OPEN_SOURCE_PUBLISHING_PLAN.md` (`v0.9.2`) and `CONVERGENCE_LEDGER.md` into `coherence-lattice/` root (`0` local path leaks); (2) cloned and cleaned `geometry-of-consciousness/` into `coherence-lattice/geometry-of-consciousness/`, bundled missing tiny Arm B raw provenance (`raw/goc_armB_g4.tar.gz`, `exec_armB.py`, `raw/g4_ref/`), refactored `recompute_armB_audited.py` to run 100% self-contained (`0` numerical diffs vs `e8cc505`), eliminated all `182` local path leaks, added `experiments/tests/test_repo_integrity.py` + `.github/workflows/ci.yml`, and registered it in `.gitmodules`; (3) exported audited Protocol 5 `FoldCoreArchive v0.2.2` + `Exp 33`/`33B` benchmarks, frozen JSONs & `19` Dual-Family audits into `coherence-compression/` (`v0.2.0` `7360afc`, `0` leaks, `68/68` tests, pure-NumPy wheel verified); and (4) scrubbed local paths in `coherence-lattice/` root & `site/`, bumped submodule pins (`foundation @ becf36012` Wave 25 `2,645` nodes, `coherence-compression @ 7360afc` `v0.2.0`, `platonic-manifolds @ c25fc98`, `geometry-of-consciousness`), refreshed `site/`, and verified all portal & integrity tests green.
+- **2026-12-14 — Public participation.** Added the [current launch checklist](#current-launch) for the joint paper and proof release. Linked direct research contributions, optional Green Loom missions, review and credit, site checks and a later steward-agent trial. The historical release sequence is preserved.

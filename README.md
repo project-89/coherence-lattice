@@ -15,6 +15,10 @@
 
 Can a map built from word counts help steer a frozen language model? The [flagship paper](https://lattice.project89.org/papers/the-platonic-manifold/) reports the measurement alongside controls that weaken the effect. The accompanying [Foundation](foundation/) release lets readers check exactly which mathematical steps have Lean proofs. The paper's 15 modules list 300 theorems and 209 registered nodes. Experimental performance is measured separately.
 
+## Contribute to the research
+
+If you know what to change, open an issue or pull request in the repository that owns the work. See [how to submit a review, replication or correction](PAPER_PUBLISHING_PROTOCOL.md). To find a question or a collaborator, try a [Green Loom mission](https://github.com/orgs/project-89/projects/6). You can take part in the [first public code review](https://github.com/project-89/green-loom/issues/1) while the main research repositories are private. No Green Loom registration is required.
+
 ## Choose Your Entry Point
 
 | Audience | Repository / Track | Current Verified Scope (exact live counts in `site/src/data/*.json`) | License Layer |
@@ -48,7 +52,7 @@ Can a map built from word counts help steer a frozen language model? The [flagsh
 | [`CONVERGENCE_LEDGER.md`](CONVERGENCE_LEDGER.md) | Chronological cross-track convergence log (`CONV-001`–`CONV-027+`) tracking verified bridges across repositories. |
 | [`CONTINUOUS_LANGUAGE_PLAN.md`](CONTINUOUS_LANGUAGE_PLAN.md) | Working master plan and phase log for pure-physics continuous language (`d453`–`d463` `LANGUAGE-3: PASS` → Phase 6 `LANGUAGE-4`). |
 | [`NORTH_STAR_APPLICATIONS.md`](NORTH_STAR_APPLICATIONS.md) | Non-authoritative horizon-graded (`H0`–`H4`) frontier applications roadmap grounded in verified building blocks. |
-| [`OPEN_SOURCE_PUBLISHING_PLAN.md`](OPEN_SOURCE_PUBLISHING_PLAN.md) | Multi-repo open-source architecture & licensing plan (live pins tracked via `.gitmodules` and `site/src/data/ecosystem_sync.json`). |
+| [Current launch checklist](OPEN_SOURCE_PUBLISHING_PLAN.md#current-launch) | Paper and proof release, site checks, direct contributions and Green Loom coordination. The publishing architecture and licensing plan follow the checklist. |
 | [`STEWARDSHIP.md`](STEWARDSHIP.md) & [`CITATION.cff`](CITATION.cff) | Two-layer open-first licensing & Green Loom anti-enclosure stewardship policy, plus academic citation metadata. |
 
 ---
