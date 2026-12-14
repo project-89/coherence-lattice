@@ -30,6 +30,12 @@ Across all programs, formal work follows one clean division of labor:
 | **6** | **Geometry of Consciousness (`GoC`)** | `geometry-of-consciousness/` (`master @ 0ccae2b`, `protocols-v0.9`) | Closed/curved/poised/self-modeling framework (`C1–C5`), active perturbational `protocols-v0.9`, preregistered two-arm LLM scale ladder (Opus R3 `0B/0M`), blind human EEG/ECoG audits (`F3-passive-static` `0/16` honest null), `27` Lean 4 theorems | `PROVEN (Lean 4)` + `MEASURED (Audited)` + `HYPOTHESIS` + `FALSIFIED / RETIRED` | Execute preregistered `protocols-v0.9` LLM scale ladder; sync commit pin (`0ccae2b`) into `coherence-lattice` |
 | **7** | **Local Non-Neural Acoustic Voice & Resonance Readout** | `research/voice-audit/` + `foundation` (`voice/driven-ascent @ 43dc27a4e`) | Driven coherence ascent, work compensation, CLR onset bounds, and 8 shared-resonance Lean results (`6acd9a635..43dc27a4e`) + non-neural voice roadmap (`research/voice-audit/ROADMAP.md`) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Merge `voice/driven-ascent` into `foundation/main` once verified; tidy/archive root `Voice-*.zip` bundles out of the clean mother-repo root |
 
+### M2D-01 · 2D molecule scaling · 14 December 2026
+
+**Story Emerging from the Data · PRELIMINARY / EXPLORATORY** · Wider manifolds helped more on larger graphs. At 128 fixed labels, widening from 16 to 256 dimensions changed class-balanced recall by −0.07 percentage points at 128 structures and +2.31 at 768. Across widths, growing the graph added 1.63 points and adding labels contributed another 9.00. Raw 2D similarity led on average. **HONEST NULL** for an advantage from adapting query edges. All 435 fits replayed byte for byte. The widest 768-structure fits still hit the longer iteration cap.
+
+The local `platonic-manifolds` report at `64f83df` lives in `experiments/molecular_2d_scaling/README.md`. The receipt manifest is stored as `results/molecular_2d_scaling/receipts.sha256` (SHA-256 `901e79ed4590a21498bc3e4cc35a4b7f33e6272eeb2aa92c3dde5c8853b1c70b`). **HYPOTHESIS** · Test a width chosen from the training spectrum on fresh scaffold families, then compare reconstructed atomic form factors with legacy 3D fields on matched rows.
+
 ---
 
 ## 3. Active Cross-Program Unification Bridges
