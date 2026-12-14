@@ -1844,6 +1844,19 @@ if (typeof document !== 'undefined') {
     wireAllPageEquations(document);
     wireRecallCheck(document);
 
+    // The old /primers/ links carry these fragments across the domain redirect.
+    // Only the browser sees them. Use the same anchor as a direct course link.
+    if (document.getElementById('tier-beginner')) {
+      const restoreCourseLink = () => {
+        const { hash } = window.location;
+        if (!/^#(beginner|intermediate|advanced)$/.test(hash)) return;
+        const tier = document.getElementById('tier-' + hash.slice(1));
+        if (tier) window.location.replace('#' + tier.id);
+      };
+      window.addEventListener('hashchange', restoreCourseLink);
+      restoreCourseLink();
+    }
+
     // Auto-boot living ambient background lattice everywhere except /labs/ or opted-out pages
     const path = (typeof window !== 'undefined' && window.location?.pathname) || '';
     const skipAmbient =

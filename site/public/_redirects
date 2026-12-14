@@ -1,5 +1,5 @@
 # Legacy URL Redirects — Coherence Lattice Unified Paradigm
-# Maps all 85 legacy routes from lattice.project89.org cleanly to the unified routes.
+# Also used to build the separate redirect deploy for lattice.project89.org.
 
 # Pre-2026-04-17 root chapters -> /foundations/ (02-04) and /physics/alpha/ (rest)
 /sections/02-oscillators.html                       /foundations/sections/01-oscillators.html 301
@@ -73,10 +73,10 @@
 /paradigm/sections/11-criteria.html                 /mind/sections/03-criteria-c1-c4.html     301
 /paradigm/sections/12-witness.html                  /mind/sections/04-living-mind-arch.html   301
 /paradigm/sections/13-scale-ladder.html             /mind/sections/04-living-mind-arch.html   301
-/paradigm/sections/14-one-constant.html             /lohecore/02-spectral-collapse-and-bundle.html 301
+/paradigm/sections/14-one-constant.html             /physics/alpha/                          301
 /paradigm/sections/15-rotation.html                 /manifold/01-platonic-rotation.html     301
 /paradigm/sections/16-brains-language.html          /mind/sections/03-criteria-c1-c4.html     301
-/paradigm/sections/17-coda.html                     /                                       301
+/paradigm/sections/17-coda.html                     /mission/                               301
 
 # Canonicalize Lean 4 routes while preserving ?node= query parameters (Netlify forwards query params on 301)
 /lean/01-formal-spine.html                          /lean/primer.html                       301
