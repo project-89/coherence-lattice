@@ -4,15 +4,15 @@
   "track": "learn",
   "trackLabel": "Core Journey",
   "subtitle": "What could a field of fireflies teach us about intelligence?",
-  "description": "Begin with a meadow at dusk. In five hands-on lessons, explore rhythm, geometry, language, waves and memory, then follow the ideas into the mathematics and Lean proofs.",
+  "description": "Watch a light blink, give it a neighbour and test a memory. Five short experiments lead into mathematics, physics and the study of mind.",
   "wide": true,
   "noSidebar": true,
   "noAmbient": true,
   "prev": null,
-  "next": { "label": "01. Finding a rhythm", "href": "/learn/01-coherence-theorem.html" },
+  "next": { "label": "01. How do two lights blink together?", "href": "/learn/01-coherence-theorem.html" },
   "prerequisites": [],
   "layerTags": ["intuition", "interactive", "formalism"],
-  "scripts": ["/js/learn/meadow.js","/js/home_visuals.js"]
+  "scripts": ["/js/learn/meadow.js","/js/learn/story.js"]
 }
 @endmeta -->
 
@@ -31,80 +31,78 @@
     <p id="meadow-description" aria-live="polite">Watch for lights that blink together by chance.</p>
   </section>
 
-  {{JOURNEY_CARDS}}
-
   <section class="trail-intro" aria-labelledby="core-journey-heading">
     <div>
-      <div class="chapter-label">An invitation to notice</div>
-      <h2 id="core-journey-heading">What makes many things act as <em>one?</em></h2>
+      <div class="chapter-label">Your first experiment</div>
+      <h2 id="core-journey-heading">What did the <em>lights</em> do?</h2>
     </div>
     <div>
-      <p>In this model, a flash can bring a neighbour’s next flash a little closer in time. A rhythm can spread across a field without a conductor.</p>
-      <p>Our biggest question starts here. Could small changes in how things influence each other also explain how a mind remembers?</p>
-      <a class="story-link" href="{{ROOT}}/learn/01-coherence-theorem.html">Start the first lesson <span aria-hidden="true">→</span></a>
-      <a class="story-link build-path-link" href="{{ROOT}}/curriculum/#courses">Browse the full syllabus →</a>
-      <a class="story-link build-path-link" href="{{ROOT}}/study/">Build a personal study plan →</a>
-      <a class="story-link build-path-link" href="{{ROOT}}/genesis/?scene=origin&amp;preset=4">Watch one clock grow into an ocean →</a>
+      <p>Each light repeats a cycle. Anything that does this is an <strong>oscillator</strong>. Connect the lights and one flash can change the timing of the next. A rhythm can spread without a conductor.</p>
+      <p>Could a connection also keep a memory? Let’s follow one light and find out.</p>
+      <a class="story-link" href="{{ROOT}}/learn/01-coherence-theorem.html">Begin with one light <span aria-hidden="true">→</span></a>
+      <a class="story-link build-path-link" href="#journeys">Skip ahead to the three journeys ↓</a>
     </div>
   </section>
 
   <details class="meadow-note">
     <summary>How the meadow works</summary>
-    <p>Every point has a repeating cycle. We call this an <strong>oscillator</strong>. At first the lights run independently. Connect them and nearby pairs pull their timing closer together. Their connection strengths also change according to how closely they keep time.</p>
+    <p>At first the lights run independently. Connect them and nearby pairs pull their timing closer together. Their connection strengths also change according to how closely they keep time.</p>
     <p>This is a mathematical model inspired by fireflies. The scenery and drifting positions are illustrations. What you see flash comes from the oscillators. You can <a href="{{ROOT}}/curriculum/living-k/sections/02-the-rule.html">learn the rule for a single connection</a> or <a href="{{ROOT}}/js/learn/meadow.js">read the simulation code</a>.</p>
   </details>
 
   <section class="trail-list" aria-labelledby="trail-heading">
     <div class="chapter-label">No prerequisites</div>
-    <h2 id="trail-heading">Five questions to live with</h2>
-    <p>Try each experiment, say what you notice, then check your intuition. You can open the equations whenever you’re ready.</p>
-    <div id="journey-progress-summary" aria-live="polite">About 35 minutes in all. Explore at your own pace.</div>
+    <h2 id="trail-heading">From one blink to a <em>memory</em></h2>
+    <p>Follow Gold and Blue through five short experiments. Each starts where the last one left off. Open the maths when you’re curious.</p>
+    <div id="journey-progress-summary" aria-live="polite">Five lessons · about 20 minutes in all. Take as long as you like.</div>
     <a class="trail-stop" href="{{ROOT}}/learn/01-coherence-theorem.html" data-journey-lesson="learn-01">
-      <div class="journey-visual"><canvas data-act-preview="01" width="380" height="172" aria-hidden="true"></canvas></div>
+      <div class="journey-visual"><canvas data-story-preview="01" width="380" height="172" aria-hidden="true"></canvas></div>
       <div>
-        <div class="journey-meta"><span>Lesson 01</span><span class="journey-badge">6 min</span></div>
-        <h3>Can we keep time and still be different?</h3>
-        <p>Listen to a ring of clocks slide from scattered beats into a shared rhythm.</p>
+        <div class="journey-meta"><span>Lesson 01</span><span class="journey-badge">4 min</span></div>
+        <h3>How do two lights blink together?</h3>
+        <p>Start with a single light. Add a neighbour and see if they can find a shared beat.</p>
       </div>
       <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
     <a class="trail-stop" href="{{ROOT}}/learn/02-frames-and-frame-sector.html" data-journey-lesson="learn-02">
-      <div class="journey-visual"><canvas data-act-preview="02" width="380" height="172" aria-hidden="true"></canvas></div>
+      <div class="journey-visual"><canvas data-story-preview="02" width="380" height="172" aria-hidden="true"></canvas></div>
       <div>
-        <div class="journey-meta"><span>Lesson 02</span><span class="journey-badge">8 min</span></div>
-        <h3>Can a turn leave a memory?</h3>
-        <p>Give two objects the same turns in a different order. See where they end up.</p>
+        <div class="journey-meta"><span>Lesson 02</span><span class="journey-badge">3 min</span></div>
+        <h3>Which turn came first?</h3>
+        <p>Spin a dial and tip it away from you. Reverse the moves and follow the gold dot.</p>
       </div>
       <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
     <a class="trail-stop" href="{{ROOT}}/learn/03-transformers-and-meaning.html" data-journey-lesson="learn-03">
-      <div class="journey-visual"><canvas data-act-preview="03" width="380" height="172" aria-hidden="true"></canvas></div>
+      <div class="journey-visual"><canvas data-story-preview="03" width="380" height="172" aria-hidden="true"></canvas></div>
       <div>
-        <div class="journey-meta"><span>Lesson 03</span><span class="journey-badge">7 min</span></div>
-        <h3>What shape does a sentence make?</h3>
-        <p>Align two maps of words, then try exchanging the first and last words of a sentence.</p>
+        <div class="journey-meta"><span>Lesson 03</span><span class="journey-badge">3 min</span></div>
+        <h3>Who follows whom?</h3>
+        <p>Gold follows Blue. Blue follows Gold. Find a way for one dial to tell the two messages apart.</p>
       </div>
       <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
     <a class="trail-stop" href="{{ROOT}}/learn/04-native-in-the-universe.html" data-journey-lesson="learn-04">
-      <div class="journey-visual"><canvas data-act-preview="04" width="380" height="172" aria-hidden="true"></canvas></div>
+      <div class="journey-visual"><canvas data-story-preview="04" width="380" height="172" aria-hidden="true"></canvas></div>
       <div>
-        <div class="journey-meta"><span>Lesson 04</span><span class="journey-badge">7 min</span></div>
-        <h3>What can a wave tell us about space?</h3>
-        <p>Send a pulse across a hidden change in its surroundings. Watch its path for clues.</p>
+        <div class="journey-meta"><span>Lesson 04</span><span class="journey-badge">5 min</span></div>
+        <h3>How does a wave travel?</h3>
+        <p>Send one pulse down a row of lights. Find a hidden patch where the signal slows.</p>
       </div>
       <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
     <a class="trail-stop" href="{{ROOT}}/learn/05-native-in-the-living-mind.html" data-journey-lesson="learn-05">
-      <div class="journey-visual"><canvas data-act-preview="05" width="380" height="172" aria-hidden="true"></canvas></div>
+      <div class="journey-visual"><canvas data-story-preview="05" width="380" height="172" aria-hidden="true"></canvas></div>
       <div>
-        <div class="journey-meta"><span>Lesson 05</span><span class="journey-badge">7 min</span></div>
-        <h3>What stays after a signal fades?</h3>
-        <p>Change how the connections respond to a signal. Consider what it would take to call the result a memory.</p>
+        <div class="journey-meta"><span>Lesson 05</span><span class="journey-badge">5 min</span></div>
+        <h3>Can a nudge leave a trace?</h3>
+        <p>Give two pairs different pasts. Match their hands, wait, then give each the same tap.</p>
       </div>
       <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
   </section>
+
+  {{JOURNEY_CARDS}}
 
   <section class="trail-library" aria-labelledby="deep-math-class-heading">
     <div class="chapter-label">Further study</div>

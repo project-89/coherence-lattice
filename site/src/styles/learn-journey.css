@@ -144,3 +144,182 @@
 }
 .learn-chapter .lesson-deeper { font: 480 .91rem/1.6 var(--font-sans); margin: 1rem 0; }
 .learn-chapter .lesson-deeper a { color: var(--brass); }
+
+/* Begin with one visible change at a time. Keep the sky at dusk in both themes. */
+#trail-heading, .learn-path #journeys { scroll-margin-top: 88px; }
+.learn-path .trail-stop .journey-meta { border: 0; padding: 0; margin: 0; }
+.journey-visual canvas[data-story-preview] { display: block; width: 100%; height: 100%; }
+.page:has(> .light-chapter) { max-width: 936px; }
+.light-chapter { padding-top: 0; }
+.light-chapter .chapter-label { font-size: .7rem; }
+.light-chapter h1 { text-wrap: balance; margin: .33em 0 .28em; font-size: clamp(2.5rem, 4.25vw, 3.24rem); }
+.light-chapter > p, .light-bridge p { max-width: 65ch; text-indent: 0; }
+.light-chapter .light-lead { margin: 0 0 1.34rem; line-height: 1.55; }
+.light-story {
+  --button-brass: #ffd48e;
+  margin: 0;
+  padding: 0;
+  border: none;
+  scroll-margin-top: 68px;
+  background: #091e29;
+  border-radius: 15px;
+  overflow: hidden;
+  color: #fff9ed;
+  box-shadow: inset 0 0 0 1px #718b962d;
+}
+.light-story[hidden], .light-story [hidden] { display: none; }
+.light-story > canvas {
+  width: 100%;
+  height: clamp(235px, min(36vh,40vw), 355px);
+  display: block;
+  background: #081724;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+.light-story[data-light-story="5"] canvas { height: clamp(258px,min(38vh,42vw),380px); }
+.light-story .light-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px,2.5vw,24px);
+  font: 500 .82rem/1.4 var(--font-sans);
+  padding: 0 clamp(18px,3vw,30px) 4px;
+  background: linear-gradient(#061b25,#091e29);
+  color: #cae2e3;
+}
+.light-story button {
+  font: 530 .88rem/1.4 var(--font-sans);
+  color: #e6f3f2;
+  min-height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: none;
+  border: 1px solid #496674;
+  border-radius: 32px;
+  padding: .62em 1.2em;
+  margin: 0;
+}
+.light-story :is(button,input):focus-visible { outline: 2px solid #97ffff; outline-offset: 2px; }
+.light-story button:not(:disabled):hover { color: white; border-color: #b5eaeb; background: #264553; }
+.light-story .light-actions button {
+  border: none;
+  padding: 2px;
+  background: none;
+  gap: 7px;
+  font-size: .82rem;
+  color: #e1edea;
+}
+.light-story .light-actions button:hover { background: transparent; color: #95eeef; }
+.light-story .light-actions button.is-on { color: var(--button-brass); }
+.light-actions .light-play { min-width: 65px; justify-content: start; }
+.light-play::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: currentColor;
+}
+.light-play[data-state=pause]::before { width: 3px; height: 10px; border: solid currentColor; border-width: 0 2px; }
+.light-actions .light-count { white-space: nowrap; font: 500 .78rem/1.2 var(--font-mono); }
+.light-story .light-seek {
+  flex: 1; min-width: 0; width: 60px; height: 36px;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--button-brass);
+}
+.light-seek::-webkit-slider-runnable-track { height: 3px; background: #47676f; }
+.light-seek::-webkit-slider-thumb { background: #ffd48e; }
+.light-story figcaption {
+  text-align: left;
+  color: #e3eff0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 14px 4%;
+  padding: 20px clamp(18px,3vw,30px) 24px;
+  margin: 0;
+  border-top: 1px solid #799eac3b;
+  font: 400 1.03rem/1.52 var(--font-serif);
+  letter-spacing: 0;
+  background: none;
+}
+.light-story .light-name {
+  display: block;
+  margin: 0 0 .43em;
+  color: var(--button-brass);
+  font: 530 .85rem/1.3 var(--font-sans);
+}
+.light-story .light-steps { margin: 0; padding: 0; list-style: none; color: inherit; }
+.light-story .light-steps li { padding: 0; margin: 0; font: inherit; color: inherit; }
+.light-story .light-steps li::marker { color: var(--button-brass); }
+.light-steps strong { color: #fffaf0; font-weight: 630; }
+.light-chapter :is(#light-result, .light-lab, .light-lab figure, .equation-block) { scroll-margin-top: 85px; }
+#light-result:focus { outline: none; }
+.light-story:has(:is(.light-choices,.light-guess):not([hidden])) .light-controls {
+  grid-row: 3;
+  grid-column: 1/-1;
+  justify-content: flex-end;
+}
+.light-story:has(:is(.light-choices,.light-guess):not([hidden])) figcaption { grid-template-columns: 1fr; }
+.light-story:has(:is(.light-choices,.light-guess):not([hidden])) .light-next { color: #e3eff0; background: none; border-color: #496674; }
+.light-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.light-story:not([data-step]) .light-controls {display:none;}
+.light-story:not([data-step]) .light-steps {list-style: decimal; padding-left: 1em;}
+.light-story .light-next { color: #11242b; background: var(--button-brass); border-color: transparent; font-weight: 580; }
+.light-story .light-next[data-action=advance]::after {content: '→';}
+.light-story .light-next:not(:disabled):hover { background: #ffe7b6; color: #0d2029; border-color: transparent; }
+.light-story .light-back { width: 44px; padding: 0; font-size: 1.2rem; }
+.light-story .light-back:disabled {display:none;}
+.light-choices, .light-guess {
+  grid-column: 1/-1;
+  grid-row: 2;
+  line-height: 1.5;
+  padding: 13px 0 0;
+  border-top: 1px solid #ffffff21;
+  font: 440 .85rem/1.5 var(--font-sans);
+}
+.light-choices > div, .light-guess > div { display: flex; gap: 7px; flex-wrap: wrap; margin: 11px 0; }
+.light-choices button { font-size: .84rem; }
+.light-choices button[aria-pressed=true] { background: #16404a; color: #a4ffff; border-color: #78cdd2; }
+.light-story .light-observation, .light-story .light-verdict { margin: 0; font: inherit; text-indent: 0; color: #a2e2e5; }
+.light-chapter .lesson-more > summary { border: none; padding: 19px 0; font: 460 1.24rem/1.36 var(--font-display); }
+.light-chapter .lesson-more p { text-indent: 0; }
+.light-chapter .study-reflection { margin: 0; border: none; }
+.light-chapter .study-reflection > details { margin: 0; }
+.light-chapter .study-reflection h2 { font-size: clamp(1.25rem, 2.5vw, 1.72rem); margin-top: .7rem; }
+.light-chapter .light-bridge { padding: 1.9rem 0 0; font: 430 1.35rem/1.55 var(--font-display); border-top: 1px solid var(--rule-strong); }
+.light-bridge p { margin: 0; }
+.light-bridge p.light-finish { margin: 1.4rem 0 0; font: 440 .95rem/1.54 var(--font-sans); }
+.page:has(.light-chapter) .nav-links { margin-top: 1.4rem; text-wrap: balance; }
+.page:has(.light-chapter) .nav-links .next { color: var(--brass); text-align: right; font: 450 1.48rem/1.22 var(--font-display); }
+.page:has(.light-chapter) .nav-links .up { flex: none; }
+@media (max-width: 840px) {
+  .light-story figcaption { grid-template-columns: 1fr; }
+  .light-story .light-controls { justify-content: flex-start; }
+  .light-story[data-light-story="5"] .light-choices > div { display:grid; grid-template-columns:1fr 1fr; }
+  .light-story button, .light-story .light-actions button { font-size: .82rem; }
+  .light-story .light-seek { height: 39px; }
+  .light-story .light-choices button { padding: 6px 10px; font-size: .78rem; }
+  .page:has(.light-chapter) .nav-links { display: grid; grid-template-columns: 1fr auto; row-gap: 22px; }
+  .page:has(.light-chapter) .nav-links .next { grid-column: 1/-1; grid-row: 1; text-align: left; }
+}
+@media (max-width: 520px) {
+  .light-chapter .chapter-label { font-size: .62rem; letter-spacing: .105em; }
+  .light-chapter .light-lead { margin-bottom: 1rem; }
+  .light-story > canvas { height: clamp(205px,58vw,269px); }
+  .light-story .light-actions { gap: 9px; padding: 0 14px; }
+  .light-story figcaption { font-size: .97rem; padding: 15px 17px 17px; }
+  .light-story .light-steps { min-height: 4.6em; }
+  .light-story button.light-back { flex: none; }
+  .light-story .light-controls { gap: 7px; }
+  .light-story .light-count { font-size: .7rem; }
+  .light-story .light-name { font-size: .82rem; }
+  .light-story .light-next { flex: 1; }
+  .light-chapter .lesson-more > summary { font-size: 1.12rem; }
+}

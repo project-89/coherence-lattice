@@ -5,7 +5,9 @@ const key = 'coherence-study-v1';
 const origin = location.protocol === 'file:' ? 'https://lattice.project89.org' : location.origin;
 const anchor = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href });
 const button = (text, onclick) => Object.assign(document.createElement('button'), { type:'button', textContent:text, onclick });
-const localUrl = url => window.__COH_ROOT__ + url;
+// Personal study steps are inserted after the static navigation is ready.
+const crossListed = new Set([...document.querySelectorAll('.learn-index [data-course-page]')].map(a => a.dataset.coursePage));
+const localUrl = url => window.__COH_ROOT__ + url + (crossListed.has(url) ? '?guide=learn' : '');
 const pathURL = choices => '/study/?' + new URLSearchParams(choices);
 function read() {
   try {

@@ -672,7 +672,7 @@ function normalizeSym(sym) {
       { label: 'Turn completed', val: `${Math.round(tCur * 100)}%`, col: palette.orange, frac: tCur },
       { label: 'Mean cosine', val: meanCos.toFixed(3), col: palette.blue, frac: Math.max(0, (meanCos + 1) / 2) },
       { label: 'Dimensions used', val: bridgeState.PR.toFixed(2), col: palette.green, frac: bridgeState.PR / 3.0 },
-      { label: 'Balance score', val: bridgeState.Cp.toFixed(2), col: palette.purple, frac: Math.min(1, bridgeState.Cp / 1.8) },
+      { label: 'Map score', val: bridgeState.Cp.toFixed(2), col: palette.purple, frac: Math.min(1, bridgeState.Cp / 1.8) },
     ];
 
     rows.forEach((r, idx) => {

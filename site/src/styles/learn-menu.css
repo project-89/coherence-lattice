@@ -1,0 +1,171 @@
+/* The same map on the meadow, reading pages, journeys and studio notebooks. */
+.sidebar:has(.learn-index) {
+  --learn-ink: color-mix(in srgb, var(--text) 80%, var(--text-soft));
+  --learn-wash: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --learn-line: color-mix(in srgb, var(--text) 13%, var(--surface));
+}
+.sidebar:has(.learn-index) .sidebar-body {
+  padding: 12px 13px 22px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.learn-index { font: 430 .86rem/1.38 var(--font-sans); color: var(--learn-ink); }
+.learn-index .nav-item, .learn-index summary {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  position: relative;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  font: inherit;
+  letter-spacing: normal;
+  color: inherit;
+  text-decoration: none;
+  user-select: auto;
+  text-transform: none;
+  transition: color .14s, background-color .14s;
+}
+.learn-index .nav-item:hover, .learn-index summary:hover { background: var(--surface-well); color: var(--text); }
+.learn-index .nav-item:focus-visible, .learn-index summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.learn-index .nav-item[aria-current] {
+  background: var(--learn-wash);
+  color: var(--accent);
+  font-weight: 560;
+  box-shadow: none;
+}
+.learn-index .nav-item[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: 23% auto 23% 0;
+  width: 2px;
+  background: currentColor;
+  border-radius: 4px;
+}
+.learn-index > .nav-item {
+  margin: 0 0 6px;
+  color: var(--text);
+  font: 450 1.62rem/1.12 var(--font-display);
+  letter-spacing: -.04em;
+}
+.learn-index > .nav-item::before {
+  content: '';
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--brass) 73%, transparent);
+  background: radial-gradient(circle at 77% 24%, var(--brass) 0 2px, transparent 2.8px),
+              radial-gradient(circle at 50% 50%, var(--brass) 0 1.2px, transparent 2px);
+}
+.learn-index > .nav-item[aria-current] { font-weight: 450; }
+.learn-index > section { padding: 13px 0 11px; border-top: 1px solid var(--learn-line); }
+.learn-index h2 {
+  padding: 3px 10px 8px;
+  margin: 0;
+  color: var(--text-soft);
+  font: 580 .654rem/1.5 var(--font-sans);
+  letter-spacing: .145em;
+  text-transform: uppercase;
+}
+.learn-index .nav-num {
+  font: 460 .695rem/1.38 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+  min-width: 1.1rem;
+}
+.learn-index section:first-of-type .nav-num { color: var(--brass); }
+.learn-index .nav-item[aria-current] .nav-num { color: inherit; }
+.learn-index .learn-mark { flex: none; color: var(--accent); }
+.learn-index .learn-branch { position: relative; margin: 0; }
+.learn-index .learn-branch:has(.active) > a:not(.active),
+.learn-index .learn-branch:has(.active) > details > summary { color: var(--accent); }
+.learn-index details { border: 0; padding: 0; margin: 0; background: none; }
+.learn-index summary { list-style: none; justify-content: space-between; cursor: pointer; }
+.learn-index summary::before, .learn-index summary::after, .learn-index summary::-webkit-details-marker { display: none; }
+.learn-index summary svg { color: var(--text-soft); flex: none; }
+.learn-index details[open] > summary svg { transform: rotate(90deg); }
+.learn-index .has-overview > a { margin-right: 38px; }
+.learn-index .has-overview > details > summary {
+  padding: 0;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 38px;
+}
+.learn-index .learn-children {
+  border-left: 1px solid var(--learn-line);
+  padding-left: 6px;
+  margin: 2px 0 7px 11px;
+  font-size: .82rem;
+}
+.learn-index .learn-children .learn-children { margin-left: 7px; }
+.learn-index .learn-children .nav-item, .learn-index .learn-children summary { gap: 7px; padding-left: 7px; }
+.learn-index .learn-children .nav-num-dot { color: var(--accent); }
+.learn-index .learn-children .nav-num-dot::before { display: none; }
+@media (max-width: 1023px) {
+  .sidebar:has(.learn-index) { overflow-y: auto; overscroll-behavior: contain; }
+  .sidebar:has(.learn-index) .sidebar-body { flex: none; overflow: visible; }
+  .sidebar:has(.learn-index) .sidebar-footer { margin-top: auto; }
+  .learn-index .nav-item, .learn-index summary { min-height: 44px; }
+  .learn-index .has-overview > a { margin-right: 44px; }
+  .learn-index .has-overview > details > summary { width: 44px; }
+}
+
+/* Keep enough room for the questions. On phones put site navigation in
+   two short rows so a reader can reach the whole introduction at once. */
+@media (min-width:1024px) {
+  .app-shell:has(.learn-index) { --sidebar-w: clamp(290px, 23vw, 328px); }
+  .app-shell.no-sidebar:has(.learn-index) .sidebar { width: 330px; }
+}
+@media (max-width:1023px) {
+  .sidebar:has(.learn-index) .sidebar-mobile-primary { padding: 8px 13px; }
+  .sidebar:has(.learn-index) .sidebar-section-label { display: none; }
+  .sidebar:has(.learn-index) .sidebar-primary-links { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; }
+  .sidebar:has(.learn-index) .sidebar-primary-link {
+    min-height: 35px;
+    padding: 6px 4px;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    font-size: .76rem;
+  }
+  .sidebar:has(.learn-index) .sidebar-primary-link.active { background: var(--learn-wash); }
+  .learn-index > section { padding-block: 9px; }
+  .learn-index h2 { padding-bottom: 4px; }
+}
+.learn-index .nav-item[aria-current] { scroll-margin-block: min(25vh, 165px); }
+
+.learn-index .learn-branch:has(.learn-mark) .nav-num { min-width: 1.45rem; }
+.learn-index .learn-children .learn-children .nav-num { min-width: 1.1rem; }
+.study-map-switch:not([hidden]) {
+  display: flex;
+  position: sticky;
+  top: -12px;
+  gap: 4px;
+  background: var(--surface);
+  padding: 5px 0 9px;
+  z-index: 3;
+}
+.study-map-switch button {
+  font: 500 .84rem/1.18 var(--font-sans);
+  background: none;
+  color: var(--text-soft);
+  border: 1px solid var(--learn-line);
+  border-radius: 5px;
+  cursor: pointer;
+  min-height: 40px;
+  flex: 1;
+}
+.study-map-switch button[aria-pressed=true] { color: var(--accent); background: var(--learn-wash); border-color: transparent; }
+.study-map-switch button:hover { color: var(--text); border-color: var(--accent); }
+.study-map-panel .nav-item[aria-current] {scroll-margin-block: min(23vh,165px);}
+@media (max-width:1023px) {
+  .study-map-switch:not([hidden]) { position: static; }
+}

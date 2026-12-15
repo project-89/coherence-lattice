@@ -1,15 +1,15 @@
 // Concept labels double as search terms. The same order is exported for tutors,
 // used by the reading plan, and rendered as ordinary links without JavaScript.
 const blocks = [
-  ['first-light','First encounters','Where does a pattern begin?', 'Watch a meadow of lights find a rhythm. Carry that question into language, space and memory.', 'fireflies', [
-    ['01-coherence-theorem','Synchronisation and variety'],['02-frames-and-frame-sector','Frames of reference'],
-    ['03-transformers-and-meaning','Language and meaning'],['04-native-in-the-universe','Waves and space'],['05-native-in-the-living-mind','Memory and change']]],
+  ['first-light','Core journey','From one blink to a memory', 'Follow one light through five experiments. Give it a neighbour, invent a message and look for a trace of the past.', 'fireflies', [
+    ['01-coherence-theorem','How do two lights blink together?'],['02-frames-and-frame-sector','Which turn came first?'],
+    ['03-transformers-and-meaning','Who follows whom?'],['04-native-in-the-universe','How does a wave travel?'],['05-native-in-the-living-mind','Can a nudge leave a trace?']]],
   ['maths','Mathematics from the beginning','How can a number turn?', 'Start with a step on a line. By the end you can read a rotating wave, follow a gradient and ask how much evidence one success gives you.', 'spiral', [
     ['01-number-line','Signed numbers, ratios and units'],['02-functions','Functions, rates and derivatives'],['03-vectors','Vectors, coordinates and length'],
     ['04-unit-circle','Radians, sine and cosine'],['05-complex-numbers','Complex numbers and multiplication'],['06-phasors','Euler’s formula and phasors'],
     ['07-matrices','Matrices, area and orientation'],['08-chance','Probability and evidence'],['09-gradients','Gradients, step size and stability']]],
   ['tier-beginner','Waves and sound','Can you hear two clocks agree?', 'Listen for the slow pulse inside two nearby notes. Then find the places on a vibrating plate where the sand can rest.', 'wave', [
-    ['00-phase-and-sound','Phase, beats and frequency locking'],['01-harmonograph','Harmonographs and ratios'],['02-chladni','Chladni plates'],['03-why-the-pattern','Driven resonance'],['04-chladni-lab','Modes and boundary conditions']]],
+    ['00-phase-and-sound','Phase, beats and frequency locking'],['01-harmonograph','The Harmonograph'],['02-chladni','Chladni plates'],['03-why-the-pattern','Driven resonance'],['04-chladni-lab','Modes and boundary conditions']]],
   ['tier-intermediate','Rotations and spaces','What stays the same when the map turns?', 'Turn a star map, then try to match its reflection. Find which shapes let you close a loop and which leave a trace.', 'rotation', [
     ['01-rotations','Rotations and dot products'],['07-rotation-groups','Rotation groups in two, three and many dimensions'],['svd-procrustes','SVD and orthogonal Procrustes'],
     ['01-topology','Topology'],['02-manifolds','Manifolds and local coordinates'],['03-counting-loops','Winding number']]],
@@ -46,6 +46,11 @@ const blocks = [
 
 // Let a reader search in the terms they remember, including common US spellings.
 const keywords = {
+  '01-coherence-theorem':'oscillator firefly phase coupling synchronization synchronisation rhythm coherence variety',
+  '02-frames-and-frame-sector':'turns frame rotation order noncommutative double cover SO(3) SU(2)',
+  '03-transformers-and-meaning':'language sentence word order meaning word maps Procrustes order',
+  '04-native-in-the-universe':'waves and space pulse wave speed inertia reflection',
+  '05-native-in-the-living-mind':'adaptive links memory and change history learning CLR coupling',
   '02-functions':'calculus slope velocity tangent',
   '03-vectors':'linear algebra Pythagoras components',
   '04-unit-circle':'trigonometry trig wave',

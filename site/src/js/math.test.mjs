@@ -1280,8 +1280,8 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     if (!lrh.includes('<span class="nav-num nav-num-dot" aria-hidden="true">&middot;</span><span class="nav-title">Sound Workshop</span>')) {
       sidebarErrs.push('learn/index.html unnumbered Sound Workshop missing nav-num-dot rail spacer');
     }
-    if (!lrh.includes('<span class="nav-num">01</span><span class="nav-title">The Harmonograph</span>')) {
-      sidebarErrs.push('learn/index.html nested .nav-subitem missing split nav-num + nav-title');
+    if (!lrh.includes('<span class="nav-num">02</span><span class="nav-title">The Harmonograph</span>')) {
+      sidebarErrs.push('learn/index.html Harmonograph should be lesson 02, after Phase, beats and frequency locking');
     }
   }
   if (papersHubRawForSidebar) {

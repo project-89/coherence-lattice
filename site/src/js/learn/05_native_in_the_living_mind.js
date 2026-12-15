@@ -65,8 +65,8 @@ import {
   function updateStatus() {
     const label = rings.quietSteps ? 'Less noise in both rings. No new signal enters.'
       : rings.receivingCue ? 'The cue is entering the first group in both rings.'
-      : current().gateAmp > .2 ? 'The output is open. Watch how long the signal lasts.'
-      : 'The output is quiet. Try a cue or compare the links.';
+      : current().gateAmp > .2 ? 'The response is active. Watch how long the signal lasts.'
+      : 'The response is quiet. Try a cue or compare the links.';
     if (statusEl.textContent !== label) statusEl.textContent = label;
   }
 
@@ -246,7 +246,7 @@ import {
     ctx.textAlign = 'left';
     ctx.fillStyle = palette.text;
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    ctx.fillText('Output gate', gx + 14, gy + 24);
+    ctx.fillText('Response', gx + 14, gy + 24);
     ctx.fillStyle = palette.textFaint;
     ctx.font = '10px "SF Mono", "IBM Plex Mono", monospace';
     ctx.fillText('Signal over time', gx + 14, gy + 40);
@@ -287,11 +287,11 @@ import {
     const rx = barX + barW + 18;
     ctx.fillStyle = gateOpen ? palette.green : palette.textSoft;
     ctx.font = '600 12px "SF Mono", "IBM Plex Mono", monospace';
-    ctx.fillText(gateOpen ? 'GATE OPEN' : 'SILENT', rx, barY + 20);
+    ctx.fillText(gateOpen ? 'ACTIVE' : 'SILENT', rx, barY + 20);
 
     ctx.fillStyle = palette.textFaint;
     ctx.font = '10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    ctx.fillText(muEff > 0 ? 'Growth possible' : 'Signal decaying', rx, barY + 38);
+    ctx.fillText(muEff > 0 ? 'Can grow' : 'Fading', rx, barY + 38);
 
     // Live Stuart-Landau waveform box
     const wfX = rx;

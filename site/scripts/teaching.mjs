@@ -23,6 +23,20 @@ function equations(html) {
   return list;
 }
 
+// Keep the tutor's instructions in lockstep with the visible controls.
+// A novice can take the first action before hearing any of the later ones.
+function walkThrough(html) {
+  const steps=[...html.matchAll(/<li data-title="([^"]+)" data-action="([^"]*)">([\s\S]*?)<\/li>/g)];
+  if (!steps.length) return {};
+  return {
+    walkthrough:steps.map(([,title,action,text])=>({
+      title, action:action||null, notice:text.replace(/<[^>]+>/g,'').trim()
+    })),
+    comparisons:[...html.matchAll(/<button [^>]*data-effect="([^"]+)"[^>]*>([^<]+)<\/button>/g)]
+      .map(([,result,action])=>({action,result}))
+  };
+}
+
 function instruments(html) {
   // Only controls present at page load. Some labs create more controls after opening.
   return [...html.matchAll(/<(canvas|button|input|select)\b[^>]*>/g)].flatMap(([tag, element]) => {
@@ -62,7 +76,7 @@ export function buildCurriculum({ pages, sources, registry, srcDir, distDir, exp
           explorer: '/lean/explorer.html?node=' + encodeURIComponent(decl) });
       }
       write(file, {
-        version: 1, url, ...lesson, prerequisites,
+        version: 1, url, ...lesson, prerequisites, ...walkThrough(html),
         instruments: instruments(html), equations: equations(html), lean, unindexed,
         scope: 'The activity is a teaching example. Treat the challenge as a question. Follow the linked chapter for evidence and limits. Only cite an indexed theorem after checking its statement, assumptions and revision. Unindexed links require separate verification.',
         curriculum: '/data/curriculum.json',
@@ -140,15 +154,15 @@ export function renderLesson(body, info, esc, guide) {
         <details><summary>About this lesson</summary><p>${original}</p></details>
       </header>`);
   }
+  const core = url.startsWith('/learn/');
   const checkpoint = `<section class="study-reflection" aria-label="Reflect on this lesson" data-study-url="${url}" data-file="${file}">
-    <div class="chapter-label">A question to take with you</div>
+    ${core ? '<details class="lesson-more"><summary>One more question · Study with an agent</summary>' : '<div class="chapter-label">A question to take with you</div>'}
     <h2>${esc(info.challenge)}</h2>
     <details>
       <summary>Test a common assumption</summary>
       <p>Someone suggests “${esc(info.misconception)}” How would you respond?</p>
       <details><summary>Compare your reasoning</summary><p>${esc(info.correction)}</p></details>
     </details>
-    <div class="study-progress" hidden></div>
     <div class="study-links">
       <a href="{{ROOT}}/curriculum/#${course.id}">Full syllabus</a>
       <a href="{{ROOT}}/study/">My study plan →</a>
@@ -156,6 +170,9 @@ export function renderLesson(body, info, esc, guide) {
       <a href="{{ROOT}}${file}">Lesson JSON</a>
     </div>
     <textarea hidden aria-label="Lesson prompt" readonly></textarea>
+    ${core ? '</details>' : ''}
+    <div class="study-progress" hidden></div>
   </section>`;
+  if (core) return study + body.replace('<footer class="light-bridge">', () => checkpoint + '<footer class="light-bridge">');
   return study + body + checkpoint;
 }

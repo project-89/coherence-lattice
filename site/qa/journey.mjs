@@ -60,6 +60,7 @@ try {
       await page.click('.recall-option[data-choice="' + answer + '"]');
       assert.ok((await text('.recall-feedback')).trim());
     }
+    await page.click('#rings > summary');
     await page.click('#mind-frozen');
     await page.click('#mind-sleep');
     assert.equal(await page.$eval('#mind-frozen', b => b.ariaPressed), 'true');

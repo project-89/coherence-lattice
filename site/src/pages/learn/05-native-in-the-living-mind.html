@@ -1,23 +1,19 @@
 <!-- @meta
 {
-  "title": "05. What stays after a signal fades?",
+  "title": "05. Can a nudge leave a trace?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "What stays after a signal fades?",
-  "description": "The first crossing of a meadow leaves a faint trace. Take that route every day and a path appears. Tomorrow, the shape of the grass may guide someone who has never walked there.",
+  "subtitle": "Can a nudge leave a trace?",
+  "description": "Give two pairs different pasts. Match their hands, wait, then give each the same tap.",
   "prev": {
-    "label": "04. Waves",
+    "label": "04. How does a wave travel?",
     "href": "/learn/04-native-in-the-universe.html"
   },
   "next": null,
   "prerequisites": [
     {
-      "label": "01. Rhythm",
-      "href": "/learn/01-coherence-theorem.html"
-    },
-    {
-      "label": "03. Meaning",
-      "href": "/learn/03-transformers-and-meaning.html"
+      "label": "04. How does a wave travel?",
+      "href": "/learn/04-native-in-the-universe.html"
     }
   ],
   "layerTags": [
@@ -27,6 +23,7 @@
     "boundary"
   ],
   "scripts": [
+    "/js/learn/story.js",
     "/js/learn/05_native_in_the_living_mind.js"
   ],
   "noAmbient": true,
@@ -35,12 +32,77 @@
 }
 @endmeta -->
 
-<article class="learn-chapter">
-<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 05 of 05</span></nav>
-<h1>What stays after a <em>signal</em> fades?</h1>
-<p>The first crossing of a meadow leaves a faint trace. Take that route every day and a path appears. Tomorrow, the shape of the grass may guide someone who has never walked there.</p>
-<p class="try-this"><strong>Try this.</strong> Choose <strong>Send cue</strong>. Two rings receive the same signal. Pause, then switch between <strong>Fixed connections</strong> and <strong>Changing connections</strong>. Which links have grown stronger?</p>
+<article class="learn-chapter light-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/#trail-heading">← Core journey</a><span>Lesson 5 of 5</span></nav>
+<h1>Can a nudge leave a <em>trace?</em></h1>
+<p class="light-lead">Take two pairs of our clocks. Imagine turning with them, so hands keeping the usual beat look still. Give one pair a different past. Can you find it again?</p>
 
+<figure class="light-story" id="light-5" data-light-story="5">
+  <canvas id="light-view-5" width="900" height="372" aria-label="A and B each have a gold and a blue clock. After B’s early nudge, all hands are set upright. A later equal tap turns Blue farther in A. Swapping the connections reverses the effect."></canvas>
+  <div class="light-actions" hidden>
+    <button type="button" id="light-play" class="light-play">Play</button>
+    <input type="range" id="light-seek" class="light-seek" aria-label="Move through the experiment" min="0" max="100" step="1" value="0">
+    <span class="light-count" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    <div aria-live="polite" aria-atomic="true">
+      <strong class="light-name"></strong>
+      <ol class="light-steps">
+        <li data-title="Two different pasts" data-action="">Watch the lower pair, B. Its gold hand gets nudged almost half a turn. A stays together. In each pair, the pull between the hands can change.</li>
+        <li data-title="A quiet wait" data-action="Line up all four hands">We set every hand back to the top and wait. The links keep changing out of sight. Can you still tell which pair got the nudge?</li>
+        <li data-title="The same test" data-action="Tap both gold hands">Turn both gold hands a quarter turn. Compare how far the two blue hands move. Try swapping just the links before repeating the tap.</li>
+      </ol>
+    </div>
+    <div class="light-choices" hidden>
+      <span>Repeat the test with one change</span>
+      <div role="group" aria-label="Repeat the test with one change">
+        <button type="button" id="light-option-keep" value="keep" data-effect="Blue moves farther in A. The stronger pull is in the pair that started together." aria-pressed="false">Keep links</button>
+        <button type="button" id="light-option-swap" value="swap" data-effect="Now Blue moves farther in B. The stronger response follows the link." aria-pressed="false">Swap links</button>
+        <button type="button" id="light-option-match" value="match" data-effect="Both links now have the same strength. Watch the two blue hands move together." aria-pressed="false">Match links</button>
+        <button type="button" id="light-option-wait" value="wait" data-effect="After a much longer wait, both hands turn about 45°. A tiny difference remains, too small to see here." aria-pressed="false">Wait longer</button>
+      </div>
+      <p class="light-observation" role="status"></p>
+    </div>
+    <div class="light-controls">
+      <button type="button" id="light-back" class="light-back" aria-label="Previous step" disabled>←</button>
+      <button type="button" id="light-next" class="light-next">Line up all four hands</button>
+    </div>
+  </figcaption>
+</figure>
+
+<h2 id="light-result" tabindex="-1">A memory small enough to test</h2>
+<p>In A, the hands spent more time together and the link grew stronger. In B, the early nudge weakened the pull. When we lined up the hands, the links were still different.</p>
+<p>Exchange the links and the larger response moves with them. Give both pairs the same link strength and the difference disappears. That is how we can tell where this little trace of the past was stored.</p>
+<p>Try <strong>Wait longer</strong>. While the hands rest together, the weaker link catches up. Eventually the two responses look the same. Even a real trace can fade.</p>
+
+<section class="recall-check" data-recall-id="learn-05" data-answer="b" aria-labelledby="recall-05-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-05-q">We make both links equally strong just before the test. What do you expect?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="We tap the two pairs at the same moment. Can anything else tell them apart now?">A still moves farther because it went first.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Yes. The hands and the links now match. The same tap gives the same response.">Both blue hands move the same amount.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="The links are still there. They’re equally strong, so the hands move by the same amount.">Neither blue hand will move.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="lesson-more light-maths">
+  <summary>How much farther does Blue move on the first step?</summary>
+  <p>The tap puts Gold a quarter turn ahead. The sine of a quarter turn is one. Blue’s extra speed is therefore the link strength itself. Multiply by one short time step to get the angle moved.</p>
+  <div class="equation-block" id="eq-learn-living-mind">
+    $$
+    \htmlData{symbol=contrast}{\htmlClass{eq-symbol state}{\Delta\theta}} = \htmlData{symbol=duration}{\htmlClass{eq-symbol param}{h}}\,(\htmlData{symbol=linkA}{\htmlClass{eq-symbol struct}{K_A}}-\htmlData{symbol=linkB}{\htmlClass{eq-symbol struct}{K_B}})
+    $$
+    <p class="eq-prompt">Choose a coloured symbol for its meaning and pronunciation.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">We normally wait 60 steps before the tap. <strong>Wait longer</strong> adds 1,000 quiet steps. The picture shows twenty steps after the tap. This equation describes only the first. With the original links and wait, that first difference is about 2.1 degrees. Both hands and links then change, so the later steps need fresh calculations.</div>
+  </div>
+  <p>The Lean result <a href="{{ROOT}}/data/genesis/Wake.lean"><code>read_after_wait</code></a> assumes two already unequal link strengths between zero and four, aligned hands during a finite wait, a particular update and a quarter turn at one neighbour. It bounds the first response difference in exact arithmetic. The browser uses rounded numbers. You can inspect the <a href="{{ROOT}}/curriculum/living-k/sections/02-the-rule.html">rule for changing a link</a> or try the <a href="{{ROOT}}/genesis/">larger experiment in Genesis</a>.</p>
+  <p><a href="{{ROOT}}/js/learn/first-light.js">Read the calculation behind this picture</a></p>
+</details>
+<details class="lesson-more light-lab" id="rings">
+  <summary>What could fool us in a larger ring?</summary>
+<p>Here is an earlier, harder example. Watch the changing connections before you send a cue. Some grow stronger on their own. Each group already has a rhythm. Now send a cue and compare with the fixed connections.</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-mind">
   <canvas id="canvas-learn-mind" width="760" height="340" aria-label="A ring of interacting clocks and an output gauge. Compare fixed and adapting links during a cue or quiet interval."></canvas>
   <div class="learn-controls-bar">
@@ -56,100 +118,12 @@
   <div class="learn-status-line" id="mind-status" aria-live="off">Try a cue and watch the connections.</div>
   <figcaption>Thicker lines mean stronger links. The gauge shows how strongly the ring responds. Switching views keeps both rings at the same moment.</figcaption>
 </figure>
-<h2>When the path changes the next crossing</h2>
-<p>Remember the clocks? Before, we set the strength of their pull by hand. Now the timing of the clocks can change the links themselves. The links in turn affect how the clocks respond next time. That loop gives us a place to look for memory.</p>
-<p>Try a <strong>Quiet interval</strong>. It cuts off the cue and turns down the background noise in both rings for a short time. Watch the links. They can keep changing even after the signal fades. What might happen if the system could revisit an experience on its own?</p>
-<p><strong>What the controls tell us.</strong> Both rings start with the same three groups, rhythms and links. They share the same noise, signals and output rule. Only one can adjust its links. Both can give an output. Neither replays a stored experience in this demonstration.</p>
-<h2>How would we know it remembered?</h2>
-<p>Give two otherwise identical systems different experiences. Wait for the signals to die away. Ask both the same question. If their answers differ, we have a clue. Swap only the changed connections between them and see if the answers follow. Now we can ask what carried that memory.</p>
-<section class="recall-check" data-recall-id="learn-05" data-answer="b" aria-labelledby="recall-05-q">
-  <div class="recall-kicker">Try your intuition</div>
-  <h3 class="recall-question" id="recall-05-q">How could you test whether quiet replay helps?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="The two systems had different experiences before the quiet period. Can you keep those experiences the same?">Compare a system that got the cue with one that never got it.</button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly. Keep everything else the same and check for a later benefit. A fair test can also find that replay made no difference.">Make two copies after the cue. Allow replay in one, wait equally long in both, then test both.</button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="A bright signal can fade without leaving a useful trace. What happens when a later cue arrives?">Look for the brightest point during replay.</button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-<p>The hope behind this work is that a system could keep learning from experience close to the people who use it. We want to find out how much can happen through local interactions, how little energy that could take, and whether others can understand and reproduce it. An output signal alone tells us nothing about what it feels like to be that system.</p>
-<details class="lesson-more">
-  <summary>What happened in the experiments?</summary>
-<p>The separate experiments below test specific functions, including whether a system retains information. A test of passive brain recordings failed our original criterion for distinguishing states of awareness. That result led us to study responses to a disturbance instead.</p><section class="real-data-strip" id="learn5-real-receipts" aria-label="Measured Living Mind empirical receipts"></section><div class="lab-embed-grid">
-  <a class="lab-embed-card" href="{{ROOT}}/labs/what-shape-is-a-mind.html">
-    <span class="lab-badge">Interactive Essay &middot; Geometry of Mind</span>
-    <h3>What Shape Is a Mind?</h3>
-    <p>Walk through loops, toroidal winding, parallel-transport curvature, and liquid-crystal poise&mdash;paired with the evidence and its limits.</p>
-    <span class="lab-cta">Open Interactive Essay &rarr;</span>
-  </a>
-
-  <a class="lab-embed-card" href="{{ROOT}}/mind/">
-    <span class="lab-badge">Track 4 &middot; Full Architecture</span>
-    <h3>Living Mind &amp; Brain Geometry</h3>
-    <p>Inspect the 18-organ Rust/Python organism, working-context latches, non-Abelian spinor obstructions, and the Geometry of Consciousness campaign.</p>
-    <span class="lab-cta">Explore Track 4 &rarr;</span>
-  </a>
-</div>
-</details>
-<details class="lesson-more">
-  <summary>How a connection can change over time</summary>
-<div class="equation-block" id="eq-learn-living-mind">
-  <div class="eq-status-row">
-    <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
-    <span class="status-pill measured">Audited Organism &amp; Honest Human Nulls</span>
-  </div>
-  $$
-  \begin{aligned}
-  \htmlData{symbol=dK_dt}{\htmlClass{eq-symbol op}{\frac{dK_{ij}}{dt}}} &= \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\,\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol state}{\cos(\Delta\theta_{ij})}} - \frac{2\,\htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}}{r}\right) + \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\,\htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}}\,S_{ij} \\
-  \dot{a}_{\text{speak}} &= \big(\htmlData{symbol=mu_gate}{\htmlClass{eq-symbol param}{\mu_{\text{gate}}}} - a_{\text{speak}}^2\big)\,a_{\text{speak}}
-  \end{aligned}
-  $$
-  <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
-  <div class="eq-detail"></div>
-  <div class="eq-howitworks">
-    The ring uses a simplified version of these equations. It omits the extra structural term, keeps link strengths nonnegative and gives a growing output a small starting push. In the first line, the strength of a connection can grow or shrink depending on phase agreement, maintenance cost and a structural term. The second line describes an output amplitude. A positive gate parameter allows a small nonzero signal to grow. Checking whether a signal is trustworthy is a separate problem.
-  </div>
-  <div class="eq-provenance">
-    <span>Lean 4:</span>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>clr_eq_clrDrift</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.MouthCapture.organism_held_out"><code>MouthCapture.organism_held_out</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PathHazardThoughtTransitiveConsolidationAndPolarityLaws.cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing"><code>cross_day_sleep_consolidation</code></a>
-  </div>
-</div>
-</details>
-<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/living-k/">Study a single adaptive connection →</a></p>
-<details class="receipt-drawer">
-  <summary>Explore the Lean proofs and their limits</summary>
-  <div class="receipt-body">
-    <p>PRELIMINARY / EXPLORATORY · These results belong to particular experiments. A proof about one update or readout does not establish human-like thought, consciousness or a general advantage from replay.</p>
-    <ul>
-      <li><strong>Living organism milestones (<code>living-mind v0.34.0-dev</code> &amp; <code>zero_nn v0.17.0</code>):</strong>
-        Zero-dependency Rust core passing <code>25/25</code> tests; <code>d463 LANGUAGE-3: PASS</code> (<code>6/6</code> primary Holm, <code>14/14</code> gates); <strong>15-step autonomous inner monologue</strong> (<code>0.9956</code> 50,257-word readout); label-free Stuart&ndash;Landau <strong>Voluntary Mouth Gate</strong> (<code>AUROC = 1.0000</code>, <code>600/600</code> precision, no false positives on that test); <strong>10,240-oscillator spontaneous organogenesis</strong> (<code>K = 8</code>, <code>ARI = 1.0000</code>, Grassmann <code>0.9974</code>); 4-day sleep consolidation into <code>FoldCoreArchive v0.2.2</code> (<code>0.9919</code> retention vs. <code>0.4435</code> stay-awake); and <code>d410</code> working-context latch (<code>87.08%</code> vs. <code>48.33%</code>).
-      </li>
-      <li><strong>Machine-checked Lean 4 theorems (<code class="nowrap">{{LEAN_SORRY}} sorry</code>):</strong>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Foundation.Rung0.Spine.clr_eq_clrDrift</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.MouthCapture.organism_held_out"><code>MouthCapture.organism_held_out</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PathHazardThoughtTransitiveConsolidationAndPolarityLaws.cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing"><code>cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing</code></a>, and
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_sphere_exact_positive"><code>gauss_egregium_sphere_exact_positive</code></a>.
-      </li>
-      <li><strong>Honest falsifications &amp; pivot:</strong>
-        In <code>GoC v0.6.0+</code>, blind passive-static human EEG/Sleep/ECoG campaigns (<code>ds005620</code>, <code>ANPHY-Sleep</code>, <code>PRIOS</code>, <code>NHD-REM</code>) explicitly fired <strong><code>F3-passive-static</code></strong>, locking further passive static claims and pivoting to Lean invariance theorems and causal perturbational <code>protocols-v0.9</code> (read <a href="{{ROOT}}/papers/geometry-of-consciousness/">GoC Preprint v4.4</a>). Earlier delayed-credit decay <code>d411</code> (<code>24.5%</code> at $\Delta = 32$) also remains permanently published as falsified.
-      </li>
-    </ul>
-  </div>
+<p>Thicker lines show stronger links. The meter lights up when activity crosses a threshold. Both rings receive the same input. Even without a cue, links inside a group can grow. We couldn’t tell which cue had been sent just by seeing those thicker links. That is why we tested the smaller pairs with different pasts and a common tap.</p>
+<p>Try <a href="{{ROOT}}/curriculum/living-k/">the course on changing connections</a> and explore <a href="{{ROOT}}/journeys/mind/">The Emergence of Mind</a>.</p>
 </details>
 
-<section class="trail-library" aria-labelledby="journey-complete-heading">
-  <div class="chapter-label">A place to start again</div>
-  <h2 id="journey-complete-heading">Which question stayed with you?</h2>
-  <p>You’ve followed a rhythm through a crowd, a turn through a sentence and a wave through a changing world. Our open question is whether one law could connect these stories. You’re invited to help us find out.</p>
-  <a href="{{ROOT}}/curriculum/"><strong>Learn the mathematics</strong><span>Build from simple cycles to the rules behind the models.</span></a>
-  <a href="{{ROOT}}/lean/"><strong>Read a proof with us</strong><span>Find what follows from each assumption.</span></a>
-  <a href="{{ROOT}}/papers/"><strong>Read the research</strong><span>Compare the claims with the evidence.</span></a>
-  <a href="{{ROOT}}/agents/?role=frontier"><strong>Bring your agent</strong><span>Choose an open question to investigate together.</span></a>
-  <a href="{{ROOT}}/contribute/"><strong>Join the work</strong><span>Help someone else learn, test an idea or support the project.</span></a>
-</section>
-
-
+<footer class="light-bridge">
+  <p>We started with a blinking light. We found a way for lights to keep time, for turns to carry order, for a disturbance to travel, and for an experience to change a connection. Now comes the question behind our research. <em>When does keeping a trace help a system do something better the next time?</em></p>
+<p class="light-finish">This is the end of the core journey. <a href="{{ROOT}}/learn/#journeys">Choose your next journey</a> in mathematics, physics or mind. To follow the <a href="{{ROOT}}/curriculum/">full syllabus</a> in order, start with the number line below.</p>
+</footer>
 </article>

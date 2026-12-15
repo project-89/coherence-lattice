@@ -1,21 +1,21 @@
 <!-- @meta
 {
-  "title": "02. Can a turn leave a memory?",
+  "title": "02. Which turn came first?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "Can a turn leave a memory?",
-  "description": "Hold a book with its cover facing you. Tip the top away from you, then turn the book sideways. If you began again and swapped those two moves, where would the cover face?",
+  "subtitle": "Which turn came first?",
+  "description": "Spin a dial and tip it away from you. Reverse the moves and follow the gold dot.",
   "prev": {
-    "label": "01. Rhythm",
+    "label": "01. How do two lights blink together?",
     "href": "/learn/01-coherence-theorem.html"
   },
   "next": {
-    "label": "03. Meaning",
+    "label": "03. Who follows whom?",
     "href": "/learn/03-transformers-and-meaning.html"
   },
   "prerequisites": [
     {
-      "label": "01. Rhythm",
+      "label": "01. How do two lights blink together?",
       "href": "/learn/01-coherence-theorem.html"
     }
   ],
@@ -26,6 +26,7 @@
     "boundary"
   ],
   "scripts": [
+    "/js/learn/story.js",
     "/js/learn/02_frames_and_frame_sector.js"
   ],
   "noAmbient": true,
@@ -34,12 +35,66 @@
 }
 @endmeta -->
 
-<article class="learn-chapter">
-<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 02 of 05</span></nav>
-<h1>Can a turn leave a <em>memory?</em></h1>
-<p>Hold a book with its cover facing you. Tip the top away from you, then turn the book sideways. If you began again and swapped those two moves, where would the cover face?</p>
-<p class="try-this"><strong>Try this.</strong> Choose <strong>Pitch → Yaw</strong> to move the first set of arrows. Predict the second pose before pressing <strong>Yaw → Pitch</strong>.</p>
+<article class="learn-chapter light-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/#trail-heading">← Core journey</a><span>Lesson 2 of 5</span></nav>
+<h1>Which turn came <em>first?</em></h1>
+<p class="light-lead">Imagine holding the little clock still, with the gold dot at the top. You can spin it like a record. You can also tip the top away from you.</p>
 
+<figure class="light-story" id="light-2" data-light-story="2">
+  <canvas id="light-view-2" width="900" height="372" aria-label="Two matching dials viewed from a slight angle. A clockwise spin followed by a tip sends the gold dot to the right. A tip followed by the spin sends it to the back."></canvas>
+  <div class="light-actions" hidden>
+    <button type="button" id="light-play" class="light-play">Play</button>
+    <input type="range" id="light-seek" class="light-seek" aria-label="Move through the experiment" min="0" max="100" step="1" value="0">
+    <span class="light-count" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    <div aria-live="polite" aria-atomic="true">
+      <strong class="light-name"></strong>
+      <ol class="light-steps">
+        <li data-title="One way round" data-action="">The left dial spins a quarter turn clockwise, then tips away a quarter turn. The gold dot ends up on the right. Predict where it will be if we tip first.</li>
+        <li data-title="Same moves, other order" data-action="Reverse the moves">The right dial tips first. Its dot now points away from you. The spin leaves it there. Look at the two hands side by side.</li>
+        <li data-title="Keep the dial flat" data-action="Try two flat turns">Now each dial spins a quarter turn and an eighth of a turn. One takes the long step first. Can you tell which from the finish alone?</li>
+      </ol>
+    </div>
+    <div class="light-controls">
+      <button type="button" id="light-back" class="light-back" aria-label="Previous step" disabled>←</button>
+      <button type="button" id="light-next" class="light-next">Reverse the moves</button>
+    </div>
+  </figcaption>
+</figure>
+
+<h2 id="light-result" tabindex="-1">A pose can hold a clue</h2>
+<p>With two flat spins, you can just add up how far you turned. A quarter plus an eighth gives three eighths either way.</p>
+<p>Tipping the dial changes which way the hand points in space. Now it makes a difference which move comes first. Even after the motion stops, the final pose can give away the order.</p>
+
+<section class="recall-check" data-recall-id="learn-02" data-answer="c" aria-labelledby="recall-02-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-02-q">You find the dot pointing right. One spin and one tip started with the dot at the top. Which came first?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Tip first and the dot points away. Spinning about that same front-to-back line leaves it there.">The tip.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="That works with two flat spins. Here the tip takes the dot out of the flat circle.">Either order would do.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Yes. The spin takes the dot to the right. The tip turns around the line through that very spot.">The spin.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="lesson-more light-maths">
+  <summary>How do you write the order of two moves?</summary>
+  <p>Start at the innermost letter. On the left, S takes the dot from the top to the right. T leaves it there. On the right, T takes it to the back. S then leaves it there.</p>
+  <div class="equation-block" id="eq-learn-mother-frame">
+    $$
+    \htmlData{symbol=tip}{\htmlClass{eq-symbol op}{T}}(\htmlData{symbol=spin}{\htmlClass{eq-symbol op}{S}}(\htmlData{symbol=start}{\htmlClass{eq-symbol state}{p}}))\ \htmlData{symbol=different}{\htmlClass{eq-symbol struct}{\ne}}\ \htmlData{symbol=spin}{\htmlClass{eq-symbol op}{S}}(\htmlData{symbol=tip}{\htmlClass{eq-symbol op}{T}}(\htmlData{symbol=start}{\htmlClass{eq-symbol state}{p}}))
+    $$
+    <p class="eq-prompt">Choose a coloured symbol for its meaning and pronunciation.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">The lines we turn around stay fixed in the room. This example of <strong>noncommutativity</strong> shows that some rotations give different results when their order changes.</div>
+  </div>
+  <p>Follow <a href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">the mathematics of rotations</a>. In Lean, compare the <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto">circle</a> and <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineSU2.su2Energy_eq_motherEnergy">spin</a> cases of the shared energy law. Those identities concern the energy used to couple systems. Here you turned one dial by hand.</p>
+  <p><a href="{{ROOT}}/js/learn/first-light.js">Read the calculation behind this picture</a></p>
+</details>
+<details class="lesson-more light-lab" id="frames">
+  <summary>Go further with three arrows on a book</summary>
+<p>Imagine a book with one arrow along its top, one up the spine and one pointing out of the cover. Together the arrows form a <strong>frame</strong>. Here the two moves are a tilt (pitch) and a turn around an upright line (yaw). Follow just the arrow coming out of the cover. A product of two moves is read from right to left.</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-frame-order">
   <canvas id="canvas-learn-frame-order" width="760" height="300" aria-label="Side-by-side 3D orientation frames demonstrating non-commutativity of Pitch then Yaw versus Yaw then Pitch"></canvas>
   <div class="learn-controls-bar">
@@ -52,23 +107,10 @@
   <div class="learn-status-line" id="frame-order-status" aria-live="off">Both frames start facing the same way.</div>
   <figcaption>Follow the tip of one coloured arrow. Pitch tilts the frame around one axis. Yaw turns it around another.</figcaption>
 </figure>
-<h2>The order is still there</h2>
-<p>A set of arrows that tells you which way an object faces is a <strong>frame</strong>. Each frame got the same two quarter turns around the same fixed axes. You can tell which turn came first just by looking at the final pose.</p>
-<p>Try that with a clock hand. Move it forward one hour, then three. Swap those steps and the hand still ends up four hours ahead. The turns on a clock can trade places. The two turns of our book can’t. Mathematicians call this <strong>noncommutativity</strong>.</p>
-<p>That gives us a clue about memory. In this example the present shape carries a trace of the past. Many other routes could still end at that same shape. To read the entire past back, we’d need more clues.</p>
-<section class="recall-check" data-recall-id="learn-02" data-answer="c" aria-labelledby="recall-02-q">
-  <div class="recall-kicker">Try your intuition</div>
-  <h3 class="recall-question" id="recall-02-q">Which pair of moves could you distinguish from their final poses here?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="Both moves add up to four hours on the clock face.">One hour then three hours, or three then one.</button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="The hand comes back to its starting position. Its final pose alone cannot distinguish those moves.">One full turn of a clock hand, or no turn at all.</button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Yes. These two turns around different axes leave different final poses when you swap them.">Pitch then yaw, or yaw then pitch.</button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-<h2>One more twist</h2>
-<p>Imagine a ribbon tied to the back of the book. Even when the cover comes back to face you, the ribbon can keep a trace of the journey.</p>
-<p class="try-this"><strong>Try this.</strong> Slide to 360°. Compare the cube with the moving marker. Now keep going to 720°. When do both come home?</p>
+</details>
+<details class="lesson-more light-lab" id="ribbon">
+  <summary>Why does the ribbon take two full turns?</summary>
+<p>The ribbon illustrates a way to keep track of rotations called a <strong>spinor</strong>. Move the slider to 360°. The visible object is back in its starting pose, while the spinor has changed sign. Keep going to 720° and the sign returns too.</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-spinor">
   <canvas id="canvas-learn-spinor" width="760" height="290" aria-label="Interactive Dirac belt and SU(2) spinor hemisphere showing a sign flip at 360 degrees and untwisting at 720 degrees"></canvas>
   <div class="learn-controls-bar">
@@ -80,9 +122,8 @@
   <div class="learn-status-line" id="spinor-sign-status" aria-live="off">Slide through one turn, then another.</div>
   <figcaption>The ribbon is an illustration. The marker represents a spinor, a way of tracking turns where two opposite points correspond to the same visible pose.</figcaption>
 </figure>
-<details class="lesson-more">
-  <summary>See what happens when a whole field can turn</summary>
-<p>Switch between flat arrows that turn in a plane and arrows that can tip out of it. Compare the centres and the edges of the patterns. These are illustrations of geometry.</p><figure class="interactive-panel learn-toy-stage" id="fig-learn-sector">
+<p>Now compare a pattern of flat arrows with one that can tip out of the plane. Watch the centres and edges. These are illustrations of geometry.</p>
+<figure class="interactive-panel learn-toy-stage" id="fig-learn-sector">
   <canvas id="canvas-learn-sector" width="760" height="320" aria-label="Interactive comparison between a 2D U(1) Phase Sector vortex and a 3D SU(2) Frame Sector Hopf Skyrmion texture"></canvas>
   <div class="learn-controls-bar">
     <div class="control-actions">
@@ -92,60 +133,10 @@
   </div>
   <figcaption>The flat vortex turns around its centre. The second texture can point up at its centre and down at the rim.</figcaption>
 </figure>
-</details>
-<details class="lesson-more">
-  <summary>One equation for clocks and frames</summary>
-<div class="equation-block" id="eq-learn-mother-frame">
-      <div class="eq-status-row">
-        <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
-        <span class="status-pill identity">One Law for Phase &amp; Frame</span>
-      </div>
-      $$
-      \begin{aligned}
-      \htmlData{symbol=H_mother}{\htmlClass{eq-symbol struct}{H_G(U)}} &= -\sum_{i,j} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}\,\htmlData{symbol=ReTr}{\htmlClass{eq-symbol op}{\operatorname{Re}\operatorname{Tr}}}\!\Big(\htmlData{symbol=U_i}{\htmlClass{eq-symbol state}{U_i^\dagger}}\,\htmlData{symbol=R_ij}{\htmlClass{eq-symbol struct}{R_{ij}}}\,\htmlData{symbol=U_j}{\htmlClass{eq-symbol state}{U_j}}\Big) \\
-      \htmlData{symbol=n_hopf}{\htmlClass{eq-symbol state}{\mathbf{n}(U_i)}} &= \htmlData{symbol=U_i}{\htmlClass{eq-symbol state}{U_i}}\,\sigma_3\,\htmlData{symbol=U_i}{\htmlClass{eq-symbol state}{U_i^\dagger}} \in S^2
-      \end{aligned}
-      $$
-      <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
-      <div class="eq-detail"></div>
-      <div class="eq-howitworks">
-    Carry one frame along a connection, then compare it with its neighbour. For clocks with no extra turn along the link, that comparison becomes the cosine of a phase difference. For frames the same mathematical form can handle rotations whose order matters.
-  </div>
-      <div class="eq-provenance">
-        <span>Lean 4:</span>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto"><code>motherEnergy_u1_eq_kuramoto</code></a>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineSU2.su2Energy_eq_motherEnergy"><code>su2Energy_eq_motherEnergy</code></a>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"><code>bridge8_skyrme_hopf</code></a>
-      </div>
-    </div>
-</details>
-<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/gauge-holonomy/">Follow a frame around a loop →</a></p>
-<details class="receipt-drawer">
-  <summary>Explore the Lean proofs and their limits</summary>
-  <div class="receipt-body">
-    <p>Changing the representation alone does not guarantee more storage. The results in <code>FrameGaugeNegative</code> show a particular way to lift clock hands into frames while preserving every pairwise overlap.</p>
-    <ul>
-      <li><strong>Mother Primitive unification (<code>project-89/Foundation</code>, <code class="nowrap">{{LEAN_SORRY}} sorry</code>):</strong>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto"><code>Foundation.Rung0.motherEnergy_u1_eq_kuramoto</code></a> ($d = 1$ specializes identically to Kuramoto),
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineSU2.su2Energy_eq_motherEnergy"><code>Foundation.Rung0.SpineSU2.su2Energy_eq_motherEnergy</code></a> ($SU(2)$ frame energy equals Mother Primitive),
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge7_spin_double_cover_lorentz_and_center_symmetry_on_spine_su2"><code>bridge7_spin_double_cover_lorentz_and_center_symmetry_on_spine_su2</code></a>, and
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"><code>bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection</code></a>.
-      </li>
-      <li><strong>Honest negative boundary (<code>FrameGaugeNegative.lean</code>, <code>{{LEAN_SORRY}} sorry</code>):</strong>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.lift_preserves_overlap"><code>lift_preserves_overlap</code></a> (unit-quaternion frame lifts preserve every real cosine overlap $\cos(a - b)$),
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.lift_preserves_gram"><code>lift_preserves_gram</code></a> (real Gram matrix unchanged),
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.crosstalk_gain_complex"><code>crosstalk_gain_complex</code></a> &amp;
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.mixture_fixed_point"><code>mixture_fixed_point</code></a> (unit normalization passes $1/2$ crosstalk for $U(1)$ vs. $3/4$ for $SU(2)$, settling at $D\cdot O$ = $2O$ vs. $4O$), and
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.singlePattern_holonomy_zero"><code>singlePattern_holonomy_zero</code></a> (a single stored pattern has zero holonomy; curvature arises only from superposing memories).
-      </li>
-      <li><strong>Deep math companions:</strong> <a href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">Rotation Groups $SO(D)$</a> and <a href="{{ROOT}}/curriculum/gauge-holonomy/">Gauge &amp; Holonomy</a>.</li>
-    </ul>
-  </div>
+<p>Explore <a href="{{ROOT}}/curriculum/#frames">transport and curvature</a> and the <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge7_spin_double_cover_lorentz_and_center_symmetry_on_spine_su2">spin double cover in Lean</a>.</p>
 </details>
 
-<aside class="lesson-next">
-  <div class="chapter-label">Up next</div>
-  <p>If a sequence of turns can carry order, what might that let us do with words?</p>
-  <a href="{{ROOT}}/learn/03-transformers-and-meaning.html">What shape does a sentence make? <span aria-hidden="true">→</span></a>
-</aside>
+<footer class="light-bridge">
+  <p>The dial has kept one small piece of the past. Could we use it to tell two messages apart?</p>
+</footer>
 </article>

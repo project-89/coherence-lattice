@@ -15,7 +15,7 @@ import {
   getTheme,
 } from '../common.js';
 
-const K_EDGE = 0.64;
+const K_MIDDLE = 0.64;
 
 function parseCanvasFont(fontStr) {
   const m = String(fontStr || '11px monospace').match(/^(.*?)(\d+(?:\.\d+)?)px(.*)$/);
@@ -306,8 +306,8 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     }
   }
 
-  let K = slider ? parseFloat(slider.value) : K_EDGE;
-  if (!Number.isFinite(K)) K = K_EDGE;
+  let K = slider ? parseFloat(slider.value) : K_MIDDLE;
+  if (!Number.isFinite(K)) K = K_MIDDLE;
 
   let metrics = measureState(theta);
   let prevC = metrics.C;
@@ -343,7 +343,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     if (kValEl) kValEl.textContent = K.toFixed(2);
     if (!regimeEl) return;
     const label = K < 0.30 ? 'A weak pull. Which clocks drift apart?'
-      : K > 1.45 ? 'A strong pull. How much variety survives?'
+      : K > 1.45 ? 'A strong pull. Does one hand point a little past its neighbour?'
       : 'A moderate pull. Watch for little groups moving together.';
     if (regimeEl.textContent !== label) regimeEl.textContent = label;
   }
@@ -564,7 +564,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     ctx.fillStyle = hlRho ? palette.burgundy : palette.textFaint;
     ctx.font = '11.5px "SF Mono", "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(`Variety ${metrics.rho.toFixed(2)}`, ringCx, ringCy + wheelR + (compact ? 20 : 22));
+    ctx.fillText(`Spread ${metrics.rho.toFixed(2)}`, ringCx, ringCy + wheelR + (compact ? 20 : 22));
 
     // Draw the 36 outer oscillator nodes with phase clock hands
     const nodeR = compact ? 5.2 : 6.2;
@@ -604,7 +604,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     ctx.font = '600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
     drawMathRuns(
       ctx,
-      ['Agreement × variety'],
+      ['Agreement × spread'],
       compact ? 14 : gx,
       compact ? 304 : 26,
       'left'
@@ -630,29 +630,6 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
       ctx.lineTo(gx + gw, py);
       ctx.stroke();
     }
-
-    // Shaded living corridor around the middle preset
-    const corrLeft = mapX(0.35);
-    const corrRight = mapX(1.20);
-    ctx.fillStyle = isLight ? 'rgba(13, 97, 104, 0.07)' : 'rgba(100, 184, 190, 0.08)';
-    ctx.fillRect(corrLeft, gy, corrRight - corrLeft, gh);
-
-    // Vertical dashed reference for the middle preset
-    const hlEdge = focusedSym === 'C';
-    const edgeX = mapX(K_EDGE);
-    ctx.save();
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = hlEdge ? palette.brass : palette.axisBold;
-    ctx.lineWidth = hlEdge ? 2.0 : 1.2;
-    ctx.beginPath();
-    ctx.moveTo(edgeX, gy);
-    ctx.lineTo(edgeX, gy + gh);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.fillStyle = hlEdge ? palette.brass : palette.textFaint;
-    ctx.font = `${hlEdge ? '600 ' : ''}11px "SF Mono", "IBM Plex Mono", monospace`;
-    drawMathRuns(ctx, ['Middle preset'], Math.max(gx + 60, edgeX), gy - 6, 'center');
 
     // Helper to stroke a curve series
     function strokeCurve(field, color, width, dashed = false, alpha = 1) {
@@ -730,18 +707,18 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     ctx.fillStyle = palette.textFaint;
     ctx.font = '11px "SF Mono", "IBM Plex Mono", monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('Chaos', gx + 4, gy + gh + 16);
+    ctx.fillText('Weak', gx + 4, gy + gh + 16);
     ctx.textAlign = 'center';
     ctx.fillText('Strength of pull', gx + gw * 0.5, gy + gh + 16);
     ctx.textAlign = 'right';
-    ctx.fillText('Crystal', gx + gw - 4, gy + gh + 16);
+    ctx.fillText('Strong', gx + gw - 4, gy + gh + 16);
 
     // Compact live bars beneath the curve
     const barBaseY = gy + gh + (compact ? 28 : 32);
     const barSpecs = [
       { key: 'Iphi', runs: ['Agreement'], val: metrics.Iphi, max: 1, col: palette.blue },
-      { key: 'rho', runs: ['Variety'], val: metrics.rho, max: 1, col: palette.burgundy },
-      { key: 'C', runs: ['Balance'], val: metrics.C, max: 1, col: palette.orange },
+      { key: 'rho', runs: ['Spread'], val: metrics.rho, max: 1, col: palette.burgundy },
+      { key: 'C', runs: ['Product'], val: metrics.C, max: 1, col: palette.orange },
     ];
     barSpecs.forEach((b, idx) => {
       const y = barBaseY + idx * 24;
@@ -772,7 +749,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     getLiveValue(sym) {
       const k = normalizeSym(sym);
       if (k === 'Iphi') return `Live (36-oscillator ring): Alignment = ${metrics.Iphi.toFixed(3)}`;
-      if (k === 'rho') return `Live (36-oscillator ring): Variety ${metrics.rho.toFixed(3)}`;
+      if (k === 'rho') return `Live (36-oscillator ring): Spread ${metrics.rho.toFixed(3)}`;
       if (k === 'C') return `Live (36-oscillator ring): C = ${metrics.C.toFixed(3)} (= ${metrics.Iphi.toFixed(2)} \u00d7 ${metrics.rho.toFixed(2)})`;
       if (k === 'dCdt') {
         const sign = dCdtSmoothed >= 0 ? '+' : '';

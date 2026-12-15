@@ -1,13 +1,13 @@
 <!-- @meta
 {
-  "title": "01. Can we keep time and still be different?",
+  "title": "01. How do two lights blink together?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "Can we keep time and still be different?",
-  "description": "Imagine a choir warming up. One voice finds a note. Another finds a harmony. How much should the singers listen to one another before the music loses its different parts?",
+  "subtitle": "How do two lights blink together?",
+  "description": "Start with a single light. Add a neighbour and see if they can find a shared beat.",
   "prev": null,
   "next": {
-    "label": "02. Turns",
+    "label": "02. Which turn came first?",
     "href": "/learn/02-frames-and-frame-sector.html"
   },
   "prerequisites": [],
@@ -18,6 +18,7 @@
     "evidence"
   ],
   "scripts": [
+    "/js/learn/story.js",
     "/js/learn/01_coherence_theorem.js"
   ],
   "noAmbient": true,
@@ -26,92 +27,90 @@
 }
 @endmeta -->
 
-<article class="learn-chapter">
-<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 01 of 05</span></nav>
-<h1>Can we keep time and still be <em>different?</em></h1>
-<p>Imagine a choir warming up. One voice finds a note. Another finds a harmony. How much should the singers listen to one another before the music loses its different parts?</p>
-<p class="try-this"><strong>Try this.</strong> Start with <strong>Chaos</strong>. Watch a pair of clocks, then choose <strong>Living Edge</strong> and finally <strong>Crystal</strong>. Which setting lets small groups move together while the whole ring still has variety? Turn on <strong>Listen</strong> to hear a musical interpretation.</p>
+<article class="learn-chapter light-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/#trail-heading">← Core journey</a><span>Lesson 1 of 5</span></nav>
+<h1>How do two lights blink <em>together?</em></h1>
+<p class="light-lead">Pick one light in the meadow. Imagine a little clock inside it. Each time the hand reaches the top, the light flashes.</p>
 
+<figure class="light-story" id="light-1" data-light-story="1">
+  <canvas id="light-view-1" width="900" height="372" aria-label="One gold clock, then two. Gold begins a third of a turn ahead of Blue. When linked, the hands draw together. Small marks underneath record each flash."></canvas>
+  <div class="light-actions" hidden>
+    <button type="button" id="light-play" class="light-play">Play</button>
+    <input type="range" id="light-seek" class="light-seek" aria-label="Move through the experiment" min="0" max="100" step="1" value="0">
+    <span class="light-sound"></span>
+    <span class="light-count" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    <div aria-live="polite" aria-atomic="true">
+      <strong class="light-name"></strong>
+      <ol class="light-steps">
+        <li data-title="One light" data-action="">Follow the gold dot around the circle. A full trip is one <strong>cycle</strong>. Something that repeats a cycle is an <strong>oscillator</strong>.</li>
+        <li data-title="Two lights" data-action="Add a second light">Blue takes just as long to go around. Each streak below records a flash. Gold is on top, Blue below. Do the marks line up?</li>
+        <li data-title="A little pull" data-action="Connect the lights">Gold slows down a little. Blue speeds up. Watch the marks below draw into line as the two lights flash together.</li>
+        <li data-title="A shared beat" data-action="Nudge Blue back">We moved Blue back a third of a turn. Can you see both hands adjust? Each light helps the other find the beat again.</li>
+      </ol>
+    </div>
+    <div class="light-controls">
+      <button type="button" id="light-back" class="light-back" aria-label="Previous step" disabled>←</button>
+      <button type="button" id="light-next" class="light-next">Add a second light</button>
+    </div>
+  </figcaption>
+</figure>
+
+<h2 id="light-result" tabindex="-1">Same speed, different timing</h2>
+<p>Two people can walk at the same speed with one a few steps behind. Our clocks start that way. Where a hand is in its cycle is called its <strong>phase</strong>.</p>
+<p>The link lets each light adjust its timing in response to the other. That influence is called <strong>coupling</strong>. In this pair it brings the phases together. There’s no master clock giving the signal.</p>
+
+<section class="recall-check" data-recall-id="learn-01" data-answer="b" aria-labelledby="recall-01-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-01-q">Two lights flash once a second. Blue flashes a little later. What happens if they have no way to influence each other?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="They would need to change their pace for the gap to shrink. Try the unconnected pair again.">Blue gradually catches up.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Yes. Same speed keeps the gap. Connecting these clocks gives each one a way to change it.">The gap stays the same.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Count the turns. Each light completes exactly one in the same time.">Gold keeps getting further ahead.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="lesson-more light-maths">
+  <summary>Why do the hands move towards each other?</summary>
+  <p>Read across the line. Gold turns at its own pace plus a correction for where Blue is. With Blue a third of a turn behind, the correction is negative. Swap the names for Blue’s equation and the correction is positive.</p>
+  <div class="equation-block" id="eq-learn-coherence">
+    $$
+    \htmlData{symbol=rate}{\htmlClass{eq-symbol state}{\dot{\theta}_{G}}} = \htmlData{symbol=speed}{\htmlClass{eq-symbol param}{\omega}} + \htmlData{symbol=link}{\htmlClass{eq-symbol param}{K}}\, \htmlData{symbol=pull}{\htmlClass{eq-symbol op}{\sin(\theta_B-\theta_G)}}
+    $$
+    <p class="eq-prompt">Choose a coloured symbol for its meaning and pronunciation.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">This is the continuous rule between interventions. The picture advances both hands and their changing link together in short steps. The final lesson looks inside that link.</div>
+  </div>
+  <p>The next mathematical step is to <a href="{{ROOT}}/curriculum/workshop/">subtract the two speeds</a>. Compare the <a href="{{ROOT}}/data/genesis/Genesis.lean">Lean source for reciprocal pulls</a> with <a href="{{ROOT}}/foundations/sections/01-oscillators.html">the oscillator course</a>.</p>
+  <p><a href="{{ROOT}}/js/learn/first-light.js">Read the calculation behind this picture</a></p>
+</details>
+<details class="lesson-more light-lab" id="clock-ring">
+  <summary>Go further with a ring of clocks</summary>
+<p>What if each clock could feel several neighbours? In this comparison you set one common pull and hold it fixed. Try <strong>Strong</strong>. Are the hands pointing the same way, or does each one point a little past its neighbour?</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-coherence">
-  <canvas id="canvas-learn-coherence" width="760" height="340" aria-label="Interactive ring of 36 coupled oscillators alongside a sampled Coherence Capital C(K) curve"></canvas>
+  <canvas id="canvas-learn-coherence" width="760" height="340" aria-label="Interactive ring of 36 coupled oscillators alongside a graph of agreement times spread in separate trials"></canvas>
   <div class="learn-controls-bar">
     <div class="control">
       <label for="learn1-k-slider"><span>Pull between clocks</span> <span class="val" id="learn1-k-val">0.64</span></label>
       <input id="learn1-k-slider" type="range" min="0.05" max="2.60" step="0.01" value="0.64">
     </div>
     <div class="control-actions">
-      <button type="button" id="learn1-chaos">Chaos</button>
-      <button type="button" id="learn1-edge" class="primary">Living Edge</button>
-      <button type="button" id="learn1-crystal">Crystal</button>
+      <button type="button" id="learn1-chaos">Weak</button>
+      <button type="button" id="learn1-edge" class="primary">Medium</button>
+      <button type="button" id="learn1-crystal">Strong</button>
       <div id="learn1-audio-slot"></div>
     </div>
   </div>
-  <div class="learn-status-line" id="learn1-regime" aria-live="off">Look for groups that keep time together.</div>
-  <figcaption>Each light is a little clock. Bright arcs mark neighbours whose hands point in similar directions. The curve shows a separate trial across many settings.</figcaption>
+  <div class="learn-status-line" id="learn1-regime" aria-live="off">Look for groups of hands that turn together.</div>
+  <figcaption>Each light is a little clock. Bright arcs mark neighbours whose hands point in similar directions. The bars follow this run. The graph shows separate trials at different strengths. You may see a different result on the ring.</figcaption>
 </figure>
-<h2>Two things worth keeping</h2>
-<p>Anything that repeats a cycle is an <strong>oscillator</strong>. Its <strong>phase</strong> tells you where it is in that cycle. Think of the position of a clock hand. <strong>Coupling</strong> is the pull one clock has on another’s timing.</p>
-<p>As you increase that pull, watch for patches of agreement. Two neighbours can be almost perfectly in step while a pair across the ring keeps a different beat. This is the possibility we call the <em>living edge</em>.</p>
-<p>We give that balance a name, <strong>Coherence Capital</strong>. In this example we multiply local agreement by the variety of phases in the whole ring. Lose either and the score falls to zero. Try to find a setting where both survive. There’s noise in the model, so each run can surprise you.</p>
-<section class="recall-check" data-recall-id="learn-01" data-answer="b" aria-labelledby="recall-01-q">
-  <div class="recall-kicker">Try your intuition</div>
-  <h3 class="recall-question" id="recall-01-q">If all the clock hands point exactly the same way, what disappears?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="The connections can be strong while the hands line up. What changes about the positions of the hands?">The connections between clocks.</button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly. Agreement can be perfect while the variety of phases falls to zero. Their product also falls to zero.">The variety of positions across the ring.</button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Two hands can move together. Imagine two clocks ticking at the same speed.">The movement of the hands.</button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-<p>We’re looking for a law that might help explain how systems become more capable while keeping room to change. One test is to ask when this balance can grow. Another is to ask whether that growth actually helps a system remember or act. That second question takes an experiment.</p>
-<details class="lesson-more">
-  <summary>How to measure the balance</summary>
-<div class="equation-block" id="eq-learn-coherence">
-  <div class="eq-status-row">
-    <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
-    <span class="status-pill identity">0 Custom Axioms &middot; 0 Sorry</span>
-  </div>
-  $$
-  \begin{gathered}
-  \htmlData{symbol=C}{\htmlClass{eq-symbol struct}{C}} = \htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \cdot \htmlData{symbol=rho}{\htmlClass{eq-symbol state}{\rho}} \\[4pt]
-  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} := \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}}
-  \end{gathered}
-  $$
-  <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
-  <div class="eq-detail"></div>
-  <div class="eq-howitworks">
-    This demonstration multiplies local alignment by circular diversity. Its slope can have either sign. The ascent theorem uses a different quantity, free capital, which accounts for the cost of maintaining bonds.
-  </div>
-  <div class="eq-provenance">
-    <span>Lean 4:</span>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required"><code>capital_both_required</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a>
-  </div>
-</div>
-</details>
-<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/sound-workshop/">Hear how waves combine in the sound workshop →</a></p>
-<details class="receipt-drawer">
-  <summary>Explore the Lean proofs and their limits</summary>
-  <div class="receipt-body">
-    <p>Lean is a language for checking mathematical arguments. Start with <code>capital_both_required</code>. Its short name captures the idea you just tested. The scope of each proof depends on its assumptions.</p>
-    <ul>
-      <li><strong>Machine-checked Lean 4 theorems (<code>project-89/Foundation</code>, {{LEAN_PROVEN}} theorems, {{LEAN_ASSUMPTION_DETAIL}}):</strong>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required"><code>Foundation.Rung0.capital_both_required</code></a> (both factors required for positive $C$),
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_deriv"><code>Foundation.Rung0.capital_deriv</code></a> (exact product-rule derivative $dC/dt$), and
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a> (joint coherence ascent under legal updates).
-      </li>
-      <li><strong>Explicit scope &amp; honest boundaries:</strong>
-        The clock score uses circular diversity $\rho = 1 - |\langle e^{i\theta}\rangle|$. Even two clocks approaching perfect agreement can lose diversity. The <a href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">ascent theorem</a> concerns free capital. The <a href="{{ROOT}}/mission/#intelligence-conjecture">Intelligence Conjecture</a> asks when reorganization can make a system more capable.
-      </li>
-      <li><strong>Go deeper:</strong> Full derivations live in <a href="{{ROOT}}/foundations/">Track 1: The Core Law</a> and <a href="{{ROOT}}/curriculum/bkt-transition/">BKT Transition Primer</a>.</li>
-    </ul>
-  </div>
+<p>Both outcomes are possible. Walk around the ring. Even when neighbouring hands nearly agree, small differences can add up to a full turn. Look at the little circle in the middle to see how far the hands spread out.</p>
+<p>The orange curve shows an early score, local agreement multiplied by spread. A high point on this graph depends on the particular trial. Our current <a href="{{ROOT}}/foundations/sections/02-capital.html">free coherence capital</a> measures weighted alignment minus the cost of maintaining links. The <a href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">ascent theorem</a> needs its own assumptions. It makes no prediction about the best slider setting in this noisy ring.</p>
 </details>
 
-<aside class="lesson-next">
-  <div class="chapter-label">Up next</div>
-  <p>A clock hand points around a circle. Imagine giving it the freedom to turn in three dimensions.</p>
-  <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html">Can a turn leave a memory? <span aria-hidden="true">→</span></a>
-</aside>
+<footer class="light-bridge">
+  <p>So far the hand has turned on a flat dial. Pick the dial up. Now the whole thing can turn, too.</p>
+</footer>
 </article>

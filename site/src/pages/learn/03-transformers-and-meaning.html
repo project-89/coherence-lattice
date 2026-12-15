@@ -1,21 +1,21 @@
 <!-- @meta
 {
-  "title": "03. What shape does a sentence make?",
+  "title": "03. Who follows whom?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "What shape does a sentence make?",
-  "description": "Two people draw the same neighbourhood from memory. One puts the river at the top. The other puts it on the left. How would you know they drew the same place?",
+  "subtitle": "Who follows whom?",
+  "description": "Gold follows Blue. Blue follows Gold. Find a way for one dial to tell the two messages apart.",
   "prev": {
-    "label": "02. Turns",
+    "label": "02. Which turn came first?",
     "href": "/learn/02-frames-and-frame-sector.html"
   },
   "next": {
-    "label": "04. Waves",
+    "label": "04. How does a wave travel?",
     "href": "/learn/04-native-in-the-universe.html"
   },
   "prerequisites": [
     {
-      "label": "02. Turns",
+      "label": "02. Which turn came first?",
       "href": "/learn/02-frames-and-frame-sector.html"
     }
   ],
@@ -26,6 +26,7 @@
     "evidence"
   ],
   "scripts": [
+    "/js/learn/story.js",
     "/js/learn/03_transformers_and_meaning.js"
   ],
   "noAmbient": true,
@@ -34,38 +35,73 @@
 }
 @endmeta -->
 
-<article class="learn-chapter">
-<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 03 of 05</span></nav>
-<h1>What shape does a <em>sentence</em> make?</h1>
-<p>Two people draw the same neighbourhood from memory. One puts the river at the top. The other puts it on the left. How would you know they drew the same place?</p>
-<p class="try-this"><strong>Try this.</strong> Find a coloured dot and follow the fine line to its matching ring. Choose <strong>Snap Frames</strong>. Can you bring the words close in one move without rearranging the points inside either map?</p>
+<article class="learn-chapter light-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/#trail-heading">← Core journey</a><span>Lesson 3 of 5</span></nav>
+<h1>Who follows <em>whom?</em></h1>
+<p class="light-lead">“Gold follows Blue.” Watch two lights cross the meadow from left to right. Now read “Blue follows Gold.” Every word is still there. Which light is in front?</p>
 
-<figure class="interactive-panel learn-toy-stage" id="fig-learn-procrustes">
-  <canvas id="canvas-learn-procrustes" width="760" height="320" aria-label="Interactive 3D sphere showing two semantic constellations snapping into alignment via one rigid Orthogonal Procrustes rotation Q*"></canvas>
-  <div class="learn-controls-bar">
-    <div class="mode-pill-group" role="group" aria-label="Dataset mode">
-      <button type="button" id="procrustes-mode-toy" class="primary active" aria-pressed="true">Practice map</button>
-      <button type="button" id="procrustes-mode-real" aria-pressed="false">Model data</button>
-    </div>
-    <div class="control">
-      <label for="procrustes-t-slider"><span>Alignment</span> <span class="val" id="procrustes-t-val">0%</span></label>
-      <input id="procrustes-t-slider" type="range" min="0" max="100" step="1" value="0">
-    </div>
-    <div class="control-actions">
-      <button type="button" id="procrustes-snap" class="primary">Snap Frames</button>
-      <button type="button" id="procrustes-scramble">New Random Frame</button>
-    </div>
+<figure class="light-story" id="light-3" data-light-story="3">
+  <canvas id="light-view-3" width="900" height="372" aria-label="The dial on the left reads Gold follows Blue. The one on the right reads Blue follows Gold. With two flat turns the final poses match. Letting Blue tip the dial makes them different."></canvas>
+  <div class="light-actions" hidden>
+    <button type="button" id="light-play" class="light-play">Play</button>
+    <input type="range" id="light-seek" class="light-seek" aria-label="Move through the experiment" min="0" max="100" step="1" value="0">
+    <span class="light-count" aria-hidden="true"></span>
   </div>
-  <div class="learn-status-line" id="procrustes-status" aria-live="off">Pick a pair of matching points.</div>
-  <div class="real-data-note" id="procrustes-data-note" hidden></div>
-  <figcaption>The first pair is made from the same arrangement, with a turn and a little noise. Switch to the model data to see how much harder the real comparison is.</figcaption>
+  <figcaption>
+    <div aria-live="polite" aria-atomic="true">
+      <strong class="light-name"></strong>
+      <ol class="light-steps">
+        <li data-title="A tiny code" data-action="">Read each name from left to right. Gold means a big spin. Blue means a small spin. Skip “follows” in both messages. Do the hands finish in different places?</li>
+        <li data-title="Give order a shape" data-action="Let Blue tip the dial">Change one rule. Blue now means a tip. Gold still means a spin. Remember that the first name belongs to the light <em>behind</em> the other one.</li>
+        <li data-title="Read the hands" data-action="Cover the words">Which picture has Blue in front? Look for the hand that spun to the right before the dial tipped. That message started with Gold.</li>
+      </ol>
+    </div>
+    <div class="light-guess" hidden>
+      <div role="group" aria-label="Which picture has Blue in front?">
+        <button type="button" id="light-left" data-feedback="Yes. The left hand points right, so Gold came first in the message. Gold follows Blue. Blue leads.">Left picture</button>
+        <button type="button" id="light-right" data-feedback="That hand points away. Blue tipped the dial first. In “Blue follows Gold”, Gold is in front. Try the other picture.">Right picture</button>
+      </div>
+      <p class="light-verdict" role="status"></p>
+    </div>
+    <div class="light-controls">
+      <button type="button" id="light-back" class="light-back" aria-label="Previous step" disabled>←</button>
+      <button type="button" id="light-next" class="light-next">Let Blue tip the dial</button>
+    </div>
+  </figcaption>
 </figure>
-<h2>What stays the same when a map turns?</h2>
-<p>Think of two stars in a constellation. Turn your star chart and the distance between them stays the same. A map of words can work that way too. We can place words near others used in similar ways, then look for shared patterns of distance.</p>
-<p>In <strong>Model data</strong>, each dot represents a piece of text as seen by one of two language models. We’ve reduced each map to three dimensions to draw it. A single turn or reflection is fitted using known pairs. See which dots still miss one another. To test whether the match travels to unfamiliar texts, we’d have to keep some pairs hidden until after the fit.</p>
-<h2>The same words, a different story</h2>
-<p>“Dog bites man.” “Man bites dog.” The map has the same three words in it. Who needs the bandage this time? Where could we put that difference?</p>
-<p class="try-this"><strong>Try this.</strong> Choose <strong>Add angles</strong> and switch between the sentences. Compare the endpoints. Try again with <strong>Turn frames</strong>.</p>
+
+<h2 id="light-result" tabindex="-1">One difference worth keeping</h2>
+<p>In “Gold follows Blue”, Blue is in front. In “Blue follows Gold”, Gold is in front. Counting the words would miss the swap. With two flat spins, our dial missed it too.</p>
+<p>With a spin and a tip, these two messages leave different shapes behind. We chose that code. The dial could still do this if we replaced “follows” with “eats”. The shapes carry a clue about <em>order</em>. What the words mean is a much bigger question.</p>
+
+<section class="recall-check" data-recall-id="learn-03" data-answer="a" aria-labelledby="recall-03-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-03-q">Replace “follows” with “sees” in both messages. Our code still reads only the names. What changes on the dials?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Exactly. This code notices the order of the names. It ignores the word between them.">Nothing. They still make the same moves as before.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Only Gold and Blue trigger moves. We gave the verb no move at all.">Both hands turn the other way.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="The names still arrive in opposite orders. The hands still finish apart when Blue means a tip.">The two different poses become identical.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="lesson-more light-maths">
+  <summary>What does a flat dial forget?</summary>
+  <p>Read the names in either order. With flat turns you end at 135 degrees both ways. We call a pair of moves that can trade places <strong>commuting</strong> moves.</p>
+  <div class="equation-block" id="eq-learn-procrustes-fiber">
+    $$
+    \htmlData{symbol=goldAngle}{\htmlClass{eq-symbol state}{90^\circ}}+\htmlData{symbol=blueAngle}{\htmlClass{eq-symbol param}{45^\circ}}\ \htmlData{symbol=equal}{\htmlClass{eq-symbol op}{=}}\ \htmlData{symbol=blueAngle}{\htmlClass{eq-symbol param}{45^\circ}}+\htmlData{symbol=goldAngle}{\htmlClass{eq-symbol state}{90^\circ}}
+    $$
+    <p class="eq-prompt">Choose a coloured symbol for its meaning and pronunciation.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">Once Blue tips the dial, the two actions turn about different lines. The calculation in the previous lesson now applies. It separates these two messages. Many longer messages can still land on the same pose.</div>
+  </div>
+  <p>Compare <a href="{{ROOT}}/curriculum/#language-path">the path of a token through a transformer</a> with <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv">a formal result on folding a sequence</a>. Each requires its own test of what survives.</p>
+  <p><a href="{{ROOT}}/js/learn/first-light.js">Read the calculation behind this picture</a></p>
+</details>
+<details class="lesson-more light-lab" id="sentence">
+  <summary>Try another sentence</summary>
+<p>Try “Dog bites man” and “Man bites dog”. Use <strong>Add angles</strong> first. Now <strong>Turn frames</strong>. A frame is a set of arrows you can spin or tip like our dial. Which way of reading gives the two sentences different endings?</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-wordorder">
   <canvas id="canvas-learn-wordorder" width="760" height="300" aria-label="Interactive Base plus Fiber word-order visualizer comparing commuting phases versus non-commuting frames on Dog bites man and Man bites dog"></canvas>
   <div class="learn-controls-bar">
@@ -79,83 +115,36 @@
   <div class="learn-status-line" id="order-status" aria-live="off">Follow the final position as you swap the words.</div>
   <figcaption>We give each word a fixed move. With angles the total stays the same. With these frame turns, the final orientation depends on the order.</figcaption>
 </figure>
-<p>The second model can distinguish these two histories because you can’t swap its turns freely. We chose those turns ourselves. We still need to explain how a system could learn that “dog” refers to an animal, or decide who bit whom in a story it’s never seen.</p>
-<section class="recall-check" data-recall-id="learn-03" data-answer="a" aria-labelledby="recall-03-q">
-  <div class="recall-kicker">Try your intuition</div>
-  <h3 class="recall-question" id="recall-03-q">You fit a map using known pairs of words. Which test would tell you more?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="Yes. Unseen pairs test whether the pattern extends beyond what you supplied.">Check whether the same fit works for pairs you held back.</button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="That tells you how well the fit worked for those examples. Could you try a word the fit never saw?">Check the pairs you used to fit the map again.</button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="You could line up individual points that way while rearranging the whole neighbourhood.">Use a different turn for each word.</button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-<details class="lesson-more">
-  <summary>Test the idea with 400 real sentences</summary>
-<p class="no-indent">
-  <strong>Try it with real sentences &middot; MEASURED (Audited).</strong>
-  In <a href="{{ROOT}}/labs/the-platonic-manifold/">The Platonic Manifold interactive essay</a>, follow 400 sentences as they settle. Predict what will happen to the top-10 score when a rotation is fitted on one set of sentence pairs and tested on another.
-</p>
-<p class="no-indent">
-  Check your prediction in <a href="{{ROOT}}/papers/the-platonic-manifold/">the paper and its reproduction guide</a>.
-  Section 6.6 holds projection width and relative depth fixed. Compare the global scores with local neighbor matches. Why can averaging word vectors make two sentences look alike even after scrambling the source text? These tests use anchors within language. Whether the same geometry extends across senses is an open question.
-</p>
 </details>
-<details class="lesson-more">
-  <summary>The mathematics of matching and order</summary>
-<div class="equation-block" id="eq-learn-procrustes-fiber">
-  <div class="eq-status-row">
-    <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
-    <span class="status-pill identity">Exact Closed-Form Geometry</span>
+<details class="lesson-more light-lab" id="maps">
+  <summary>Can two models draw the same map of words?</summary>
+<p>Turn a star chart and the distances between stars stay the same. Suppose two language models used different coordinates to draw similar maps of the same texts. Could we turn one to line up with the other?</p>
+<p>Start with the practice map, a turned copy with a little noise. Match the maps. Then switch to model data. Each line joins two readings of the same text.</p>
+<figure class="interactive-panel learn-toy-stage" id="fig-learn-procrustes">
+  <canvas id="canvas-learn-procrustes" width="760" height="320" aria-label="Interactive 3D sphere showing two semantic constellations snapping into alignment via one rigid Orthogonal Procrustes rotation Q*"></canvas>
+  <div class="learn-controls-bar">
+    <div class="mode-pill-group" role="group" aria-label="Dataset mode">
+      <button type="button" id="procrustes-mode-toy" class="primary active" aria-pressed="true">Practice map</button>
+      <button type="button" id="procrustes-mode-real" aria-pressed="false">Model data</button>
+    </div>
+    <div class="control">
+      <label for="procrustes-t-slider"><span>Alignment</span> <span class="val" id="procrustes-t-val">0%</span></label>
+      <input id="procrustes-t-slider" type="range" min="0" max="100" step="1" value="0">
+    </div>
+    <div class="control-actions">
+      <button type="button" id="procrustes-snap" class="primary">Match the maps</button>
+      <button type="button" id="procrustes-scramble">Turn one map</button>
+    </div>
   </div>
-  $$
-  \begin{aligned}
-  \htmlData{symbol=Q_star}{\htmlClass{eq-symbol struct}{Q^\star}} &= \arg\min_{Q \in O(D)} \|A Q - B\|_F \\[-1pt] &\quad  \htmlData{symbol=Cp_scale}{\htmlClass{eq-symbol struct}{C_p(Z)}} = \htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi(Z)}} \cdot \htmlData{symbol=PR_rank}{\htmlClass{eq-symbol state}{\mathrm{PR}(Z)^p}} \\
-  \htmlData{symbol=base_fiber}{\htmlClass{eq-symbol struct}{\text{Base} \oplus \text{Fiber}}} &:\quad \htmlData{symbol=R_A}{\htmlClass{eq-symbol op}{R_{\text{dog}}}}\,\htmlData{symbol=R_B}{\htmlClass{eq-symbol op}{R_{\text{man}}}} \neq \htmlData{symbol=R_B}{\htmlClass{eq-symbol op}{R_{\text{man}}}}\,\htmlData{symbol=R_A}{\htmlClass{eq-symbol op}{R_{\text{dog}}}}
-  \end{aligned}
-  $$
-  <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
-  <div class="eq-detail"></div>
-  <div class="eq-howitworks">
-    The first expression fits one rigid transformation to paired points. The separate quantity on the second line measures agreement and effective dimension. Below, two rotations illustrate why order can matter.
-  </div>
-  <div class="eq-provenance">
-    <span>Lean 4:</span>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_eq_nematic</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ChiralStrategyAndGaugeComposition.procrustes_gauge_transport_exact_optimality_and_noncommutativity"><code>procrustes_gauge_noncommutativity</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv"><code>foldCore_conservation</code></a>
-  </div>
-</div>
-</details>
-<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/inside-a-transformer/">Explore how a language model handles a sequence →</a></p>
-<details class="receipt-drawer">
-  <summary>Explore the Lean proofs and their limits</summary>
-  <div class="receipt-body">
-    <p>Mathematical identities about maps and memory are distinct from the measured results of particular language systems. Here are the proofs and the experiments to inspect.</p>
-    <ul>
-      <li><strong>Analytical manifolds &amp; pure-physics language (<code>zero_nn v0.17.0</code>, <code>platonic-manifolds</code>, {{PAPERS_COUNT}} Papers):</strong>
-        99.3% held-out Platonic rotation top-1 ($D^* = 109/134$); exact algebraic identity between 2nd-order contrastive InfoNCE and Nematic Lohe ($\le 2.22 \times 10^{-16}$, Higham NCM $\text{CKA} = 0.9991$); <strong>64.55 PPL</strong> pure-physics Fiber-Bundle language model on the 50,257-word WikiText-103 atlas with zero neural networks; cross-company geometric harvesting beating 0.6B&ndash;4B open-weights LLMs with exact Byzantine immunity; and 3D molecular electron-density resonance (<code>R3D v3/v3.2</code>, 34.68% vs. 2.03% cross-modal chemistry; 24.61% vs. 2.92% causal steering).
-      </li>
-      <li><strong>Reversible memory &amp; frozen-transformer anatomy (<code>FoldCoreArchive v0.2.2</code> in <code>coherence-compression v0.2.0</code>):</strong>
-        Lossless reversible cold-vault folding with exact <code>0.0</code> drift and 4-day sleep retention <code>0.9919</code>; <code>4.74&times;</code> scan reduction via RG Semantic IVF; 64K context rebasing at <code>0.39%</code> history; <code>198/200 (99.0%)</code> cross-tokenizer alignment; and exact Video-DiT Block-49 pruning.
-      </li>
-      <li><strong>Machine-checked Lean 4 theorems (<code class="nowrap">{{LEAN_SORRY}} sorry</code>):</strong>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.centroid_orthogonal_noise_contraction"><code>centroid_orthogonal_noise_contraction</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ChiralStrategyAndGaugeComposition.procrustes_gauge_transport_exact_optimality_and_noncommutativity"><code>procrustes_gauge_transport_exact_optimality_and_noncommutativity</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.normalizedResidualUpdate_eq_retractionEuler"><code>normalizedResidualUpdate_eq_retractionEuler</code></a>, and
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv"><code>monoid_fold_unfold_conservation_and_block_deriv</code></a>.
-      </li>
-      <li><strong>Honest boundaries:</strong>
-        Standalone <code>LoheCore</code> spin-out remains transparently <strong>ON HOLD</strong> following Gates 19F, 20B, and 23A; unsupervised zero-anchor alignment faces the exact $K!$ domain-permutation barrier (<code>E7b</code>: 3.84% vs. 4.11% chance); and lossy KV eviction exhibits knife-edge separatrix flips where only exact shadow decode detects capture. Explore full details in <a href="{{ROOT}}/manifold/">Track 2</a> and <a href="{{ROOT}}/lohecore/">Track 3</a>.
-      </li>
-    </ul>
-  </div>
+  <div class="learn-status-line" id="procrustes-status" aria-live="off">Pick a pair of matching points.</div>
+  <div class="real-data-note" id="procrustes-data-note" hidden></div>
+  <figcaption>The first pair is made from the same arrangement, with a turn and a little noise. Switch to the model data to see how much harder the real comparison is.</figcaption>
+</figure>
+<p>A higher mean cosine means better agreement in direction. The other readings describe how many directions the points use and a combined map score. These comparisons fit and score the same 36 texts. The picture is reduced to three dimensions. To test how far the alignment travels we would need to keep some texts out of the fit.</p>
+<p>Explore <a href="{{ROOT}}/labs/the-platonic-manifold/">The Platonic Manifold</a> and <a href="{{ROOT}}/papers/the-platonic-manifold/">the paper and its reproduction guide</a>. Compare local neighbours with the overall alignment in section 6.6.</p>
 </details>
 
-<aside class="lesson-next">
-  <div class="chapter-label">Up next</div>
-  <p>A map tells us about relationships we can’t see directly. Could we learn the shape of a place by watching something move through it?</p>
-  <a href="{{ROOT}}/learn/04-native-in-the-universe.html">What can a wave tell us about space? <span aria-hidden="true">→</span></a>
-</aside>
+<footer class="light-bridge">
+  <p>We can write a message with turns. How could a signal reach a light on the other side of the meadow?</p>
+</footer>
 </article>

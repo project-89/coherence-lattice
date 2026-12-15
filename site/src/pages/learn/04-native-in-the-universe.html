@@ -1,22 +1,22 @@
 <!-- @meta
 {
-  "title": "04. What can a wave tell us about space?",
+  "title": "04. How does a wave travel?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "What can a wave tell us about space?",
-  "description": "At a beach, waves can turn as they approach the shore. The part that reaches shallow water first slows down. Could you find a hidden sandbank just by watching the ripples?",
+  "subtitle": "How does a wave travel?",
+  "description": "Send one pulse down a row of lights. Find a hidden patch where the signal slows.",
   "prev": {
-    "label": "03. Meaning",
+    "label": "03. Who follows whom?",
     "href": "/learn/03-transformers-and-meaning.html"
   },
   "next": {
-    "label": "05. Memory",
+    "label": "05. Can a nudge leave a trace?",
     "href": "/learn/05-native-in-the-living-mind.html"
   },
   "prerequisites": [
     {
-      "label": "02. Turns",
-      "href": "/learn/02-frames-and-frame-sector.html"
+      "label": "03. Who follows whom?",
+      "href": "/learn/03-transformers-and-meaning.html"
     }
   ],
   "layerTags": [
@@ -26,6 +26,7 @@
     "boundary"
   ],
   "scripts": [
+    "/js/learn/story.js",
     "/js/learn/04_native_in_the_universe.js"
   ],
   "noAmbient": true,
@@ -34,12 +35,76 @@
 }
 @endmeta -->
 
-<article class="learn-chapter">
-<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 04 of 05</span></nav>
-<h1>What can a wave tell us about <em>space?</em></h1>
-<p>At a beach, waves can turn as they approach the shore. The part that reaches shallow water first slows down. Could you find a hidden sandbank just by watching the ripples?</p>
-<p class="try-this"><strong>Try this.</strong> Choose <strong>Uniform speed</strong> and watch the path. Choose <strong>Slow region</strong> to repeat the crossing. Press <strong>Send Wave Pulse</strong> to play it again.</p>
+<article class="learn-chapter light-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/#trail-heading">← Core journey</a><span>Lesson 4 of 5</span></nav>
+<h1>How does a wave <em>travel?</em></h1>
+<p class="light-lead">Send the simplest possible message across the meadow. Give one hand a quick turn and bring it back. It tugs on its neighbour. Watch the circled light as the ripple goes by.</p>
 
+<figure class="light-story" id="light-4" data-light-story="4">
+  <canvas id="light-view-4" width="900" height="372" aria-label="A pulse travels right while the marked light stays at the same place along the row. A second row receives the same pulse. In its middle, four clocks are harder to move and the pulse falls behind."></canvas>
+  <div class="light-actions" hidden>
+    <button type="button" id="light-play" class="light-play">Play</button>
+    <input type="range" id="light-seek" class="light-seek" aria-label="Move through the experiment" min="0" max="100" step="1" value="0">
+    <span class="light-count" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    <div aria-live="polite" aria-atomic="true">
+      <strong class="light-name"></strong>
+      <ol class="light-steps">
+        <li data-title="One nudge" data-action="">Height shows how far a hand has turned from its starting angle. Follow the circled light up and down. Does it ever move along the row?</li>
+        <li data-title="Find the delay" data-action="Hide a slow patch">Both rows get the same nudge. Four clocks below are harder to move. Slide back and forth. Where does the lower ripple first fall behind?</li>
+        <li data-title="Move the patch" data-action="Reveal the patch">The blue band marks those four clocks. A smaller ripple gets through. Some of it bounces back. Move the patch and look for the echo.</li>
+      </ol>
+    </div>
+    <div class="light-choices" hidden>
+      <span>Where should the slow patch go?</span>
+      <div role="group" aria-label="Where should the slow patch go?">
+        <button type="button" id="light-option-4" value="4" data-effect="Look at how early the two rows begin to differ." aria-pressed="false">Start</button>
+        <button type="button" id="light-option-8" value="8" data-effect="Watch both peaks as they reach the middle." aria-pressed="true">Middle</button>
+        <button type="button" id="light-option-11" value="11" data-effect="The peaks travel together for longer before the lower one falls behind." aria-pressed="false">End</button>
+      </div>
+      <p class="light-observation" role="status"></p>
+    </div>
+    <div class="light-controls">
+      <button type="button" id="light-back" class="light-back" aria-label="Previous step" disabled>←</button>
+      <button type="button" id="light-next" class="light-next">Hide a slow patch</button>
+    </div>
+  </figcaption>
+</figure>
+
+<h2 id="light-result" tabindex="-1">The pattern makes the journey</h2>
+<p>Think of a crowd doing a stadium wave. Each person stands and sits right where they are. The rise and fall travels around the stadium.</p>
+<p>Here each hand tugs on the next. We’ve given the hands a tendency to keep moving once they start. That property is called <strong>inertia</strong>. Give a few hands more inertia and you can spot the delay from far away.</p>
+<p>The links in <em>both</em> rows change as the hands turn. Even along the top row the pulse picks up speed and leaves little ripples behind. Only the lower row has a patch of heavier hands.</p>
+
+<section class="recall-check" data-recall-id="learn-04" data-answer="b" aria-labelledby="recall-04-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-04-q">The pulse reaches the last light. What has crossed the row?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="The hand of the first light went out and back. Its place in the row stayed fixed.">The first light itself.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Yes. Each light passes a disturbance to its neighbour, a little later than it felt one itself.">A pattern of motion.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Try pausing in the middle. Some have already turned and others are still waiting.">All the hands at the same instant.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+
+<details class="lesson-more light-maths">
+  <summary>Why does a heavier hand lag behind?</summary>
+  <p>The two pulls are the same kind we met in the first lesson. Here they change the speed of a hand. For a given net pull, four times the inertia gives a quarter of the acceleration.</p>
+  <div class="equation-block" id="eq-learn-emergent-gravity">
+    $$
+    \htmlData{symbol=mass}{\htmlClass{eq-symbol param}{m}}\,\htmlData{symbol=accel}{\htmlClass{eq-symbol state}{\ddot{\theta}}} = \htmlData{symbol=leftPull}{\htmlClass{eq-symbol struct}{P_L}} + \htmlData{symbol=rightPull}{\htmlClass{eq-symbol struct}{P_R}} - \htmlData{symbol=loss}{\htmlClass{eq-symbol op}{\gamma\dot{\theta}}}
+    $$
+    <p class="eq-prompt">Choose a coloured symbol for its meaning and pronunciation.</p>
+    <div class="eq-detail"></div>
+    <div class="eq-howitworks">This rule is for the interior clocks. At each short step we update speeds first and turn the hands using those speeds. The first clock is driven by hand. The last one has extra drag to reduce reflections. The links keep changing.</div>
+  </div>
+  <p>See <a href="{{ROOT}}/curriculum/#networks">how networks carry waves</a> and <a href="{{ROOT}}/physics/journey/">where the physics questions lead</a>. This chain models an ordinary wave. It offers no test of a theory of gravity.</p>
+  <p><a href="{{ROOT}}/js/learn/first-light.js">Read the calculation behind this picture</a></p>
+</details>
+<details class="lesson-more light-lab" id="bend">
+  <summary>Can a slow patch steer a wave?</summary>
+<p>Give our row a second dimension. Imagine friends walking shoulder to shoulder across a beach. When the people at one end reach soft sand first, the line swings round. Compare a pulse crossing a uniform sheet with one passing a slow patch.</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-gravity">
   <canvas id="canvas-learn-gravity" width="760" height="330" aria-label="A pulse crossing a field where it can slow down and change direction"></canvas>
   <div class="learn-controls-bar">
@@ -56,101 +121,11 @@
   <div class="learn-status-line" id="gravity-status" aria-live="off">Follow the pulse as it passes the centre.</div>
   <figcaption>We’ve put a region of slower travel into an ordinary wave simulation. The path is estimated from the moving pulse. Try dragging the slider to change how much it slows down.</figcaption>
 </figure>
-<h2>A hidden shape in the path</h2>
-<p>Imagine a row of friends walking shoulder to shoulder. The ones on the left step into deep sand. As they slow down, the line turns. In the wave, each part of the advancing front arrives a little earlier or later depending on where it travelled.</p>
-<p>That gives us a way to investigate an invisible structure. Send waves through it from different directions. Use their arrival times and bends to guess where the slow regions are. Then predict what a fresh wave will do.</p>
-<h2>How far can we take the analogy?</h2>
-<p>Here we chose where the wave would slow down. In our physics research we ask a harder question. Could the way many tiny parts move together give rise to a geometry that bigger waves experience as curved space?</p>
-<p>That’s a <strong>hypothesis</strong>. A sound lens can bend a wave using ordinary acoustics. To connect our ideas to gravity, we’d need predictions about the actual sky and ways to distinguish them from existing explanations.</p>
-<section class="recall-check" data-recall-id="learn-04" data-answer="b" aria-labelledby="recall-04-q">
-  <div class="recall-kicker">Try your intuition</div>
-  <h3 class="recall-question" id="recall-04-q">A pulse curves in the simulation. What can you conclude?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="The bend has an ordinary explanation here. How did we set the wave speed?">We have found a new cause of gravity.</button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Yes. We can change the bend by changing the speed profile. The larger question about space remains open.">Different speeds across a wave can turn its path.</button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Different materials could produce similar wave speeds. What else could you measure?">The bend tells us exactly what the material is made of.</button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-<details class="lesson-more">
-  <summary>Explore wave and lattice simulations</summary>
-<div class="lab-embed-grid">
-  <a class="lab-embed-card" href="{{ROOT}}/labs/webgpu-cosmos/">
-    <span class="lab-badge">WebGPU &middot; 1M+ Oscillators</span>
-    <h3>Million-Oscillator Vortex Sky</h3>
-    <p>Watch over a million coupled oscillators twist into 3D particle-like knots, sweeping wave ripples, and shifting pockets of alignment at 60 FPS.</p>
-    <span class="lab-cta">Launch Lab &rarr;</span>
-  </a>
-
-  <a class="lab-embed-card" href="{{ROOT}}/labs/webgpu-universe/">
-    <span class="lab-badge">WebGPU &middot; Field Sandbox</span>
-    <h3>Diamond-Lattice Wave Sandbox</h3>
-    <p>Play directly with live rippling wave fields, self-holding wave knots, and gravity-like bending in real time.</p>
-    <span class="lab-cta">Launch Lab &rarr;</span>
-  </a>
-
-  <a class="lab-embed-card" href="{{ROOT}}/labs/metamaterial-viewer/">
-    <span class="lab-badge">Tier A &middot; 3D-Printable .STL</span>
-    <h3>Analog-GR Metamaterial Viewer</h3>
-    <p>Inspect 4 watertight 3D-printable sound lenses shaped to bend sound waves just like gravity bends starlight.</p>
-    <span class="lab-cta">Launch Lab &rarr;</span>
-  </a>
-</div>
-</details>
-<details class="lesson-more">
-  <summary>Five questions about the universe</summary>
-<p>Our <a href="{{ROOT}}/curriculum/cosmos/">cosmology lessons</a> follow five questions in a candidate framework. Each asks what we could measure and what might rule the idea out.</p>
-<ul><li><a href="{{ROOT}}/curriculum/cosmos/01-liquid-crystal-spacetime.html">Could space behave like a changing material?</a></li><li><a href="{{ROOT}}/curriculum/cosmos/02-black-holes-cosmic-hard-drives.html">Where might a black hole store information?</a></li><li><a href="{{ROOT}}/curriculum/cosmos/03-cosmic-sudoku-three-families.html">Why do particles come in families?</a></li><li><a href="{{ROOT}}/curriculum/cosmos/04-cosmic-timeline.html">What history could lead to the universe we see?</a></li><li><a href="{{ROOT}}/curriculum/cosmos/05-how-to-prove-us-wrong.html">Which observations would rule out our ideas?</a></li></ul>
-<p>Compare the <a href="{{ROOT}}/physics/">physics research</a> with the mathematical tools in <a href="{{ROOT}}/curriculum/">the curriculum</a>. Earlier proposals including a rigid four-dimensional crystal are <strong>FALSIFIED / RETIRED</strong>. They remain available for inspection.</p>
-</details>
-<details class="lesson-more">
-  <summary>How the physics hypothesis is written</summary>
-<div class="equation-block" id="eq-learn-emergent-gravity">
-  <div class="eq-status-row">
-    <span class="status-pill preliminary">Active Exploration</span>
-    <span class="status-pill">Hypothesis</span>
-  </div>
-  $$
-  \begin{aligned}
-  \htmlData{symbol=g_mu_nu}{\htmlClass{eq-symbol struct}{g_{\mu\nu}(x)}} &\;\longleftarrow\; \text{induced elasticity of}\; \big(\htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}},\; \htmlData{symbol=C}{\htmlClass{eq-symbol struct}{C}}\big) \\
-  \htmlData{symbol=H_mother}{\htmlClass{eq-symbol struct}{H_G(U)}} &\;\longmapsto\; \text{curved frames}\;+\;\text{Skyrmion cores }\; \htmlData{symbol=n_hopf}{\htmlClass{eq-symbol state}{\mathbf{n}(U)}} \in S^2
-  \end{aligned}
-  $$
-  <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
-  <div class="eq-detail"></div>
-  <div class="eq-howitworks">
-    Read these arrows as proposed connections. We are investigating whether the elasticity of a changing network can give rise to a metric, a rule for measuring intervals. The pulse above uses a prescribed speed profile.
-  </div>
-  <div class="eq-provenance">
-    <span>Lean 4 (Rung 2):</span>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge1_curved_su2_yang_mills_eq_mother_primitive"><code>bridge1_su2_yang_mills</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge3_emergent_diamond_acoustic_zero_kleinman_and_sakharov_from_spine"><code>bridge3_sakharov_gravity</code></a>
-    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"><code>bridge8_skyrme_hopf</code></a>
-  </div>
-</div>
-</details>
-<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/cosmos/">Explore the candidate physics framework →</a></p>
-<details class="receipt-drawer">
-  <summary>Explore the Lean proofs and their limits</summary>
-  <div class="receipt-body">
-    <p>These Lean results check specific mathematical relationships. The physics programme still has to explain observations and make predictions that survive new tests.</p>
-    <ul>
-      <li><strong>PROVEN (Lean 4) · Selected results from the {{LEAN_RUNG2_MODULES}} physics modules</strong>
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordCLR_universal_activation_u1_su2"><code>cliffordCLR_universal_activation_u1_su2</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.TwoStageLivingPQSeesawHierarchyAndUnquenched5DSlab.two_stage_living_unquenched_slab_substrate_bridge"><code>two_stage_living_unquenched_slab_bridge</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.NonHolomorphicMaassModularFormsAndZeroSUSYLivingFlavor.nonholomorphic_maass_zero_susy_living_flavor_substrate_bridge"><code>nonholomorphic_maass_zero_susy_living_flavor_bridge</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.ElitzurPlaquetteAlignmentSelectionAndAnisotropicLivingSlab.elitzur_living_anisotropic_slab_substrate_bridge"><code>elitzur_living_anisotropic_slab_bridge</code></a>,
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.clifford_su5_living_yukawa_substrate_bridge"><code>clifford_su5_living_yukawa_bridge</code></a>, and
-        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.UnifiedPhysicsInterface.witnessB_end_to_end_check"><code>witnessB_end_to_end_check</code></a>.
-      </li>
-      <li>Read <a href="{{ROOT}}/papers/living-5d-gauge-flavor-slabs/">the five-dimensional model</a> and the <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/">physics and cosmology paper</a> for the simulations, limitations and retired proposals.</li>
-    </ul>
-  </div>
+<p>Here the speed varies by design. A similar bend can have several causes. This picture alone tells us little about space itself.</p>
+<p>Try a <a href="{{ROOT}}/labs/metamaterial-viewer/">sound lens</a>, <a href="{{ROOT}}/labs/webgpu-universe/">a lattice of waves</a> or <a href="{{ROOT}}/labs/webgpu-cosmos/">a field of oscillators</a>. The <a href="{{ROOT}}/curriculum/cosmos/">cosmology lessons</a> take up the open questions about space and evidence.</p>
 </details>
 
-<aside class="lesson-next">
-  <div class="chapter-label">Up next</div>
-  <p>The material changed the path of the wave. Imagine that the wave could also change the material.</p>
-  <a href="{{ROOT}}/learn/05-native-in-the-living-mind.html">What stays after a signal fades? <span aria-hidden="true">→</span></a>
-</aside>
+<footer class="light-bridge">
+  <p>After the ripple passes, the lights can look still again. Could their connections tell us that something happened?</p>
+</footer>
 </article>

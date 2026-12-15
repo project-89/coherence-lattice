@@ -1099,7 +1099,7 @@ export function hydrateJourneyProgress(root = typeof document !== 'undefined' ? 
         summaryEl.textContent = `0 of ${total} lessons explored`;
       }
     } else if (doneCount >= total) {
-      summaryEl.textContent = `\u2713 All ${total} Core Journey lessons explored \u00b7 ready for Deep Math & Live Labs`;
+      summaryEl.textContent = `\u2713 All ${total} Core Journey lessons explored \u00b7 choose your next journey`;
     } else {
       summaryEl.textContent = `${doneCount} of ${total} lessons explored \u00b7 progress saved in this browser`;
     }
@@ -1617,12 +1617,66 @@ export function installSearchTrigger() {
   });
 }
 
+// The map is part of the link, independent of storage, browser history and
+// referrer policy. A direct visit to a research paper or proof keeps its menu.
+function installStudyMap(sidebar) {
+  const map = sidebar.querySelector('.learn-index');
+  if (!map) return;
+  const entries = [...map.querySelectorAll('[data-course-page]')];
+  const chapters = new Set(entries.map(a => a.pathname));
+  const controls = sidebar.querySelector('.study-map-switch');
+  const panels = [...sidebar.querySelectorAll('.study-map-panel')];
+  const buttons = [...sidebar.querySelectorAll('.study-map-switch button')];
+  const primary = [...document.querySelectorAll('.topbar-nav, .sidebar-primary-links')].map(nav=>({
+    home: nav.querySelector('[aria-current]'), learning: nav.querySelector('a[href$="/learn/"]')
+  }));
+  const setMode = learn => {
+    if (controls) for (const {home,learning} of primary) {
+      for (const item of [home,learning]) {
+        if (!item) continue;
+        const current = item===(learn ? learning : home);
+        item.classList.toggle('active',current);
+        if (current) item.setAttribute('aria-current','page');
+        else item.removeAttribute('aria-current');
+      }
+    }
+    panels.forEach((panel,i) => {
+      const active = (i === 0) === learn;
+      panel.hidden = !active;
+      buttons[i].setAttribute('aria-pressed',String(active));
+      const current = panel.querySelector('.nav-item.active');
+      if (active) current?.setAttribute('aria-current','page');
+      else current?.removeAttribute('aria-current');
+    });
+    // Keep specialist links with a specific proof query intact.
+    for (const a of document.querySelectorAll('#main-content a[href]')) {
+      if (a.origin !== location.origin || !chapters.has(a.pathname)) continue;
+      if (a.search && a.search !== '?guide=learn') continue;
+      if (a.hash && a.pathname===location.pathname) continue;
+      a.search = learn ? '?guide=learn' : '';
+    }
+  };
+  if (!controls) return setMode(true);
+  controls.hidden = false;
+  setMode(new URLSearchParams(location.search).get('guide')==='learn');
+  buttons.forEach((button,i) => button.addEventListener('click', () => {
+    const url = new URL(location.href);
+    if (i===0) url.searchParams.set('guide','learn');
+    else url.searchParams.delete('guide');
+    if (location.protocol!=='file:') history.replaceState(history.state,'',url);
+    setMode(i===0);
+    // The switch is also used when the chapter is far below the fold.
+    sidebar.querySelector('.sidebar-body').scrollTop=0;
+  }));
+}
+
 export function installNavShell() {
   if (typeof document === 'undefined') return;
   const toggle = document.querySelector('.sidebar-toggle');
   const sidebar = document.getElementById('site-sidebar');
   const backdrop = document.querySelector('.sidebar-backdrop');
   if (!toggle || !sidebar) return;
+  installStudyMap(sidebar);
 
   const narrow = window.matchMedia('(max-width: 1023px)');
   const isDrawer = () => narrow.matches || Boolean(sidebar.closest('.no-sidebar'));
@@ -1644,9 +1698,19 @@ export function installNavShell() {
     if (backdrop) backdrop.hidden = !covering;
     if (main) main.inert = covering;
     if (covering) {
-      const first = sidebar.querySelector('.sidebar-tree [aria-current="page"], .sidebar-tree .nav-item.active');
+      const first = sidebar.querySelector('.sidebar-tree [aria-current="page"]') ||
+        sidebar.querySelector('.sidebar-tree .nav-item.active');
       (first || sidebar.querySelector('a'))?.focus({ preventScroll: true });
       first?.scrollIntoView({ block: 'nearest' });
+    } else if (expanded && !drawer) {
+      // Keep a deep lesson in view without moving the reading pane or its focus.
+      const selected = sidebar.querySelector('.learn-index [aria-current="page"]');
+      const pane = sidebar.querySelector('.sidebar-body');
+      if (selected && pane) {
+        const y = selected.getBoundingClientRect().top - pane.getBoundingClientRect().top;
+        if (y < 0 || y + selected.offsetHeight > pane.clientHeight)
+          pane.scrollTop += y - (pane.clientHeight - selected.offsetHeight) / 2;
+      }
     } else if (!expanded && sidebar.contains(document.activeElement)) {
       toggle.focus({ preventScroll: true });
     }

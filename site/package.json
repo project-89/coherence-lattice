@@ -14,6 +14,7 @@
     "qa:studio": "node qa/studio.mjs && node qa/studio.mjs --desktop && node qa/elements.mjs",
     "qa:physics": "node qa/physics.mjs",
     "qa:academy": "node qa/academy.mjs",
+    "qa:learn": "node qa/learn.mjs",
     "qa:workshop": "node qa/workshop.mjs",
     "qa:navigation": "node qa/navigation.mjs",
     "qa:links": "node qa/destinations.mjs"

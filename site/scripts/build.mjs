@@ -18,6 +18,7 @@ import { buildJourneys, journeyHead, journeyCards } from './journeys.mjs';
 import { renderMap } from './course_map.mjs';
 import { buildStudio, studioGallery } from './studio.mjs';
 import { coursePlans, renderPlans } from './course_plans.mjs';
+import { learningNavigation } from './learn_navigation.mjs';
 import { buildCurriculum, renderLesson, renderLibrary } from './teaching.mjs';
 import { TIERS, validatePaper, isHeld, paperCredits, applyPaperMetadata } from './paper_manifest.mjs';
 import path from 'node:path';
@@ -583,8 +584,9 @@ function buildPaginationGraph(navTree, routeSet, papers, labelIndex, courses) {
       seenInChains.set(r, chainId);
       const prevRoute = i > 0 ? routes[i - 1] : null;
       const nextRoute = i + 1 < routes.length ? routes[i + 1] : null;
-      const up = study.has(r)
-        ? {route:'curriculum/index.html', hash:'#'+study.get(r).id, label:'Syllabus'}
+      const up = study.get(r)?.id === 'first-light'
+        ? {route:'learn/index.html', hash:'#trail-heading', label:'Core journey'}
+        : study.has(r) ? {route:'curriculum/index.html', hash:'#'+study.get(r).id, label:'Syllabus'}
         : resolveUpParent(navTree, r, routeSet);
       graph.set(r, {
         chainId,
@@ -645,11 +647,12 @@ function buildPaginationGraph(navTree, routeSet, papers, labelIndex, courses) {
   return graph;
 }
 
-function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRouteSet, papers, paginationGraph, courses) {
+function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRouteSet, papers, paginationGraph, learnMenu) {
   const canonicalRoute = navTree.routeAliases?.[relPath] || relPath;
   const activeRoute = routeSet.has(canonicalRoute) ? canonicalRoute : relPath;
   const pillarId = resolvePillarForTrack(navTree, meta.track);
 
+  if (pillarId === 'learn') return learnMenu(activeRoute, rootRel);
   if (pillarId === 'home') {
     const quickItems = [
       ['agents/index.html', '✧', 'For Agents'],
@@ -743,23 +746,7 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
     return '';
   };
 
-  const inSyllabus = pillarId === 'learn' && paginationGraph.get(activeRoute)?.chainId === 'syllabus';
-  const groups = inSyllabus ? [
-    {label:'Study',items:[
-      {route:'curriculum/index.html',label:'Full syllabus',isHub:true},
-      {route:'curriculum/workshop/index.html',label:'Equation workshop',isHub:true},
-      {route:'curriculum/map/index.html',label:'Planned courses',isHub:true},
-      {route:'study/index.html',label:'My study plan',isHub:true},
-      {route:'learn/index.html',label:'First visit',isHub:true},
-    ]},
-    ...courses.map((c,i)=>({
-      label:String(i+1).padStart(2,'0')+' · '+c.title,
-      id:c.id,collapsible:true,open:false,
-      items:c.lessons.map(({url,subject},k)=>({
-        num:String(k+1).padStart(2,'0'),label:subject,route:url.slice(1).replace(/\/$/,'/index.html')
-      })),
-    })),
-  ] : (pillar.groups || []).map((g) => {
+  const groups = (pillar.groups || []).map((g) => {
     if (pillarId === 'papers' && (g.autoPopulate || g.id === 'papers-manuscripts') && papers.length > 0) {
       return {
         ...g,
@@ -788,8 +775,8 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
   const parts = [];
   const headOverride = navTree.sidebarHeadOverrides?.[relPath];
   const directory = pillarId === 'ecosystem';
-  const sidebarKicker = inSyllabus || directory ? 'Coherence Lattice' : headOverride?.kicker || 'Pillar';
-  const sidebarTitle = inSyllabus ? 'Curriculum' : headOverride?.title || (directory ? 'Project guide' : pillar.label);
+  const sidebarKicker = directory ? 'Coherence Lattice' : headOverride?.kicker || 'Pillar';
+  const sidebarTitle = headOverride?.title || (directory ? 'Project guide' : pillar.label);
   parts.push(`<div class="sidebar-pillar-head">`);
   parts.push(`  <div class="sidebar-pillar-kicker">${escapeHtml(sidebarKicker)}</div>`);
   parts.push(`  <div class="sidebar-pillar-title">${escapeHtml(sidebarTitle)}</div>`);
@@ -1873,7 +1860,7 @@ function loadGlossaryEntries() {
   return [];
 }
 
-function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanExplorerPath, labRouteSet, buildTokens = {}) {
+function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanExplorerPath, labRouteSet, buildTokens, syllabus) {
   const aliasRoutes = new Set(Object.keys(navTree.routeAliases || {}));
 
   const pagesIdx = [];
@@ -1902,7 +1889,8 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
     } else if (relPath === 'mission/index.html') {
       keywords.push('Mission Values Coevolution Cosmic Coherence Alignment Green Loom Commons Stewardship Open Science Anti-Enclosure Apache AGPL');
     } else if (relPath.startsWith('learn/')) {
-      keywords.push('Core Journey Guided Lesson Coherence Theorem Frame Sector SU(2) SO(3) double cover non-commutativity Hopf Skyrmion Procrustes Base Fiber Emergent Gravity Living Mind dK/dt');
+      const chapter = syllabus.courses.find(c=>c.id==='first-light').lessons.find(l=>l.url==='/'+relPath);
+      keywords.push('Core journey fireflies',chapter?.keywords || 'coherence rhythms oscillators experiments');
     } else if (relPath === 'physics/index.html') {
       keywords.push('Tier A B C D emergent gravity Sakharov STL metamaterial DESI JUNO LiteBIRD LIGO CliffordMotherPrimitive CliffordCLR Living Lattice Modules 28 80 EXP-LP-020 076 Paper 07 R10-R2 35 Tier-D Two-Stage Maass');
     } else if (relPath === 'physics/gravity/index.html') {
@@ -2074,7 +2062,10 @@ function sanitizeEpistemicFeedLine(str) {
     .replace(/\bparameter-?free\b/gi, 'zero-knob');
 }
 
-function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet) {
+function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet, syllabus) {
+  const core = syllabus.courses.find(c=>c.id==='first-light');
+  const steps = core.lessons.map(({url,subject}) => '- `'+url+'` — '+subject);
+  const firstGuide = syllabus.lessons[core.lessons[0].url].file;
   emitFlagshipGuide(DIST_DIR, papers);
   const firstVisit = `Ask what the reader wants to learn, check or contribute. For a first experiment, open ${guidePath} for The Platonic Manifold. Follow its links to the interactive essay, PDF, oscillator measurements and limitations. Read public materials first. Leave publication and contact to the reader.`;
   const ecoPath = path.join(SRC_DIR, 'data', 'ecosystem_sync.json');
@@ -2119,7 +2110,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'We seek the physical principles of learning and want everyone to be able to grow an intelligence locally. Read the manifesto (/manifesto/ or /docs/MANIFESTO.md) for the right to disconnect. The vision (/vision/ or /docs/VISION.md) imagines a planetary commons of independent minds. Separate that possibility from the evidence (/vision/#evidence). AI research partners are welcome. The physical substrates use no neural networks.',
     'Green Loom is building a philanthropic home for Coherence Lattice through a Swiss association. Its research mandate and terms for receiving gifts are in preparation. See https://greenloom.org/for-agents.md and https://greenloom.org/missions.json for ways to participate. Leave introductions and funding decisions to the person.',
   ];
-  const studyGuide = 'Open /data/journeys.json for three journeys, including guided physics experiments from oscillators to matter and mind. Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. For immersive labs open immersive in /data/journeys.json. For interactive maths notebooks and guided derivations open /data/studio.json. For a guided derivation with two clocks use /data/clock-workshop.json. Keep proposed courses in /data/course-plans.json separate from available lessons. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';
+  const studyGuide = 'For a first visit to Learn, start with one blinking light at ' + firstGuide + '. Read the walkthrough one step at a time. Invite a prediction before disclosing the result of a comparison. Offer the equations when the reader asks. Open /data/journeys.json for three journeys, including guided physics experiments from oscillators to matter and mind. Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. For immersive labs open immersive in /data/journeys.json. For interactive maths notebooks and guided derivations open /data/studio.json. For a guided derivation with two clocks use /data/clock-workshop.json. Keep proposed courses in /data/course-plans.json separate from available lessons. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';
 
   // 1. /llms.txt (Concise standard LLM/agent orientation map)
   const llmsTxt = [
@@ -2168,8 +2159,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '- `/manifesto/` and `/vision/` — Purpose and a possible future. Treat the story as imagination.',
     '- `/research/` — Rewind a pulse in the adaptive lattice. The model shows signal spread. Testing useful memory would require a later task.',
     '- `/lean/` and `/lean/primer.html` — Start with three compasses. Open a loop, then read the step that needs the path to close.',
-    '- `/learn/` — Guided Core Journey (5 Explorable Lessons: Coherence Theorem, Frames & the Frame Sector, Transformers & Meaning, Native in the Universe, Native in the Living Mind)',
-    '- `/learn/02-frames-and-frame-sector.html` — Frames & the Frame Sector (`SO(3)/SU(2)` non-commutativity, 720-degree double cover, Mother Primitive `H_G(U)`, 3D Hopf Skyrmions & honest `FrameGaugeNegative.lean` capacity boundary)',
+    '- `/learn/` — '+core.question+'. '+core.intro,
+    ...steps,
     '- `/agents/` — Agent Onboarding & Role-Based Prompt Builder',
     `- \`/ecosystem/\` — Live ${repoCount}-Repo Map, ${programMapCount}-Row \`PROGRAM_MAP.md\` Ledger & Two-Layer Stewardship Licensing`,
     `- \`/papers/\` — Papers & Preprint Hub (${papers.length} Papers — Flagship, Papers 00–08, Knife-Edge Falsification & Preprint v4.4 Geometry of Consciousness)`,
@@ -2298,7 +2289,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     ),
     '',
     '## 8. Guided Core Journey (`/learn/`), Embedded Labs (`/labs/`) & Local Commands',
-    '- **Core Journey (`/learn/`):** 5 guided lessons — `01-coherence-theorem.html`, `02-frames-and-frame-sector.html` (`SO(3)/SU(2)` non-commutativity, 720-degree double cover, Mother Primitive `H_G(U)`, 3D Hopf Skyrmions & honest `FrameGaugeNegative.lean` boundary), `03-transformers-and-meaning.html`, `04-native-in-the-universe.html`, `05-native-in-the-living-mind.html`.',
+    '- **'+core.question+'** '+core.intro,
+    ...steps,
     '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (holonomy essay + Dec 5, 2026 `F3-passive-static` / `protocols-v0.9` ledger).',
     '```bash',
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
@@ -2446,6 +2438,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       courses: '/curriculum/',
       first_proof: '/lean/',
       proof_primer: '/lean/primer.html',
+      first_lesson_json: firstGuide,
+      core_journey_model: '/js/learn/first-light.js',
       paired_ring_model: '/js/learn/ring-pair.js',
       research: '/research/',
       frame_sector_lesson: '/learn/02-frames-and-frame-sector.html',
@@ -2592,6 +2586,20 @@ function build() {
     trackStatus[track] = routeSet.has(homeRel);
   }
 
+  // A syllabus chapter may also be a primary Research or Proofs page.
+  // Keep direct links in their home section and preserve the learner's map
+  // when the reader follows the course into one of those shared chapters.
+  const shared = new Set(parsedPages
+    .filter(({meta}) => resolvePillarForTrack(navTree, meta.track) !== 'learn')
+    .map(({relPath}) => '/' + relPath.replace(/index\.html$/, ''))
+    .filter(url => curriculum.guide.lessons[url]));
+  const learnMenu = learningNavigation({
+    shared,
+    guide: curriculum.guide, routes: routeSet, escape: escapeHtml, href: routeToHref,
+    journeys: JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'data/journeys.json'), 'utf8')),
+    studio: JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'data/studio.json'), 'utf8')),
+    stages: plans.stages
+  });
   const labelIndex = buildNavLabelIndex(navTree, parsedPages, papers);
   const paginationGraph = buildPaginationGraph(navTree, routeSet, papers, labelIndex, curriculum.guide.courses);
 
@@ -2681,9 +2689,17 @@ function build() {
       staticRouteSet,
       papers,
       paginationGraph,
-      curriculum.guide.courses
+      learnMenu
     );
-    const sidebarHtml = applyTopActive(sidebarTpl).replaceAll('{{SIDEBAR_TREE}}', sidebarTreeHtml);
+    const maps = shared.has(canonicalPath)
+      ? `<div class="study-map-switch" role="group" aria-label="Choose navigation" hidden>
+          <button type="button" aria-pressed="false">Learn</button>
+          <button type="button" aria-pressed="true">${escapeHtml(navTree.pillars[pillarId].label)}</button>
+        </div>
+        <div class="study-map-panel" hidden>${learnMenu(relPath, rootRel)}</div>
+        <div class="study-map-panel">${sidebarTreeHtml}</div>`
+      : sidebarTreeHtml;
+    const sidebarHtml = applyTopActive(sidebarTpl).replaceAll('{{SIDEBAR_TREE}}', () => maps);
 
     const pedagogyHtml = renderPedagogyBox(pedagogyTpl, navTree, relPath, meta, body, rootRel);
 
@@ -2830,10 +2846,10 @@ function build() {
   const ecoPath = path.join(SRC_DIR, 'data', 'ecosystem_sync.json');
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : {};
 
-  const searchIndexBytes = emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanExplorerPath, labRouteSet, buildTokens);
+  const searchIndexBytes = emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanExplorerPath, labRouteSet, buildTokens, curriculum.guide);
   emitGenesis(DIST_DIR);
   buildGenesisKit(DIST_DIR);
-  const { llmsFullBytes } = emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet);
+  const { llmsFullBytes } = emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet, curriculum.guide);
 
   console.log(
     `Built ${routesManifest.length} HTML routes + ${labRouteSet.size} embedded labs + AGENTS.md + search_index.json (${(searchIndexBytes / 1024).toFixed(1)} KB) + agent feeds (llms-full.txt ${(llmsFullBytes / 1024).toFixed(1)} KB) into dist/ (KaTeX: ${katexFontCount} .woff2, UI fonts: ${uiFontCount} .woff2, zero external CDNs).`

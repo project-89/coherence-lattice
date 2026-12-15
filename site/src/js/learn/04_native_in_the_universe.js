@@ -475,7 +475,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     ctx.fillStyle = palette.textFaint;
     ctx.font = '11px "SF Mono", "IBM Plex Mono", monospace';
     ctx.textAlign = 'right';
-    ctx.fillText(compact ? 'Flat (0\u00b0)' : 'Flat-space line (0\u00b0)', refX1 - 6, refY1 - 6);
+    ctx.fillText(compact ? 'Straight' : 'Straight reference', refX1 - 6, refY1 - 6);
 
     // 4. Genuine 2D wavefield amplitudes inside visible [PAD..PAD+VX] x [PAD..PAD+VY] stage
     const cellW = plotW / (VX - 1);
