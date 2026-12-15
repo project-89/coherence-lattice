@@ -1,0 +1,86 @@
+[
+  {
+    "key": "light",
+    "alt": "One hand of light turning through a warm circle, with its height traced as a wave.",
+    "label": "Begin with a single clock",
+    "note": "A circular oscillator and its sine projection."
+  },
+  {
+    "key": "sea",
+    "alt": "Hundreds of thousands of amber and blue points form a rolling surface.",
+    "label": "Stir the ocean",
+    "note": "Each point is a clock. Its height is the sine of its angle."
+  },
+  {
+    "key": "children",
+    "alt": "A circular family tree of green and violet lights. One branch has opened to reveal a single disturbed clock.",
+    "label": "Follow the exception",
+    "note": "Only the branch containing the touched clock needs to open in this model."
+  },
+  {
+    "key": "plane",
+    "alt": "Amber light spreads from a single turned clock inside a square on a repeating blue sheet.",
+    "label": "Follow the frontier",
+    "note": "A periodic tile can still represent every site beyond the reach of the disturbance."
+  },
+  {
+    "key": "shadow",
+    "alt": "Light from an orange disk bends into a high arc over a black central shadow.",
+    "label": "Trace a ray of light",
+    "note": "A reference calculation for a nonrotating black hole and an illustrative disk."
+  },
+  {
+    "key": "threads",
+    "alt": "A green loop of light passes through a gold loop in a dark three-dimensional field.",
+    "label": "Turn the link in your hands",
+    "note": "Two directions in a selected field after 580 steps. Try halving the step to see what changes."
+  },
+  {
+    "key": "exchange",
+    "alt": "Three bright nuclei inside a changing electron cloud with their position histories underneath.",
+    "label": "Replay the encounter",
+    "note": "A collinear model of deuterium meeting hydrogen on a calculated energy surface."
+  },
+  {
+    "key": "electrons",
+    "alt": "Three nuclei with short position trails in one pale blue shell of electron density.",
+    "label": "Aim the incoming atom",
+    "note": "A glancing encounter at 17.4 femtoseconds in a small quantum chemistry model."
+  },
+  {
+    "key": "hand",
+    "alt": "A gold hand turns towards a green point beside two cores surrounded by blue lines of constant density.",
+    "label": "Turn the hand",
+    "note": "The hand sets the mixture of two electronic configurations in a symmetric model of hydrogen."
+  },
+  {
+    "key": "compass",
+    "alt": "A stained-glass dial with nine coloured petals shows the changing electronic state of a three-atom encounter.",
+    "label": "Try the compass",
+    "note": "A sequence of turns supplies the nuclear force in this small model. The petals show squared coordinates."
+  },
+  {
+    "key": "swimmers",
+    "alt": "Small moving bodies trailing translucent wakes across dark water.",
+    "label": "Follow a swimmer",
+    "note": "The swimmers sense a field of adaptive clocks. A matched control can silence their wakes."
+  },
+  {
+    "key": "estuary",
+    "alt": "A bright ring of clocks directs a stream of water toward the violet flower on the right bank.",
+    "label": "Wait for the second dawn",
+    "note": "The second choice has just been made. The need for water will be revealed in three ticks."
+  },
+  {
+    "key": "turn",
+    "alt": "Two neighbouring lights on a ring send a ripple through fine blue filaments.",
+    "label": "Change the order",
+    "note": "A test of nonlinear response to two pulses. Subjective experience remains an open question."
+  },
+  {
+    "key": "listener",
+    "alt": "A ring of light exchanging signals with the surrounding field. Coloured filaments show the changing angles.",
+    "label": "Touch the listening ring",
+    "note": "These 32 clocks and the water pull on each other. Only one ring acts on the water."
+  }
+]

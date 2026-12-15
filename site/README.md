@@ -11,6 +11,10 @@ Start at `/learn/` for the firefly meadow and guided lessons, `/curriculum/` for
 
 The build creates the online [manifesto](../docs/MANIFESTO.md) and [vision](../docs/VISION.md) from the two Markdown originals. Keep their [manifesto PDF](../docs/MANIFESTO.pdf) and [vision PDF](../docs/VISION.pdf) alongside them in the mother repository. The site copies each PDF unchanged and verifies the downloads during `npm test`. When editing either essay, update its print edition too.
 
+## Genesis
+
+[Genesis](docs/GENESIS.md) is the full-screen laboratory at `/genesis/`. Enter through the [vision](public/data/genesis/vision.md), the film at `/genesis/film/` or the continuous first experiment at `/genesis/?path=first`. The [offline kit](docs/GENESIS_KIT.md) includes the visual experiments, the film, the illustrated essay and the same numerical models for human or agent use. Run `npm run build`, `npm test` and `npm run qa:genesis` from here. The [instrument guide](docs/GENESIS_INSTRUMENTS.md) explains how to add a verified example.
+
 ## Research launches and The Platonic Manifold
 
 Start with the [research launch guide](docs/RESEARCH_LAUNCH_GUIDE.md). The [first release plan](docs/PLATONIC_MANIFOLD_LAUNCH.md) includes the seven draft posts, follow-ups, media, credit, paper audit and release checks. Share the interactive essay at `/labs/the-platonic-manifold/`. The PDF, source references and citation are available via `/papers/the-platonic-manifold/`. For a web agent, `/.well-known/agent.json` points to `/data/platonic-manifold.json`. The guide links the essay, the paper, the matched controls, the limitations and a reproducible check.

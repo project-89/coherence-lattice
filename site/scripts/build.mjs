@@ -9,6 +9,10 @@
 
 import fs from 'node:fs';
 import { buildLeanSources } from './lean_sources.mjs';
+import { emitGenesis } from './genesis_guide.mjs';
+import { genesisCinema } from './genesis_cinema.mjs';
+import { genesisEssay } from './genesis_essay.mjs';
+import { buildGenesisKit } from './genesis_kit.mjs';
 import { emitFlagshipGuide, guidePath } from './flagship_guide.mjs';
 import { buildJourneys, journeyHead, journeyCards } from './journeys.mjs';
 import { renderMap } from './course_map.mjs';
@@ -2096,6 +2100,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '## Mission & Coevolution Ethos (`/mission/`)',
     '- ' + missionEthos[0],
     '- ' + missionEthos[1],
+    '- Genesis at /genesis/ offers interactive virtual laboratories. Read /data/genesis.json for reproducible starts, controls, limits and the local runner.',
     '',
     '## Epistemic Standard (Read Before Summarizing or Citing)',
     `- Every claim across all ${repoCount} repositories uses one shared 6-tier evidence scale:`,
@@ -2381,6 +2386,12 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       html_routes: routesManifest.length,
     },
     endpoints: {
+      genesis: '/genesis/',
+      genesis_essay: '/genesis/vision/',
+      genesis_film: '/genesis/film/',
+      genesis_frames: '/media/genesis/film.json',
+      genesis_experiments: '/data/genesis.json',
+      genesis_proofs: '/data/genesis/proofs.json',
       agents_md: '/AGENTS.md',
       llms_txt: '/llms.txt',
       llms_full_txt: '/llms-full.txt',
@@ -2519,6 +2530,8 @@ function build() {
       return { filePath, relPath, meta, body: body.replace('{{READINGS}}', readingsTpl) };
     }),
     ...buildReadings(),
+    genesisEssay(escapeHtml),
+    genesisCinema(escapeHtml),
     ...buildPaperPages(papers, canonicalLeanExplorerPath),
   ];
 
@@ -2572,6 +2585,8 @@ function build() {
     const lesson = curriculum.details[canonicalPath];
     const alternate = meta.journeyGuide ?? lesson?.file ?? ({
       '/study/':'/data/curriculum.json',
+      '/genesis/':'/data/genesis.json',
+      '/genesis/film/':'/media/genesis/film.json',
       '/curriculum/':'/data/curriculum.json',
       '/curriculum/workshop/':plans.workshop.guide,
       '/curriculum/map/':'/data/course-plans.json',
@@ -2592,9 +2607,11 @@ function build() {
         .replaceAll('{{DESCRIPTION}}', escapeHtml(meta.description || meta.subtitle || stripBrandSuffix(meta.title)))
         .replaceAll('{{CANONICAL_URL}}', escapeHtml(canonicalUrl))
         .replaceAll('{{OG_TYPE}}', ogType)
-        .replaceAll('{{OG_IMAGE_URL}}', escapeHtml(SITE_ORIGIN + (canonicalPath === '/papers/the-platonic-manifold/' ? '/press/platonic-manifold/cover.png' : '/og-card.png')))
+        .replaceAll('{{OG_IMAGE_URL}}', escapeHtml(SITE_ORIGIN + (canonicalPath === '/papers/the-platonic-manifold/' ? '/press/platonic-manifold/cover.png'
+          : canonicalPath.startsWith('/genesis/') ? '/images/genesis/sea.jpg' : '/og-card.png')))
         .replaceAll('{{OG_IMAGE_ALT}}', escapeHtml(canonicalPath === '/papers/the-platonic-manifold/'
           ? 'Two maps of the same sentences. One from coupled oscillators and one from a trained model.'
+          : canonicalPath.startsWith('/genesis/') ? 'Genesis. An ocean of gold and blue waves. Each point of light is a clock.'
           : 'Coherence Lattice asks “Is there a law of intelligence?” A golden lattice of light hangs above a mountain lake.'))
         .replaceAll('{{ROBOTS_META}}', robotsMeta),
       buildTokens
@@ -2657,15 +2674,26 @@ function build() {
 
     const landingClass = meta.landing ? ' landing' : '';
     const wideClass = meta.wide ? ' wide' : '';
+    // Genesis has its own full-viewport workspace. Keep the live metadata,
+    // canonical URL, agent discovery and locally vendored math renderer.
+    const film = relPath === 'genesis/film/index.html';
+    const genesis = film || relPath === 'genesis/index.html';
     const fullHtml = applyTokens(
-      [
+      (genesis ? [
+        headHtml.split('<body')[0]
+          .replace(/<link rel="stylesheet" href="[^"]*\/styles\/[^"]+">\s*/g, '')
+          .replace('</head>', `<link rel="stylesheet" href="{{ROOT}}/styles/${film ? 'genesis-film' : 'genesis'}.css">\n</head>`),
+        `<body><a class="skip" href="#main-content">Skip to the ${film ? 'film' : 'experiment'}</a>`,
+        processedBody,
+        `<script type="module" src="{{ROOT}}/js/${film ? 'genesis-film' : 'genesis/app'}.js"></script></body></html>`,
+      ] : [
         headHtml,
         topbarHtml,
         sidebarHtml,
         `<div class="main-wrap"><main class="page${landingClass}${wideClass}" id="main-content">`,
         processedBody,
         footerHtml,
-      ]
+      ])
         .filter((part) => part !== '')
         .join('\n')
         .replaceAll('{{ROOT}}', rootRel),
@@ -2750,6 +2778,8 @@ function build() {
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : {};
 
   const searchIndexBytes = emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanExplorerPath, labRouteSet, buildTokens);
+  emitGenesis(DIST_DIR);
+  buildGenesisKit(DIST_DIR);
   const { llmsFullBytes } = emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet);
 
   console.log(

@@ -1,0 +1,3276 @@
+{
+  "schema": "genesis.proofs/1",
+  "toolchain": "leanprover/lean4:v4.31.0-rc1",
+  "attribution": "Lean source extracts © 2026 Michael Sharpe / Project 89 and contributors. Apache-2.0. Line ranges include statement only.",
+  "scope": "Checked real or discrete mathematics under the stated hypotheses. Registry rows use the named registry revision. Companion rows use #print axioms on compiled modules. Local exhibit files are elaborated from source. These checks do not verify the numerical implementations.",
+  "declarations": {
+    "Genesis.reciprocal_sum": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 24,
+      "end": 25,
+      "statement": "theorem reciprocal_sum (x y u v k h : ℝ) :\n    turn x y u k h + turn y x v k h = x + y + h * (u + v)",
+      "statement_sha256": "a54a2e10fcfe2aec58c099a709642af904a1629d39c13cdaf45271186289fc6f",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.alignedCliffordCLR_U1_is_gradient": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "1620b05b2a7ab63b799d9dd71731749ca622951940e579c0107b3314a4ed4fba",
+      "start": 275,
+      "end": 276,
+      "statement": "theorem alignedCliffordCLR_U1_is_gradient (η r c K : ℝ) :\n    HasDerivAt (alignedU1Potential η r c) (-(alignedCliffordCLR_U1 η r c K)) K",
+      "statement_sha256": "8109f69b758124de8ee7f5073b846297d1af360ced1c30e83279759c56a35127",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.listen_identity": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 40,
+      "end": 41,
+      "statement": "theorem listen_identity (ω k₁ k₂ h : ℝ) :\n    turn 0 (Real.pi / 2) ω k₁ h - turn 0 (Real.pi / 2) ω k₂ h = h * (k₁ - k₂)",
+      "statement_sha256": "7ec5fd0dd8f463f0cc7a86fcffe13e8638766a6425191e9f476f03f3bbae6f58",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.safe_sector": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 46,
+      "end": 48,
+      "statement": "theorem safe_sector {n : ℕ} (x : Fin n → ℝ) (m d : ℝ)\n    (bound : ∀ i, |x i - m| ≤ d) (margin : d < |m|) (i : Fin n) :\n    (0 < x i ↔ 0 < m) ∧ (x i < 0 ↔ m < 0)",
+      "statement_sha256": "1bce514b55d122bb81646e7f17696b318bba09fd2a115555508754fdfbf3f774",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.hierarchy_radius": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 107,
+      "end": 111,
+      "statement": "theorem hierarchy_radius {E : Type*} [NormedAddCommGroup E]\n    (center : ℕ → E) (radius : ℕ → ℝ) (leaf : 0 ≤ radius 0)\n    (n : ℕ) (cover : ∀ j < n,\n      radius j + ‖center j - center (j+1)‖ ≤ radius (j+1)) :\n    ‖center 0 - center n‖ ≤ radius n",
+      "statement_sha256": "6859c69a70a74352ca76244d787652a0d37f3d3739f4a640b01c3d2b6de11652",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.folded_projection": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 126,
+      "end": 133,
+      "statement": "theorem folded_projection {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (center : ℕ → E) (radius : ℕ → ℝ) (leaf : 0 ≤ radius 0)\n    (n : ℕ) (cover : ∀ j < n,\n      radius j + ‖center j - center (j+1)‖ ≤ radius (j+1))\n    (axis : E) (unit : ‖axis‖ = 1) (threshold : ℝ)\n    (room : radius n < |⟪center n, axis⟫ - threshold|) :\n    (threshold < ⟪center 0, axis⟫ ↔ threshold < ⟪center n, axis⟫) ∧\n    (⟪center 0, axis⟫ < threshold ↔ ⟪center n, axis⟫ < threshold)",
+      "statement_sha256": "0ee6c59a97a14e911ecfaca78060b454fb6cda7ea1eb0a63374ca85bae532d09",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.chart_forecast": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 234,
+      "end": 242,
+      "statement": "theorem chart_forecast (run : Evolution N S H h θ ω K) (hh : 0 ≤ h) (huv : u ≤ v)\n    (z : ι → ℤ) (initial : ∀ i ∈ S 0, θ 0 i + z i * (2 * Real.pi) ∈ Set.Icc a b)\n    (speeds : ∀ i ∈ S 0, ω i ∈ Set.Icc u v)\n    (width : b - a + H * h * (v - u) ≤ Real.pi) (water : ℝ)\n    (room : ((b + H * h * v) - (a + H * h * u)) / 2 <\n      |Real.sin (((a + H * h * u) + (b + H * h * v)) / 2) - water|) :\n    let height := Real.sin (((a + H * h * u) + (b + H * h * v)) / 2)\n    ∀ i ∈ S H, (water < Real.sin (θ H i) ↔ water < height) ∧\n      (Real.sin (θ H i) < water ↔ height < water)",
+      "statement_sha256": "4d26fbcbf5bb9b2a6846b423cf14d8a642ed09266c97f281e55d26a4bae918d5",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.phase_enclosure": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 183,
+      "end": 188,
+      "statement": "theorem phase_enclosure (run : Evolution N S H h θ ω K) (hh : 0 ≤ h) (huv : u ≤ v)\n    (initial : ∀ i ∈ S 0, θ 0 i ∈ Set.Icc a b)\n    (speeds : ∀ i ∈ S 0, ω i ∈ Set.Icc u v)\n    (width : b - a + H * h * (v - u) ≤ Real.pi)\n    (t : ℕ) (ht : t ≤ H) (i : ι) (hi : i ∈ S t) :\n    θ t i ∈ Set.Icc (a + t * h * u) (b + t * h * v)",
+      "statement_sha256": "147d4853eaf27f3e2166cc9d50d2c8b68ed5073c8e867e57fa1b5d222b6961f3",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.forecast_sign": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 220,
+      "end": 228,
+      "statement": "theorem forecast_sign (run : Evolution N S H h θ ω K) (hh : 0 ≤ h) (huv : u ≤ v)\n    (initial : ∀ i ∈ S 0, θ 0 i ∈ Set.Icc a b)\n    (speeds : ∀ i ∈ S 0, ω i ∈ Set.Icc u v)\n    (width : b - a + H * h * (v - u) ≤ Real.pi) (water : ℝ)\n    (room : ((b + H * h * v) - (a + H * h * u)) / 2 <\n      |Real.sin (((a + H * h * u) + (b + H * h * v)) / 2) - water|) :\n    let height := Real.sin (((a + H * h * u) + (b + H * h * v)) / 2)\n    ∀ i ∈ S H, (water < Real.sin (θ H i) ↔ water < height) ∧\n      (Real.sin (θ H i) < water ↔ height < water)",
+      "statement_sha256": "7e99f8c75c8a590ca442e80f8afb13867d73e3ceadfd231017a2512b0e85f8da",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.midpoint_sign": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 209,
+      "end": 212,
+      "statement": "theorem midpoint_sign {x low high water : ℝ} (inside : x ∈ Set.Icc low high)\n    (room : (high - low) / 2 < |Real.sin ((low + high) / 2) - water|) :\n    (water < Real.sin x ↔ water < Real.sin ((low + high) / 2)) ∧\n    (Real.sin x < water ↔ Real.sin ((low + high) / 2) < water)",
+      "statement_sha256": "cb88b5f1cf2fa076862fb55616d1e680535cf761812597b92e89f918a34d80f7",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.euler_bounds": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 103,
+      "end": 107,
+      "statement": "theorem euler_bounds (N : Finset ι) (θ K : ι → ℝ) (i : ι) {a b u v ω h : ℝ}\n    (self : θ i ∈ Set.Icc a b) (near : ∀ j ∈ N, θ j ∈ Set.Icc a b)\n    (speed : ω ∈ Set.Icc u v) (width : b - a ≤ Real.pi) (hh : 0 ≤ h)\n    (links : ∀ j ∈ N, 0 ≤ K j) (budget : h * (∑ j ∈ N, K j) ≤ 1) :\n    euler N θ K i ω h ∈ Set.Icc (a + h * u) (b + h * v)",
+      "statement_sha256": "5e2d265e378c6134b88faad350db66cf771a724b3efb50a40c35b4c9037854b7",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.sine_bounds": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 87,
+      "end": 88,
+      "statement": "theorem sine_bounds {x y a b : ℝ} (hx : x ∈ Set.Icc a b) (hy : y ∈ Set.Icc a b)\n    (width : b - a ≤ Real.pi) : Real.sin (y - x) ∈ Set.Icc (a - x) (b - x)",
+      "statement_sha256": "d84fc858e1b155da0dfa1ed1e67fab1675c3313f614459c94f9d20be78a178e4",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.field_projections": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 27,
+      "end": 29,
+      "statement": "theorem field_projections (x y : ℝ) :\n    Real.cos x * Real.sin y - Real.sin x * Real.cos y = Real.sin (y - x) ∧\n    Real.cos x * Real.cos y + Real.sin x * Real.sin y = Real.cos (y - x)",
+      "statement_sha256": "465adb35779a3bc5e322dea9c7a7f4f8937018488c139d247fa87d116f1450a8",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.chart_step": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 35,
+      "end": 37,
+      "statement": "theorem chart_step (N : Finset ι) (θ K : ι → ℝ) (i : ι) (ω h : ℝ) (z : ι → ℤ) :\n    euler N (fun j => θ j + z j * (2 * Real.pi)) K i ω h =\n      euler N θ K i ω h + z i * (2 * Real.pi)",
+      "statement_sha256": "5e15113a97d85b9b4ba20ff48d8db214d4a330820a07b5052418948774c11c58",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.chart_evolution": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 174,
+      "end": 175,
+      "statement": "theorem chart_evolution (run : Evolution N S H h θ ω K) (z : ι → ℤ) :\n    Evolution N S H h (fun t i => θ t i + z i * (2 * Real.pi)) ω K",
+      "statement_sha256": "e798b92723a66f62375ae7a66adf2458b8bf37bafc463e11e0c7ed3b5ac28a81",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.slice_subset": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 138,
+      "end": 139,
+      "statement": "theorem slice_subset (nested : ∀ t < H, S (t + 1) ⊆ S t) {s t : ℕ}\n    (hst : s ≤ t) (ht : t ≤ H) : S t ⊆ S s",
+      "statement_sha256": "ada62d93ff46e34f2c5021658023b0cbf2ab50f2bd8c68d85f139a764c00b726",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.link_envelope": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 50,
+      "end": 52,
+      "statement": "theorem link_envelope {k c response : ℝ} (hk : k ∈ Set.Icc (0 : ℝ) 4)\n    (hc : c ∈ Set.Icc (-1 : ℝ) 1) (hr : response ∈ Set.Icc 0 (min 1 (k / 2))) :\n    k + 0.04 * 0.65 * (c * response - k / 4) ∈ Set.Icc (0 : ℝ) 4",
+      "statement_sha256": "02c18127b8dba321959ff1ae735414c32dfd47a34dd61df2ba81037a70abda86",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.link_history": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 62,
+      "end": 66,
+      "statement": "theorem link_history (K c : ℕ → ℝ) (r : ℝ → ℝ) (initial : K 0 ∈ Set.Icc (0 : ℝ) 4)\n    (response : ∀ k ∈ Set.Icc (0 : ℝ) 4, r k ∈ Set.Icc 0 (min 1 (k / 2)))\n    (T : ℕ) (align : ∀ t < T, c t ∈ Set.Icc (-1 : ℝ) 1)\n    (adapt : ∀ t < T, K (t + 1) = K t + 0.04 * 0.65 * (c t * r (K t) - K t / 4)) :\n    K T ∈ Set.Icc (0 : ℝ) 4",
+      "statement_sha256": "9dffc3c2d0fb50d8ae526db3239b909cf1229e5792a5340172c917a33615504b",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.square_budget": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 77,
+      "end": 79,
+      "statement": "theorem square_budget (N : Finset ι) (K : ι → ℝ) (degree : N.card ≤ 4)\n    (links : ∀ j ∈ N, K j ≤ 4) :\n    0.04 * (∑ j ∈ N, K j) ≤ (0.64 : ℝ)",
+      "statement_sha256": "78c4dadab51bb138249c649ff7b9bfce3ac96cf1f2d55aec3ec76bc03e2e9c28",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.square_evolution": {
+      "repo": "genesis",
+      "file": "Cone.lean",
+      "sha256": "d9d3897f84a3238ae2dcaf493973a9ac590bbff009ec54d16ee045fd7ce30b9f",
+      "start": 147,
+      "end": 156,
+      "statement": "theorem square_evolution (nested : ∀ t < H, S (t + 1) ⊆ S t)\n    (covers : ∀ t < H, ∀ i ∈ S (t + 1), N i ⊆ S t)\n    (degree : ∀ i ∈ S 0, (N i).card ≤ 4)\n    (initial : ∀ i ∈ S 0, ∀ j ∈ N i, j ∈ S 0 → K 0 i j ∈ Set.Icc (0 : ℝ) 4)\n    (r : ℝ → ℝ) (response : ∀ k ∈ Set.Icc (0 : ℝ) 4, r k ∈ Set.Icc 0 (min 1 (k / 2)))\n    (adapt : ∀ t < H, ∀ i ∈ S (t + 1), ∀ j ∈ N i,\n      K (t + 1) i j = K t i j + 0.04 * 0.65 *\n        (Real.cos (θ t j - θ t i) * r (K t i j) - K t i j / 4))\n    (step : ∀ t < H, ∀ i ∈ S (t + 1), θ (t + 1) i = euler (N i) (θ t) (K t i) i (ω i) 0.04) :\n    Evolution N S H 0.04 θ ω K",
+      "statement_sha256": "8374196611221266bcbcfe2265238e9f99b33cf55e19fa2d3484be3cf31ba22a",
+      "url": "/data/genesis/Cone.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.bessel_envelope": {
+      "repo": "genesis",
+      "file": "Response.lean",
+      "sha256": "07bcd2d48ffdfc7e9e29bf1cfaf38fa99b1aa28bff645f70cf3b604866654a4d",
+      "start": 21,
+      "end": 22,
+      "statement": "theorem bessel_envelope (x : ℝ) (hx : 0 ≤ x) :\n    R0 x ∈ Set.Icc 0 (min 1 (x / 2))",
+      "statement_sha256": "5083f82003df0bccab210279dda700228f41a7e370c8fc49b39f1d6e1263c903",
+      "url": "/data/genesis/Response.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.chord_envelope": {
+      "repo": "genesis",
+      "file": "Response.lean",
+      "sha256": "07bcd2d48ffdfc7e9e29bf1cfaf38fa99b1aa28bff645f70cf3b604866654a4d",
+      "start": 31,
+      "end": 33,
+      "statement": "theorem chord_envelope {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)\n    (ht : t ∈ Set.Icc (0 : ℝ) 1) :\n    (1 - t) * R0 a + t * R0 b ∈ Set.Icc 0 (min 1 (((1-t)*a+t*b)/2))",
+      "statement_sha256": "ac44781815c1a37eb86ac1b97084eb4a37d7f6b246da618b91f8c0654818ec9e",
+      "url": "/data/genesis/Response.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.exact_sampled": {
+      "repo": "genesis",
+      "file": "Response.lean",
+      "sha256": "07bcd2d48ffdfc7e9e29bf1cfaf38fa99b1aa28bff645f70cf3b604866654a4d",
+      "start": 48,
+      "end": 48,
+      "statement": "theorem exact_sampled : Sampled R0",
+      "statement_sha256": "cd6fc4a42d8c59bbd4c8285553df7938f83439bf6659f7a93a81cea099dc1041",
+      "url": "/data/genesis/Response.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Cone.living_evolution": {
+      "repo": "genesis",
+      "file": "Response.lean",
+      "sha256": "07bcd2d48ffdfc7e9e29bf1cfaf38fa99b1aa28bff645f70cf3b604866654a4d",
+      "start": 54,
+      "end": 65,
+      "statement": "theorem living_evolution {ι : Type} {N : ι → Finset ι} {S : ℕ → Finset ι} {H : ℕ}\n    {θ : ℕ → ι → ℝ} {ω : ι → ℝ} {K : ℕ → ι → ι → ℝ}\n    (nested : ∀ t < H, S (t+1) ⊆ S t)\n    (covers : ∀ t < H, ∀ i ∈ S (t+1), N i ⊆ S t)\n    (degree : ∀ i ∈ S 0, (N i).card ≤ 4)\n    (initial : ∀ i ∈ S 0, ∀ j ∈ N i, j ∈ S 0 → K 0 i j ∈ Set.Icc (0 : ℝ) 4)\n    (r : ℝ → ℝ) (sampled : Sampled r)\n    (adapt : ∀ t < H, ∀ i ∈ S (t+1), ∀ j ∈ N i,\n      K (t+1) i j = K t i j + 0.04 * 0.65 *\n        (Real.cos (θ t j - θ t i) * r (K t i j) - K t i j / 4))\n    (step : ∀ t < H, ∀ i ∈ S (t+1), θ (t+1) i = euler (N i) (θ t) (K t i) i (ω i) 0.04) :\n    Evolution N S H 0.04 θ ω K",
+      "statement_sha256": "afdb1f79f9114893c6a0ea195d9aab816f42c35eb430d45a3f09bb5aca18e783",
+      "url": "/data/genesis/Response.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.same_gate": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 63,
+      "end": 70,
+      "statement": "theorem same_gate {S U : Type} (step : S → U → S)\n    (proj left right : S → Fin n → ℝ) (t : ℕ) (a b : ℕ → S) (u v : ℕ → U)\n    (start : a 0 = b 0)\n    (ha : ∀ i < t, a (i + 1) = step (a i) (u i))\n    (hb : ∀ i < t, b (i + 1) = step (b i) (v i))\n    (past : ∀ i < t, u i = v i) :\n    vote (proj (a t)) (left (a t)) (right (a t)) =\n      vote (proj (b t)) (left (b t)) (right (b t))",
+      "statement_sha256": "5411e449b8f406ee8103c59fd5bb1b4dabf6905cf50aced3a1cdc64b53b84e77",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.neutral": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 27,
+      "end": 27,
+      "statement": "theorem neutral (x K : Fin n → ℝ) : vote x K K = 0",
+      "statement_sha256": "c9e932a007cf1b762e36a7983160ef42d9cc5ad76a652977acbc26584a8bb424",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.swap": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 30,
+      "end": 30,
+      "statement": "theorem swap (x L R : Fin n → ℝ) : vote x R L = -vote x L R",
+      "statement_sha256": "1262ebed9b5d3521e08c79656d1cfe14a5e8a2cafe46222f8e3ddc202aebe8c5",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.signed_step": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 36,
+      "end": 39,
+      "statement": "theorem signed_step (r : ℝ → ℝ) (h d : ℝ) (x L R : Fin n → ℝ) :\n    vote x (teach r h (-d) x L) (teach r h d x R) =\n      (1 - h / 4) * vote x L R +\n      h * d * ((∑ i, x i ^ 2 * (r (R i) + r (L i))) / n)",
+      "statement_sha256": "3284a0285f3cc0f7974e379c4d76e5b29c395d63058d560050a0db73c3e4e93c",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.signed_gain": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 49,
+      "end": 52,
+      "statement": "theorem signed_gain (r : ℝ → ℝ) (h d : ℝ) (x L R : Fin n → ℝ)\n    (hh : 0 ≤ h) (hr : ∀ i, 0 ≤ r (R i) + r (L i)) :\n    (1 - h / 4) * (d * vote x L R) ≤\n      d * vote x (teach r h (-d) x L) (teach r h d x R)",
+      "statement_sha256": "ae81ad7ab2d783d175f4fed4cb0ae648536d4e1723ecdca6280fc64d043ba813",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.vote_error": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 82,
+      "end": 85,
+      "statement": "theorem vote_error (x y L R : Fin n → ℝ) (ε : ℝ)\n    (hxy : ∀ i, |x i - y i| ≤ ε) :\n    |vote x L R - vote y L R| ≤\n      ε * ((∑ i, |R i - L i|) / n)",
+      "statement_sha256": "7ef40c461aaec7ae203e01a826261e8dfe59a275b06f0de4088a56bd14de5b2e",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.right_survives": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 95,
+      "end": 98,
+      "statement": "theorem right_survives (x y L R : Fin n → ℝ) (ε b : ℝ)\n    (hxy : ∀ i, |x i - y i| ≤ ε)\n    (margin : b + ε * ((∑ i, |R i - L i|) / n) < vote x L R) :\n    b < vote y L R",
+      "statement_sha256": "34c97481857b0588ccc7fc097b2daa1528fb970034e1849d6003452146e0a0b2",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.handoff_frame": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 104,
+      "end": 105,
+      "statement": "theorem handoff_frame (θ φ : ℝ) (z : ℤ) :\n    Real.cos (θ - φ - Real.pi / 2 + z * (2 * Real.pi)) = Real.sin (θ - φ)",
+      "statement_sha256": "8b8348e1152ae2412f0e3841f90d5de5dd67b630c2e5cd56feeff8ce17f590a0",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.handoff_pressure": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 119,
+      "end": 122,
+      "statement": "theorem handoff_pressure (θ L R : Fin n → ℝ) (φ : ℝ) (z : Fin n → ℤ)\n    (hn : 0 < (n : ℝ)) :\n    pressure (castFrame θ φ z) L R =\n      ((n : ℝ) / mass L R) * vote (fun i => Real.sin (θ i - φ)) L R",
+      "statement_sha256": "365b2db274b3bcd9391ed9006b7b9e42ac1c200addc4c0cc5c181fb7cb00dad2",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Valve.handoff_margin": {
+      "repo": "genesis",
+      "file": "Valve.lean",
+      "sha256": "41d40eb5cee3bff41f09e4654d120d47e06fd5876761c6a056efea746e630ab3",
+      "start": 133,
+      "end": 136,
+      "statement": "theorem handoff_margin (θ L R : Fin n → ℝ) (φ b : ℝ) (z : Fin n → ℤ)\n    (hn : 0 < (n : ℝ)) (hm : 0 < mass L R) :\n    (n : ℝ) / mass L R * b < pressure (castFrame θ φ z) L R ↔\n      b < vote (fun i => Real.sin (θ i - φ)) L R",
+      "statement_sha256": "2aaf80f56b2c0a924405c406cc60c9c6a754f5d25c9d58862573b9fd69761fd8",
+      "url": "/data/genesis/Valve.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.probe_contrast": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 32,
+      "end": 34,
+      "statement": "theorem probe_contrast (x y ω k₁ k₂ h : ℝ) :\n    turn x y ω k₁ h - turn x y ω k₂ h =\n      h * (k₁ - k₂) * Real.sin (y - x)",
+      "statement_sha256": "3f0a620f069aae2919e00e6db9575cff294a134fda5e75cc64d53b5458020d77",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.matched_twin": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 57,
+      "end": 59,
+      "statement": "theorem matched_twin {S : Type*} (step : ℕ → S → S) (a b : ℕ → S)\n    (ha : ∀ n, a (n+1) = step n (a n)) (hb : ∀ n, b (n+1) = step n (b n))\n    (reset : a 0 = b 0) (n : ℕ) : a n = b n",
+      "statement_sha256": "5124d73a05c31002ab6cf4204bff00e373c70d5e418d6f3455668ae366bd2f8d",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [],
+      "checked": true
+    },
+    "Genesis.Fold.gather": {
+      "repo": "genesis",
+      "file": "Fold.lean",
+      "sha256": "0909dfb9b4713a8108be366001afeb18fa40751704bebe9c3cf971f428ee7d53",
+      "start": 18,
+      "end": 19,
+      "statement": "theorem gather (parent : A → B) (m : A → ℝ) (v : B → ℝ) :\n    (∑ i : A, m i * v (parent i)) = ∑ b : B, aggregate parent m b * v b",
+      "statement_sha256": "132055d127700f617748f6e4ff8b7ae4b3c03d8358b99af1d8f9b1088c56bb8d",
+      "url": "/data/genesis/Fold.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Fold.step_commutes": {
+      "repo": "genesis",
+      "file": "Fold.lean",
+      "sha256": "0909dfb9b4713a8108be366001afeb18fa40751704bebe9c3cf971f428ee7d53",
+      "start": 44,
+      "end": 47,
+      "statement": "theorem step_commutes (parent : A → B) (m : A → ℝ) (h : ℝ)\n    (adapt : ℝ → ℝ → ℝ) (s : World B) :\n    advance m h adapt (expand parent s) =\n      expand parent (advance (aggregate parent m) h adapt s)",
+      "statement_sha256": "319b6fd18fcad9ecd86c973a8932daad8e62777166626ebe49d134a932241b86",
+      "url": "/data/genesis/Fold.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Fold.exact_replay": {
+      "repo": "genesis",
+      "file": "Fold.lean",
+      "sha256": "0909dfb9b4713a8108be366001afeb18fa40751704bebe9c3cf971f428ee7d53",
+      "start": 58,
+      "end": 61,
+      "statement": "theorem exact_replay (parent : A → B) (m : A → ℝ) (h : ℝ)\n    (adapt : ℝ → ℝ → ℝ) (s : World B) (n : ℕ) :\n    (advance m h adapt)^[n] (expand parent s) =\n      expand parent ((advance (aggregate parent m) h adapt)^[n] s)",
+      "statement_sha256": "25ac99b505141fac8716b4f7bc8f21139ce32f869135d2abd76ca2a3ed8edf48",
+      "url": "/data/genesis/Fold.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Fold.split_required": {
+      "repo": "genesis",
+      "file": "Fold.lean",
+      "sha256": "0909dfb9b4713a8108be366001afeb18fa40751704bebe9c3cf971f428ee7d53",
+      "start": 70,
+      "end": 72,
+      "statement": "theorem split_required (parent : A → B) (f : World A) (i j : A)\n    (same : parent i = parent j) (changed : f.θ i ≠ f.θ j) :\n    ¬ ∃ c : World B, expand parent c = f",
+      "statement_sha256": "400c007bde4deb351c65942d76b24bfab07595f6db284cd85dde85ab4c325ccd",
+      "url": "/data/genesis/Fold.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.oscillator_replay": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 283,
+      "end": 288,
+      "statement": "theorem oscillator_replay (m : ℕ) (c : Plane) (r : ℕ) (response : ℝ → ℝ)\n    (angle : ℕ → Plane → ℝ) (initial : Patch (Tile m) Cell (square c r)) (n : ℕ)\n    (quiet : ∀ t < n, ∀ i ∉ square c (r + (t + 1)), angle t i = 0) :\n    decode (project m) (replay (lattice ℤ) (lattice (ZMod m)) (project m)\n      (oscillator response) (phaseKick angle) (fun t => square c (r + t)) initial n) =\n    full (lattice ℤ) (oscillator response) (phaseKick angle) (decode (project m) initial) n",
+      "statement_sha256": "ce08025c78277b3eaacb7e60acf76aaca5e7cefdbb68b6426527e4ce74dde050",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.blind_loss": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 297,
+      "end": 298,
+      "statement": "theorem blind_loss (m : ℕ) (response : ℝ → ℝ) :\n    let start : Patch (Tile m) Cell (square (0, 0) 0)",
+      "statement_sha256": "ae387b3443affd1fb779b5daca1b792ef26b196e6a065c46a4c93068b87199ba",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.storage_count": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 219,
+      "end": 220,
+      "statement": "theorem storage_count (m : ℕ) [NeZero m] (c : Plane) (r : ℕ) :\n    Fintype.card (Tile m) + (square c r).ncard = m ^ 2 + (2 * r + 1) ^ 2",
+      "statement_sha256": "e017a3cedebe0e7f11a543e2ecc4f36b42ed161f597bb16e7b7a658a084110a7",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.encode_exact": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 62,
+      "end": 63,
+      "statement": "theorem encode_exact (p : A → B) (D : Set A) (b : B → X) (x : A → X) :\n    decode p (encode D b x) = x ↔ ∀ i ∉ D, x i = b (p i)",
+      "statement_sha256": "60591dc99be86212231496c79740f3554cd528e1a0afe650dc0146b55f105f16",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.periodic_stencil": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 198,
+      "end": 199,
+      "statement": "theorem periodic_stencil (m : ℕ) :\n    Commutes (lattice ℤ) (lattice (ZMod m)) (project m)",
+      "statement_sha256": "56ade8e0beadd2c38c0eb9c580b8e725a64ce086a5010f4afb6d454829d1e82e",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.projected_step": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 41,
+      "end": 42,
+      "statement": "theorem projected_step (ports : Commutes g q p) (f : Rule X) (b : B → X) :\n    tick g f (b ∘ p) = tick q f b ∘ p",
+      "statement_sha256": "ad348345fe6e78f2584937fadcc1183e73e709582f357f30744d09f0c04902d6",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.square_growth": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 208,
+      "end": 209,
+      "statement": "theorem square_growth (c : Plane) (r : ℕ) :\n    Covers (lattice ℤ) (square c r) (square c (r + 1))",
+      "statement_sha256": "e843897c1ec57ee9486eb4e2064bf2b1dcffdb279bd6844e7aeb86e16cc7a4d9",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.square_finite": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 214,
+      "end": 214,
+      "statement": "theorem square_finite (c : Plane) (r : ℕ) : (square c r).Finite",
+      "statement_sha256": "bccdd1f073b2f3f316d0258018d1344e03d3d8fb2545e9e6a4312cbd40f0e040",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.exact_step": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 93,
+      "end": 95,
+      "statement": "theorem exact_step (ports : Commutes g q p) (f : Rule X) (kick : A → X → X)\n    (w : Patch B X D) (cover : Covers g D T) (quiet : Supported T kick) :\n    decode p (advance g q p f kick T w) = update g f kick (decode p w)",
+      "statement_sha256": "1e71eae8447e353bc6a615eb194279178a05639a343efc1dd4877ab86faafc68",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.exact_replay": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 120,
+      "end": 124,
+      "statement": "theorem exact_replay (ports : Commutes g q p) (f : Rule X) (kick : ℕ → A → X → X)\n    (region : ℕ → Set A) (initial : Patch B X (region 0)) (n : ℕ)\n    (cover : ∀ t < n, Covers g (region t) (region (t + 1)))\n    (quiet : ∀ t < n, Supported (region (t + 1)) (kick t)) :\n    decode p (replay g q p f kick region initial n) = full g f kick (decode p initial) n",
+      "statement_sha256": "a5a6b6a34a149a3bfe21983845025f9b233f9873c1e03e3efec9876e7a14c7d1",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.coarsen_iff": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 139,
+      "end": 141,
+      "statement": "theorem coarsen_iff (p : A → B) (small : T ⊆ D) (w : Patch B X D) :\n    decode p (trim small w) = decode p w ↔\n      ∀ i : D, i.val ∉ T → w.cells i = w.background (p i)",
+      "statement_sha256": "dae743cebe4b2a454e8db1ac2d62165773c3f58917c0faf4036c57926801127b",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.guarded_step": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 156,
+      "end": 161,
+      "statement": "theorem guarded_step {U : Set A} (ports : Commutes g q p) (f : Rule X)\n    (kick : A → X → X) (w : Patch B X D) (cover : Covers g D T)\n    (quiet : Supported T kick) (small : U ⊆ T)\n    (agree : ∀ i : T, i.val ∉ U →\n      update g f kick (decode p w) i = tick q f w.background (p i)) :\n    decode p (trim small (advance g q p f kick T w)) = update g f kick (decode p w)",
+      "statement_sha256": "94760ecfbe048117ed266f802e4bc6881caffd754f906e7effb1ef3dc3eb852e",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.guarded_replay": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 167,
+      "end": 176,
+      "statement": "theorem guarded_replay (ports : Commutes g q p) (f : Rule X) (kick : ℕ → A → X → X)\n    (kept work : ℕ → Set A) (w : ∀ t, Patch B X (kept t)) (n : ℕ)\n    (cover : ∀ t < n, Covers g (kept t) (work t))\n    (quiet : ∀ t < n, Supported (work t) (kick t))\n    (small : ∀ t < n, kept (t + 1) ⊆ work t)\n    (step : ∀ t (ht : t < n), w (t + 1) =\n      trim (small t ht) (advance g q p f (kick t) (work t) (w t)))\n    (agree : ∀ t < n, ∀ i : work t, i.val ∉ kept (t + 1) →\n      update g f (kick t) (decode p (w t)) i = tick q f (w t).background (p i)) :\n    decode p (w n) = full g f kick (decode p (w 0)) n",
+      "statement_sha256": "398d939a69bc09cb7c7930731791598c52d95d54db65cb98170930bd938d4812",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.plane_replay": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 228,
+      "end": 233,
+      "statement": "theorem plane_replay (m : ℕ) (c : Plane) (r : ℕ) (f : Rule X)\n    (kick : ℕ → Plane → X → X) (initial : Patch (Tile m) X (square c r)) (n : ℕ)\n    (quiet : ∀ t < n, Supported (square c (r + (t + 1))) (kick t)) :\n    decode (project m) (replay (lattice ℤ) (lattice (ZMod m)) (project m) f kick\n      (fun t => square c (r + t)) initial n) =\n    full (lattice ℤ) f kick (decode (project m) initial) n",
+      "statement_sha256": "32e6034b34478066fd8f3f3047c7b0be51a04702e9309eb9cb6be89b234266b6",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.projected_pair": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 254,
+      "end": 257,
+      "statement": "theorem projected_pair (response : ℝ → ℝ) (x y k : ℝ) :\n    pull x y k = k * Real.sin (y - x) ∧\n    adapt response x y k =\n      k + 0.04 * 0.65 * (Real.cos (y - x) * response k - k / 4)",
+      "statement_sha256": "446f70bf8ba399f37e76a9d09f731c4828f3e7e65167b4ffcf2572819823a5bb",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Frontier.zero_link": {
+      "repo": "genesis",
+      "file": "Frontier.lean",
+      "sha256": "deda659c117e3669801ba5324f5e1b1e0c997965ae1e935038d0dd6149b49e0a",
+      "start": 263,
+      "end": 264,
+      "statement": "theorem zero_link (response : ℝ → ℝ) (hr : response 0 = 0) (x y : ℝ) :\n    pull x y 0 = 0 ∧ adapt response x y 0 = 0",
+      "statement_sha256": "a321f138fca6259c76bfdac74e739783ebe635581fe6e1b67022c957cd821b80",
+      "url": "/data/genesis/Frontier.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.cliffordMotherEnergy_block_partition": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 208,
+      "end": 217,
+      "statement": "theorem cliffordMotherEnergy_block_partition {V : Type*} [AddCommGroup V] [Module ℝ V]\n    {Q : QuadraticForm ℝ V} {ι β : Type*} [Fintype ι] [Fintype β] [DecidableEq β]\n    (T : CliffordTrace Q) (blockOf : ι → β)\n    (K : ι → ι → ℝ) (R : ι → ι → CliffordAlgebra Q) (Ψ : ι → CliffordAlgebra Q) :\n    cliffordMotherEnergy T K R Ψ =\n      (∑ A : β, -(blockInternalSum blockOf\n          (fun i j => K i j * cliffordBond T (R i j) (Ψ i) (Ψ j)) A)) +\n      ∑ A : β, ∑ B ∈ Finset.univ.filter (fun B => B ≠ A),\n        -(blockExternalSum blockOf\n          (fun i j => K i j * cliffordBond T (R i j) (Ψ i) (Ψ j)) A B)",
+      "statement_sha256": "daaaca0050561346637a467c042a2f2e24cbfc14bd3a62adb6787ebdb1039598",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.intensive_clr_three_term_identity": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 1782,
+      "end": 1788,
+      "statement": "theorem intensive_clr_three_term_identity {ι : Type*} (I : Finset ι) (w c K : ι → ℝ)\n    (R : ℝ → ℝ) (η rEff cMacro : ℝ) (hw_sum : ∑ e ∈ I, w e = 1) :\n    (∑ e ∈ I, w e * (η * (c e * R (K e) - 2 * K e / rEff))) -\n      η * (cMacro * R (wMean I w K) - 2 * wMean I w K / rEff) =\n      η * (wCov I w c (R ∘ K) +\n           wMean I w c * (wMean I w (R ∘ K) - R (wMean I w K)) +\n           (wMean I w c - cMacro) * R (wMean I w K))",
+      "statement_sha256": "73749c9f197b7055171f7d10fc5ede3fefca89a5c8904cd0958e2181f32b21da",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.boundary_tilt_obstruction_counterexample": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 2102,
+      "end": 2121,
+      "statement": "theorem boundary_tilt_obstruction_counterexample {b : ℕ} (hb : 2 ≤ b)\n    {η rEff K : ℝ} (hη : 0 < η) (hK : 0 < K) :\n    ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)\n      (uA uB : Fin b × Fin b × Fin b → E)\n      (aFace bFace : Fin b × Fin b → E),\n      (∀ p, ‖uA p‖ = 1) ∧ (∀ p, ‖uB p‖ = 1) ∧\n      (∀ f, ‖aFace f‖ = 1) ∧ (∀ f, ‖bFace f‖ = 1) ∧\n      (∀ f, aFace f = uA (⟨0, by omega⟩, f.1, f.2)) ∧\n      (∀ f, bFace f = uB (⟨b - 1, by omega⟩, f.1, f.2)) ∧\n      (1 - (1 : ℝ) / b < blockCoherenceAmp uA Finset.univ) ∧\n      (blockCoherenceAmp uB Finset.univ = 1) ∧\n      let w : Fin b × Fin b → ℝ := fun _ => ((b * b : ℕ) : ℝ)⁻¹\n      let MA := blockMeanResultant uA Finset.univ\n      let MB := blockMeanResultant uB Finset.univ\n      (∑ f : Fin b × Fin b, w f = 1) ∧\n      (wVar Finset.univ w (fun _ => K) = 0) ∧\n      (1 - (1 : ℝ) / b < ‖(∑ f : Fin b × Fin b, w f • aFace f) - MA‖) ∧\n      |(∑ f : Fin b × Fin b, w f * alignedCliffordCLR_U1 η rEff ⟪aFace f, bFace f⟫ K) -\n        alignedCliffordCLR_U1 η rEff ⟪MA, MB⟫ K| =\n        η * (1 - (1 : ℝ) / b) * R_U1 K",
+      "statement_sha256": "06b3588e60090914844f99252b0ff3def30b632e05807f4c368904be3acb661b",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.geometric_block_rotor_clr_fidelity_u1_su2": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 1957,
+      "end": 1982,
+      "statement": "theorem geometric_block_rotor_clr_fidelity_u1_su2\n    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {ι : Type*} (I : Finset ι) (w K : ι → ℝ) (a b_rot : ι → E) (MA MB : E)\n    {a_lo b_hi η rEff : ℝ}\n    (ha_lo : 0 < a_lo) (hη : 0 < η)\n    (hw_nonneg : ∀ e ∈ I, 0 ≤ w e) (hw_sum : ∑ e ∈ I, w e = 1)\n    (hK_mem : ∀ e ∈ I, K e ∈ Set.Icc a_lo b_hi)\n    (ha_unit : ∀ e ∈ I, ‖a e‖ = 1) (hb_unit : ∀ e ∈ I, ‖b_rot e‖ = 1)\n    (hMA : ‖MA‖ ≤ 1) :\n    let c : ι → ℝ := fun e => ⟪a e, b_rot e⟫\n    let τA : ℝ := ‖(∑ e ∈ I, w e • a e) - MA‖\n    let τB : ℝ := ‖(∑ e ∈ I, w e • b_rot e) - MB‖\n    let sigA2 : ℝ := ∑ e ∈ I, w e * ‖a e - MA‖ ^ 2\n    let sigB2 : ℝ := ∑ e ∈ I, w e * ‖b_rot e - MB‖ ^ 2\n    (|(∑ e ∈ I, w e * alignedCliffordCLR_U1 η rEff (c e) (K e)) -\n      alignedCliffordCLR_U1 η rEff ⟪MA, MB⟫ (wMean I w K)| ≤\n      η * ((1 / 2 : ℝ) * Real.sqrt (2 * (sigA2 + sigB2) * wVar I w K) +\n           (1 / 2 : ℝ) * wVar I w K +\n           (τA * ‖MB‖ + ‖MA‖ * τB + Real.sqrt sigA2 * Real.sqrt sigB2) *\n             R_U1 (wMean I w K))) ∧\n    (|(∑ e ∈ I, w e * alignedCliffordCLR_SU2 η rEff (c e) (K e)) -\n      alignedCliffordCLR_SU2 η rEff ⟪MA, MB⟫ (wMean I w K)| ≤\n      η * ((1 / 2 : ℝ) * Real.sqrt (2 * (sigA2 + sigB2) * wVar I w K) +\n           (1 : ℝ) * wVar I w K +\n           (τA * ‖MB‖ + ‖MA‖ * τB + Real.sqrt sigA2 * Real.sqrt sigB2) *\n             R_SU2 (wMean I w K)))",
+      "statement_sha256": "6edc49aeec0be9b76a5828ca842d5ad97c2d78d5fdfbb2e5502d2273efee6e65",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.face_euler": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 76,
+      "end": 84,
+      "statement": "theorem face_euler {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {ι : Type*} (I : Finset ι) (w K : ι → ℝ) (a b : ι → E) (A B : E)\n    {lo hi η r h : ℝ} (hlo : 0 < lo) (hη : 0 < η) (hh : 0 ≤ h)\n    (hw : ∀ e ∈ I, 0 ≤ w e) (hw1 : ∑ e ∈ I, w e = 1)\n    (hK : ∀ e ∈ I, K e ∈ Set.Icc lo hi)\n    (ha : ∀ e ∈ I, ‖a e‖ = 1) (hb : ∀ e ∈ I, ‖b e‖ = 1) (hA : ‖A‖ ≤ 1) :\n    |wMean I w (fun e => K e + h * alignedCliffordCLR_U1 η r ⟪a e, b e⟫ (K e)) -\n      (wMean I w K + h * alignedCliffordCLR_U1 η r ⟪A, B⟫ (wMean I w K))| ≤\n      h * faceBudget I w K a b A B η",
+      "statement_sha256": "800decfd23e709e886211c6e4a01204e2af6bd83788e211afaf7891e5b2d703c",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.strict_read": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 98,
+      "end": 100,
+      "statement": "theorem strict_read {fine coarse threshold budget : ℝ}\n    (bound : |fine - coarse| ≤ budget) (room : budget < |coarse - threshold|) :\n    (threshold < fine ↔ threshold < coarse) ∧ (fine < threshold ↔ coarse < threshold)",
+      "statement_sha256": "f4260f43f00a6a6be6810ba5108c7bc738baee034412ba478fd027a65e22fa3b",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.next_level": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 141,
+      "end": 144,
+      "statement": "theorem next_level {f : ℝ → ℝ} {x y z L prior localError : ℝ}\n    (hL : 0 ≤ L) (previous : |x - y| ≤ prior)\n    (stable : |f x - f y| ≤ L * |x - y|) (localStep : |f y - z| ≤ localError) :\n    |f x - z| ≤ L * prior + localError",
+      "statement_sha256": "6a11bd9803cf9f3975e384339b115a4e55aaa33ff682f9c2a4407a06ed8d9bb4",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.living_clr_basin_shadowing_u1_su2": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 3270,
+      "end": 3295,
+      "statement": "theorem living_clr_basin_shadowing_u1_su2 {η rEff c K_lo Δ : ℝ}\n    (hη : 0 < η) (hc : 0 < c) (hKlo : 0 < K_lo) (hΔ : 0 ≤ Δ) :\n    (0 < η * (2 / rEff - c * R_U1_deriv K_lo) →\n     Δ < alignedCliffordCLR_U1 η rEff c K_lo →\n     let μ := η * (2 / rEff - c * R_U1_deriv K_lo)\n     ∀ (Kf Kc δ : ℝ → ℝ) (T : ℝ), 0 ≤ T →\n       K_lo ≤ Kf 0 → K_lo ≤ Kc 0 →\n       (∀ t ∈ Set.Icc 0 T, HasDerivAt Kf (alignedCliffordCLR_U1 η rEff c (Kf t) + δ t) t) →\n       (∀ t ∈ Set.Icc 0 T, HasDerivAt Kc (alignedCliffordCLR_U1 η rEff c (Kc t)) t) →\n       (∀ t ∈ Set.Icc 0 T, |δ t| ≤ Δ) →\n       (∀ t ∈ Set.Icc 0 T, K_lo ≤ Kf t ∧ K_lo ≤ Kc t) ∧\n       |Kf T - Kc T| ≤\n         Real.exp (-μ * T) * |Kf 0 - Kc 0| + (Δ / μ) * (1 - Real.exp (-μ * T)) ∧\n       |Kf T - Kc T| ≤ max |Kf 0 - Kc 0| (Δ / μ)) ∧\n    (0 < η * (2 / rEff - c * R_SU2_deriv K_lo) →\n     Δ < alignedCliffordCLR_SU2 η rEff c K_lo →\n     let μ := η * (2 / rEff - c * R_SU2_deriv K_lo)\n     ∀ (Kf Kc δ : ℝ → ℝ) (T : ℝ), 0 ≤ T →\n       K_lo ≤ Kf 0 → K_lo ≤ Kc 0 →\n       (∀ t ∈ Set.Icc 0 T, HasDerivAt Kf (alignedCliffordCLR_SU2 η rEff c (Kf t) + δ t) t) →\n       (∀ t ∈ Set.Icc 0 T, HasDerivAt Kc (alignedCliffordCLR_SU2 η rEff c (Kc t)) t) →\n       (∀ t ∈ Set.Icc 0 T, |δ t| ≤ Δ) →\n       (∀ t ∈ Set.Icc 0 T, K_lo ≤ Kf t ∧ K_lo ≤ Kc t) ∧\n       |Kf T - Kc T| ≤\n         Real.exp (-μ * T) * |Kf 0 - Kc 0| + (Δ / μ) * (1 - Real.exp (-μ * T)) ∧\n       |Kf T - Kc T| ≤ max |Kf 0 - Kc 0| (Δ / μ))",
+      "statement_sha256": "a507c345e994a8b0177b1fb9259a0b2bf4655de87a0ed7e1c6adca191ec921de",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.contractive_overlap_patch_shadowing_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 3096,
+      "end": 3111,
+      "statement": "theorem contractive_overlap_patch_shadowing_law {F : ℝ → ℝ} {K_lo μ Δ : ℝ}\n    (hμ : 0 < μ) (hΔ : 0 ≤ Δ)\n    (hcontract : ∀ x y : ℝ, K_lo ≤ x → K_lo ≤ y → (F x - F y) * (x - y) ≤ -μ * (x - y) ^ 2) :\n    (∀ (Kf Kc δ : ℝ → ℝ) (T : ℝ), 0 ≤ T →\n      (∀ t ∈ Set.Icc 0 T, K_lo ≤ Kf t ∧ K_lo ≤ Kc t) →\n      (∀ t ∈ Set.Icc 0 T, HasDerivAt Kf (F (Kf t) + δ t) t) →\n      (∀ t ∈ Set.Icc 0 T, HasDerivAt Kc (F (Kc t)) t) →\n      (∀ t ∈ Set.Icc 0 T, |δ t| ≤ Δ) →\n      |Kf T - Kc T| ≤\n        Real.exp (-μ * T) * |Kf 0 - Kc 0| + (Δ / μ) * (1 - Real.exp (-μ * T)) ∧\n      |Kf T - Kc T| ≤ max |Kf 0 - Kc 0| (Δ / μ)) ∧\n    (∀ (dt : ℝ) (ef ec : ℕ → ℝ), 0 < dt → dt * μ < 1 →\n      (∀ n, |ef (n + 1) - ec (n + 1)| ≤ (1 - dt * μ) * |ef n - ec n| + dt * Δ) →\n      ∀ n : ℕ, |ef n - ec n| ≤\n        (1 - dt * μ) ^ n * |ef 0 - ec 0| + (Δ / μ) * (1 - (1 - dt * μ) ^ n) ∧\n        |ef n - ec n| ≤ max |ef 0 - ec 0| (Δ / μ))",
+      "statement_sha256": "483ad4b16da1df3ed53b15a41d18638aeb56ee79c774e46e151b600bac738bda",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.enduring_budget": {
+      "repo": "genesis",
+      "file": "Genesis.lean",
+      "sha256": "e4e3d57aad3ba376313ab470f64f13bb1118b40c415384ee7d22f00c1e7a98a9",
+      "start": 150,
+      "end": 152,
+      "statement": "theorem enduring_budget {e : ℕ → ℝ} {q δ cap : ℝ} (hq : 0 ≤ q)\n    (floor : q * cap + δ ≤ cap) (initial : e 0 ≤ cap)\n    (step : ∀ n, e (n+1) ≤ q * e n + δ) (n : ℕ) : e n ≤ cap",
+      "statement_sha256": "b003f024c7bac8735803135822af0624fb00ec760cda89eacfa681c230fea227",
+      "url": "/data/genesis/Genesis.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.kirchhoff_series_conductance_variational_and_dispersion_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 2340,
+      "end": 2368,
+      "statement": "theorem kirchhoff_series_conductance_variational_and_dispersion_law\n    {K_int K_bar : ℝ} {b : ℕ} (hb : 1 ≤ b) (hKi : 0 < K_int) (hKb : 0 < K_bar) :\n    let G := kirchhoffSeriesConductance K_int K_bar b\n    let fB := kirchhoffBoundaryFraction K_int K_bar b\n    (0 < G ∧ G ≤ K_bar ∧ 0 < fB ∧ fB ≤ 1 ∧\n     (2 ≤ b → G < K_bar) ∧\n     0 ≤ K_bar - G ∧ K_bar - G ≤ (((b - 1 : ℕ) : ℝ) * K_bar ^ 2) / K_int) ∧\n    (kirchhoffSeriesConductance K_bar K_bar b = K_bar / (b : ℝ) ∧\n     kirchhoffBoundaryFraction K_bar K_bar b = 1 / (b : ℝ)) ∧\n    (∀ (Δθ : ℝ) (d_int : Fin (b - 1) → ℝ) (d_bdry : ℝ),\n      (∑ j : Fin (b - 1), d_int j) + d_bdry = Δθ →\n      (1 / 2 : ℝ) * G * Δθ ^ 2 ≤\n        (1 / 2 : ℝ) * (∑ j : Fin (b - 1), K_int * d_int j ^ 2) + (1 / 2 : ℝ) * K_bar * d_bdry ^ 2 ∧\n      ((1 / 2 : ℝ) * (∑ j : Fin (b - 1), K_int * d_int j ^ 2) + (1 / 2 : ℝ) * K_bar * d_bdry ^ 2 =\n          (1 / 2 : ℝ) * G * Δθ ^ 2 →\n        (∀ j : Fin (b - 1), d_int j = (G / K_int) * Δθ) ∧ d_bdry = fB * Δθ)) ∧\n    (∀ (Δθ : ℝ),\n      (1 / 2 : ℝ) * (∑ _j : Fin (b - 1), K_int * ((G / K_int) * Δθ) ^ 2) +\n        (1 / 2 : ℝ) * K_bar * (fB * Δθ) ^ 2 = (1 / 2 : ℝ) * G * Δθ ^ 2 ∧\n      (∑ _j : Fin (b - 1), (G / K_int) * Δθ) + fB * Δθ = Δθ) ∧\n    (∀ (k : ℝ), Real.sin (k / 2) ≠ 0 →\n      let lam_fine := 4 * K_bar * Real.sin (k / 2) ^ 2\n      let lam_rigid := (4 * K_bar / (b : ℝ)) * Real.sin ((b : ℝ) * k / 2) ^ 2\n      let lam_kirch := (4 * kirchhoffSeriesConductance K_bar K_bar b / (b : ℝ)) *\n        Real.sin ((b : ℝ) * k / 2) ^ 2\n      let Sb := (Real.sin ((b : ℝ) * k / 2) / ((b : ℝ) * Real.sin (k / 2))) ^ 2\n      lam_rigid / lam_fine = (b : ℝ) * Sb ∧\n      lam_kirch / lam_fine = Sb ∧\n      0 ≤ Sb ∧ Sb ≤ 1)",
+      "statement_sha256": "8733a3125462ddb0e8a28877ce25d2509a85da79600da2c8498c797a3d33095a",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.block_dispersion_identities": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "18015c4753615a2eaf68acd8f44ae6eb0aae368852ddd782ebef13ece89d114f",
+      "start": 325,
+      "end": 331,
+      "statement": "theorem block_dispersion_identities {ι : Type*} (u : ι → E) (S : Finset ι) (hS : S.Nonempty)\n    (hu : ∀ i ∈ S, ‖u i‖ = 1) :\n    ((S.card : ℝ)⁻¹ * ∑ i ∈ S, ‖u i - blockMeanResultant u S‖ ^ 2 =\n      1 - blockCoherenceAmp u S ^ 2) ∧\n    (0 < blockCoherenceAmp u S →\n      (S.card : ℝ)⁻¹ * ∑ i ∈ S, ‖u i - blockUnitRotor u S‖ ^ 2 =\n        2 * (1 - blockCoherenceAmp u S))",
+      "statement_sha256": "d81852e9468abb13a87590ad63432854a173d81788a24a95c57230e1df2e7fbb",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherPrimitive_specializes_u1_and_su2": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "cee04f66f92b6a9dc05dd48fe0fab55a2a966717e37a353fe1c33f8071b6359c",
+      "start": 1357,
+      "end": 1387,
+      "statement": "theorem cliffordMotherPrimitive_specializes_u1_and_su2 {n : ℕ}\n    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n))\n    (Q : Fin n → Fin n → ℍ) (q : Fin n → ℍ) :\n    (cliffordMotherEnergy traceCl02 K (fun _ _ => 1)\n        (fun i => complexToCl02 (Complex.exp (((φ i : ℝ) : ℂ) * Complex.I)))\n      = motherEnergy K (fun _ _ => !![Complex.exp (((0 : ℝ) : ℂ) * Complex.I)])\n          (fun i => !![Complex.exp (((φ i : ℝ) : ℂ) * Complex.I)]) ∧\n     cliffordMotherEnergy traceCl02 K (fun _ _ => 1)\n        (fun i => complexToCl02 (Complex.exp (((φ i : ℝ) : ℂ) * Complex.I)))\n      = kuramotoEnergy K φ) ∧\n    (cliffordMotherEnergy traceCl03 (Kr (quatCoupling Q))\n        (fun i j => quatToCl03 (quatConn Q i j))\n        (fun i => quatToCl03 (q i))\n      = quatCartesianEnergy Q q ∧\n     2 * cliffordMotherEnergy traceCl03 (Kr (quatCoupling Q))\n        (fun i j => quatToCl03 (quatConn Q i j))\n        (fun i => quatToCl03 (q i))\n      = motherEnergy (Kr (quatCoupling Q))\n          (fun i j => Quaternion.toMatrixℂ (quatConn Q i j))\n          (fun i => Quaternion.toMatrixℂ (q i))) ∧\n    ((∀ u v : Spin2, u * v = v * u) ∧ (∃ u_A u_B : Spin3, u_A * u_B ≠ u_B * u_A)) ∧\n    ((∀ r : ℍ, Quaternion.normSq r = 1 →\n        IsSpinRotor (quatToCl03 r) ∧\n        (cl03ToMat2C (quatToCl03 r))ᴴ * cl03ToMat2C (quatToCl03 r) = 1 ∧\n        (cl03ToMat2C (quatToCl03 r)).det = 1) ∧\n     (∀ M : Matrix (Fin 2) (Fin 2) ℂ, Mᴴ * M = 1 → M.det = 1 →\n        ∃! r : ℍ, Quaternion.normSq r = 1 ∧ cl03ToMat2C (quatToCl03 r) = M)) ∧\n    (Nonempty (CliffordAlgebra.even (Q_neg 2) ≃ₐ[ℝ] ℂ) ∧\n     Nonempty (Spin2 ≃* unitary ℂ) ∧\n     Nonempty (CliffordAlgebra.even (Q_neg 3) ≃ₐ[ℝ] ℍ) ∧\n     Nonempty (Spin3 ≃* Matrix.specialUnitaryGroup (Fin 2) ℂ))",
+      "statement_sha256": "4fb935eb37a39ed8efe01530033291e22963b5df9cd9e142beebe24b8fe032f1",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherPrimitive_gauge_and_holonomy_invariant": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "cee04f66f92b6a9dc05dd48fe0fab55a2a966717e37a353fe1c33f8071b6359c",
+      "start": 441,
+      "end": 459,
+      "statement": "theorem cliffordMotherPrimitive_gauge_and_holonomy_invariant\n    {ι : Type*} [Fintype ι]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (T : CliffordTrace Q) (K : ι → ι → ℝ)\n    (R : ι → ι → CliffordAlgebra Q) (Ψ : ι → CliffordAlgebra Q)\n    (g : ι → CliffordAlgebra Q) (hg : ∀ i, IsSpinRotor (g i))\n    (v₀ : ι) (vs : List ι)\n    (φ : E →ₗ[ℝ] CliffordAlgebra Q) (R₀ v : CliffordAlgebra Q) (x : E) :\n    ((∀ i j, R j i = CliffordAlgebra.reverse (R i j)) →\n        ∀ i j, cliffordBond T (R i j) (Ψ i) (Ψ j) = cliffordBond T (R j i) (Ψ j) (Ψ i)) ∧\n    cliffordMotherEnergy T K\n        (fun i j => g i * R i j * CliffordAlgebra.reverse (g j))\n        (fun i => g i * Ψ i)\n      = cliffordMotherEnergy T K R Ψ ∧\n    cliffordPlaquette T\n        (cliffordHolonomy (loopLinks (fun i j => g i * R i j * CliffordAlgebra.reverse (g j)) v₀ vs))\n      = cliffordPlaquette T (cliffordHolonomy (loopLinks R v₀ vs)) ∧\n    HasFDerivAt (fun u : E => cliffordBond T R₀ (φ u) v)\n        (((cliffordBondLin T R₀ v).comp φ).toContinuousLinearMap) x",
+      "statement_sha256": "ee5f41669c11fa303d794ad546171e5e44cbccbc091afe55996b700936ea588e",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.alignedCliffordCLR_SU2_existsUnique_iff": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "1620b05b2a7ab63b799d9dd71731749ca622951940e579c0107b3314a4ed4fba",
+      "start": 329,
+      "end": 331,
+      "statement": "theorem alignedCliffordCLR_SU2_existsUnique_iff {η r c : ℝ}\n    (hη : 0 < η) (hr : 0 < r) (hc : 0 < c) :\n    (∃! K, 0 < K ∧ alignedCliffordCLR_SU2 η r c K = 0) ↔ 4 < c * r",
+      "statement_sha256": "2861ebabcbfb871e8bd64a08a42e17c00c076702d994a83a0236d962e3416dbb",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherEnergy_cl02_eq_kuramoto": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "cee04f66f92b6a9dc05dd48fe0fab55a2a966717e37a353fe1c33f8071b6359c",
+      "start": 848,
+      "end": 852,
+      "statement": "theorem cliffordMotherEnergy_cl02_eq_kuramoto {n : ℕ}\n    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :\n    cliffordMotherEnergy traceCl02 K (fun _ _ => 1)\n        (fun i => complexToCl02 (Complex.exp (((φ i : ℝ) : ℂ) * Complex.I)))\n      = kuramotoEnergy K φ",
+      "statement_sha256": "fc27fb5ccc923ed242d92462291cd57278c716abb8b0edecde7261fb26275741",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherEnergy_cl02_eq_kuramoto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.unified_alignment_clifford_clr_survival_and_monotonicity": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "1620b05b2a7ab63b799d9dd71731749ca622951940e579c0107b3314a4ed4fba",
+      "start": 488,
+      "end": 509,
+      "statement": "theorem unified_alignment_clifford_clr_survival_and_monotonicity :\n    (∀ η r c K : ℝ,\n      alignedCliffordCLR_U1 η r c K = clrDrift η r c K ∧\n      alignedU1Potential η r c K = vonMisesPotential η r c K ∧\n      alignedCliffordCLR_U1 η r 1 K = cliffordCLR_U1 η (1 / r) K ∧\n      alignedCliffordCLR_U1 η r 1 K = clr η (1 / r) 0 K ∧\n      alignedCliffordCLR_SU2 η r 1 K = cliffordCLR_SU2 η (1 / r) K) ∧\n    (∀ η r c K : ℝ, c ≠ 0 →\n      alignedCliffordCLR_U1 η r c K = c * cliffordCLR_U1 η (1 / (c * r)) K ∧\n      alignedCliffordCLR_SU2 η r c K = c * cliffordCLR_SU2 η (1 / (c * r)) K) ∧\n    (∀ η r c K : ℝ,\n      HasDerivAt (alignedU1Potential η r c) (-(alignedCliffordCLR_U1 η r c K)) K ∧\n      (0 < K → HasDerivAt (alignedSU2Potential η r c) (-(alignedCliffordCLR_SU2 η r c K)) K)) ∧\n    (∀ η r c : ℝ, 0 < η → 0 < r → 0 < c →\n      ((∃! K, 0 < K ∧ alignedCliffordCLR_U1 η r c K = 0) ↔ 4 < c * r) ∧\n      ((∃! K, 0 < K ∧ alignedCliffordCLR_SU2 η r c K = 0) ↔ 4 < c * r) ∧\n      (c * r ≤ 4 → ∀ K : ℝ, 0 < K →\n        alignedCliffordCLR_U1 η r c K < 0 ∧ alignedCliffordCLR_SU2 η r c K < 0)) ∧\n    (∀ η r1 r2 c1 c2 K1 K2 : ℝ,\n      0 < η → 0 < r1 → 0 < r2 → 0 < c1 → 0 < c2 → 0 < K1 → 0 < K2 → c1 * r1 < c2 * r2 →\n      (alignedCliffordCLR_U1 η r1 c1 K1 = 0 → alignedCliffordCLR_U1 η r2 c2 K2 = 0 → K1 < K2) ∧\n      (alignedCliffordCLR_SU2 η r1 c1 K1 = 0 → alignedCliffordCLR_SU2 η r2 c2 K2 = 0 → K1 < K2))",
+      "statement_sha256": "d6a3838c0f62375ccf472364f6c005f0a8881eedc3662289aefc60164e13a128",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.unified_alignment_clifford_clr_survival_and_monotonicity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_feedback_map_and_negative_feedback_stabilization": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/Living4DCDTDynamicalCouplingsAndSpectralDimension.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "9c0292b9079fa443315944d86491fca073004db67175df4dc7588610c2979969",
+      "start": 642,
+      "end": 720,
+      "statement": "theorem living_4d_cdt_feedback_map_and_negative_feedback_stabilization :\n    (∀ κ0_b κ4_b K_SL K_TL : ℝ,\n      (∀ v : CDT4FVector, IsClosedCDT4 v →\n        S_CDT κ0_b κ4_b 0 v + H_osc_CDT K_SL K_TL v =\n          S_CDT (κ0_b + livingKappa0Eff K_SL K_TL) (κ4_b + livingKappa4Eff K_SL K_TL)\n            (livingDeltaEff K_SL K_TL) v ∧\n        S_CDT κ0_b κ4_b 0 v + H_osc_CDT K_SL K_TL v =\n          S_Gorlich (κ0_b + livingKappa0Eff K_SL K_TL) (κ4_b - K_TL / 2)\n            (livingDeltaEff K_SL K_TL) (v.N0 : ℝ) (v.N4_41 : ℝ) (v.N4_32 : ℝ)) ∧\n      (∃! p : ℝ × ℝ × ℝ,\n        ∀ v : CDT4FVector, IsClosedCDT4 v →\n          S_CDT κ0_b κ4_b 0 v + H_osc_CDT K_SL K_TL v = S_CDT p.1 p.2.1 p.2.2 v) ∧\n      livingGorlichK4Eff K_SL K_TL = -(K_TL / 2)) ∧\n    (∀ η r_SL r_TL c_SL c_TL : ℝ,\n      0 < η → 0 < r_SL → 0 < r_TL → 0 < c_SL → 0 < c_TL →\n      (((∃! K_SL, 0 < K_SL ∧ alignedCliffordCLR_U1 η r_SL c_SL K_SL = 0) ∧\n        (∃! K_TL, 0 < K_TL ∧ alignedCliffordCLR_U1 η r_TL c_TL K_TL = 0)) ↔\n        (4 < c_SL * r_SL ∧ 4 < c_TL * r_TL)) ∧\n      (∀ K_SL K_TL : ℝ, 0 < K_SL → 0 < K_TL →\n        alignedCliffordCLR_U1 η r_SL c_SL K_SL = 0 →\n        alignedCliffordCLR_U1 η r_TL c_TL K_TL = 0 →\n        (0 < livingDeltaEff K_SL K_TL ↔ c_SL * r_SL < c_TL * r_TL) ∧\n        (livingDeltaEff K_SL K_TL = 0 ↔ c_SL * r_SL = c_TL * r_TL) ∧\n        (livingDeltaEff K_SL K_TL < 0 ↔ c_TL * r_TL < c_SL * r_SL))) ∧\n    (∀ η r_SL r_TL c_SL c_TL K_SL K_TL : ℝ,\n      0 < η → 0 < r_SL → 0 < r_TL → 0 < c_SL → 0 < c_TL →\n      4 < c_SL * r_SL → 4 < c_TL * r_TL → 0 < K_SL → 0 < K_TL →\n      alignedCliffordCLR_U1 η r_SL c_SL K_SL = 0 →\n      alignedCliffordCLR_U1 η r_TL c_TL K_TL = 0 →\n      amosKLo (c_SL * r_SL) < K_SL ∧ K_SL < amosKHi (c_SL * r_SL) ∧\n      amosKLo (c_TL * r_TL) < K_TL ∧ K_TL < amosKHi (c_TL * r_TL) ∧\n      capital (R0 K_SL) K_SL = 2 * K_SL ^ 2 / (c_SL * r_SL) ∧\n      (c_SL * r_SL - 4) * (c_SL * r_SL + 2) / (2 * (c_SL * r_SL)) < capital (R0 K_SL) K_SL ∧\n      capital (R0 K_SL) K_SL < (c_SL * r_SL - 4) * (c_SL * r_SL + 4) / (2 * (c_SL * r_SL)) ∧\n      capital (R0 K_TL) K_TL = 2 * K_TL ^ 2 / (c_TL * r_TL) ∧\n      (c_TL * r_TL - 4) * (c_TL * r_TL + 2) / (2 * (c_TL * r_TL)) < capital (R0 K_TL) K_TL ∧\n      capital (R0 K_TL) K_TL < (c_TL * r_TL - 4) * (c_TL * r_TL + 4) / (2 * (c_TL * r_TL)) ∧\n      4 * amosKLo (c_SL * r_SL) - amosKHi (c_TL * r_TL) < livingKappa0Eff K_SL K_TL ∧\n      livingKappa0Eff K_SL K_TL < 4 * amosKHi (c_SL * r_SL) - amosKLo (c_TL * r_TL) ∧\n      (amosKLo (c_TL * r_TL) - amosKHi (c_SL * r_SL)) / 2 < livingDeltaEff K_SL K_TL ∧\n      livingDeltaEff K_SL K_TL < (amosKHi (c_TL * r_TL) - amosKLo (c_SL * r_SL)) / 2 ∧\n      -(amosKHi (c_TL * r_TL) / 2) < livingGorlichK4Eff K_SL K_TL ∧\n      livingGorlichK4Eff K_SL K_TL < -(amosKLo (c_TL * r_TL) / 2)) ∧\n    ((∀ η rSL1 rSL2 cSL1 cSL2 KSL1 KSL2 KTL : ℝ,\n        0 < η → 0 < rSL1 → 0 < rSL2 → 0 < cSL1 → 0 < cSL2 → 0 < KSL1 → 0 < KSL2 →\n        alignedCliffordCLR_U1 η rSL1 cSL1 KSL1 = 0 →\n        alignedCliffordCLR_U1 η rSL2 cSL2 KSL2 = 0 →\n        cSL1 * rSL1 < cSL2 * rSL2 →\n        KSL1 < KSL2 ∧\n        livingKappa0Eff KSL1 KTL < livingKappa0Eff KSL2 KTL ∧\n        livingDeltaEff KSL2 KTL < livingDeltaEff KSL1 KTL) ∧\n      (∀ η rTL1 rTL2 cTL1 cTL2 KTL1 KTL2 KSL : ℝ,\n        0 < η → 0 < rTL1 → 0 < rTL2 → 0 < cTL1 → 0 < cTL2 → 0 < KTL1 → 0 < KTL2 →\n        alignedCliffordCLR_U1 η rTL1 cTL1 KTL1 = 0 →\n        alignedCliffordCLR_U1 η rTL2 cTL2 KTL2 = 0 →\n        cTL1 * rTL1 < cTL2 * rTL2 →\n        KTL1 < KTL2 ∧\n        livingKappa0Eff KSL KTL2 < livingKappa0Eff KSL KTL1 ∧\n        livingDeltaEff KSL KTL1 < livingDeltaEff KSL KTL2)) ∧\n    ((∀ η rSL σ1 σ2 KSL1 KSL2 KTL : ℝ,\n        0 < η → 0 < rSL → σ1 < σ2 → 0 < KSL1 → 0 < KSL2 →\n        alignedCliffordCLR_U1 η rSL (curvatureAlignFactor σ1) KSL1 = 0 →\n        alignedCliffordCLR_U1 η rSL (curvatureAlignFactor σ2) KSL2 = 0 →\n        curvatureAlignFactor σ2 < curvatureAlignFactor σ1 ∧\n        KSL2 < KSL1 ∧\n        livingDeltaEff KSL1 KTL < livingDeltaEff KSL2 KTL ∧\n        livingKappa0Eff KSL2 KTL < livingKappa0Eff KSL1 KTL) ∧\n      (∀ η rSL σSq K : ℝ,\n        0 < η → 0 < rSL → 2 * Real.log (rSL / 4) ≤ σSq → 0 < K →\n        curvatureAlignFactor σSq * rSL ≤ 4 ∧\n        alignedCliffordCLR_U1 η rSL (curvatureAlignFactor σSq) K < 0) ∧\n      (∀ η rTL σ1 σ2 KTL1 KTL2 KSL : ℝ,\n        0 < η → 0 < rTL → σ1 < σ2 → 0 < KTL1 → 0 < KTL2 →\n        alignedCliffordCLR_U1 η rTL (curvatureAlignFactor σ1) KTL1 = 0 →\n        alignedCliffordCLR_U1 η rTL (curvatureAlignFactor σ2) KTL2 = 0 →\n        curvatureAlignFactor σ2 < curvatureAlignFactor σ1 ∧\n        KTL2 < KTL1 ∧\n        livingDeltaEff KSL KTL2 < livingDeltaEff KSL KTL1 ∧\n        livingKappa0Eff KSL KTL1 < livingKappa0Eff KSL KTL2))",
+      "statement_sha256": "7e801486da396d8189badbf0ca25f9264884f6a0ae179b2a5d475188a264327c",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_feedback_map_and_negative_feedback_stabilization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung2.BlackHoleEntropySakharovAreaLawAndHorizonCoherence.schwarzschild_thermodynamics_and_simplicial_route_dprime_entropy": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/BlackHoleEntropySakharovAreaLawAndHorizonCoherence.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "059c0c49037cb8b22389a11e83d18621aa05060daba53299421d607a9e439089",
+      "start": 1082,
+      "end": 1125,
+      "statement": "theorem schwarzschild_thermodynamics_and_simplicial_route_dprime_entropy :\n    (∀ G M : ℝ, 0 < G → 0 < M →\n      areaBH G M = 16 * Real.pi * G ^ 2 * M ^ 2 ∧\n      entropyBH G M = 4 * Real.pi * G * M ^ 2 ∧\n      (r_s 1 M = kerrRadiusPlus M 0 ∧ tempH 1 M = kerrTempH M 0) ∧\n      (HasDerivAt (entropyBH G) (8 * Real.pi * G * M) M ∧\n        tempH G M * (8 * Real.pi * G * M) = 1) ∧\n      2 * tempH G M * entropyBH G M = M ∧\n      (HasDerivAt (tempH G) (-(1 / (8 * Real.pi * G * M ^ 2))) M ∧\n        -(1 / (8 * Real.pi * G * M ^ 2)) < 0 ∧\n        (-(1 / (8 * Real.pi * G * M ^ 2)))⁻¹ = heatCapBH G M ∧\n        heatCapBH G M < 0)) ∧\n    -- Unreduced Planck mass convention M_Pl_sq = 1 / G (Mod 43 & Mod 49 .2)\n    (∀ (G a M_Pl_sq : ℝ) (N_tri : ℕ), 0 < G → 0 < a → M_Pl_sq = 1 / G →\n      entropyPerTri G a = (Real.sqrt 3 / 16) * (M_Pl_sq * a ^ 2) ∧\n      simplicialHorizonArea N_tri a / (4 * G) = (N_tri : ℝ) * entropyPerTri G a) ∧\n    (∀ N_5 c_F c_R G a M_Pl_sq α_U : ℝ,\n      0 < N_5 → 0 < c_F → 0 < c_R → 0 < G → 0 < a →\n      M_Pl_sq = 1 / G →\n      1 / α_U = (2 / Real.pi) * c_F * N_5 →\n      M_Pl_sq * a ^ 2 = (4 / Real.pi) * c_R * N_5 →\n      M_Pl_sq * a ^ 2 * α_U = 2 * (c_R / c_F) ∧\n      entropyPerTri G a = (Real.sqrt 3 * c_R) / (8 * c_F * α_U) ∧\n      0 < entropyPerTri G a) ∧\n    -- Reduced Planck mass convention M_Pl_red_sq = 1 / (8 π G) (Mod 49 .1)\n    (∀ (G a M_Pl_red_sq : ℝ) (N_tri : ℕ), 0 < G → 0 < a →\n      M_Pl_red_sq = 1 / (8 * Real.pi * G) →\n      entropyPerTri G a = (Real.sqrt 3 * Real.pi / 2) * (M_Pl_red_sq * a ^ 2) ∧\n      simplicialHorizonArea N_tri a / (4 * G) = (N_tri : ℝ) * entropyPerTri G a) ∧\n    (∀ N_5 c_F c_R G a M_Pl_red_sq α_U : ℝ,\n      0 < N_5 → 0 < c_F → 0 < c_R → 0 < G → 0 < a →\n      M_Pl_red_sq = 1 / (8 * Real.pi * G) →\n      1 / α_U = (2 / Real.pi) * N_5 * c_F →\n      M_Pl_red_sq * a ^ 2 = (1 / (2 * Real.pi ^ 2)) * N_5 * c_R →\n      1 / (M_Pl_red_sq * a ^ 2) = 4 * Real.pi * (c_F / c_R) * α_U ∧\n      entropyPerTri G a = (Real.sqrt 3 * c_R) / (8 * c_F * α_U) ∧\n      0 < entropyPerTri G a) ∧\n    -- Direct Part 2 ↔ Part 3 Sakharov triangle bridge\n    (∀ (N_5 c_R G_ind a : ℝ) (N_tri : ℕ),\n      0 < N_5 → 0 < c_R → 0 < G_ind → 0 < a →\n      1 / (16 * Real.pi * G_ind) = N_5 * c_R / (4 * Real.pi ^ 2 * a ^ 2) →\n      let c_EE : ℝ := N_5 * c_R / (Real.pi * a ^ 2)\n      triArea a * c_EE = entropyPerTri G_ind a ∧\n      simplicialHorizonArea N_tri a * c_EE = simplicialHorizonArea N_tri a / (4 * G_ind))",
+      "statement_sha256": "b78dcbb144a62c8e4022d7879fd0698b641fc05311bd68f7285dcdaf43f7f3d4",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung2.BlackHoleEntropySakharovAreaLawAndHorizonCoherence.schwarzschild_thermodynamics_and_simplicial_route_dprime_entropy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.boltzmann_hawking_reflectivity_kms_and_kerr_bounds": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/HorizonEchoScatteringBoltzmannAndLiebRobinson.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "1a61d021251c7c07fc92cd2c01a4e122bc6b0f8926e5259989f298f4eb473993",
+      "start": 697,
+      "end": 727,
+      "statement": "theorem boltzmann_hawking_reflectivity_kms_and_kerr_bounds :\n    (∀ (Ω_H T_H : ℝ), 0 < T_H →\n      (∀ γ_B : ℝ, 0 < γ_B →\n        (∀ ω : ℝ, 0 < boltzmannReflectivity ω Ω_H T_H γ_B ∧ boltzmannReflectivity ω Ω_H T_H γ_B ≤ 1) ∧\n        (∀ ω : ℝ, boltzmannReflectivity ω Ω_H T_H γ_B = 1 ↔ ω = 2 * Ω_H) ∧\n        (∀ δ : ℝ, boltzmannReflectivity (2 * Ω_H - δ) Ω_H T_H γ_B =\n            boltzmannReflectivity (2 * Ω_H + δ) Ω_H T_H γ_B) ∧\n        (∀ ω₁ ω₂ : ℝ, |ω₁ - 2 * Ω_H| < |ω₂ - 2 * Ω_H| →\n            boltzmannReflectivity ω₂ Ω_H T_H γ_B < boltzmannReflectivity ω₁ Ω_H T_H γ_B) ∧\n        Tendsto (fun ω : ℝ => boltzmannReflectivity ω Ω_H T_H γ_B) atTop (𝓝 0)) ∧\n      (∀ ω : ℝ, ω ≠ 2 * Ω_H →\n        (∀ γ₁ γ₂ : ℝ, 0 < γ₁ → γ₁ < γ₂ →\n            boltzmannReflectivity ω Ω_H T_H γ₁ < boltzmannReflectivity ω Ω_H T_H γ₂) ∧\n        Tendsto (fun γ_B : ℝ => boltzmannReflectivity ω Ω_H T_H γ_B) atTop (𝓝 1) ∧\n        Tendsto (fun γ_B : ℝ => boltzmannReflectivity ω Ω_H T_H γ_B) (𝓝[>] 0) (𝓝 0)) ∧\n      (∀ ω : ℝ, 2 * Ω_H ≤ ω →\n        (boltzmannReflectivity ω Ω_H T_H 1) ^ 2 = Real.exp (-((ω - 2 * Ω_H) / T_H)))) ∧\n    (∀ M : ℝ, 0 < M →\n      (∀ a_star : ℝ, 0 ≤ a_star → a_star < 1 →\n        let r_p := kerrRadiusPlus M a_star\n        let Ω_H := kerrOmegaH M a_star\n        let T_H := kerrTempH M a_star\n        M < r_p ∧ r_p ≤ 2 * M ∧ 0 ≤ Ω_H ∧ 0 < T_H ∧\n        (4 * Real.pi * r_p * T_H) ^ 2 + (2 * r_p * Ω_H) ^ 2 = 1 ∧\n        (2 * Real.pi * T_H) * (8 * Real.pi * M * r_p) / (4 * Real.pi) +\n          2 * Ω_H * (M ^ 2 * a_star) = M) ∧\n      (kerrRadiusPlus M 0 = 2 * M ∧ kerrOmegaH M 0 = 0 ∧ kerrTempH M 0 = 1 / (8 * Real.pi * M)) ∧\n      Tendsto (kerrTempH M) (𝓝[<] 1) (𝓝 0) ∧\n      (kerrRadiusPlus M (3 / 5) = (9 / 5) * M ∧\n       kerrOmegaH M (3 / 5) = 1 / (6 * M) ∧\n       kerrTempH M (3 / 5) = 1 / (9 * Real.pi * M)))",
+      "statement_sha256": "525ab4c5b9a30af20e1b21151b8ac85306d6169ffd2a2ebcc7b926b059ccb0ca",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.boltzmann_hawking_reflectivity_kms_and_kerr_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.horizon_echo_transfer_unitarity_and_redshift_dos_trapping": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/HorizonEchoScatteringBoltzmannAndLiebRobinson.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "1a61d021251c7c07fc92cd2c01a4e122bc6b0f8926e5259989f298f4eb473993",
+      "start": 433,
+      "end": 469,
+      "statement": "theorem horizon_echo_transfer_unitarity_and_redshift_dos_trapping :\n    -- (1a) Multi-bounce Fabry–Pérot geometric convergence, exact energy-flux unitarity & limits\n    ((∀ (t r' R_hor z : ℂ), ‖z‖ = 1 → ‖r'‖ * ‖R_hor‖ < 1 →\n        1 - r' * R_hor * z ≠ 0 ∧\n        HasSum (fun n : ℕ => (t ^ 2 * R_hor * z) * (r' * R_hor * z) ^ n)\n          (echoTransferFunc t r' R_hor z)) ∧\n     (∀ (r t r' R_hor z : ℂ),\n        ‖r‖ ^ 2 + ‖t‖ ^ 2 = 1 → ‖r'‖ ^ 2 + ‖t‖ ^ 2 = 1 → r * star t + t * star r' = 0 →\n        ‖R_hor‖ ≤ 1 → ‖z‖ = 1 → 1 - r' * R_hor * z ≠ 0 →\n        ‖cavityTotalReflectivity r t r' R_hor z‖ ^ 2 +\n          (1 - ‖R_hor‖ ^ 2) * ‖t‖ ^ 2 / ‖1 - r' * R_hor * z‖ ^ 2 = 1 ∧\n        ‖cavityTotalReflectivity r t r' R_hor z‖ ≤ 1 ∧\n        (R_hor = 0 → echoTransferFunc t r' R_hor z = 0 ∧ cavityTotalReflectivity r t r' R_hor z = r) ∧\n        (‖R_hor‖ = 1 → ‖cavityTotalReflectivity r t r' R_hor z‖ = 1)) ∧\n     (∀ R : ℝ, |R| ≤ 136 / 1000 → (981504 / 1000000 : ℝ) ≤ 1 - R ^ 2) ∧\n     (1 - (118 / 1000 : ℝ) ^ 2 = 986076 / 1000000 ∧\n      (981504 / 1000000 : ℝ) < 1 - (118 / 1000 : ℝ) ^ 2) ∧\n     (let r : ℂ := (3 / 5 : ℝ)\n      let t : ℂ := ((4 / 5 : ℝ) : ℂ) * Complex.I\n      let r' : ℂ := (3 / 5 : ℝ)\n      let R_hor : ℂ := (1 / 2 : ℝ)\n      let z : ℂ := 1\n      ‖r‖ ^ 2 + ‖t‖ ^ 2 = 1 ∧ ‖r'‖ ^ 2 + ‖t‖ ^ 2 = 1 ∧\n      r * star t + t * star r' = 0 ∧ ‖R_hor‖ ≤ 1 ∧ ‖z‖ = 1 ∧ ‖r'‖ * ‖R_hor‖ < 1 ∧\n      echoTransferFunc t r' R_hor z = ((-16 / 35 : ℝ) : ℂ) ∧\n      cavityTotalReflectivity r t r' R_hor z = ((1 / 7 : ℝ) : ℂ) ∧\n      ‖cavityTotalReflectivity r t r' R_hor z‖ ^ 2 +\n        (1 - ‖R_hor‖ ^ 2) * ‖t‖ ^ 2 / ‖1 - r' * R_hor * z‖ ^ 2 = 1)) ∧\n    -- (1b) Redshifted 3D DOS enhancement directly atop Module 34's `horizonLightSpeed`\n    (∀ c₀ : ℝ, 0 < c₀ →\n      (∀ Φ : ℝ, dosEnhancement3D c₀ Φ = Real.exp (-(6 * Φ))) ∧\n      StrictAnti (dosEnhancement3D c₀) ∧\n      Tendsto (dosEnhancement3D c₀) atBot atTop ∧\n      ((∃ Φ : ℝ, horizonLightSpeed c₀ Φ / c₀ = 1809 / 10000 ∧ dosEnhancement3D c₀ Φ > 168) ∧\n       (∀ Φ : ℝ, horizonLightSpeed c₀ Φ / c₀ = 1809 / 10000 → dosEnhancement3D c₀ Φ > 168) ∧\n       (∃ Φ : ℝ, horizonLightSpeed c₀ Φ / c₀ = 24 / 10000 ∧ dosEnhancement3D c₀ Φ > 72000000) ∧\n       (∀ Φ : ℝ, horizonLightSpeed c₀ Φ / c₀ = 24 / 10000 → dosEnhancement3D c₀ Φ > 72000000)))",
+      "statement_sha256": "2f8fdc55ccf32e7c74a462349cd053f0bdb0bc73ca36717503fdda45f28b60e3",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.horizon_echo_transfer_unitarity_and_redshift_dos_trapping",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Genesis.Homotopy.interpolate_corners": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 32,
+      "end": 33,
+      "statement": "theorem interpolate_corners (p : Fin n → ℝ) (a b : Fin n → E) (t : I) :\n    bary p (fun i => blend t (a i) (b i)) = blend t (bary p a) (bary p b)",
+      "statement_sha256": "2b041346fb9f9818dbd8aaa1f342389a3356aeeee6e2dc5e431298d9ae9ad30d",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.barycentric_margin": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 40,
+      "end": 41,
+      "statement": "theorem barycentric_margin (weights : Barycentric p) {m : ℝ}\n    (lower : ∀ i, m ≤ ⟪w, a i⟫) : m ≤ ⟪w, bary p a⟫",
+      "statement_sha256": "5b21694dbcfa00c2a9c1fa53f37119ae0f617f9cd3f76e6ff8c62cf61bf05e1e",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.barycentric_positive": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 50,
+      "end": 51,
+      "statement": "theorem barycentric_positive (weights : Barycentric p)\n    (positive : ∀ i, 0 < ⟪w, a i⟫) : 0 < ⟪w, bary p a⟫",
+      "statement_sha256": "349a2f35ba9b35dc06c54ccf3be5a826fe495c809f156b087ce06c3c1c5827a0",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.blend_margin": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 60,
+      "end": 62,
+      "statement": "theorem blend_margin {u v : E} {m : ℝ}\n    (left : m ≤ ⟪w, u⟫) (right : m ≤ ⟪w, v⟫) (t : I) :\n    m ≤ ⟪w, blend t u v⟫",
+      "statement_sha256": "e41c10c28e67ca6bcfec2e5c9839d05263a9cc7f7fa71a4cf6270b443730a50a",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.blend_nonzero": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 67,
+      "end": 68,
+      "statement": "theorem blend_nonzero {u v : E} (left : 0 < ⟪w, u⟫) (right : 0 < ⟪w, v⟫)\n    (t : I) : blend t u v ≠ 0",
+      "statement_sha256": "838137ae951703ce21fa1daacf02729ff87ee043da769b34c40c05e0981cdbf0",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.cell_nonzero": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 77,
+      "end": 79,
+      "statement": "theorem cell_nonzero (weights : Barycentric p)\n    (fine : ∀ i, 0 < ⟪w, a i⟫) (folded : ∀ i, 0 < ⟪w, b i⟫) (t : I) :\n    blend t (bary p a) (bary p b) ≠ 0",
+      "statement_sha256": "fc85392ec1aab907bf8a6e94b5d94bf5487cba3fff4294b276ba3766102811d3",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.cell_clearance": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 84,
+      "end": 86,
+      "statement": "theorem cell_clearance (weights : Barycentric p) {m : ℝ} (pole : 0 < ‖w‖)\n    (fine : ∀ i, m ≤ ⟪w, a i⟫) (folded : ∀ i, m ≤ ⟪w, b i⟫) (t : I) :\n    m / ‖w‖ ≤ ‖blend t (bary p a) (bary p b)‖",
+      "statement_sha256": "8632c61380ea9a7e0805f7e0d5d33fa45bd4ede058187800e5e19dcf9b3cf6d5",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.eight_corners": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 102,
+      "end": 103,
+      "statement": "theorem eight_corners (a b : Fin 4 → E) :\n    0 < margin a b ↔ ∀ i, 0 < ⟪pole a b, a i⟫ ∧ 0 < ⟪pole a b, b i⟫",
+      "statement_sha256": "9547388f9423945bcff66eac767417d489b2a34bfeb334adc6dce3ac43ca5b32",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.tetra_margin": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 109,
+      "end": 112,
+      "statement": "theorem tetra_margin {a b : Fin 4 → E} (passed : 0 < margin a b)\n    {p : Fin 4 → ℝ} (weights : Barycentric p) (t : I) :\n    poleSum a b ≠ 0 ∧ ‖pole a b‖ = 1 ∧\n    margin a b ≤ ‖blend t (bary p a) (bary p b)‖",
+      "statement_sha256": "5fd34bf7611b3c1b34cb7a9d763efce790f85be234cd377fba7b9426d5494fe3",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.mesh_nonzero": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 138,
+      "end": 140,
+      "statement": "theorem mesh_nonzero {fine folded : J → Fin n → E} (cover : Covered f g fine folded)\n    (shared : ∀ j, ∃ w : E, ∀ i, 0 < ⟪w, fine j i⟫ ∧ 0 < ⟪w, folded j i⟫) :\n    Clear f g",
+      "statement_sha256": "88c2505a83fb4f140c80de810f8c81da06dc524173a1162a7b5be5e6eb4f61a7",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.tetra_nonzero": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 147,
+      "end": 148,
+      "statement": "theorem tetra_nonzero {fine folded : J → Fin 4 → E} (cover : Covered f g fine folded)\n    (passed : ∀ j, 0 < margin (fine j) (folded j)) : Clear f g",
+      "statement_sha256": "11073b9dc986b374bb7e1957ff21f77ffb07db7a8cc30a8a889254e247c45ae9",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.endpoint_nonzero": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 151,
+      "end": 151,
+      "statement": "theorem endpoint_nonzero (safe : Clear f g) : (∀ x, f x ≠ 0) ∧ (∀ x, g x ≠ 0)",
+      "statement_sha256": "9fb6bfef321a204617eab0330e2d6b70778aef0127dd752dc75ad0be9492e121",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.sphere_homotopy": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 176,
+      "end": 180,
+      "statement": "theorem sphere_homotopy (safe : Clear f g) :\n    ∃ H : ContinuousMap.Homotopy\n      (normalizedField f (endpoint_nonzero safe).1)\n      (normalizedField g (endpoint_nonzero safe).2),\n      ∀ (t : I) (x : X), (H (t, x)).val = NormedSpace.normalize (blend t (f x) (g x))",
+      "statement_sha256": "9a0869cdb94eba323830f7fe6a79e7e0452168089598c0558456bb2f8390a896",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.tetra_homotopy": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 193,
+      "end": 196,
+      "statement": "theorem tetra_homotopy {fine folded : J → Fin 4 → E} (cover : Covered f g fine folded)\n    (passed : ∀ j, 0 < margin (fine j) (folded j)) :\n    let endpoints := endpoint_nonzero (tetra_nonzero cover passed)\n    ContinuousMap.Homotopic (normalizedField f endpoints.1) (normalizedField g endpoints.2)",
+      "statement_sha256": "b839452ec70fece5a5d45642afdee1659be979c0c6ac96c026304c2ee6f3ef96",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.fold_invariant": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 202,
+      "end": 206,
+      "statement": "theorem fold_invariant {Y : Type*} (read : C(X, UnitSphere E) → Y)\n    (invariant : ∀ u v, ContinuousMap.Homotopic u v → read u = read v)\n    (safe : Clear f g) :\n    read (normalizedField f (endpoint_nonzero safe).1) =\n      read (normalizedField g (endpoint_nonzero safe).2)",
+      "statement_sha256": "07d580c708150b0ef5a8da394bb4f1b97e8453061df949c4c94e93b972a2d153",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.invariant_along": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 212,
+      "end": 215,
+      "statement": "theorem invariant_along {Y : Type*} (read : C(X, UnitSphere E) → Y)\n    (invariant : ∀ u v, ContinuousMap.Homotopic u v → read u = read v)\n    {u v : C(X, UnitSphere E)} (H : ContinuousMap.Homotopy u v) (t : I) :\n    read u = read (H.curry t)",
+      "statement_sha256": "ee84d0395368714ac82ca30d46d154a8d004bd78c80d838e65e978b138c9fd12",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.perpendicular_pass": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 226,
+      "end": 227,
+      "statement": "theorem perpendicular_pass {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)\n    (orth : ⟪u, v⟫ = 0) : 0 < margin (fun _ => u) (fun _ => v)",
+      "statement_sha256": "9946e914ae47a2df7f8c7053e4d15e17b07daf3d3d0cf80b5630719c810c7daf",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.antipodal_example": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 252,
+      "end": 254,
+      "statement": "theorem antipodal_example (X : Type*) [TopologicalSpace X] [Nonempty X] :\n    ∃ F G : C(X, UnitSphere Four), F ≠ G ∧ ContinuousMap.Homotopic F G ∧\n      ∀ x, blend (⟨1 / 2, by constructor <;> norm_num⟩ : I) (F x).val (G x).val = 0",
+      "statement_sha256": "2501b656f217991c47471a069b73fd1951ab0c71eff76dc1b4e4cf87e287f2d0",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.plaquette_integer": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 304,
+      "end": 305,
+      "statement": "theorem plaquette_integer (a : Fin 4 → Angle) :\n    ∃ k : ℤ, circulation a = (k : ℝ) * (2 * π)",
+      "statement_sha256": "655bc5925416767b7a9f5f003654b0d0112c89e3c281b21f3e4ab9bca0ed9fbf",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.plaquette_constant": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 315,
+      "end": 318,
+      "statement": "theorem plaquette_constant {τ : ℝ} (period : 0 < τ) (d : Fin 4 → I → ℝ)\n    (cont : ∀ i, Continuous (d i)) (k : I → ℤ)\n    (quantized : ∀ t, (∑ i, d i t) = (k t : ℝ) * τ) (s t : I) :\n    k s = k t",
+      "statement_sha256": "b75a642171b5d6ede494ecea3c7af4e0743b2b07877d452134f6ffcde1175f54",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.plaquette_guard": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 342,
+      "end": 346,
+      "statement": "theorem plaquette_guard (a : Fin 4 → Angle) (β : Fin 4 → ℝ)\n    (fine : ∀ i, |edge a i| < π)\n    (guard : ∀ i, |edge a i + β (i + 1) - β i| < π) (t : I) :\n    (∀ i, edge (turn a β t) i = edge a i + (t : ℝ) * (β (i + 1) - β i) ∧\n      |edge (turn a β t) i| < π) ∧ circulation (turn a β t) = circulation a",
+      "statement_sha256": "9775f30b9964bbdd8335ea0bcef92a1c1666d514571f5cbb29a3c3bd94a7d899",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Homotopy.plaquette_winding": {
+      "repo": "genesis",
+      "file": "Homotopy.lean",
+      "sha256": "ec79b6bec08392525a7870cc24937fdc0832615e575e298ba05dd4367ad698b6",
+      "start": 380,
+      "end": 384,
+      "statement": "theorem plaquette_winding (a b : Fin 4 → Angle) (fine : ∀ i, |edge a i| < π)\n    (guard : ∀ i, |edge a i + (b (i + 1) - a (i + 1)).toReal - (b i - a i).toReal| < π) :\n    ∃ k : ℤ, circulation a = (k : ℝ) * (2 * π) ∧\n      circulation b = (k : ℝ) * (2 * π) ∧\n      ∀ t : I, circulation (turn a (fun i => (b i - a i).toReal) t) = (k : ℝ) * (2 * π)",
+      "statement_sha256": "d7afb166ea8578289955f23120c798b27978090ee20651711d234cf25f3c1286",
+      "url": "/data/genesis/Homotopy.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.R_plus_bounds": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 248,
+      "end": 249,
+      "statement": "theorem R_plus_bounds {K : ℝ} (hK : 0 < K) :\n    0 < R_plus K ∧ R_plus K < 1 ∧ R_plus K < K / 2",
+      "statement_sha256": "3083a2aa5c7fa2477d97073fd9f54e6fd9118e8c5c1b19d5226f0ff228395b7e",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.chordal_bivector_eq_sin_add_antipodal_penalty": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 1938,
+      "end": 1946,
+      "statement": "theorem chordal_bivector_eq_sin_add_antipodal_penalty {x y z : Fin 4 → ℝ}\n    (hx : qdot4 x x = 1) (hy : qdot4 y y = 1) (hz : qdot4 z z = 1) :\n    chordalBivectorPoly x y z =\n      skyrmePoly x y z + 2 * (1 - qdot4 x y) * (1 - qdot4 x z) * (1 - qdot4 y z) ∧\n    2 * (1 - qdot4 x y) * (1 - qdot4 x z) * (1 - qdot4 y z) =\n      vnormSq3 (fun k => (1 - qdot4 x y) * qImMul x z k - (1 - qdot4 x z) * qImMul x y k) ∧\n    skyrmePoly x y z ≤ chordalBivectorPoly x y z ∧\n    chordalBivectorPoly x y z = chordalBivectorPoly x z y ∧\n    chordalBivectorPoly x y z = chordalBivectorPoly y z x",
+      "statement_sha256": "9ca912c24f037892b6daf4659bf11b0df2343383b9588d7cf3c01345a8c7f197",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.chordalBivectorPoly_breaks_antipodal_blindness": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 1973,
+      "end": 1981,
+      "statement": "theorem chordalBivectorPoly_breaks_antipodal_blindness :\n    let x : Fin 4 → ℝ := ![1, 0, 0, 0]\n    let y : Fin 4 → ℝ := ![3 / 5, 4 / 5, 0, 0]\n    let z : Fin 4 → ℝ := ![0, 0, 1, 0]\n    qdot4 x x = 1 ∧ qdot4 y y = 1 ∧ qdot4 z z = 1 ∧\n    skyrmePoly x (-y) z = skyrmePoly x y z ∧\n    chordalBivectorPoly x y z = 36 / 25 ∧\n    chordalBivectorPoly x (-y) z = 96 / 25 ∧\n    chordalBivectorPoly x y z < chordalBivectorPoly x (-y) z",
+      "statement_sha256": "bb399a43f9f4fe4649964ac0267704650c1caa7dec37458d371f2bcfad28c226",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.chordalBivectorPoly_hasDerivAt_line": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 1989,
+      "end": 1991,
+      "statement": "theorem chordalBivectorPoly_hasDerivAt_line (x dx y z : Fin 4 → ℝ) :\n    HasDerivAt (fun t : ℝ => chordalBivectorPoly (x + t • dx) y z)\n      (qdot4 (chordalBivectorGradX x y z) dx) 0",
+      "statement_sha256": "df298085f512f484e4071555fcb1f5f8ee77615747177b880466d8e1f10d38c0",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.discrete_torus_degree_energy_bound": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 2338,
+      "end": 2347,
+      "statement": "theorem discrete_torus_degree_energy_bound {L : ℕ} [NeZero L]\n    (q : Torus3 L → Fin 4 → ℝ) (hq : ∀ x, qdot4 (q x) (q x) = 1)\n    {κ e₄ : ℝ} (hκ : 0 < κ) (he₄ : 0 < e₄) :\n    (1 / 2 : ℝ) * Real.sqrt (κ * e₄) *\n        ∑ x : Torus3 L, ∑ p : Fin 6, |(kuhnTetMat q x p).det| ≤\n      torusQuadraticE κ q + torusOctantSkyrmeE e₄ q ∧\n    (∀ (δ B : ℝ), 12 * Real.pi ^ 2 * δ ^ 4 * |B| ≤\n        ∑ x : Torus3 L, ∑ p : Fin 6, |(kuhnTetMat q x p).det| →\n      6 * Real.pi ^ 2 * δ ^ 4 * Real.sqrt (κ * e₄) * |B| ≤\n        torusQuadraticE κ q + torusOctantSkyrmeE e₄ q)",
+      "statement_sha256": "c3c6951be2b54060fd7b261ed9a9182969fbdc826674231a4a40c6dfc2926543",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.discrete_u1_cube_vortex_closure": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 2426,
+      "end": 2436,
+      "statement": "theorem discrete_u1_cube_vortex_closure {V : Type*} (dθ : V → V → ℝ)\n    (hanti : ∀ u v, dθ v u = -dθ u v)\n    (v000 v100 v010 v110 v001 v101 v011 v111 : V) :\n    -- 6 outward-oriented faces of the unit cube [0,1]³:\n    -- bottom (-z), top (+z), front (-y), back (+y), left (-x), right (+x)\n    plaqWinding dθ v000 v010 v110 v100 +\n    plaqWinding dθ v001 v101 v111 v011 +\n    plaqWinding dθ v000 v100 v101 v001 +\n    plaqWinding dθ v010 v011 v111 v110 +\n    plaqWinding dθ v000 v001 v011 v010 +\n    plaqWinding dθ v100 v110 v111 v101 = 0",
+      "statement_sha256": "eeeb078e04b918e7d314124578dddab9e64c14af0fe5dbc4a50bcdb1048da159",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.coupled_graph_lyapunov_dissipation": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "e541948769fed4eba4042ea43cd8df507d2a6326fe2271f55a953599b31c7866",
+      "start": 2885,
+      "end": 2904,
+      "statement": "theorem coupled_graph_lyapunov_dissipation {n m c : ℕ}\n    (g : CoupledSkyrmeGraph n m c) (useChordal : Bool)\n    (u : ℝ → Fin n → Fin 2 → ℝ) (q : ℝ → Fin n → Fin 4 → ℝ) (K : ℝ → Fin m → ℝ)\n    (r w₁ Γ₁ Γ₂ η t : ℝ)\n    (hΓ₁ : 0 ≤ Γ₁) (hΓ₂ : 0 ≤ Γ₂) (hη : 0 ≤ η) (hr : 0 < r)\n    (hu_unit : ∀ i, udot2 (u t i) (u t i) = 1)\n    (hq_unit : ∀ i, qdot4 (q t i) (q t i) = 1)\n    (hK_pos : ∀ e, 0 < K t e)\n    (hu_ode : ∀ i k, HasDerivAt (fun s => u s i k)\n      (-(Γ₁ * projS1 (u t i) (ambientGradU g w₁ (u t) (K t) i) k)) t)\n    (hq_ode : ∀ i k, HasDerivAt (fun s => q s i k)\n      (-(Γ₂ * projS3 (q t i) (ambientGradQ g useChordal w₁ (q t) (K t) i) k)) t)\n    (hK_ode : ∀ e, HasDerivAt (fun s => K s e)\n      (clrDriftPlus η r (edgeAlign g w₁ (u t) (q t) e) (K t e)) t) :\n    HasDerivAt (fun s => coupledGraphEnergy g useChordal r w₁ (u s) (q s) (K s))\n      (-(Γ₁ * ∑ i : Fin n, unormSq2 (projS1 (u t i) (ambientGradU g w₁ (u t) (K t) i))) -\n       (Γ₂ * ∑ i : Fin n, qnormSq4 (projS3 (q t i) (ambientGradQ g useChordal w₁ (q t) (K t) i))) -\n       η * ∑ e : Fin m, R_plus (K t e) *\n         (phiPlusSlope r (K t e) - edgeAlign g w₁ (u t) (q t) e) ^ 2) t ∧\n    deriv (fun s => coupledGraphEnergy g useChordal r w₁ (u s) (q s) (K s)) t ≤ 0",
+      "statement_sha256": "b4091e6998deb1c39c7a8de2336b6ffe83b939c212a985cdbd89a56b8e7d764b",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.exact_fractional_binding_shift_and_fission_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.lean",
+      "rev": "360151131d255ecb98a6bd3ebff3663c61b453ef",
+      "sha256": "0e0df38753a5e979f20e24bb8723356686881383709dd091508fca7f7c818c7d",
+      "start": 810,
+      "end": 828,
+      "statement": "theorem exact_fractional_binding_shift_and_fission_law :\n    (∀ {B : ℕ}, 1 ≤ B → ∀ {F_1 L_1 F_B L_B : ℝ},\n      0 < F_1 → 0 < L_1 → 0 < F_B →\n      bindingDeficit B L_B L_1 - bindingDeficit B F_B F_1 =\n        (1 - bindingDeficit B F_B F_1) *\n          ((fracSoftening F_B L_B - fracSoftening F_1 L_1) / (1 - fracSoftening F_1 L_1)) ∧\n      (bindingDeficit B L_B L_1 < bindingDeficit B F_B F_1 ↔\n        fracSoftening F_B L_B < fracSoftening F_1 L_1)) ∧\n    (∀ {ι : Type*} (E : Finset ι) (r a : ℝ) (s_F s_L K_L : ι → ℝ) (E4_F E4_L : ℝ),\n      softeningGain (frozenGridE E r a s_F E4_F) (livingFullGridE E r a s_L K_L E4_L) =\n        totalSofteningExcess E r a s_L\n          - totalRelaxationGap E r a s_L K_L\n          - (frozenGridE E r a s_L E4_L - frozenGridE E r a s_F E4_F)) ∧\n    (∀ {B j : ℕ}, 1 ≤ j → j < B → ∀ {E_1 E_j E_rem E_B : ℝ}, 0 < E_1 →\n      (E_B < E_j + E_rem ↔\n        (j : ℝ) * bindingDeficit j E_j E_1 +\n          ((B - j : ℕ) : ℝ) * bindingDeficit (B - j) E_rem E_1 <\n          (B : ℝ) * bindingDeficit B E_B E_1)) ∧\n    (0 < bindingDeficit 4 35 10 ∧ (35 : ℝ) > 17 + 17)",
+      "statement_sha256": "7a40238785857fa7c1ca0e0f394b4fbbdc7ce3cd228dd313abf53f6ee830a296",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.unsigned_transfer_ground_state_is_bosonic": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
+      "rev": "83b6086d8d4b16d8005a2027c0d23bb059f1eedd",
+      "sha256": "dbd1a10cd6f4a90cc510b2dc1cf81a802acdd81b5661c12ff4991eecb02ac8c3",
+      "start": 611,
+      "end": 621,
+      "statement": "theorem unsigned_transfer_ground_state_is_bosonic {N : ℕ} {Ω : Type*} [Fintype Ω] [DecidableEq Ω]\n    (T : Matrix (Config N Ω) (Config N Ω) ℝ) {m : ℝ} (hm : 0 < m)\n    (hT : ∀ x y, m ≤ T x y)\n    (hcov : ∀ σ : Equiv.Perm (Fin N), permMat N Ω σ * T.map Complex.ofReal =\n      T.map Complex.ofReal * permMat N Ω σ)\n    {lamMax : ℝ} (v : Wave N Ω)\n    (heig : T.map Complex.ofReal *ᵥ v = (lamMax : ℂ) • v)\n    (hmax : ∀ w : Wave N Ω,\n      (dotProduct (star w) (T.map Complex.ofReal *ᵥ w)).re ≤\n        lamMax * ∑ x : Config N Ω, Complex.normSq (w x)) :\n    ∀ σ : Equiv.Perm (Fin N), permMat N Ω σ *ᵥ v = v",
+      "statement_sha256": "079b1a5b257d3f6fad0e1df076bfa6ed991182708cd1fe567d6b2b05fbaac30e",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.slaterDet_antisym_pauli_and_unitary_cov": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
+      "rev": "83b6086d8d4b16d8005a2027c0d23bb059f1eedd",
+      "sha256": "dbd1a10cd6f4a90cc510b2dc1cf81a802acdd81b5661c12ff4991eecb02ac8c3",
+      "start": 1015,
+      "end": 1021,
+      "statement": "theorem slaterDet_antisym_pauli_and_unitary_cov {M N : ℕ}\n    (X : Matrix (Fin M) (Fin N) ℂ) :\n    (∀ σ : Equiv.Perm (Fin N), permMat N (Fin M) σ *ᵥ slaterDet X = permSignC σ • slaterDet X) ∧\n    (antisymProj N (Fin M) *ᵥ slaterDet X = slaterDet X) ∧\n    (∀ (i : Fin N → Fin M) {p q : Fin N}, p ≠ q → i p = i q → slaterDet X i = 0) ∧\n    (M < N → slaterDet X = 0) ∧\n    (∀ Q : Matrix (Fin N) (Fin N) ℂ, slaterDet (X * Q) = Q.det • slaterDet X)",
+      "statement_sha256": "7166ffdc3aef3709095c851fc9b44e10e467807f62b4d22b5920856cb1f5aed7",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.slater_condon_recovers_module95_electronicEnergy": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
+      "rev": "83b6086d8d4b16d8005a2027c0d23bb059f1eedd",
+      "sha256": "dbd1a10cd6f4a90cc510b2dc1cf81a802acdd81b5661c12ff4991eecb02ac8c3",
+      "start": 1746,
+      "end": 1756,
+      "statement": "theorem slater_condon_recovers_module95_electronicEnergy {M N : ℕ}\n    (h : Matrix (Fin M) (Fin M) ℂ) (hh : hᴴ = h)\n    (W : Fin M → Fin M → Fin M → Fin M → ℂ)\n    (hWherm : ∀ a b k l, W a b k l = star (W k l a b))\n    (hWsym : ∀ a b k l, W b a l k = W a b k l) :\n    (∀ P : Matrix (Fin M) (Fin M) ℂ, Pᴴ = P → (hartreeFockL W P)ᴴ = hartreeFockL W P) ∧\n    (∀ A B : Matrix (Fin M) (Fin M) ℂ,\n      realFrob A (hartreeFockL W B) = realFrob (hartreeFockL W A) B) ∧\n    (∀ {X : Matrix (Fin M) (Fin N) ℂ}, Xᴴ * X = 1 →\n      (dotProduct (star (slaterDet X)) ((oneBodyOp h + twoBodyOp W) *ᵥ slaterDet X)).re =\n        electronicEnergy h (hartreeFockL W) X)",
+      "statement_sha256": "5b6f1e4dc5ae0933563d6a3ab6344e7628e053313988e111fd8b7871468b2cc9",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.fixed_dielectric_thomson_principle": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
+      "rev": "83b6086d8d4b16d8005a2027c0d23bb059f1eedd",
+      "sha256": "dbd1a10cd6f4a90cc510b2dc1cf81a802acdd81b5661c12ff4991eecb02ac8c3",
+      "start": 2281,
+      "end": 2292,
+      "statement": "theorem fixed_dielectric_thomson_principle {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]\n    (src dst : E → V) (R : E → ℝ) (hR : ∀ e, 0 < R e)\n    (q : V → ℝ) (φ : V → ℝ)\n    (hpois : ∀ x, graphDiv src dst (fun e => (R e)⁻¹ * graphGrad src dst φ e) x = q x) :\n    let f_star : E → ℝ := fun e => (R e)⁻¹ * graphGrad src dst φ e\n    (∀ x, graphDiv src dst f_star x = q x) ∧\n    (thomsonEnergy R f_star = (1 / 2 : ℝ) * ∑ x : V, q x * φ x) ∧\n    (∀ f : E → ℝ, (∀ x, graphDiv src dst f x = q x) →\n      thomsonEnergy R f - thomsonEnergy R f_star =\n        (1 / 2 : ℝ) * ∑ e : E, R e * (f e - f_star e) ^ 2 ∧\n      thomsonEnergy R f_star ≤ thomsonEnergy R f ∧\n      (thomsonEnergy R f = thomsonEnergy R f_star ↔ f = f_star))",
+      "statement_sha256": "fddd00da1ef37e46afb1087da4100204a71039e667e3458c0de1a2c310e72706",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.living_electric_flux_concentration_no_go": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
+      "rev": "83b6086d8d4b16d8005a2027c0d23bb059f1eedd",
+      "sha256": "dbd1a10cd6f4a90cc510b2dc1cf81a802acdd81b5661c12ff4991eecb02ac8c3",
+      "start": 2456,
+      "end": 2465,
+      "statement": "theorem living_electric_flux_concentration_no_go {V E : Type*} [Fintype E]\n    [DecidableEq V] [DecidableEq E]\n    (src dst : E → V) {r a uStar : ℝ} (hr : 4 < r) (ha : 0 < a) (hu : 0 < uStar)\n    (Q : ℝ) {v₀ v₁ : V} {p : List (E × Bool)} (hp : IsValidPath src dst v₀ v₁ p) :\n    (∀ x, graphDiv src dst (filamentFlux p Q) x = dipoleCharge v₀ v₁ Q x) ∧\n    (0 ≤ livingElectricEnergy r a uStar (filamentFlux p Q) ∧\n      livingElectricEnergy r a uStar (filamentFlux p Q) ≤\n        (p.length : ℝ) * a ^ 3 * uStar * B_bag r) ∧\n    (∀ C : ℝ, (p.length : ℝ) * a ≤ C →\n      livingElectricEnergy r a uStar (filamentFlux p Q) ≤ C * uStar * B_bag r * a ^ 2)",
+      "statement_sha256": "91c349ed48c48a41b123526080baf9f6bbc1b9f5391a2054344458286f80d917",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.complex_stiefel_ascent_and_living_dielectric_lyapunov_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean",
+      "rev": "360151131d255ecb98a6bd3ebff3663c61b453ef",
+      "sha256": "c0e61d0ea39e58543b164567d34e5bdac39aa762bf1d9a503285af98168a4599",
+      "start": 649,
+      "end": 681,
+      "statement": "theorem complex_stiefel_ascent_and_living_dielectric_lyapunov_law :\n    (∀ {M N : ℕ} (X : Matrix (Fin M) (Fin N) ℂ) (Q : Matrix (Fin N) (Fin N) ℂ),\n      Q * Qᴴ = 1 → stiefelProj (X * Q) = stiefelProj X) ∧\n    (∀ {M N : ℕ} (h : Matrix (Fin M) (Fin M) ℂ), hᴴ = h →\n      ∀ (L : Matrix (Fin M) (Fin M) ℂ →ₗ[ℝ] Matrix (Fin M) (Fin M) ℂ),\n      (∀ P, Pᴴ = P → (L P)ᴴ = L P) →\n      (∀ A B, realFrob A (L B) = realFrob (L A) B) →\n      ∀ {X : ℝ → Matrix (Fin M) (Fin N) ℂ} {t : ℝ},\n      (X t)ᴴ * X t = 1 →\n      let G := fockOp h L (stiefelProj (X t)) * X t\n      ((∀ i a, HasDerivAt (fun s => X s i a) (-(stiefelGrad (X t) G) i a) t) →\n        HasDerivAt (fun s => electronicEnergy h L (X s))\n          (-2 * frobNormSq (stiefelGrad (X t) G)) t ∧\n        -2 * frobNormSq (stiefelGrad (X t) G) ≤ 0) ∧\n      (∀ (Ainv : Matrix (Fin M) (Fin M) ℂ),\n        (∀ V : Matrix (Fin M) (Fin N) ℂ, 0 ≤ realFrob V (Ainv * V)) →\n        (∀ i a, HasDerivAt (fun s => X s i a) (-(horizPrecondDir Ainv (X t) G) i a) t) →\n        HasDerivAt (fun s => electronicEnergy h L (X s))\n          (-2 * realFrob (horizGrad (X t) G) (Ainv * horizGrad (X t) G)) t ∧\n        -2 * realFrob (horizGrad (X t) G) (Ainv * horizGrad (X t) G) ≤ 0)) ∧\n    (∀ {ι : Type*} [Fintype ι] {r uStar η t : ℝ}, 4 < r → 0 < uStar → 0 < η →\n      ∀ (w s : ι → ℝ), (∀ i, 0 ≤ w i) → (∀ i, 0 ≤ s i) →\n      (livingDielectricEnergy r uStar w s (fun _ => K_vac r) =\n        frozenDielectricEnergy r uStar w s) ∧\n      (frozenDielectricEnergy r uStar w s - livingEquilDielectricEnergy r uStar w s =\n        ∑ i : ι, w i * uStar * softeningExcess r (s i)) ∧\n      (∀ (K : ι → ℝ → ℝ), (∀ i, 0 < K i t) →\n        (∀ i, HasDerivAt (K i) (clrDriftPlus η r (1 - s i) (K i t)) t) →\n        HasDerivAt (fun τ => livingDielectricEnergy r uStar w s (fun i => K i τ))\n          (-∑ i : ι, w i * uStar * η * R_plus (K i t) *\n              (phiPlusSlope r (K i t) - (1 - s i)) ^ 2) t ∧\n        -∑ i : ι, w i * uStar * η * R_plus (K i t) *\n            (phiPlusSlope r (K i t) - (1 - s i)) ^ 2 ≤ 0))",
+      "statement_sha256": "48b3c505833ad4794ca666196b95ac001ee462497b238f0f18c10d18b5719e7b",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.radial_form_factor_debye_E3_psd_and_transfer_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "fdfbe524ec8d212925334c091c89d382f2cbcea1cd8a70d5519f0878aa77b345",
+      "start": 2459,
+      "end": 2476,
+      "statement": "theorem radial_form_factor_debye_E3_psd_and_transfer_law :\n    (∀ {μ : Measure ℝ} [IsFiniteMeasure μ],\n      radialFormFactor μ 0 = μ.real Set.univ ∧\n      (∀ k : ℝ, radialFormFactor μ (-k) = radialFormFactor μ k) ∧\n      (∀ k : ℝ, |radialFormFactor μ k| ≤ μ.real Set.univ)) ∧\n    (∀ {Q : ℕ} (r w ρ₁ ρ₂ : Fin Q → ℝ), (∀ q, 0 ≤ w q) → (∀ q, 0 ≤ ρ₁ q) →\n      quadFormFactor r w ρ₁ 0 = ∑ q : Fin Q, w q * ρ₁ q ∧\n      ∀ k : ℝ, |quadFormFactor r w ρ₁ k - quadFormFactor r w ρ₂ k| ≤\n        ∑ q : Fin Q, w q * |ρ₁ q - ρ₂ q|) ∧\n    (∀ {A : ℕ} {Q : Matrix (Fin 3) (Fin 3) ℝ}, Q ∈ Matrix.orthogonalGroup (Fin 3) ℝ →\n      ∀ (t : Fin 3 → ℝ) (R : Fin A → (Fin 3 → ℝ)) (f : Fin A → ℝ) (k : ℝ),\n      debyeSpectrum (fun a => Q *ᵥ R a + t) f k = debyeSpectrum R f k) ∧\n    (∀ {A : ℕ} (R : Fin A → (Fin 3 → ℝ)) (f : Fin A → ℝ) (k : ℝ),\n      0 ≤ debyeSpectrum R f k) ∧\n    (∀ {A : ℕ} (R : Fin A → (Fin 3 → ℝ)) (f g Z ε : Fin A → ℝ) (k : ℝ),\n      (∀ a, |f a| ≤ Z a) → (∀ a, |g a| ≤ Z a) → (∀ a, |f a - g a| ≤ ε a) →\n      |debyeSpectrum R f k - debyeSpectrum R g k| ≤\n        2 * (∑ a : Fin A, Z a) * (∑ a : Fin A, ε a))",
+      "statement_sha256": "c03cfd96e740a6a115ea962aafe0e5e6f80b53efc883e0b1918dbce6807b49a7",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.two_center_pauli_covalency_and_clr_attraction_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "fdfbe524ec8d212925334c091c89d382f2cbcea1cd8a70d5519f0878aa77b345",
+      "start": 1363,
+      "end": 1387,
+      "statement": "theorem two_center_pauli_covalency_and_clr_attraction_law :\n    (∀ {s n_g n_u : ℝ}, 0 ≤ s → s < 1 → 0 ≤ n_g → n_g ≤ 2 → 0 ≤ n_u →\n      twoCenterMeasuredCoherence s n_g n_u 4 < 1 / 2) ∧\n    (∀ {s n_g n_u : ℝ}, 0 ≤ s → s < 1 → 0 ≤ n_g → n_g ≤ 1 → 0 ≤ n_u →\n      twoCenterMeasuredCoherence s n_g n_u 2 < 1 / 2) ∧\n    (∀ s : ℝ, twoCenterMeasuredCoherence s 1 1 2 = 0 ∧\n      twoCenterMeasuredCoherence s 2 2 4 = 0) ∧\n    (∀ {A B V T : ℝ}, A < B → V ≠ 0 →\n      let D := Real.sqrt ((B - A) ^ 2 + 4 * V ^ 2)\n      let E_minus := (A + B - D) / 2\n      E_minus < A ∧ 0 < 2 * (B - A) / D ∧ (A < T → E_minus < T) ∧\n      (∀ α β : ℝ, α ^ 2 + β ^ 2 = 1 →\n        A * α + V * β = E_minus * α → V * α + B * β = E_minus * β →\n        2 * α ^ 2 - 2 * β ^ 2 = 2 * (B - A) / D)) ∧\n    (∀ {ε_g ε_u : ℝ}, ε_g < ε_u → 0 < 2 * ε_g + 2 * ε_u - 4 * ε_g) ∧\n    (∀ {η r c Kstar : ℝ}, 0 < η → 0 < r → 0 < c → 0 < Kstar →\n      alignedCliffordCLR_U1 η r c Kstar = 0 →\n      ∀ (K : ℝ → ℝ), (∀ t ≥ 0, 0 < K t) →\n      (∀ t ≥ 0, HasDerivAt K (alignedCliffordCLR_U1 η r c (K t)) t) →\n      Tendsto K atTop (nhds Kstar)) ∧\n    (∀ {η r c Kstar : ℝ}, 0 < η → 0 < r → 0 < c → 0 < Kstar →\n      alignedCliffordCLR_SU2 η r c Kstar = 0 →\n      ∀ (K : ℝ → ℝ), (∀ t ≥ 0, 0 < K t) →\n      (∀ t ≥ 0, HasDerivAt K (alignedCliffordCLR_SU2 η r c (K t)) t) →\n      Tendsto K atTop (nhds Kstar))",
+      "statement_sha256": "fdf98c3f17f9ef755eb6d6162be3127e56bf5b65a897deeada0b8cb14e3e2a98",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.hydrogen_dimer_B1_living_covalent_bridge": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "fdfbe524ec8d212925334c091c89d382f2cbcea1cd8a70d5519f0878aa77b345",
+      "start": 2652,
+      "end": 2691,
+      "statement": "theorem hydrogen_dimer_B1_living_covalent_bridge\n    (S : SubstrateSpec) {r_ext c_open_lo sMin bMin δ : ℝ}\n    (hr : 0 < r_ext) (hr8 : r_ext < 8) (hopen : 4 < c_open_lo * r_ext)\n    (hs0 : 0 ≤ sMin) (hs1 : sMin < 1) (hb1 : bMin ≤ 1)\n    (hmargin : c_open_lo * (1 + sMin ^ 2) ≤ 2 * sMin * bMin) :\n    (∀ {M : ℕ} {h₁ h₂ : Matrix (Fin M) (Fin M) ℂ}, h₁ᴴ = h₁ → h₂ᴴ = h₂ →\n      (∀ v : Fin M → ℂ, |LivingStiefelManifoldPeriodicTableAndCouplingAtlas.quadFormRe (h₂ - h₁) v| ≤\n        δ * ∑ i : Fin M, Complex.normSq (v i)) →\n      ∀ (W : Matrix (Fin M) (Fin M) ℂ → ℝ) {X₁ X₂ : Matrix (Fin M) (Fin 1) ℂ},\n      X₁ᴴ * X₁ = 1 → X₂ᴴ * X₂ = 1 →\n      (∀ X : Matrix (Fin M) (Fin 1) ℂ, Xᴴ * X = 1 →\n        LivingStiefelManifoldPeriodicTableAndCouplingAtlas.generalAtomicEnergy h₁ W X₁ ≤\n        LivingStiefelManifoldPeriodicTableAndCouplingAtlas.generalAtomicEnergy h₁ W X) →\n      (∀ X : Matrix (Fin M) (Fin 1) ℂ, Xᴴ * X = 1 →\n        LivingStiefelManifoldPeriodicTableAndCouplingAtlas.generalAtomicEnergy h₂ W X₂ ≤\n        LivingStiefelManifoldPeriodicTableAndCouplingAtlas.generalAtomicEnergy h₂ W X) →\n      |LivingStiefelManifoldPeriodicTableAndCouplingAtlas.generalAtomicEnergy h₂ W X₂ -\n       LivingStiefelManifoldPeriodicTableAndCouplingAtlas.generalAtomicEnergy h₁ W X₁| ≤ δ) ∧\n    (0 < sMin ∧ sMin < 1 ∧ 0 < bMin ∧ bMin ≤ 1 ∧\n      ∀ s b : ℝ, sMin ≤ s → s < 1 → bMin ≤ b → b ≤ 1 →\n      let c := twoCenterCoherence s b;\n      c_open_lo ≤ c ∧ c < 1 ∧\n      (∃! K_U1 : ℝ, 0 < K_U1 ∧ alignedCliffordCLR_U1 S.η r_ext c K_U1 = 0 ∧\n        ∀ K : ℝ → ℝ, (∀ t ≥ 0, 0 < K t) →\n          (∀ t ≥ 0, HasDerivAt K (alignedCliffordCLR_U1 S.η r_ext c (K t)) t) →\n          Tendsto K atTop (nhds K_U1)) ∧\n      (∃! K_SU2 : ℝ, 0 < K_SU2 ∧ alignedCliffordCLR_SU2 S.η r_ext c K_SU2 = 0 ∧\n        ∀ K : ℝ → ℝ, (∀ t ≥ 0, 0 < K t) →\n          (∀ t ≥ 0, HasDerivAt K (alignedCliffordCLR_SU2 S.η r_ext c (K t)) t) →\n          Tendsto K atTop (nhds K_SU2))) ∧\n    (let γ_pauli := subcriticalDecayRate S.η r_ext (1 / 2 : ℝ);\n      0 < γ_pauli ∧\n      ∀ {s n_g n_u : ℝ}, 0 ≤ s → s < 1 → 0 ≤ n_g → n_g ≤ 1 → 0 ≤ n_u →\n        let c := twoCenterMeasuredCoherence s n_g n_u 2;\n        ∀ (K : ℝ → ℝ) (T : ℝ), 0 ≤ T →\n          (∀ t ∈ Set.Icc 0 T, 0 < K t) →\n          (∀ t ∈ Set.Icc 0 T,\n            HasDerivAt K (alignedCliffordCLR_U1 S.η r_ext c (K t)) t ∨\n            HasDerivAt K (alignedCliffordCLR_SU2 S.η r_ext c (K t)) t) →\n          K T ≤ K 0 * Real.exp (-γ_pauli * T) ∧ (0 < T → K T < K 0))",
+      "statement_sha256": "bdac44ac1482728e945c7b0cdd1ecd6d16a980f84a38c6b5ee3ce98d8da8d8af",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.continuous_corridor_rewiring_loop_and_saddle_law": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "fdfbe524ec8d212925334c091c89d382f2cbcea1cd8a70d5519f0878aa77b345",
+      "start": 1745,
+      "end": 1763,
+      "statement": "theorem continuous_corridor_rewiring_loop_and_saddle_law :\n    ((∀ {a b : ℝ → ℝ}, ContinuousOn a (Icc 0 1) → ContinuousOn b (Icc 0 1) →\n        b 0 < a 0 → a 1 < b 1 → ∃ s ∈ Ioo (0 : ℝ) 1, a s = b s) ∧\n      (∀ x y : ℝ, min x y = (x + y - |x - y|) / 2 ∧ min x y ≤ (x + y) / 2 ∧\n        (min x y = (x + y) / 2 ↔ x = y)) ∧\n      min (1 - (0 : ℝ)) 0 < min (1 - (1 / 2 : ℝ)) (1 / 2)) ∧\n    ((∀ (z : Fin 6 → ℂ) (θ : Fin 6 → ℝ),\n        cyclicLoop6 (fun j =>\n          Complex.exp (-Complex.I * (θ j : ℂ)) * z j *\n            Complex.exp (Complex.I * (θ (next6 j) : ℂ))) = cyclicLoop6 z) ∧\n      (∀ z : Fin 6 → ℂ, cyclicLoop6 (fun j => star (z j)) = star (cyclicLoop6 z)) ∧\n      (∀ z : Fin 6 → ℂ, ‖cyclicLoop6 z‖ ≤ ((∑ j : Fin 6, ‖z j‖) / 6) ^ 6)) ∧\n    (∀ {d : ℕ} {H : Matrix (Fin d) (Fin d) ℝ}, Hᵀ = H →\n      ∀ {v : Fin d → ℝ} {lam : ℝ}, v ⬝ᵥ v = 1 → 0 < lam → H *ᵥ v = (-lam) • v →\n      (∀ w : Fin d → ℝ, v ⬝ᵥ w = 0 → w ≠ 0 → 0 < w ⬝ᵥ (H *ᵥ w)) →\n      ∀ x₁ x₂ : Fin d → ℝ,\n        (∀ c₁ c₂ : ℝ, c₁ • x₁ + c₂ • x₂ = 0 → c₁ = 0 ∧ c₂ = 0) →\n        ∃ c₁ c₂ : ℝ, (c₁ ≠ 0 ∨ c₂ ≠ 0) ∧\n          0 < (c₁ • x₁ + c₂ • x₂) ⬝ᵥ (H *ᵥ (c₁ • x₁ + c₂ • x₂)))",
+      "statement_sha256": "fef1d5e7356bf74a3d1bf7d5b2348a3c228fa9453f7d2acf1bcecf268387ba09",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.bond_order_unitary_invariance_and_nonneg": {
+      "repo": "foundation",
+      "file": "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean",
+      "rev": "8991bf39354599224e3a1d93f606bccffdbddafa",
+      "sha256": "fdfbe524ec8d212925334c091c89d382f2cbcea1cd8a70d5519f0878aa77b345",
+      "start": 598,
+      "end": 606,
+      "statement": "theorem bond_order_unitary_invariance_and_nonneg {M N : ℕ}\n    {S : Matrix (Fin M) (Fin M) ℂ} (hS : S.PosDef)\n    (maskA maskB : Matrix (Fin M) (Fin M) ℂ)\n    (X : Matrix (Fin M) (Fin N) ℂ) (U : Matrix (Fin N) (Fin N) ℂ) (hU : U * Uᴴ = 1) :\n    mayerBondOrder maskA maskB (stiefelProj (X * U)) S =\n      mayerBondOrder maskA maskB (stiefelProj X) S ∧\n    wibergLowdinBondOrder maskA maskB (lowdinSqrt hS * stiefelProj (X * U) * lowdinSqrt hS) =\n      wibergLowdinBondOrder maskA maskB (lowdinSqrt hS * stiefelProj X * lowdinSqrt hS) ∧\n    ∀ D : Matrix (Fin M) (Fin M) ℂ, 0 ≤ wibergLowdinBondOrder maskA maskB D",
+      "statement_sha256": "23460fb928bd6c27bea4423a999963a455c249c1f7b5f9d85fdc8b136f78cd47",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.project_eigen": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 29,
+      "end": 30,
+      "statement": "theorem project_eigen {H G : Mat n} {E : ℝ} {c : Vector n} (eq : Eigen H G E c)\n    (u : Vector n) : form u H c = E * form u G c",
+      "statement_sha256": "35c319da46fd2c38a8337523147f1104ff90f012eb5c102c2f39e5ae0faf713e",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.form_swap": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 37,
+      "end": 38,
+      "statement": "theorem form_swap (M : Mat n) (symm : ∀ i j, M i j = M j i) (u v : Vector n) :\n    form u M v = form v M u",
+      "statement_sha256": "0229187b51cb0665ce88deb993aab28aa7d6df4fea13cbd9944978ccecf73bc9",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.form_derivative": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 48,
+      "end": 52,
+      "statement": "theorem form_derivative {x : ℝ} {M : ℝ → Mat n} {v : ℝ → Vector n}\n    {dM : Mat n} {dv : Vector n} (u : Vector n)\n    (matrix : ∀ i j, HasDerivAt (fun t => M t i j) (dM i j) x)\n    (vector : ∀ j, HasDerivAt (fun t => v t j) (dv j) x) :\n    HasDerivAt (fun t => form u (M t) (v t)) (form u dM (v x) + form u (M x) dv) x",
+      "statement_sha256": "8c5ab44b7fb8ecfcb7bc643af6eb9e1cf7d326e17b64d7261d28512392cb6f7f",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.eigenvalue_derivative": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 78,
+      "end": 79,
+      "statement": "theorem eigenvalue_derivative (branch : Branch x H G E c dH dG dc) :\n    HasDerivAt E (form (c x) dH (c x) - E x * form (c x) dG (c x)) x",
+      "statement_sha256": "e8f94678ce4dfe6f07c04473acb8532d42638c97531ab9f2878f0155ec6e8a7c",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.nuclear_force": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 98,
+      "end": 101,
+      "statement": "theorem nuclear_force (branch : Branch x H G E c dH dG dc)\n    {V : ℝ → ℝ} {dV : ℝ} (repulsion : HasDerivAt V dV x) :\n    -deriv (fun t => E t + V t) x =\n      -form (c x) (fun i j => dH i j - E x * dG i j) (c x) - dV",
+      "statement_sha256": "77f0fac275db210eefbd2ba6bbf5641c433ba2e49ba44c6f56224cf04c3aff65",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.overlap_example": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 118,
+      "end": 125,
+      "statement": "theorem overlap_example :\n    let h := fun _ : ℝ => (1 : ℝ)\n    let g := fun t : ℝ => t ^ 2\n    let v := fun t : ℝ => t⁻¹\n    let e := fun t : ℝ => (t ^ 2)⁻¹\n    (∀ t > 0, h t * v t = e t * (g t * v t) ∧ v t * g t * v t = 1) ∧\n    HasDerivAt e (-2) 1 ∧ v 1 * deriv h 1 * v 1 = 0 ∧\n    v 1 * deriv h 1 * v 1 ≠ deriv e 1",
+      "statement_sha256": "1847f41d20d7c67293edfda93747f32c3879cb4ee6b608ce4f649bf5339afbd8",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.packed_weights": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 149,
+      "end": 151,
+      "statement": "theorem packed_weights (u : Vector n) (M : Mat n) (symm : ∀ i j, M i j = M j i) :\n    form u M u = ∑ i, ∑ j, if j ≤ i then\n      u i * u j * (if i = j then 1 else 2) * M i j else 0",
+      "statement_sha256": "0a8fb2c6203633e50dd1a14976a44165e0f22edd4dc61522b5c35c9e4fd6da74",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.repulsion_derivative": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 172,
+      "end": 173,
+      "statement": "theorem repulsion_derivative {q : ℝ} (hq : 0 < q) :\n    HasDerivAt (fun t => 1 / Real.sqrt t) (-(1 / 2) / (Real.sqrt q * q)) q",
+      "statement_sha256": "9b28804950f03063f73a5f46514bf6bfb80c1692f42fbb8d955011eafc25b2f8",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.pair_component": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 183,
+      "end": 185,
+      "statement": "theorem pair_component {W : ℝ → ℝ} {dW x y fixed : ℝ}\n    (slope : HasDerivAt W dW ((x - y) ^ 2 + fixed)) :\n    -deriv (fun t => W ((t - y) ^ 2 + fixed)) x = -2 * dW * (x - y)",
+      "statement_sha256": "4f5beb840ac1d43b629725bd64171b4a17e1fbbdbe7eeaa2fec514699e3bae93",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Molecule.pair_balance": {
+      "repo": "genesis",
+      "file": "Molecule.lean",
+      "sha256": "1d1715f1f3aa893be00a58f4da18089c167e76cee9bed9f2b9b12737a8311ef8",
+      "start": 195,
+      "end": 200,
+      "statement": "theorem pair_balance (x y X Y dW : ℝ) :\n    let fx := -2 * dW * (x - X)\n    let fy := -2 * dW * (y - Y)\n    let gx := -2 * dW * (X - x)\n    let gy := -2 * dW * (Y - y)\n    fx + gx = 0 ∧ fy + gy = 0 ∧ x * fy - y * fx + (X * gy - Y * gx) = 0",
+      "statement_sha256": "c541a4414c7931d755a7b7ffd0549568f202f53f8794a960cb2b58ae05f2cabf",
+      "url": "/data/genesis/Molecule.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.orthonormal_products": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 41,
+      "end": 42,
+      "statement": "theorem orthonormal_products {s : ℝ} (hs : |s| < 1) (x y z w : ℝ) :\n    overlap s (pair s x y) (pair s z w) = x * z + y * w",
+      "statement_sha256": "862fb5f0c80fdfb4737da4aa9e372b6f3acdbc8aa4d7adb509a89e24799c152a",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.even_span": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 51,
+      "end": 52,
+      "statement": "theorem even_span {s : ℝ} (hs : |s| < 1) (w : Config) :\n    exchange w = w ↔ ∃ x y, w = pair s x y",
+      "statement_sha256": "d34fa805efa9eb5fc16176bdacc3437675b7eeabd302d4a30c0c6efabb95dd41",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.block_invariant": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 70,
+      "end": 72,
+      "statement": "theorem block_invariant {s : ℝ} (hs : |s| < 1) (H : Config → Config)\n    (commutes : ∀ w, exchange (H w) = H (exchange w)) (x y : ℝ) :\n    ∃ z w, H (pair s x y) = pair s z w",
+      "statement_sha256": "2be41e2b85f4c28fd704c8d463ef6133fe960db04ab1d09506bd75be525b5fef",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.double_angle": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 84,
+      "end": 87,
+      "statement": "theorem double_angle (m a b θ : ℝ) :\n    Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 ∧\n    quadratic m a b (Real.cos θ) (Real.sin θ) =\n      energy m a b (Real.cos (2 * θ)) (Real.sin (2 * θ))",
+      "statement_sha256": "27038d0a633e65f7d72f36684a8d4fa14dec7eeea5b0b7ac06fde4e752e54be9",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.normalized_target": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 103,
+      "end": 105,
+      "statement": "theorem normalized_target (a b : ℝ) (gap : 0 < a ^ 2 + b ^ 2) :\n    let r := Real.sqrt (a ^ 2 + b ^ 2)\n    Target a b r (-a / r) (-b / r)",
+      "statement_sha256": "6b70d4b5afbbc46bd4f47626cfe782ef4d83f29182bf73ad938830fa8168daa2",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.ray_fidelity": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 119,
+      "end": 122,
+      "statement": "theorem ray_fidelity (θ ψ : ℝ) :\n    (Real.cos θ * Real.cos ψ + Real.sin θ * Real.sin ψ) ^ 2 =\n      1 - chordSq (Real.cos (2 * θ)) (Real.sin (2 * θ))\n        (Real.cos (2 * ψ)) (Real.sin (2 * ψ)) / 4",
+      "statement_sha256": "e43df41365a0592f874fb3903b68d4c3a75dc589612b3dff0b393f525fc4ae8e",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.energy_excess": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 132,
+      "end": 134,
+      "statement": "theorem energy_excess (m : ℝ) (target : Target a b A tx ty)\n    {u v : ℝ} (unit : u ^ 2 + v ^ 2 = 1) :\n    energy m a b u v - (m - A) = A / 2 * chordSq u v tx ty",
+      "statement_sha256": "4a258437df21afc8820bcf91d80da9aa8f9d2d2734da8149ef88231727bb5574",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.ground_state": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 141,
+      "end": 144,
+      "statement": "theorem ground_state (m : ℝ) (target : Target a b A tx ty)\n    {u v : ℝ} (unit : u ^ 2 + v ^ 2 = 1) :\n    m - A ≤ energy m a b u v ∧\n    (energy m a b u v = m - A ↔ u = tx ∧ v = ty)",
+      "statement_sha256": "691622e7a3ba1009d9292dd01cf26f8dab4bd8a14a9004b6ae5ff864ac02937d",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.stationary_ground": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 156,
+      "end": 160,
+      "statement": "theorem stationary_ground (m : ℝ) (target : Target a b A tx ty) :\n    ∃ θ : ℝ, Real.cos (2 * θ) = tx ∧ Real.sin (2 * θ) = ty ∧\n      quadratic m a b (Real.cos θ) (Real.sin θ) = m - A ∧\n      (m + a) * Real.cos θ + b * Real.sin θ = (m - A) * Real.cos θ ∧\n      b * Real.cos θ + (m - a) * Real.sin θ = (m - A) * Real.sin θ",
+      "statement_sha256": "4f0db68fc9327794954c43d54bf2adc49aebdab0275e00953ba4e70068ae49fc",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.ground_derivative": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 186,
+      "end": 189,
+      "statement": "theorem ground_derivative {m a b : ℝ → ℝ} {r dm da db : ℝ}\n    (hm : HasDerivAt m dm r) (ha : HasDerivAt a da r) (hb : HasDerivAt b db r)\n    (target : Target (a r) (b r) A tx ty) :\n    HasDerivAt (fun t => m t - Real.sqrt (a t ^ 2 + b t ^ 2)) (-force dm da db tx ty) r",
+      "statement_sha256": "c398367b633ca07cc72014d4c95ab8cfd8542696506c60bf3f99865a6d6bf682",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.force_error": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 205,
+      "end": 207,
+      "statement": "theorem force_error (dm da db u v tx ty : ℝ) :\n    (force dm da db u v - force dm da db tx ty) ^ 2 ≤\n      (da ^ 2 + db ^ 2) * chordSq u v tx ty",
+      "statement_sha256": "a183dfb078a63a71f86519148ff56a99ac5a1245aea349255606f4cec5d624c2",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.force_margin": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 213,
+      "end": 217,
+      "statement": "theorem force_margin {dm da db u v tx ty threshold : ℝ}\n    (room : (da ^ 2 + db ^ 2) * chordSq u v tx ty <\n      (force dm da db u v - threshold) ^ 2) :\n    (threshold < force dm da db u v ↔ threshold < force dm da db tx ty) ∧\n    (force dm da db u v < threshold ↔ force dm da db tx ty < threshold)",
+      "statement_sha256": "d2d4c1007193ae781000abfdf92307fcabeed190b0f8eaf9d793c2c880977339",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.half_angle": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 229,
+      "end": 231,
+      "statement": "theorem half_angle (α φ : ℝ) (chart : Real.cos (α - φ) ≠ -1) :\n    chordSq (Real.cos α) (Real.sin α) (Real.cos φ) (Real.sin φ) / 2 =\n      deficit (Real.tan ((α - φ) / 2))",
+      "statement_sha256": "d77e5e9a259018fd02f139d5082e67558c5b67e0a5f21bb22aa1037369856bde",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.antipode_guard": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 245,
+      "end": 246,
+      "statement": "theorem antipode_guard (K x : ℝ) :\n    -K * Real.sin Real.pi = 0 ∧ deficit x < 1 - Real.cos Real.pi",
+      "statement_sha256": "9594efcede3127250fb45b23d4910b391cc945c2177657be78eb50e50c4c9278",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.reciprocal_chart": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 256,
+      "end": 261,
+      "statement": "theorem reciprocal_chart {C S q : ℝ} (unit : C ^ 2 + S ^ 2 = 1)\n    (left : C < 0) (hs : S ≠ 0) (gain : 0 < q) :\n    let x := S * q / (1 + C)\n    let z := S / ((1 - C) * q)\n    (-(1 - z ^ 2)) / (1 + z ^ 2) = (1 - x ^ 2) / (1 + x ^ 2) ∧\n      2 * z / (1 + z ^ 2) = 2 * x / (1 + x ^ 2)",
+      "statement_sha256": "6fb9aaa53d2b95daf233a725bb44612e0e886fb5858b72552b6d1fb318cdc481",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.relaxation_flow": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 276,
+      "end": 278,
+      "statement": "theorem relaxation_flow (φ K x t : ℝ) :\n    let angle := fun τ : ℝ => φ + 2 * Real.arctan (Real.exp (-K * τ) * x)\n    HasDerivAt angle (-K * Real.sin (angle t - φ)) t",
+      "statement_sha256": "c314f1ce3a6ab6b0133ea1f3c794025a07ea3cfe5003737ae6d0093207e91173",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.relaxation_step": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 290,
+      "end": 292,
+      "statement": "theorem relaxation_step {K dt : ℝ} (positive : 0 < K) (duration : 0 < dt) (x : ℝ) :\n    deficit (Real.exp (-K * dt) * x) ≤ deficit x ∧\n    (deficit (Real.exp (-K * dt) * x) < deficit x ↔ x ≠ 0)",
+      "statement_sha256": "677f52ecdeea2038b065ede3e3dee832a44e9aa3beddaf643a41a4557069e9df",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Bond.living_history": {
+      "repo": "genesis",
+      "file": "Bond.lean",
+      "sha256": "3e41d320489b10536c2de03c590248a1829d0eb1cd60734b4679d713365106e7",
+      "start": 310,
+      "end": 312,
+      "statement": "theorem living_history (K dt x : ℕ → ℝ) (n : ℕ)\n    (step : ∀ j < n, x (j + 1) = Real.exp (-K j * dt j) * x j) :\n    x n = Real.exp (-(∑ j ∈ Finset.range n, K j * dt j)) * x 0",
+      "statement_sha256": "4152f4a0ef742dffed5988d9fa6f57d386416492e24573857a61c8ae24f409ea",
+      "url": "/data/genesis/Bond.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.budget_release": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 559,
+      "end": 571,
+      "statement": "theorem budget_release {A : Coordinates n →ₗ[ℝ] Coordinates n}\n    (symmetric : A.IsSymmetric) (positive : 0 < δ)\n    (C D : Fin 6 → Block n) (dV : Fin 6 → ℝ) (tol : ℝ)\n    (budget : ℕ) (trial : ℕ → Coordinates n) (unit : ∀ j ≤ budget, ‖trial j‖ = 1)\n    (stopEarly : ℕ → Prop) (i : ℕ)\n    (issued : checkedIndex budget (readyBoth A C D δ tol ∘ trial)\n      (isolatedAt A δ ∘ trial) stopEarly = some i) :\n    let v := trial i\n    let q := ⟪v, A v⟫\n    i ≤ budget ∧ ∃ ev x, Mode A v x q ev ∧\n      (∀ w, ev * ‖w‖ ^ 2 ≤ ⟪w, A w⟫) ∧\n      0 ≤ q - ev ∧ q - ev ≤ tol ∧\n      ∀ k, |cartesian C D dV q v k - cartesian C D dV ev x k| ≤ tol",
+      "statement_sha256": "f4c867f9444ca38fa3aed97ece502277a57aa1e2ec006be2a038c86cf5268e57",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.checked_index": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 525,
+      "end": 527,
+      "statement": "theorem checked_index {budget i : ℕ} {ready isolated stopEarly : ℕ → Prop}\n    (issued : checkedIndex budget ready isolated stopEarly = some i) :\n    i ≤ budget ∧ ready i ∧ isolated i",
+      "statement_sha256": "90ea657ca9c974b1cd5f9b2b1dd3945bd7c1f79f082c6344ad29cf67dc0cbaf1",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.budget_withhold": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 535,
+      "end": 537,
+      "statement": "theorem budget_withhold (budget : ℕ) (ready isolated stopEarly : ℕ → Prop)\n    (failed : ∀ i ≤ budget, ¬(ready i ∧ isolated i)) :\n    checkedIndex budget ready isolated stopEarly = none",
+      "statement_sha256": "8917a62674eb15eb1ee82b4d1bc191f4c0a6a2a6dfe6be834e7c789f54772354",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.tangent_entries": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 590,
+      "end": 593,
+      "statement": "theorem tangent_entries (unit : ‖y‖ = 1) (center : ⟪y, A y⟫ = μ)\n    (moving : residual A y μ ≠ 0) :\n    let d := descent A y μ\n    ‖d‖ = 1 ∧ ⟪y, d⟫ = 0 ∧ ⟪d, A y⟫ = -‖residual A y μ‖",
+      "statement_sha256": "4aa527126e259c550bba691165c0b629b50a5d26569b6193a188acad2ee7a56a",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.rayleigh_plane": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 615,
+      "end": 624,
+      "statement": "theorem rayleigh_plane (symmetric : A.IsSymmetric) (unit : ‖y‖ = 1)\n    (center : ⟪y, A y⟫ = μ) (moving : residual A y μ ≠ 0) (β : ℝ) :\n    let d := descent A y μ\n    let ν := ⟪d, A d⟫\n    let w := Real.cos β • y + Real.sin β • d\n    ‖w‖ = 1 ∧\n    ⟪w, A w⟫ = μ * Real.cos β ^ 2 - 2 * ‖residual A y μ‖ * Real.sin β * Real.cos β +\n      ν * Real.sin β ^ 2 ∧\n    ⟪w, A w⟫ = (μ + ν) / 2 + (μ - ν) / 2 * Real.cos (2 * β) -\n      ‖residual A y μ‖ * Real.sin (2 * β)",
+      "statement_sha256": "a321cfbfdd2180e2ebeb3ec4c950f6153d516520ca392035e91b39ae8429f9b7",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.expanded_test": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 33,
+      "end": 36,
+      "statement": "theorem expanded_test (symmetric : A.IsSymmetric) (unit : ‖y‖ = 1)\n    (center : ⟪y, A y⟫ = μ) (τ : ℝ) (v : E) :\n    testOperator A y τ v =\n      A v - τ • v - ⟪y, v⟫ • A y - ⟪A y, v⟫ • y + ((μ + τ + 1) * ⟪y, v⟫) • y",
+      "statement_sha256": "7fb5f9f7446ff8bc8004f3d7ea91ad6b8eadfe4a93e5c97db6e4ec25df94f88a",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.projection_geometry": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 41,
+      "end": 42,
+      "statement": "theorem projection_geometry (unit : ‖y‖ = 1) (v : E) :\n    ⟪y, project y v⟫ = 0 ∧ ‖project y v‖ ^ 2 = ‖v‖ ^ 2 - ⟪y, v⟫ ^ 2",
+      "statement_sha256": "86d1998734e82dde7078a3872ccdd66b20f98441e833a4da4c3fec6b7ef475a7",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.projected_form": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 51,
+      "end": 53,
+      "statement": "theorem projected_form (A : E →ₗ[ℝ] E) (y : E) (τ : ℝ) (v : E) :\n    ⟪v, testOperator A y τ v⟫ =\n      ⟪project y v, A (project y v)⟫ - τ * ‖project y v‖ ^ 2 + ⟪y, v⟫ ^ 2",
+      "statement_sha256": "05bd64b166d7df8527d09186f4242c3536d3c66e894d4de9c2acebdff268e753",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.projected_psd": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 65,
+      "end": 67,
+      "statement": "theorem projected_psd (A : E →ₗ[ℝ] E) (unit : ‖y‖ = 1) (τ : ℝ) :\n    (∀ v, 0 ≤ ⟪v, testOperator A y τ v⟫) ↔\n    (∀ z, ⟪y, z⟫ = 0 → τ * ‖z‖ ^ 2 ≤ ⟪z, A z⟫)",
+      "statement_sha256": "7d8ef3ed7c9221845f382d19b8b809df16de2c6ea7ff34340ab611fa478caecb",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.projected_spd": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 78,
+      "end": 80,
+      "statement": "theorem projected_spd (A : E →ₗ[ℝ] E) (unit : ‖y‖ = 1) (τ : ℝ) :\n    (∀ v ≠ 0, 0 < ⟪v, testOperator A y τ v⟫) ↔\n    (∀ z ≠ 0, ⟪y, z⟫ = 0 → τ * ‖z‖ ^ 2 < ⟪z, A z⟫)",
+      "statement_sha256": "54179469aa504fbc0048b053b3952fe6f7ab7d5d57aa7532182fd90657b102cf",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.guard_from_spd": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 103,
+      "end": 106,
+      "statement": "theorem guard_from_spd (symmetric : A.IsSymmetric) (unit : ‖y‖ = 1)\n    (center : ⟪y, A y⟫ = μ) (positive : 0 < δ)\n    (test : ∀ v ≠ 0, 0 < ⟪v, testOperator A y (μ + δ) v⟫) :\n    Guard A y μ δ",
+      "statement_sha256": "31edfb6e2feafe2a581c18599a66a9d8c07c3e88bca07ba1cf072a2f5978b8ba",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.mode_exists": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 123,
+      "end": 124,
+      "statement": "theorem mode_exists [FiniteDimensional ℝ E] (symmetric : A.IsSymmetric)\n    (unit : ‖y‖ = 1) (center : ⟪y, A y⟫ = μ) : ∃ ev x, Mode A y x μ ev",
+      "statement_sha256": "cc29e7f81437d883f477fd09090ff46da5edb18be6efbf190ad38de8a8ac3b25",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.positive_overlap": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 146,
+      "end": 147,
+      "statement": "theorem positive_overlap (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    0 < ⟪y, x⟫",
+      "statement_sha256": "e463259b801f4eddf98a8100dd8cff5ece78d8c728c75ffb3f1c168e6bc23d43",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.shifted_form": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 156,
+      "end": 158,
+      "statement": "theorem shifted_form (symmetric : A.IsSymmetric) (eigen : A x = ev • x) (v : E) (b : ℝ) :\n    ⟪v - b • x, A (v - b • x)⟫ - ev * ‖v - b • x‖ ^ 2 =\n      ⟪v, A v⟫ - ev * ‖v‖ ^ 2",
+      "statement_sha256": "30e5c4bccf8a72929857beee15b0a4c778146c7b58cd5102a50576914f31babb",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.complement_order": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 169,
+      "end": 170,
+      "statement": "theorem complement_order (g : Guard A y μ δ) (mode : Mode A y x μ ev)\n    (v : E) (orth : ⟪x, v⟫ = 0) : (μ + δ) * ‖v‖ ^ 2 ≤ ⟪v, A v⟫",
+      "statement_sha256": "18eb64a1b9f9c93e0fc9bcf8a7a953ea0a1b94c15cd2aa7658210529a592db7f",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.rayleigh_floor": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 184,
+      "end": 186,
+      "statement": "theorem rayleigh_floor (g : Guard A y μ δ) (mode : Mode A y x μ ev) (v : E) :\n    ev * ‖v‖ ^ 2 ≤ ⟪v, A v⟫ ∧\n    (⟪v, A v⟫ = ev * ‖v‖ ^ 2 ↔ v = ⟪x, v⟫ • x)",
+      "statement_sha256": "8d82897d89cdca49b811282adef5cd8fede440d4ed7f3f4a545888691fd6097e",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.guarded_stationary": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 209,
+      "end": 211,
+      "statement": "theorem guarded_stationary (g : Guard A y μ δ) (stationary : residual A y μ = 0) (v : E) :\n    μ * ‖v‖ ^ 2 ≤ ⟪v, A v⟫ ∧\n    (⟪v, A v⟫ = μ * ‖v‖ ^ 2 ↔ v = ⟪y, v⟫ • y)",
+      "statement_sha256": "6c4593cd90d13b212cbf9923341a5e27e24592f7d18159198f3c40c98b804278",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.residual_orthogonal": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 215,
+      "end": 216,
+      "statement": "theorem residual_orthogonal (unit : ‖y‖ = 1) (center : ⟪y, A y⟫ = μ) :\n    ⟪y, residual A y μ⟫ = 0",
+      "statement_sha256": "bd8b999d787493095b5cf6e81b279ea4019a50e380e2cbf451a838654c26ce2d",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.residual_identities": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 222,
+      "end": 226,
+      "statement": "theorem residual_identities (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    let z := project y x\n    let r := residual A y μ\n    (μ - ev) * ⟪y, x⟫ = -⟪z, r⟫ ∧\n    ⟪z, A z⟫ = ev * ‖z‖ ^ 2 - ⟪y, x⟫ * ⟪z, r⟫",
+      "statement_sha256": "703b5f366bb14ecf999bbababd2a4c97a0464d331775875e2d0f074b356d2a6b",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.scaled_angle": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 252,
+      "end": 253,
+      "statement": "theorem scaled_angle (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    (μ + δ - ev) * ‖project y x‖ ≤ ⟪y, x⟫ * ‖residual A y μ‖",
+      "statement_sha256": "766e1acda7eeec068db1be223f6fabf712ce533d7a51281071fd53dd3bcb21f4",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.residual_angle": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 268,
+      "end": 270,
+      "statement": "theorem residual_angle (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    Real.sqrt (1 - ⟪y, x⟫ ^ 2) = ‖project y x‖ ∧\n    ‖project y x‖ ≤ ‖residual A y μ‖ / δ",
+      "statement_sha256": "f0a95619f4efdfeb450ebbe9235ff6ad41b1939ba9ec87a0d37e2e77f2c90abb",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.state_error": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 282,
+      "end": 283,
+      "statement": "theorem state_error (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    ‖x - y‖ ≤ Real.sqrt 2 * (‖residual A y μ‖ / δ)",
+      "statement_sha256": "6a9e1b9b4bc86a0e501432745f53d76c46f617f0015f2656d0291eb6bb3818a8",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.quadratic_gap": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 295,
+      "end": 296,
+      "statement": "theorem quadratic_gap (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    (μ - ev) * (μ + δ - ev) ≤ ‖residual A y μ‖ ^ 2",
+      "statement_sha256": "9f28b971263c4e75670db0e2622d73f10613003e375fe205f3ae4545503ae5d3",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.temple_bound": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 306,
+      "end": 307,
+      "statement": "theorem temple_bound (g : Guard A y μ δ) (mode : Mode A y x μ ev) :\n    0 ≤ μ - ev ∧ μ - ev ≤ ‖residual A y μ‖ ^ 2 / δ",
+      "statement_sha256": "8be5c046fab16c23a802ad821cc6165fc901bfe9e0290419f2a6575df50a9695",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.quadratic_change": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 390,
+      "end": 392,
+      "statement": "theorem quadratic_change {B : E →ₗ[ℝ] E} {M : ℝ} (bound : BoundedForm B M)\n    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :\n    |⟪x, B x⟫ - ⟪y, B y⟫| ≤ 2 * M * ‖x - y‖",
+      "statement_sha256": "84b52fb6695dd9cba6a540ecead6381baafd5a71b3657b82b91c857ab98c07fa",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.whitened_coordinates": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 324,
+      "end": 330,
+      "statement": "theorem whitened_coordinates (L T : E ≃ₗ[ℝ] E) (H G : E →ₗ[ℝ] E)\n    (transpose : ∀ u v, ⟪u, L v⟫ = ⟪T u, v⟫)\n    (factor : ∀ u, G u = L (T u)) (symmetric : H.IsSymmetric) :\n    (∀ (B : E →ₗ[ℝ] E) u v, ⟪u, whiten L T B v⟫ = ⟪T.symm u, B (T.symm v)⟫) ∧\n    (whiten L T H).IsSymmetric ∧\n    ∀ v, ⟪T.symm v, G (T.symm v)⟫ = ‖v‖ ^ 2 ∧\n      ∀ e : ℝ, H (T.symm v) = e • G (T.symm v) ↔ whiten L T H v = e • v",
+      "statement_sha256": "9fe0c52447a3800e2ae297162e2b802038f850b4928866712d09d7782867c748",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.fixed_ray_force": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 358,
+      "end": 368,
+      "statement": "theorem fixed_ray_force (L T : E ≃ₗ[ℝ] E) (H G : ℝ → E →ₗ[ℝ] E) (V : ℝ → ℝ)\n    (r : ℝ) (dH dG : E →ₗ[ℝ] E) (dV : ℝ) (unit : ‖y‖ = 1)\n    (transpose : ∀ u v, ⟪u, L v⟫ = ⟪T u, v⟫)\n    (factor : ∀ u, G r u = L (T u)) (symmetric : (H r).IsSymmetric)\n    (ham : HasDerivAt (fun t => H t (T.symm y)) (dH (T.symm y)) r)\n    (metric : HasDerivAt (fun t => G t (T.symm y)) (dG (T.symm y)) r)\n    (repulsion : HasDerivAt V dV r) :\n    let c := T.symm y\n    let q := ⟪y, whiten L T (H r) y⟫\n    (-deriv (fun t => ⟪c, H t c⟫ / ⟪c, G t c⟫ + V t) r) =\n      force (whiten L T dH) (whiten L T dG) q dV y",
+      "statement_sha256": "8760c53ea749ea149baac530ec73b2cfedff1dee7582c9ef6a65cb7b6c572dac",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.force_split": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 403,
+      "end": 405,
+      "statement": "theorem force_split (C D : E →ₗ[ℝ] E) (μ ev dV : ℝ) (x y : E) :\n    force C D μ dV y - force C D ev dV x =\n      (⟪x, (C - μ • D) x⟫ - ⟪y, (C - μ • D) y⟫) + (μ - ev) * ⟪x, D x⟫",
+      "statement_sha256": "76aadd019b74c2775521a71a681405ab3335b783b5e3bea93c491e9b6da21404",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.force_bound": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 414,
+      "end": 417,
+      "statement": "theorem force_bound (g : Guard A y μ δ) (mode : Mode A y x μ ev)\n    {C D : E →ₗ[ℝ] E} {M N : ℝ} (hM : 0 ≤ M) (hN : 0 ≤ N)\n    (matrix : BoundedForm (C - μ • D) M) (metric : BoundedForm D N) (dV : ℝ) :\n    |force C D μ dV y - force C D ev dV x| ≤ radius M N ‖residual A y μ‖ δ",
+      "statement_sha256": "b980558ad7d16e22b3a51a38bbfb3bbb5d9059ee1787815f33ad6fc7adc51273",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.frobenius_formula": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 442,
+      "end": 443,
+      "statement": "theorem frobenius_formula (B : Block n) :\n    frobenius B = Real.sqrt (∑ i, ∑ j, (B i j) ^ 2)",
+      "statement_sha256": "19a68a287a51796cc100da1f56df3d4165bbbeb874b2ca7ad995a0ed9242b5b2",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.frobenius_bound": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 449,
+      "end": 450,
+      "statement": "theorem frobenius_bound (B : Block n) :\n    BoundedForm (Matrix.toEuclideanLin B) (frobenius B)",
+      "statement_sha256": "3183a7eee1ea2330d3ff0038b7ccdfe78d58842a7c0e34ffb7286dcc38d0669b",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.moving_form": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 463,
+      "end": 465,
+      "statement": "theorem moving_form (C D : Block n) (μ : ℝ) :\n    BoundedForm (Matrix.toEuclideanLin C - μ • Matrix.toEuclideanLin D)\n      (frobenius C + |μ| * frobenius D)",
+      "statement_sha256": "2c78e41a6d439e035960be4d00d4a88eded221055ce23c69eab3b9b14603ce53",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.coordinate_formula": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 479,
+      "end": 481,
+      "statement": "theorem coordinate_formula (C D : Block n) (μ s δ : ℝ) :\n    coordinateRadius C D μ s δ =\n      (2 * Real.sqrt 2 * (frobenius C + |μ| * frobenius D) + s * frobenius D) * s / δ",
+      "statement_sha256": "f7682e80e14dd43ce2e848fdc9e2b8ad1e453069f350fa95217c3a7e391c3264",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.coordinate_force": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 487,
+      "end": 491,
+      "statement": "theorem coordinate_force {A : Coordinates n →ₗ[ℝ] Coordinates n} {x y : Coordinates n}\n    (g : Guard A y μ δ) (mode : Mode A y x μ ev) (C D : Block n) (dV : ℝ) :\n    |force (Matrix.toEuclideanLin C) (Matrix.toEuclideanLin D) μ dV y -\n      force (Matrix.toEuclideanLin C) (Matrix.toEuclideanLin D) ev dV x| ≤\n      coordinateRadius C D μ ‖residual A y μ‖ δ",
+      "statement_sha256": "0801d88597b3683c445515e1df3feb6d6639f66c52c5de76caf326072745e109",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Compass.all_coordinates": {
+      "repo": "genesis",
+      "file": "Compass.lean",
+      "sha256": "42b4a7b204678c3e315151bab6d4de68b7bfe195e0909d1d0c2f53ccd3ca441b",
+      "start": 504,
+      "end": 508,
+      "statement": "theorem all_coordinates {A : Coordinates n →ₗ[ℝ] Coordinates n} {x y : Coordinates n}\n    (g : Guard A y μ δ) (mode : Mode A y x μ ev)\n    (C D : Fin 6 → Block n) (dV : Fin 6 → ℝ) (i : Fin 6) :\n    |cartesian C D dV μ y i - cartesian C D dV ev x i| ≤\n      peak C D μ ‖residual A y μ‖ δ",
+      "statement_sha256": "a12ca499ad41808177c87542ab1b078b952337bbe8e32c9ffd8f5d4ddfd22a95",
+      "url": "/data/genesis/Compass.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Coherence.Visit.opposite_order": {
+      "repo": "coherence-core",
+      "file": "lean/Motion.lean",
+      "rev": "aa1e6c9ffe469645c1b99bc2c5fccf555c99aa0b",
+      "sha256": "c05cf0590b22790b32a2bd8f5146d78f8ce4e2bbdc518a1b41f6f36a80a7fc1f",
+      "start": 61,
+      "end": 63,
+      "statement": "theorem opposite_order (x y q : E) (a b h : ℝ) :\n    ([x,y].foldl (motionTick a b h) restMotion).area q =\n    -([y,x].foldl (motionTick a b h) restMotion).area q",
+      "statement_sha256": "4fb41bdd875052562640dd9f6f8d46a14964c94d8f364c83e01e47218fb745ce",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/CLR.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "6fbb55bc2f49b3346031d7bf215599943df83824d04003c7ffbde4a56d0b67a4",
+      "start": 43,
+      "end": 44,
+      "statement": "theorem clrDrift_eq_neg_grad_vonMisesPotential (η r c K : ℝ) :\n    HasDerivAt (vonMisesPotential η r c) (-(clrDrift η r c K)) K",
+      "statement_sha256": "a7643c1966470dd3d3c86d77636e64da482a9569acd988dc7e233cc5d465d9d8",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Coherence.SelfModel.no_self_evidence": {
+      "repo": "coherence-core",
+      "file": "self/Channels.lean",
+      "rev": "aa1e6c9ffe469645c1b99bc2c5fccf555c99aa0b",
+      "sha256": "0dd00b6bc83848286c9a0658d4be53bc7b2acbc0d25c26473ba272cff49cb458",
+      "start": 70,
+      "end": 72,
+      "statement": "theorem no_self_evidence (es fs : List (Event V)) (s : Pair V)\n    (same : es.filterMap Event.sensation = fs.filterMap Event.sensation) :\n    (es.foldl (advance h r) s).outer = (fs.foldl (advance h r) s).outer",
+      "statement_sha256": "cd9e0160331a9dd89261e98659ecea48f3adf7cee6a91b28dcf2585ee7bdd86b",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.PhaseBellSeparation.phasor_phaseRow": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/PhaseBellSeparation.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "9d5a3d2f092e70dfacd67aa7488dac22dc38f88cd811351beb92c15d6f23db7b",
+      "start": 182,
+      "end": 183,
+      "statement": "theorem phasor_phaseRow {Λ : ℝ} (hΛ : 0 < Λ) (θ : ℝ) (n : ℕ) {z₀ : ℂ} (hz : z₀ ≠ 0) :\n    phasor (phaseRow Λ θ n z₀) = exp ((((n : ℝ) * θ : ℝ) : ℂ) * I) * phasor z₀",
+      "statement_sha256": "9363e77acca076fb087e8a0c166056667f903b659d431fb0edba4292c0b24924",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.PhaseBellSeparation.phasor_phaseRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung0.PhaseBellSeparation.more_separation_128": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/PhaseBellSeparation.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "9d5a3d2f092e70dfacd67aa7488dac22dc38f88cd811351beb92c15d6f23db7b",
+      "start": 422,
+      "end": 425,
+      "statement": "theorem more_separation_128 :\n    Real.cos (129 * ladder 5) < Real.cos (65 * ladder 5) ∧ Real.cos (129 * ladder 4) < Real.cos (65 * ladder 4) ∧\n      6 / 25 < (Real.cos (65 * ladder 5) + Real.cos (65 * ladder 4)) / 2 ∧\n      (Real.cos (129 * ladder 5) + Real.cos (129 * ladder 4)) / 2 < -6 / 25",
+      "statement_sha256": "539060bf1c7df00b3bc2dbb4d02ecd6d6485320c0c77e6fc46145061a411e3b8",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.PhaseBellSeparation.more_separation_128",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Coherence.Visit.probe_resolution_iff": {
+      "repo": "coherence-core",
+      "file": "lean/ProbeSeparation.lean",
+      "rev": "aa1e6c9ffe469645c1b99bc2c5fccf555c99aa0b",
+      "sha256": "26a2198f6877d0ba8df29a80c4ff1fa4cb7daaea8f58c1e26ee5619d890a993e",
+      "start": 79,
+      "end": 82,
+      "statement": "theorem probe_resolution_iff {u v : ProbeView E} {q : E} {r s a b : ℝ}\n    (hr : 0 ≤ r) (hs : 0 ≤ s) (ha : 0 ≤ a) (hb : 0 ≤ b) :\n    ProbeResolves u v q r s a b ↔\n    dist u.quiet v.quiet ≤ r+s ∧ a+b < dist (u.contrast q) (v.contrast q)",
+      "statement_sha256": "b1287d28c52b1bdf5b7da6191e023d4de04c1c0a5218b8224bca368606c9cfc0",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.FoldCoreGaugeCapitalBridge.noncommutative_affine_gauge_fold_monoid_and_parity": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "2f540cdd30024b90a53c6439b4d0c061cfe0dfad62ce83c3077d288c5c6054b5",
+      "start": 514,
+      "end": 542,
+      "statement": "theorem noncommutative_affine_gauge_fold_monoid_and_parity {D : ℕ} :\n    ((∀ s : GaugeFoldState D, gaugeFoldComp (gaugeFoldId D) s = s ∧ gaugeFoldComp s (gaugeFoldId D) = s) ∧\n     (∀ a b c : GaugeFoldState D, gaugeFoldComp a (gaugeFoldComp b c) = gaugeFoldComp (gaugeFoldComp a b) c) ∧\n     (∀ x : Fin D → ℝ, gaugeFoldAction (gaugeFoldId D) x = x) ∧\n     (∀ (a b : GaugeFoldState D) (x : Fin D → ℝ),\n       gaugeFoldAction (gaugeFoldComp a b) x = gaugeFoldAction a (gaugeFoldAction b x)) ∧\n     IsOrthogonal (gaugeFoldId D).R ∧\n     (∀ a b : GaugeFoldState D, IsOrthogonal a.R → IsOrthogonal b.R → IsOrthogonal (gaugeFoldComp a b).R) ∧\n     (∀ (pref clause suff : List (GaugeFoldState D)),\n       gaugeFoldList (pref ++ clause ++ suff) =\n         gaugeFoldComp (gaugeFoldList pref) (gaugeFoldComp (gaugeFoldList clause) (gaugeFoldList suff))) ∧\n     (∀ {Tok : Type} (R : Tok → Matrix (Fin D) (Fin D) ℝ) (v : Tok → Fin D → ℝ) (w : List Tok),\n       (gaugeFoldList (w.map fun a => ⟨R a, v a⟩)).R = relChain R w)) ∧\n    ((∀ x y : Fin D → ℝ, (2 : ℝ)⁻¹ • (x + y) = (2 : ℝ)⁻¹ • (y + x)) ∧\n     (∀ hD : 3 ≤ D,\n       let e1 : Fin D → ℝ := fun i => if i.val = 1 then 1 else 0\n       let s₁ : GaugeFoldState D := ⟨gaugeRot01 D, e1⟩\n       let s₂ : GaugeFoldState D := ⟨gaugeRot12 D, e1⟩\n       IsOrthogonal s₁.R ∧ IsOrthogonal s₂.R ∧\n       (s₁.R * s₂.R) ⟨0, by omega⟩ ⟨2, by omega⟩ = 1 ∧\n       (s₂.R * s₁.R) ⟨0, by omega⟩ ⟨2, by omega⟩ = 0 ∧\n       s₁.R * s₂.R ≠ s₂.R * s₁.R ∧\n       (gaugeFoldComp s₁ s₂).z ⟨2, by omega⟩ = 0 ∧\n       (gaugeFoldComp s₂ s₁).z ⟨2, by omega⟩ = 1 ∧\n       (gaugeFoldComp s₁ s₂).z ≠ (gaugeFoldComp s₂ s₁).z)) ∧\n    ((IsOrthogonal (-(1 : Matrix (Fin D) (Fin D) ℝ)) ∧\n      (-(1 : Matrix (Fin D) (Fin D) ℝ)) * (-(1 : Matrix (Fin D) (Fin D) ℝ)) = 1) ∧\n     (∀ (R_neg : Matrix (Fin D) (Fin D) ℝ), R_neg * R_neg = 1 →\n       ∀ n : ℕ, R_neg ^ (2 * n) = 1 ∧ R_neg ^ (2 * n + 1) = R_neg))",
+      "statement_sha256": "8844632fdeae9ac096529431d703cf91d5fa3548d1494306c3f7e0cca7c9696a",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.FoldCoreGaugeCapitalBridge.noncommutative_affine_gauge_fold_monoid_and_parity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Coherence.D8.two_supports": {
+      "repo": "coherence-core",
+      "file": "reflection/d8/D8Proof.lean",
+      "rev": "aa1e6c9ffe469645c1b99bc2c5fccf555c99aa0b",
+      "sha256": "8b6ee42264c15cd2b9258d7d23bb729fb35e6a9f788812d4e567f49ca9dec45b",
+      "start": 64,
+      "end": 69,
+      "statement": "theorem two_supports (b w : Int) :\n    let events := [oppose, oppose, support, support]\n    trace true .armed events = .armed ∧\n    score (trace true .armed events) b w = b + w ∧\n    trace false .armed events = .erased ∧\n    score (trace false .armed events) b w = b",
+      "statement_sha256": "39d6d5c88030cc3298ecf9a1ce26cf664302cebbc40f09488551f06095e08751",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext"
+      ],
+      "checked": true
+    },
+    "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "73d9a79d22f9c6bb80ca04720e2b47af6f6ebe5fea0f5de3b683670f25cb41c6",
+      "start": 1003,
+      "end": 1010,
+      "statement": "theorem lyapunov_antisymmetric_drift_unidentifiable_from_static_cov\n    {d : ℕ} (A C C_inv Q S : Matrix (Fin d) (Fin d) ℝ)\n    (hLyap : A * C + C * Aᵀ + Q = 0)\n    (hInvL : C_inv * C = 1) (hInvR : C * C_inv = 1)\n    (hInvSym : C_invᵀ = C_inv)\n    (hSskew : Sᵀ = -S) :\n    let A' := A + S * C_inv\n    A' * C + C * A'ᵀ + Q = 0",
+      "statement_sha256": "45bff5c5b4ce56be78fc335e3376d69a06d80084da220cfbf71bb4bba69f7ccd",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "73d9a79d22f9c6bb80ca04720e2b47af6f6ebe5fea0f5de3b683670f25cb41c6",
+      "start": 818,
+      "end": 823,
+      "statement": "theorem lti_superposition_perturbation_commutator_vanishes\n    {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]\n    (T : V →ₗ[ℝ] W) (x₀ u_A u_B : V) :\n    let Δ_AB := T (x₀ + u_A + u_B) - T (x₀ + u_A) - T (x₀ + u_B) + T x₀\n    let Δ_BA := T (x₀ + u_B + u_A) - T (x₀ + u_B) - T (x₀ + u_A) + T x₀\n    Δ_AB = 0 ∧ Δ_BA = 0 ∧ Δ_AB - Δ_BA = 0",
+      "statement_sha256": "d75f3a610511a641fb10192ce59e0bf56731b6b000ccf3ea2113180711859331",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    },
+    "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.pcist_snr_monotone_nonincreasing_in_baseline_sd": {
+      "repo": "foundation",
+      "file": "Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean",
+      "rev": "b107e4a45491b6edac783beb133bed789a19843d",
+      "sha256": "73d9a79d22f9c6bb80ca04720e2b47af6f6ebe5fea0f5de3b683670f25cb41c6",
+      "start": 864,
+      "end": 869,
+      "statement": "theorem pcist_snr_monotone_nonincreasing_in_baseline_sd\n    {K : ℕ} (e : Fin K → ℝ) (he : ∀ k, 0 ≤ e k)\n    (σ₁ σ₂ τ : ℝ) (hσ₁ : 0 < σ₁) (hσ : σ₁ ≤ σ₂) :\n    (∀ k : Fin K, e k / σ₂ ≤ e k / σ₁) ∧\n    (∑ k : Fin K, if τ ≤ e k / σ₂ then (1 : ℝ) else 0) ≤\n    (∑ k : Fin K, if τ ≤ e k / σ₁ then (1 : ℝ) else 0)",
+      "statement_sha256": "00f3bbbcc56e99b1a5acbc50a90eadef2c4e78050c79e826327b7b1893c5cc41",
+      "explorer": "/lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.pcist_snr_monotone_nonincreasing_in_baseline_sd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check": "pinned Foundation registry",
+      "checked": true
+    }
+  }
+}

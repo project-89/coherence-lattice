@@ -1,0 +1,15 @@
+# Byte hashes in the Genesis release and offline kit depend on LF sources.
+public/output/pdf/*.pdf binary
+public/media/genesis/*.mp4 binary
+public/media/genesis/*.json text eol=lf
+public/media/genesis/*.vtt text eol=lf
+public/data/genesis/*.bin binary
+references/genesis/**/*.bin binary
+references/genesis/**/*.json text eol=lf
+references/genesis/**/*.sha256 text eol=lf
+public/data/genesis/*.csv text eol=lf
+public/data/genesis/*.json text eol=lf
+public/data/genesis/*.lean text eol=lf
+public/data/genesis/*.md text eol=lf
+public/data/genesis/*.sha256 text eol=lf
+src/js/genesis/**/*.js text eol=lf

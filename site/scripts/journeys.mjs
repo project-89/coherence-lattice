@@ -127,6 +127,7 @@ function indexBody(chapters,universe) {
     ['cosmic-dawn','Follow the first light'],['particles','Make a particle pair'],['black-holes','Fall into a black hole'],['periodic-table','Discover the elements']
   ].map(([slug,text])=>label('/physics/'+slug+'/',text+' ↗')).join('')}</nav>
   ${studioDoors}
+  <p class="no-indent">Ready to change the rules? <a href="{{ROOT}}/genesis/">Step into Genesis</a> to compare two histories, capture a measurement or share a trial.</p>
   <div class="pj-invitation"><div><div class="chapter-label">A place to begin</div><h2>How far can one idea <em>take us?</em></h2></div>
     <div><p>You can start with a swing or jump straight into a black hole. Each stop gives you something to change and a prediction to test. Open the mathematics when you’re curious. Touch a coloured symbol to learn how to pronounce it.</p>
     <p>Sometimes a model survives the experiment. Sometimes it fails. Learning to tell the difference is part of the journey.</p>

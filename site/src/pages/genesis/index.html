@@ -1,0 +1,103 @@
+<!-- @meta
+{
+  "title": "Genesis — A living world of clocks",
+  "track": "demos",
+  "trackLabel": "Genesis",
+  "description": "Start with one turning light. Grow a world of coupled clocks, follow waves, watch atoms rearrange, and test what a living system can remember. Open virtual laboratories with reproducible experiments and Lean proofs.",
+  "noSidebar": true,
+  "noAmbient": true,
+  "wide": true,
+  "prerequisites": [],
+  "layerTags": ["intuition","interactive","formalism","evidence","boundary"],
+  "scripts": ["/js/genesis/app.js"]
+}
+@endmeta -->
+<header class="skybar">
+  <a class="brand" href="{{ROOT}}/" aria-label="Genesis · Back to Coherence Lattice">
+    <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true">
+      <circle cx="24" cy="24" r="19" opacity=".66"/>
+      <ellipse cx="24" cy="24" rx="12" ry="21" transform="rotate(40 24 24)"/>
+      <ellipse cx="24" cy="24" rx="12" ry="21" transform="rotate(-40 24 24)"/>
+      <path d="M24 9Q24 24 39 24Q24 24 24 39Q24 24 9 24Q24 24 24 9" fill="currentColor"/>
+      <circle cx="38.5" cy="11.6" r="2.3" fill="currentColor"/>
+    </svg>
+    <span>Genesis<small>Coherence Lattice</small></span>
+  </a>
+  <button id="open-atlas" class="atlas-trigger" aria-haspopup="dialog" aria-label="Open the atlas of laboratories" data-cmd="atlas">
+    <i data-icon="compass"></i><span>Explore<span id="lab-name"></span></span><i data-icon="down"></i>
+  </button>
+  <nav class="utilities" aria-label="Workspace">
+    <button data-cmd="notebook" aria-haspopup="dialog" title="Notebook and saved worlds"><i data-icon="book"></i><span>Notebook</span></button>
+    <button id="sound" class="square" data-cmd="sound" aria-label="Listen to the clocks" title="Listen to the clocks" aria-pressed="false" hidden><i data-icon="mute"></i></button>
+    <button class="square wide-only" id="fullscreen" data-cmd="fullscreen" aria-label="Full screen" title="Full screen"><i data-icon="expand"></i></button>
+    <button class="square" data-cmd="info" aria-label="About Genesis and help" aria-haspopup="dialog" title="About Genesis and help"><i data-icon="help"></i></button>
+  </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <section class="theatre" aria-labelledby="question">
+    <header class="title-group">
+      <div class="overline"><button id="chapter" data-cmd="atlas">One oscillator</button><span class="divot"></span><button id="model-kind" data-panel="method">Live model</button></div>
+      <h1 id="question">A light that keeps time</h1>
+    </header>
+    <div id="stage">
+      <div class="field" id="primary"></div>
+      <div class="field" id="secondary" hidden></div>
+      <div class="compare" id="compare" hidden>
+        <button data-cmd="onA" aria-pressed="false">A · Reference</button>
+        <button data-cmd="both" aria-pressed="false">Both</button>
+        <button data-cmd="onB" aria-pressed="true">B · Branch</button>
+        <button data-cmd="unsplit" class="square" aria-label="Keep branch and exit comparison" title="Keep branch and exit comparison"><i data-icon="close"></i></button>
+      </div>
+      <div class="view-tools">
+        <label class="view-label"><i data-icon="view"></i><select id="view-select" aria-label="View of the experiment"></select></label>
+        <label id="ahead" class="view-label" hidden><select id="horizon" aria-label="Make a new forecast this many steps ahead"></select></label>
+        <div class="camera" id="camera" hidden>
+          <button class="square" data-cmd="far" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+          <button class="square" data-cmd="home" aria-label="Reset camera" title="Reset camera"><i data-icon="center"></i></button>
+          <button class="square" data-cmd="near" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+        </div>
+      </div>
+      <div id="load"><span id="progress" role="status">Preparing the laboratory…</span><button class="outline" data-cmd="cancelLoad">Cancel</button></div>
+    </div>
+    <div id="guidance">
+      <p id="lead">One turn, one beat. Give this light a neighbour and watch how both change.</p>
+      <div id="actions"></div>
+      <div id="trip"><button data-cmd="prev" aria-label="Previous instrument" title="Previous instrument"><i data-icon="back"></i></button>
+        <button data-cmd="next" aria-label="Next instrument" title="Next instrument"><i data-icon="arrow"></i></button></div>
+    </div>
+    <div class="deck">
+      <div class="transport">
+        <button class="square" data-cmd="reset" title="Rewind to the beginning" aria-label="Rewind to the beginning"><i data-icon="reset"></i></button>
+        <button class="square play" id="play" data-cmd="play" aria-label="Play" title="Play"><i data-icon="play"></i></button>
+        <button class="square" data-cmd="step" title="Advance one tick" aria-label="Advance one tick"><i data-icon="step"></i></button>
+        <label class="speed"><select id="speed" aria-label="Playback speed">
+          <option value="0.125">⅛×</option><option value="0.25">¼×</option><option value="0.5">½×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+        </select></label>
+        <div class="scrub">
+          <div id="markers" aria-hidden="true"></div>
+          <input id="timeline" aria-label="Move through time" type="range" min="0" max="120" value="0" step="1"/>
+        </div>
+        <button class="tick" id="time" data-panel="readings" title="Time and readings">0</button>
+      </div>
+      <nav class="tools" aria-label="Laboratory tools">
+        <button data-cmd="branch" title="Fork and compare two trials"><i data-icon="fork"></i>Compare</button>
+        <button data-panel="tune" title="Adjust the experiment"><i data-icon="tune"></i>Controls</button>
+        <button data-panel="learn" title="Guided exploration"><i data-icon="learn"></i>Learn</button>
+        <button data-panel="readings" title="Live measurements"><i data-icon="graph"></i>Measure</button>
+        <button data-panel="method" title="Method, evidence and proofs"><i data-icon="math"></i>Science</button>
+      </nav>
+    </div>
+  </section>
+  <aside id="panel" aria-label="Instrument guide" hidden>
+    <header class="panel-head"><h2 id="panel-title" tabindex="-1">Explore</h2><button data-cmd="closePanel" class="square" aria-label="Close guide"><i data-icon="close"></i></button></header>
+    <nav id="tabs" aria-label="Guide sections"></nav>
+    <div class="panel-scroll" id="panel-body"></div>
+  </aside>
+</main>
+<dialog id="reader" aria-labelledby="reader-title"><header class="panel-head">
+  <h2 id="reader-title"></h2><button class="square" data-cmd="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+</header><div id="reader-body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<input type="file" id="import-trial" accept="application/json,.json,image/webp,.webp" hidden>
+<noscript><div class="offline"><h2>Genesis</h2><p>These experiments run locally with JavaScript. Read <a href="{{ROOT}}/genesis/vision/">our vision</a> or <a href="{{ROOT}}/data/genesis.json">the experiment catalogue</a>. The <a href="{{ROOT}}/learn/">learning path</a> introduces the ideas without a running simulation.</p></div></noscript>

@@ -343,6 +343,7 @@
             { "route": "manifesto/index.html", "label": "The Manifesto" },
             { "route": "vision/index.html", "label": "The Vision" },
             { "route": "ecosystem/index.html", "label": "Project directory", "num": "◈" },
+            { "route": "genesis/index.html", "label": "Genesis · Virtual laboratories", "isHub": true },
             { "route": "demos/index.html", "label": "Interactive Demos Gallery", "num": "▷" },
             { "route": "contribute/index.html", "label": "Contribute & Open Problems", "num": "+" },
             { "route": "glossary.html", "label": "Glossary & Prerequisites", "num": "?" },
@@ -371,6 +372,9 @@
     }
   },
   "hubSuppressNav": [
+    "genesis/index.html",
+    "genesis/vision/index.html",
+    "genesis/film/index.html",
     "curriculum/map/index.html",
     "curriculum/workshop/index.html",
     "study/index.html",
