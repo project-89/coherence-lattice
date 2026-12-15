@@ -1,0 +1,53 @@
+{
+  "title": "The fundamental forces",
+  "question": "What can a field do besides push and pull?",
+  "lead": "Place a test charge between two sources. Then look inside a neutron, carry a phase round a loop and ask how three interactions might be related at energies we cannot yet reach.",
+  "lessons": [
+    {
+      "title": "Find a quiet point",
+      "idea": "An electric field tells a small positive charge which way it would accelerate. Contributions from different sources add as arrows. A place where the total vanishes can sit between two powerful sources.",
+      "try": "Choose Like charges and leave the probe at the centre. Move it slightly right. Now choose Opposites and return to the centre.",
+      "notice": "Two equal positive charges push in opposite directions at the centre. Flip the right charge and its pull adds to the left charge’s push. The small moving markers follow field directions. A particle with momentum might travel quite differently."
+    },
+    {
+      "title": "An attraction with a difference",
+      "idea": "In weak gravity at low speeds, a pair of equal masses produces an inverse-square field. Ordinary positive masses attract. Electric charges can attract or repel.",
+      "try": "Put the probe a little right of centre. Switch between Like charges and Gravity. Which arrows reverse? What stays the same?",
+      "notice": "In this normalised comparison all the arrows reverse. The actual scales of electric and gravitational interactions are very different. General relativity describes free fall using the geometry of spacetime."
+    },
+    {
+      "title": "Hold a neutron together",
+      "idea": "The strong interaction binds quarks into particles such as neutrons and protons. Gluons carry the interaction and themselves carry colour charge. A neutron has one up and two down valence quarks, along with a lively sea of other excitations.",
+      "try": "In A neutron, choose Before. Add the charges of the three labelled quarks. How can something with charged constituents be neutral?",
+      "notice": "Two down quarks each contribute minus one third of the proton’s charge. One up quark contributes plus two thirds. They cancel. The cords are a sketch of binding, and the drawing leaves the sea and motion out."
+    },
+    {
+      "title": "Change a particle’s identity",
+      "idea": "In a free neutron, the weak interaction can change a down quark into an up quark. A virtual W carries the change in charge. An electron and an electron antineutrino emerge alongside the new proton.",
+      "try": "Choose After. Find the quark that changed. Check the electric charge of the proton and electron together. Then sum the lepton numbers of the two emitted particles.",
+      "notice": "The proton’s extra unit of positive charge balances the electron. The electron and antineutrino contribute opposite lepton numbers. These conservation checks constrain what can happen without telling us when decay occurs."
+    },
+    {
+      "title": "Carry a phase round a loop",
+      "idea": "A phase is a direction on a dial. Comparing dials at different places requires a rule for carrying one direction to the next. A gauge change relabels local readings while keeping physical comparisons intact.",
+      "try": "In Gauge loop, change the reference at B. Watch the incoming and outgoing angles. Then change the physical twist and compare the returning hand with its starting direction.",
+      "notice": "One link gains exactly what the next loses. The full turn stays fixed until you change the twist. This single-angle example uses the simplest continuous gauge group. The weak and strong interactions use more complex rotations whose order can matter."
+    },
+    {
+      "title": "Look for a meeting",
+      "idea": "The strengths of interactions depend on the energy scale at which you probe them. At high energies the electroweak sector is described by weak isospin and hypercharge. Together with the strong interaction, these give the three curves here. Gravity sits outside this calculation.",
+      "try": "In Three curves, find the smallest gap in the Standard Model calculation. Switch to Extra fields. Inspect the three values before deciding whether the lines meet.",
+      "notice": "A line drawing can hide a small gap. The proposed extra fields bring the three inverse strengths closer, yet the gap stays measurable in the calculation. Changing which fields we assume changes the result."
+    }
+  ],
+  "known": "Electromagnetism, the weak interaction and the strong interaction are described by quantum gauge fields. Electromagnetic and weak phenomena belong to a common electroweak theory. General relativity describes gravitation. Explaining all four in one tested framework remains an open problem.",
+  "proposal": "Paper 07A asks how local comparisons around closed loops can guide changes in a lattice. Paper 07D investigates whether additional fields in a particular five-dimensional model could bring the three Standard Model gauge couplings closer together at high energy.",
+  "evidence": "Preliminary / exploratory. In EXP-LP-084 the smallest calculated spread in the three inverse couplings falls from 3.14 to 0.62 for the proposed particle content. Replacing one hypothetical field raises it to 2.01 in a separate check. Each model has its own best energy. These are extrapolations with assumptions about new particles and how their effects enter the calculation.",
+  "links": [
+    ["Try parallel transport", "/curriculum/gauge-holonomy/sections/01-parallel-transport.html"],
+    ["Follow a gauge change around a loop", "/curriculum/gauge-holonomy/sections/02-gauge.html"],
+    ["Read Paper 07A on local loop comparisons", "/papers/living-5d-gauge-flavor-slabs/"],
+    ["Read Paper 07D on the three couplings", "/papers/07d-living-gauge-unification-closure/"],
+    ["Explore the loop identity in Lean", "/lean/explorer.html?node=Foundation.Rung2.ElitzurPlaquetteAlignmentSelectionAndAnisotropicLivingSlab.elitzur_open_link_vanishing_and_mode_l2_plaquette_selection"]
+  ]
+}

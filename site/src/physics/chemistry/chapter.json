@@ -1,0 +1,52 @@
+{
+  "title": "Chemistry",
+  "question": "Can one electron hold two protons together?",
+  "lead": "Two protons push each other apart. Give them a single electron to share. Whether it helps them stay together depends on how two waves meet.",
+  "lessons": [
+    {
+      "title": "One electron, two centres",
+      "idea": "The hydrogen molecular ion has two protons and one electron. Imagine holding the protons still. One way to describe the electron is to give it a wave centred on each proton and combine the two.",
+      "try": "Choose Add and Density. Pull the protons apart until the distance reads 9. Bring them slowly back towards 3.",
+      "notice": "At large distances the bright regions scarcely meet. As you close the gap, density builds between the protons. The whole cloud still represents one electron."
+    },
+    {
+      "title": "Change a sign",
+      "idea": "Waves have signs. The square of a real wave gives a probability density, which can only be positive or zero. Squaring after addition gives a different answer from squaring each wave first.",
+      "try": "Keep the separation fixed. Choose Signed wave and switch between Add and Subtract. Watch where ice meets gold.",
+      "notice": "The two contributions have equal magnitude on the plane halfway between the protons. When their signs differ they cancel there exactly. This plane of zero amplitude is a node."
+    },
+    {
+      "title": "A dark seam",
+      "idea": "An orbital is a possible spatial state of the electron. The two combinations have different densities even though their starting shapes were identical.",
+      "try": "Choose Subtract and Density. Change the separation. Compare the midpoint reading with the one for Add at the same distance.",
+      "notice": "The node survives every change of distance. Density on both sides is positive. Gold on the signed wave represented a negative amplitude, never a different kind of charge."
+    },
+    {
+      "title": "An energy valley",
+      "idea": "Set zero at the energy of a hydrogen atom and a distant proton. An energy below zero means the combined state is energetically favoured over those separated pieces at rest.",
+      "try": "Select Add. Follow the curve from the right towards the left. Guess the bottom before choosing Find the bonding minimum.",
+      "notice": "On this grid the lowest point is at 2.49 Bohr radii. Moving closer still costs energy as proton repulsion grows. This distance belongs to the two fixed wave shapes used in the calculation."
+    },
+    {
+      "title": "Try the other orbital",
+      "idea": "Subtracting the waves forces a node. The wave changes sign across the middle. Its kinetic energy and its attraction to both protons enter the energy calculation alongside the repulsion of the nuclei.",
+      "try": "Show both curves. Choose Subtract and look for a point below the energy of the separated pieces. Compare with Add.",
+      "notice": "The subtracting state stays above zero over this range. The adding state has an energy valley below zero. These are the antibonding and bonding combinations in this simple model."
+    },
+    {
+      "title": "Overlap is only a clue",
+      "idea": "Can a measure of coherence help us recognise a bond? Bring the protons close enough together and the waves overlap strongly, even where the total energy rises steeply.",
+      "try": "Open the coherence test. Set the distance to 1 and compare the overlap with the energy for Add. Then put equal populations in the two orbitals in the separate two-electron example.",
+      "notice": "High overlap alone misses the repulsive wall. Equal occupation takes the proposed coherence score to zero at every distance. Testing that score against independent molecular data is a further step."
+    }
+  ],
+  "known": "Quantum mechanics explains how a shared electron can bind two protons. The hydrogen molecular ion is a particularly clean example because there is no second electron to repel the first. A more flexible wavefunction improves the energy and preferred separation.",
+  "proposal": "Foundation Module 96 investigates whether orbital overlap and the excess population of bonding states can guide adaptive couplings between centres. A useful rule would need to distinguish shared density from mere proximity and predict behaviour beyond a single molecule.",
+  "evidence": "This is a teaching calculation in a basis of two hydrogen 1s orbitals. It assumes stationary nuclei, a nonrelativistic electron and fixed orbital shapes. Its minimum is approximate. The optional coherence comparison illustrates a proposed observable with supplied populations. It supplies no experimental test of adaptive chemistry.",
+  "links": [
+    ["See how waves combine", "/curriculum/maths/06-phasors.html"],
+    ["Read a probability density", "/curriculum/maths/08-chance.html"],
+    ["Compare allowed modes", "/curriculum/graphs-spectra/sections/01-modes.html"],
+    ["Inspect the energy calculation", "/js/physics/chemistry-model.js"]
+  ]
+}

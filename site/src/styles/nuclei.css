@@ -1,0 +1,39 @@
+.nu { background:#071523; border:1px solid #284354; color:#e9f4fa; border-radius:20px; padding:clamp(16px,3vw,32px); font:430 .96rem/1.55 var(--font-sans); color-scheme:dark; }
+.nu [hidden] {display:none!important}
+.nu .nu-main {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(16px,4vw,50px);align-items:center;margin-bottom:1.25rem}
+.nu #nu-shell { width:100%; height:clamp(290px,34vw,406px); display:block;cursor:grab;touch-action:pan-y; }
+.nu #nu-shell:active {cursor:grabbing}
+.nu :is(.nu-steer,.nu-options,.nu-raise) {display:flex;align-items:center;gap:9px;}
+.nu :is(.nu-options,.nu-raise) {flex-wrap:wrap;margin:1rem 0}
+.nu .nu-steer {max-width:24rem;margin:0 auto}
+.nu :is(button,select) {color:#e4f9fb;background:#0c2436;border:1px solid #415f71;border-radius:10px;min-height:42px;cursor:pointer;font:490 .9rem/1.35 var(--font-sans);padding:.45rem .8rem}
+.nu button[aria-pressed=true] {color:#071523;background:#91e9ec}
+.nu button:hover {border-color:#91e9ec}
+.nu input {cursor:pointer;accent-color:#91e9ec}
+.nu input[type=checkbox] {height:18px;width:18px;margin:0}
+.nu input[type=range] {min-width:0;flex:1;margin:0;appearance:auto;height:34px}
+.nu select {font-size:1rem;margin-left:.45rem}
+.nu select:disabled {opacity:.6}
+.nu label {color:#e5f0f6;font:inherit;cursor:pointer}
+.nu :is(button,select,input,a,summary):focus-visible {outline:2px solid #ffdb9f;outline-offset:3px}
+.nu small {font:.71rem/1.5 var(--font-mono);color:#add0dd;text-transform:uppercase;letter-spacing:.055em}
+.nu .nu-story h2 {color:#e9f4fa;font:400 clamp(1.9rem,3.5vw,2.74rem)/1.1 var(--font-display); margin:.5rem 0;letter-spacing:-.035em}
+.nu p {font:inherit;font-variant-numeric:tabular-nums;max-width:75ch;color:#c0d4df;margin:.72rem 0}
+.nu .nu-record {border-top:1px solid #284354;padding-top:.9rem;color:#91e9ec}
+.nu #nu-shift, .nu strong {color:#ffdb9f;font-weight:490}
+.nu details {border:0;border-top:1px solid #284354;background:none;padding:0;margin:0;border-radius:0}
+.nu summary {cursor:pointer;padding:1rem 0;font:510 1.04rem/1.4 var(--font-sans);color:#91e9ec}
+.nu details[open] {padding-bottom:.8rem}
+.nu details:last-child {margin-bottom:-.7rem}
+.nu .nu-bar {border-radius:6px;height:14px;margin:.45rem 0 .8rem;background:linear-gradient(90deg,#91e9ec var(--end),#ffdb9f var(--end))}
+.nu #nu-bars {font-size:.91rem;font-variant-numeric:tabular-nums}
+.nu :is(code,a) {color:#91e9ec}
+.nu a {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:750px) {
+  .nu .nu-main {grid-template-columns:minmax(0,1fr)}
+  .nu #nu-shell {height:clamp(220px,65vw,330px)}
+  .nu {font-size:.91rem;padding:12px}
+  .nu .nu-options {gap:6px}
+  .nu .nu-options button {font-size:.85rem;padding:.4rem .65rem}
+}
+.nu .math-block { color:var(--text); padding-inline:clamp(8px,2vw,22px); }

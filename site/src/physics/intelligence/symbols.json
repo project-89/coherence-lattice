@@ -1,0 +1,6 @@
+{
+  "intel_phase":{"name":"Turning speed","pronounce":"theta dot sub eye","description":"The rate at which a free clock changes direction. Clocks given as cues are held fixed."},
+  "intel_degree":{"name":"Other clocks","pronounce":"en minus one","description":"Each clock has a separate link to every other clock. Dividing by their number sets a common scale for the pull."},
+  "intel_weight":{"name":"Stored link","pronounce":"kay sub eye jay","description":"The strength of the connection between two clocks. Persistent disagreement has reduced some strengths before recall begins."},
+  "intel_pull":{"name":"Attraction","pronounce":"sine of theta jay minus theta eye","description":"The signed pull from one clock towards another. It vanishes for identical or exactly opposite directions."}
+}

@@ -1,0 +1,185 @@
+{
+  "provenance": {
+    "experiment": "EXP-LP-094",
+    "evidence": "PRELIMINARY / EXPLORATORY",
+    "attribution": "Michael Sharpe, Project 89 and contributors. Coherence-First Foundation, 2026. Selected reference moments, fusion counts and model energies.",
+    "repo": "project-89/Foundation",
+    "revision": "360151131d255ecb98a6bd3ebff3663c61b453ef",
+    "path": "experiments/lattice_physics/results/exp_lp094_results.json",
+    "sha256": "0852e007231fbb21952d3eda1ebf3b143eeae5a6f3a60efa095485dc7473737c",
+    "runRevision": "67759bbf0569648a55a71ea347141632b7a60071",
+    "script": "experiments/lattice_physics/exp_lp094_skyrmion_platonic_nuclei.py",
+    "scriptSha256": "47d840d952f25362e1a57c65f3d66840f44c473d3cd9c3d74d4a7575f9e90133"
+  },
+  "units": "Shape pairs are primary successes and total trials. Energy pairs are the single and composite energies in model units. Size gives sites per edge.",
+  "cells": [
+    {
+      "b": 2,
+      "shapeGrid": 32,
+      "shape": {
+        "living": [
+          7,
+          8
+        ],
+        "frozen": [
+          7,
+          8
+        ]
+      },
+      "energies": [
+        {
+          "size": 32,
+          "wall": "PBC",
+          "frozen": [
+            475.6673829598115,
+            909.7483135042087
+          ],
+          "living": [
+            471.9834829774381,
+            902.77850200835
+          ]
+        },
+        {
+          "size": 32,
+          "wall": "Dirichlet",
+          "frozen": [
+            477.88246035258817,
+            919.7217459183307
+          ],
+          "living": [
+            474.1120985213739,
+            912.3127307469608
+          ]
+        }
+      ],
+      "angular": {
+        "B_quad": 2.000000000026444,
+        "M2": 0.2876110195978703,
+        "M3": 1.422213753605003e-11,
+        "M4": 0.06342516344311895,
+        "M6": 0.012855667102264264,
+        "max_ref_err": 0.0000048365568810493365
+      }
+    },
+    {
+      "b": 3,
+      "shapeGrid": 32,
+      "shape": {
+        "living": [
+          8,
+          8
+        ],
+        "frozen": [
+          8,
+          8
+        ]
+      },
+      "energies": [
+        {
+          "size": 32,
+          "wall": "PBC",
+          "frozen": [
+            475.6673829598115,
+            1317.9410822973118
+          ],
+          "living": [
+            471.9834829774381,
+            1308.570850428444
+          ]
+        },
+        {
+          "size": 32,
+          "wall": "Dirichlet",
+          "frozen": [
+            477.88246035258817,
+            1345.2796833502405
+          ],
+          "living": [
+            474.1120985213739,
+            1334.9692903942087
+          ]
+        }
+      ],
+      "angular": {
+        "B_quad": 3.000000000212689,
+        "M2": 3.577588849018455e-11,
+        "M3": 0.26117710541347855,
+        "M4": 0.027593955526409152,
+        "M6": 0.041676696421965545,
+        "max_ref_err": 0.00000395552640915231
+      }
+    },
+    {
+      "b": 4,
+      "shapeGrid": 40,
+      "shape": {
+        "living": [
+          8,
+          8
+        ],
+        "frozen": [
+          8,
+          8
+        ]
+      },
+      "energies": [
+        {
+          "size": 32,
+          "wall": "PBC",
+          "frozen": [
+            475.6673829598115,
+            1684.3958524873353
+          ],
+          "living": [
+            471.9834829774381,
+            1674.2836587173406
+          ]
+        },
+        {
+          "size": 32,
+          "wall": "Dirichlet",
+          "frozen": [
+            477.88246035258817,
+            1755.481659843841
+          ],
+          "living": [
+            474.1120985213739,
+            1741.5188141860895
+          ]
+        },
+        {
+          "size": 40,
+          "wall": "PBC",
+          "frozen": [
+            472.8130950515649,
+            1710.2361833228606
+          ],
+          "living": [
+            469.24586354276454,
+            1698.560182241082
+          ]
+        },
+        {
+          "size": 40,
+          "wall": "Dirichlet",
+          "frozen": [
+            473.9719992986588,
+            1733.9618337786392
+          ],
+          "living": [
+            470.35882629532983,
+            1721.037990908479
+          ]
+        }
+      ],
+      "angular": {
+        "B_quad": 4.00000000035052,
+        "M2": 2.843629833995209e-11,
+        "M3": 1.5035694444924386e-11,
+        "M4": 0.17765979570612228,
+        "M6": 0.012229806704068995,
+        "max_ref_err": 2.042938777313541e-7
+      }
+    }
+  ]
+}

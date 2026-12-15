@@ -1,0 +1,60 @@
+{
+  "title": "The periodic table",
+  "question": "Could you discover the periodic table without seeing it?",
+  "lead": "Start with hydrogen. How hard is it to take away its one electron? Give the next atom one more proton and one more electron. Keep going and see if you can tell where a new row should begin.",
+  "lessons": [
+    {
+      "title": "Start with hydrogen",
+      "idea": "Every dot measures the least energy needed to lift one electron free of an isolated atom. A high dot means the atom holds on tightly. Each step takes us to a different neutral atom in the survey.",
+      "try": "Add a proton and an electron to reach helium. Will the next dot be higher or lower? Add another pair to find out. Compare the little pictures of the electron clouds.",
+      "notice": "Helium holds its electrons more tightly than hydrogen. Lithium has a stronger nuclear charge again, yet its outer electron comes free much more easily. It occupies a new shell, farther out."
+    },
+    {
+      "title": "Where would you fold the line?",
+      "idea": "Imagine you are the first person to see this graph. You have no table. You have only a list of atoms and a way to compare them.",
+      "try": "Play from lithium. Pause when you see another big fall. Jump to argon, then add one more pair. Which atoms would you put directly below lithium?",
+      "notice": "Sodium and potassium each follow a sudden drop, just as lithium does. Try starting a new row at each of these drops. A pattern in a line has become a family in a table."
+    },
+    {
+      "title": "Check against nature",
+      "idea": "A pattern in a calculation is a prediction to test. The gold diamonds show independent reference values from the NIST Atomic Spectra Database. Filled diamonds mark direct measurements in this data set.",
+      "try": "Reveal the table. Compare the right edge of each row with the peaks on the graph. Show NIST values and check helium, neon and argon. Do their heights match as closely as their positions?",
+      "notice": "The first three main peaks occur at the right atomic numbers, even when their heights differ. The calculation receives nuclear charges and a basis of possible states. The conventional arrangement of the table appears only in the display."
+    },
+    {
+      "title": "Remove an assumption",
+      "idea": "The Pauli exclusion principle prevents two electrons from occupying the same complete quantum state. Inner electrons also screen the pull of the nucleus. We can ask how much of the pattern survives without these effects.",
+      "try": "Try Shared state, where all the particles can use the same lowest state. Then select Exclusion alone. Where do the first three large drops occur? Finally try Screened.",
+      "notice": "Sharing removes the drops. Exclusion alone brings them back after 2, 10 and 28. The screened calculation brings the third one forward to 18. Several other settings change with screening, so this comparison cannot isolate its effect."
+    },
+    {
+      "title": "Watch a cloud settle",
+      "idea": "Turn the electron cloud into a distance measurement. Imagine counting electrons in thin spherical layers around the nucleus. Where do the layers hold the most charge?",
+      "try": "Open the density replay. Compare the first and final saved steps for argon. Then compare the final profiles of argon and potassium at the same scale.",
+      "notice": "The peaks show where the radial distribution concentrates. The calculation rearranges a cloud while preserving its electron count. The pictures are spherical averages, and the steps count iterations of a solver."
+    },
+    {
+      "title": "What did adaptation add?",
+      "idea": "One screened calculation holds the dielectric background fixed. The other lets its local couplings adjust. A difference between the models matters for prediction only if it brings the answers closer to independent measurements.",
+      "try": "Show NIST values. Compare Screened with Adaptive for gold and europium. Read the signed error and the change between models, then check the average over the direct measurements.",
+      "notice": "Both recover much of the pattern. Their mean absolute errors agree to six decimal places. This experiment gives no accuracy advantage to the adaptive background on that test."
+    }
+  ],
+  "known": "Atomic number counts protons. The Pauli principle, the attraction of electrons to the nucleus and interactions among electrons shape the order of occupied states. First ionisation energies give an independent way to recognise recurring shell structure.",
+  "proposal": "EXP-LP-095 tests whether a geometric relaxation of electron states can reproduce this pattern and whether adaptive dielectric couplings improve it. The inputs include nuclear charges, chosen mass numbers, a nuclear radius prescription, a finite spinor basis and a relativistic Hartree–Fock model. The earlier nuclear calculation supplies a calibration and a separate comparison for four light nuclei.",
+  "evidence": "The exploratory survey covers atomic numbers 1 to 118. Of these, 111 met the convergence criterion in both screened calculations for the applicable neutral and ion states. The comparison uses 98 direct reference measurements, with 10 evaluated entries kept separate. The last ten elements have no reference value in this snapshot. The related Lean results establish conditional bounds and counting identities. The screened period lengths enter the arithmetic theorem as inputs.",
+  "links": [
+    [
+      "Why an allowed state matters",
+      "/curriculum/graphs-spectra/sections/01-modes.html"
+    ],
+    [
+      "What a change of scale preserves",
+      "/curriculum/coarse-graining/sections/01-squinting.html"
+    ],
+    [
+      "How to test a physical proposal",
+      "/curriculum/cosmos/05-how-to-prove-us-wrong.html"
+    ]
+  ]
+}

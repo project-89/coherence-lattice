@@ -1,0 +1,7 @@
+{
+  "fc_total":{"name":"Total turn round the loop","pronounce":"capital phi","description":"The phase gained after one trip. Adding any number of whole turns returns the hand to the same direction."},
+  "fc_ab":{"name":"Turn on the first link","pronounce":"theta A B","description":"The angle added when carrying a phase from A to B. Changing the reference at B shifts the number assigned to this link."},
+  "fc_bc":{"name":"Turn on the second link","pronounce":"theta B C","description":"The angle added between B and C. A change of reference at B enters with the opposite sign here."},
+  "fc_frame":{"name":"Local change of reference","pronounce":"delta","description":"The amount added to every phase reading at B. This changes the local label without changing the field."},
+  "fc_brightness":{"name":"Relative brightness","pronounce":"capital I","description":"Send two coherent waves of equal amplitude to the same detector, one as reference and one through the loop. This is their combined intensity divided by the maximum possible intensity."}
+}

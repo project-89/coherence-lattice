@@ -1,0 +1,95 @@
+<div class="bh" id="fc-instrument">
+  <div class="bh-modes" role="group" aria-label="Select a force experiment">
+    <button type="button" data-fc-mode="field" aria-pressed="true">Fields</button>
+    <button type="button" data-fc-mode="decay" aria-pressed="false">A neutron</button>
+    <button type="button" data-fc-mode="loop" aria-pressed="false">Gauge loop</button>
+    <button type="button" data-fc-mode="running" aria-pressed="false">Three curves</button>
+  </div>
+  <div class="bh-stage">
+    <div class="bh-screen"><canvas id="fc-canvas" role="img" aria-label="Field lines between two equal charges"></canvas></div>
+    <div class="bh-panel" data-fc-panel="field">
+      <div class="bh-label">Static fields · classical model</div>
+      <h3 id="fc-direction">A quiet point</h3>
+      <p id="fc-readout" aria-live="polite"></p>
+      <div class="bh-choices" role="group" aria-label="Choose the two sources">
+        <button type="button" data-fc-field="like" aria-pressed="true">Like charges</button>
+        <button type="button" data-fc-field="opposite" aria-pressed="false">Opposites</button>
+        <button type="button" data-fc-field="gravity" aria-pressed="false">Gravity</button>
+      </div>
+      <div class="bh-field">
+        <label for="fc-x">Probe <output for="fc-x" id="fc-position">Centre</output></label>
+        <input type="range" min="-65" max="65" step="1" value="0" id="fc-x">
+        <small>Moving dots trace direction. Each field has its own strength scale.</small>
+      </div>
+      <div class="bh-choices">
+        <button type="button" id="fc-play" class="bh-primary">Play</button>
+        <button type="button" id="fc-centre">Centre probe</button>
+      </div>
+    </div>
+    <div class="bh-panel" data-fc-panel="decay" hidden>
+      <div class="bh-label">Beta decay · particle sketch</div>
+      <h3 id="fc-particle">A free neutron</h3>
+      <p id="fc-change" aria-live="polite"></p>
+      <div class="bh-choices" role="group" aria-label="Compare neutron decay states">
+        <button type="button" data-fc-state="before" aria-pressed="true">Before</button>
+        <button type="button" data-fc-state="after" aria-pressed="false">After</button>
+      </div>
+      <div id="fc-sum"></div>
+      <small>The threads suggest strong binding. The weak interaction changes one quark’s flavour. Positions and sizes are illustrative.</small>
+    </div>
+    <div class="bh-panel" data-fc-panel="loop" hidden>
+      <div class="bh-label">A phase on four links · U(1)</div>
+      <h3>What comes back?</h3>
+      <p id="fc-return"></p>
+      <div class="bh-field">
+        <label for="fc-frame">Reference at B <output id="fc-offset" for="fc-frame">0°</output></label>
+        <input type="range" min="-120" max="120" step="1" value="0" id="fc-frame">
+      </div>
+      <div class="bh-field">
+        <label for="fc-flux">Physical twist <output id="fc-twist" for="fc-flux">90°</output></label>
+        <input type="range" min="-180" max="180" step="1" value="90" id="fc-flux">
+      </div>
+      <div class="bh-choices">
+        <button type="button" class="bh-primary" id="fc-send">Send round</button>
+        <button type="button" id="fc-clear">Zero both</button>
+      </div>
+    </div>
+    <div class="bh-panel" data-fc-panel="running" hidden>
+      <div class="bh-label">EXP-LP-084 · exploratory</div>
+      <h3 id="fc-gap">Will they meet?</h3>
+      <div class="bh-choices" role="group" aria-label="Choose a particle model">
+        <button type="button" data-fc-model="standard" aria-pressed="true">Standard Model</button>
+        <button type="button" data-fc-model="extended" aria-pressed="false">Extra fields</button>
+      </div>
+      <p id="fc-values">Loading the two recorded calculations…</p>
+      <div class="bh-field">
+        <label for="fc-scale">Energy <output id="fc-energy" for="fc-scale"></output></label>
+        <input type="range" min="0" max="24" value="24" step="1" id="fc-scale" disabled>
+        <small>Higher curves mean weaker interactions. Each step selects an archived point.</small>
+      </div>
+      <button type="button" class="bh-primary" id="fc-best" disabled>Smallest gap</button>
+      <a class="bh-data" href="{{ROOT}}/data/physics/forces.json">Read the calculations and source hashes ↗</a>
+    </div>
+  </div>
+  <noscript>The lessons below explain the comparisons. Enable JavaScript to change the sources and turn the dials.</noscript>
+</div>
+<details class="bh-notes" id="fc-details">
+  <summary>Behind the field lines, the loop and the curves</summary>
+  <p>Each source contributes an arrow whose length falls with the square of the distance. One unit is the effect of one source at the midpoint without its partner. A positive test charge follows the electric force direction if released from rest. The gravity comparison uses the weak-field Newtonian limit. Field lines sample the direction at each point. Their density here is illustrative.</p>
+  <p>Imagine splitting light into two equal beams and comparing them again. A phase difference of half a turn gives darkness. The dial example uses a similar interference rule. The reference at B changes the first two links in opposite directions.</p>
+  <div class="math-block" id="eq-fc-loop">
+    <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · phase addition</span></div>
+    $$
+    \begin{aligned}
+    \htmlData{symbol=fc_total}{\htmlClass{eq-symbol struct}{\Phi}} &=
+    (\htmlData{symbol=fc_ab}{\htmlClass{eq-symbol state}{\theta_{AB}}}+\htmlData{symbol=fc_frame}{\htmlClass{eq-symbol param}{\delta}})
+    +(\htmlData{symbol=fc_bc}{\htmlClass{eq-symbol state}{\theta_{BC}}}-\delta) +\theta_{CD}+\theta_{DA} \\
+    \htmlData{symbol=fc_brightness}{\htmlClass{eq-symbol op}{I}} &= \frac{1+\cos \Phi}{2}
+    \end{aligned}
+    $$
+    <p class="eq-prompt">Select the coloured terms to see how the local reference cancels.</p>
+    <div class="eq-detail"></div>
+  </div>
+  <p>U(1) means rotations of a phase on a circle. The twist is the total phase gained around the four links. In a more general gauge theory we multiply transformations in order. Under a local relabelling, the trace of that closed product stays fixed. That is the comparison explored in Paper 07A.</p>
+  <p>The three curves show inverse gauge couplings in the conventional grand-unification normalisation. Energy runs logarithmically in gigaelectronvolts. Each trace ends at its own best fit. The extra-fields calculation introduces hypothetical fields at roughly 13.39 trillion electronvolts and 729 billion gigaelectronvolts. Paper 07D considers both the choice of particles and uncertainty about how to match the theories at these scales.</p>
+</details>

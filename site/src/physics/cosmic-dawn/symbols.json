@@ -1,0 +1,5 @@
+{
+  "cd_scale":{"name":"Growth of the cosmic scale","pronounce":"ay over ay star","description":"Divide the scale factor at the selected epoch by its value at last scattering. Two means freely expanding distances have doubled. Individual atoms and gravitationally bound systems need not grow with this factor."},
+  "cd_wave":{"name":"Stretch of a wavelength","pronounce":"lambda over lambda star","description":"Divide the wavelength at the selected epoch by its value at last scattering. A single marked infrared wavelength helps you follow the whole spectrum."},
+  "cd_heat":{"name":"Cooling of the radiation","pronounce":"tee star over tee","description":"The radiation temperature at last scattering divided by its later temperature. A twofold stretch halves the temperature of this freely expanding thermal background."}
+}

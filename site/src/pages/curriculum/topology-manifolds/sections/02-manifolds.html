@@ -1,6 +1,6 @@
 <!-- @meta
 {
-  "title": "Manifolds: Flat Up Close, Curved as a Whole",
+  "title": "Manifolds and the Art of Making Maps",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
   "subtitle": "Locally homeomorphic to R^k: overlapping coordinate charts φ_α : U_α → R^k and intrinsic dimension",
@@ -25,10 +25,10 @@
   <span class="section-num">section 02 / 03</span>
 </nav>
 
-<h1>Manifolds: Flat Up Close, Curved as a Whole<span class="subtitle">Every neighborhood looks like $\mathbb{R}^k$, patched together by an atlas</span></h1>
+<h1>Manifolds and the Art of Making Maps<span class="subtitle">How many numbers do you need to say where you are?</span></h1>
 
 <p class="lead">
-  A $k$-dimensional <dfn class="glossary-term" data-term="manifold">manifold</dfn> $\mathcal{M}$ is any curved space where every small patch admits a flat coordinate chart $\phi_\alpha : U_\alpha \to \mathbb{R}^k$. High-dimensional states live inside huge ambient rooms ($\mathbb{R}^D$), yet trajectories often lie on thin low-dimensional manifolds inside them.
+  A $k$-dimensional <dfn class="glossary-term" data-term="manifold">manifold</dfn> $\mathcal{M}$ lets you describe a neighbourhood of each point with $k$ real coordinates. A chart takes the patch continuously and reversibly onto an open part of $\mathbb{R}^k$. A plane and a globe both need two coordinates. Only one can be mapped onto a sheet of paper without stretching distances. Here we study smooth manifolds without boundary.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -94,7 +94,7 @@
   $$
   \begin{aligned}
   \htmlData{symbol=chart_phi}{\htmlClass{eq-symbol op}{\phi_\alpha}} &: U_\alpha \subset \htmlData{symbol=manifold_M}{\htmlClass{eq-symbol struct}{\mathcal{M}}} \to \htmlData{symbol=Rk}{\htmlClass{eq-symbol param}{\mathbb{R}^k}}, \\
-  \htmlData{symbol=transition_tau}{\htmlClass{eq-symbol op}{\tau_{\alpha\beta}}} &= \htmlData{symbol=transition_tau}{\htmlClass{eq-symbol state}{\phi_\beta \circ \phi_\alpha^{-1}}} \;\text{smooth on } U_\alpha \cap U_\beta
+  \htmlData{symbol=transition_tau}{\htmlClass{eq-symbol op}{\tau_{\alpha\beta}}} &= \htmlData{symbol=transition_tau}{\htmlClass{eq-symbol state}{\phi_\beta \circ \phi_\alpha^{-1}}} \;\text{smooth on } \phi_\alpha(U_\alpha \cap U_\beta)
   \end{aligned}
   $$
   <div class="eq-provenance">

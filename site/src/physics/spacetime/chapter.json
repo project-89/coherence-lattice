@@ -1,0 +1,51 @@
+{
+  "title": "The emergence of spacetime",
+  "question": "Could two observers disagree about which star flashed first?",
+  "lead": "Change your speed and watch two flashes trade places in time. Then build a curved surface from flat triangles and ask what it would take for spacetime itself to take shape.",
+  "lessons": [
+    {
+      "title": "Catch a flash",
+      "idea": "An event is something that happens at a place and a time. Here, event A is a flash at the centre. The diagram shows one direction in space across the page and time rising upwards. In a second, light travels one light-second.",
+      "try": "Choose On the light ray. Change the observer’s speed. Follow the gold dot B and the two bright diagonals.",
+      "notice": "The distance and the travel time both change, yet B stays on the same diagonal. A flash sent at A can reach B exactly. Sweep that line through every direction in space and you get the light cone."
+    },
+    {
+      "title": "When is now?",
+      "idea": "An observer assigns times to distant events with a network of synchronised clocks. Observers moving relative to each other use different networks. Each accounts for the travel time of light before comparing the flashes.",
+      "try": "Choose Apart and set the speed to zero. Increase it to 40% of light speed, then a little further. Which flash comes first in each frame?",
+      "notice": "At 40% the two events lie on one horizontal line. Beyond that speed B happens first. They are far enough apart that neither flash could have triggered the other."
+    },
+    {
+      "title": "Protect cause and effect",
+      "idea": "A clock on a slower-than-light journey can pass through any pair of events inside each other’s cones. All observers can calculate how much time would pass on a clock travelling straight between them at constant speed.",
+      "try": "Choose Linked. Try to reverse the order. Compare the interval shown here with its value for Apart.",
+      "notice": "The signed interval stays positive, even as the grid changes. Everyone agrees A comes first. Two events outside each other’s cones have a negative interval in our convention."
+    },
+    {
+      "title": "Make a corner of space",
+      "idea": "Imagine standing at the tip where several flat, equal-sided triangles meet. Each corner contributes 60 degrees. You can measure curvature from inside the surface by adding those angles.",
+      "try": "Choose Flat pieces. Start with six faces. Remove one, turn the shape, then remove another. Compare the folded surface with its unfolded pattern.",
+      "notice": "The gap in the pattern matches the angle missing at the tip. You can build intrinsic curvature from pieces that are perfectly flat. This two-dimensional construction is a way into triangulated geometry."
+    },
+    {
+      "title": "Can a geometry tune itself?",
+      "idea": "Our research uses four-dimensional building blocks. Two parameters affect how the model weighs different ways of joining them. Local feedback lets those parameters change as the geometry changes.",
+      "try": "Replay the eight runs. Each colour represents a different start, repeated twice. Follow both dots of a colour into the small neighbourhood marked by the ring.",
+      "notice": "In these finite runs, all four starts lead to similar parameter values. The axes track parameters. A dot arriving at the ring tells us little about the final shape."
+    },
+    {
+      "title": "Try to explain it away",
+      "idea": "Give the model the destination parameters from the start and hold them fixed. Could its geometry still relax towards the same smooth shape? Compare each final volume profile with a reference curve.",
+      "try": "In Check the shape, compare both groups with the dashed line. Inspect the starts in turn. How many fits clear 0.94?",
+      "notice": "Two of eight adaptive runs and one of eight fixed controls clear that bar. All three began with the same type of geometry. This small comparison leaves a large gap between selecting parameters and explaining spacetime."
+    }
+  ],
+  "known": "In flat spacetime, inertial observers agree on the speed of light in vacuum and the causal order of events that a signal can connect. In general relativity, geometry itself evolves. Triangles illustrate one way to represent curvature numerically.",
+  "proposal": "Could local feedback between geometry and the strength of its connections select a large-scale regime without someone fixing the parameters in advance? Paper 07B tests this idea inside a particular model of four-dimensional causal triangulations.",
+  "evidence": "Preliminary / exploratory. In EXP-LP-077, eight adaptive runs approached a common region in parameter space. The matched fixed control in Paper 07B also allowed the geometry to relax. The model starts in four dimensions, the selected values drift with system size and a smooth continuum limit remains unestablished.",
+  "links": [
+    ["Read Paper 07B and its matched controls", "/papers/07b-living-4d-simplicial-gravity/"],
+    ["Inspect the feedback assumptions in Lean", "/lean/explorer.html?node=Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_feedback_map_and_negative_feedback_stabilization"],
+    ["Explore curved paths and clocks", "/physics/black-holes/"]
+  ]
+}

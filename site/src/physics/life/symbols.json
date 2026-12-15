@@ -1,0 +1,7 @@
+{
+  "life_rate":{"name":"Change in timing","pronounce":"theta dot sub eye","description":"How fast this hand turns relative to the common rhythm. A stationary hand here keeps pace with that rhythm."},
+  "life_link":{"name":"Link strength","pronounce":"kay sub eye jay","description":"How strongly these two neighbours pull on each other. Both directions use the same weight."},
+  "life_pull":{"name":"Timing difference","pronounce":"sine of theta jay minus theta eye","description":"A neighbour just ahead pulls forward. One just behind pulls back. Exactly opposite hands give no pull."},
+  "life_preference":{"name":"Two preferred directions","pronounce":"gee times sine of twice theta eye","description":"With the preceding minus sign and positive g, this term nudges a hand towards the nearer horizontal direction."},
+  "life_signal":{"name":"Temporary cue","pronounce":"ess sub eye","description":"A pull applied only to the poles at the beginning of the experiment. Nothing labels the central clocks."}
+}

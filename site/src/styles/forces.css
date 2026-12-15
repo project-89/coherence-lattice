@@ -1,0 +1,6 @@
+@import url("./black-holes.css");
+#fc-instrument #fc-sum { font-size: .91rem; white-space: pre-line; color: var(--ice); }
+#fc-instrument .bh-choices button { padding-inline: .4rem; }
+#fc-instrument button:disabled { opacity: .65; cursor: default; }
+#fc-instrument #fc-values { white-space: pre-line; font-variant-numeric: tabular-nums; }
+#fc-canvas[data-mode="field"] { cursor: ew-resize; touch-action: pan-y pinch-zoom; }

@@ -21,6 +21,9 @@
             { "route": "learn/03-transformers-and-meaning.html", "label": "03 · The shape of meaning" },
             { "route": "learn/04-native-in-the-universe.html", "label": "04 · Waves and the universe" },
             { "route": "learn/05-native-in-the-living-mind.html", "label": "05 · A trace of memory" },
+            { "route": "journeys/nature/index.html", "label": "The Language of Nature", "isHub": true },
+            { "route": "physics/journey/index.html", "label": "The Architecture of Reality", "isHub": true },
+            { "route": "journeys/mind/index.html", "label": "The Emergence of Mind", "isHub": true },
             { "route": "study/index.html", "label": "Make a study plan", "isHub": true }
           ]
         },
@@ -234,6 +237,7 @@
           "track": "physics",
           "collapsible": true,
           "items": [
+            { "route": "physics/journey/index.html", "label": "Interactive physics journey", "isHub": true },
             { "route": "physics/index.html", "label": "Physics & Cosmology Hub", "isHub": true },
             { "route": "physics/gravity/index.html", "label": "01 · 4D Gravity & Black Holes" },
             { "route": "physics/standard-model/index.html", "label": "02 · Standard Model & Flavor" },

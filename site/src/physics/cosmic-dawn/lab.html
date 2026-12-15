@@ -1,0 +1,79 @@
+<div id="cd-lab">
+  <div class="cd-menu" role="group" aria-label="Explore the oldest light">
+    <button type="button" data-cd-mode="history" aria-pressed="true">Cosmic history</button>
+    <button type="button" data-cd-mode="wave" aria-pressed="false">Stretch the light</button>
+    <button type="button" data-cd-mode="sky" aria-pressed="false">Read the sky</button>
+  </div>
+  <div class="cd-frame">
+    <canvas id="cd-canvas" role="img" aria-label="An illustrated journey from a glowing plasma to the stars and galaxies we see today"></canvas>
+    <div id="cd-caption">
+      <div id="cd-era">Before the sky cleared</div>
+      <h3 id="cd-heading">Hot plasma</h3>
+      <p id="cd-story">Free electrons scattered light again and again. Follow one bright path through the fog.</p>
+    </div>
+  </div>
+  <div class="cd-panel" data-cd-panel="history">
+    <div class="cd-scrub">
+      <button type="button" id="cd-play">Play history</button>
+      <input id="cd-time" aria-label="Position in the illustrated timeline" type="range" min="0" max="500" step="1" value="0">
+    </div>
+    <div class="cd-stops" role="group" aria-label="Choose an era">
+      <button type="button" data-cd-stop="0" aria-pressed="true">Plasma</button>
+      <button type="button" data-cd-stop="1" aria-pressed="false">Atoms</button>
+      <button type="button" data-cd-stop="2" aria-pressed="false">Dark ages</button>
+      <button type="button" data-cd-stop="3" aria-pressed="false">First stars</button>
+      <button type="button" data-cd-stop="4" aria-pressed="false">Galaxies</button>
+      <button type="button" data-cd-stop="5" aria-pressed="false">Today</button>
+    </div>
+    <small>Illustration · Time between scenes varies. The light path and colours are guides for the eye.</small>
+  </div>
+  <div class="cd-panel" data-cd-panel="wave" hidden>
+    <div class="cd-scrub">
+      <label for="cd-growth">Scale since last scattering <output id="cd-factor" for="cd-growth"></output></label>
+      <input id="cd-growth" type="range" min="0" max="1000" step="1" value="0">
+    </div>
+    <div class="cd-stops" role="group" aria-label="Set the expansion factor">
+      <button type="button" data-cd-factor="1">At release</button>
+      <button type="button" data-cd-factor="2">Twice</button>
+      <button type="button" data-cd-factor="10">Tenfold</button>
+      <button type="button" data-cd-factor="1100">Today</button>
+    </div>
+    <small id="cd-wave-note">Follow one wavelength from an entire spectrum. The ruler zooms out as the wave grows longer.</small>
+  </div>
+  <div class="cd-panel" data-cd-panel="sky" hidden>
+    <div class="cd-stops" role="group" aria-label="Inspect the COBE spectrum">
+      <button type="button" id="cd-match">Reference</button>
+      <button type="button" id="cd-diff" aria-pressed="false">Differences</button>
+    </div>
+    <div class="cd-scrub" id="cd-trial">
+      <label for="cd-temp">Trial temperature <output id="cd-kelvin" for="cd-temp">3.000 K</output></label>
+      <input id="cd-temp" type="range" min="2250" max="3200" step="5" value="3000">
+    </div>
+    <div class="cd-scrub">
+      <label for="cd-channel">Frequency <output id="cd-ghz" for="cd-channel"></output></label>
+      <input id="cd-channel" type="range" min="0" max="42" step="1" value="7" disabled>
+    </div>
+    <p id="cd-reading" aria-live="polite">Loading the COBE/FIRAS spectrum…</p>
+    <small>NASA / LAMBDA · COBE/FIRAS · Published sky average. <a href="{{ROOT}}/data/physics/cosmic-dawn.json">Inspect the 43 channels ↗</a></small>
+  </div>
+  <noscript>Enable JavaScript to play the history, change the scale and inspect NASA’s spectrum. The lessons below describe what to look for.</noscript>
+</div>
+<details class="cd-notes">
+  <summary>How the ruler, temperature and measurements fit together</summary>
+  <p>NASA’s <a href="https://science.nasa.gov/universe/glossary/">guide to the microwave background</a> gives a stretch of about 1,100 since last scattering. The slider moves in equal ratios. The wave changes size with that ratio, while the temperature of the freely expanding radiation falls in inverse proportion. We ignore local motion and gravitational shifts.</p>
+  <div class="math-block" id="eq-cd-scale">
+    <div class="eq-status-row"><span class="status-pill identity">Standard cosmology · freely expanding thermal radiation</span></div>
+    $$
+    \htmlData{symbol=cd_scale}{\htmlClass{eq-symbol struct}{\frac{a}{a_*}}}
+    =
+    \htmlData{symbol=cd_wave}{\htmlClass{eq-symbol state}{\frac{\lambda}{\lambda_*}}}
+    =
+    \htmlData{symbol=cd_heat}{\htmlClass{eq-symbol param}{\frac{T_*}{T}}}
+    $$
+    <p class="eq-prompt">Select a ratio. The star marks the value at last scattering.</p>
+    <div class="eq-detail"></div>
+  </div>
+  <p>The expansion factor in this simplified calculation starts at one. The temperature begins near 3,000 K and ends at the archive reference of 2.725 K. The one-micrometre wave is a single example within a broad spectrum. <a href="https://arxiv.org/abs/1311.4694">Measurements using galaxy clusters</a> test the cooling relation at more recent times.</p>
+  <p>NASA’s <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">COBE/FIRAS product</a> reconstructs the sky average from a 2.725 K blackbody and the published residuals. Our gold curve evaluates Planck’s radiation law per unit frequency. The Differences view uses the reported residuals directly because the tabulated frequencies and intensities have been rounded.</p>
+  <p>The vertical scale changes from megajanskys to kilojanskys per steradian when you inspect the differences. Those units express brightness per unit frequency and solid angle. Each bar shows one reported standard deviation either side of a point. The <a href="https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt">original table</a> credits Fixsen and colleagues (1996) and Fixsen &amp; Mather (2002).</p>
+</details>

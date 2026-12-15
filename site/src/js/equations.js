@@ -19,6 +19,7 @@ import { labSymbols } from './lab-symbols.js';
 import { mathsSymbols } from './maths-symbols.js';
 
 export const SYMBOL_LEXICON = {
+  ...globalThis.__PHYSICS_SYMBOLS__,
   ...mathsSymbols,
   pairA: {
     name:'Blue’s angle', pronounce:'theta sub A, say THAY-tuh A',
@@ -389,14 +390,14 @@ export const SYMBOL_LEXICON = {
   chart_phi: {
     name: "$\\phi_\\alpha$ — Local Coordinate Chart",
     pronounce: "\"phi sub alpha\"",
-    description: "A smooth flat map projecting one overlapping patch $U_\\alpha$ of a curved manifold $\\mathcal{M}$ onto ordinary flat Euclidean space $\\mathbb{R}^k$, just like one page in a world atlas.",
+    description: "A chart gives each point of an open patch a unique address in an open part of Euclidean space. Both the map and its inverse are continuous. Distances may change.",
     link: "/curriculum/topology-manifolds/sections/02-manifolds.html",
     linkLabel: "Built in Topology §02 →",
   },
   manifold_M: {
-    name: "$\\mathcal{M}$ — Curved Manifold",
+    name: "$\\mathcal{M}$ — Manifold",
     pronounce: "\"manifold M\"",
-    description: "A geometric space that looks flat if you zoom in close enough (locally like $\\mathbb{R}^k$) even though it curves or loops globally (like a sphere $S^{D-1}$ or torus $T^2$).",
+    description: "Every point has a neighbourhood with continuous, reversible coordinates in an open part of Euclidean space. A plane and a sphere both qualify. Curvature requires more structure.",
     link: "/curriculum/topology-manifolds/sections/02-manifolds.html",
     linkLabel: "Built in Topology §02 →",
   },

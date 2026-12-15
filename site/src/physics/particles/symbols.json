@@ -1,0 +1,11 @@
+{
+  "ptcl_charge": {"name":"Winding number","pronounce":"cue","description":"The signed number of turns made by the field direction as you walk anticlockwise around a closed path."},
+  "ptcl_lap": {"name":"One complete turn","pronounce":"two pi","description":"The number of radians in one turn. Division converts a total angle in radians to a count of turns."},
+  "ptcl_wrap": {"name":"Shortest turn","pronounce":"wrap","description":"Shift an angle by whole turns until it lies between minus half a turn and plus half a turn. At exactly half a turn the direction is ambiguous."},
+  "ptcl_delta": {"name":"Neighbouring directions","pronounce":"theta sub jay plus one minus theta sub jay","description":"Subtract the field angle at the current point from that at the next point. Finish at your starting point."},
+  "ptcl_accel": {"name":"Acceleration of a hand","pronounce":"z double dot sub eye","description":"The two components of z give the current hand. Two dots mean its second rate of change in model time."},
+  "ptcl_k": {"name":"Link strength","pronounce":"kay sub eye jay","description":"A positive weight shared by neighbouring sites. In the adaptive run the weight can change as directions disagree."},
+  "ptcl_pull": {"name":"Local pull","pronounce":"z sub jay minus z sub eye","description":"A neighbour pulls the tip of this hand towards its own tip. Identical hands exert no such force on each other."},
+  "ptcl_rest": {"name":"Restoring force","pronounce":"zero point one two six times one minus length squared times z","description":"A short hand feels a push outwards and a long one feels a pull inwards. This term vanishes at unit length and at zero."},
+  "ptcl_drag": {"name":"Damping","pronounce":"bee sub eye times z dot sub eye","description":"The minus sign makes drag oppose velocity. Extra damping near the edge reduces reflected waves."}
+}

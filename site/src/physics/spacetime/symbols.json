@@ -1,0 +1,7 @@
+{
+  "st_interval":{"name":"Signed spacetime interval","pronounce":"ess squared","description":"Time squared minus distance squared here. It can be negative because space and time enter with opposite signs. We express distance in light-seconds and take light speed as one."},
+  "st_time":{"name":"Time of the second event","pronounce":"tee prime","description":"The time the moving observer assigns to B, measured relative to A. A negative value places B before A in this frame."},
+  "st_x":{"name":"Separation along the track","pronounce":"ex","description":"How far to the right of A the second flash occurs in the original frame, in light-seconds."},
+  "st_t":{"name":"Time in the original frame","pronounce":"tee","description":"The time of B in the original frame, in seconds. The origin A is where both frames set their clocks to zero."},
+  "st_speed":{"name":"Observer’s velocity","pronounce":"vee","description":"A signed fraction of the speed of light in vacuum. Positive means moving to the right."}
+}

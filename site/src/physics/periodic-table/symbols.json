@@ -1,0 +1,17 @@
+{
+  "pt_ion": {
+    "name": "First ionisation energy",
+    "pronounce": "I one of Z",
+    "description": "The energy required to remove one electron from an isolated neutral atom. The plot uses electronvolts, abbreviated eV."
+  },
+  "pt_cation": {
+    "name": "Energy after removal",
+    "pronounce": "E of Z, Z minus one",
+    "description": "Keep the same nucleus with Z protons. Find the total energy after the remaining Z minus one electrons have readjusted. This is a positively charged ion."
+  },
+  "pt_neutral": {
+    "name": "Energy before removal",
+    "pronounce": "E of Z, Z",
+    "description": "The total energy of the neutral atom with Z protons and Z electrons. The free electron at rest infinitely far away sets the zero of energy."
+  }
+}

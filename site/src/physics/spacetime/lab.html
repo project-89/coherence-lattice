@@ -1,0 +1,84 @@
+<div class="bh" id="st-instrument">
+  <div class="bh-modes" role="group" aria-label="Select a spacetime experiment">
+    <button type="button" data-st-mode="cone" aria-pressed="true">Light cone</button>
+    <button type="button" data-st-mode="fan" aria-pressed="false">Flat pieces</button>
+    <button type="button" data-st-mode="paths" aria-pressed="false">Eight runs</button>
+    <button type="button" data-st-mode="scores" aria-pressed="false">Check the shape</button>
+  </div>
+  <div class="bh-stage">
+    <div class="bh-screen"><canvas id="st-canvas" role="img" aria-label="A spacetime diagram of two flashes in different moving frames"></canvas></div>
+    <div class="bh-panel" data-st-panel="cone">
+      <div class="bh-label">Special relativity</div>
+      <h3 id="st-order">A flashes first</h3>
+      <p id="st-events">Two flashes in different places. Change your speed to compare their times.</p>
+      <div class="bh-choices" role="group" aria-label="Choose the separation of the flashes">
+        <button type="button" data-st-event="light">On the light ray</button>
+        <button type="button" data-st-event="apart" aria-pressed="true">Apart</button>
+        <button type="button" data-st-event="linked">Linked</button>
+      </div>
+      <div class="bh-field">
+        <label for="st-speed">Observer speed <output for="st-speed" id="st-speed-read">0%</output></label>
+        <input id="st-speed" type="range" min="-80" max="80" step="1" value="0">
+        <small id="st-interval"></small>
+      </div>
+      <div class="bh-choices">
+        <button type="button" id="st-sweep" class="bh-primary">Change frame</button>
+        <button type="button" id="st-rest">At rest</button>
+      </div>
+    </div>
+    <div class="bh-panel" data-st-panel="fan" hidden>
+      <div class="bh-label">Geometry · teaching model</div>
+      <h3 id="st-defect">An angle is missing</h3>
+      <p id="st-corners" aria-live="polite"></p>
+      <div class="bh-field">
+        <label for="st-faces">Triangles <output id="st-count" for="st-faces">5</output></label>
+        <input id="st-faces" type="range" min="3" max="6" step="1" value="5">
+      </div>
+      <div class="bh-field">
+        <label for="st-turn">View angle <output id="st-angle" for="st-turn">18°</output></label>
+        <input id="st-turn" type="range" min="0" max="360" step="1" value="18">
+      </div>
+      <button type="button" class="bh-primary" id="st-spin">Turn the surface</button>
+    </div>
+    <div class="bh-panel" data-st-panel="paths" hidden>
+      <div class="bh-label">EXP-LP-077 · exploratory</div>
+      <h3>Four beginnings</h3>
+      <p>Each dot follows two changing parameters. The small ring marks the values used for a later fixed control.</p>
+      <div class="bh-field">
+        <label for="st-epoch">Recorded step <output for="st-epoch" id="st-step"></output></label>
+        <input type="range" id="st-epoch" min="0" max="84" value="18" step="1" disabled>
+        <small id="st-spread">Loading the archived trajectories…</small>
+      </div>
+      <button type="button" id="st-replay" class="bh-primary" disabled>Replay eight runs</button>
+      <a class="bh-data" href="{{ROOT}}/data/physics/spacetime.json">Inspect all eight trajectories ↗</a>
+    </div>
+    <div class="bh-panel" data-st-panel="scores" hidden>
+      <div class="bh-label">Paper 07B · exploratory</div>
+      <h3>Does the shape follow?</h3>
+      <p>Read the fit to a smooth volume profile. A perfect match scores 1. The dashed line marks the study’s 0.94 threshold.</p>
+      <div class="bh-field">
+        <label for="st-start">Starting geometry <output for="st-start" id="st-selected"></output></label>
+        <input id="st-start" type="range" min="0" max="3" value="3" step="1" disabled>
+      </div>
+      <p id="st-fit" aria-live="polite">Loading the control records…</p>
+      <a class="bh-data" href="{{ROOT}}/data/physics/spacetime.json">Inspect the fit scores ↗</a>
+    </div>
+  </div>
+  <noscript>The lessons below describe each experiment. Enable JavaScript to change frames and play the recorded runs.</noscript>
+</div>
+<details id="st-details" class="bh-notes">
+  <summary>Read the clocks and the geometry</summary>
+  <p>Put A at the origin. The bright diagonals trace light. Thin slanted lines show the original frame’s grid seen from your moving frame. A horizontal line joins events you judge simultaneous. Space runs across the page in light-seconds and time runs up in seconds. The axes rescale together to keep both flashes visible.</p>
+  <div class="math-block" id="eq-st-interval">
+    <div class="eq-status-row"><span class="status-pill identity">Lorentz transformation · one space dimension</span></div>
+    $$
+    \htmlData{symbol=st_time}{\htmlClass{eq-symbol state}{t'}} = \frac{\htmlData{symbol=st_t}{\htmlClass{eq-symbol state}{t}}-\htmlData{symbol=st_speed}{\htmlClass{eq-symbol param}{v}}\htmlData{symbol=st_x}{\htmlClass{eq-symbol state}{x}}}{\sqrt{1-v^2}}
+    \qquad
+    \htmlData{symbol=st_interval}{\htmlClass{eq-symbol struct}{s^2}} = t^2-x^2
+    $$
+    <p class="eq-prompt">Select a term to connect it to the flashes.</p>
+    <div class="eq-detail"></div>
+  </div>
+  <p>At rest the flashes in Apart are 2.5 light-seconds apart and separated by one second. In the travelling frame, multiplying 2.5 by 0.4 gives one, cancelling the numerator of the time formula. Both flashes then occur at the same time.</p>
+  <p>The triangles illustrate angle deficit in two dimensions. The research uses four-dimensional building blocks called simplices. Each step counts an update to the model. Its axes are the bare inverse gravitational coupling and the asymmetry parameter. The fit compares spatial volume along time slices with a cosine-cubed profile. The profile check alone cannot establish a smooth spacetime.</p>
+</details>

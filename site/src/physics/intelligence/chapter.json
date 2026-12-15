@@ -1,0 +1,51 @@
+{
+  "title": "Intelligence",
+  "question": "Can the same sensation mean two different things?",
+  "lead": "Eight points of light could belong to a tree or a sailing boat. Give two sheets of clocks different pasts. Clear their hands, show them exactly the same points and watch what returns.",
+  "lessons": [
+    {
+      "title": "Eight points of light",
+      "idea": "A memory must leave some difference behind. Here each clock has a fast part, the direction of its hand, and a slower part, the strengths of the links to other clocks.",
+      "try": "With a long exposure, choose A tree. Rewind to see eight pinned hands and all the others upright. Press Play and compare the picture with the fixed control.",
+      "notice": "The free hands start turning even though the original picture is gone. In the fixed control the pulls from four gold and four blue hands cancel. The upright hands stay upright."
+    },
+    {
+      "title": "One present, two pasts",
+      "idea": "A familiar sound can bring back a whole scene. Here we can test a much smaller claim. Can a part of a picture bring back the rest?",
+      "try": "At End, switch between A tree and A boat. Watch the eight white rings. Compare the two results at Rewind as well.",
+      "notice": "The cue stays identical because we selected places where the pictures agree. The hands begin alike and end differently. The earlier exposure has changed how strongly each pair pulls."
+    },
+    {
+      "title": "How long is a memory made?",
+      "idea": "While the picture is held still, pairs that disagree weaken their link. A short glimpse gives those links less time to change.",
+      "try": "At End, compare Short and Long exposure. Try None. Then use Short and drag the time slider slowly from left to right.",
+      "notice": "With the brief exposure, a faint pattern can appear and then fade again. A longer exposure separates the groups more strongly. More time spent recalling cannot always make up for a weak record."
+    },
+    {
+      "title": "Move the memory",
+      "idea": "If the links carry the record, moving them should move the answer. We can exchange the entire set of strengths before the cue and leave everything else alone.",
+      "try": "Keep the tree as the original picture. At End, switch Swap stored links off and on. Which picture appears? Which one is used to score the match?",
+      "notice": "The response follows the borrowed links from the boat. The score still compares it with the tree. Overlapping parts of the pictures can give a partial match even to the wrong memory."
+    },
+    {
+      "title": "When a cue misleads",
+      "idea": "Knowing which clocks belong together does not say which group should point right. A cue can supply that last piece of information incorrectly.",
+      "try": "Choose Reverse, then Same eight. Compare the outlines and the signs of the two scores.",
+      "notice": "Reversing the pins exchanges object and background. A clear shape can still be the wrong answer. An organism acting on a memory would need a way to check it against new evidence."
+    },
+    {
+      "title": "Does anything happen in silence?",
+      "idea": "A record can exist even when nothing calls it up. For independent thought we would need to explain what starts a new sequence of activity and how its consequences are checked.",
+      "try": "Choose Blank and replay the whole interval. At End bring back Same eight. Which condition sets the unpinned hands moving?",
+      "notice": "With no cue every hand starts aligned, so every pull vanishes. The links still contain a distinction that reappears when the pins return. This model gives us a mechanism for prompted recall. A self-starting train of thought remains an open question."
+    }
+  ],
+  "known": "Past experience can influence perception. In a dynamical system a physical change counts as a useful memory when it persists and alters a later response in a way we can test. The clocks here store one imposed grouping in many links. They have no way to discover what a boat is, decide whether the picture is trustworthy or choose what to do next.",
+  "proposal": "Could a continuously active physical system build memories from its own encounters, revisit them in quiet periods and check what it expects against what happens next? Coherence Core studies how records, motion and decisions fit together. Living Mind tests whether changing one part of that loop changes behaviour. Language is one possible way of reading out the result.",
+  "evidence": "Preliminary / exploratory. In Living Mind Wave 34, a separate structured task required the order of earlier events. After a quiet interval the system selected the correct direction in 24 of 24 trials. Immediate queries and the control with frozen consolidation each declined all 24. That advantage did not establish a benefit for predicting returning prose. The picture experiment here is a teaching model and provides no test of autonomous thought or consciousness.",
+  "links": [
+    ["Trace a memory through Living Mind", "/mind/sections/04-living-mind-arch.html"],
+    ["Explore the geometry of ordered memory", "/lohecore/03-fold-kv-and-ir-radar.html"],
+    ["Examine proposed tests for consciousness", "/mind/sections/03-criteria-c1-c4.html"]
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Gravity and black holes",
+  "question": "How close can light get and still come back?",
+  "lead": "Send a ray past a black hole. Shift your aim by a hair. The light can swing back towards you, spiral towards an unstable orbit or disappear from view forever.",
+  "lessons": [
+    {
+      "title": "A straight line in curved space",
+      "idea": "Imagine aiming a laser from so far away that its beam is almost straight. Extend that line past the centre of the black hole. The gap between the line and the centre is your aim, or impact parameter. We measure it in horizon radii.",
+      "try": "With the straight guide visible, move the beam down towards the centre. Compare the distance you aimed for with the closest point the light actually reaches.",
+      "notice": "The path bends before the beam reaches the centre line. In free fall over a tiny region, light travels straight at the speed of light. Join those local paths through curved spacetime and you get a geodesic."
+    },
+    {
+      "title": "Two invisible boundaries",
+      "idea": "The dark circle marks the event horizon. From inside, even an outward flash cannot reach a distant observer. The dotted circle farther out marks the photon sphere, where light can travel in an unstable circular orbit.",
+      "try": "Choose Capture, then Escape. Watch where the two paths separate. Can a captured ray make a turn outside the horizon first? Open the dust collapse experiment to see how the inner boundary forms.",
+      "notice": "Both rays pass close to the dotted ring. One turns back out. The other spirals past it and crosses the horizon. The drawing stops at the crossing because we are following the exterior path."
+    },
+    {
+      "title": "Balance on the edge",
+      "idea": "Give light exactly the critical aim and it winds closer and closer to the photon sphere. A beam arriving from far away would need infinitely many turns to settle onto that perfect circle.",
+      "try": "Choose On the edge. Then use the arrow keys on the aim slider to move just below and just above the threshold.",
+      "notice": "The critical aim is about 2.598 horizon radii, while the orbit itself is only 1.5. One measures the arriving beam far away. The other tells you where it circles."
+    },
+    {
+      "title": "The last flash",
+      "idea": "A falling beacon sends pulses at equal intervals on its own clock. Gravity and the beacon’s motion both stretch the time between arrivals at a distant receiver.",
+      "try": "In Two clocks, follow a pulse from the upper row to the lower one. Advance to the horizon. Compare the last pulse before crossing with the pulse sent exactly at crossing.",
+      "notice": "The beacon reaches the horizon after a finite time on board. Every outward radial pulse sent strictly outside can still escape. The pulse at the horizon never arrives. A remote observer sees the earlier light redden and fade."
+    },
+    {
+      "title": "Where could a message hide?",
+      "idea": "If a black hole evaporates completely, could its radiation still carry a record of what fell in? Information can reside in relationships even when the individual pieces look random.",
+      "try": "In Hidden message, inspect each strip alone. Combine the strips, then shuffle them with a fresh mask. Which pattern survives?",
+      "notice": "The two strips agree on dark cells and differ on bright ones. This classical puzzle shows how correlations can carry a picture. Explaining whether quantum radiation actually preserves the original state is a much deeper question."
+    },
+    {
+      "title": "Listen after the merger",
+      "idea": "A newly formed black hole rings down. Some alternatives to a perfectly absorbing horizon predict a delayed return of part of that gravitational wave. How loud would a return have to be for our search to notice?",
+      "try": "In Echo search, switch from Flat to Thermal. Compare the same 11.8% reference with the two 90% limits. Inspect a dot to see how often an injected signal beat the observed result.",
+      "notice": "The flat model at that strength is disfavoured. The thermal filter weakens parts of the signal and leaves the same reference below the search limit. Neither case gives evidence of a returned message."
+    }
+  ],
+  "known": "General relativity predicts these light paths around an isolated, non-rotating, uncharged black hole. The diagram uses Schwarzschild coordinates. A telescope would see a lensed image whose dark shadow depends on the surrounding light. Its outline need not match the horizon drawn here.",
+  "proposal": "Could a dense region of interacting oscillators scatter a wave into many other patterns yet return a faint, recognisable part? In our exploratory lattice model the couplings can change as the wave arrives. A delayed return would require different physics near the would-be horizon. Nothing travels out through a classical event horizon.",
+  "evidence": "Preliminary / exploratory. In EXP-LP-027A a simulated core returned about 11.8% in coherent amplitude, or 1.39% in that mode’s energy. EXP-LP-032 searched public gravitational-wave data from 16 mergers. At the specified delay it found no significant echo. Comparing the simulation with this search assumes the same amplitude scale and a particular frequency response. The search cannot decide whether evaporation preserves information.",
+  "links": [
+    ["Explore the diary and the Page curve", "/curriculum/cosmos/02-black-holes-cosmic-hard-drives.html"],
+    ["Inspect the assumptions behind the echo calculation", "/lean/explorer.html?node=Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.horizon_echo_transfer_unitarity_and_redshift_dos_trapping"],
+    ["Follow the dust collapse solution", "https://arxiv.org/abs/1008.0470"],
+    ["Read the finite-system entropy bound", "/lean/explorer.html?node=Foundation.Rung2.UnitaryPageCurveInformationRecoveryAndHorizonScrambling.unitary_page_curve_and_haar_formula"]
+  ]
+}

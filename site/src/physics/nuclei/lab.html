@@ -1,0 +1,53 @@
+<div class="nu">
+  <div class="nu-main">
+    <div class="nu-orb">
+      <canvas id="nu-shell" role="img" aria-label="Angular stretch of a two-wrap reference map"></canvas>
+      <div class="nu-steer">
+        <button id="nu-spin" type="button">Turn</button>
+        <label for="nu-view">View</label>
+        <input id="nu-view" type="range" min="0" max="360" value="28" aria-label="View angle in degrees">
+      </div>
+    </div>
+    <div class="nu-story">
+      <small>Mathematical reference · drag to turn</small>
+      <h2 id="nu-name">A belt of light</h2>
+      <div class="nu-options" role="group" aria-label="Number of wraps">
+        <button type="button" data-wraps="2" aria-pressed="true">Two wraps</button>
+        <button type="button" data-wraps="3" aria-pressed="false">Three wraps</button>
+        <button type="button" data-wraps="4" aria-pressed="false">Four wraps</button>
+      </div>
+      <label class="nu-raise"><input type="checkbox" id="nu-raise" checked> Raise the surface</label>
+      <p id="nu-guide" aria-live="polite"></p>
+      <p>Light measures angular stretch. Raising the dots exaggerates the same pattern. <strong id="nu-average"></strong></p>
+      <p class="nu-record" id="nu-success" role="status">Loading the independent shape tests…</p>
+    </div>
+  </div>
+  <details id="nu-audit">
+    <summary>Compare the binding energies</summary>
+    <div id="nu-loaded" hidden>
+      <p>In each bar the full width is the sum for separate twists. <strong>The gold tip</strong> is the energy saved when they join. Both bars use their own single-twist reference.</p>
+      <div class="nu-options">
+        <label>Boundary <select id="nu-wall"><option value="PBC">Joined edges</option><option value="Dirichlet">Fixed edges</option></select></label>
+        <label>Sites per edge <select id="nu-size"><option>32</option><option>40</option></select></label>
+      </div>
+      <p id="nu-size-note">A 40-site comparison is available for four wraps only.</p>
+      <div id="nu-bars"></div>
+      <p id="nu-shift" role="status"></p>
+      <div class="math-block" id="eq-nu-binding">
+        <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · fractional binding</span></div>
+        $$
+        \htmlData{symbol=nu_binding}{\htmlClass{eq-symbol struct}{\Delta_B}}
+        = 1 - \frac{\htmlData{symbol=nu_whole}{\htmlClass{eq-symbol state}{E_B}}}
+        {\htmlData{symbol=nu_apart}{\htmlClass{eq-symbol param}{B\,E_1}}}
+        $$
+      </div>
+      <p>All energies use model units. The comparison is against single twists. Stability against other breakups is a separate question. Changing the box here selects another saved calculation.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Where did the shapes come from?</summary>
+    <p>The display samples 7,600 directions on a sphere. At each one it computes the area stretch of a Houghton–Manton–Sutcliffe rational map from the reference tests in EXP-LP-094. Colour runs from ice to gold relative to the peak of each map. Raised dots show relief for easier viewing.</p>
+    <p>The trial counts come from a different procedure. Several individual twists were brought together without imposing the target symmetry. The counts cover the eight primary attractive starts per case. A success requires the run to meet the experiment’s shape and isolation criteria.</p>
+    <p>PRELIMINARY / EXPLORATORY · Michael Sharpe, Project 89 and contributors, Coherence-First Foundation, EXP-LP-094 at <code>360151131</code>. <a href="{{ROOT}}/data/physics/nuclei-results.json" download>Download the model records</a> or <a href="{{ROOT}}/js/physics/nuclei-model.js">inspect the angular maps</a>.</p>
+  </details>
+</div>

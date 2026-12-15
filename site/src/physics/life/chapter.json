@@ -1,0 +1,51 @@
+{
+  "title": "The living universe",
+  "question": "How can a place remember what to become?",
+  "lead": "Imagine two tiny sheets of clocks. A signal touches each edge for a few moments. The middle never hears it directly. What will be left when the signals fade?",
+  "lessons": [
+    {
+      "title": "A message from the edges",
+      "idea": "In a developing embryo, chemicals released in one place can influence what happens somewhere else. Here the travelling influence is a change of timing. Blue hands point right and gold hands point left.",
+      "try": "Start both sheets. Follow a clock near the middle. Which moves first, the clock you chose or a clock at the rim?",
+      "notice": "The bright arcs mark the places receiving a direct signal. Elsewhere, each clock responds to its immediate neighbours. A pattern spreads further than any single link reaches."
+    },
+    {
+      "title": "What chooses the direction?",
+      "idea": "A pattern can look as if the whole sheet had a plan. Move the source of the signal to find out how much of the plan came from outside.",
+      "try": "At Signals off, change the signal axis from Horizontal to Diagonal and then Vertical. Each setting reruns the same sheet from the start.",
+      "notice": "The boundary turns with the source. We supplied the orientation through the poles. The local interactions determined how that information reached the centre."
+    },
+    {
+      "title": "How a choice can last",
+      "idea": "Positive feedback can amplify a small difference. Give a clock two preferred rhythms and a slight lean towards either one pulls it further in that direction.",
+      "try": "At Before turn, switch Prefer two rhythms on and off. Compare contrast in both sheets.",
+      "notice": "With the preference on, each half settles closer to a common direction. Without it the hands form a softer gradient. A built-in preference accounts for much of the pattern, even with fixed links."
+    },
+    {
+      "title": "The changing seam",
+      "idea": "In the adaptive sheet, repeated disagreement makes a link weaker. That reduces the pull across a boundary. The pattern changes its own future conditions.",
+      "try": "Keep the horizontal signal and the two preferred rhythms. Drag time from Signals off to Before turn. Compare the seam readings as the colours separate.",
+      "notice": "Both sheets can show two regions. Only the adaptive one weakens the links across the centre. Look for the difference between having a boundary and changing the connections there."
+    },
+    {
+      "title": "A question about repair",
+      "idea": "Turn a patch of hands nearly halfway round. Their neighbours still carry the surrounding pattern. A clock counts as restored only if it returns close to its own earlier direction.",
+      "try": "From Before turn, play through the Medium disturbance on the horizontal sheet. At End compare Restored. Then change the patch to Wide.",
+      "notice": "The adaptive sheet recovers all 25 disturbed clocks in the medium example. A wider disturbance can leave a new region behind. The same rules that preserve an old pattern can preserve a mistake."
+    },
+    {
+      "title": "Find the counterexample",
+      "idea": "A sharp boundary might also make a sheet less able to repair itself. Change one thing about the disturbance and try to reverse the result.",
+      "try": "At End choose Vertical and Small. The patch now straddles the seam. Compare Restored and Contrast, then rotate back to Horizontal.",
+      "notice": "In the vertical example the fixed control restores all seven turned clocks and the adaptive sheet restores none. Global contrast still looks high. A good score for the whole can hide a local failure."
+    }
+  ],
+  "known": "Developing organisms use chemical signals, mechanical forces and feedback to organise tissues. Some systems return to a characteristic pattern after a disturbance. This lab isolates a small part of that question in a sheet of clocks. Their outlines and two preferred phases are supplied. The sheet has no metabolism, growth or reproduction.",
+  "proposal": "Could the same local interactions that form a pattern also maintain it, repair it and eventually carry a useful record of experience? Our developmental research asks whether changing the connections gives an organism abilities that a matched fixed system lacks. Repairing a specified phase pattern is only one test.",
+  "evidence": "Preliminary / exploratory. In the separate DO-13 study, the apparent advantage of an adaptive body in writing a memory disappeared when the order of exposure was balanced. Fixed writers reached 36 of 36 paired choices in each comparison. Adaptive writers reached 35 in one and 36 in the other three. The comparisons reused worlds and cues. No advantage was demonstrated. The coloured sheets above are an illustration, independent of that study.",
+  "links": [
+    ["Follow one changing link", "/curriculum/living-k/sections/02-the-rule.html"],
+    ["Experiment with repair", "/curriculum/living-k/sections/03-repair.html"],
+    ["Explore how a molecule shapes its surroundings", "/manifold/05-molecular-electron-density-r3d.html"]
+  ]
+}

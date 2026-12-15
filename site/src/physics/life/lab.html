@@ -1,0 +1,67 @@
+<figure class="life-sheet" id="life-sheet" aria-label="Two sheets of clocks, with changing and fixed links">
+  <div class="life-legend">
+    <span><b>→</b> One rhythm</span>
+    <span><b>←</b> Half a turn later</span>
+    <span id="life-zone"><i></i> Patch to turn</span>
+  </div>
+  <div class="life-pair">
+    <div class="life-sample">
+      <div class="life-head"><strong>Adaptive links</strong><span>Can change</span></div>
+      <canvas id="life-moving" width="560" height="492" role="img" aria-label="Adaptive sheet. Gold and blue cells show two preferred phases." aria-describedby="life-explain life-moving-stats"></canvas>
+      <dl id="life-moving-stats"><div><dt>Contrast</dt><dd>—</dd></div><div><dt>Seam</dt><dd>—</dd></div><div><dt>Restored</dt><dd>—</dd></div></dl>
+    </div>
+    <div class="life-sample">
+      <div class="life-head"><strong>Fixed links</strong><span>Control</span></div>
+      <canvas id="life-fixed" width="560" height="492" role="img" aria-label="Control sheet given exactly the same signals, with all links held at one." aria-describedby="life-explain life-fixed-stats"></canvas>
+      <dl id="life-fixed-stats"><div><dt>Contrast</dt><dd>—</dd></div><div><dt>Seam</dt><dd>—</dd></div><div><dt>Restored</dt><dd>—</dd></div></dl>
+    </div>
+  </div>
+  <div class="life-transport">
+    <div class="life-line"><button type="button" id="life-play">Play</button><span id="life-status">The two poles send a signal</span><output id="life-now" aria-live="off">t = 0</output></div>
+    <input type="range" id="life-time" min="0" max="740" value="0" aria-label="Model time" step="1">
+    <div class="life-stops" role="group" aria-label="Jump to an instant">
+      <button type="button" data-life-tick="0">Start</button>
+      <button type="button" data-life-tick="180">Signals off</button>
+      <button type="button" data-life-tick="349">Before turn</button>
+      <button type="button" data-life-tick="740">End</button>
+    </div>
+  </div>
+  <div class="life-choices">
+    <label for="life-angle">Signal axis
+      <select id="life-angle"><option value="0">Horizontal</option><option value="60">Diagonal</option><option value="90">Vertical</option></select>
+    </label>
+    <label for="life-size">Turn a patch
+      <select id="life-size"><option value="0">None</option><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Wide</option></select>
+    </label>
+    <label class="life-check"><input id="life-feedback" type="checkbox" checked> Prefer two rhythms</label>
+  </div>
+  <figcaption>
+    <p id="life-explain">Two brief signals arrive at opposite edges. Watch the colours spread towards the middle. When the signals stop, can the clocks hold the pattern?</p>
+    <p>Drag time to inspect a moment. Changing a setting reruns both sheets to that same instant. Solid arcs show where we supply the signals. Faint threads are weak links.</p>
+    <span id="life-live" class="life-quiet" role="status"></span>
+  </figcaption>
+</figure>
+<details class="life-notes">
+  <summary>What does the instrument measure?</summary>
+  <p><strong>Contrast</strong> measures how differently the two halves keep time. In each half we average the horizontal component of each unit hand. Half the absolute gap between averages gives zero for identical averages and 100% for perfectly opposite horizontal hands. We split the sheet perpendicular to the signal axis.</p>
+  <p><strong>Seam</strong> averages the link strengths across that dividing line. All links start at one. Zero on the rounded display can mean very weak. The boundary in the field is free to move away from this measuring line.</p>
+  <p><strong>Restored</strong> compares only clocks in the dashed circle. At time 35 we rotate them by 153°. A clock counts as restored if it comes back within 22.5° of its own direction just before the turn. The two sheets each have their own reference. The simulation never reads those references to guide repair.</p>
+</details>
+<details class="life-notes">
+  <summary>How do identical rules make two regions?</summary>
+  <p>View every clock from a frame rotating at their common pace. Each clock feels a pull from nearby clocks, a temporary signal and an optional preference for either of two opposite directions. A tiny, identical initial variation in the two sheets breaks exact symmetry.</p>
+  <div class="math-block" id="eq-life-phase">
+    <div class="eq-status-row"><span class="status-pill preliminary">Illustrative model · phase in the rotating frame</span></div>
+    $$
+    \htmlData{symbol=life_rate}{\htmlClass{eq-symbol state}{\dot\theta_i}}
+    =0.36\sum_{j\sim i}\htmlData{symbol=life_link}{\htmlClass{eq-symbol param}{K_{ij}}}
+    \htmlData{symbol=life_pull}{\htmlClass{eq-symbol struct}{\sin(\theta_j-\theta_i)}}
+    -\htmlData{symbol=life_preference}{\htmlClass{eq-symbol op}{g\sin(2\theta_i)}}
+    +\htmlData{symbol=life_signal}{\htmlClass{eq-symbol state}{s_i}}
+    $$
+    <div class="eq-detail"></div>
+  </div>
+  <p>Each site has up to six neighbours. Until time 18 the signal at one pole is 1.65 times the sine of the clock’s angle and the other pole receives the opposite rule. Elsewhere the signal is zero. The preference strength is 0.16 when enabled and zero otherwise.</p>
+  <p>In the adaptive sheet a link changes at 0.39 times the difference between reward and cost. Reward is the cosine of the phase gap times the circular response I₁(K) / I₀(K). Cost is K times the response at one. We use a short series for the response and simultaneous Euler steps of 0.1 model time units. The fixed control keeps all strengths at one. Both sheets use exactly the same initial positions, signals, local preference and disturbance.</p>
+  <p>The outlines are drawn around fixed sites to help you see their neighbours. No cells divide here. Real development also involves chemical transport, gene regulation, growth and mechanics.</p>
+</details>

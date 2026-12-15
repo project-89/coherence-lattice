@@ -1,0 +1,69 @@
+<figure class="intel" id="intel-lab" aria-label="Experiment with the memory of a pattern">
+  <div class="intel-input">
+    <div role="group" aria-label="Picture shown before clearing the clocks">
+      <span>Show the clocks</span>
+      <button type="button" data-intel-picture="tree" aria-pressed="true">A tree</button>
+      <button type="button" data-intel-picture="boat" aria-pressed="false">A boat</button>
+    </div>
+    <label for="intel-duration">Exposure
+      <select id="intel-duration">
+        <option value="0">None</option><option value="80">Short</option>
+        <option value="180">Medium</option><option value="300" selected>Long</option>
+      </select>
+    </label>
+  </div>
+  <div class="intel-board">
+    <div class="intel-chain">
+      <div><canvas id="intel-picture" width="156" height="156" role="img" aria-label="The original tree"></canvas>
+        <div><strong>1. Show</strong><span id="intel-origin">A tree sets every hand.</span></div></div>
+      <div><canvas id="intel-cue" width="156" height="156" role="img" aria-label="Eight fixed points in an otherwise blank field"></canvas>
+        <div><strong>2. Clear</strong><span id="intel-clear">Reset every hand. Pin eight.</span></div></div>
+      <div><canvas id="intel-control" width="156" height="156" role="img" aria-label="Read with fixed links"></canvas>
+        <div><strong>Control</strong><span>Fixed links</span><output id="intel-fixed" aria-live="off">0% match</output></div></div>
+    </div>
+    <div class="intel-stage">
+      <div class="intel-title"><strong>3. Let the rest move</strong><output id="intel-score" aria-live="off">0% match</output></div>
+      <canvas id="intel-field" width="590" height="590" role="img" aria-label="The missing hands turn in response to the cue through adaptive connections." aria-describedby="intel-reading"></canvas>
+      <div class="intel-key"><span><b>→</b> Object</span><span><b>←</b> Background</span><span id="intel-pins"><i></i> Supplied cue</span></div>
+    </div>
+  </div>
+  <div class="intel-time">
+    <button type="button" id="intel-play">Play</button>
+    <button type="button" id="intel-rewind">Rewind</button>
+    <input type="range" min="0" max="160" value="0" step="1" id="intel-progress" aria-label="Steps after the cue">
+    <button type="button" id="intel-end">End</button>
+  </div>
+  <div class="intel-options">
+    <div role="group" aria-label="Cue after clearing the clocks">
+      <span>Cue</span>
+      <button type="button" data-intel-cue="same" aria-pressed="true">Same eight</button>
+      <button type="button" data-intel-cue="blank" aria-pressed="false">Blank</button>
+      <button type="button" data-intel-cue="reverse" aria-pressed="false">Reverse</button>
+    </div>
+    <label><input type="checkbox" id="intel-swap"> Swap stored links</label>
+  </div>
+  <figcaption>
+    <p id="intel-reading">Compare the two pictures. The eight pinned hands are identical. What else could be guiding the others?</p>
+    <p>White rings mark the hands we set. The match scores only the other 217. A negative match means the hands tend to point the opposite way.</p>
+    <span id="intel-live" class="intel-quiet" role="status"></span>
+  </figcaption>
+</figure>
+<details class="intel-note">
+  <summary>How can a link remember a picture?</summary>
+  <p>Each pair of clocks has its own link. When we present a picture, we hold every hand pointing right for object or left for background. All links start at one. Those between opposite hands grow weaker. A link between two agreeing hands stays at one. Short, Medium and Long hold the picture for 80, 180 and 300 steps. Choose None to skip writing.</p>
+  <p>Now we clear every angle. Four object and four background hands receive a direction. We chose these sites because both pictures agree there. The other 217 hands start upright. They feel only the other clocks through the remaining links. The target picture plays no part in that motion. Fixed links stay at one throughout the control.</p>
+  <div class="math-block" id="eq-intel-pull">
+    <div class="eq-status-row"><span class="status-pill preliminary">Illustration · motion after the cue</span></div>
+    $$
+    \htmlData{symbol=intel_phase}{\htmlClass{eq-symbol state}{\dot\theta_i}}
+    = \frac{6}{\htmlData{symbol=intel_degree}{\htmlClass{eq-symbol struct}{N-1}}}
+    \sum_{j\ne i}
+    \htmlData{symbol=intel_weight}{\htmlClass{eq-symbol param}{K_{ij}}}
+    \htmlData{symbol=intel_pull}{\htmlClass{eq-symbol op}{\sin(\theta_j-\theta_i)}}
+    $$
+    <div class="eq-detail"></div>
+  </div>
+  <p>Each adaptive link continues to change during recall. Its rate is 0.24 times the difference between reward and cost. Reward is the cosine of the angle gap times the circular response I₁(K) / I₀(K). Cost is K times that response at one. We approximate the response by a short series and advance in simultaneous Euler steps of 0.1 model units. Swap stored links substitutes the entire set of strengths from the other picture at the same exposure.</p>
+  <p>For a fair score, we reserve the same eight sites even in the blank condition. Among the remaining sites we average the horizontal component of the hands separately over object and background, subtract background from object and halve the gap. A perfect match is 100%. Uniform directions give zero. A perfect reversal gives −100%. This measures alignment, not the percentage of pixels guessed correctly.</p>
+  <p>A dense set of links holds much more than a single picture needs. This demonstration explores how a trace can influence perception. It makes no claim about efficient storage, recognition of new objects or thought.</p>
+</details>

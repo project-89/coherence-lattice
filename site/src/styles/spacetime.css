@@ -1,0 +1,4 @@
+@import url("./black-holes.css");
+#st-instrument output { white-space: normal; }
+#st-instrument .bh-choices button { padding-inline: .4rem; }
+#st-instrument button:disabled { opacity: .65; cursor: default; }

@@ -1,0 +1,86 @@
+figure.life-sheet {padding:0;
+  background:#071523;color:#eff8ff;color-scheme:dark;
+  container-type:inline-size;overflow:hidden;max-width:none;width:100%;margin:0;
+  border-radius:18px; font:440 .94rem/1.4 var(--font-ui);
+  --line:#244054; --ice:#91e9ec; --gold:#ffdb9f;
+}
+.life-sheet * {box-sizing:border-box}
+.life-sheet .life-legend,.life-sheet .life-head,.life-sheet .life-line,.life-sheet .life-stops,.life-sheet .life-choices,.life-choices label,.life-sheet .life-legend span {display:flex;align-items:center;gap:.55em}
+.life-sheet .life-legend {justify-content:center;flex-wrap:wrap;gap:5px 3.5cqw;color:#cee6ef;font-size:.9rem;padding:14px;border-bottom:1px solid var(--line)}
+.life-legend b {display:inline-grid;place-content:center;border-radius:50%;background:#173b4b;color:var(--ice);width:1.5em;height:1.5em;font-size:1.15rem}
+.life-legend span:nth-child(2) b {background:#423426;color:var(--gold)}
+.life-legend i {display:inline-block;width:1.2em;height:1.2em;border:1px dashed currentColor;border-radius:50%}
+.life-pair {display:grid;grid-template-columns:1fr 1fr}
+.life-sample {padding:20px 2.5cqw 18px;min-width:0}
+.life-sample+.life-sample {border-left:1px solid var(--line)}
+.life-head {justify-content:space-between}
+.life-head strong {font:440 clamp(1.18rem,2.55cqw,2rem)/1.14 var(--font-display);color:#f3fafc;letter-spacing:-.02em}
+.life-head span {font-size:.84rem;color:#a8c8d9}
+.life-sheet canvas {display:block;width:100%;height:auto;aspect-ratio:560/492;margin:0}
+.life-sheet dl {display:flex;justify-content:space-around;margin:0;gap:6px;text-align:center}
+.life-sheet dt {font:450 .83rem/1.35 var(--font-ui);color:#b2cbd8}
+.life-sheet dd {margin:4px 0 0;font:500 clamp(.96rem,1.75cqw,1.25rem)/1.2 var(--font-mono);color:#deffff}
+.life-sheet button,.life-sheet select {
+  font:520 .91rem/1.2 var(--font-ui); color:#d7f4f5; min-height:42px;
+  padding:.5em 1em; cursor:pointer; margin:0; border:1px solid #3d5e70; border-radius:30px; background:#0e2434;
+}
+.life-sheet button:hover,.life-sheet select:hover {border-color:var(--ice);background:#133346}
+.life-sheet #life-play {background:var(--ice);color:#071523;width:88px;font-weight:640}
+.life-sheet :is(input,select,button):focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.life-sheet input {accent-color:var(--gold);margin:0;cursor:pointer}
+.life-sheet #life-time {height:30px;display:block;width:100%;padding:0;margin:6px auto 0}
+.life-transport {background:#0b1f30;border-block:1px solid var(--line);padding:14px 2.5cqw 6px}
+.life-line {justify-content:space-between}
+#life-status {text-align:center;color:var(--gold)}
+#life-now {font:450 .9rem/1.4 var(--font-mono);white-space:nowrap}
+.life-stops {justify-content:space-between}
+.life-sheet .life-stops button {font-size:.86rem;border-color:transparent;background:none;padding:0 .12em;color:#cae1ed}
+.life-sheet .life-stops button:hover {color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.life-sheet .life-choices {flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 2.5cqw;border-bottom:1px solid var(--line)}
+.life-sheet .life-check {cursor:pointer;min-height:38px}
+.life-check input {width:18px;height:18px}
+.life-sheet figcaption {border:0;margin:0;max-width:none;padding:18px max(2.5cqw,14px);text-align:left}
+.life-sheet figcaption p {max-width:none;margin:0;font:430 .98rem/1.45 var(--font-ui);color:#e7f5f9;text-indent:0}
+.life-sheet figcaption p+p {margin-top:5px;font-size:.87rem;color:#b3cad8}
+.life-quiet {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+details.life-notes {border-bottom:1px solid var(--rule);margin-top:12px;padding:.45em 0}
+.life-notes summary {padding:.5em 0;font:550 .97rem/1.45 var(--font-ui);color:var(--brass);cursor:pointer}
+.life-notes p {text-indent:0;max-width:78ch}
+@container (max-width:700px) {
+  .life-head {flex-direction:column}
+  .life-head span {display:none}
+  .life-sheet .life-legend,.life-sheet .life-choices,.life-sheet .life-line,.life-sheet .life-stops button,.life-sheet #life-now {font-size:.8rem}
+  .life-sheet .life-legend {padding:10px 8px}
+  .life-sheet .life-choices {display:grid;grid-template-columns:1fr 1fr;justify-content:start}
+  .life-choices label:not(.life-check) {display:grid;grid-template-columns:1fr;gap:3px}
+  .life-sheet .life-check {grid-column:1/-1}
+  .life-sheet select {font-size:.84rem;padding:.4em .6em}
+}
+@container (max-width:525px) {
+  .life-sheet .life-sample {padding:13px 0}
+  .life-sheet dl {display:grid;grid-template-columns:1fr;gap:4px;padding:0 3cqw}
+  .life-sheet dl div {display:flex;justify-content:space-between;align-items:center;gap:3px}
+  .life-sheet dt {font-size:.77rem}
+  .life-sheet dd {margin:0;font-size:.78rem}
+  .life-sheet .life-head strong {font-size:clamp(1rem,4.8cqw,1.24rem)}
+  .life-sheet #life-play {font-size:.81rem;width:72px;flex:none}
+  .life-sheet #life-status {line-height:1.2}
+  .life-sheet .life-stops button {font-size:.73rem}
+}
+@container (max-width:340px) {
+  .life-sheet dl {padding:0 1.5cqw}
+  .life-sheet dt,.life-sheet dd {font-size:.7rem}
+  .life-sheet .life-stops {gap:.1rem}
+  .life-sheet .life-legend {font-size:.72rem}
+}
+
+.life-sheet #life-zone[hidden] {display:none}
+.life-sheet .life-stops {position:relative;display:block;height:42px}
+.life-sheet .life-stops button {position:absolute;top:0}
+.life-sheet .life-stops button:first-child {left:0}
+.life-sheet .life-stops button:nth-child(2) {left:25%;transform:translateX(-50%)}
+.life-sheet .life-stops button:nth-child(3) {left:47.2%;transform:translateX(-50%)}
+.life-sheet .life-stops button:last-child {right:0}
+@container (max-width:430px) {
+  .life-sheet .life-stops button:nth-child(3) {left:56%}
+}

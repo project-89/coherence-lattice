@@ -1,0 +1,79 @@
+<div class="ch">
+  <div class="ch-head">
+    <h2>Where the waves meet</h2>
+    <span>H₂⁺ &nbsp;·&nbsp; Two fixed protons, one electron</span>
+  </div>
+  <div class="ch-tools">
+    <div role="group" aria-label="Combine the two waves">
+      <button type="button" data-ch-sign="1" aria-pressed="true">Add</button>
+      <button type="button" data-ch-sign="-1" aria-pressed="false">Subtract</button>
+    </div>
+    <div role="group" aria-label="Quantity to draw">
+      <button type="button" data-ch-display="amplitude" aria-pressed="false">Signed wave</button>
+      <button type="button" data-ch-display="density" aria-pressed="true">Density</button>
+    </div>
+  </div>
+  <div class="ch-panes">
+    <div>
+      <canvas id="ch-field" role="img" aria-label="Electron density in a plane through the two protons"></canvas>
+      <p id="ch-key"></p>
+    </div>
+    <div>
+      <div class="ch-axis">Energy relative to separation · hartree</div>
+      <canvas id="ch-curve" role="img" aria-label="Energy versus proton separation" aria-describedby="ch-status"></canvas>
+      <div class="ch-axis">Proton separation · Bohr radii</div>
+      <div id="ch-legend" class="ch-legend" hidden><span>━ Add</span><span>┄ Subtract</span></div>
+      <label class="ch-both"><input id="ch-both" type="checkbox"> Show both curves</label>
+    </div>
+  </div>
+  <div class="ch-distance">
+    <label for="ch-r">Separation <output id="ch-distance" for="ch-r">3.00</output></label>
+    <input type="range" min="1" max="9" step="0.01" value="3" id="ch-r">
+    <button type="button" id="ch-minimum">Find the bonding minimum</button>
+  </div>
+  <p id="ch-status" aria-live="polite"></p>
+  <p class="ch-hint">Drag a proton or choose a point on the graph. The energy includes proton repulsion. Zero means a hydrogen atom and a proton infinitely far apart. Check the vertical scale when you change curves.</p>
+  <details id="ch-coherence">
+    <summary>Can overlap alone predict a bond?</summary>
+    <p id="ch-overlap"></p>
+    <p>Try a separate two-electron example using the same spatial overlap. The two numbers below are the populations of the bonding and antibonding orbitals. Change them without moving the centres.</p>
+    <div class="ch-tools">
+      <div role="group" aria-label="Hypothetical two-electron populations">
+        <button type="button" data-ch-pair="2" aria-pressed="true">2 and 0</button>
+        <button type="button" data-ch-pair="1" aria-pressed="false">1 and 1</button>
+        <button type="button" data-ch-pair="0" aria-pressed="false">0 and 2</button>
+      </div>
+      <span id="ch-score" aria-live="polite"></span>
+    </div>
+    <div class="math-block" id="eq-ch-score">
+      <div class="eq-status-row"><span class="status-pill preliminary">Preliminary / exploratory · proposed population score</span></div>
+      $$
+      \htmlData{symbol=ch_score}{\htmlClass{eq-symbol struct}{c_{AB}}} =
+      \htmlData{symbol=ch_factor}{\htmlClass{eq-symbol param}{\frac{2S}{1+S^2}}}
+      \htmlData{symbol=ch_population}{\htmlClass{eq-symbol state}{\frac{\max(0,n_g-n_u)}{N}}}
+      $$
+    </div>
+    <p>Foundation Module 96 proposes this dimensionless score. The first factor measures overlap and the second measures an excess of bonding electrons. Changing the populations here leaves the one-electron chart above untouched. A match to molecular binding energies would require an independent test.</p>
+  </details>
+  <details>
+    <summary>How to make one wave from two</summary>
+    <p>Each hydrogen orbital decays exponentially with distance from its proton. Add or subtract the two amplitudes, then divide by a factor that accounts for their overlap. The probability must add up to one over all space.</p>
+    <div class="math-block" id="eq-ch-wave">
+      <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · normalised pair of orbitals</span></div>
+      $$
+      \htmlData{symbol=ch_wave}{\htmlClass{eq-symbol state}{\psi_\pm}}
+       = \frac{\htmlData{symbol=ch_shapes}{\htmlClass{eq-symbol param}{\phi_A \pm \phi_B}}}
+       {\htmlData{symbol=ch_norm}{\htmlClass{eq-symbol op}{\sqrt{2(1\pm S)}}}}
+      $$
+    </div>
+    <div class="math-block" id="eq-ch-density">
+      <div class="eq-status-row"><span class="status-pill identity">Definition · one-electron probability density</span></div>
+      $$
+      \htmlData{symbol=ch_density}{\htmlClass{eq-symbol struct}{\rho}}
+       = \htmlData{symbol=ch_squared}{\htmlClass{eq-symbol state}{|\psi|^2}}
+      $$
+    </div>
+    <p>The picture is a central slice through the three-dimensional cloud. Brightness uses a compressed scale to reveal faint regions. A Bohr radius is a natural unit of distance for hydrogen. A hartree is the corresponding atomic unit of energy.</p>
+    <p>Teaching model · Two hydrogen 1s orbitals, each with a fixed radial scale of one Bohr radius. The energy curves use the analytic attraction and overlap integrals in Atkins and Friedman, <em>Molecular Quantum Mechanics</em>, equation 8.25. The search compares 801 separations at intervals of 0.01 Bohr radii. <a href="{{ROOT}}/js/physics/chemistry-model.js">Inspect the formulae</a>.</p>
+  </details>
+</div>

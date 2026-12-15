@@ -1,0 +1,51 @@
+{
+  "title": "Nuclei",
+  "question": "Can several twists become one shape?",
+  "lead": "Start with a field wrapped twice over a sphere. Turn it in your hands. Now give it a third wrap, then a fourth. Could shapes like these help us understand why particles stay together?",
+  "lessons": [
+    {
+      "title": "A stretch of colour",
+      "idea": "Imagine drawing a tiny square on a rubber globe and stretching the globe over another one. The square may cover more area than before. The light in the picture tells you where the map stretches most.",
+      "try": "Choose Two wraps and switch off Raise the surface. Turn the view until you can see the dark poles.",
+      "notice": "Most of the stretching happens around a belt. A double wrap can spread smoothly across the whole sphere while concentrating the change around its equator."
+    },
+    {
+      "title": "Count the wraps",
+      "idea": "Add up the area covered by every patch, counting overlaps. Divide by the area of one sphere. For these maps the result is a whole number called the degree.",
+      "try": "Change from two wraps to three and back. Compare the numerical average below the image. Now rotate the view.",
+      "notice": "Turning changes the view while leaving the average alone. A bright point measures local stretch. The number of wraps belongs to the whole surface."
+    },
+    {
+      "title": "A shape with eight corners",
+      "idea": "A map with four wraps can concentrate its stretching near eight corners. Bright regions need not correspond one for one to particles.",
+      "try": "Choose Four wraps. Raise the surface, rotate it slowly and look for a face with four bright corners.",
+      "notice": "The pattern has the symmetry of a cube. This shape was built into a reference map. An independent test needs a starting point that leaves the outcome open."
+    },
+    {
+      "title": "Let the field choose",
+      "idea": "A skyrmion is a localised twist of a field. In the separate lattice experiment, researchers placed several individual twists near one another, varied their orientations and let them settle. Then they checked the shape against the reference.",
+      "try": "Read the trial counts for each map. Which target did either calculation sometimes miss?",
+      "notice": "Both calculations met the main shape test in seven of eight two-wrap trials. Both passed all eight at three and four. These starts favour attraction. They tell us little about more general starting conditions."
+    },
+    {
+      "title": "What holds it together?",
+      "idea": "Imagine separating the combined field into single twists far apart. Compare its energy now with the sum of the single energies. The difference as a share of that sum measures binding in this model.",
+      "try": "Open the energy comparison. Choose three wraps. Inspect the combined energy and the sum for separate twists in each calculation.",
+      "notice": "Both combined energies are lower. The adaptive calculation also changes the energy of a single twist. Comparing the two combined energies alone would miss that change in the reference."
+    },
+    {
+      "title": "Change the boundary",
+      "idea": "A computer gives the field a finite box. One way to handle an edge is to join it to the opposite side. Another is to hold the field there in its vacuum state.",
+      "try": "Choose four wraps and 32 sites per edge. Swap joined edges for fixed edges, then increase the box to 40 sites. Does adaptation always change binding in the same direction?",
+      "notice": "At 32 sites the change reverses sign between the two boundaries. At 40 it is negative for both. Even the larger box cannot tell us the exact answer in unbounded space."
+    }
+  ],
+  "known": "Protons and neutrons form nuclei through the residual strong interaction. A bound nucleus has less rest energy than its separated constituents. Symmetry and energy comparisons help physicists test models of this interaction.",
+  "proposal": "The candidate lattice represents a nucleus by a field with several units of winding. Its local couplings can respond to strain. The question is whether the field can keep its winding, organise into a recognisable shape and bind by an amount that survives changes to the numerical setup.",
+  "evidence": "EXP-LP-094 reports exploratory results for a classical model. Both adaptive and frozen couplings recovered the main symmetries in most trials. The small change in fractional binding depends on the boundary and box size. The experiment leaves physical energy and length scales, electric charge and quantum spin unresolved. These shapes are mathematical references, with no claim to image a real nucleus.",
+  "links": [
+    ["How to count a winding", "/curriculum/topology-manifolds/sections/03-counting-loops.html"],
+    ["Explore motion on a sphere", "/curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html"],
+    ["Inspect the selected experiment data", "/data/physics/nuclei-results.json"]
+  ]
+}

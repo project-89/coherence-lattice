@@ -1,0 +1,11 @@
+{
+  "bh_surface": {"name":"Cloud radius", "pronounce":"capital are", "description":"The sphere’s current circumference divided by two pi. This is called the areal radius."},
+  "bh_initial": {"name":"Initial radius", "pronounce":"are nought", "description":"The surface begins at rest here. Four is a choice for this example in units of the final horizon radius."},
+  "bh_progress": {"name":"Collapse parameter", "pronounce":"cosine of eta", "description":"Eta runs from zero towards pi. Each equal step in eta takes less time on the falling clock as the cloud shrinks."},
+  "bh_u": {"name":"Inverse radius", "pronounce":"you", "description":"Divide the horizon radius by the ray’s current distance from the centre. At the horizon this reaches one. Far away it tends to zero."},
+  "bh_curve": {"name":"Curvature of the inverse-radius graph", "pronounce":"you double prime", "description":"How fast the slope of inverse radius changes as the ray turns through an angle measured in radians. This is a coordinate derivative."},
+  "bh_gr": {"name":"Curved spacetime term", "pronounce":"three halves you squared", "description":"For a straight line in the plane the left side vanishes. In the Schwarzschild geometry this extra term grows quickly as the ray passes closer to the centre."},
+  "bh_b": {"name":"Critical aim", "pronounce":"bee critical", "description":"The offset of the incoming straight asymptote in horizon radii that just separates rays falling in from rays turning out."},
+  "bh_shift": {"name":"Frequency ratio", "pronounce":"eff far over eff sent", "description":"The received frequency of a radial light signal divided by its frequency in the falling beacon’s frame. At a ratio of one half it takes twice as long to receive a short burst."},
+  "bh_radius": {"name":"Radius at emission", "pronounce":"are", "description":"Distance from the centre in horizon radii, calculated from the circumference of a circle divided by two pi. This formula applies only outside the horizon."}
+}

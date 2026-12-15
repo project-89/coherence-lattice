@@ -1,0 +1,174 @@
+{
+  "status": "PRELIMINARY / EXPLORATORY",
+  "sources": [
+    {
+      "path": "foundation/experiments/lattice_physics/results/kz_pilot_2026-12-01/exp_lp027a_3d_horizon_core_gw_absorption.json",
+      "sha256": "8ccaafb63b9886e026839de69032f308dbf7d325bf5dfa414dfb09bb7b9ad478"
+    },
+    {
+      "path": "foundation/experiments/lattice_physics/results/kz_pilot_2026-12-01/exp_lp032_ligo_o4a_ringdown_qnm_and_boltzmann_echoes.json",
+      "sha256": "ea6b6ef1049bab9abe64072dd2869c743694126d888fa4a3fb56fdc3b6320583"
+    }
+  ],
+  "units": "Ratios. Curve pairs give injected first-echo peak amplitude relative to merger in the horizon frame, then fraction of off-source trials exceeding the observed target statistic.",
+  "method": "EXP-LP-032, Part B. Search at one specified delay. Limits interpolate the first 90% crossing of the running maximum. No echo detected at this target. The 027A simulation is a separate conditional comparison.",
+  "cohort": "full_o1_o4_16ev",
+  "events": [
+    "GW200129_065458",
+    "GW150914",
+    "GW190521_074359",
+    "GW200224_222234",
+    "GW170814",
+    "GW191109_010717",
+    "GW190828_063405",
+    "GW190519_153544",
+    "GW190408_181802",
+    "GW190706_222641",
+    "GW231226_101520",
+    "GW231028_153006",
+    "GW231206_233901",
+    "GW231123_135430",
+    "GW250114_082203",
+    "GW240920_124024"
+  ],
+  "nEvents": 16,
+  "coreAmplitude": 0.1179,
+  "coreEnergyFraction": 0.0139,
+  "comparison": 0.118,
+  "flat": {
+    "key": "flat_inf",
+    "target": "kerr_planck_1log (Delta_tilde = 1.00)",
+    "delayWindow": [
+      0.97,
+      1.03
+    ],
+    "localP": 0.636,
+    "trialsPerPoint": 500,
+    "limit90": 0.059,
+    "detectorRmsLimit90": 0.059,
+    "curve": [
+      [
+        0.01,
+        0.2
+      ],
+      [
+        0.02,
+        0.308
+      ],
+      [
+        0.03,
+        0.438
+      ],
+      [
+        0.04,
+        0.64
+      ],
+      [
+        0.05,
+        0.78
+      ],
+      [
+        0.06,
+        0.914
+      ],
+      [
+        0.075,
+        0.984
+      ],
+      [
+        0.09,
+        0.996
+      ],
+      [
+        0.11,
+        1
+      ],
+      [
+        0.135,
+        1
+      ],
+      [
+        0.17,
+        1
+      ],
+      [
+        0.22,
+        1
+      ],
+      [
+        0.28,
+        1
+      ]
+    ]
+  },
+  "thermal": {
+    "key": "boltz_g1p0",
+    "target": "kerr_planck_1log (Delta_tilde = 1.00)",
+    "delayWindow": [
+      0.97,
+      1.03
+    ],
+    "localP": 0.752,
+    "trialsPerPoint": 500,
+    "limit90": 0.1832,
+    "detectorRmsLimit90": 0.0575,
+    "curve": [
+      [
+        0.02,
+        0.366
+      ],
+      [
+        0.04,
+        0.398
+      ],
+      [
+        0.06,
+        0.446
+      ],
+      [
+        0.08,
+        0.524
+      ],
+      [
+        0.1,
+        0.606
+      ],
+      [
+        0.12,
+        0.71
+      ],
+      [
+        0.15,
+        0.844
+      ],
+      [
+        0.18,
+        0.894
+      ],
+      [
+        0.22,
+        0.97
+      ],
+      [
+        0.27,
+        1
+      ],
+      [
+        0.33,
+        1
+      ],
+      [
+        0.4,
+        1
+      ],
+      [
+        0.5,
+        1
+      ],
+      [
+        0.65,
+        1
+      ]
+    ]
+  }
+}

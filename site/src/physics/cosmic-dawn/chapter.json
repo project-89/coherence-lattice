@@ -1,0 +1,52 @@
+{
+  "title": "Cosmic dawn",
+  "question": "What lit the sky before there were stars?",
+  "lead": "Point a microwave receiver at a dark patch between the stars. Some of the light it catches has been travelling since the universe was about 380,000 years old. Follow that light home.",
+  "lessons": [
+    {
+      "title": "A fog made of light and matter",
+      "idea": "Imagine standing inside a glowing cloud so thick that you cannot see through it. The young universe was full of hot plasma, a mixture containing free electrons and positively charged nuclei. Light kept changing direction as it scattered from electrons.",
+      "try": "Choose Plasma. Trace the bright line through the smaller points. Could you follow it backwards in a straight line to find where it began?",
+      "notice": "The bends erase a direct view of earlier times. We can still learn about that period from the patterns left in the radiation and from other evidence, such as the abundance of light elements."
+    },
+    {
+      "title": "The last turn",
+      "idea": "As the universe expanded it cooled. At around 3,000 kelvin, many electrons could stay bound to hydrogen nuclei. Light could travel much farther between encounters with free electrons.",
+      "try": "Move from Plasma to Atoms. Look for the bright path that makes one last turn and continues across the scene.",
+      "notice": "The light was already there. What changed was its freedom to travel. Last scattering happened over an interval, with different photons taking their final turn at different places and times."
+    },
+    {
+      "title": "The first sunrise",
+      "idea": "For a long time there were no stars. The old radiation was still present, shifting towards longer wavelengths. Gravity gathered gas into dense pockets, some of which became hot enough to sustain nuclear fusion.",
+      "try": "Move through Dark ages, First stars and Galaxies. Compare the glow that fills space with the new points of light that appear in particular places.",
+      "notice": "An early galaxy tells us stars had already formed by the time its light set out. It gives us a bound on the date of the first stars. The earliest star itself remains elusive."
+    },
+    {
+      "title": "Stretch a wave",
+      "idea": "A wave travelling with the expanding universe grows longer. Start with an infrared wavelength of one micrometre. That is one thousandth of a millimetre.",
+      "try": "In Stretch the light, choose Twice. Compare the marked distance between crests with the original. Now advance to Today and read the ruler.",
+      "notice": "Each doubling of cosmic scale doubles the wavelength. A stretch of about 1,100 turns our example into a microwave 1.1 millimetres long. The ruler changes magnification to keep the wave visible."
+    },
+    {
+      "title": "Take the sky’s temperature",
+      "idea": "Hot matter and radiation once exchanged energy so often that light settled into a distinctive mixture of frequencies. This thermal spectrum has a shape determined by temperature. Expansion cools the radiation while preserving that shape.",
+      "try": "Open Read the sky. The dots come from the COBE satellite’s published spectrum. Adjust the gold curve until it follows the dots, then choose Reference.",
+      "notice": "One temperature describes a wide range of frequencies remarkably closely. The published table already uses a reference temperature to reconstruct the spectrum. This exercise shows how a thermal spectrum fits those published values. An independent temperature estimate would need the calibration data."
+    },
+    {
+      "title": "Where the curves part",
+      "idea": "Two lines can look identical at the scale of a whole graph. A residual is what remains after subtracting a reference prediction. Its size matters in relation to the uncertainty of the measurement.",
+      "try": "Choose Differences. Inspect the vertical bars near the high-frequency end, then choose a point nearer the middle. Use the channel slider to read the numbers.",
+      "notice": "The last point is far from zero and also has a large uncertainty. Each bar spans one reported standard deviation on either side. A claim of new physics would need to account for calibration, foregrounds and correlations across frequencies."
+    }
+  ],
+  "known": "The cosmic microwave background is a nearly uniform thermal glow arriving from every direction. Its spectrum, the tiny variations across the sky and the redshifts of distant galaxies give us different ways to reconstruct the history of a hot, expanding universe.",
+  "proposal": "Could a model built from interacting oscillators reproduce the temperature history and the precise pattern of fluctuations in the sky? That proposal has to confront the measurements. The preceding lattice playground explores an idea about structure. The history illustrated here follows standard cosmology.",
+  "evidence": "NASA’s COBE/FIRAS archive supplies all 43 frequency channels and their reported uncertainties. Its reference spectrum uses 2.725 kelvin. The timeline is an illustration and the expansion factor is rounded. Our first stars are an imagined view of an era constrained by observations of early galaxies.",
+  "links": [
+    ["Follow Webb’s search for the first stars", "https://science.nasa.gov/mission/webb/early-universe/"],
+    ["See the cosmic background mapped by Planck", "https://www.esa.int/articles/about-us/directorates/science/planck/planck-reveals-an-almost-perfect-universe"],
+    ["Read the COBE/FIRAS measurement notes", "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html"],
+    ["Explore the candidate cosmology separately", "/curriculum/cosmos/04-cosmic-timeline.html"]
+  ]
+}

@@ -1,0 +1,73 @@
+figure.intel {padding:0;container-type:inline-size;margin:0;width:100%;max-width:none;background:#071523;color:#f0f8fa;color-scheme:dark;border-radius:18px;overflow:hidden;font:440 .94rem/1.45 var(--font-ui);--gold:#ffdb9f;--ice:#91e9ec;--line:#254155}
+.intel * {box-sizing:border-box}
+.intel :is(.intel-input,.intel-options,.intel-time,.intel-key,.intel-title,[role=group],label,.intel-key span) {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.intel label {cursor:pointer}
+.intel button,.intel select {min-height:42px;padding:.55em 1.1em;margin:0;border:1px solid #37576d;background:#0e2232;border-radius:30px;font:510 .92rem/1.22 var(--font-ui);color:#d5ebf2;cursor:pointer}
+.intel button:hover,.intel select:hover {background:#153344;border-color:var(--ice)}
+.intel button[aria-pressed="true"] {border-color:var(--gold);color:var(--gold);background:#ffdb9f10}
+.intel #intel-play {background:var(--ice);color:#071523;min-width:88px;font-weight:630}
+.intel :is(input,button,select):focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.intel input {margin:0;accent-color:var(--gold);cursor:pointer}
+.intel input[type="checkbox"] {width:18px;height:18px}
+.intel input[type="range"] {flex:1;min-width:0;height:32px;padding:0}
+.intel .intel-input,.intel .intel-options,.intel .intel-time {justify-content:space-between;padding:14px 3cqw;border-bottom:1px solid var(--line)}
+.intel .intel-time {border-block:1px solid var(--line);background:#0e2232}
+.intel-board {display:grid;grid-template-columns:32% minmax(0,1fr);align-items:stretch}
+.intel .intel-chain {background:#0b1e2c;display:grid;grid-template-rows:repeat(3,1fr);border-right:1px solid var(--line)}
+.intel-chain > div {display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:5%;padding:12px 7%;font-size:.92rem}
+.intel-chain > div+div {border-top:1px solid var(--line)}
+.intel-chain span,.intel-chain output {display:block;line-height:1.45;color:#b1cad7}
+.intel-chain output {color:var(--ice)}
+.intel canvas {margin:0;aspect-ratio:1;height:auto;display:block;width:100%}
+.intel-chain canvas {background:#071523;border:1px solid #224155;border-radius:12px}
+.intel-chain strong {font:530 1rem/1.4 var(--font-ui);display:block;margin-bottom:5px}
+.intel-stage {padding:18px 4cqw;background:radial-gradient(ellipse closest-side,#102a3e,#071523);display:grid;align-content:center;justify-items:stretch}
+.intel .intel-title {justify-content:space-between}
+.intel .intel-title strong {font:430 clamp(1.28rem,2.45cqw,1.9rem)/1.2 var(--font-display);letter-spacing:-.022em}
+.intel #intel-score {font:500 clamp(.95rem,1.85cqw,1.3rem)/1.35 var(--font-mono);color:var(--gold)}
+.intel #intel-field {width:100%;max-width:clamp(290px,48cqw,510px);margin:0 auto}
+.intel .intel-key {justify-content:center;gap:4px 2.2cqw;font-size:.86rem;color:#c8e0ea}
+.intel .intel-key span {gap:5px}
+.intel-key b {font:500 1.3rem/1 var(--font-ui);color:var(--gold)}
+.intel-key span+span b {color:var(--ice)}
+.intel-key i {width:1.05em;height:1.05em;border:1px solid #eefbff;border-radius:50%;display:inline-block}
+.intel figcaption {border:0;max-width:none;text-align:left;margin:0;padding:18px max(3cqw,14px)}
+.intel figcaption p {margin:0;color:#ecf7fb;font:430 .99rem/1.45 var(--font-ui);text-indent:0;max-width:none}
+.intel figcaption p+p {margin-top:6px;color:#b2cbd8;font-size:.87rem}
+.intel-quiet {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+details.intel-note {margin-top:18px;padding:.45em 0;border-bottom:1px solid var(--rule)}
+.intel-note summary {cursor:pointer;color:var(--brass);font:550 .97rem/1.45 var(--font-ui);padding:.5em 0}
+.intel-note p {max-width:78ch;text-indent:0}
+@container (max-width:800px) {
+  .intel .intel-board {display:block}
+  .intel .intel-chain {display:grid;grid-template-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr));border-right:none;border-bottom:1px solid var(--line)}
+  .intel-chain > div {display:flex;flex-direction:column;gap:5px;text-align:center;align-items:center;font-size:.8rem}
+  .intel-chain > div+div {border-top:none;border-left:1px solid var(--line)}
+  .intel-chain canvas {max-width:110px}
+  .intel-chain strong {font-size:.9rem;margin-bottom:0}
+  .intel #intel-field {max-width:390px}
+  .intel .intel-input,.intel .intel-options,.intel .intel-time {font-size:.87rem;gap:12px;padding:12px 3cqw}
+  .intel button,.intel select {font-size:.85rem;padding:.5em .9em}
+}
+@container (max-width:520px) {
+  .intel .intel-stage {padding:14px 3cqw}
+  .intel .intel-title strong {font-size:clamp(1rem,4.75cqw,1.2rem)}
+  .intel #intel-score {font-size:.86rem}
+  .intel .intel-time {display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px}
+  .intel #intel-progress {grid-column:1/-1;grid-row:1;width:100%}
+  .intel .intel-input > div,.intel .intel-options > div,.intel .intel-input label {width:100%;justify-content:space-between;gap:5px}
+  .intel-chain > div {padding:10px 5%;font-size:.73rem}
+  .intel .intel-key {font-size:.79rem}
+  .intel button,.intel select {font-size:.8rem;padding:.5em .74em}
+  .intel .intel-options label {min-height:38px}
+}
+@container (max-width:345px) {
+  .intel button,.intel select {font-size:.74rem;padding:.5em .58em}
+  .intel .intel-input,.intel .intel-options {font-size:.78rem}
+  .intel #intel-play {min-width:0}
+}
+
+.intel #intel-pins[hidden] {display:none}
+.intel .intel-key i {border-width:2px}
+.intel .intel-options label:has(input:disabled) {cursor:default;color:#95abbc}
+.intel .intel-options input:disabled {cursor:default}

@@ -1,0 +1,51 @@
+{
+  "title": "The birth of particles",
+  "question": "Can a pattern behave like an object?",
+  "lead": "Look for the two dark centres in the light. There is no little bead at either one. Walk a circle around each and watch what the gold hand does.",
+  "lessons": [
+    {
+      "title": "Two ways to turn",
+      "idea": "Every point in the field carries a tiny hand. Carry a copy of that hand along the gold circle, always travelling anticlockwise. Watch how many turns the copy makes on its own dial. This count is called winding.",
+      "try": "Select Left and trace the loop. Repeat on the right. Predict the reading for Both before you try it.",
+      "notice": "The left hand makes one anticlockwise turn. The right hand makes one clockwise turn. Together they give zero. A single wide measurement can hide two distinct structures."
+    },
+    {
+      "title": "A wave without a core",
+      "idea": "A travelling disturbance can be vivid even if it carries no winding. Across this wave each hand turns away from its resting direction and back again.",
+      "try": "Play Wave. Pause as the bright rim spreads. Move a small loop onto the rim and trace it.",
+      "notice": "The hand swings back as the path leaves the rim. A bright ring tells you that something is changing. The winding tells you whether a direction wraps all the way round."
+    },
+    {
+      "title": "Where a direction disappears",
+      "idea": "Imagine shrinking a hand to a point. For an instant it has no direction. That gives the surrounding pattern a way to change how it winds.",
+      "try": "Reset Birth, then press Step six times. Check the core count. Play to the first pause and measure each side separately.",
+      "notice": "A prepared push drives the field through zero between grid points. Two opposite windings emerge. Around both, the total stays zero. This is a deliberately prepared birth."
+    },
+    {
+      "title": "Try to erase a turn",
+      "idea": "Stretch a loop without passing it over a core. If the hand stays continuous and has a direction everywhere along the loop, a whole turn cannot gradually become half a turn.",
+      "try": "Choose A pair and circle Left. Press Disturb once, then change the loop size. Try dragging the loop across the centre.",
+      "notice": "The disturbance changes the picture while the count survives. When a core crosses the measuring path, the count can jump. Close to a vanishing hand the instrument may withhold its reading."
+    },
+    {
+      "title": "When opposites meet",
+      "idea": "A vortex and its opposite carry no net winding together. The field can unwind as they meet. Whether they actually approach depends on how the field moves.",
+      "try": "Play Collision. Keep the loop around both. Watch the core count fall, then look for motion travelling outwards.",
+      "notice": "The pair disappears and a pulse travels away. The wide loop reads zero before and after. The field obeys the same update throughout, with damping that gradually removes energy."
+    },
+    {
+      "title": "What keeps a pattern together?",
+      "idea": "A lasting, localised wave structure is sometimes called a soliton. Winding alone cannot tell us how long a structure will live, what sets its size or how it scatters.",
+      "try": "Play A pair. Note the weakest link and watch for the cores to meet. Switch off Adaptive links and replay the same starting field as a fixed control.",
+      "notice": "The links weaken locally in the adaptive run. Both versions can lose the pair. To argue that adaptation stabilises a structure, we would need to compare lifetimes over many perturbations and grid sizes."
+    }
+  ],
+  "known": "A vortex is a defect in a field. In superfluids, experiments reveal vortices with quantised circulation. The signed turn counted here is a mathematical example in a flat, two-dimensional field. In particle physics, the Standard Model describes elementary particles as excitations of quantum fields. Identifying any of those excitations with a classical vortex would require further evidence.",
+  "proposal": "Could an adaptive field support persistent structures in three dimensions? Foundation Module 93 asks which terms in the energy can hold a winding at finite size. A term involving four powers of spatial gradients can oppose shrinkage. Module 94 asks when several such structures, called Skyrmions, can bind. A proposed cluster must compete with all allowed ways of splitting, even if it beats the energy of fully separated units.",
+  "evidence": "Preliminary / exploratory. In the three-dimensional simulations of EXP-LP-093, the tested models with only the two-gradient energy produced no qualifying persistent structures in 32 runs per control. With the extra Skyrme term, the adaptive model met the matched persistence test for unit winding in 19 of 32 runs on one grid and 12 of 32 on a larger one. In EXP-LP-094, adaptive and fixed links tied in the isolated two-unit fusion test at 7 of 8 each. These are simulated outcomes. They establish neither an adaptive advantage nor an identification with real nuclei.",
+  "links": [
+    ["Practise counting loops", "/curriculum/topology-manifolds/sections/03-counting-loops.html"],
+    ["Meet a vortex on a lattice", "/curriculum/bkt-transition/sections/01-vortices.html"],
+    ["Carry a direction around a curved space", "/curriculum/gauge-holonomy/sections/03-holonomy.html"]
+  ]
+}

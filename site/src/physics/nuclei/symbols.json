@@ -1,0 +1,5 @@
+{
+  "nu_binding":{"name":"Binding fraction","pronounce":"Delta B","description":"The share of the separate energy saved by forming one combined configuration. Positive means the combined field has lower energy than the separated single twists."},
+  "nu_whole":{"name":"Combined energy","pronounce":"E sub B","description":"The energy of the relaxed field carrying B units of winding, in the model’s own units."},
+  "nu_apart":{"name":"Separate energy","pronounce":"B times E one","description":"Multiply the number of units by the energy of one isolated twist, using the same box and the same coupling rule."}
+}

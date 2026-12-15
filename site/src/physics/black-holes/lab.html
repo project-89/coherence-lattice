@@ -1,0 +1,142 @@
+<div class="bh" id="bh-instrument">
+  <div class="bh-modes" role="group" aria-label="Choose an experiment">
+    <button type="button" data-bh-mode="rays" aria-pressed="true">Light paths</button>
+    <button type="button" data-bh-mode="clocks" aria-pressed="false">Two clocks</button>
+    <button type="button" data-bh-mode="message" aria-pressed="false">Hidden message</button>
+    <button type="button" data-bh-mode="echo" aria-pressed="false">Echo search</button>
+  </div>
+  <div class="bh-stage">
+    <div class="bh-screen">
+      <canvas id="bh-canvas" role="img" aria-label="A light ray bends around the dark central horizon. A dotted ring marks the photon sphere."></canvas>
+      <div class="bh-key" id="bh-key"><span>Light ray</span><span>Photon sphere</span><span>Horizon</span></div>
+    </div>
+    <div class="bh-panel" data-bh-panel="rays">
+      <div class="bh-label">General relativity · top view</div>
+      <h3 id="bh-outcome">Escape</h3>
+      <p id="bh-path-result" aria-live="polite">Skim the ring, then turn out towards open space.</p>
+      <div class="bh-field">
+        <label for="bh-aim">Aim <output for="bh-aim" id="bh-b">2.612</output></label>
+        <input id="bh-aim" type="range" min="1.4" max="4" step="0.001" value="2.612">
+        <small>In horizon radii. Drag the ray or slide here.</small>
+      </div>
+      <div class="bh-choices" role="group" aria-label="Try three paths">
+        <button type="button" data-bh-b="2.598">Capture</button>
+        <button type="button" data-bh-b="edge">On the edge</button>
+        <button type="button" data-bh-b="2.599">Escape</button>
+      </div>
+      <label class="bh-check"><input type="checkbox" id="bh-guide" checked> Straight guide</label>
+      <div class="bh-choices">
+        <button type="button" id="bh-play" class="bh-primary">Play</button>
+        <button type="button" id="bh-reset">Reset aim</button>
+      </div>
+    </div>
+    <div class="bh-panel" data-bh-panel="clocks" hidden>
+      <div class="bh-label">Radial fall · general relativity</div>
+      <h3>One beacon, two clocks</h3>
+      <p>Follow the gold pulse. Both rows use the same time scale. The receiver starts its clock when the first pulse arrives.</p>
+      <div class="bh-field">
+        <label for="bh-flash">Pulse <output for="bh-flash" id="bh-pulse"></output></label>
+        <input id="bh-flash" type="range" min="0" max="10" step="1" value="8">
+      </div>
+      <div id="bh-times" aria-live="polite"></div>
+      <div class="bh-choices">
+        <button type="button" id="bh-fall" class="bh-primary">Follow fall</button>
+        <button type="button" id="bh-end">At horizon</button>
+      </div>
+    </div>
+    <div class="bh-panel" data-bh-panel="message" hidden>
+      <div class="bh-label">A classical analogy</div>
+      <h3>A picture in the gaps</h3>
+      <p>Two strips of dots hold a tiny picture between them. Can you recognise it in either strip alone?</p>
+      <div class="bh-choices" role="group" aria-label="Choose which strips to read">
+        <button type="button" data-bh-strip="a" aria-pressed="true">A only</button>
+        <button type="button" data-bh-strip="b" aria-pressed="false">B only</button>
+        <button type="button" data-bh-strip="both" aria-pressed="false">Combine</button>
+      </div>
+      <p id="bh-secret" aria-live="polite"></p>
+      <button type="button" id="bh-shuffle" class="bh-primary">Fresh mask</button>
+      <small>Random bits stand in for scrambled pieces. The puzzle illustrates a classical code.</small>
+    </div>
+    <div class="bh-panel" data-bh-panel="echo" hidden>
+      <div class="bh-label">EXP-LP-032 · exploratory</div>
+      <h3>No echo at this delay</h3>
+      <p>We added artificial echoes to background noise from the detectors. How often did the result exceed the real signal at the chosen delay?</p>
+      <div class="bh-choices" role="group" aria-label="Echo frequency response">
+        <button type="button" data-bh-filter="flat" aria-pressed="true">Flat</button>
+        <button type="button" data-bh-filter="thermal" aria-pressed="false">Thermal</button>
+      </div>
+      <div class="bh-field">
+        <label for="bh-injection">Injected amplitude <output for="bh-injection" id="bh-amplitude"></output></label>
+        <input id="bh-injection" type="range" min="0" max="12" step="1" value="8" disabled>
+      </div>
+      <p id="bh-limit" aria-live="polite">Loading the archived trials…</p>
+      <a class="bh-data" href="{{ROOT}}/data/physics/black-holes.json">Read the data and source hashes ↗</a>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to vary the beam and inspect the trials. The lessons below describe each result.</noscript>
+</div>
+<details id="bh-collapse" class="pj-math">
+  <summary>How does a horizon form? Collapse a sphere of dust.</summary>
+  <p>Imagine a ball of matter released from rest. Its particles feel gravity and have no pressure to hold them apart. The ball shrinks. Before you press Play, guess where the boundary of no return first appears.</p>
+  <div class="pj-glass">
+    <canvas class="pj-screen" aria-label="A contracting dust sphere and a graph of the radii of the surface and the event horizon over time."></canvas>
+    <div class="pj-read"><strong data-stage></strong><span data-size></span></div>
+    <div class="pj-tune">
+      <label>Time on the surface <output for="bh-parameter"></output>
+      <input id="bh-parameter" type="range" min="0" max="2.7646" step="0.0001" value="0"></label>
+    </div>
+    <div class="pj-controls"><button type="button" class="pj-primary" data-play>Play</button>
+      <button type="button" data-jump>Start</button><button type="button" data-jump>First horizon</button>
+      <button type="button" data-jump>At the surface</button><button type="button" data-jump>Inside</button>
+    </div>
+  </div>
+  <p>Look for the gold ring. It starts at the centre, inside the matter. It grows out to meet the falling surface, then stays at one final horizon radius. The material keeps falling through it. The drawing shows a slice through the cloud, including regions no distant camera can see.</p>
+  <div class="math-block" id="eq-bh-collapse">
+    <span class="status-pill identity">ALGEBRAIC IDENTITY · Spherical dust solution</span>
+    $$
+      \htmlData{symbol=bh_surface}{\htmlClass{eq-symbol state}{R}} =
+      \tfrac12\htmlData{symbol=bh_initial}{\htmlClass{eq-symbol struct}{R_0}}
+      (1+\htmlData{symbol=bh_progress}{\htmlClass{eq-symbol op}{\cos\eta}})
+    $$
+  </div>
+  <p>In this example the initial radius is four times the final horizon radius. The horizontal graph axis measures time on the dust in units of the light crossing time of one final radius. The slider advances a parameter, so playback slows near the end. We stop before the idealised solution becomes singular.</p>
+  <p>Finding an event horizon requires knowing the future of the collapsing matter. Here we can follow the last outward light path that stays on the boundary. A real stellar collapse also involves pressure, heat and often rotation. See <a href="https://arxiv.org/abs/1008.0470">Kanai, Siino and Hosoya, section IV, equations 45–46 and figure 2</a>.</p>
+</details>
+<details class="bh-notes" id="bh-details">
+  <summary>Behind the experiment</summary>
+  <div data-bh-notes="rays">
+    <p>Imagine looking down on the plane of the ray. Each circle has a radius equal to its circumference divided by two pi. The glow marks the boundary for your eye. The dots of light in the background are decoration. The moving pulse traces the calculated path at a steady drawing speed. Its travel time is illustrative.</p>
+    <div class="math-block" id="eq-bh-orbit">
+      <div class="eq-status-row"><span class="status-pill identity">Schwarzschild light path · teaching calculation</span></div>
+      $$
+      \htmlData{symbol=bh_curve}{\htmlClass{eq-symbol op}{u''}} + \htmlData{symbol=bh_u}{\htmlClass{eq-symbol state}{u}} = \htmlData{symbol=bh_gr}{\htmlClass{eq-symbol struct}{\tfrac{3}{2}u^2}}
+      \qquad \htmlData{symbol=bh_b}{\htmlClass{eq-symbol param}{b_{\rm crit}}} = \tfrac{3\sqrt{3}}{2}
+      $$
+      <p class="eq-prompt">Select a coloured term to unpack it.</p>
+      <div class="eq-detail"></div>
+    </div>
+    <p>Start far away with inverse radius zero and slope equal to one divided by the aim. Each prime means a derivative with respect to the angle swept around the centre. At a circular orbit the slope and its change both vanish. The non-zero solution gives inverse radius two thirds, hence a radius of one and a half.</p>
+    <p>The diagram integrates this equation with a fourth-order Runge–Kutta method. At the exact critical aim it uses the analytic solution and draws the first three turns. Moving the slider returns to the nearest thousandth. For a captured ray the drawing ends at the horizon.</p>
+  </div>
+  <div data-bh-notes="clocks" hidden>
+    <p>The beacon falls radially from rest at infinity. We start the record at four horizon radii. One unit of time is the horizon radius divided by the speed of light. The graph subtracts the common travel time to an ideal distant receiver.</p>
+    <div class="math-block" id="eq-bh-clock">
+      <div class="eq-status-row"><span class="status-pill identity">Outward light · instantaneous frequency shift</span></div>
+      $$
+      \htmlData{symbol=bh_shift}{\htmlClass{eq-symbol state}{\frac{f_{\rm far}}{f_{\rm sent}}}} = 1 - \frac{1}{\sqrt{\htmlData{symbol=bh_radius}{\htmlClass{eq-symbol param}{r}}}}
+      $$
+      <p class="eq-prompt">Select the ratio or the radius to explore it.</p>
+      <div class="eq-detail"></div>
+    </div>
+    <p>At four horizon radii, a receiver far away measures half the emitted frequency. The pulse spacing grows without bound on approach to the horizon. Each arrival on the graph integrates the changing stretch over the fall.</p>
+  </div>
+  <div data-bh-notes="message" hidden>
+    <p>Strip A is a fresh random mask. Copy it to B and flip only the dots where the picture should shine. Each strip alone looks equally random for every picture. Comparing corresponding dots cancels the mask. If you reused it for a second picture, comparing the two B strips could leak information.</p>
+    <p>In quantum physics the corresponding question concerns correlations in the radiation. Our <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.UnitaryPageCurveInformationRecoveryAndHorizonScrambling.unitary_page_curve_and_haar_formula">finite-system proof</a> bounds the entropy given equal entanglement entropies on both sides, as in a pure joint state. It gives no way to decode an evaporating black hole.</p>
+  </div>
+  <div data-bh-notes="echo" hidden>
+    <p>At one predicted return time, EXP-LP-032 combined 16 mergers recorded by two detectors. Each dot represents 500 background trials at a given injected amplitude. The 90% limit is where a line between neighbouring points first reaches nine trials out of ten. The horizontal axis measures the first echo’s peak amplitude relative to the merger in the horizon frame. Both plots show the same first 30%. The data file includes stronger thermal injections.</p>
+    <p>The flat template keeps all frequencies equally. The thermal template uses a Boltzmann filter with strength one. The local background probabilities at this delay were 0.636 and 0.752 respectively. A fluctuation at a different delay was dominated by one event and lacked the expected repeats.</p>
+    <p>The gold reference comes from a separate lattice simulation, EXP-LP-027A. Comparing it with these limits requires a model for transferring a returned wave into the observed signal. The <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.horizon_echo_transfer_unitarity_and_redshift_dos_trapping">echo transfer proof</a> accounts for energy in an ideal scattering model. It leaves the existence of a reflector open.</p>
+  </div>
+</details>

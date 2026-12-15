@@ -1,0 +1,103 @@
+<figure class="ptcl" id="ptcl-lab" aria-label="An experiment in counting turns in a wave field">
+  <div class="ptcl-scenes" role="group" aria-label="Starting field">
+    <button type="button" data-ptcl-scene="pair" aria-pressed="true">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><circle cx="8" cy="10" r="6"/><circle cx="22" cy="10" r="6"/><path d="M5 10h6m-3-3v6m11-3h6"/></svg>
+      A pair
+    </button>
+    <button type="button" data-ptcl-scene="wave" aria-pressed="false">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path d="M1 10Q5 -3 10 10T20 10T29 10"/></svg>
+      Wave
+    </button>
+    <button type="button" data-ptcl-scene="birth" aria-pressed="false">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path d="M1 10h9m-4-4-4 4 4 4m23-4h-9m4-4 4 4-4 4"/><circle cx="15" cy="10" r="3"/></svg>
+      Birth
+    </button>
+    <button type="button" data-ptcl-scene="collision" aria-pressed="false">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path d="M1 10h10m-4-4 4 4-4 4m22-4H19m4-4-4 4 4 4"/></svg>
+      Collision
+    </button>
+  </div>
+
+  <div class="ptcl-board">
+    <div class="ptcl-view">
+      <canvas id="ptcl-field" width="858" height="546" tabindex="0" role="img"
+        aria-label="Phase field with a gold measuring loop. Tap or use the arrow keys to move the loop."
+        aria-describedby="ptcl-summary ptcl-instruction">The field is also described by the winding and core readings.</canvas>
+      <div class="ptcl-hud" aria-hidden="true">
+        <span id="ptcl-count">Two cores</span>
+        <span id="ptcl-time">t = 0</span>
+      </div>
+    </div>
+    <div class="ptcl-meter">
+      <div class="ptcl-result">
+        <span class="ptcl-kicker">Inside the gold loop</span>
+        <output id="ptcl-winding" aria-live="off">+1 turn</output>
+        <span id="ptcl-summary">The hand makes a full turn anticlockwise.</span>
+      </div>
+      <canvas id="ptcl-clock" width="184" height="184" aria-hidden="true"></canvas>
+      <div class="ptcl-trace">
+        <button type="button" id="ptcl-trace">Trace loop</button>
+        <input id="ptcl-progress" type="range" min="0" max="1000" step="1" value="0"
+          aria-label="Follow the gold loop anticlockwise" aria-valuetext="Starting point">
+      </div>
+    </div>
+  </div>
+
+  <div class="ptcl-controls">
+    <div class="ptcl-run" role="group" aria-label="Evolve the field">
+      <button type="button" id="ptcl-play" class="ptcl-play">Play field</button>
+      <button type="button" id="ptcl-step">Step</button>
+      <button type="button" id="ptcl-reset">Reset</button>
+      <button type="button" id="ptcl-ripple">Disturb</button>
+    </div>
+    <div class="ptcl-inspect" role="group" aria-label="Position of the loop">
+      <span class="ptcl-kicker">Circle</span>
+      <button type="button" data-ptcl-target="left" aria-pressed="true">Left</button>
+      <button type="button" data-ptcl-target="right" aria-pressed="false">Right</button>
+      <button type="button" data-ptcl-target="both" aria-pressed="false">Both</button>
+    </div>
+    <label class="ptcl-radius" for="ptcl-radius">Loop size
+      <input id="ptcl-radius" type="range" min="3" max="38" step="0.5" value="14" aria-label="Loop radius in grid spacings">
+    </label>
+    <div class="ptcl-links">
+      <label><input type="checkbox" id="ptcl-adaptive" checked> Adaptive links</label>
+      <span>Weakest <output id="ptcl-link" aria-live="off">1.000</output></span>
+    </div>
+  </div>
+  <figcaption>
+    <p id="ptcl-instruction">Follow the gold dot anticlockwise. Compare the hand on the left and right loops, then circle both.</p>
+    <p class="ptcl-guide">The dot at the tip of each short line shows where that hand points. Ice-blue curves join places with the same angle. Tap the field or use the arrow keys to move the loop. Tracing pauses the field.</p>
+    <span id="ptcl-live" class="ptcl-quiet" role="status"></span>
+  </figcaption>
+</figure>
+
+<details class="study-note ptcl-method">
+  <summary>How to count a turn, and what moves the field</summary>
+  <p>Imagine walking round a circle with a compass that shows the local field direction. At each step, record the shortest turn from the previous direction. Moving from 359° to 1° counts as two degrees forwards. Close the circle and divide the sum by one full turn.</p>
+  <div class="math-block" id="eq-ptcl-winding">
+    <div class="eq-status-row"><span class="status-pill identity">Definition · discrete winding</span></div>
+    $$
+      \htmlData{symbol=ptcl_charge}{\htmlClass{eq-symbol state}{q}}
+      = \frac{1}{\htmlData{symbol=ptcl_lap}{\htmlClass{eq-symbol param}{2\pi}}}
+      \sum_{j=0}^{N-1}
+      \htmlData{symbol=ptcl_wrap}{\htmlClass{eq-symbol op}{\mathrm{wrap}}}
+      \left(\htmlData{symbol=ptcl_delta}{\htmlClass{eq-symbol struct}{\theta_{j+1}-\theta_j}}\right)
+    $$
+    <div class="eq-detail"></div>
+  </div>
+  <p>The last sample repeats the first. The field has two components at each of 144 × 92 sites. The loop samples both by bilinear interpolation. A reading is withheld when the shortest hand on the loop falls to 0.075 or below, or a sampled turn reaches 153°. These are numerical cautions. A finite mesh can still miss tiny structures. The dark dots count winding around individual grid squares.</p>
+  <p>Each hand can shrink or grow. Its acceleration combines the pulls of four nearest neighbours, a restoring force towards unit length and drag. The outer rim has stronger damping. All units here are internal to the model.</p>
+  <div class="math-block" id="eq-ptcl-motion">
+    <div class="eq-status-row"><span class="status-pill preliminary">Illustrative model</span></div>
+    $$
+      \htmlData{symbol=ptcl_accel}{\htmlClass{eq-symbol state}{\ddot z_i}}
+      = \sum_{j\sim i}\htmlData{symbol=ptcl_k}{\htmlClass{eq-symbol param}{K_{ij}}}
+      \htmlData{symbol=ptcl_pull}{\htmlClass{eq-symbol struct}{(z_j-z_i)}}
+      + \htmlData{symbol=ptcl_rest}{\htmlClass{eq-symbol op}{0.126(1-|z_i|^2)z_i}}
+      - \htmlData{symbol=ptcl_drag}{\htmlClass{eq-symbol param}{b_i\dot z_i}}
+    $$
+    <div class="eq-detail"></div>
+  </div>
+  <p>At each step of 0.25, the model updates velocities from the old field, damps them and advances positions. Each link starts at one. With adaptation on, its rate is 0.046 times the difference between its reward and cost. Reward is the circular response I₁(K) / I₀(K) times the cosine of the neighbouring angle gap, taken as zero for a vanishing hand. Cost is K times that response evaluated at one. The implementation approximates the response by a short series. Switching adaptation restarts the same experiment. With adaptation off, all links stay at one as a control.</p>
+  <p><strong>Birth</strong> starts with a smooth, prepared push through zero. <strong>Collision</strong> starts with two opposite windings and an inward velocity. <strong>Disturb</strong> turns a patch of hands and their velocities near the loop. Every subsequent frame uses the same equation. The picture illustrates a two-dimensional wave field. It cannot establish particle formation in three-dimensional space.</p>
+</details>

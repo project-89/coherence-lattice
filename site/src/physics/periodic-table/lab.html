@@ -1,0 +1,132 @@
+<div class="pt" data-pt-lab>
+  <div class="pt-head">
+    <h2>Build the elements, one by one</h2>
+    <span class="pt-kicker">EXP-LP-095 · Preliminary / exploratory</span>
+  </div>
+  <p class="pt-note" id="pt-status" role="status">Loading the recorded ionisation energies…</p>
+  <noscript><p>JavaScript enables the plots. Download the observations in the methods below or follow the six lessons.</p></noscript>
+  <div id="pt-interactive" hidden>
+    <div class="pt-build">
+      <button type="button" id="pt-add">Add 1 proton + 1 electron</button>
+      <button type="button" id="pt-run" aria-label="Play through the elements">Play</button>
+      <button type="button" id="pt-end">To end</button>
+      <button type="button" id="pt-reset">Reset</button>
+    </div>
+    <p class="pt-note" id="pt-prompt">Hydrogen has one electron. Add a pair to compare it with helium.</p>
+    <div class="pt-tools">
+      <div class="pt-group" role="group" aria-label="Atomic numbers to plot">
+        <button type="button" data-pt-limit="0" aria-pressed="true">Discover</button>
+        <button type="button" id="pt-argon">Jump to argon</button>
+        <button type="button" data-pt-limit="36" aria-pressed="false">First 36</button>
+        <button type="button" data-pt-limit="118" aria-pressed="false">All 118</button>
+      </div>
+      <label class="pt-toggle"><input type="checkbox" id="pt-nist"> Show NIST values</label>
+    </div>
+    <div class="pt-stage">
+      <div>
+        <div class="pt-axis">First ionisation energy in electronvolts <span id="pt-scale"></span></div>
+        <canvas id="pt-chart" role="img" aria-label="First ionisation energy by atomic number" aria-describedby="pt-description"></canvas>
+        <div class="pt-scrub">
+          <button type="button" id="pt-prev" aria-label="Previous element">←</button>
+          <label for="pt-z">Atomic number</label>
+          <input type="range" min="1" max="118" value="1" step="1" id="pt-z">
+          <button type="button" id="pt-next" aria-label="Next element">→</button>
+        </div>
+      </div>
+      <div class="pt-readout" aria-live="polite" aria-atomic="true">
+        <div class="pt-element">
+          <span id="pt-symbol"></span>
+          <div><span class="pt-kicker" id="pt-number"></span><strong id="pt-name"></strong></div>
+        </div>
+        <div id="pt-counts"></div>
+        <div id="pt-energy"></div>
+        <p id="pt-change"></p>
+        <button type="button" id="pt-glimpse" aria-controls="pt-density" hidden>
+          <canvas width="152" height="152" id="pt-preview" aria-hidden="true"></canvas>
+          <span>Inspect this cloud ↓</span>
+        </button>
+        <p id="pt-reference" hidden></p>
+        <p id="pt-flag" hidden>At least one screened calculation missed the convergence threshold. Interpret this point with care.</p>
+      </div>
+    </div>
+    <div class="pt-group pt-models" role="group" aria-label="Choose a calculation">
+      <button type="button" data-pt-model="shared" aria-pressed="false">Shared state</button>
+      <button type="button" data-pt-model="unscreened" aria-pressed="false">Exclusion alone</button>
+      <button type="button" data-pt-model="frozen" aria-pressed="false">Screened</button>
+      <button type="button" data-pt-model="living" aria-pressed="true">Adaptive</button>
+    </div>
+    <p id="pt-description" class="pt-note" aria-live="polite"></p>
+    <div id="pt-comparison" hidden>
+      <p><span class="pt-gold">◆</span> Direct measurement &nbsp; <span class="pt-gold">◇</span> Evaluated entry in the NIST reference set. The last ten elements have no reference here.</p>
+      <p id="pt-errors"></p>
+      <p id="pt-difference"></p>
+    </div>
+    <details id="pt-table">
+      <summary>Reveal the periodic table</summary>
+      <p class="pt-note">Look for a bright cell at the end of a row and a darker one at the start of the next. The layout is conventional. The light comes from the selected calculation.</p>
+      <form class="pt-search">
+        <label for="pt-query">Find an element</label>
+        <input type="search" id="pt-query" list="pt-elements" placeholder="Name, symbol or number" required autocomplete="off" maxlength="32">
+        <datalist id="pt-elements"></datalist>
+        <button type="submit">Find</button>
+      </form>
+      <p class="pt-note pt-swipe">Swipe sideways to read each row.</p>
+      <div class="pt-scroll" role="group" aria-label="Periodic table. Left and right move by atomic number. Up and down follow a column.">
+        <div id="pt-grid"></div>
+      </div>
+      <p class="pt-table-readout" id="pt-table-readout" aria-live="polite"></p>
+      <details id="pt-occupation">
+        <summary>Where did the electrons settle?</summary>
+        <p class="pt-note">Each bar counts electrons in a family of spatial patterns. These totals combine all shells in the adaptive neutral atom. All elements share the same scale. Switch from argon to potassium and look for the extra electron. Fractional values can occur because a state can mix patterns.</p>
+        <div id="pt-occupations"></div>
+      </details>
+    </details>
+    <details id="pt-density">
+      <summary>Watch an electron cloud settle</summary>
+      <p class="pt-note">Replay saved steps from 20 neutral atoms in the adaptive calculation. Each frame is one recorded checkpoint. The step number counts iterations of the solver.</p>
+      <p class="pt-note" role="status" id="pt-density-status">Loading the saved densities…</p>
+      <div id="pt-replay" hidden>
+        <div class="pt-tools">
+          <label for="pt-atom">Density replay</label>
+          <select id="pt-atom"></select>
+          <span id="pt-count"></span>
+        </div>
+        <div class="pt-cloud">
+          <canvas id="pt-cloud" width="384" height="384" role="img" aria-label="Central slice of the spherically averaged electron density"></canvas>
+          <div>
+            <div class="pt-axis">Electrons per unit of log radius</div>
+            <canvas id="pt-profile" role="img" aria-label="Radial electron distribution" aria-describedby="pt-profile-caption"></canvas>
+            <div class="pt-axis">Distance from the nucleus in Bohr radii · log scale</div>
+          </div>
+        </div>
+        <div class="pt-scrub">
+          <button type="button" id="pt-play">Play</button>
+          <label for="pt-frame" id="pt-step">Step</label>
+          <input type="range" id="pt-frame" min="0" max="1" value="0" step="1" aria-label="Saved solver checkpoint">
+          <button type="button" id="pt-last">Final</button>
+        </div>
+        <p id="pt-profile-caption" class="pt-note"></p>
+        <p class="pt-note">The preview shows the final adaptive cloud where one was recorded. Both circular slices span 16 Bohr radii. Brightness uses one logarithmic scale for density per unit volume, interpolated between the recorded radii. The curve counts electrons in spherical layers of equal logarithmic width. Its peaks can lie well away from the bright centre. Spherical averaging removes directional detail.</p>
+      </div>
+    </details>
+  </div>
+  <details id="pt-methods">
+    <summary>How the energies were calculated</summary>
+    <p class="pt-note">Keep the nuclear charge fixed and compare the relaxed atom with its positive ion. A free electron at rest far away costs zero on this energy scale. Select the coloured terms to explore the difference.</p>
+    <div class="math-block" id="eq-pt-ion">
+      <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · energy difference</span></div>
+      $$
+      \htmlData{symbol=pt_ion}{\htmlClass{eq-symbol struct}{I_1(Z)}} =
+      \htmlData{symbol=pt_cation}{\htmlClass{eq-symbol state}{E(Z,Z-1)}} -
+      \htmlData{symbol=pt_neutral}{\htmlClass{eq-symbol param}{E(Z,Z)}}
+      $$
+    </div>
+    <p class="pt-note">Shared state and Exclusion alone use independent particles. The screened pair uses a different finite basis and includes interactions and relativistic effects. Several assumptions change together. Only the Screened and Adaptive pair isolates the choice of dielectric response.</p>
+    <p class="pt-note">The two screened calculations start from random orthonormal states. The solver receives the charge and a basis of allowed shapes, without the usual filling order. The plotted lines connect discrete outputs. Switching curves replays the calculations.</p>
+    <p class="pt-note">Data adapted from Michael Sharpe, Project 89 and contributors, Coherence-First Foundation, EXP-LP-095 R2 at <code>360151131</code>. Reference values come from the NIST Atomic Spectra Database. Both files include source revisions and SHA-256 digests.</p>
+    <div class="pt-links">
+      <a href="{{ROOT}}/data/physics/periodic-table-results.json" download>Energy data · JSON</a>
+      <a href="{{ROOT}}/data/physics/periodic-table-density.json" download>Density data · JSON</a>
+    </div>
+  </details>
+</div>

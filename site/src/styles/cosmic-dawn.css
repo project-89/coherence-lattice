@@ -1,0 +1,72 @@
+#cd-lab {
+  --gold:#ffdb9f;
+  --ice:#91e9ec;
+  --ink:#071523;
+  --line:#99c4da38;
+  color-scheme: dark;
+  background:var(--ink);
+  color:#f1f9fc;
+  font:400 .96rem/1.5 var(--font-ui, system-ui);
+  border:1px solid var(--line);
+  border-radius:1.25rem;
+  overflow:hidden;
+}
+#cd-lab [hidden] { display:none!important }
+.cd-menu,.cd-stops,.cd-scrub {display:flex;align-items:center;gap:.55rem}
+.cd-menu {justify-content:center;padding:.84rem;border-bottom:1px solid var(--line)}
+#cd-lab button {
+  font:500 .93rem/1.28 var(--font-ui, system-ui);
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:2rem;
+  padding:.52rem clamp(.5rem,1.55vw,1.4rem);
+  color:#e0edf2;
+  letter-spacing:0;
+  min-height:44px;
+  cursor:pointer;
+  text-transform:none;
+}
+#cd-lab button:hover {border-color:var(--ice)}
+#cd-lab button[aria-pressed="true"] {color:var(--ice);background:#91e9ec18;border-color:#91e9ec61}
+#cd-lab :is(button,input,a):focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.cd-frame {position:relative;height:clamp(390px,40vw,510px)}
+#cd-canvas {background:var(--ink);border:0;border-radius:0;width:100%;height:100%;display:block;position:absolute;inset:0;margin:0}
+#cd-canvas[data-mode="sky"] {cursor:crosshair;touch-action:pan-y pinch-zoom}
+#cd-caption {
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;
+  padding:clamp(20px,3.5vw,48px);
+  background:linear-gradient(0deg,#030f1ed9,transparent 46%),linear-gradient(90deg,#031326f5,#07152373 38%,transparent 65%);
+}
+#cd-era {font:550 .73rem/1.5 var(--font-ui,system-ui);text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}
+#cd-lab #cd-heading {font:400 clamp(2.4rem,5.5vw,4.35rem)/1.07 var(--font-display, Georgia);letter-spacing:-.035em;color:#fff8e9;margin:.25em 0 .12em;text-shadow:0 1px 13px #04122280}
+#cd-lab #cd-story {max-width:40ch;font:400 clamp(.94rem,1.5vw,1.11rem)/1.48 var(--font-ui,system-ui);color:#f4f7f9;margin:0;text-indent:0}
+#cd-lab .cd-panel {display:grid;gap:.72rem;padding:1.08rem clamp(16px,3.5vw,48px) 1.2rem;border-top:1px solid var(--line)}
+#cd-lab #cd-play {background:var(--ice);color:#09232e;font-weight:650;min-width:132px}
+#cd-lab #cd-play:hover {background:#d7ffff}
+#cd-lab input {min-width:0;flex:1;height:34px;margin:0;padding:0;accent-color:var(--ice);cursor:pointer;appearance:auto;background:transparent}
+#cd-lab label {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;min-width:35%;padding-right:.8rem;font-size:.93rem;color:#e2f2fa}
+#cd-lab output {font-weight:570;color:var(--gold);font-variant-numeric:tabular-nums}
+#cd-lab small {font:400 .85rem/1.45 var(--font-ui,system-ui);color:#b9cdd9}
+#cd-lab a {color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+#cd-lab #cd-reading {font:400 .98rem/1.45 var(--font-ui,system-ui);color:#e9f4f6;margin:0;text-indent:0}
+#cd-lab .cd-stops button {border-color:var(--line);flex:1;background-color:#d8f1fd06;font-size:.85rem;padding:.5rem .36rem;border-radius:.7rem}
+#cd-lab .cd-stops button[aria-pressed="true"] {border-color:var(--ice);color:var(--ice);background:#91e9ec18}
+#cd-lab .cd-stops button:hover {border-color:#99cde5}
+.cd-notes {margin-top:1rem}
+.cd-notes summary {font-weight:540;padding-block:.5rem;cursor:pointer}
+.cd-notes p {max-width:76ch}
+@media (max-width:760px) {
+  .cd-menu,.cd-stops {gap:.32rem}
+  .cd-menu {padding:.6rem .4rem}
+  #cd-lab .cd-menu button {font-size:.83rem;flex:1;padding:.5rem .15rem}
+  .cd-frame {height:395px}
+  #cd-caption {background:linear-gradient(0deg,#041123 0%,#041123e8 27%,#04112327 60%,transparent 80%)}
+  #cd-lab .cd-scrub:has(label) {align-items:stretch;flex-direction:column;gap:.1rem}
+  #cd-lab .cd-scrub input {width:100%;min-height:30px}
+  #cd-lab .cd-scrub label {padding:0}
+  #cd-lab .cd-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #cd-lab .cd-stops:has(:nth-child(2):last-child),#cd-lab .cd-stops:has(:nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cd-lab .cd-stops button {font-size:.79rem;padding:.42rem .12rem}
+  #cd-lab #cd-play {font-size:.84rem;min-width:110px}
+  #cd-era {font-size:.68rem}
+}

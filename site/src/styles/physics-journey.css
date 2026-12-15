@@ -1,0 +1,147 @@
+/* Three routes through the same mathematics */
+.journey-doors, .pj-group, .pj-walk, .pj-evidence, .pj-deeper, .pj-invitation {
+  margin:clamp(48px,7vw,86px) auto;
+  scroll-margin-top:calc(var(--topbar-h) + 18px)
+}
+.journey-doors {padding:clamp(24px,4vw,48px) 0;border-block:1px solid var(--rule)}
+.journey-doors h2,.physics-course .pj-group h2 {font:400 clamp(2.15rem,4.3vw,3.6rem)/1.07 var(--font-display);letter-spacing:-.04em;margin:.24em 0}
+.journey-doors h2 em {color:var(--brass)}
+.journey-doors > p {margin:.5em 0 1.3em;text-indent:0}
+.journey-doors > div:last-child {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px)}
+.journey-doors > div a {display:block;text-decoration:none;color:inherit;min-width:0;border:none}
+.journey-engraving {display:block;width:100%;height:auto;border-radius:14px;background:radial-gradient(ellipse at 50% 70%,#183349,#071420 84%);overflow:hidden}
+.journey-doors a strong,.pj-row strong {font:420 clamp(1.3rem,2.2vw,1.8rem)/1.12 var(--font-display);letter-spacing:-.02em}
+.journey-doors a strong {display:block;margin:.8em 0 .32em}
+.journey-doors a span,.pj-row span {font:400 .96rem/1.5 var(--font-ui);color:var(--text-soft)}
+.journey-doors a:hover strong,.pj-row:hover strong {color:var(--brass)}
+.physics-course {max-width:1120px;margin:auto}
+.physics-course a {text-underline-offset:.22em}
+.pj-crumb,.pj-next,.pj-list,.pj-deeper {display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 26px;font:500 .92rem/1.45 var(--font-ui)}
+.pj-crumb {margin-top:8px}
+.pj-crumb a:first-child {margin-right:auto}
+.pj-next {justify-content:space-between;border-top:1px solid var(--rule);padding:24px 0 32px}
+.pj-deeper h2 {flex-basis:100%;margin-bottom:0}
+.pj-crumb a,.pj-next a,.pj-deeper a,.pj-list a,.pj-row,.pj-walk nav a,.pj-opening a {text-decoration:none}
+.pj-opening {margin:clamp(30px,4vw,55px) 0 24px}
+.physics-course .pj-opening h1 {font-size:clamp(2.5rem,4.7vw,4.2rem);max-width:26ch}
+.physics-course .pj-portal h1 {max-width:none}
+.pj-opening p {font-size:clamp(1.1rem,1.55vw,1.32rem);line-height:1.48;max-width:74ch;margin:.6em 0}
+.pj-side,.pj-invitation,.pj-walk {display:grid;grid-template-columns:.8fr 1.25fr;gap:clamp(24px,5vw,84px);align-items:start}
+.pj-side {grid-template-columns:1fr .85fr;align-items:center}
+.pj-invitation p:first-child,.pj-invitation h2 {margin-top:0}
+.pj-invitation a,.pj-opening p+a,.pj-side a,.pj-step,.pj-task summary,.pj-fieldnote a,.pj-task a {font:550 .94rem/1.6 var(--font-ui)}
+.pj-invitation a {margin-right:1em}
+.pj-list {margin-top:24px}
+.pj-group > p {max-width:68ch}
+.pj-group h2+.pj-row {margin-top:1.4em}
+.pj-row {display:grid;grid-template-columns:42px minmax(0,.9fr) minmax(0,1fr) 22px;gap:12px;align-items:center;border-top:1px solid var(--rule);padding:1.18em 0;color:inherit}
+.pj-row b,.pj-row small,.pj-evidence small,.pj-walk nav a span {font:500 .8rem/1.3 var(--font-mono);color:var(--brass)}
+.pj-row b {font-size:1.2rem}
+.pj-group .pj-row:last-child {border-bottom:1px solid var(--rule)}
+.physics-course .pj-task h2 {margin-top:.35em}
+.pj-task h2:focus {outline:none}
+.pj-task summary {cursor:pointer;padding:.65em 0;color:var(--brass)}
+.pj-task details {border-block:1px solid var(--rule);margin:0 0 1em}
+.pj-prompt {border-left:2px solid var(--brass);padding-left:1em}
+.pj-prompt a {white-space:normal}
+.pj-fieldnote p {font-size:1rem;line-height:1.45;margin:0 0 1em}
+.pj-walk nav a {display:flex;gap:1.2em;padding:14px 6px;align-items:baseline;font:480 .98rem/1.4 var(--font-ui);border-top:1px solid var(--rule);color:inherit}
+.pj-walk nav a[aria-current],.pj-walk nav a:hover {color:var(--brass);border-color:currentColor}
+.pj-evidence {border-top:1px solid var(--rule-strong);padding-top:32px}
+.pj-evidence > div:last-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.3vw,42px);margin-top:30px}
+.pj-evidence small {text-transform:uppercase;letter-spacing:.075em;font-size:.72rem}
+.physics-course .pj-evidence h2 {font-size:clamp(1.6rem,2.3vw,2.02rem);margin:.38em 0}
+.pj-evidence p {font-size:1rem;line-height:1.6;margin:.8em 0}
+.physics-course [hidden] {display:none!important}
+.physics-lab {min-width:0;isolation:isolate}
+.physics-lab canvas {max-width:100%}
+.physics-lab button,.physics-lab input {touch-action:manipulation}
+.physics-lab button:focus-visible,.physics-lab canvas:focus-visible {outline:2px solid #efa449;outline-offset:2px}
+.physics-lab .katex-display {overflow-x:auto;overflow-y:hidden;padding:.5em 0}
+.physics-lab .math-block {max-width:100%}
+.pj-math {margin-top:22px}
+.pj-math > summary {cursor:pointer;font:520 1rem/1.5 var(--font-ui);padding:.65em 0;color:var(--brass)}
+.pj-math > p {max-width:73ch}
+/* Observatory instruments keep their colour keys in both reading themes. */
+.pj-glass {--ice:#96eff1;--warm:#ffdb9f;color:#f8f3e8;background:#071523;border:1px solid #284052;border-radius:20px;overflow:hidden;position:relative;font:450 .95rem/1.5 var(--font-ui);color-scheme:dark}
+.pj-glass :is(button,select) {font:inherit;color:#ebf4fb;background:#102839;border:1px solid #385364;border-radius:24px;cursor:pointer;padding:.55em 1em;min-height:43px}
+.pj-glass button:hover,.pj-glass button[aria-pressed="true"] {border-color:var(--ice);color:var(--ice)}
+.pj-glass button:disabled {opacity:.55;cursor:default}
+.pj-glass .pj-primary {background:var(--warm);border-color:var(--warm);color:#14222e;font-weight:590}
+.pj-glass .pj-primary:hover {background:#fff0cf;color:#14222e}
+.pj-glass input {width:100%;margin:4px 0 0;accent-color:var(--ice);min-height:26px;cursor:pointer}
+.pj-glass label {font:inherit;color:inherit;min-width:0;display:block}
+.pj-glass output {color:var(--warm);font-variant-numeric:tabular-nums;float:right;margin-left:.6em}
+.pj-controls,.pj-read,.pj-tune {padding:14px clamp(16px,3vw,30px);border-top:1px solid #213849;display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap}
+.pj-tune {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:12px 36px}
+.pj-read {color:#c6dcea;justify-content:space-between;font-size:.94rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.pj-read strong {color:var(--warm);font-weight:500}
+.pj-screen {display:block;width:100%;height:clamp(310px,34vw,448px)}
+.pj-controls button:last-of-type {margin-left:auto}
+.pj-caption {font:400 .91rem/1.55 var(--font-ui);margin:12px 0;color:var(--text-soft)}
+.pj-cosmos .pj-screen {height:clamp(320px,39vw,504px);cursor:crosshair}
+.pj-cosmos .pj-controls {gap:9px}
+.pj-stagehead {display:flex;align-items:center;gap:10px 24px;padding:13px clamp(14px,3vw,30px);background:#091827}
+.pj-stagehead .pj-primary {white-space:nowrap;min-width:160px}
+.pj-scales {flex:1;display:flex;flex-wrap:wrap;gap:5px 9px}
+.physics-course summary {position:relative}
+.physics-course summary::after,.physics-course details[open] > summary::after {content:none}
+.physics-course summary::-webkit-details-marker {display:inline}
+.physics-course .pj-task summary,.physics-course .pj-math summary {display:list-item;list-style:revert}
+.pj-glass .pj-tune input[type=range] {margin-top:8px}
+.pj-cosmos {scroll-margin:calc(var(--topbar-h) + 8px) 0 12px}
+
+.pj-scales button {flex:auto;font-size:.89rem;padding:.5em .7em;border-radius:8px;background:transparent;border-color:transparent;color:#bbd3da}
+.pj-scales button[aria-pressed="true"] {background:#143341;border-color:#2a616b}
+.pj-glass .pj-inspector {font:400 .88rem/1.6 var(--font-mono);color:var(--ice)}
+.pj-cosmos .pj-read {align-items:baseline}
+@media(max-width:800px) {
+  .pj-crumb {gap:10px 14px;font-size:.81rem}
+  .pj-side,.pj-invitation,.pj-walk,.pj-evidence > div:last-child {grid-template-columns:minmax(0,1fr);gap:16px}
+  .pj-side svg {max-width:480px}
+  .pj-row {grid-template-columns:26px 1fr 20px;gap:6px 10px}
+  .pj-row span {grid-row:2;grid-column:2}
+  .pj-row strong {grid-column:2}
+  .pj-walk nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pj-walk nav a {font-size:.84rem;gap:7px}
+  .pj-row b {grid-column:3;grid-row:1}
+  .pj-glass {font-size:.89rem}
+  .pj-glass .pj-controls {gap:8px}
+  .pj-glass button {padding:.5em .85em}
+}
+@media(max-width:650px) {
+  .journey-doors > div:last-child {grid-template-columns:1fr;gap:24px}
+  .journey-doors > div a {display:grid;grid-template-columns:33% 1fr;column-gap:14px;align-items:center}
+  .journey-doors .journey-engraving {grid-row:1/3;aspect-ratio:1;height:100%}
+  .journey-doors a strong {font-size:1.3rem;margin:.15em 0}
+  .journey-doors a span {font-size:.86rem}
+  .pj-controls button:last-of-type {margin-left:0}
+  .pj-glass {border-radius:14px}
+  .pj-glass .pj-screen {height:325px}
+  .pj-glass .pj-read {gap:5px;font-size:.84rem}
+  .pj-tune {padding-block:10px;gap:5px;grid-template-columns:1fr}
+  .pj-glass .pj-inspector {font-size:.77rem}
+  .pj-stagehead {display:block;padding:10px 6px 7px}
+  .pj-stagehead .pj-primary {width:calc(100% - 12px);margin:0 6px 7px}
+  .pj-cosmos .pj-scales {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .pj-cosmos .pj-scales button {min-height:35px}
+  .pj-scales button {padding:.3em .1em;font-size:.79rem}
+}
+
+.pj-jump,.pj-taster {display:flex;gap:9px 24px;flex-wrap:wrap;font:520 .92rem/1.55 var(--font-ui)}
+.pj-jump {margin:16px 0 22px}
+.pj-taster {margin:26px 0;border-block:1px solid var(--rule);padding-block:19px;justify-content:space-between}
+.pj-taster a,.pj-jump a {text-decoration:none}
+.pj-companion textarea {
+  width:100%;display:block;resize:vertical;color:var(--text);border:1px solid var(--rule-strong);border-radius:10px;
+  padding:12px 16px;font:400 .93rem/1.55 var(--font-ui);background:var(--surface);box-sizing:border-box;
+}
+.pj-companion button,.pj-companion span {font:500 .9rem/1.4 var(--font-ui)}
+.pj-companion button {background:var(--surface);color:var(--text);border:1px solid var(--rule-strong);border-radius:22px;padding:8px 18px;margin:12px 12px 16px 0;cursor:pointer}
+.pj-companion button:hover {color:var(--brass)}
+.pj-walk > div {min-width:0}
+.pj-walk .pj-task .pj-companion {margin-top:-1em;border-top:0}
+@media(max-width:430px){
+  .pj-jump {gap:6px 14px;font-size:.81rem}
+  .pj-taster {display:grid}
+}

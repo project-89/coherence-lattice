@@ -1,0 +1,10 @@
+{
+  "ch_wave":{"name":"Molecular wave","pronounce":"psi plus or minus","description":"A possible spatial wave of the single electron. Choose the same sign in the numerator and denominator."},
+  "ch_shapes":{"name":"Atomic waves","pronounce":"phi A plus or minus phi B","description":"One hydrogen 1s wave sits on each proton. Add or subtract their signed values at the same point."},
+  "ch_norm":{"name":"Normalisation","pronounce":"square root of two times the quantity one plus or minus S","description":"The divisor keeps the total probability equal to one in three dimensions, even where the waves overlap."},
+  "ch_density":{"name":"Probability density","pronounce":"rho","description":"Integrate this quantity over a volume to get the probability of finding the electron there."},
+  "ch_squared":{"name":"Square of the amplitude","pronounce":"modulus of psi squared","description":"Squaring removes the sign of the combined wave. A cancelled amplitude stays zero."},
+  "ch_score":{"name":"Two-centre coherence","pronounce":"c A B","description":"A proposed dimensionless indicator, combining spatial overlap with an excess of bonding occupation."},
+  "ch_factor":{"name":"Overlap factor","pronounce":"two S over one plus S squared","description":"S is the integral of the product of the two normalised hydrogen orbitals. Here it lies between zero and one."},
+  "ch_population":{"name":"Bonding excess","pronounce":"positive part of n g minus n u, divided by N","description":"Count electrons in the bonding orbital and subtract those in the antibonding orbital. Clip negative results to zero and divide by the total count."}
+}
