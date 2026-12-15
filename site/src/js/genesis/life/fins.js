@@ -11,7 +11,7 @@ const fire=['#fffce0','#ffe390','#ffb34a','#f97437'];
 function trail(b,t,n) {
   const points=[[b.x,b.y]];
   let x=b.x,y=b.y;
-  for(let i=1;i<=Math.min(n,t,TRAIL-1);i++){
+  for(let i=1;i<=Math.min(n,t-(b.born??0),TRAIL-1);i++){
     const j=(t-i)%TRAIL;
     x+=short(b.trailX[j]-x,W); y+=short(b.trailY[j]-y,H);
     points.push([x,y]);

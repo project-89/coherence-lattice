@@ -60,6 +60,8 @@ export function emitGenesis(dist){
       "node scripts/genesis_run.mjs url '/genesis/?scene=exclusion&run=Li24live&view=settling&tick=132'",
       'node scripts/genesis_run.mjs walk matter 6',
       'node scripts/genesis_run.mjs walk matter 7',
+      'node scripts/genesis_run.mjs walk wake 8',
+      'node scripts/genesis_run.mjs walk wake 9',
       'node scripts/genesis_run.mjs run witness --tick 73',
       'node scripts/genesis_run.mjs run witness --tick 73 --set erase=true',
       'node scripts/genesis_run.mjs pair collision --tick 600',

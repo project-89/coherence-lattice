@@ -14,6 +14,7 @@ A visitor starts with one moving point. Let a second point pull it. Let the link
 | `/genesis/?path=sky` | Construct a ruler with a pulse, compare models with data and trace a ray past a black hole. |
 | `/genesis/?path=twist` | See a link form from disorder. Change how you fold the field and how finely you divide time. |
 | `/genesis/?path=matter` | Find an atom, measure an electron cloud, send another atom towards it and test the forces moving them. |
+| `/genesis/?path=wake` | Take away sensing, motion and the swimmers themselves. Ask four neighbours what the water kept. |
 | `/genesis/?path=memory` | Disturb a living field. Look for a change in a future choice. Swap histories, move a memory to another frame and measure the total cost of a shortcut. |
 | `/genesis/?path=limits` | Try to fool a proposed test of consciousness. Inspect its record on human data. |
 | `/genesis/vision/` | Read the essay. Each illustration takes you to the experiment, view and time that produced it. |
@@ -30,7 +31,7 @@ In **Controls**, drag for a rough change or type the value beside the slider and
 
 | Evidence boundary | Where to examine it |
 | --- | --- |
-| **PROVEN (Lean 4)** under stated assumptions | [Exact fibre relations](../public/data/genesis/Fold.lean), [local dependence](../public/data/genesis/Cone.lean), [probe response](../public/data/genesis/Response.lean), [a repeating exterior](../public/data/genesis/Frontier.lean), [two windings during pooling](../public/data/genesis/Homotopy.lean), [valve choice](../public/data/genesis/Valve.lean), [molecular force](../public/data/genesis/Molecule.lean), [a two-level electronic hand](../public/data/genesis/Bond.lean), [force release](../public/data/genesis/Compass.lean) and [earlier instruments](../public/data/genesis/Genesis.lean). |
+| **PROVEN (Lean 4)** under stated assumptions | [Exact fibre relations](../public/data/genesis/Fold.lean), [local dependence](../public/data/genesis/Cone.lean), [reading a link after a quiet interval](../public/data/genesis/Wake.lean), [probe response](../public/data/genesis/Response.lean), [a repeating exterior](../public/data/genesis/Frontier.lean), [two windings during pooling](../public/data/genesis/Homotopy.lean), [valve choice](../public/data/genesis/Valve.lean), [molecular force](../public/data/genesis/Molecule.lean), [a two-level electronic hand](../public/data/genesis/Bond.lean), [force release](../public/data/genesis/Compass.lean) and [earlier instruments](../public/data/genesis/Genesis.lean). |
 | **ALGEBRAIC IDENTITY** | [The spin loop](GENESIS_SPIN.md) and [hydrogen projection](GENESIS_ORBITALS.md) specify the exact representation, coordinates and symmetry assumptions. |
 | **PRELIMINARY / EXPLORATORY** | [The wave microscope](GENESIS_MICROSCOPE.md), [spacetime](GENESIS_SPACETIME.md), [threads from noise](GENESIS_SOUP.md), [matter](GENESIS_MATTER.md), [collision](GENESIS_COLLISION.md), [three electrons](GENESIS_MOLECULE.md), [the electronic compass](GENESIS_COMPASS.md), [life](GENESIS_LIFE.md) and [memory](GENESIS_MIND.md). Reference models, hybrids, recorded runs and live models carry different labels. |
 | **FALSIFIED / RETIRED** | Open `?scene=passive` for the failed passive recording test. The failed helium control and full-window return failure remain in their respective records. No response score establishes subjective experience. |

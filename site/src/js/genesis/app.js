@@ -98,6 +98,7 @@ function updateText(force=false) {
   const t=session.active,i=t.instrument,next=adjacent(1);
   if(i.id==='origin'&&['lens','future'].includes(session.view)&&!t.state.lens)session.view='light';
   if(i.id==='origin'&&session.view==='estuary'&&!t.state.estuary)session.view='light';
+  if(i.id!=='origin'&&session.view&&$('view-select').value!==session.view)$('view-select').value=session.view;
   if(stage.renderer!==(i.renderers?.[session.view]||i.renderer))stage.reset();
   const ocean=i.id==='origin';
   const activePair=comparisons[session.pair];
@@ -182,6 +183,13 @@ function dispatch(event){
     if(records()&&event.id!=='point')returnToField();
     const result=session.apply(event);
     if(event.id==='plant'&&session.active.state.estuary)session.view='estuary';
+    const view=session.instrument.interventionView?.(session.active.state,event);
+    if(view&&!session.ref){
+      session.view=view;
+      stage.camera('home');
+      if(view==='probe')toggle(false);
+      guide.refresh();
+    }
     if(result==='restart'){
       guide.clearTrace();timelineKey='';stage.reset();toggle(false);
       notify('New start. Recorded inputs will replay at the same ticks.',2600);

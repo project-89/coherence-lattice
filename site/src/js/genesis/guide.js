@@ -65,7 +65,7 @@ function learn(ins,session) {
 }
 function method(ins,view) {
   const {science:g}=ins;
-  const focus=ins.id==='origin'?({lens:3,future:4,trace:2,sectors:2,estuary:5})[view]:null;
+  const focus=ins.id==='origin'?({lens:3,future:4,trace:2,sectors:2,estuary:5})[view]:ins.equationFocus?.[view];
   const maths=(g.equations||[]).map((eq,index)=>({eq,index}))
     .sort((a,b)=>Number(b.index===focus)-Number(a.index===focus))
     .map(({eq,index})=>`<article class="equation" data-eq="${index}">
@@ -217,7 +217,7 @@ export class Guide {
     }
     if(tab==='readings') {
       const values=s.active.read();
-      const key=(i.id==='origin'&&({lens:'lost',future:'covered',estuary:'tended'})[s.view])||comparisons[s.pair]?.metric||Object.keys(i.metrics).find(k=>k!=='count'&&values[k]!=null);
+      const key=(i.id==='origin'&&({lens:'lost',future:'covered',estuary:'tended'})[s.view])||comparisons[s.pair]?.metric||i.metricOrder?.[s.view]?.find(k=>values[k]!=null)||Object.keys(i.metrics).find(k=>k!=='count'&&values[k]!=null);
       if(key)$('chart-key').value=key;
     }
     this.syncControls();
@@ -236,6 +236,7 @@ export class Guide {
     for(const c of t.instrument.controls||[]){
       const element=$('c-'+c.id);
       const number=$('out-c-'+c.id);
+      if(element&&c.available)element.closest('.knob').hidden=!arms.every(a=>c.available(a.state,a.params));
       if(!element||element===document.activeElement||number===document.activeElement)continue;
       const value=t.params[c.id];
       if(typeof value==='boolean')element.checked=value;

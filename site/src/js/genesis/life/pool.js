@@ -2,6 +2,8 @@
 // positions of wave sources, or the scores. The shared field is their only bus.
 import {DT, ETA, TAU, field, projections, response, rnd, seedRow, wrap} from '../world/field.js';
 
+import {centre,circulation,flatten,linkDistance,quarter,readQuarter} from './wake.js';
+
 export const W = 64, H = 40, TRAIL = 156, WAKE_RADIUS = 3.8;
 export const period = (x, n) => x - n * Math.floor(x / n);
 export const short = (x, n) => x - n * Math.floor(x / n + .5);
@@ -12,9 +14,14 @@ const count = W * H;
 // (i+1/2,j+1/2). Both seams wrap, including the pulse and the two feelers.
 const east = Int32Array.from({length:count},(_,i) => i%W===W-1 ? i+1-W : i+1);
 const south = Int32Array.from({length:count},(_,i) => (i+W)%count);
-function water(seed,carry) {
+function water(seed,carry,start) {
   const f = field(W,H), draw = rnd(seed);
   f.east.fill(1); f.south.fill(1);
+  if(start==='noise'||start==='flat'){
+    if(start==='noise')for(let i=0;i<count;i++) f.phase[i]=TAU*(draw()-.5);
+    seedRow(f,carry);
+    return f;
+  }
   const a = TAU * draw(), b = TAU * draw();
   for(let i=0;i<count;i++) {
     const x = TAU*(i%W+.5)/W, y = TAU*(Math.floor(i/W)+.5)/H;
@@ -40,12 +47,14 @@ function swimmer(i, draw) {
 }
 
 export function makePool(p,seed,carry) {
+  const empty=p.start==='noise'||p.start==='flat';
   const draw=rnd(seed ^ 0x51a7e5);
-  const group=Array.from({length:12},(_,i)=>swimmer(i,draw));
-  const bodies=p.alone?[group[5]]:group;
-  const live={f:water(seed,carry),bodies};
-  const selected=p.alone?0:5;
-  return {live,twin:structuredClone(live),t:0,split:0,selected,focus:selected,drop:null,carried:!!carry};
+  const group=empty?[]:Array.from({length:12},(_,i)=>swimmer(i,draw));
+  const bodies=p.alone&&!empty?[group[5]]:group;
+  const live={f:water(seed,carry,p.start),bodies};
+  const selected=empty||p.alone?0:5;
+  return {live,twin:structuredClone(live),t:0,split:0,selected,focus:selected,drop:null,carried:!!carry,
+    removed:empty?0:null,priorPulses:0,readers:null,flat:null,test:null};
 }
 
 // Smooth finite kick at a continuous location. The compact support fits well
@@ -107,7 +116,7 @@ export function wave(f,spread) {
 }
 
 export const turn = (b,p) => p.steer*Math.sin(b.right-b.left);
-export const speed = b => 3.5+.95*Math.cos(b.heart);
+export const speed = (b,p) => p?.propel===false?0:3.5+.95*Math.cos(b.heart);
 
 function swim(f,b,p,mode) {
   // The old projections still sit in f.x and f.y. Every body hears exactly
@@ -117,7 +126,7 @@ function swim(f,b,p,mode) {
   const sl=sense*sample(f,...feeler(b,-1),L), sr=sense*sample(f,...feeler(b,1),R);
   const pl=.2*kl*Math.sin(C-L), pr=.2*kr*Math.sin(C-R);
   const next=C+DT*(b.free-pl-pr);
-  const v=DT*speed(b);
+  const v=DT*speed(b,p);
   b.yaw=wrap(yaw+DT*turn(b,p));
   b.x=period(b.x+v*Math.cos(yaw),W);
   b.y=period(b.y+v*Math.sin(yaw),H);
@@ -150,20 +159,65 @@ export function advance(pool,p,mode='same',focus=0) {
 }
 
 export function stepPool(s,p) {
-  advance(s.live,p);
-  advance(s.twin,p,p.control,s.focus);
+  // The replacement readers never write back. They sample the same physics
+  // with the same body parameters in both arms, whatever the original cut.
+  const listening=s.readers!==null;
+  advance(s.live,p,listening?'quiet':'same');
+  advance(s.twin,p,listening?'quiet':p.control,s.focus);
   s.t++;
+  readQuarter(s);
+}
+
+function lift(s) {
+  if(!s.live.bodies.length)return;
+  for(const b of s.live.bodies)s.priorPulses+=b.pulses;
+  s.live.bodies=[];
+  s.twin.bodies=[];
+  s.removed=s.t;
+  s.readers=null;
+  s.selected=s.focus=0;
+  s.flat=s.test=s.drop=null;
+}
+
+function listen(s) {
+  // Identical bodies with their left tips one site east of the chosen clock.
+  // No access to the old swimmers, link values, or outcome of the probe.
+  const q=s.test?.q??centre(s.live.f);
+  const x=period(q%W+.5+1-1.65,W),y=period(Math.floor(q/W)+.5+1.52,H);
+  const b={x,y,born:s.t,yaw:0,radius:1,free:2.1,left:0,right:0,heart:0,kl:.8,kr:.8,
+    pulses:0,last:-1000,wx:x,wy:y,trailX:new Float64Array(TRAIL).fill(x),
+    trailY:new Float64Array(TRAIL).fill(y)};
+  s.live.bodies=[b];
+  s.twin.bodies=[structuredClone(b)];
+  s.readers=s.t;
 }
 
 export function poolEvent(s,p,e) {
-  if(e.id==='match'||(e.id==='param'&&e.key==='control')) {
+  if(e.id==='lift')return lift(s);
+  if(e.id==='match'||(e.id==='param'&&e.key==='control'&&s.removed===null)) {
     s.twin=structuredClone(s.live);
     s.split=s.t;
     s.focus=s.selected;
+    if(s.test)s.flat=null;
+    else if(s.flat)s.flat={at:s.t,links:0};
+    s.test=null;
     return;
   }
+  if(!s.live.bodies.length){
+    if(e.id==='align')return flatten(s);
+    if(s.test?.at===s.t)return;
+    if(e.id==='listen')return listen(s);
+    if(s.flat){
+      if(e.id==='probe'||e.id==='point'){
+        const q=e.id==='probe'||e.view==='probe'?centre(s.live.f):
+          period(Math.floor(e.x*W),W)+W*period(Math.floor(e.y*H),H);
+        quarter(s,q);
+      }
+      return;
+    }
+  }
   if(e.id!=='stir'&&e.id!=='point') return;
-  if(e.id==='point' && p.inspect) {
+  if(e.id==='point' && p.inspect && s.live.bodies.length) {
     let d=Infinity;
     const pool=e.view==='twin'?s.twin:s.live;
     pool.bodies.forEach((b,i)=>{
@@ -172,7 +226,8 @@ export function poolEvent(s,p,e) {
     });
     return;
   }
-  const [x,y]=e.id==='point'?[e.x*W,e.y*H]:feeler(s.live.bodies[s.selected],-1);
+  const [x,y]=e.id==='point'?[e.x*W,e.y*H]:
+    s.live.bodies.length?feeler(s.live.bodies[s.selected],-1):[W/2+.5,H/2+.5];
   s.drop={x:period(x,W),y:period(y,H),tick:s.t};
   // Intervene at the SAME world location, even when the two have separated.
   for(const pool of [s.live,s.twin])kick(pool.f,x,y,4,2.7);
@@ -194,10 +249,15 @@ export function readPool(s,p) {
     links+=live.f.east[i]+live.f.south[i];
   }
   const b=live.bodies[selected];
-  return {distance:distance/live.bodies.length,field:Math.sqrt(field/count),focusGap,total,
-    turn:turn(b,p),pace:speed(b),left:p.sense*senseAt(live.f,b,-1),right:p.sense*senseAt(live.f,b,1),
-    bodyLinks:bodyLinks/(live.bodies.length*2),
-    links:links/(2*count),elapsed:s.t-s.split};
+  const defects=circulation(live.f);
+  return {distance:b?distance/live.bodies.length:null,field:Math.sqrt(field/count),
+    focusGap:b?focusGap:null,total:total+s.priorPulses,
+    turn:b?turn(b,p):null,pace:b?speed(b,p):null,left:b?p.sense*senseAt(live.f,b,-1):null,
+    right:b?p.sense*senseAt(live.f,b,1):null,bodyLinks:b?bodyLinks/(live.bodies.length*2):null,
+    links:links/(2*count),elapsed:s.t-s.split,
+    bodies:live.bodies.length,linkGap:linkDistance(live.f,twin.f),flatGap:s.flat?.links??null,
+    peak:s.test?.peak??null,residual:s.test?.residual??null,outside:s.test?.outside??null,
+    positive:defects.positive,negative:defects.negative,ambiguous:defects.unresolved};
 }
 
 export function poolRows(s,p) {
@@ -207,7 +267,7 @@ export function poolRows(s,p) {
     for(let i=0;i<count;i++)rows.push([key,'water',i,i%W+.5,Math.floor(i/W)+.5,
       f.phase[i],1.23+p.spread*f.speed[i],f.east[i],f.south[i],null,null,null,null,null,null,null]);
     bodies.forEach((b,i)=>rows.push([key,'swimmer',i,b.x,b.y,b.heart,b.free,b.kl,b.kr,
-      b.left,b.right,b.yaw,b.pulses,turn(b,p),speed(b),b.radius]));
+      b.left,b.right,b.yaw,b.pulses,turn(b,p),speed(b,p),b.radius]));
   }
   return {columns:['pool','kind','index','x','y','phase_rad','free_rate','east_or_left_K',
     'south_or_right_K','left_rad','right_rad','heading_rad','pulses','turn_rate','speed','size'],rows};

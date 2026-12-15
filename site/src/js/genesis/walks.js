@@ -237,7 +237,47 @@ const experience={
   ]
 };
 
-export const walks=[first,scale,space,twist,matter,memory,experience];
+// The same two water fields run through every stop. The test site and
+// clock times are fixed in the tape, independently of the measured gaps.
+const tide=(from,to,view,title,ask,verb,report)=>
+  step('tidepool',title,ask,verb,to,report,{preset:8,from,view});
+const wake={
+  id:'wake',title:'After the swimmers',image:'swimmers',continuous:true,
+  entry:'Take a swimmer apart. Can the water alone remember a visitor?',
+  note:'One continuous experiment in two pools of clocks. In the twin, the same swimmers leave no wakes. Take away one ability at a time, then ask both pools the same question.',
+  take:'Choose Erase the link difference or Readers without sensing in the Guide. Can either pair still separate? Try Nothing but clocks to begin without swimmers.',
+  items:[
+    tide(0,99,'water','Can a place keep a memory?',
+      'Each swimmer reads the water with two feelers and sends out a pulse once a beat. A second pool starts exactly the same. Only the pulses are missing there.',
+      'Leave a wake',a=>'The swimmers sent '+a.total+' pulses. Their twins sent none. A ring marks each pulse. The two pools now differ by '+n(a.field,3)+' radians across their clocks.'),
+    tide(99,135,'tracks','Take away sensing',
+      'Cut the signal from water to both sets of feelers. Mint marks live swimmers. Gold traces the twins. Must they move together now?',
+      'Cut the signal',a=>'The mean gap is '+n(a.distance,3)+' sites. Cutting the signal leaves the bodies with different clock angles, positions and headings.'),
+    tide(135,171,'water','Take away steering',
+      'The side clocks can still tick. Stop letting them turn the body. Watch the tips of the old curved trails.',
+      'Hold the headings',a=>'The marked body is turning at '+n(a.turn)+' radians per unit time. Its centre still sets its speed and can send a pulse into the water.'),
+    tide(171,235,'water','Let the last beat fall',
+      'Stop forward motion first. Give the swimmers time to beat in place, then switch off their pulses too.',
+      'Stop and listen',a=>'The marked swimmer moves at '+n(a.pace)+' sites per unit time. The pool has received '+a.total+' pulses. The clocks in the water still pull on one another.'),
+    tide(235,269,'echo','Remove every swimmer',
+      'Each thread compares one link with its twin. Mint is stronger here, gold is stronger there. Lift out the bodies without touching a single water clock.',
+      'Lift the swimmers',a=>'There are '+a.bodies+' swimmers. The typical link difference is '+n(a.linkGap,5)+'. Two things still differ in the water, the hands and the links.'),
+    tide(269,309,'water','Make the water look identical',
+      'Give every hand the same direction and free speed. Keep every link. Wait as the clocks turn and the links continue to change.',
+      'Level the clocks',a=>'The angle gap is '+n(a.field,8)+' radians. The link gap moved from '+n(a.flatGap,5)+' to '+n(a.linkGap,5)+'. A photograph of the hands would miss it.'),
+    tide(309,310,'probe','Ask one clock',
+      'Turn only the centre clock a quarter turn in each pool. Each of the four neighbours is now pulled through just one link. Predict their first differences before time moves.',
+      'Turn one hand',a=>'Both pools still agree to '+n(a.field,8)+' radians. Each prediction is the signed difference in the old link strength times 0.04. Which neighbour should answer most strongly?'),
+    tide(310,311,'probe','Take exactly one step',
+      'Compare the four predictions with what the simulation actually does. A clock farther away would have to hear the news through a neighbour first.',
+      'Test the prediction',a=>'The largest reply was '+n(a.peak,8)+' radians. The largest prediction error was '+small(a.residual)+'. Beyond one link the gap was '+n(a.outside,9)+' radians.'),
+    tide(311,658,'tracks','Could a newcomer feel it?',
+      'Place an identical new swimmer in each pool. Neither sends a wake. The small graph measures distances too small to see at pool scale.',
+      'Send two readers',a=>'The paths differ by '+n(a.distance,7)+' sites. A tiny effect of the old links can reach a new body. This says nothing yet about whether it helps the swimmer.')
+  ]
+};
+
+export const walks=[first,scale,space,twist,matter,wake,memory,experience];
 export function walkAt(id,index=0){
   const path=walks.find(t=>t.id===id);
   const stop=Number.isInteger(index)&&path?.items[index];

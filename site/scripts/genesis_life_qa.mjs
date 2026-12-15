@@ -52,9 +52,9 @@ try {
             if(luminance>285)light++;
             if(luminance<130)ink++;
           }
-          if(light<10||ink<10)throw Error(m.id+'/'+lens+' invalid contrast '+light+' '+ink);
+          if(light<10||ink<10)throw Error(m.id+'/'+lens+' '+width+'x'+height+' at '+tick+' invalid contrast '+light+' '+ink);
           const image=send&&c.toDataURL('image/jpeg',.92);
-          if(lens==='close'){
+          if(lens==='close'&&trial.state.live.bodies.length){
             const b=trial.state.live.bodies[trial.state.selected];
             const pos=r.pick(.5,.515,info);
             if(Math.abs(pos.x*64-b.x)>1e-9||Math.abs(pos.y*40-b.y)>1e-9)throw Error('Centre pick failed');

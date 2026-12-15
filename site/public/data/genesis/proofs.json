@@ -3080,6 +3080,193 @@
       ],
       "checked": true
     },
+    "Genesis.Wake.read_after_wait": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 106,
+      "end": 115,
+      "statement": "theorem read_after_wait (N : Finset ι) (θ K L : ι → ℝ) (i q : ι) (ω : ℝ)\n    (adj : q ∈ N) (tilt : θ q - θ i = Real.pi / 2)\n    (flat : ∀ j ∈ N, j ≠ q → θ j = θ i)\n    {a b : ℝ} (ha : a ∈ Set.Icc (0 : ℝ) 4) (hb : b ∈ Set.Icc (0 : ℝ) 4)\n    (hab : a < b) (n : ℕ) (l : L q = aligned^[n] a) (k : K q = aligned^[n] b)\n    (z : ι → ℤ) :\n    0 < 0.04 * ((0.9935 : ℝ)^n * (b - a)) ∧\n    0.04 * ((0.9935 : ℝ)^n * (b - a)) ≤\n      euler N (fun j => θ j + z j * (2 * Real.pi)) K i ω 0.04 -\n      euler N (fun j => θ j + z j * (2 * Real.pi)) L i ω 0.04",
+      "statement_sha256": "b0730fe23d8fb9ac321a2f333106e81b9f770aa04058b50eebcc65152b67fd66",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.first_difference": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 26,
+      "end": 28,
+      "statement": "theorem first_difference (N : Finset ι) (θ K L : ι → ℝ) (i : ι) (ω h : ℝ) :\n    euler N θ K i ω h - euler N θ L i ω h =\n      h * ∑ j ∈ N, (K j - L j) * Real.sin (θ j - θ i)",
+      "statement_sha256": "584e87eaf9467a7d59d6d037fa7d7fee49e2bdb4574a34ce3e06b52c7501d451",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.flat_step": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 34,
+      "end": 35,
+      "statement": "theorem flat_step (N : Finset ι) (K : ι → ℝ) (i : ι) (u ω h : ℝ) :\n    euler N (fun _ => u) K i ω h = u + h * ω",
+      "statement_sha256": "a3c2235a6179b6739272674400b99150da25b4fbfbb61f5d864d8f0ec0db8505",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.flat_wait": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 41,
+      "end": 46,
+      "statement": "theorem flat_wait (N : ι → Finset ι) (K : ℕ → ι → ι → ℝ)\n    (θ : ℕ → ι → ℝ) (u ω : ℕ → ℝ) (chart : ℝ → ℝ) (h : ℝ)\n    (start : ∀ i, θ 0 i = u 0)\n    (clock : ∀ t, u (t+1) = chart (u t + h * ω t))\n    (water : ∀ t i, θ (t+1) i = chart (euler (N i) (θ t) (K t i) i (ω t) h))\n    (n : ℕ) (i : ι) : θ n i = u n",
+      "statement_sha256": "18c12a6ae84ca8feb4810f8f0dba951d1077a5d048ca74f08884d02e2e0f56e2",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.aligned_band": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 59,
+      "end": 60,
+      "statement": "theorem aligned_band {k : ℝ} (hk : k ∈ Set.Icc (0 : ℝ) 4) :\n    aligned k ∈ Set.Icc (0 : ℝ) 4",
+      "statement_sha256": "a221ba5a99ab957fc4364eb0af9f7cf3378f6e4d7f8b7a6561714da45da32098",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.aligned_gap": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 66,
+      "end": 67,
+      "statement": "theorem aligned_gap {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :\n    0.9935 * (b - a) ≤ aligned b - aligned a",
+      "statement_sha256": "07f1f537612c5f4279266dedd024cddad06eb4570d1a9a981493f2283cde1947",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.finite_wait": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 76,
+      "end": 79,
+      "statement": "theorem finite_wait {a b : ℝ} (ha : a ∈ Set.Icc (0 : ℝ) 4)\n    (hb : b ∈ Set.Icc (0 : ℝ) 4) (hab : a < b) (n : ℕ) :\n    0 < (0.9935 : ℝ)^n * (b - a) ∧\n    (0.9935 : ℝ)^n * (b - a) ≤ aligned^[n] b - aligned^[n] a",
+      "statement_sha256": "4684a4920bfeac66a3065095386e9cfb19b09f6eb269fca78fde1b9f70b05656",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.quarter_probe": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 93,
+      "end": 96,
+      "statement": "theorem quarter_probe (N : Finset ι) (θ K L : ι → ℝ) (i q : ι) (ω h : ℝ)\n    (adj : q ∈ N) (tilt : θ q - θ i = Real.pi / 2)\n    (flat : ∀ j ∈ N, j ≠ q → θ j = θ i) :\n    euler N θ K i ω h - euler N θ L i ω h = h * (K q - L q)",
+      "statement_sha256": "1f247017b72f52dcca5e414d351632463dc4921dbb758e663f2c22700bd0bbc4",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.quiet_neighbourhood": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 123,
+      "end": 125,
+      "statement": "theorem quiet_neighbourhood (N : Finset ι) (θ K L : ι → ℝ) (i : ι) (ω h : ℝ)\n    (flat : ∀ j ∈ N, θ j = θ i) :\n    euler N θ K i ω h = euler N θ L i ω h",
+      "statement_sha256": "366610ab6d28b72e71f1c896fed366fa50585abc6fbc5ef2db984bd2e7f447bf",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.probe_margin": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 134,
+      "end": 136,
+      "statement": "theorem probe_margin {x y k l : ℝ} (hk : k ∈ Set.Icc (0 : ℝ) 4)\n    (hl : l ∈ Set.Icc (0 : ℝ) 4) (signal : x - y = 0.04 * (k - l)) :\n    |x - y| ≤ 0.16 ∧ |x - y| < Real.pi",
+      "statement_sha256": "58ec6da7b55ff9f09c1a86c5adeecb199904516ca5917a2d71f5b14a10682a60",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
+    "Genesis.Wake.unique_short_arc": {
+      "repo": "genesis",
+      "file": "Wake.lean",
+      "sha256": "daf171617b9500db6f103257da725be90878fffe83fecbe735f0e1075eedbcdd",
+      "start": 144,
+      "end": 146,
+      "statement": "theorem unique_short_arc {x y : ℝ} (m : ℤ)\n    (hx : |x| < Real.pi) (hy : |y| ≤ Real.pi)\n    (same : x - y = m * (2 * Real.pi)) : x = y",
+      "statement_sha256": "0dad0ef8df3c3540954fa8d412635f3be41623970fdf9225fa969b44b6562c0e",
+      "url": "/data/genesis/Wake.lean",
+      "check": "standalone Lean check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checked": true
+    },
     "Coherence.Visit.opposite_order": {
       "repo": "coherence-core",
       "file": "lean/Motion.lean",

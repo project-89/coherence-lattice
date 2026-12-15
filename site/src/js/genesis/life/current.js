@@ -1,6 +1,8 @@
 import {layer,circle,dot,rim,light,stroke,caption} from './glass.js';
 import {plankton,thread} from './fins.js';
 import {W,H,WAKE_RADIUS,short,period,feeler,localWater} from './pool.js';
+import {centre} from './wake.js';
+import {differences,windings,fieldKey,probeLens,gapTrace,waterClock} from './wake-view.js';
 import {wrap} from '../world/field.js';
 
 // At portrait sizes rotate the entire map one quarter turn. This keeps both
@@ -20,7 +22,7 @@ function waterImage(canvas) {
   const u=new Float32Array(W*H),v=new Float32Array(W*H);
   let out,grain;
   const ridge=x=>1/(1+x*x);
-  return (ctx,f,other,view,w,h)=>{
+  return (ctx,f,other,view,w,h,fine=false)=>{
     const scale=view==='close'?10:Math.min(11,Math.max(5,Math.round(w/98)));
     const cols=W*scale,rows=H*scale;
     if(surface.width!==cols||surface.height!==rows||!out){
@@ -29,7 +31,11 @@ function waterImage(canvas) {
     }
     const data=out.data,compare=view==='tracks',mesh=view==='mesh';
     for(let i=0;i<f.count;i++){
-      u[i]=compare?Math.abs(wrap(f.phase[i]-other.phase[i]))/Math.PI:Math.sin(f.phase[i]);
+      if(compare){
+        const gap=Math.abs(wrap(f.phase[i]-other.phase[i]));
+        // A microradian offset keeps true equality dark even on the log view.
+        u[i]=fine?Math.min(1,Math.log1p(gap*1e6)/Math.log(1001)):gap/Math.PI;
+      }else u[i]=Math.sin(f.phase[i]);
       v[i]=Math.cos(f.phase[i]);
     }
     let k=0;
@@ -43,7 +49,11 @@ function waterImage(canvas) {
         const top=u[a]+s*(u[b]-u[a]), bottom=u[d]+s*(u[e]-u[d]);
         const r=top+t*(bottom-top),noise=grain[k>>2]*.52;
         if(compare) {
-          data[k++]=5+110*r+noise; data[k++]=15+27*r+noise; data[k++]=30+50*r+noise;
+          if(fine){
+            data[k++]=5+205*r*r+noise;data[k++]=15+68*r+noise;data[k++]=30+135*r+noise;
+          }else{
+            data[k++]=5+110*r+noise;data[k++]=15+27*r+noise;data[k++]=30+50*r+noise;
+          }
         } else {
           const q=(1-t)*(v[a]+s*(v[b]-v[a]))+t*(v[d]+s*(v[e]-v[d]));
           const swell=(1+r)*.5, high=swell*swell;
@@ -67,7 +77,7 @@ function waterImage(canvas) {
 
 // Point lights correspond one-to-one with field sites. The analytical lens
 // shows actual bond parameters, with the end points repeated at either edge.
-function sites(c,f,mesh,px) {
+function sites(c,f,mesh,px,hands=mesh) {
   if(mesh) {
     for(const [dx,dy,K] of [[1,0,f.east],[0,1,f.south]]) {
       const paths=Array.from({length:16},()=>new Path2D());
@@ -88,14 +98,14 @@ function sites(c,f,mesh,px) {
   c.beginPath();
   for(let i=0;i<f.count;i++) {
     const x=i%W+.5,y=Math.floor(i/W)+.5, phase=f.phase[i];
-    if(mesh){
+    if(hands){
       c.moveTo(x,y);c.lineTo(x+.3*Math.cos(phase),y+.3*Math.sin(phase));
     } else {
       const r=(.68+.31*Math.cos(phase))*(.055+.28*px);
       c.moveTo(x+r,y);c.arc(x,y,r,0,2*Math.PI);
     }
   }
-  if(mesh){stroke(c,'#ccefff9a',Math.max(.073,.91*px));}
+  if(hands){stroke(c,'#ccefff9a',Math.max(.073,.91*px));}
   else{c.fillStyle='#a1e9ff55';c.fill();}
 }
 
@@ -240,26 +250,38 @@ export function poolRenderer(canvas) {
   let lens;
   return {
     pick(x,y,info){
-      if(info.view==='close')return lens?.pick(x,y)??null;
+      if(info.view==='close'&&lens)return lens.pick(x,y);
+      if(info.view==='probe')return {x:.5,y:.5};
       return projection(info).rotate?{x:y,y:1-x}:{x,y};
     },
     draw(s,p,info) {
       const c=frame(info),{view,width,height}=info;
       const {rotate,a,b,w,h,pixel}=projection(info);
       const pool=view==='twin'?s.twin:s.live, mesh=view==='mesh';
-      if(view==='close'){
+      lens=null;
+      if(view==='probe'&&s.flat)return probeLens(c,s,width,height);
+      if(view==='close'&&pool.bodies.length){
         lens=microscope(pool.bodies[s.selected],width,height);
         closeUp(c,s,info,lens,paint(c,pool.f,s.twin.f,view,w,h));
         return;
       }
       c.save();
       if(rotate){c.translate(width,0);c.rotate(Math.PI/2);}
-      paint(c,pool.f,s.twin.f,view,w,h);
-      rim(c,w,h,.56);
+      if(view!=='echo')paint(c,pool.f,s.twin.f,view==='close'?'water':view,w,h,!!s.test);
+      rim(c,w,h,s.removed===null?.56:.84);
       c.scale(a,b);
-      if(view==='tracks')comparison(c,s,pixel);
+      if(view==='tracks'){
+        if(s.test){
+          c.save();c.globalAlpha=.37;sites(c,pool.f,false,pixel);c.restore();
+          const q=s.test.q,age=s.t-s.test.at;
+          footprint(c,q%W+.5,Math.floor(q/W)+.5,2.7,age,'#ffdae6',pixel);
+        }
+        comparison(c,s,pixel);
+      }
       else {
-        sites(c,pool.f,mesh,pixel);
+        if(view==='echo')differences(c,s,pixel);
+        else sites(c,pool.f,mesh,pixel,mesh||view==='vortices'||!pool.bodies.length);
+        if(view==='vortices')windings(c,pool.f,periodic,pixel);
         for(const d of pool.bodies)footprint(c,d.wx,d.wy,WAKE_RADIUS,s.t-d.last,'#a7ffdc',pixel);
         for(const [i,d] of pool.bodies.entries()){
           periodic(c,d.x,d.y,mesh?3:Math.min(15,s.t*.18+4),()=>{
@@ -272,11 +294,21 @@ export function poolRenderer(canvas) {
       if(drop)footprint(c,drop.x,drop.y,4,s.t-drop.tick,'#ffd290',pixel);
       c.restore();
       const fs=Math.max(9,Math.min(12,width*.02));
+      if(!pool.bodies.length&&view!=='tracks'&&view!=='echo'&&view!=='vortices')
+        waterClock(c,pool.f,s.test?.q??centre(pool.f),width,height,rotate);
+      if(view==='echo'||view==='vortices')fieldKey(c,s,view,width,height);
+      if(view==='probe')caption(c,pool.bodies.length?'Lift swimmers first':'Level clocks first',width/2,height-2*fs,fs);
+      if(view==='close'&&!pool.bodies.length)caption(c,'No swimmers',width/2,height-2*fs,fs);
       if(view==='tracks') {
-        caption(c,'▲  LIVE',width*.31,height-fs*2,fs,'#abffe8');
-        caption(c,'○  TWIN',width*.69,height-fs*2,fs,'#ffdf95');
+        if(s.readers!==null)gapTrace(c,s,width,height);
+        if(s.test)caption(c,'WATER GAP  ·  LOG TO 1 mrad',width/2,height-fs*2,fs,'#ffb9da');
+        if(pool.bodies.length){
+          const span=Math.min(width*.34,213),y=height-fs*(s.test&&width<530?4.1:2);
+          caption(c,'▲  LIVE',width/2-span,y,fs,'#abffe8');
+          caption(c,'○  TWIN',width/2+span,y,fs,'#ffdf95');
+        }else if(!s.test)caption(c,'Phase gap between pools',width/2,height-fs*2,fs,'#ffcede');
       }
-      if(view==='twin')caption(c,'TWIN  ·  '+({same:'IDENTICAL',quiet:'NO WAKES',others:'NO NEIGHBOUR WAKES',fixed:'FIXED BODY LINKS',blind:'NO SENSING'})[p.control],
+      if(view==='twin')caption(c,s.readers!==null?'TWIN  ·  READER':!pool.bodies.length?'TWIN  ·  NO SWIMMERS':'TWIN  ·  '+({same:'IDENTICAL',quiet:'NO WAKES',others:'NO NEIGHBOUR WAKES',fixed:'FIXED BODY LINKS',blind:'NO SENSING'})[p.control],
         width/2,height-fs*2,fs,'#ffdf95');
     }
   };

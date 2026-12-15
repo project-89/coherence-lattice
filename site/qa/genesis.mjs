@@ -485,6 +485,43 @@ async function rooms(){
   console.log(Object.keys(guide.experiments).length+' instruments · '+terms+' clickable symbol occurrences · all proof links and comparison starts checked.');
   check();
 }
+async function wake(){
+  const p=await setup(false);
+  const view=()=>p.$eval('#view-select',el=>el.value);
+  const button=id=>'#actions [data-cmd="act"][data-id="'+id+'"]';
+  for(const size of [desktop,mobile,tiny]){
+    await p.setViewport(size);
+    await openScene(p,'tidepool','&tick=165');
+    await click(p,button('lift'));await loaded(p);
+    assert.equal(await view(),'echo');
+    await fieldCheck(p,'water after removal');
+    await click(p,button('align'));await loaded(p);
+    assert.equal(await view(),'water');
+    if(size===tiny)await click(p,button('match'));
+    if(size===desktop)await p.click('#primary canvas');
+    else await click(p,button('probe'));
+    await loaded(p);
+    assert.equal(await view(),'probe');
+    assert.match(await inspect(p,'#actions'),/Advance once/);
+    await click(p,'#actions [data-cmd=beat]');await loaded(p);
+    assert.equal(await p.$eval('#timeline',el=>+el.value),166);
+    assert.match(await inspect(p,'#lead'),size===tiny?/No difference/:/Only the links/);
+    await fieldCheck(p,'quarter turn');
+    await click(p,'#actions [data-cmd=beat]');await loaded(p);
+    assert.equal(await view(),'tracks');
+    await click(p,command('step'));
+    await click(p,byPanel('readings'));
+    await p.waitForSelector('[data-value=outside]');
+    assert.match(await inspect(p,'[data-value=outside]'),/^0\s*rad$/);
+    assert.match(await inspect(p,'[data-value=bodies]'),/^1$/);
+    await openScene(p,'tidepool','&start=noise&view=vortices&tick=75');
+    assert.equal(await p.$(button('lift')),null);
+    await fieldCheck(p,'random angles without swimmers');
+  }
+  await p.close();check();
+  console.log('Lift, level, test, null control, reader and no-body starts passed on desktop and two phone sizes.');
+}
+
 async function trips(){
   const p=await setup(false);
   let stops=0;
@@ -590,6 +627,7 @@ async function application(){
     await frameHandoff(player,url('/genesis/film/'));
     await player.close();
   }
+  if(!process.argv.includes('--only')||process.argv.includes('wake'))await wake();
   if(!process.argv.includes('--only')||process.argv.includes('twist'))await twist();
   if(!process.argv.includes('--only')||process.argv.includes('discoveries'))await discoveries();
   if(!process.argv.includes('--only')||process.argv.includes('workflow'))await workflow();
