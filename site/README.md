@@ -9,7 +9,19 @@ The homepage sky and the unfolded field at `/research/` share a deterministic nu
 
 Start at `/learn/` for the firefly meadow and guided lessons, `/curriculum/` for the courses, or `/lean/` for an interactive first proof. The homepage can turn a sequence of pulses into a reproducible prompt for the visitor’s agent. The browser only copies the prompt on request.
 
-The build creates the online [manifesto](../docs/MANIFESTO.md) and [vision](../docs/VISION.md) from the two Markdown originals. Keep their [manifesto PDF](../docs/MANIFESTO.pdf) and [vision PDF](../docs/VISION.pdf) alongside them in the mother repository. The site copies each PDF unchanged and verifies the downloads during `npm test`. When editing either essay, update its print edition too.
+The [mission](src/pages/mission/index.html) states what we are testing, the [manifesto](../docs/MANIFESTO.md) sets out the public commitments and the [vision](../docs/VISION.md) explores one possible future. The [editorial and scientific review](docs/MISSION_REVIEW.md) records the two readings and the limits on the research claims.
+
+The web and print editions share the Markdown sources. In the manifesto each second-level heading opens a chapter. The longer vision uses second-level headings for parts and third-level headings for chapters. Keep a blank line between paragraphs. Each chapter fits on one printed page. The renderer uses the local fonts installed by `npm ci` and checks space above the illustration. The static build copies [the manifesto PDF](../docs/MANIFESTO.pdf) and [the vision PDF](../docs/VISION.pdf) unchanged. Agents can fetch the same text through `endpoints.manifesto_md` and `endpoints.vision_md` in `/.well-known/agent.json`.
+
+After editing, run these commands from `site/` with the site and QA dependencies installed. Only editors regenerating the books need `uv`. Stage the PDFs alongside their sources. The site tests check the source digest, return links and downloads.
+
+```sh
+uv run scripts/reading_editions.py
+uv run scripts/reading_editions.py --check
+npm run build && npm test
+node qa/readings.mjs
+npm run qa:navigation
+```
 
 ## Genesis
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
 
@@ -33,15 +34,29 @@ for (const slug of ['manifesto', 'vision']) {
     const page = `/${slug}/`;
     const pdf = page + slug + '.pdf';
     const name = slug.toUpperCase();
-    assert.deepEqual(fs.readFileSync(built(pdf.slice(1))), fs.readFileSync(source(name + '.pdf')));
-
-    const markdown = fs.readFileSync(source(name + '.md'), 'utf8').trim().split(/\r?\n\r?\n/);
+    const book = fs.readFileSync(built(pdf.slice(1)));
+    const manuscript = fs.readFileSync(source(name + '.md'), 'utf8');
+    assert.deepEqual(book, fs.readFileSync(source(name + '.pdf')));
+    const digest = createHash('sha256').update(manuscript.replaceAll('\r\n', '\n')).digest('hex');
+    assert.ok(book.includes('source-sha256-' + digest), 'Refresh the PDF with uv run scripts/reading_editions.py');
+    const guide = JSON.parse(fs.readFileSync(built('.well-known/agent.json'), 'utf8'));
+    assert.equal(guide.endpoints[slug + '_pdf'], pdf);
+    const endpoint = guide.endpoints[slug + '_md'];
+    assert.equal(endpoint, '/docs/' + name + '.md');
+    assert.equal(fs.readFileSync(built(endpoint.slice(1)), 'utf8'), manuscript);
+    const markdown = manuscript.trim().split(/\r?\n\r?\n/);
     const article = fs.readFileSync(built(slug + '/index.html'), 'utf8');
     const text = article.match(/<article\b[^>]*>([\s\S]+?)<\/article>/)[1]
       .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replaceAll('&amp;', '&').replaceAll('&#39;', "'");
     for (const block of markdown) {
       const words = block.replace(/^#+ /, '').replaceAll('*', '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
       assert.ok(text.includes(words), `Missing from ${page} — ${words}`);
+    }
+    const chapterCount = markdown.filter(x => x.startsWith(slug === 'vision' ? '### ' : '## ')).length;
+    for (let i = 1; i <= chapterCount; ++i) {
+      const id = 'section-' + i;
+      assert.ok(book.includes(page + '#' + id), 'Missing return link from print edition to ' + id);
+      assert.ok(article.includes('href="#' + id + '"') && article.includes('id="' + id + '"'));
     }
 
     for (const route of ['/', '/mission/', page]) {
@@ -55,3 +70,16 @@ for (const slug of ['manifesto', 'vision']) {
     }
   });
 }
+
+test('The vision separates its imagined future from the experiments and links to the evidence', () => {
+  const read = file => fs.readFileSync(built(file), 'utf8');
+  const html = read('vision/index.html');
+  const sources = html.split('id="evidence"');
+  assert.equal(sources.length, 2);
+  assert.match(sources[0], /class="evidence-tier"><strong>PROVEN \(Lean 4\)/);
+  assert.match(sources[1], /class="evidence-tier"><strong>PRELIMINARY \/ EXPLORATORY/);
+  assert.match(sources[1], /class="evidence-tier"><strong>HYPOTHESIS/);
+  for (const page of ['mission/index.html', 'agents/index.html', 'llms.txt', 'llms-full.txt', 'agents.txt']) {
+    assert.ok(read(page).includes('vision/#evidence'), page);
+  }
+});

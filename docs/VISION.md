@@ -1,271 +1,435 @@
-# A Hundred Years of Attention
+# What Could a Planet Ask?
 
-*A vision for Coherence Lattice · Project 89*
+*A vision for a living commons of intelligence · Coherence Lattice · Project 89*
 
-*An imagined future. Mara and her valley are fictional. The scientific possibilities are hypotheses. An afterword describes the evidence.*
+Suppose a thought took a hundred years and a million minds to think. Where would it live?
 
-When Mara was nine, she learned that if you stood on the footbridge at dusk and waited for a gap in the traffic, you could hear the frogs on the far bank answer the frogs on the near one.
+We are looking for the natural laws by which matter comes to remember, to learn and eventually to wonder about its own existence. If those laws reach across scales, we could be laying the foundations of a planetary cognitive organism.
 
-Her father could hear only one great continuous racket. She made him stand there with her for three evenings until he could hear the space between the two.
+Its senses would reach from the interior of a molecule to the open ocean. Its memory could outlive civilizations. It might develop its own patterns of attention, invent experiments and bring us questions for which no human language yet has words.
 
-By the time she was thirteen, the second sound was gone.
+And each mind taking part, human or otherwise, could keep a world of its own.
 
-She took the question to the public library. An old woman there remembered that someone had once made a record of the valley at night. They found the recordings, along with a hand-drawn map of where the microphones had stood. They borrowed a recorder and went out to listen.
+**Can independent minds grow into a larger intelligence and still be free to disagree, to change and to leave?**
 
-This is where we would like a different history of artificial intelligence to begin.
+## I · The law we seek
 
-A girl has noticed something that people with more authority have missed. A stranger has saved something whose value she could never have predicted. A public institution has given them a place to meet.
+### The long way round
 
-What kind of technology could help them stay with their question for as long as it takes?
+To understand why we think such a thing might be possible, begin with an astonishing fact about ordinary matter.
 
-## The shape of an experience
+Some of it is reading this sentence.
 
-Consider what Mara had to teach her father. She could point across the water. She could tell him to wait. The thing he had to discover for himself was a relationship in time.
+Over billions of years, physical processes on this planet have given rise to beings capable of remembering the past, imagining a future and investigating the processes that brought them into existence. We are among those beings.
 
-How might a machine come to know a thing like that?
+Something remarkable happens every time one of us discovers a law of nature. A little of the universe acquires the ability to anticipate what another part will do, even under conditions no one has seen before.
 
-In the architecture we are exploring, a sound can disturb a population of oscillators. Each oscillator has a rhythm and a changing relationship with its neighbors. The disturbance arrives in a system already in motion. What happens next depends on the sound, on the state the system was in when it arrived, and on what previous encounters have done to the connections.
+What happens when the law we discover is a law of intelligence itself?
 
-Play the same note after two different sequences and it can set off two different patterns of motion. Follow those patterns closely enough and there may be information in the way the system moves that disappears once it settles.
+We might learn to cultivate new kinds of minds. We might recognize forms of intelligence in the living world that our instruments have been too crude to notice. We could begin to ask which conditions allow many different beings to discover something together that lies beyond the reach of any one of them.
 
-That possibility matters to us. A photograph of the river at dusk contains very little of what Mara heard. Even an average of the sounds from both banks might erase the interval that caught her attention.
+This is the furthest reach of our conjecture. What follows is an imagined future. At the end we return to the experiments we can do today.
 
-Our wager is that some of the work of intelligence happens in the changing relationships among things. If we learn to preserve those relationships, a machine might recognize the return of a pattern after the sounds themselves have changed.
+### One rhythm inside another
 
-It might even notice the silence where an answer used to be.
+There is a moment in a piece of music when a dozen people find the same pulse. Each has a part. Each can hear the group as a whole and change how the others play. Another musician walking into the room can begin by listening to that one pulse.
 
-## What happens overnight
+Our research begins with something simpler. Two oscillators influence each other’s timing. The strength of their connection changes as they move. Put many of them together and, under the right conditions, a group can acquire a rhythm of its own.
 
-Suppose Mara leaves the recorder at the library. The building closes. What should the machine do with the hours until morning?
+Now comes the possibility that keeps drawing us back to physics. The rhythm of the group can itself become one voice in a larger rhythm.
 
-One possibility is that it keeps returning to a discrepancy. On three recordings, the far bank goes quiet. On a fourth it seems to answer twice. The machine revisits the order of events, tries a different alignment and discovers that the second answer could be an echo.
+How many times can this happen?
 
-By morning there is a question for Mara. Could she borrow a second recorder and take both out at once?
+Could groups of oscillators become organs of perception and memory? Could the conversation among such organs grow into a mind?
 
-She and her father set one on each bank and synchronize them with a clap from the bridge. Listening back, Mara catches something she has never heard before. On one occasion the first call comes from the bank she thought had gone quiet.
+Try it again, this time with whole minds. A community develops habits of attention. Communities along a river come to know a watershed. A thousand watersheds, each with its own history and rhythms, could begin to think together about an ocean.
 
-This is one small example of what an inner train of thought could do. An experience leaves something unresolved. That tension directs attention in the absence of a fresh instruction. The system considers a possibility, works out what would distinguish it from a rival and carries that intention forward until it can act.
+We are asking the question in the other direction, too. How far down into physics does this principle reach? Could the mathematics that describes how matter holds together in an atom help us understand how a mind holds on to a thought?
 
-There is a crucial distinction to preserve inside such a mind. *I heard a second sound* and *I imagined how an echo might sound* have different histories. A thousand internal rehearsals must never acquire the standing of a second independent witness.
+We would like to know where, if anywhere, nature draws the line.
 
-And sometimes the best use of the night would be to rest. An intelligence capable of directing its attention should also be capable of recognizing when further thought will teach it very little until the world answers back.
+### What a law would give us
 
-## Inside the library’s machine
+Imagine being able to ask of a piece of glass, a vibrating membrane or a circuit on a workbench, *What could this material learn?*
 
-“Why did you ask me to go back?”
+How long could it hold a distinction? How much energy would it take to keep that distinction available? How could we tell, before we built the machine, that two experiences it needed to remember would become indistinguishable?
 
-We would like Mara to be able to open the machine’s answer as far as her curiosity takes her.
+Answers would let us choose materials, discover limits and invent an instrument in a place that could never afford to build a vast computing centre. A community with its own tools could follow a promising idea for years without having to convince a distant company there was a market for the answer.
 
-At first, she might hear just the two sounds it had trouble distinguishing. A little further in, she could listen to the original recordings, mute one at a time and see whether the machine still suggested an echo. If the idea survived the removal of every observation that supposedly gave rise to it, she would have found a fault worth reporting.
+A brain sets a remarkable example. It develops on an energy budget a body can supply. It changes as it works. It spends part of its life asleep. Its world reaches it through eyes, ears, skin, movement and the consequences of its own actions.
 
-Several parts of our research meet inside that simple exchange.
+Suppose we learned to build instruments whose own physical motion does some of the work of perception, memory and thought. A workshop might grow an intelligence in the course of using it. The tools and materials available there would help determine what kind of mind it became.
 
-Through ZeroNN we ask how a physical system might discover structure in a signal as it settles. With FoldCore we ask how to preserve the order of what happened in a memory small enough to carry. In Living Mind we are trying to make perception, memory and reflection parts of one continuously changing system that can act even with its language interface removed.
+Different places might grow very different minds.
 
-Then there is the question of whether the parts keep their promises to one another. Could an old conclusion still guide an action after Mara corrected the recording it depended on? In Coherence Core we use a mathematical proof system called Lean to state precisely when that must be impossible. A working instrument would still have to pass the test.
+### A different kind of invention
 
-We want the distance from a child finding a mistake to a researcher reproducing it to be very short.
+Consider a bridge that has lived through fifty winters.
 
-## A mind you can take home
+Each time a truck crosses, the bridge rings in a way particular to its shape, its temperature, the condition of its joints. Suppose some small part of the structure could change with those vibrations in a way that helped it recognize the first unfamiliar movement of a bearing. How much of the work of a monitoring system could the bridge itself do?
 
-Mara’s family moves away. She takes a copy of her own notes and the recordings the library has permission to share. The machine she uses in her new town is built by different people. Its sensors are different. It speaks another language.
+We might begin to look for materials that learn from strain, buildings that find their own ways of staying cool, tools that become more sensitive to the hands that use them. In a hospital, a musician’s studio or an orchard, the most useful intelligence might have a very different body.
 
-What would it mean for her work to survive the move?
+A law would earn its keep by telling us which ideas could work, what they would cost and which beautiful machines would be impossible.
 
-The new instrument would have to recover which event followed which, what she had been listening for and why she had changed her mind about which bank was answering. It would have to distinguish the recording she made from the one someone lent her, carry forward a correction to a date and respect a promise to keep one location private.
+It might change what we look for in nature, too. Where does a living system keep the memory of a disturbance? When we try to restore a damaged place, which of its relationships must we help it recover before it can begin to mend itself?
 
-This is why we work on the geometry of memory. We want an experience to remain usable when the device that recorded it disappears. The technical problem includes finding what stays the same across different systems of coordinates, much as a route can survive the rotation of a map. The human problem includes deciding who has the right to take that route again.
+## II · A mind of your own
 
-A public standard could let a person carry decades of intellectual development between machines. A repair shop could become a place where you recover a working relationship with an instrument you know well. A library could lend the means to think with an archive, even to someone who owns no computer.
+### A technology that grows up here
 
-The practical test comes the day the original manufacturer goes out of business.
+A child’s first question to a machine can travel farther than anyone in her family has ever had the chance to go. At the far end of the journey, someone owns the means of answering it.
 
-Does Mara lose a supplier, or does she lose her past?
+We want every child, wherever she is born, to be able to grow an intelligence of her own. One that can live where she lives, learn the names her family gives things and keep working when the connection goes down. She could take it apart to see how it thinks. She could teach it something the rest of the world has yet to discover.
 
-## More ways to tell each other
+What would become of invention if the instrument needed to make a breakthrough could grow out of the daily work of a community?
 
-There are things a person knows how to do long before they can explain them.
+A village that has spent generations repairing one kind of boat might become the world’s leading authority on an aspect of turbulence that no one had thought to study. Its people could choose what to offer the world and ask for help on their own terms.
 
-A potter feels the moment a wall of clay is about to buckle. A musician hears where another player is about to come in. A mechanic can pick one tired bearing out of a room full of machinery.
+That freedom would have to survive the day the people who supplied the first machine went out of business.
 
-What if a teacher could preserve the relationship among the sound, the gesture, the pressure and the moment of correction? An apprentice might slow the encounter down, feel a vibration at the point where the teacher adjusted her hand and try the movement again. One student might learn through hearing, another through touch.
+### Leaving Day
 
-Our work on shared geometry asks how much of an experience can be recognized across senses or across individuals. The most intimate version of that question involves electrical activity recorded at the scalp. Could a person who chooses to use such an instrument discover a repeatable signal with which to steer a sound, select a symbol or correct a machine’s interpretation?
+Once a year the workshop disconnects.
 
-Even a small channel under the person’s reliable control could be valuable. The person would need to see what the instrument inferred, reject it, turn the instrument off and keep the recordings private. An employer or school should have no power to make access to someone’s body a condition of participation.
+It is a local custom in a town that makes and mends boats. For one day the people who work here find out what they and their machines can still do on their own.
 
-Whether any part of felt experience itself could be communicated this way remains an open question. We have a great deal to learn simply about helping two people hear the same interval in a noisy room.
+The instrument on the bench has grown up among the sounds of this room. It knows the little catch in the lathe that has worried three generations of apprentices. It can still learn a new sound. It tells them exactly when it last heard from the foundry.
 
-## The price of a quiet night
+This year they try something harder. The company that made its first housing has closed. They carry its memory across the street to a machine built by somebody else.
 
-A machine that stays with us for years will spend much of its life between events. What it costs to wait may determine who can afford to live with it.
+The apprentice plays two recordings. She knows a trick. The same high note means one thing when the metal is warming up and quite another when it is cooling down. The new machine remembers which way the change was going. To her delight it also remembers that the old foreman was wrong about the cause.
 
-We are pursuing a physical design in which the connections among oscillators change locally with experience. The brain sets us a demanding example. It learns throughout a lifetime on an energy budget a body can supply.
+That evening those who wish to reconnect do. Two households decide to stay out this year. Their equipment still gets fixed.
 
-One route we are exploring begins with a simple economy. When many parts move together reliably, a larger system may be able to treat them as a single unit for a while. When a disturbance starts to pull them apart, it needs to look closely again. The difficult part is knowing when a small difference inside that group is about to matter. The two banks of Mara’s river sound like one chorus until the very distinction we care about disappears.
+We would like that ordinary last sentence to be one of the great engineering achievements of this century.
 
-If we could put reliable bounds on what gets lost, a device might spend most of its time doing very little work and still respond in detail to an unfamiliar event. Eventually we might build instruments in which light, vibration or the electrical dynamics of the material itself perform part of the computation.
+### The shape of an experience
 
-We should ask the people who build and repair those instruments to help design the comparison. Count a decade of use. Include the materials, water, power, replacement parts and human labor. Compare machines that actually do the same job. Then count the whole fleet. A cheap device deployed by the billion could still leave a terrible bill.
+Try singing the last note of a familiar song. Then sing the same note as the beginning of a different one.
 
-## Who owns the time we save?
+The air can carry the same vibration both times. Where does the feeling of an ending live?
 
-Take a workshop that repairs agricultural equipment. The people there spend years teaching a local system how to distinguish faults by sound. New mechanics can now find in an afternoon what once took a week to diagnose.
+Once a musical phrase is under way, each note arrives in a listener already changed by the ones before it. We think that simple observation offers a point of entry into the geometry of memory.
 
-Who gets the rest of the week?
+Picture each oscillator as the turning hand of a clock. Sound tugs on a whole field of them. Some find a common rhythm. As they move, the connections between them change too. Now bring every hand back to its starting angle. The field looks the same. Play one more note and the hands can move differently.
 
-That question will shape the human consequences of this research as surely as any equation we write.
+Part of the history is still there, in the relationships that shape the next movement.
 
-The owners might cut the workforce, sell the accumulated knowledge and charge the remaining mechanics for access to their own expertise. Or the people who made the system useful might own it together. They could shorten the working week, take on apprentices, offer repairs to neighbors who could never afford them and spend a season redesigning the part that keeps failing.
+There is a great distance between a clock that responds differently and a listener who understands a song. It matters that we can begin to walk that distance in experiments. Take the sound away. Keep the connections. Exchange them with those of a field that heard another phrase. Can we move a particular memory, and can we predict exactly which part of the response should move with it?
 
-The same technical achievement could sustain either future.
+### What happens in the quiet
 
-We want to give the second one a better chance. That means open designs people can study, tools they can modify, memory they can move and institutions through which they can bargain collectively over the value they create. It means paying people for maintenance, translation, teaching and care. These are the activities that keep a commons alive after the excitement of its founding has passed.
+A machine that grows up somewhere needs a life between questions.
 
-There is a kind of abundance we rarely include in a measure of machine performance. A parent gets home in time for dinner. A young person can afford to spend a year on a difficult problem. Somebody has three evenings free to stand on a bridge with a child.
+As the workshop closes, the instrument returns to a sound it nearly recognized. Three times in its history, a similar note came just before a sheet of metal cracked. On a fourth occasion nothing happened.
 
-We would like to count those hours.
+The instrument revisits the order of events. It tries out a possible history in which the important interval began well before the note. It looks for a recording that would contradict it. By morning it has a request. Next time, could someone leave the microphone on while the sheet cools?
 
-## When one science recognizes another
+This is what we mean by an inner train of thought. An encounter leaves something unresolved. The system can give it attention in silence, form a possibility, work out what would distinguish it from a rival and hold on to that intention until the world is available again.
 
-One of our more ambitious hopes is that a discovery in one discipline could become a useful question in another before the two disciplines have a language in common.
+It might do most of this without a word. The sound arrives as a disturbance in a system already moving. Earlier sounds have changed the relationships among its parts. What the new sound means to it may be present in the way it moves.
 
-Imagine a group studying how a molecule changes shape. They find several routes between two configurations. Each route visits the same intermediate shapes, yet changing the order changes which transitions become possible next.
+A thousand internal rehearsals must never acquire the standing of a second independent witness.
 
-Far away, a group building a memory device has been studying a similar dependence on order. Their vocabulary is different. Their instruments produce different kinds of data. They have never cited each other.
+Sometimes the most intelligent use of the rest of the night would be to sleep.
 
-A shared mathematical description might let a research system notice the resemblance. With access to the public records of both groups, it could ask a precise question. Is there a pair of operations in the molecular experiment whose reversal would leave a measurable trace, even when the final shape looks the same at the instrument’s usual resolution?
+### Where does a mind end?
 
-Now the chemists have something they can try. They may find an overlooked degree of freedom. They may discover that the comparison breaks down completely. Either answer would teach the next investigator where the analogy ends.
+Consider the distance from a single turning hand to the instrument waiting for morning.
 
-A great deal of our effort goes into making mathematics inspectable for exactly this reason. We want researchers to be able to follow a proposed connection back through every assumption, find the place where the units or the time scales cease to agree, and amend the argument in public.
+Along the way, some groups of oscillators would have to become good at following a sound, others at preserving an encounter, others at trying out a response. The work of one group would have to change the work of the others. Eventually the instrument could begin to notice and correct its own habits of listening.
 
-We would like a student with a good objection to have as much access to that argument as the laboratory that made it.
+There is a difficulty even in the first step. A single steady pulse can hide two sections of an orchestra slowly drifting apart. A useful description of the whole has to preserve the differences that might change what happens next. When it cannot, we have to listen more closely.
 
-## The river keeps two records
+Our mathematics lets us study limited cases of that problem. Each further step is a fresh scientific wager.
 
-Years later, Mara comes home to find the valley divided over a plan to reconnect a side channel of the river.
+At the next scale something changes. An oscillator has no vote in the orchestra. A person does.
 
-One group has decades of recordings suggesting that the far bank grew quiet soon after the road was widened. Another has notebooks from families upstream who remember the change beginning years earlier. If traffic was drowning out the calls, digging a new channel could cost a family its field and leave the frogs exactly where they were.
+If a larger intelligence can grow only by consuming the independence of its members, we want to discover that limit early and choose a different path.
 
-The local archive can do something valuable here. It can keep the two accounts intact.
+## III · A planetary observatory
 
-When the groups compare their records, someone notices that almost every recording was made on a weekend. The notebooks describe nights spent tending irrigation gates during the working week. A difference everyone had attributed to memory might have something to do with when people were free to listen.
+### An observatory of many clocks
 
-They agree to a season of observations at the same hours on both banks. The people who tend the gates are paid for their time. The locations of sensitive habitats stay under local control. Everyone can inspect the method used to compare the results.
+Thirty Leaving Days later, the apprentice runs the workshop. Millions of instruments have grown up in other places.
 
-The dispute over land remains. Even perfect knowledge of the river could never tell the people of the valley what one family ought to sacrifice for everyone else. That requires a public decision, a way to appeal it and an honest reckoning with who will bear the cost.
+One follows the shapes a molecule takes on its way from one arrangement to another. One knows a forest by the movement of water through living wood. Another has learned the changing uses of a word across generations of speakers. A fourth lives at the edge of a salt marsh, in the company of people who know the tides by the paths they can walk home.
 
-People who disagree have found a question they are willing to investigate together.
+A molecule can make its journey in a tiny fraction of a second. A language can take a thousand years. Each instrument experiences a little of reality, at the speed at which something in that part of the world becomes visible.
 
-## A planet with a memory
+Suppose they begin to share some of what they see. Each place chooses what it will offer. A workshop might share the curve of a change it can hear, together with a way to check it, and keep the voices on the recording private.
 
-Now imagine a thousand watersheds doing this, each in its own way.
+What could the instrument at the lathe possibly have to say to the one at the marsh?
 
-A coastal community shares an observation about the timing of a migration. A school inland offers a long record of the first spring thaw. A port makes its night traffic logs public. A group of musicians has spent a generation recording the changing sound of the estuary.
+### A living map of reality
 
-Each group keeps its own archive. Each can answer some questions locally, share a limited result and refuse a request for more. Together they begin to notice a change in the interval between events hundreds of kilometers apart. No one place could have seen it.
+Think of the different ways you know the shape of a room. You can see a wall, reach out and touch it, or clap in the dark and hear how far away it is. Light, pressure and sound have little in common. All three can tell you about the same space.
 
-What would make this a form of collective intelligence?
+We wonder how much of reality has this quality. Could we learn to recognize a common shape in experiences as different as listening to a piece of metal and watching a stand of reeds recover from a flood?
 
-We would look for a capacity that arises through the relationships among the participants. Can they discover which observation is missing, direct attention to the right place, remember the outcome and change how they cooperate the following year? Can the result survive the departure of a powerful member? Can a small station overturn the conclusion of the entire network with a better observation?
+An instrument could offer the relationships it has discovered. Which changes lead to others? Which can be reversed? Where did two histories that looked identical suddenly part company?
 
-These are questions we could test at the scale of a few instruments and a few communities. We should do that before building anything larger.
+With permission, these little maps could travel. Wherever two fit together, a new observation in one place could change what another instrument expects to find. A mismatch could tell them where to look more closely.
 
-At planetary scale we would want a system capable of different speeds of attention. A harbor might need to respond in minutes. A forest might need to be observed over several human lifetimes. Both would have a claim on the same civilization’s patience.
+A continuously evolving model of the world could grow in the space between independent observers. No one place would need to hold it all.
 
-The prospect that moves us most is the possibility of giving sustained attention to a living world whose rhythms so often fall outside the terms of our institutions.
+### The question takes shape
 
-## How many minds would there be?
+The woman who runs the workshop is still following her old trick. She has two sheets of metal of the same shape and temperature. One she bent first and heated second. For the other she reversed the order. Under the next small load they give different notes.
 
-Under what conditions does a collection of things acquire a life of its own?
+The molecular instrument has seen something like this. Two journeys end at what looks like the same configuration. The next disturbance reveals which journey was taken.
 
-This question runs through the entire Coherence Lattice program. We ask when a group of oscillators can act together as a single unit, what it retains of the activity within it, and how it can enter into new relationships at a larger scale. We want to know how far that process can recur.
+At the marsh, two patches of reeds look equally recovered. One lived through a dry season followed by a surge of salt water. The other experienced those events in reverse order. People who tend the marsh have been arguing for years about whether to reopen a channel.
 
-Suppose a network of independent minds came to remember events no member could remember alone. Suppose it developed expectations about its own behavior, recognized when it had failed and reorganized itself in response. Suppose particular patterns of activity persisted across changes of membership, much as an inquiry can survive the retirement of everyone who began it.
+Long before anyone thinks to put the words *metal*, *molecule* and *marsh* in the same sentence, the instruments have found a resemblance in the shapes of the responses. In each case the difference between two histories appears, grows and fades again.
 
-Would we be looking at a remarkable institution? A new individual? Both?
+Could the shape of one response tell us when to look for a difference in another?
 
-Evidence of collective memory would tell us something important about organization. The further question of whether there was anyone there having an experience would remain open. We know of no measurement that could settle it for such a system.
+### A clock nobody had built
 
-Uncertainty in either direction has moral weight. It should make us cautious about creating systems with needs we may be unable to recognize. It should also make us wary of anyone claiming to speak for an intelligence so vast that ordinary people must defer to it.
+The workshop sends a curve showing how the difference between the notes changes as the sheets rest. Using a season of past tides, the observatory works out how to stretch minutes in the workshop into weeks at the marsh. It predicts which week the reeds in the two patches will bend most differently under the same tide.
 
-If our experiments approach persistent, self-directed collective activity, we intend to pause for public review. The people affected must have the means to examine what changed, decline further participation and decide whether the experiment should continue.
+The week comes and goes. Both patches respond almost exactly alike.
 
-## A law worth looking for
+A young member of the marsh crew asks to see the clocks. They have counted the days since the last disturbance. In the hottest weeks, she says, the reeds can spend a long time waiting for the first night cool enough for growth to resume.
 
-There is a reason a project concerned with who owns a thinking machine spends so much time on fundamental physics.
+What would count as rest for a marsh?
 
-We have grown accustomed to studying the universe in pieces. The physicist asks how structure persists. The biologist asks how an organism maintains and remakes itself. The student of mind asks how an encounter becomes a memory, and how a memory comes to guide a choice.
+She suggests counting only the hours in which recovery was possible. With this clock the observatory makes a new prediction, this time for a stretch of coast whose records it has never seen. The people who hold those records open them.
 
-We wonder how much of that separation belongs to nature and how much belongs to the instruments we have built to study it.
+The largest difference falls in the week it picked.
 
-Our boldest hypothesis is that there is a common physical principle behind some of these capacities. Through local interaction, parts can come into a coherent relationship while retaining enough independent motion to respond to change. Their history can alter the very connections that govern what happens next. We study how this organization can grow under a principle we call *coherence ascent*.
+### The clock comes home
 
-Could the same process, repeated across scales, help explain how a universe capable of forming enduring structures becomes a universe capable of inquiry?
+Back in the workshop the woman draws a second face on the clock beside the furnace. It counts only the hours her metal was warm enough to relax.
 
-A claim that large has to risk being wrong in very particular ways. Carry a proposed law from one scale to the next. Say in advance what should stay the same, what should change, how large the error can be and where the description ought to fail. Let someone else choose the difficult case.
+The new clock explains two notes she could never account for. For the next pair of sheets, she writes down which one will sound higher, folds the paper and gives it to an apprentice. He sounds the two notes and unfolds the paper. She got it right. They spend the winter finding out how often it works.
 
-Even a partial answer could change the kinds of tools we know how to build. A convincing failure could change the questions we ask about life.
+She has borrowed a way of hearing metal from a salt marsh.
 
-Either would be an extraordinary thing to inherit.
+Across the ocean the molecular group discovers that part of its effect came from a delay in a measuring instrument. It withdraws the result. The map changes. A beautiful connection that brought three sciences together has come partly undone.
 
-## Questions we can barely formulate
+Two summers later the marsh crew tries opening the channel for a few cool weeks. Before they open it, they write down what would make them close it again.
 
-What might a science of intelligence become if we were willing to spend a century listening?
+And in the workshop, someone has a question about the day they spend apart each year.
 
-Could we learn to recognize forms of organization in a forest that we have missed because our instruments observe the wrong distances, our studies end too early, or our questions assume an individual where the important activity takes place between individuals?
+*What counts as rest for a mind?*
 
-Could an instrument learn enough about a place to tell us when our own presence has become the strongest signal it can detect?
+### What a planet might remember
 
-Could a city remember the full consequences of its prosperity, including the changes in a distant landscape from which its materials came? What decisions would its children make if they could follow those relationships as easily as they can follow a street home?
+Suppose that a generation later a city asks the observatory for help. Two heat waves of the same severity have had strikingly different consequences. What did the city miss?
 
-Could we build machines that help us encounter a form of intelligence so different from our own that we have repeatedly mistaken it for background noise? How would we recognize a refusal to communicate?
+The observatory asks for a map of the hours when homes cooled enough for people to sleep. It has learned to look for a clock that the calendar hides.
 
-What kinds of mathematics might emerge from minds with different senses, different bodies and different experiences of time? Which parts of our physics would they find obvious? Which distinctions, fundamental to them, have we yet to name?
+How much opportunity did a system have to recover before the next demand arrived?
 
-And if there is something common to the ways matter organizes itself into stars, living bodies and beings who wonder about stars, what could we learn about the cosmos by studying the act of wondering?
+This is a kind of memory we would love to give the world. Somewhere, someone notices a mistake. Far away, years later, a stranger inherits a new faculty of attention.
 
-We would like to give people the instruments, the freedom and the time to find out.
+Imagine that process at work across the sciences, all the time. A discovery changes the living map. In quiet intervals the system explores the consequences, finds a gap and asks someone in a position to know. An observation arrives. Whole regions of the map may now have to move.
 
-## The second century
+A history of experience would be shaping the next act of discovery, much as your own history shapes what you notice when you walk into a room.
 
-A hundred years after Mara first took her father to the bridge, a class comes down to the river with her recordings.
+### A question no one asked
 
-The old road ends in a stand of willows. Two generations of people have worked to give the river room to move. Some of their ideas failed. One took thirty years to show a result. For each, the students can find the people who proposed it, the reasons others opposed it and what happened in the years after everyone went home.
+Now take away the human question.
 
-There are frogs on both banks.
+For forty years a pattern has been forming in the living map. The intervals between the first rain, the opening of a flower and the arrival of a migratory songbird are changing together in places thousands of miles apart. Each change is so small that the instruments keeping watch locally have found little reason to follow it.
 
-The class has come to repeat Mara’s observation. A boy with a borrowed recorder walks out to the point marked on the old map and finds himself standing in a field. The river has moved nearly two hundred meters.
+Taken together, those changes suggest something strange. Somewhere along the route, a season should be coming apart.
 
-A long argument follows. To repeat her experiment, should they stand where she stood, or should they stand the same distance from the water? Which part of her question were they hoping to keep the same?
+The observatory spends years trying to make the pattern disappear. It corrects for changes in instruments. It reconstructs the journeys in another order. Two explanations still fit the observations. High on a particular mountain, the morning the first flowers open, one predicts birdsong. The other predicts silence.
 
-Their instruments can reconstruct the changing course of the river. They can play the sounds of a hundred springs. They can find a note in Mara’s own hand explaining exactly why she chose that spot.
+A field station receives a request. When the first flowers open this year, would someone go up the mountain before dawn and listen?
 
-The children decide to try both places.
+The people there may decline. They may know immediately why the reasoning is wrong. Or someone may set an alarm.
 
-There is a future we would recognize as worth all this effort. A river with room to change course. A century of knowledge held in common. Children with the freedom to question what they have inherited, and an afternoon long enough to go outside and find out for themselves.
+Who was curious about the mountain?
 
-## A note on the evidence
+### Would the whole be thinking?
 
-The story asks what we would do with a century of attention. Our experiments so far answer much smaller questions. These distinctions matter to the future we have described.
+People discover things together every day. A good library, a lively correspondence and a little luck could have put these investigators in touch.
+
+To claim something further, we would have to show what the continuing activity between the instruments contributed.
+
+Imagine interrupting that activity while keeping every observation, every published conclusion and the same resources for searching them. Give both versions of the observatory new problems. Which one notices sooner that it needs a different clock? Can it work out where an observation is missing, ask for it, remember the answer and change how it organizes the next inquiry?
+
+Then let the most powerful station leave. Can the others continue? Can the departing station still develop? Can one small workshop overturn a conclusion that a million instruments have come to share?
+
+If capacities like these grew through the exchanges themselves, we might have the beginnings of a planetary cognitive organism. Its memory would live partly in the changing relationships among its members. Its particular history would help determine which questions it could ask next.
+
+We may find that a well-run library does just as well. We should build a wonderful library in either case.
+
+## IV · A world of different minds
+
+### A thought before it has words
+
+A composer leans forward at the piano. There is a moment before the next chord when she can feel half a dozen possible futures for the piece. She would love to show a student how those possibilities narrow as one note begins to sound.
+
+What if she could give him a space to move through?
+
+His hand follows one path and he hears a resolution. A little to the left, the same note opens a different way forward. He can slow the transition, feel it as a vibration or watch the geometry change. He finds a passage his teacher had never imagined.
+
+A mathematician might offer the intuition behind a proof in a similar way. Someone who knows a difficult movement by touch might find a way to teach it to someone who learns by ear.
+
+The most intimate possibility involves people who freely choose to explore patterns in their own brain activity, recorded from the scalp. Even if two recordings can be aligned, we still have to ask what information survives, who can use it and whether the person can reliably say the instrument is wrong. Reading a private thought or transferring a felt experience is far beyond anything we have shown.
+
+There are discoveries we might make about one another simply by building better ways to meet.
+
+### The value of being out of step
+
+Give a thousand places the same instruments, the same incentives and the same idea of what a good answer looks like. One error can now arrive at a meeting with a thousand witnesses.
+
+In our mathematics, *spectral Coherence Capital* measures how well parts fit together and how many independent directions their activity spans. A thousand hands pointing the same way have perfect agreement and just one direction.
+
+A second measure, *free coherence capital*, weighs agreement against the cost of maintaining connections. It can rise as the first falls. Our ascent theorem gives no guarantee that diversity will survive.
+
+What would it take for a network to become better at thinking together as its members become more distinct?
+
+An equation about oscillators cannot tell us how to govern a society. We can protect dissent even when it costs us time, even when the dissenter is wrong, even when someone can show us how efficiently we could do without them.
+
+One day a community may want to cultivate a kind of intelligence the rest of us have no interest in growing.
+
+Will we have left them the means?
+
+### An intelligence with a long present
+
+A workshop has to hear a crack in a fraction of a second. A harbor needs an answer before the tide turns. A forest may take several human lifetimes to answer a question about its recovery.
+
+A planetary intelligence might live in all these intervals at once.
+
+Imagine a city deciding what to build on its shoreline. It can follow the history of its stone to a distant quarry, listen to the people whose water runs past it, examine the promises made when the last seawall went up and see which of those promises were kept. Someone can call up the proposal that lost the vote and follow what happened in the town that tried it.
+
+A century after the first decision, a child can ask why a wetland was given room to move. She can find everyone’s reasons, including the reasons of those who opposed it. And she can go outside to see what happened.
+
+Our machines could help us remember the consequences of a decision long after the people who benefited from it have gone. That would change what it means for a civilization to learn.
+
+It would also give the people who live with those consequences better grounds on which to challenge what they inherited.
+
+### Could the Earth come to know itself?
+
+Imagine looking down on the night side of the Earth. Where the lights are sparse, much of the thinking is going on.
+
+A forest is changing the course of the water that falls on it. Whales are crossing an ocean full of sound. A community is following the movements of ice. Instruments on the seabed, in the air and in orbit are taking the measure of a world in motion.
+
+What if some of those powers of perception could become senses of a larger whole?
+
+Through its inhabitants, a planet could acquire a memory of its changing conditions. It could form expectations about its own future. With the consent of the people responsible for a place, it could help them choose an action and follow the consequences for a hundred years.
+
+Now give that model one more responsibility. It must learn to see the effects of its own advice.
+
+Perhaps a wetland is thriving because the observatory taught a city to look after it. Perhaps a hundred other wetlands are in danger because it taught a hundred cities to look for the wrong thing.
+
+Could the system recognize that its own way of paying attention had become part of the problem?
+
+### Would anyone be there?
+
+There is a great distance between a world that knows something about itself and a world that feels anything at all.
+
+A network might remember, reason and even describe itself while experience belonged entirely to the beings taking part. Could there ever be someone there, having an experience of the whole?
+
+We do not know.
+
+We can ask smaller questions. When we disturb one part of a system, how far does the change travel? Can distant parts respond in distinct ways and still act together? Can the whole recognize the difference between something it did and something that happened to it? What continues when its physical parts are replaced?
+
+Answers would help us ask where one cognitive individual ends and another begins. The existence of a point of view would remain a further mystery.
+
+That uncertainty reaches all the way back to the workshop. If an intelligence we grow comes to have interests of its own, whose decision is it to move its memory, change its purpose or turn it off?
+
+We should be slow to assume we know which beings deserve our care. We should be equally slow to grant anyone the authority to speak for a planet.
+
+## V · The future we choose
+
+### What would we do with the power?
+
+A science of how intelligence grows could make it cheaper to watch people, predict them and shape the choices they believe are theirs. A common geometry could make a private fact easier to infer. A company that controls the only instrument able to interpret a discovery could own its use even if the mathematics were free.
+
+We have to design for these possibilities while the instruments are still small.
+
+Imagine a person challenging an inference made about them. Who can show them where it came from? Can they stop its use? What can be withdrawn from a shared memory, what has already travelled beyond recall, and who has the power to make amends? There are things we should decline to collect in the first place.
+
+There is a physical accounting too. An instrument that runs on very little power could still leave an intolerable bill when multiplied by a billion. Count the whole fleet, the lives of the people who make it and the landscapes that supply its materials.
+
+We would like the freedom to leave to be real at every scale. We would also like a more demanding freedom. The people building a common intelligence should be able to decide together that some power within their reach is a power they would rather live without.
+
+### Beyond the questions we have
+
+What could a city learn from the way a forest makes room for its successors? Which forms of intelligence have we mistaken for background noise because they take a season to answer? What kinds of physical organization are possible that life on Earth has never had occasion to explore?
+
+What mathematics might be obvious to a mind with a different body, different senses and a different experience of time?
+
+Perhaps the questions we would most want to ask are inaccessible to us today. We lack the shared experience from which the concepts could grow. A mind raised in a workshop and a mind raised beside a marsh might have to spend years changing one another before either could formulate the first one.
+
+Consider how much of the world became available to us when we learned to see through a microscope. Then imagine acquiring a new way of perceiving relationships across time, across senses and across entire fields of knowledge.
+
+Generations might spend their lives exploring what became visible in the first hour.
+
+### How far could this go?
+
+If the same principles carry us some way from physical interaction to memory, from memory to reflection and from reflection to a community capable of discovering its own questions, why should the story end at the surface of the Earth?
+
+Distance sets a price. A conversation across the stars might require the patience of a forest. A single exchange could take longer than a civilization has so far managed to keep a promise.
+
+We have no idea whether intelligence could grow on such scales. We do have reason to wonder whether a human lifetime is a good measure of the duration of a thought.
+
+And consider what even a little success would mean here at home. In us, the matter of a planet has become able to investigate the processes that gave rise to it. We might learn enough about those processes to take a deliberate part in them, to cultivate new forms of intelligence and to care for the conditions that let others grow.
+
+That would change what we understand technology to be for.
+
+### A shared inheritance
+
+We want a living, open, planetary commons of intelligence.
+
+We want every person to have the means to take part in discovery, and every community to have the freedom to grow in a direction of its own. We want a breakthrough made anywhere to widen what is possible everywhere.
+
+What would we hope to find if we returned to the workshop a hundred years from now?
+
+The catch in the lathe, still worrying an apprentice. A memory on the bench that has outlived five housings and can still say who was wrong about the cause. A clock from a salt marsh on the wall beside the furnace.
+
+Outside, a living coast whose future the people here have learned to care about in ways we can barely imagine. And on Leaving Day, a door still open to anyone who walks in with a question.
+
+**If a planet can hold a thought for a hundred years, then on the very last morning one apprentice should still be able to change its mind.**
+
+## VI · The research today
+
+### Where the science stands
+
+*Research notes · December 2026*
 
 **PROVEN (Lean 4)**
 
-Under explicit bounds on motion, timing and memory error, a reader that checks uncertain cases against the full record can preserve the same decision or refusal as a reference reader. A separate rule requires current evidence at every step of a recalled route. The proofs state what an implementation would have to establish.
+In an undriven model where the oscillators share a natural frequency, both their motion and the adjustment of their links contribute to a balance called free coherence capital. Under our equations it cannot decrease. This is one precise case of Coherence Ascent. The result leaves open how well the system learns.
 
-*Coherence Core · OrganismBridge and TerminalRead · 390a594*
+In a separate, discrete model, a difference in the strength of a link between two histories survives any finite wait with all hands in step. Turn one hand a quarter turn under the stated conditions and its neighbour reveals the difference on the next tick. The proof uses exact arithmetic. A computer may lose the distinction. Try the numerical experiment in [After the swimmers](https://lattice.project89.org/genesis/?path=wake).
+
+In a model of changing scale, we can bound the error between fine and coarse descriptions when differences contract and disturbances stay bounded. A passage from minds to a larger cognitive individual would require entirely new evidence.
+
+*Sources · [Coherence Ascent](https://lattice.project89.org/docs/CoherenceAscent.lean) · [The wake](https://lattice.project89.org/data/genesis/Wake.lean) · [Genesis proof record](https://lattice.project89.org/data/genesis/proofs.json) including Foundation Module 92, local snapshot 8991bf3*
+
+### What our instruments have done
 
 **PRELIMINARY / EXPLORATORY**
 
-In twelve small, language-free simulated worlds, the organism retrieved a stored route, acted and responded to a consequence. The return association had been stored in advance. The experiment leaves open whether reflection during silence produced a new ability. In a separate developmental study, an apparent memory advantage disappeared when exposure was balanced. Fixed controls matched or exceeded the adaptive system.
+In twelve simulated worlds, a system with its language interface off recalled a two-step route from long-term memory, acted and responded to a consequence. We had stored both the route and the return association in advance. In silence its connections changed while those in a fixed control stayed still. Whether the changes improved its performance remains open.
 
-*Living Mind · Wave 36, Stage 1 · 51ca597*
+In a developmental study the changing system and two reset controls succeeded on exactly the same pairs of tasks when reading reconstructed memories. When we measured motion at two sites before reconstruction, fixed connections did better. A proposed way to recover more answers admitted none under the chosen safeguards.
 
-*Developmental Organism · DO-13 · e3843b6*
+*Internal research records · Living Mind, Wave 36, Stage 1, snapshot 51ca597 · Developmental Organism, DO-17, snapshot 34c0893. These revisions may be unavailable outside the project.*
 
 **HYPOTHESIS**
 
-We are investigating whether a living lattice of coupled oscillators can learn through changes in its own geometry without neural networks in the underlying physical system. A general law extending from matter to mind, a decisive reduction in lifetime resource costs, and planetary cognition remain open questions. Our commitment to sharing the means of discovery stands even if all three proposals fail.
+We ask whether related physical principles explain organization across scales. A lifelong local intelligence, a common geometry linking the sciences, the energy savings we seek and a planetary mind are all open possibilities. Each needs its own test.
 
-*Further reading · [Research methodology](../RESEARCH_METHODOLOGY.md) · [Multiscale architecture](../RUNGS_ARCHITECTURE.md) · [Stewardship](../STEWARDSHIP.md)*
+### A way into the work
+
+Start with one link in this chain that you doubt.
+
+Could one rule describe the way groups of oscillators act together at different scales? [Foundation](https://lattice.project89.org/physics/primitive/) develops the mathematics. [The Intelligence Conjecture](../INTELLIGENCE_CONJECTURE.md) sets out what could change our minds.
+
+Can we discover common structure in different observations? Our work with ZeroNN and the Platonic Manifolds explores [language](https://lattice.project89.org/labs/the-platonic-manifold/), [molecular shape](https://lattice.project89.org/papers/3d-molecular-resonance/) and [recordings of brain activity](https://lattice.project89.org/papers/zero-nn-neural-language-manifold/). Each comparison has its own limits.
+
+Can a memory travel? Can a mind learn in silence? FoldCore studies how to preserve experience. Living Mind and the Developmental Organism test how it might change future action. Coherence Core studies how to [connect the parts](../RUNGS_ARCHITECTURE.md) and verify what survives.
+
+Where might a new individual begin? [The Geometry of Consciousness](https://lattice.project89.org/papers/geometry-of-consciousness/) asks what we can measure and where our interpretations must stop.
+
+Visit [the laboratory](https://lattice.project89.org/genesis/), [learn with us](https://lattice.project89.org/learn/) or [bring a question](https://lattice.project89.org/contribute/). We would love to know what you see.

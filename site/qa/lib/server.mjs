@@ -24,6 +24,7 @@ export const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.pdf': 'application/pdf',
   '.md': 'text/markdown; charset=utf-8',
+  '.lean': 'text/plain; charset=utf-8',
 };
 
 /**

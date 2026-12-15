@@ -48,4 +48,4 @@ site-all: site-sync site-build site-test
 
 site-dev: site-build
 	@echo "Serving no-cache local preview at http://127.0.0.1:8140/"
-	@python3 -c "import http.server, functools; H = type('H', (http.server.SimpleHTTPRequestHandler,), {'end_headers': lambda s: (s.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0'), http.server.SimpleHTTPRequestHandler.end_headers(s))}); http.server.ThreadingHTTPServer(('127.0.0.1', 8140), functools.partial(H, directory='site/dist')).serve_forever()"
+	@python3 -c "import http.server, functools; http.server.SimpleHTTPRequestHandler.extensions_map.update({'.md': 'text/markdown; charset=utf-8', '.lean': 'text/plain; charset=utf-8'}); H = type('H', (http.server.SimpleHTTPRequestHandler,), {'end_headers': lambda s: (s.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0'), http.server.SimpleHTTPRequestHandler.end_headers(s))}); http.server.ThreadingHTTPServer(('127.0.0.1', 8140), functools.partial(H, directory='site/dist')).serve_forever()"

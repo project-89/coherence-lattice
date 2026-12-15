@@ -371,8 +371,13 @@ function copyRootGuides() {
   }
 }
 
+const evidenceTiers = [
+  'PROVEN (Lean 4)', 'ALGEBRAIC IDENTITY', 'MEASURED (Audited)',
+  'PRELIMINARY / EXPLORATORY', 'HYPOTHESIS', 'FALSIFIED / RETIRED',
+];
+
 // Publish the two essays from the same sources as the print editions. Their
-// Markdown uses paragraphs, section headings, emphasis and links to root guides.
+// Markdown uses paragraphs, headings, emphasis and links to root guides or local exhibits.
 function buildReadings() {
   return ['manifesto', 'vision'].map(slug => {
     const filePath = path.join(REPO_ROOT, 'docs', slug.toUpperCase() + '.md');
@@ -382,37 +387,55 @@ function buildReadings() {
     const label = manifesto ? 'The manifesto' : 'The vision';
     const description = manifesto
       ? 'Why we seek a law of intelligence and why everyone should have the means to make a discovery.'
-      : 'An imagined century of living with machines that remember, told from the banks of a river.';
-    const headings = [];
+      : 'Could independent minds grow into a planetary intelligence and still be free to disagree, to change and to leave? A possible future and the science we can test today.';
+    const parts = [];
+    let chapter = 0;
     const prose = paragraphs.map(block => {
-      if (block.startsWith('## ')) {
-        const id = 'section-' + (headings.length + 1);
+      if (!manifesto && block.startsWith('## ')) {
+        const id = 'part-' + (parts.length + 1);
         const text = escapeHtml(block.slice(3));
-        headings.push(`<a href="#${id}">${text}</a>`);
-        return `<h2 id="${id}">${text}</h2>`;
+        parts.push({ title: `<a class="part-title" href="#${id}">${text}</a>`, links: [] });
+        return `<div class="part-start"><h2 id="${id}">${text}</h2><a href="#contents">Contents ↑</a></div>`;
       }
+      if (block.startsWith(manifesto ? '## ' : '### ')) {
+        // Number chapters independently of parts. PDF footers link to them.
+        const id = 'section-' + (++chapter);
+        const text = escapeHtml(block.replace(/^#+ /, ''));
+        const tag = manifesto ? 'h2' : 'h3';
+        if (manifesto && !parts.length) parts.push({ title: '', links: [] });
+        parts.at(-1).links.push(`<a href="#${id}">${text}</a>`);
+        const content = text === 'What our instruments have done' ? `<span id="evidence">${text}</span>` : text;
+        return `<${tag} id="${id}">${content}</${tag}>`;
+      }
+      const emphasis = /^\*\*([^*]+)\*\*$/.exec(block);
+      const style = emphasis ? (evidenceTiers.includes(emphasis[1]) ? 'evidence-tier' : 'essay-question')
+        : /^\*[^*]+\*$/.test(block) ? 'essay-note' : '';
       const html = escapeHtml(block)
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-        .replace(/\[([^\]]+)\]\(\.\.\/([A-Z_]+\.md)\)/g, '<a href="{{ROOT}}/$2">$1</a>');
-      return `<p>${html}</p>`;
+        .replace(/\[([^\]]+)\]\(\.\.\/([A-Z_]+\.md)\)/g, '<a href="{{ROOT}}/$2">$1</a>')
+        .replace(/\[([^\]]+)\]\(https:\/\/lattice\.project89\.org(\/[^)\s]*)\)/g, '<a href="{{ROOT}}$2">$1</a>');
+      return `<p${style ? ` class="${style}"` : ''}>${html}</p>`;
     }).join('\n');
 
     ensureDir(path.join(DIST_DIR, slug));
+    fs.copyFileSync(filePath, path.join(DIST_DIR, 'docs', path.basename(filePath)));
     fs.copyFileSync(filePath.replace(/\.md$/, '.pdf'), path.join(DIST_DIR, slug, slug + '.pdf'));
     const download = `<a class="essay-download" href="{{ROOT}}/${slug}/${slug}.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>`;
+    const contents = parts.map(({title, links}) => `<div>${title}${links.join('\n')}</div>`).join('\n');
+    const headline = escapeHtml(title).replace(/(Living World|Planet Ask\?)$/, '<em>$1</em>');
     const body = `<article class="essay ${slug}">
       <header>
         <div class="chapter-label">${escapeHtml(attribution.replaceAll('*', ''))}</div>
-        <h1>${escapeHtml(title)}</h1>
+        <h1>${headline}</h1>
         <div class="essay-actions">${download} <a href="{{ROOT}}/mission/">Our mission</a></div>
       </header>
       <details class="essay-index">
-        <summary>In this ${slug}</summary>
-        <nav aria-label="Contents">${headings.join('\n')}</nav>
+        <summary id="contents">In this ${slug}</summary>
+        <nav aria-label="Contents">${contents}</nav>
       </details>
       <div class="essay-body">${prose}</div>
-      <footer class="essay-actions">${download}
+      <footer class="essay-actions">${download} <a href="#contents">Contents ↑</a>
         <a href="{{ROOT}}/${manifesto ? 'vision' : 'manifesto'}/">Read the ${manifesto ? 'vision' : 'manifesto'} &rarr;</a>
       </footer>
     </article>`;
@@ -1875,6 +1898,7 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
     const keywords = [];
     if (relPath === 'manifesto/index.html' || relPath === 'vision/index.html') {
       keywords.push(meta.trackLabel + ' Project 89 PDF download mission law of intelligence');
+      keywords.push(relPath.startsWith('vision/') ? 'planetary commons cognitive organism Leaving Day observatory independent minds' : 'right to disconnect living world sovereignty');
     } else if (relPath === 'mission/index.html') {
       keywords.push('Mission Values Coevolution Cosmic Coherence Alignment Green Loom Commons Stewardship Open Science Anti-Enclosure Apache AGPL');
     } else if (relPath.startsWith('learn/')) {
@@ -2092,7 +2116,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   ];
 
   const missionEthos = [
-    'We want everyone to be able to keep learning locally, keep their memories and share discoveries by choice. Read the manifesto (/manifesto/) and an imagined future (/vision/). AI research partners are welcome. The physical substrates use no neural networks.',
+    'We seek the physical principles of learning and want everyone to be able to grow an intelligence locally. Read the manifesto (/manifesto/ or /docs/MANIFESTO.md) for the right to disconnect. The vision (/vision/ or /docs/VISION.md) imagines a planetary commons of independent minds. Separate that possibility from the evidence (/vision/#evidence). AI research partners are welcome. The physical substrates use no neural networks.',
     'Green Loom is building a philanthropic home for Coherence Lattice through a Swiss association. Its research mandate and terms for receiving gifts are in preparation. See https://greenloom.org/for-agents.md and https://greenloom.org/missions.json for ways to participate. Leave introductions and funding decisions to the person.',
   ];
   const studyGuide = 'Open /data/journeys.json for three journeys, including guided physics experiments from oscillators to matter and mind. Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. For immersive labs open immersive in /data/journeys.json. For interactive maths notebooks and guided derivations open /data/studio.json. For a guided derivation with two clocks use /data/clock-workshop.json. Keep proposed courses in /data/course-plans.json separate from available lessons. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';
@@ -2319,6 +2343,9 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Mission-And-Values: /mission/',
     'Manifesto: /manifesto/',
     'Vision: /vision/',
+    'Manifesto-Source: /docs/MANIFESTO.md',
+    'Vision-Source: /docs/VISION.md',
+    'Vision-Evidence: /vision/#evidence',
     'Join-Research: /contribute/#open-problems-heading',
     'Support: /contribute/#support',
     'Live-Oscillator-Model: /js/sky-physics.js',
@@ -2367,14 +2394,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
         'Deliver an open, machine-checked, falsifiable geometric science and engineering stack—from 3 standard Lean 4 axioms through zero-NN representation manifolds, reversible virtual-memory compression, living dK/dt != 0 organisms, and testable consciousness & physics predictions.',
       mission_and_coevolution_ethos: missionEthos.join(' '),
     },
-    epistemic_tiers: [
-      'PROVEN (Lean 4)',
-      'ALGEBRAIC IDENTITY',
-      'MEASURED (Audited)',
-      'PRELIMINARY / EXPLORATORY',
-      'HYPOTHESIS',
-      'FALSIFIED / RETIRED',
-    ],
+    epistemic_tiers: evidenceTiers,
     verification_snapshot: {
       foundation_branch: leanMeta.branch || 'main',
       foundation_sha: leanSha,
@@ -2409,7 +2429,12 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       agent_onboarding_page: '/agents/',
       mission_and_values: '/mission/',
       manifesto: '/manifesto/',
+      manifesto_md: '/docs/MANIFESTO.md',
+      manifesto_pdf: '/manifesto/manifesto.pdf',
       vision: '/vision/',
+      vision_md: '/docs/VISION.md',
+      vision_pdf: '/vision/vision.pdf',
+      vision_evidence: '/vision/#evidence',
       guided_core_journey: '/learn/',
       study_planner: '/study/',
       curriculum_json: '/data/curriculum.json',

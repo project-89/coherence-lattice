@@ -1,0 +1,4 @@
+# Print editions contain byte offsets and the digest of the LF manuscript.
+MANIFESTO.md text eol=lf
+VISION.md text eol=lf
+*.pdf binary
