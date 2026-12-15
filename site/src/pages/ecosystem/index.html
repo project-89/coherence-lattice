@@ -39,7 +39,7 @@
   <div class="ledger-cell">
     <span class="status-pill identity">REPOSITORIES</span>
     <div class="ledger-val" id="eco-repo-total">{{REPOS_COUNT}} Repositories</div>
-    <div class="ledger-label" id="eco-repo-breakdown">4 pinned submodules &middot; standalone projects and companions below</div>
+    <div class="ledger-label" id="eco-repo-breakdown">Pinned submodules, standalone projects and companions</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill measured">PROGRAM MAP</span>
@@ -138,7 +138,7 @@ const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt
 
 function statusMeta(st) {
   if (st === 'pinned') return { cls: 'proven', label: 'PINNED SUBMODULE' };
-  if (st === 'staged-local') return { cls: 'measured', label: 'STAGED LOCAL REPO' };
+  if (st === 'standalone') return { cls: 'measured', label: 'STANDALONE · PRIVATE' };
   if (st === 'on-hold') return { cls: 'falsified', label: 'ON HOLD (GATES 19F/20B/23A)' };
   return { cls: 'preliminary', label: 'COMPANION FORK' };
 }
@@ -193,14 +193,14 @@ if (pmTotalEl) pmTotalEl.textContent = `${rows.length} Entries`;
 const pmHeadCount = document.getElementById('eco-pm-heading-count');
 if (pmHeadCount) pmHeadCount.textContent = String(rows.length);
 
-const counts = { pinned: 0, 'staged-local': 0, planned: 0, 'on-hold': 0 };
+const counts = { pinned: 0, standalone: 0, planned: 0, 'on-hold': 0 };
 for (const r of repos) counts[r.status] = (counts[r.status] || 0) + 1;
 const breakdownEl = document.getElementById('eco-repo-breakdown');
 if (breakdownEl) {
-  breakdownEl.textContent = `${counts.pinned} pinned · ${counts['staged-local']} staged local · ${counts.planned} companion · ${counts['on-hold']} on hold`;
+  breakdownEl.textContent = `${counts.pinned} pinned · ${counts.standalone} standalone · ${counts.planned} companion · ${counts['on-hold']} on hold`;
 }
 
-// Render 7 compact repo cards with direct GitHub links + Copy clone/make buttons
+// Render compact repo cards with direct GitHub links + Copy clone/make buttons
 const repoGrid = document.getElementById('eco-repo-grid');
 if (repoGrid && repos.length) {
   repoGrid.innerHTML = repos

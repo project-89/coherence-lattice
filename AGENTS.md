@@ -43,6 +43,7 @@ Exact live theorem, file, module, and paper counts are ingested dynamically into
 | File | Purpose |
 |---|---|
 | [`README.md`](README.md) | Concise human & contributor front door to every repository and track |
+| [Study guide](docs/README.md) | Read this index to find technical plans and primary sources for your track. For runtime work, check the [Fold-KV test plan](docs/FOLD_RUNTIME.md) before making claims about extended context. |
 | [`INTELLIGENCE_CONJECTURE.md`](INTELLIGENCE_CONJECTURE.md) | Core hypothesis, mathematical definitions, Lean companion and tests that could refute a proposed mechanism |
 | [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) | Master multiscale architecture (Rung 0 → Rung 2 → Rung 2.1–2.5 → Rung 3 → Mind) spanning all repos |
 | [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) | Canonical 7-step reproducible research protocol, Lean-first + living-lattice standards, & human+agent onboarding |
@@ -98,11 +99,11 @@ coherence-lattice/
 │                                #   gauge LM, 4D chiral EEG) + Papers 00-08 + the_platonic_manifold
 ├── coherence-compression/       # Pinned submodule: Fold-KV M7+M8, Gate 18, FoldCoreArchive v0.2.2, knife_edge
 ├── geometry-of-consciousness/   # Pinned submodule: protocols-v0.9 perturbational suite, blind EEG/ECoG + 27 Lean thms
-├── living-mind/                 # Staged local repo (v0.34.0-dev): pure-physics Living Mind production organism & waves
-├── coherence-core/              # Staged local repo: Lean 4 organism integration & partially verified shared runtime
+├── living-mind/                 # Standalone private repo (v0.34.0-dev): pure-physics Living Mind production organism & waves
+├── coherence-core/              # Standalone private repo: Lean 4 organism integration & partially verified shared runtime
 ├── developmental-organism/      # Standalone Layer-1 research repo (DO-01..DO-12+): bottom-up developmental organism
 ├── coherence-llm/               # Standalone Layer-1 toolkit (v0.3.0): Lohe Anatomy, Fold-KV, MonoidFoldCache, PortableVault
-├── llama.cpp-fold/              # Companion fork (MIT): C++/Metal GGUF Fold-KV runtime
+├── llama.cpp-fold/              # Pinned GGUF Fold-KV runtime (MIT, fold-kv branch)
 ├── lohecore/                    # ON HOLD (Gate 19F/20B/23A honest negative closures)
 └── site/                        # Zero-CDN portal: /learn/ (5-Act Core Journey), /mission/, 5 flagship /labs/,
                                  #   auto-synced /papers/ archive, Lean 4 Explorer & agent discovery feeds
@@ -112,7 +113,8 @@ coherence-lattice/
 ```bash
 # Selective submodule checkout
 make init-platonic       # platonic-manifolds + foundation
-make init-compression    # coherence-compression
+make init-fold           # llama.cpp-fold runtime only
+make init-compression    # coherence-compression + llama.cpp-fold
 make init-theory         # foundation + geometry-of-consciousness
 make init-lohecore       # platonic-manifolds + foundation
 make init-all            # All pinned submodules in .gitmodules
@@ -177,7 +179,7 @@ Within `foundation/experiments/lattice_physics/`, active 4D/5D physics uses `Cli
 The zero-CDN static portal (`site/`) provides the **5-Act Guided Core Journey** (`/learn/`), **Mission & Values** (`/mission/`), **5 embedded zero-CDN flagship interactive labs** (`/labs/the-platonic-manifold/`, `/labs/webgpu-cosmos/`, `/labs/webgpu-universe/`, `/labs/metamaterial-viewer/`, `/labs/what-shape-is-a-mind.html`), the dynamically merged **`/papers/` archive**, live Lean 4 Explorer (`/lean/explorer.html`), and machine-readable agent feeds.
 
 ### Mandatory Submodule-Update & Portal Sync Protocol
-Whenever **any** session bumps a submodule pin (`foundation`, `platonic-manifolds`, `geometry-of-consciousness`, `coherence-compression`) in `coherence-lattice/`:
+Whenever **any** session bumps a submodule pin (`foundation`, `platonic-manifolds`, `geometry-of-consciousness`, `coherence-compression`, `llama.cpp-fold`) in `coherence-lattice/`:
 1. Run **`make site-all`** to re-ingest `foundation/generated/registry.yaml`, submodule papers, `PROGRAM_MAP.md`, and `OPEN_PROBLEMS.md`, rebuild `site/dist/`, and run the full verification suite.
 2. Run **`make site-check`** (`site/scripts/check_sync.mjs`; pass `--strict` to fail on drift) to inspect per-submodule SHA alignment across gitlink pins, live checkouts, and `site/src/data/*.json`.
 3. Commit the refreshed **`site/src/data/*.json`** (`lean_foundation.json`, `ecosystem_sync.json`, `papers_discovered.json`, etc.) **together in the same commit/PR as the submodule pin update** so Netlify and shallow CI clones always stay in sync.

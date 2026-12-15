@@ -248,9 +248,9 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
 
 ---
 
-### 2.4 Track 4: `project-89/llama.cpp-fold` *(Experimental C++/Metal Infinite-Horizon Runtime)*
-- **Local Path:** `coherence_lattice/llama.cpp/`.
-- **GitHub Remote:** `fold -> git@github.com:project-89/llama.cpp-fold.git` *(already configured; upstream `ggml-org/llama.cpp` push-disabled for safety)*.
+### 2.4 Track 4 · `project-89/llama.cpp-fold` (experimental GGUF runtime)
+- Run `make init-fold` for the pinned [llama.cpp-fold](llama.cpp-fold/) submodule. See the [build and comparison guide](docs/FOLD_RUNTIME.md).
+- The submodule uses `project-89/llama.cpp-fold` as its origin. The original Wayfaring checkout uses `fold` for this fork and keeps pushes to upstream disabled.
 - **Audience:** Local LLM users, Apple Silicon / Metal / CUDA runtime engineers, `llama.cpp` community.
 - **Scope — IN:**
   - `M5` (CLR mixed-bit KV + RR) + `M7` ($O(\log T)$ Monoid Fold-KV + reversible index-triggered unfold) + **upgrade port of Nov 2026 certified mechanisms** (`M8` clean post-quant IR / latent centroid radar + sub-linear Semantic IVF, 100%-compressed streaming prefill from `Gate 16A`, 64K window-anchored content-frame re-basing from `Gate 17D`, and DeepSeek MLA latent centroid radar from `Gate 18`).
@@ -258,6 +258,7 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
   - Reproducible build & benchmark commands (`llama-bench` / needle verification scripts).
 - **Scope — OUT:** Python research scripts (`coherence-compression`), `LoheCore` PyTorch training (`lohecore`).
 - **Checklist:**
+  - [ ] Runtime and toolkit owners should complete the [independent runtime audit and Fold × RoPE controls](docs/FOLD_RUNTIME.md#open-release-check-for-the-runtime-and-coherence-llm-owners) before claiming recall beyond the trained window.
   - [x] Verified current branch `fold-kv` (`df1494949`, `+7,337` lines across 57 files over `ggml-org/llama.cpp` b8668 `5d3a4a7da`) — currently implements July 2026 `M5 + M7` Fold-KV & raw-cosine unfold prototype.
   - [ ] Port Nov 2026 certified mechanisms (`M8` post-quant IR radar + Semantic IVF, 100%-compressed streaming prefill, `Gate 17D` 64K content-frame re-basing, optional MLA latent radar) into `llama.cpp-fold` and verify `llama-fold-bench` on Metal + CUDA.
   - [ ] Confirm provisional/open-source clearance, remove the internal publication-hold notice from `FOLD_RUNTIME_README.md`, link cleanly to `project-89/coherence-compression` (methodology/audits) + Ecosystem Footer (§4), and confirm MIT license compatibility with upstream `llama.cpp`.

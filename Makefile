@@ -1,4 +1,4 @@
-.PHONY: init-platonic init-compression init-theory init-lohecore init-all \
+.PHONY: init-platonic init-compression init-fold init-theory init-lohecore init-all \
         site-sync site-build site-test site-check site-qa site-dev site-all \
         install-hooks hygiene-test
 
@@ -6,7 +6,10 @@ init-platonic:
 	git submodule update --init --recursive platonic-manifolds foundation
 
 init-compression:
-	git submodule update --init --recursive coherence-compression
+	git submodule update --init --recursive coherence-compression llama.cpp-fold
+
+init-fold:
+	git submodule update --init --recursive llama.cpp-fold
 
 init-theory:
 	git submodule update --init --recursive foundation geometry-of-consciousness

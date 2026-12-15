@@ -10,7 +10,7 @@ We propose **Coherence Ascent** as the physical principle behind intelligence. C
 
 In a living lattice, the parts change their state and their connections. [Lean proves a shared ascent law](foundation/Foundation/Rung0_Substrate/JointCoherenceAscent.lean) for a specific family of these systems. We test what that law can explain across physics, geometry, memory and mind. Each test asks what the system can do after an experience that it could not do before.
 
-[Read the conjecture and its tests](INTELLIGENCE_CONJECTURE.md) · [Check the mathematics](docs/CoherenceAscent.lean) · [Read the manifesto](docs/MANIFESTO.md) · [Explore the vision](docs/VISION.md)
+[Study guide](docs/README.md) · [Read the conjecture and its tests](INTELLIGENCE_CONJECTURE.md) · [Check the mathematics](docs/CoherenceAscent.lean) · [Read the manifesto](docs/MANIFESTO.md) · [Explore the vision](docs/VISION.md)
 
 > **Core Ethos:** *No Neural Networks in the Substrate — All Physics, Math & Geometry* (while welcoming AI as a collaborative research partner on our open commons).
 > Our models use coupled oscillators and adaptive bonds. We compare them with frozen controls, publish the conditions under which each claim would fail and preserve negative results. See our [research methodology](RESEARCH_METHODOLOGY.md).
@@ -25,6 +25,10 @@ In a living lattice, the parts change their state and their connections. [Lean p
 
 Can a map built from word counts help steer a frozen language model? The [flagship paper](https://lattice.project89.org/papers/the-platonic-manifold/) reports the measurement alongside controls that weaken the effect. The accompanying [Foundation](foundation/) release lets readers check exactly which mathematical steps have Lean proofs. The paper's 15 modules list 300 theorems and 209 registered nodes. Experimental performance is measured separately.
 
+## Try coherence folding
+
+Run `make init-fold` to get the pinned [llama.cpp-fold](llama.cpp-fold/) runtime. The [Fold-KV guide](docs/FOLD_RUNTIME.md) shows how to build the CPU command-line tool and compare the same local GGUF prompt with folding off and on. Access to the private fork is required. The combined Fold memory and RoPE extension test beyond the trained context is still open.
+
 ## Contribute to the research
 
 If you know what to change, open an issue or pull request in the repository that owns the work. See [how to submit a review, replication or correction](PAPER_PUBLISHING_PROTOCOL.md). To find a question or a collaborator, try a [Green Loom mission](https://github.com/orgs/project-89/projects/6). You can take part in the [first public code review](https://github.com/project-89/green-loom/issues/1) while the main research repositories are private. No Green Loom registration is required.
@@ -35,13 +39,13 @@ If you know what to change, open an issue or pull request in the repository that
 |---|---|---|---|
 | **Formal methods and physics** | [Foundation](foundation/) | At `b107e4a45` the [registry](site/src/data/lean_foundation.json) contains **3,249 nodes** across 586 files. Lean verifies 3,248 declarations with zero `sorry` and no custom axioms. One legacy Rung-1 definition is marked assumed. Papers [07A](foundation/papers/07a_living_5d_gauge_flavor_slabs/), [07B](foundation/papers/07b_living_4d_simplicial_gravity/), [07C](foundation/papers/07c_living_vacuum_cosmology_axion_leptogenesis/) and [07D](foundation/papers/07d_living_coupling_5d_hmc_anisotropy_unification/) present candidate physics alongside explicit limitations. | Layer 1 |
 | **Living Mind runtime** | `living-mind v0.34.0-dev` | Continuous-time organism with plastic coupling. Wave 34C found no improvement in returning-document perplexity. [Study status](RESEARCH_BOARD.md) | Layer 2 |
-| **Runtime verification** | `coherence-core` | Partially verified shared runtime. The [integration track](RESEARCH_BOARD.md) records the Foundation dependency and CI gate. | Local integration |
+| **Runtime verification** | [coherence-core](https://github.com/project-89/coherence-core) (private) | Partially verified shared runtime. The [integration track](RESEARCH_BOARD.md) records the Foundation dependency and CI gate. | Shared runtime |
 | **Transformer tooling** | `coherence-llm v0.3.0` | Standalone Lohe Anatomy, Fold-KV, MonoidFoldCache and PortableVault toolkit. [Toolkit status](RESEARCH_BOARD.md) | Layer 1 |
-| **Developmental dynamics** | `developmental-organism` | Standalone research repository. DO-12 missed its registered primary endpoint. [Results and controls](RESEARCH_BOARD.md) | Layer 1 |
+| **Developmental dynamics** | [developmental-organism](https://github.com/project-89/developmental-organism) (private) | Standalone research repository. DO-12 missed its registered primary endpoint. [Results and controls](RESEARCH_BOARD.md) | Layer 1 |
 | **Representation-Learning Theorists, Spectral Geometers, Chemists & BCI Physicists** | **[`platonic-manifolds/`](platonic-manifolds/)** (`project-89/platonic-manifolds`) | Reusable **`zero_nn v0.17.0`** library (`InfoNCE ≡ Nematic Lohe`, `50K` Coherence Capital & Procrustes gauge transport, pure-physics generative gauge LM `73.81` sealed WT-103 PPL, `EXP-NEXT-12`–`21`), **Papers `00`–`08` + `the_platonic_manifold`**, and the audited **Zero-NN Brain ↔ Language Manifold & 4D Chiral Gauge EEG suite** ([`experiments/zero_nn_eeg_manifold/README.md`](platonic-manifolds/experiments/zero_nn_eeg_manifold/README.md), [`papers/08_zero_nn_neural_language_manifold/`](platonic-manifolds/papers/08_zero_nn_neural_language_manifold/MANUSCRIPT.md): `Pilots A–L2`, `45` JSON receipts, `29` Cold Audits, backed by Lean 4 theorems in `foundation/Foundation/Rung0_Substrate/`). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
 | **LLM Inference, Compression & `FoldCoreArchive` Engineers** | **[`coherence-compression/`](coherence-compression/)** (`v0.2.0`) | Paired Transformer & Video-DiT dynamical anatomy, `M7+M8` 100%-compressed streaming virtual memory, `64K` re-basing, `Gate 18` cross-tokenizer portable memory (`99%`), `knife_edge` falsification report, and **Pure-Physics Protocol 5 `FoldCoreArchive v0.2.2`** (`Exp 33`/`33B` locked 20-seed Dual-Family PASS). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
 | **Neuroscience & Consciousness Researchers** | **[`geometry-of-consciousness/`](geometry-of-consciousness/)** (`v0.6.0+`) | Falsifiable closed/curved/poised/self-modeling framework (`C1–C5`), active perturbational **`protocols-v0.9`**, blind `ds005620` EEG/TMS-EEG, blind `ANPHY-Sleep` double dissociation, blind `PRIOS` direct-cortex ECoG, NHD-REM (`F3-passive-static` fired `0/16` passive survivors), Opus-audited `Pythia-410M` Arm B, and **27 Lean 4 theorems** (`GoCMeasurementInvarianceAndPoiseLaws.lean`). | `CC-BY-4.0` (papers/site/protocols) · `AGPL-3.0-only` (code) |
-| **Local-Inference & Frontier Hardware Builders** | **`project-89/llama.cpp-fold`** *(companion fork)* · **`project-89/lohecore`** *(ON HOLD)* | `llama.cpp-fold`: experimental C++/Metal GGUF fork (`M5 + M7 + M8` Fold-KV & reversible unfold). `lohecore`: **ON HOLD** (`Gate 19F`/`20B`/`23A` honest negative closures kept permanently visible; lessons unified into `Gate 23B v2` FoldCore). | `MIT` (`llama.cpp-fold`) · `AGPL-3.0-only` + Dual License (`lohecore`) |
+| **Local-Inference & Frontier Hardware Builders** | **[llama.cpp-fold](docs/FOLD_RUNTIME.md)** *(pinned runtime)* · **`project-89/lohecore`** *(ON HOLD)* | `llama.cpp-fold`: experimental GGUF runtime with opt-in Fold-KV and unfold controls. `lohecore`: **ON HOLD** (`Gate 19F`/`20B`/`23A` honest negative closures kept permanently visible; lessons unified into `Gate 23B v2` FoldCore). | `MIT` (`llama.cpp-fold`) · `AGPL-3.0-only` + Dual License (`lohecore`) |
 
 > **Honest epistemic boundaries:** Emergent gravity in `foundation/experiments/lattice_physics/` is a **Candidate Framework** — NOT "Solved Quantum Gravity" — keeping **Tier A** (classical acoustic/wave metamaterials), **Tier B** (real astrophysical data), **Tier C** (speculative vacuum nulls), and **Tier D** (retired ledger, including legacy `1/137.036` scalar-BKT and rigid periodic 4D crystals) strictly separated. See [`foundation/OPEN_PROBLEMS.md`](foundation/OPEN_PROBLEMS.md) for all open theoretical and empirical frontiers.
 
@@ -49,12 +53,14 @@ If you know what to change, open an issue or pull request in the repository that
 
 ## Program Map, Portal & Governance
 
+The [study guide](docs/README.md) groups the material by question. Use the directory below to look up a specific document.
+
 | Document / Directory | Role |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) & [`CLAUDE.md`](CLAUDE.md) | Ecosystem-wide agent handbook (core thesis, geometric canon, 6-tier epistemic standard, dynamic build token contract, submodule sync protocol) and thin harness pointer. |
 | [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) | How the mathematical, physical and organism layers fit together. |
 | [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) | How to register a falsifiable question, preserve evidence and report negative findings. |
-| [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) | Active projects, local-only repositories, owners and open problems. |
+| [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) | Active projects, repository status, owners and open problems. |
 | [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) | Paper metadata, open peer reviews, interactive lessons and lab submissions. |
 | [`PROGRAM_MAP.md`](PROGRAM_MAP.md) | Exact theorem → dynamical law → empirical gate → code lookup table across all ecosystem repositories. |
 | [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md) | Plain-English, non-authoritative capability ladder mapping all 18 `LM-ARCH-V3` Living Mind organs across tracks (formal credit lives in `foundation/generated/program_status.md`). |
@@ -92,7 +98,8 @@ Use the `Makefile` targets to fetch only the submodule tracks you need:
 
 ```bash
 make init-platonic      # platonic-manifolds + foundation
-make init-compression   # coherence-compression
+make init-fold          # llama.cpp-fold runtime only
+make init-compression   # coherence-compression + llama.cpp-fold
 make init-theory        # foundation + geometry-of-consciousness
 make init-lohecore      # platonic-manifolds + foundation
 make init-all           # All pinned submodules in .gitmodules

@@ -92,8 +92,15 @@ test('published catalog keeps 07B–D stable, scopes the physics and excludes th
     assert.doesNotMatch(page, /id="paper-eq-heading"|Auto-Synced Manuscript/);
   }
   for (const id of ['coherence-core', 'coherence-llm', 'developmental-organism', 'living-mind']) {
-    assert(eco.repos.some(r => r.id === id), id);
+    const repo = eco.repos.find(r => r.id === id);
+    assert.equal(repo.status, 'standalone', id);
+    assert.equal(repo.github, 'https://github.com/project-89/' + id);
   }
+  const runtime = eco.repos.find(r => r.id === 'llama-cpp-fold');
+  assert.equal(runtime.status, 'pinned');
+  assert.equal(runtime.submodule_path, 'llama.cpp-fold');
+  assert.match(runtime.sha, /^[0-9a-f]{9}$/);
+  assert.equal(runtime.make_target, 'make init-fold');
   const flagship = load('papers/the-platonic-manifold/index.html');
   assert.ok(flagship.includes(String(eco.flagship.nodes)) && flagship.includes(String(eco.flagship.theorems)));
   assert.match(flagship, /the_platonic_manifold_quickstart\.ipynb/);

@@ -10,3 +10,7 @@
 [submodule "geometry-of-consciousness"]
 	path = geometry-of-consciousness
 	url = https://github.com/project-89/geometry-of-consciousness.git
+[submodule "llama.cpp-fold"]
+	path = llama.cpp-fold
+	url = https://github.com/project-89/llama.cpp-fold.git
+	branch = fold-kv

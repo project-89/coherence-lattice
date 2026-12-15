@@ -38,9 +38,6 @@ const REPO_COMPRESSION = fs.existsSync(path.join(MOTHER_ROOT, 'coherence-compres
 const REPO_GOC = fs.existsSync(path.join(MOTHER_ROOT, 'geometry-of-consciousness'))
   ? path.join(MOTHER_ROOT, 'geometry-of-consciousness')
   : path.join(COHERENCE_ROOT, 'papers', 'standalone', 'geometry-of-consciousness');
-const REPO_LLAMA_FOLD = fs.existsSync(path.join(MOTHER_ROOT, 'llama.cpp-fold'))
-  ? path.join(MOTHER_ROOT, 'llama.cpp-fold')
-  : path.join(COHERENCE_ROOT, 'llama.cpp');
 const REPO_LOHECORE = path.join(MOTHER_ROOT, 'lohecore');
 
 // Legacy fallback worktrees (only used if canonical mother-repo foundation submodule is absent)
@@ -2227,7 +2224,13 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
   const plat = subInfo(REPO_PLATONIC);
   const comp = subInfo(REPO_COMPRESSION);
   const goc = subInfo(REPO_GOC);
-  const llama = subInfo(REPO_LLAMA_FOLD);
+  // Paper-only checkouts may leave the runtime directory empty. Reading Git
+  // there would return the mother's HEAD. Use the indexed pin even before
+  // committing a pin bump, and let check_sync compare any live checkout.
+  const runtimeEntry = execFileSync('git', ['ls-files', '--stage', '--', 'llama.cpp-fold'],
+    { cwd: MOTHER_ROOT, encoding: 'utf8' });
+  const runtimePin = /^160000 ([0-9a-f]{40}) 0\tllama\.cpp-fold$/m.exec(runtimeEntry)?.[1];
+  if (!runtimePin) throw new Error('Expected a pinned llama.cpp-fold submodule');
   const lohe = subInfo(REPO_LOHECORE);
   const paperCountOf = (id) => discoveredPapers.by_repo?.[id] || 0;
   const fndAssumptionClause =
@@ -2257,13 +2260,11 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'living-mind',
       name: 'project-89/living-mind',
-      submodule_path: 'living-mind',
-      status: 'staged-local',
+      status: 'standalone',
       sha: null,
       branch: null,
       paper_count: paperCountOf('living-mind'),
-      github: null,
-      make_target: 'local staged repo',
+      github: 'https://github.com/project-89/living-mind',
       audience: 'Continuous-Time Cognitive Substrate & Pure-Physics Runtime Builders',
       license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
       summary: 'Living Mind v0.34.0-dev. Continuous-time organism with plastic coupling. Wave 34C retained a null result. Runtime behavior remains empirical.',
@@ -2271,19 +2272,22 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       portal_label: 'Inspect Living Mind Architecture →',
     },
     {
-      id: 'coherence-core', name: 'project-89/coherence-core', status: 'staged-local',
-      summary: 'Shared runtime with a partially verified Lean integration. Foundation revision and CI verification pending.',
+      id: 'coherence-core', name: 'project-89/coherence-core', status: 'standalone',
+      github: 'https://github.com/project-89/coherence-core',
+      summary: 'Shared runtime with a partially verified Lean integration. Private-repository CI must also be able to read the pinned Foundation revision.',
       license_layer: 'Shared runtime · release pending', audience: 'Lean and runtime engineers',
       portal_href: '/RESEARCH_BOARD.md', portal_label: 'Read integration status →',
     },
     {
-      id: 'coherence-llm', name: 'project-89/coherence-llm', status: 'staged-local',
+      id: 'coherence-llm', name: 'project-89/coherence-llm', status: 'standalone',
+      github: 'https://github.com/project-89/coherence-llm',
       summary: 'coherence-llm v0.3.0. Lohe Anatomy, Fold-KV, MonoidFoldCache and PortableVault for inspecting frozen transformers.',
       license_layer: 'Layer 1 · standalone toolkit', audience: 'Inference engineers',
       portal_href: '/RESEARCH_BOARD.md', portal_label: 'Read toolkit status →',
     },
     {
-      id: 'developmental-organism', name: 'project-89/developmental-organism', status: 'staged-local',
+      id: 'developmental-organism', name: 'project-89/developmental-organism', status: 'standalone',
+      github: 'https://github.com/project-89/developmental-organism',
       summary: 'Standalone bottom-up development experiments. DO-12 missed its registered dose and score criteria.',
       license_layer: 'Layer 1 · standalone research', audience: 'Developmental dynamics researchers',
       portal_href: '/RESEARCH_BOARD.md', portal_label: 'Read experimental scope →',
@@ -2340,15 +2344,15 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       id: 'llama-cpp-fold',
       name: 'project-89/llama.cpp-fold',
       submodule_path: 'llama.cpp-fold',
-      status: llama.present ? 'staged-local' : 'planned',
-      sha: llama.sha,
-      branch: llama.branch,
+      status: 'pinned',
+      sha: runtimePin.slice(0, 9),
+      branch: 'fold-kv',
       paper_count: paperCountOf('llama-cpp-fold'),
       github: 'https://github.com/project-89/llama.cpp-fold',
-      make_target: 'make init-compression',
+      make_target: 'make init-fold',
       audience: 'Local-Inference, Apple Silicon / Metal & CUDA Runtime Builders',
       license_layer: 'Layer 1 Open Science (MIT — matches upstream llama.cpp)',
-      summary: 'Experimental C++/Metal GGUF fork implementing M5 + M7 O(log T) Monoid Fold-KV & reversible unfold (porting Nov 2026 certified M8 post-quant IR radar + 64K re-basing).',
+      summary: 'Experimental GGUF runtime. Try --fold-kv on a local model. Fold memory with RoPE beyond the original context window awaits evaluation.',
       portal_href: '/lohecore/03-fold-kv-and-ir-radar.html',
       portal_label: 'Inspect Fold-KV & IR-Radar →',
     },
