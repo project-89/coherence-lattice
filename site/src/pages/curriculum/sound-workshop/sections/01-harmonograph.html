@@ -28,7 +28,7 @@
 <h1>The Harmonograph: Phase as a Drawing<span class="subtitle">Two oscillators hold one pen &mdash; every relationship you heard becomes geometry</span></h1>
 
 <p class="lead">
-  One oscillator drives the pen east&ndash;west; a second drives it north&ndash;south. Simple frequency ratios ($1:1$, $1:2$, $2:3$, $3:4$) draw closed Lissajous figures corresponding to unison, octave, fifth, and fourth. Detuning sets the figure precessing; adding Kuramoto coupling $K\sin(q\theta_x - p\theta_y)$ freezes the drawing and tunes the chord cleanly.
+  One oscillator drives the pen east and west. A second drives it north and south. Simple frequency ratios ($1:1$, $1:2$, $2:3$, $3:4$) draw closed Lissajous figures corresponding to unison, octave, fifth, and fourth. Detuning sets the figure precessing; adding Kuramoto coupling $K\sin(q\theta_x - p\theta_y)$ can bring the ratio back into tune. The amount of pull you need depends on both numbers in the ratio.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -61,10 +61,12 @@
     </div>
   </div>
   <figcaption>
-    <em>Sound on: each oscillator plays at its actual instantaneous frequency.</em> Raise $K$ past the lock threshold to stop precession and snap the interval into tune.
+    Try a fifth ($2:3$) with 1.5% detuning and no damping. Compare $K=0.04$ with $K=0.10$. Watch the drift settle, then drop the pen again to clear its tracks. Sound follows the smoothed rates scaled into hearing range.
     <span id="harmo-readout" class="readout">&mdash;</span>
   </figcaption>
 </figure>
+
+<p>Let $\psi=q\theta_x-p\theta_y$. When this angle holds steady, the two hands complete $p$ and $q$ turns in the same time. One hand receives a pull of $-K\sin\psi$ and the other receives $+K\sin\psi$. Multiply their rates by $q$ and $p$ before subtracting. That is why the familiar factor of two becomes $p+q$.</p>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 <div class="math-block" id="eq-harmonograph">
@@ -74,7 +76,7 @@
   $$
   \begin{aligned}
   x(t) &= \htmlData{symbol=exp_decay}{\htmlClass{eq-symbol param}{e^{-\gamma t}}}\sin\htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_x(t)}}, \qquad y(t) = \htmlData{symbol=exp_decay}{\htmlClass{eq-symbol param}{e^{-\gamma t}}}\sin\htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_y(t)}}, \\
-  \htmlData{symbol=psi_rel}{\htmlClass{eq-symbol state}{\dot{\psi}}} &= \htmlData{symbol=psi_rel}{\htmlClass{eq-symbol op}{q\dot{\theta}_x - p\dot{\theta}_y}} = \htmlData{symbol=domega}{\htmlClass{eq-symbol param}{\Delta\omega}} - 2\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\htmlData{symbol=sin_dth}{\htmlClass{eq-symbol op}{\sin\psi}}
+  \htmlData{symbol=psi_rel}{\htmlClass{eq-symbol state}{\dot{\psi}}} &= \htmlData{symbol=psi_rel}{\htmlClass{eq-symbol op}{q\dot{\theta}_x - p\dot{\theta}_y}} = \htmlData{symbol=ratio_domega}{\htmlClass{eq-symbol param}{\Delta\omega}} - (p+q)\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\htmlData{symbol=sin_dth}{\htmlClass{eq-symbol op}{\sin\psi}}
   \end{aligned}
   $$
   <div class="eq-provenance">

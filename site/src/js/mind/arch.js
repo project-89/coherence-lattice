@@ -53,19 +53,19 @@ const ORGAN_META = {
     tier: 1,
     clock: 'C0–C1 · Joint Settle',
     title: 'Joint Concept Binding',
-    summary: 'Binds co-occurring features into a single unique critical attractor proved independent of initialization.',
+    summary: 'Tests whether features that appear together can settle into a shared pattern.',
   },
   RETENTION: {
     tier: 1,
     clock: 'C1–C2 · Critical Carry',
     title: 'Critical-Band Retention',
-    summary: 'Maintains active working-context state near K_BKT = 2/π without catastrophic forgetting; stalls when dK/dt = 0.',
+    summary: 'Keeps a cue available while other signals arrive. Compare active and passive carry in d410.',
   },
   SEPARATION: {
     tier: 1,
     clock: 'C1 · Contrastive Split',
     title: 'Semantic Separation',
-    summary: 'Keeps distinct conceptual attractors separated so clamps do not collapse into one global fixed point.',
+    summary: 'Tests whether different concepts remain distinguishable after settling.',
   },
   WIRE: {
     tier: 2,
@@ -77,13 +77,13 @@ const ORGAN_META = {
     tier: 2,
     clock: 'C2 · Non-Abelian Hop',
     title: 'Non-Abelian Steering',
-    summary: 'Quaternionic Sp(2) / SU(2) composition enabling order-sensitive multi-hop reasoning; stalls when frozen.',
+    summary: 'Combines transformations in sequence, so changing the order of two steps can change the result.',
   },
   TEMPORAL: {
     tier: 2,
     clock: 'C2–C3 · Delayed Credit',
     title: 'Delayed Temporal Credit',
-    summary: 'Connects delayed rewards across time gaps; d411 proved naive exponential eligibility decays to chance by Δ = 32.',
+    summary: 'Links a later outcome to earlier events. In d411 the default trace was weak after 32 steps.',
   },
   ARCHIVE: {
     tier: 2,
@@ -95,25 +95,25 @@ const ORGAN_META = {
     tier: 2,
     clock: 'C4 · Multiphase Control',
     title: 'Multiphase Homeostat',
-    summary: 'Pins the lattice onto the critical edge band across changing load without manual tuning.',
+    summary: 'Adjusts the response to changing load. Its target range is a design choice.',
   },
   THOUGHT: {
     tier: 3,
     clock: 'C2–C4 · Internal Loop',
     title: 'Continuous Thought',
-    summary: 'Self-sustained internal trajectory integrating binding, steering, archive replay, and homeostasis.',
+    summary: 'Proposed internal dynamics linking cues, steering, replay and regulation between inputs.',
   },
   LANGUAGE: {
     tier: 3,
     clock: 'C2–C5 · Continual Speech',
     title: 'Continual Language',
-    summary: 'Composes structured multi-turn language over live adaptive couplings rather than static checkpoints.',
+    summary: 'Maps internal state to a language response when the available evidence supports one.',
   },
   AGENCY: {
     tier: 3,
     clock: 'C5 · Viability Loop',
     title: 'Grounded Agency',
-    summary: 'Closes the full world-thought-archive-action loop to sustain viability across novel tasks.',
+    summary: 'Tests whether actions and their consequences can change a later choice.',
   },
   PI: {
     tier: 3,
@@ -125,7 +125,7 @@ const ORGAN_META = {
     tier: 3,
     clock: 'C0–C1 · Physical Hardware',
     title: 'Analog Oscillator Hardware',
-    summary: 'Physical coupled-oscillator hardware roadmap executing continuous settling natively in physics.',
+    summary: 'Explores whether physical oscillators can implement the settling dynamics.',
   },
 };
 
@@ -147,7 +147,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
   const W = 680;
   const H = 220;
   const ctx = setupHiDPICanvas(canvas, W, H);
-  const labels = ['C1', 'C2', 'C3', 'C4'];
+  const labels = ['1', '2', '3', '4'];
   let t = 0;
 
   function lampRow(y, title, litFn, livingRow) {
@@ -187,11 +187,11 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
     const passLen = 150;
     const phase = (t % passLen) / passLen;
     const dark = phase > 0.86;
-    lampRow(70, 'Static topology (dK/dt = 0) — transient forward pass', (i) => !dark && phase > (i + 1) * 0.16, false);
+    lampRow(70, 'One pass · resets after four stages', (i) => !dark && phase > (i + 1) * 0.16, false);
     ctx.fillStyle = obs.cyan;
     ctx.fillRect(30, 92, dark ? 0 : Math.min(phase / 0.86, 1) * (4 * 86), 3);
 
-    lampRow(170, 'Living Mind (dK/dt ≠ 0 + witness fixed point)', () => true, true);
+    lampRow(170, 'Continuous schedule · four active stages', () => true, true);
   }
 
   runWhenVisible(canvas, draw);
@@ -206,12 +206,30 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
   const W = 680;
   const H = 310;
   const ctx = setupHiDPICanvas(canvas, W, H);
+  const retain = document.getElementById('trace-retain');
+  const delay = document.getElementById('trace-delay');
+  function showTrace() {
+    const ratio = Number(retain.value), gap = Number(delay.value);
+    const fraction = ratio ** gap;
+    document.getElementById('trace-retain-val').textContent = ratio.toFixed(2);
+    document.getElementById('trace-delay-val').textContent = String(gap);
+    document.getElementById('trace-meter').value = fraction;
+    const percent = fraction > 0 && fraction < 0.0001 ? '<0.01' : (100 * fraction).toFixed(2);
+    document.getElementById('trace-out').textContent = `${percent}% of the initial trace remains.`;
+  }
+  retain.addEventListener('input', showTrace);
+  delay.addEventListener('input', showTrace);
+  showTrace();
+
   const PSW = 0.62;
   const f = (x) => PSW + 0.45 * (x - PSW) + 0.08 * Math.sin(3 * (x - PSW));
   let psi = 0.08;
   let steps = [psi];
   let t = 0;
 
+  let paused = false;
+  const pause = document.getElementById('witness-pause');
+  const readout = document.getElementById('witness-value');
   const px0 = 210;
   const py0 = 24;
   const S = 246;
@@ -219,8 +237,8 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
   const Y = (v) => py0 + S - v * S;
 
   function draw() {
-    t += 1;
-    if (t % 20 === 0 && steps.length < 36) {
+    if (!paused) t += 1;
+    if (!paused && t % 20 === 0 && steps.length < 36) {
       steps.push(f(steps[steps.length - 1]));
     }
     const obs = obsColors();
@@ -276,6 +294,8 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
     ctx.restore();
 
     const settled = Math.abs(cur - PSW) < 0.01;
+    const value = `Step ${steps.length - 1} · state ${cur.toFixed(4)} · distance ${Math.abs(cur - PSW).toFixed(4)}`;
+    if (readout.textContent !== value) readout.textContent = value;
     ctx.textAlign = 'left';
     ctx.fillStyle = obs.textSoft;
     ctx.font = 'italic 12px Georgia, serif';
@@ -284,11 +304,21 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
 
   function restart(x0) {
     psi = x0;
-    steps = [psi, f(psi)];
+    steps = [psi];
     t = 0;
     draw();
   }
 
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.textContent = paused ? 'Resume' : 'Pause';
+  });
+  document.getElementById('witness-step').addEventListener('click', () => {
+    paused = true;
+    pause.textContent = 'Resume';
+    if (steps.length < 36) steps.push(f(steps[steps.length - 1]));
+    draw();
+  });
   document.getElementById('witness-perturb')?.addEventListener('click', () => {
     restart(psi > 0.5 ? 0.06 : 0.92);
   });
@@ -508,7 +538,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
             `<rect x="${pt.x - boxW / 2}" y="${pt.y - boxH / 2}" width="${boxW}" height="${boxH}" rx="7" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${isSel ? 2.2 : 1.35}" ${isStalled ? 'stroke-dasharray="4 2"' : ''} />` +
             `<text x="${pt.x}" y="${pt.y + 3.5}" text-anchor="middle" fill="${textCol}" font-size="10.5" font-weight="600" font-family="var(--font-mono)">${esc(org.id)}</text>` +
             (isStalled
-              ? `<text x="${pt.x}" y="${pt.y - boxH / 2 - 4}" text-anchor="middle" fill="${obs.crimson}" font-size="8.5" font-weight="700" font-family="var(--font-mono)">STALLED</text>`
+              ? `<text x="${pt.x}" y="${pt.y - boxH / 2 - 4}" text-anchor="middle" fill="${obs.crimson}" font-size="8.5" font-weight="700" font-family="var(--font-mono)">TEST</text>`
               : '') +
             `<title>${esc(meta.title)} (${esc(org.id)})</title>` +
           `</g>`
@@ -544,7 +574,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
         dotCls === 'falsified'
           ? 'FALSIFIED BOUNDARY (d411)'
           : dotCls === 'positive'
-            ? 'CORE POSITIVE'
+            ? 'POSITIVE RESULT'
             : 'FRONTIER / OPEN';
       const pillCls =
         dotCls === 'falsified' ? 'falsified' : dotCls === 'positive' ? 'proven' : 'measured';
@@ -585,7 +615,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
         <p style="margin:8px 0 10px;color:var(--text-soft);">${esc(meta.summary)}</p>
         ${
           isStalled
-            ? `<div class="flag-callout" style="margin:8px 0;padding:8px 12px;"><span class="flag-label">Frozen Mode (dK/dt = 0)</span>This organ stalls when bond couplings are frozen: static weights cannot adapt across context delays or non-Abelian composition steps.</div>`
+            ? `<div class="flag-callout" style="margin:8px 0;padding:8px 12px;"><span class="flag-label">Frozen Mode (dK/dt = 0)</span>What happens if this role must rely on changing state alone? The map flags the comparison. Testing it requires a fixed-link control.</div>`
             : ''
         }
         <div style="font-size:0.86em;color:var(--text-soft);display:flex;flex-direction:column;gap:6px;">
@@ -595,7 +625,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
         </div>
         ${leanLinksHtml}
         ${bnd ? `<div class="flag-callout" style="margin:10px 0 0;padding:8px 12px;"><span class="flag-label">Thesis Boundary</span>${esc(bnd.boundary)}</div>` : ''}
-        ${org.id === 'TEMPORAL' ? `<div class="flag-callout" style="margin:10px 0 0;padding:8px 12px;"><span class="flag-label">d411 Falsification</span>Exponential local eligibility decays to chance at Δ = 32 (24.5% vs 22.6% baseline); non-decaying archive replay (γ = 1.00) is required.</div>` : ''}
+        ${org.id === 'TEMPORAL' ? `<div class="flag-callout" style="margin:10px 0 0;padding:8px 12px;"><span class="flag-label">d411 Falsification</span>At 32 steps the default trace reached 24.5% against a 22.6% baseline. Slower decay at γ = 0.90 reached 81.6%.</div>` : ''}
       `;
 
       detailEl.querySelectorAll('[data-jump-organ]').forEach((btn) => {
@@ -611,7 +641,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
       const nLean = cl?.lean_decls?.length || 0;
       const modeDesc =
         flowMode === 'frozen'
-          ? 'Frozen Coupling (dK/dt = 0) — RETENTION, TEMPORAL & N2 stalled'
+          ? 'Fixed wiring · RETENTION, TEMPORAL and N2 marked for comparison'
           : 'Living Plasticity (dK/dt ≠ 0) — active equilibrium flow across 4 tiers';
       const pathCount = allowedSet ? `${allowedSet.size}/18 path organs` : '18/18 organs';
       readoutEl.textContent = `${modeDesc} · ${pathCount}` + (org ? ` · Selected: ${meta.title} (${org.id}, ${nLean} Lean theorem${nLean === 1 ? '' : 's'})` : '');
@@ -648,7 +678,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
                       <span class="organ-dot ${dotCls}" aria-hidden="true"></span>
                     </span>
                     <span class="organ-card-title">${esc(meta.title)}</span>
-                    <span class="organ-card-code">${stalled ? 'STALLED (dK/dt = 0)' : esc(meta.clock)}</span>
+                    <span class="organ-card-code">${stalled ? 'FIXED-LINK TEST' : esc(meta.clock)}</span>
                   </button>
                 `;
               })
@@ -716,32 +746,32 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
         [
           'd404 · Dyson Commutant',
           'PASS',
-          'proven',
+          'measured',
           `Sp(2) (ℍ) vs SO(5)/SO(4) (ℝ): 4/4 Holm PASS, mean diff = +${es1?.mean_diff?.toFixed(3) ?? '0.529'} (p = ${es1?.holm_tie_perm_p_two_sided?.toExponential(2) ?? '2.44e-4'})`,
         ],
         [
           'd405 · Autonomous Clock (WSeq)',
           'PASS',
-          'proven',
+          'measured',
           `20/20 seeds; C5_sa_fhn_260tu cross-ep D→A norm = ${d405c5?.cross_ep_D_to_A_norm?.mean ?? 0}, joint 7.5tu = ${((d405c5?.joint_exact_7_5tu?.mean ?? 0.925) * 100).toFixed(1)}%`,
         ],
         [
           'd409 · Multi-Hop Composition (L=1..8)',
           'PASS',
-          'proven',
+          'measured',
           `14/15 perfect Sp(2) seeds; E_-/Sp(2) mh_mean = ${((d409em?.mh_mean ?? 0.9781) * 100).toFixed(2)}% vs quasigroup_24 ${((d409q?.mh_mean ?? 0.044) * 100).toFixed(2)}%`,
         ],
         [
           'd410 · Working-Context Latch & Free-Roll',
           'PASS',
-          'proven',
+          'measured',
           `Active WC ${((d410w1?.W1_active_wc?.distractor_delay?.joint_acc?.mean ?? 0.8708) * 100).toFixed(2)}% vs Passive ${((d410w1?.W1_passive_carry?.distractor_delay?.joint_acc?.mean ?? 0.4833) * 100).toFixed(2)}%; M6 free-roll ≥60tu = ${((d410w3?.t4_80tu_ge_60tu_rate?.mean ?? 0.99) * 100).toFixed(0)}%`,
         ],
         [
           'd411 · Delayed Temporal Credit (LM-TEMPORAL-CREDIT)',
           'FALSIFIED',
           'falsified',
-          `Exponential eligibility decays to chance: Δ=32 EP_Elig = ${((d411h32?.EP_Elig?.mean ?? 0.2445) * 100).toFixed(1)}% vs NoElig ${((d411h32?.EP_NoElig?.mean ?? 0.2263) * 100).toFixed(1)}% (BPTT_Ref 96.25% at Δ=4)`,
+          `Default trace at Δ=32 · EP_Elig = ${((d411h32?.EP_Elig?.mean ?? 0.2445) * 100).toFixed(1)}% vs NoElig ${((d411h32?.EP_NoElig?.mean ?? 0.2263) * 100).toFixed(1)}% (BPTT_Ref 96.25% at Δ=4)`,
         ],
       ];
 

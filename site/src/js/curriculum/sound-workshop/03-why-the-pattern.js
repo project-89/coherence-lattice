@@ -1,31 +1,7 @@
 import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
 
-const N = 96, GH = 1 / (N - 1), CFL = 0.5, DT = CFL * GH, GAMMA = 0.12;
-function makeEngine(bc) {
-  const u = new Float32Array(N * N), up = new Float32Array(N * N), un = new Float32Array(N * N);
-  const eng = {
-    u, up, bc, t: 0,
-    clear() { u.fill(0); up.fill(0); this.t = 0; },
-    step(driveFn) {
-      const l2 = CFL * CFL, g = GAMMA * DT;
-      for (let j = 0; j < N; j++) {
-        for (let i = 0; i < N; i++) {
-          const k = j * N + i;
-          if (eng.bc === 'dirichlet' && (i === 0 || j === 0 || i === N - 1 || j === N - 1)) { un[k] = 0; continue; }
-          const im = i === 0 ? 1 : i - 1, ip = i === N - 1 ? N - 2 : i + 1;
-          const jm = j === 0 ? 1 : j - 1, jp = j === N - 1 ? N - 2 : j + 1;
-          const lap = u[j * N + im] + u[j * N + ip] + u[jm * N + i] + u[jp * N + i] - 4 * u[k];
-          un[k] = 2 * u[k] - up[k] + l2 * lap - g * (u[k] - up[k]);
-        }
-      }
-      if (driveFn) driveFn(un, eng.t + DT);
-      up.set(u); u.set(un);
-      eng.t += DT;
-    },
-  };
-  return eng;
-}
-const DRIVE_SCALE = DT * DT * 4 / (GH * GH * 0.01);
+import { N, GH, DT, makeEngine, F21, DRIVE_SCALE, comparison } from './wave-field.js';
+
 function makeScaler() {
   let s = 1e-6;
   return {
@@ -55,13 +31,6 @@ function drawPlate(ctx, u, x0, y0, w, scale, show) {
   ctx.strokeStyle = palette.axis; ctx.lineWidth = 1.5;
   ctx.strokeRect(x0, y0, w, w);
 }
-
-function fDiscrete(n, m) {
-  const s1 = Math.sin(n * Math.PI * GH / 2), s2 = Math.sin(m * Math.PI * GH / 2);
-  return (2 / GH) * Math.sqrt(s1 * s1 + s2 * s2) / (2 * Math.PI);
-}
-const F21 = fDiscrete(2, 1);
-const FOFF = (fDiscrete(2, 1) + fDiscrete(2, 2)) / 2;
 
 // FIG A: ripple arrives
 (() => {
@@ -115,63 +84,51 @@ const FOFF = (fDiscrete(2, 1) + fDiscrete(2, 2)) / 2;
   if (!canvas) return;
   const ctx = setupHiDPICanvas(canvas, 680, 480);
   const readout = document.getElementById('res-readout');
-  const eng = makeEngine('dirichlet');
-  const scaler = makeScaler();
-  let freq = null, rms = 0, rmsRef = 0;
-  const hist = new Array(200).fill(0);
-  const di = 6, dj = 6;
-
-  function setFreq(f, label) {
-    freq = f; eng.clear(); rms = 0; hist.fill(0);
-    document.getElementById('res-on').classList.toggle('primary', label === 'on');
-    document.getElementById('res-off').classList.toggle('primary', label === 'off');
-  }
-  document.getElementById('res-on').addEventListener('click', () => setFreq(F21, 'on'));
-  document.getElementById('res-off').addEventListener('click', () => setFreq(FOFF, 'off'));
-
+  let trial=comparison(), selected=0, started=false;
+  const buttons=['res-on','res-off'].map(id=>document.getElementById(id));
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    selected=i;
+    started=true;
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    buttons.forEach((b,j)=>b.classList.toggle('primary',i===j));
+  }));
+  document.getElementById('res-reset').addEventListener('click',()=>{
+    trial=comparison();
+    started=true;
+  });
+  const colours=[palette.orange,palette.blue];
   function draw() {
-    if (freq !== null) {
-      const drive = (un, t) => { un[dj * N + di] += DRIVE_SCALE * Math.sin(2 * Math.PI * freq * t); };
-      for (let s = 0; s < 40; s++) eng.step(drive);
-      let ss = 0; for (let k = 0; k < N * N; k += 3) ss += eng.u[k] * eng.u[k];
-      rms = 0.9 * rms + 0.1 * Math.sqrt(ss / (N * N / 3));
-      hist.push(rms); hist.shift();
-      if (freq === FOFF) rmsRef = Math.max(rmsRef, rms);
+    const [on,off]=trial.pair;
+    const size=on.history.length;
+    if (!started && size===0) {
+      readout.textContent='Choose a drive to start both experiments.';
+      drawPlate(ctx,on.field.u,30,20,400,1,true);
+      return;
     }
-
-    ctx.clearRect(0, 0, 680, 480);
-    const scale = scaler.update(eng.u);
-    drawPlate(ctx, eng.u, 30, 20, 400, scale, true);
-    ctx.fillStyle = palette.orange;
-    ctx.beginPath(); ctx.arc(30 + di * (400 / N), 20 + dj * (400 / N), 5, 0, Math.PI * 2); ctx.fill();
-
-    const mx = 470, my = 40, mw = 40, mh = 320;
-    const top = Math.max(rms, rmsRef * 14, 1e-9);
-    ctx.strokeStyle = palette.axis; ctx.lineWidth = 1; ctx.strokeRect(mx, my, mw, mh);
-    const frac = Math.min(1, rms / top);
-    ctx.save();
-    ctx.globalAlpha = 0.65;
-    ctx.fillStyle = palette.orange;
-    ctx.fillRect(mx, my + mh - frac * mh, mw, frac * mh);
-    ctx.restore();
-    ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px "Charter", serif'; ctx.textAlign = 'center';
-    ctx.fillText('response', mx + mw / 2, my + mh + 16);
-
-    const hx = 540, hw = 120;
-    ctx.strokeStyle = palette.axis; ctx.strokeRect(hx, my, hw, mh);
-    ctx.strokeStyle = palette.blue; ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let i = 0; i < hist.length; i++) {
-      const x = hx + (i / (hist.length - 1)) * hw;
-      const y = my + mh - Math.min(1, hist[i] / top) * mh;
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-    ctx.fillStyle = palette.textFaint;
-    ctx.fillText('building…', hx + hw / 2, my + mh + 16);
-
-    if (freq === null) readout.textContent = 'choose a drive';
-    else readout.textContent = freq === F21 ? 'AT resonance — reflections agree' : 'between resonances — destructive interference';
+    if (size===240 && draw.last===trial && draw.selected===selected) return;
+    trial.step();
+    draw.last=trial; draw.selected=selected;
+    const active=trial.pair[selected];
+    const top=Math.max(...on.history,...off.history,1e-9)*1.08;
+    ctx.clearRect(0,0,680,480);
+    // Shared contrast makes the same displacement look equally bright.
+    drawPlate(ctx,active.field.u,30,20,400,top*3,true);
+    ctx.fillStyle=colours[selected];
+    ctx.beginPath(); ctx.arc(30+6*(400/N),20+6*(400/N),5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=palette.axis; ctx.strokeRect(455,71,201,210);
+    ctx.fillStyle=palette.textSoft; ctx.textAlign='left'; ctx.font='14px serif';
+    ctx.fillText('Motion over time',455,51);
+    trial.pair.forEach(({history},i)=>{
+      ctx.beginPath();
+      history.forEach((v,k)=>{
+        const x=455+k/239*201,y=281-v/top*210;
+        k ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+      });
+      ctx.lineWidth=2; ctx.strokeStyle=colours[i]; ctx.stroke();
+      ctx.fillStyle=colours[i]; ctx.font='15px serif';
+      ctx.fillText((i?'Between':'At resonance')+'  '+history.at(-1).toFixed(2),455,322+i*29);
+    });
+    readout.textContent=`${active.field.t.toFixed(1)} model seconds · RMS motion at resonance is ${(on.history.at(-1)/off.history.at(-1)).toFixed(2)} times the other response.`;
   }
   runWhenVisible(canvas, draw);
 })();

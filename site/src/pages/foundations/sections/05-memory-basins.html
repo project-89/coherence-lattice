@@ -3,7 +3,7 @@
   "title": "Memory and Basins",
   "track": "foundations",
   "trackLabel": "Track 1 · Core Law",
-  "subtitle": "Phase-locked modes as Chladni figures; memory as carved landscape; recall as settling",
+  "subtitle": "Can signed connections reconstruct a damaged picture?",
   "description": "How an oscillatory substrate stores patterns in its coupling landscape H(θ) via physical phase-coupling basins, and recalls full states from partial cues.",
   "prev": { "label": "§04 The Arrow of Coherence", "href": "/foundations/sections/04-coherence-theorem.html" },
   "next": { "label": "Track 2: Zero-NN Manifold", "href": "/manifold/" },
@@ -27,7 +27,7 @@
 <h1>Memory and Basins<span class="subtitle">How an oscillatory substrate stores patterns in geometry and recalls them by settling</span></h1>
 
 <p class="lead">
-  A conventional digital store writes a number to an address and reads it back. A coherent substrate stores a memory by <em>carving a valley in an energy landscape</em>, and recalls it by letting the phase state settle downhill. There is no address table&mdash;the memory <em>is</em> the basin geometry.
+  Close your eyes and imagine the stripes of a familiar scarf. How much of the pattern would a network need to see before the remaining stripes came back? We can build a small version of that question with clocks.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -35,37 +35,62 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    Sprinkle sand on a metal plate and sound a tone (<a href="{{ROOT}}/curriculum/sound-workshop/">see Sound Workshop</a>). The grains settle onto crisp nodal curves&mdash;a <strong>Chladni figure</strong>. In coupled-oscillator physics, these standing attractors are called <strong>phase-locked modes (PLMs)</strong>: coherent clusters clearing the canonical alignment gate $\tau = R_0(K_{\text{BKT}}) \approx 0.303$.
-  </p>
+    Let each clock represent one pixel. Two phases, half a turn apart, give us two colours. When we store a pattern, we give matching pairs a positive link and opposite pairs a negative one. Now turn every clock by the same angle. The colours shift, but has any pair changed its relationship?
+</p>
 </div>
 
-<h2>Phase-Locked Modes &amp; The Attractor Energy</h2>
-
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
-
-<p>
-  When couplings $K_{ij}$ consolidate around a target pattern $\phi^*$, the phase coordinates evolve down the coupled Hamiltonian $H(\theta)$ while recall accuracy is tracked by the normalized phase overlap $m$:
-</p>
-
+<h2>Write one picture, then let go</h2>
+<p>For this baseline we store one target $\phi^*$ at a time in a fixed set of bonds. Positive links favour agreement and negative ones favour opposition. Together they make an energy landscape. A basin is a region where many different starts lead towards the same arrangement. Noise can push the system away.</p>
+<p>The depth slider scales all the stored links. During recall the clocks feel only those links and noise. We keep the original picture beside the network to measure how well it does.</p>
 <div class="math-block" id="eq-memory-hamiltonian">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill identity">Algebraic Identity</span>
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"><code>couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian</code> &rarr;</a>
-  </div>
+  <div class="eq-status-row"><span class="status-pill preliminary">Teaching model · fixed recall baseline</span></div>
   $$
   \begin{aligned}
-  \htmlData{symbol=H_theta}{\htmlClass{eq-symbol struct}{H(\theta)}} &= -\frac{1}{2}\sum_{i,j} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\theta_i - \theta_j)}} - \htmlData{symbol=dbasin}{\htmlClass{eq-symbol param}{d_{\text{basin}}}}\sum_{i}\cos(\theta_i - \htmlData{symbol=phistar}{\htmlClass{eq-symbol state}{\phi_i^*}}), \\
-  \htmlData{symbol=overlap_m}{\htmlClass{eq-symbol struct}{m}} &= \frac{1}{2}\!\left(1 + \frac{1}{N}\sum_{i=1}^N \cos(\theta_i - \htmlData{symbol=phistar}{\htmlClass{eq-symbol state}{\phi_i^*}})\right)
+  \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}} &= 0.28\,\htmlData{symbol=dbasin}{\htmlClass{eq-symbol param}{d_{\text{basin}}}}\cos(\phi_j^*-\htmlData{symbol=phistar}{\htmlClass{eq-symbol state}{\phi_i^*}}),\\
+  \htmlData{symbol=H_theta}{\htmlClass{eq-symbol struct}{H(\theta)}} &= -\tfrac12\sum_{i,j} K_{ij}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\theta_i-\theta_j)}},\\
+  \htmlData{symbol=overlap_m}{\htmlClass{eq-symbol struct}{m}} &= \Big|\tfrac1N\sum_{i=1}^{N} e^{i(\theta_i-\phi_i^*)}\Big|
   \end{aligned}
   $$
 </div>
+<p>Each site has 20 neighbours at several distances. Other pairs have zero weight. Each link appears twice in the sum, hence the half. To measure the match $m$, turn each arrow back by its target angle and take the length of the mean. A perfect shape gets one, whatever its overall rotation. A random picture can score a little above zero by chance.</p>
+<p><span class="status-pill proven">PROVEN (Lean 4)</span> A related <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian">energy identity</a> connects a quadratic form and a coupling Hamiltonian. The experiment below tests reconstruction separately.</p>
 
+<h2>Memory Is a Carved Basin</h2>
+
+<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+
+<p>
+  Choose Cross or Stripes. Scramble the whole pattern first. Next, supply exactly half the pixels. Repeat that same partial cue with depth zero and with depth 0.45. Compare both after 100 steps. What survives when the links cannot help?
+</p>
+
+<figure class="interactive-panel" id="fig-basins">
+  <canvas id="canvas-basins" aria-label="Original pattern and current oscillator phases. The overlap score ignores an overall turn." width="680" height="300"></canvas>
+  <div class="controls">
+    <button type="button" id="store-cross" class="primary">Carve &ldquo;cross&rdquo;</button>
+    <button type="button" id="store-stripes">Carve &ldquo;stripes&rdquo;</button>
+    <button type="button" id="scramble">Scramble</button>
+    <button type="button" id="cue">Partial cue (50%)</button>
+    <button type="button" id="basin-turn">Turn every clock 90°</button>
+    <button type="button" id="basin-pause">Pause</button>
+    <div class="control">
+      <label for="depth-slider"><span>Basin depth $d_{\text{basin}}$</span> <span class="val" id="depth-val">0.45</span></label>
+      <input type="range" id="depth-slider" min="0" max="1.2" step="0.01" value="0.45">
+    </div>
+  </div>
+  <figcaption>
+    The reference is on the left and the evolving field is on the right. Each partial cue repeats the same mask and noise sequence. Pause, rotate all the clocks and look for changes in the score.
+    <span id="basins-readout" class="readout">match m = 0.000</span>
+  </figcaption>
+</figure>
+
+<p>A high final score after a complete scramble would also be revealing. There is only one stored shape. If the network can reach it from almost anywhere, the demonstration cannot tell us whether a particular cue selected a particular memory.</p>
+<details><summary>What does the historical phase-lock threshold mean here?</summary>
+<p>A <strong>phase-locked mode</strong> maintains steady relative angles. A separate historical calculation used the alignment of a circular distribution evaluated at a reference coupling. That number plays no part in the match above.</p>
 <div class="equation-block" id="eq-plm">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
     <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>
-    <span class="status-pill preliminary">Assumed in Lean</span>
+    <span class="status-pill preliminary">Legacy reference value</span>
     <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
   </div>
   <div class="eq-display">
@@ -79,47 +104,11 @@
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    A local domain enters a genuine phase-locked mode when its internal phase alignment exceeds $\tau = R_0(2/\pi) \approx 0.303$. This same dimensionless gate anchors Living Mind mode detection and is explored in the $\alpha = 1/137$ physics hypothesis (<a href="{{ROOT}}/physics/alpha/">Track 5</a>).
+    The proof bounds $R_0(2/\pi)$ between 0.3031 and 0.3033. The displayed decimal is a numerical approximation. The use of $2/\pi$ as a physical threshold is a separate assumption in the <a href="{{ROOT}}/physics/alpha/">retired scalar model</a>.
   </div>
 </div>
 
-<h2>Memory Is a Carved Basin</h2>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
-
-<p>
-  Carve a pattern (Cross or Stripes) into the $20 \times 20$ basin landscape below, then either scramble every phase or supply only a 50% partial cue and watch the coupled dynamics reconstruct the stored Chladni figure.
-</p>
-
-<figure class="interactive-panel" id="fig-basins">
-  <canvas id="canvas-basins" width="680" height="300"></canvas>
-  <div class="controls">
-    <button type="button" id="store-cross" class="primary">Carve &ldquo;cross&rdquo;</button>
-    <button type="button" id="store-stripes">Carve &ldquo;stripes&rdquo;</button>
-    <button type="button" id="scramble">Scramble</button>
-    <button type="button" id="cue">Partial cue (50%)</button>
-    <div class="control">
-      <label for="depth-slider"><span>Basin depth $d_{\text{basin}}$</span> <span class="val" id="depth-val">0.45</span></label>
-      <input type="range" id="depth-slider" min="0" max="1.2" step="0.01" value="0.45">
-    </div>
-  </div>
-  <figcaption>
-    <strong>Left:</strong> carved basin pattern $\phi^*$. <strong>Right:</strong> live network settling toward $\phi^*$. Lower the basin depth $d_{\text{basin}}$ and watch content-addressable recall degrade.
-    <span id="basins-readout" class="readout">match m = 0.000</span>
-  </figcaption>
-</figure>
-
-<p>
-  This is why the substrate updates its associative landscape continually through local coherence physics&mdash;no external weight-tuning pass or central error signal is needed: a fragment of a pattern sits inside the basin&rsquo;s pull and relaxes back into the whole figure.
-</p>
-
-<h2>Navigating Between Basins</h2>
-
-<p>
-  If concepts are carved valleys, then structured reasoning is motion across the manifold from one basin to another under the pull of an unresolved potential gradient. From here, the Core Law branches into downstream tracks: <a href="{{ROOT}}/manifold/">Track 2 (Zero-NN Manifold)</a>, <a href="{{ROOT}}/lohecore/">Track 3 (LoheCore)</a>, <a href="{{ROOT}}/mind/">Track 4 (Living Mind)</a>, <a href="{{ROOT}}/physics/alpha/">Track 5 (&alpha; = 1/137 Exploratory Physics)</a>, and <a href="{{ROOT}}/lean/">Track 6 (Lean 4)</a>.
-</p>
-
-<div class="flag-callout">
-  <span class="flag-label">The Thread Continues</span>
-  Track 4 (<a href="{{ROOT}}/mind/">Living Mind &amp; Geometry of Consciousness</a>) turns basin navigation reflexive: trajectories that close into loops on curved manifolds, accumulate <dfn class="glossary-term" data-term="holonomy">holonomy</dfn>, and sit on the critical edge $dK/dt \ne 0$.
-</div>
+</details>
+<h2>What would count as remembering?</h2>
+<p>A stronger test would store two competing shapes in one network. Give them a patch in common, then ask whether changing the rest of the cue changes which shape returns. In the <a href="{{ROOT}}/curriculum/living-k/">adaptive connections workshop</a> the bonds themselves can change. Try damaging them before testing recall.</p>
+<p>Continue to <a href="{{ROOT}}/manifold/">language geometry</a>, <a href="{{ROOT}}/lohecore/">portable memory</a>, <a href="{{ROOT}}/mind/">living systems</a> or <a href="{{ROOT}}/lean/">formal proof</a>.</p>

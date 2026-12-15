@@ -1,87 +1,106 @@
 <!-- @meta
 {
-  "title": "Track 6: Foundation Lean 4 Formalization",
+  "title": "What survives a change of perspective? A first Lean proof",
   "track": "lean",
   "trackLabel": "Foundation Lean 4",
-  "subtitle": "From 3 Standard Axioms to {{LEAN_PROVEN}} Theorems — machine-checked mathematics across {{LEAN_FILES}} files",
-  "description": "Explore the project-89/Foundation Lean 4 formalization: {{LEAN_PROVEN}} machine-checked Lean 4 declarations ({{LEAN_ASSUMPTION_DETAIL}}) across {{LEAN_FILES}} .lean files and {{LEAN_EDGES}} module import edges.",
+  "subtitle": "Turn a compass, open a loop and discover what a mathematical proof can promise.",
+  "description": "Explore a theorem about carrying an orientation around a loop. Try the geometry, read its proof in Lean 4 and follow the mathematics through the Foundation registry.",
   "wide": true,
-  "prev": { "label": "Track 5: Lattice Physics", "href": "/physics/" },
-  "next": { "label": "01 · Lean 4 Proof Primer", "href": "/lean/primer.html" },
-  "prerequisites": [
-    { "label": "Formal Proof & Lean Primer", "href": "/curriculum/sections/formal-proof-lean.html" },
-    { "label": "Track 1: The Core Law", "href": "/foundations/" }
-  ],
+  "noSidebar": true,
+  "noAmbient": true,
+  "landing": true,
+  "prev": { "label": "Lattice Physics", "href": "/physics/" },
+  "next": { "label": "Read a Lean proof", "href": "/lean/primer.html" },
+  "prerequisites": [],
   "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
-  "scripts": ["/js/lean/explorer.js"]
+  "scripts": ["/js/lean/compasses.js", "/js/lean/explorer.js"]
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Track 6 &middot; Foundation Lean 4</span>
-</nav>
-
-<h1>From 3 Standard Axioms to {{LEAN_PROVEN}} Theorems<span class="subtitle">How machine-checked mathematics grounds every geometric step from basic oscillator primitives to 3D crystal selection</span></h1>
-
-<p class="lead">
-  A theorem written on paper can hide a subtle gap; a theorem checked by the <dfn class="glossary-term" data-term="lean_sorry">Lean 4 kernel</dfn> cannot. Every mathematical identity in this paradigm—from Bessel monotonicity and closed-form Procrustes alignment to Nematic Lohe equivalence and tetrahedral $z = 4$ selection—is verified line-by-line against Lean&rsquo;s three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) with <strong>zero</strong> <code>sorry</code> placeholders.
-</p>
-
-{{PEDAGOGY_BOX}}
-
-<div class="ledger">
-  <div class="ledger-cell">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <div class="ledger-val">{{LEAN_PROVEN}}</div>
-    <div class="ledger-label">Machine-checked theorems &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
-  </div>
-  <div class="ledger-cell">
-    <span class="status-pill preliminary">AXIOM HYGIENE</span>
-    <div class="ledger-val">0 Custom Axioms</div>
-    <div class="ledger-label">Standard Mathlib basis only; legacy Rung-1 <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT">K_BKT</a> bypassed by active 4D/5D physics</div>
-  </div>
-  <div class="ledger-cell">
-    <span class="status-pill identity">MODULE SPINE</span>
-    <div class="ledger-val">{{LEAN_FILES}} &middot; {{LEAN_EDGES}}</div>
-    <div class="ledger-label">Verified .lean files connected by {{LEAN_EDGES}} Foundation import edges (tooling files hidden by default)</div>
-  </div>
-  <div class="ledger-cell">
-    <span class="status-pill measured">SUBMODULE SYNC</span>
-    <div class="ledger-val">{{LEAN_SHA}}</div>
-    <div class="ledger-label">{{LEAN_RUNG2_MODULES}} Rung-2 physics modules (incl. Rung-0 CliffordMotherPrimitive &amp; Rung-2 Mods 72&ndash;80: 24 bridged EFT [14 active], 34 audits PASS), Living Mind Waves 7&ndash;26, Acoustic, GoC &amp; BCI</div>
-  </div>
-</div>
-
-<div class="flag-callout">
-  <span class="flag-label">HARD BOUNDARY</span>
-  Lean 4 verifies deductive necessity from <strong>explicit premises</strong> under <code>AXIOM_ALLOWLIST.txt</code> (<code>[propext, Classical.choice, Quot.sound]</code>, {{LEAN_ASSUMPTION_DETAIL}}). Formal proofs <strong>never prove empirical measurements</strong> on physical substrates, frozen transformers (<code>dK/dt = 0</code>), or human EEG. Active 4D/5D lattice physics (Rung-0 <code>CliffordMotherPrimitive</code> &amp; Rung-2 Modules 72&ndash;80; {{LEAN_RUNG2_NODES}} Rung-2 nodes, 24 <code>eft_interface_bridged</code> [14 active], 34 internal audits PASS) bypassed 2D-XY BKT completely; any legacy Rung-1 <code>Foundation.Rung1.K_BKT</code> entry remains transparently tagged <code>assumed</code> rather than disguised as a derived constant.
-</div>
-
-<section aria-label="Track 6 chapters">
-  <div class="card-grid">
-    <a class="pillar-card" href="{{ROOT}}/lean/primer.html">
-      <div class="pillar-card-head">
-        <h3>01 &middot; Lean 4 Proof Primer</h3>
-        <span class="layer-badge intuition">Layer 1&ndash;3</span>
+<section class="compass-sky" aria-labelledby="compass-heading">
+  <div class="compass-layout">
+    <div class="compass-intro">
+      <div class="chapter-label">A first proof &nbsp; / &nbsp; Lean 4</div>
+      <h1 id="compass-heading">What survives a change&nbsp;of <em>perspective?</em></h1>
+      <p>Three observers pass an arrow around a loop. Each has their own idea of north. If one redraws their compass, can that change how far the arrow turns on the whole trip?</p>
+    </div>
+    <div class="compass-stage">
+      <canvas id="compass-scene" width="660" height="570" role="img" aria-label="Three compasses linked clockwise from A to B to C and back to A. The slider turns the reference at A."></canvas>
+      <div class="compass-drag" aria-hidden="true"></div>
+      <div class="compass-answer" aria-hidden="true"><strong id="compass-value">90°</strong><span>Total turn</span></div>
+      <button type="button" class="compass-motion" aria-label="Pause the travelling light" hidden>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M5 3h3v14H5zm7 0h3v14h-3z"/><path d="M5 3 17 10 5 17Z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="compass-controls">
+      <label for="compass-angle">Turn the compass at A <output id="compass-offset" for="compass-angle">0°</output></label>
+      <input type="range" id="compass-angle" min="-120" max="120" value="0" step="1" aria-describedby="compass-caption">
+      <div role="group" aria-label="Choose the path">
+        <button type="button" id="compass-loop" aria-pressed="true">Return to A</button>
+        <button type="button" id="compass-open" aria-pressed="false">Stop at C</button>
       </div>
-      <p>Understand how machine-checked proofs work without CS jargon: the 3 standard axioms, <code>sorry: 0</code>, rung ordering, and hard boundaries.</p>
-    </a>
-    <a class="pillar-card" href="{{ROOT}}/lean/explorer.html">
-      <div class="pillar-card-head">
-        <h3>02 &middot; Canonical Registry &amp; Explorer</h3>
-        <span class="layer-badge evidence">{{LEAN_PROVEN}} Theorems</span>
-      </div>
-      <p>Dedicated full-width 3-view explorer (Module DAG, 78 Keystones, full verified registry of {{LEAN_PROVEN}} theorems; {{LEAN_ASSUMPTION_SHORT}}) with explicit thesis boundaries and Living Mind organ links.</p>
-    </a>
+      <p id="compass-caption" aria-live="polite">A quarter turn on the whole trip. Drag the gold compass or its slider, then try stopping at C.</p>
+    </div>
   </div>
 </section>
 
-<section aria-labelledby="lean-explorer-heading">
-  <h2 id="lean-explorer-heading">Story-First Proof Spine &amp; Interactive Lean 4 Explorer</h2>
-  <p class="no-indent">
-    Click any stage of the 6-step Story Spine below to jump straight to its mathematical roots and inspect the actual KaTeX math and Lean 4 code—or switch freely between the <strong>Module DAG</strong>, the <strong>Keystone Spine</strong>, and the <strong>Verified Registry ({{LEAN_PROVEN}} Theorems &middot; {{LEAN_ASSUMPTION_SHORT}})</strong>.
-  </p>
-  <div id="lean-explorer-root"></div>
-</section>
+<div class="proof-journey">
+  <section class="compass-why" aria-labelledby="compass-why">
+    <div>
+      <div class="chapter-label">The idea behind the proof</div>
+      <h2 id="compass-why">The way home <em>matters.</em></h2>
+      <p>Change the compass at A and the outward turn gains an angle. The return turn loses exactly the same amount. End the journey at C and the second change never happens.</p>
+      <p>The turn left after a complete circuit has a name, <strong>holonomy</strong>. It belongs to the route. Each observer could choose a different north and still agree on it. Physicists call that freedom to change local references <strong>gauge invariance</strong>.</p>
+    </div>
+    <div class="compass-ledger">
+      <div class="chapter-label">Your journey</div>
+      <dl>
+        <div><dt>A → B</dt><dd data-leg="0">30°</dd></div>
+        <div><dt>B → C</dt><dd data-leg="1">20°</dd></div>
+        <div><dt>C → A</dt><dd data-leg="2">40°</dd></div>
+        <div><dt>Total turn</dt><dd data-leg="total">90°</dd></div>
+      </dl>
+      <a href="#compass-heading" class="story-link">Try another angle ↑</a>
+    </div>
+  </section>
+
+  <section class="proof-reading" aria-labelledby="compass-proof">
+    <div class="chapter-label">Inside a theorem</div>
+    <h2 id="compass-proof">From one loop to <em>every loop</em></h2>
+    <p>Dragging the dial gives us examples. A proof has to work for every allowed turn, even on a path with a million stops. Lean is a language for writing that argument so a computer can check each step.</p>
+    <div class="proof-passage">
+      <div class="proof-excerpts" role="group" aria-label="Read the proof line by line">
+        <button type="button" aria-pressed="true" data-line="0">The assumption</button>
+        <button type="button" aria-pressed="false" data-line="1">The claim</button>
+        <button type="button" aria-pressed="false" data-line="2">The reasoning</button>
+      </div>
+      <div class="proof-line" aria-live="polite">
+        <code id="compass-lean">hclosed : v m = v 0</code>
+        <p id="compass-reason">The last stop, <code>v m</code>, must be the first stop, <code>v 0</code>. The name <code>hclosed</code> lets the proof use that fact later.</p>
+      </div>
+    </div>
+    <p class="proof-live" id="compass-condition">Your route meets this assumption.</p>
+    <details class="proof-notes">
+      <summary>See the full statement and its source</summary>
+      <p><strong>PROVEN (Lean 4)</strong> · The diagram illustrates the last of three conclusions in <code>gauge_invariance</code>. The other two concern energy and the rates at which the oscillators turn.</p>
+      <p>Here the angles live on a circle. Whole turns count as zero. For a link from one observer to the next, add the shift at the start and subtract the shift at the end. All intermediate shifts cancel in pairs. On a loop, the first and last shifts cancel too.</p>
+      <pre class="lean-code"><code id="compass-signature">See the registered statement below.</code></pre>
+      <a id="compass-source" href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineGauge.gauge_invariance">Inspect the Lean source ↗</a>
+    </details>
+    <p class="proof-boundary"><strong>Hard boundary</strong> Lean checks what follows from explicit premises. To find out whether a living system uses this geometry to recognise a memory, we still need an experiment.</p>
+  </section>
+  <nav class="proof-paths" aria-label="Continue learning">
+    <a href="{{ROOT}}/lean/primer.html">How Lean checks a proof <span>→</span></a>
+    <a href="{{ROOT}}/curriculum/gauge-holonomy/sections/01-parallel-transport.html">Explore curved surfaces <span>→</span></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineGauge.gauge_invariance">Inspect this theorem <span>→</span></a>
+  </nav>
+  <section aria-labelledby="lean-explorer-heading">
+    <div class="chapter-label">Foundation</div>
+    <h2 id="lean-explorer-heading">Find your own <em>thread.</em></h2>
+    <p>Follow the links between files, visit a selection of important results or search the complete registry. Every entry leads back to the statement that was checked.</p>
+    <div id="lean-explorer-root"></div>
+    <p class="proof-boundary"><strong>Reading the record</strong> The allowed axioms are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <span id="compass-record"></span> {{LEAN_ASSUMPTION_DETAIL}}</p>
+  </section>
+</div>

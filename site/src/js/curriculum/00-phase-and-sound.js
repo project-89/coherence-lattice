@@ -9,7 +9,7 @@ wireEquation('eq-phase-sync', {
   env: {
     name: '2 cos(Δω t / 2) — beat amplitude envelope',
     pronounce: '"two cosine of delta omega t over two"',
-    description: 'Sum of two unit waves $\\cos(\\omega_1 t) + \\cos(\\omega_2 t)$ oscillates inside a slow breathing envelope at frequency $|\\Delta\\omega|/2$.',
+    description: 'The signed factor flips sign every time the waves cancel. Its magnitude repeats twice as often, giving one audible beat per cycle of relative phase.',
   },
   lock: {
     name: 'Kuramoto pair locking',
@@ -19,6 +19,18 @@ wireEquation('eq-phase-sync', {
     linkLabel: 'Scaled up in Core Law §01 →',
   },
 });
+
+// Measure seconds rather than animation frames. Discard the long pause when
+// the reader scrolls off the figure.
+function clock() {
+  let last;
+  return () => {
+    const now = performance.now();
+    const dt = last == null ? 0 : (now-last)/1000;
+    last = now;
+    return dt > .25 ? 0 : dt;
+  };
+}
 
 // FIG A: one oscillator — circle, wave, pitch
 (() => {
@@ -36,9 +48,10 @@ wireEquation('eq-phase-sync', {
   let theta = 0;
   const trace = new Array(240).fill(0);
 
+  const elapsed = clock();
   function draw() {
-    theta += f * 0.033 * Math.PI * 2;
-    trace.push(Math.cos(theta));
+    theta += f * elapsed() * Math.PI * 2;
+    trace.push(Math.sin(theta));
     trace.shift();
 
     ctx.clearRect(0, 0, 680, 300);
@@ -54,10 +67,10 @@ wireEquation('eq-phase-sync', {
     ctx.beginPath(); ctx.arc(dx, dy, 9, 0, Math.PI * 2); ctx.fill();
 
     ctx.strokeStyle = palette.grid; ctx.setLineDash([2, 4]);
-    ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(280, cy - Math.cos(theta) * 70); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(280, dy); ctx.stroke();
     ctx.setLineDash([]);
 
-    const x0 = 280, w = 370, mid = cy, amp = 70;
+    const x0 = 280, w = 370, mid = cy, amp = r;
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x0, mid); ctx.lineTo(x0 + w, mid); ctx.stroke();
     ctx.strokeStyle = palette.orange; ctx.lineWidth = 2;
@@ -94,10 +107,11 @@ wireEquation('eq-phase-sync', {
   let thA = 0, thB = 0;
   const trace = new Array(300).fill(0);
 
+  const elapsed = clock();
   function draw() {
-    const dt = 0.033;
+    const dt = elapsed();
     thA += 1.5 * dt * Math.PI * 2;
-    thB += (1.5 + detune * 0.25) * dt * Math.PI * 2;
+    thB += (1.5 + detune) * dt * Math.PI * 2;
     const dphi = thB - thA;
     trace.push(Math.abs(Math.cos(dphi / 2)));
     trace.shift();
@@ -132,7 +146,7 @@ wireEquation('eq-phase-sync', {
     }
     ctx.stroke();
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'left';
-    ctx.fillText('loudness envelope of the summed waves — breathing at the detune rate', x0, mid + amp + 6);
+    ctx.fillText('relative amplitude · newest at left', x0, mid + amp + 6);
 
     voices.set(0, 220, 1);
     voices.set(1, 220 + detune, 1);
@@ -158,9 +172,14 @@ wireEquation('eq-phase-sync', {
   let thA = 0, thB = 0.5;
   let vA = wA, vB = wB;
 
+  const elapsed = clock();
+  let settled = 0;
+  slider.addEventListener('input', () => { settled = 0; });
   function draw() {
-    const dt = 0.016;
-    for (let s = 0; s < 2; s++) {
+    const seconds = elapsed();
+    const steps = Math.max(1, Math.ceil(seconds*120));
+    const dt = seconds/steps;
+    for (let s = 0; s < steps; s++) {
       const dA = wA + K * Math.sin(thB - thA);
       const dB = wB + K * Math.sin(thA - thB);
       thA += dA * dt; thB += dB * dt;
@@ -188,7 +207,9 @@ wireEquation('eq-phase-sync', {
 
     const fA = vA / (2 * Math.PI), fB = vB / (2 * Math.PI);
     const slip = Math.abs(fB - fA);
-    const locked = slip < 0.02;
+    const canLock = 2*K > Math.abs(wB-wA);
+    settled = canLock && slip < .005 ? settled+seconds : 0;
+    const locked = settled > 1;
     ctx.fillStyle = palette.textSoft; ctx.font = '13px "SF Mono", monospace'; ctx.textAlign = 'left';
     ctx.fillText(`A ${fA.toFixed(2)} cyc/s  ·  B ${fB.toFixed(2)} cyc/s`, 478, 100);
     ctx.fillStyle = locked ? palette.green : palette.burgundy;
@@ -197,7 +218,7 @@ wireEquation('eq-phase-sync', {
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif';
     ctx.fillText('threshold K_c ≈ 1.88', 478, 160);
 
-    readout.textContent = locked ? `locked — common rhythm ${fA.toFixed(2)} cyc/s` : `slipping — beat rate ${slip.toFixed(2)}/s`;
+    readout.textContent = locked ? `locked — common rhythm ${fA.toFixed(2)} cyc/s` : `current rate gap ${slip.toFixed(2)}/s`;
 
     voices.set(0, 220 * (fA / 1.5), 1);
     voices.set(1, 220 * (fB / 1.5), 1);

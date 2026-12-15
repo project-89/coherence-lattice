@@ -1,0 +1,65 @@
+<!-- @meta
+{
+  "title": "Reading a moving point",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Read a graph as a relation between two quantities and approach a derivative with smaller time windows.",
+  "prerequisites": [
+    {
+      "label": "Signed steps",
+      "href": "/curriculum/maths/01-number-line.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>Reading a moving point</h1>
+<figure class="instrument" id="notebook" data-instrument="functions">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="Time runs to the right. Height records a position along a track. The two dots lie on the same motion curve." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Start time (s) <output id="value0" for="param0">2</output>
+      <input type="range" id="param0" min="0" max="3" step="0.1" value="2">
+    </label>
+    <label for="param1">Window (s) <output id="value1" for="param1">1</output>
+      <input type="range" id="param1" min="0.1" max="2" step="0.1" value="1">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" data-example="2,2">Wide window</button><button type="button" data-example="2,0.1">Zoom in</button><button type="button" data-example="0,0.2">At rest</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>Time runs to the right. Height records a position along a track. The two dots lie on the same motion curve.</figcaption>
+</figure>
+
+<h2 id="explanation">A slope is a ratio with a story.</h2>
+<p>Our bead travels on a straight track. At one second it has gone one metre, at two seconds four metres, at three seconds nine metres. Squaring the time gives the position. A rule that gives one output for each input is a <em>function</em>.</p>
+<p>The drawn curve is a record of the trip. The bead never climbs that hill. Pick two readings, subtract the earlier position from the later one and divide by elapsed time. This is the slope of the gold line through the two readings.</p>
+
+<div class="math-block" id="eq-functions">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_02_0}{\htmlClass{eq-symbol state}{\bar v}}=\frac{\htmlData{symbol=maths_02_1}{\htmlClass{eq-symbol param}{(t+h)^2-t^2}}}{\htmlData{symbol=maths_02_2}{\htmlClass{eq-symbol op}{h}}}=\htmlData{symbol=maths_02_3}{\htmlClass{eq-symbol struct}{2t+h}}
+  $$
+</div>
+
+<p>Expand the square. The two copies of $t^2$ cancel and $2th+h^2$ remains. Divide by $h$ while it is positive. As the window shrinks, the slope approaches $2t$. This limiting slope, the <em>derivative</em>, is the speed at the starting instant. We never divide by zero.</p>
+
+<details class="worked-example">
+  <summary>How close is the smallest window at two seconds?</summary>
+  <p>From $2$ to $2.1$ the position changes from $4$ to $4.41$. That gives $0.41/0.1=4.1$ metres per second. The limiting speed is $4$. Halving the interval again would cut the excess in half.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">Speed along one track takes a single number. A journey across a field also needs a direction. <a href="{{ROOT}}/curriculum/maths/03-vectors.html">Take a second direction →</a></p>

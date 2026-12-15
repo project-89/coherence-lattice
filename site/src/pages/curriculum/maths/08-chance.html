@@ -1,0 +1,65 @@
+<!-- @meta
+{
+  "title": "The luck of the best run",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Calculate an exact chance tail for ten fair guesses and see what changes when many attempts compete.",
+  "prerequisites": [
+    {
+      "label": "Ratios",
+      "href": "/curriculum/maths/01-number-line.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>The luck of the best run</h1>
+<figure class="instrument" id="notebook" data-instrument="chance">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="Bar heights give exact probabilities for one batch of ten independent fair guesses. Gold marks all scores at or above the target." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">At least this many hits <output id="value0" for="param0">9</output>
+      <input type="range" id="param0" min="0" max="10" step="1" value="9">
+    </label>
+    <label for="param1">Independent batches <output id="value1" for="param1">1</output>
+      <input type="range" id="param1" min="1" max="30" step="1" value="1">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" data-example="9,1">One batch</button><button type="button" data-example="9,20">Twenty batches</button><button type="button" data-example="10,20">Perfect score</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>Bar heights give exact probabilities for one batch of ten independent fair guesses. Gold marks all scores at or above the target.</figcaption>
+</figure>
+
+<h2 id="explanation">Count the worlds that could look this good.</h2>
+<p>Each guess has two equally likely outcomes. Ten guesses give $2^{10}=1024$ possible strings. Exactly one is perfect. Ten more have a single mistake, one for each position. The chance of at least nine successes is therefore $11/1024$.</p>
+<p>Call that chance $p$. Missing the target has probability $1-p$. For independent batches, multiply the miss probabilities. Subtract the chance that all batches miss from one.</p>
+
+<div class="math-block" id="eq-chance">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_08_0}{\htmlClass{eq-symbol state}{P_{\mathrm{any}}}} = 1-(1-\htmlData{symbol=maths_08_1}{\htmlClass{eq-symbol param}{p}})^{\htmlData{symbol=maths_08_2}{\htmlClass{eq-symbol op}{m}}}
+  $$
+</div>
+
+<p>At twenty attempts that chance is about one in five. The gold bars stay put because the scoring rule for one batch is unchanged. This calculation assumes fair guesses and independent batches. Real trials that share examples or histories may be strongly dependent.</p>
+
+<details class="worked-example">
+  <summary>What does a one per cent tail mean?</summary>
+  <p>It describes how often a specified fair guessing process produces a score this high or higher. It gives no direct probability that the person was guessing. For a new claim, decide which comparison matters before seeing the answers.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">Look for the controls used when testing whether a memory can travel between models. <a href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">Follow a transfer test →</a></p>

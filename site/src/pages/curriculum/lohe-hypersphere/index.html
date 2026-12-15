@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Lohe Dynamics: Oscillators on the Hypersphere",
+  "title": "Lohe dynamics on the sphere",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Kuramoto generalized to S^{D-1} — coupling with room to cluster, adaptive wiring, and tokens as paths",
-  "description": "Generalize phase oscillators from the circle S¹ to the hypersphere S^{D-1}, explore effective coupling matrices K_{ij}, and watch tokens trace meaning trajectories.",
+  "subtitle": "What changes when a clock hand can move in another direction?",
+  "description": "Compare coupling on a circle with motion on a sphere. Follow groups, test a disturbance and measure a path.",
   "prev": { "label": "07 · Rotation Groups", "href": "/curriculum/sections/07-rotation-groups.html" },
   "next": { "label": "01 · Sphere Dynamics", "href": "/curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html" },
   "prerequisites": [
@@ -25,12 +25,12 @@
   <span class="section-num">lohe module &middot; advanced</span>
 </nav>
 
-<h1>Lohe dynamics: oscillators on the hypersphere<span class="subtitle">Coupling with room to cluster, wiring that chooses itself, and trajectories on $S^{D-1}$</span></h1>
+<h1>Oscillators on a sphere<span class="subtitle">From a shared beat to a change of direction</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Everything on this site rests on one geometric move: <em>sense your neighbors on a manifold, project their pull onto your tangent space, and slide along the surface</em>. Primer 00 introduced that move on the circle $S^1$. This advanced module releases it onto the sphere $S^{D-1}$ of arbitrary dimension, where the 2009 <dfn class="glossary-term" data-term="lohe-model">Lohe model</dfn> lives.</p>
+<p class="lead">On a circle a clock hand can speed up or slow down. What if the tip could turn north as well? In the <dfn class="glossary-term" data-term="lohe-model">Lohe model</dfn>, neighbours pull on one another while their tips stay on the surface. The extra room makes it possible to watch a group divide into communities, change its connections, and remember a disturbance.</p>
 
 <p>Assumed background: <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">Phase &amp; Sound</a>, <a href="{{ROOT}}/curriculum/sections/01-rotations.html">Rotations</a>, <a href="{{ROOT}}/curriculum/inside-a-transformer/">Inside a Transformer</a>, and <a href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">Rotation Groups</a>.</p>
 
@@ -39,19 +39,19 @@
     <li>
       <span class="toc-item">
         <a href="{{ROOT}}/curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html">01 &middot; The sphere: Kuramoto with room to move</a>
-        <span class="toc-sub">The circle $S^1$ and the sphere $S^2$ side by side under one coupling knob; then forty oscillators on $S^2$ across three wiring regimes &mdash; uniform collapse, two communities, and agreement-chosen clustering.</span>
+        <span class="toc-sub">Bring a crowd into step. Then split it into two choirs and compare the agreement inside each with the agreement of the whole.</span>
       </span>
     </li>
     <li>
       <span class="toc-item">
         <a href="{{ROOT}}/curriculum/lohe-hypersphere/sections/02-effective-coupling.html">02 &middot; Effective coupling: the wiring that chooses itself</a>
-        <span class="toc-sub">The coupling matrix $K_{ij}$ as a live geometric object: watch bonds lock in as clusters form, inspect bonds on the sphere, and compare living vs. quenched coupling under perturbation.</span>
+        <span class="toc-sub">Follow a single bond as the group turns. Freeze one network’s links and watch how two networks respond to the same kick.</span>
       </span>
     </li>
     <li>
       <span class="toc-item">
-        <a href="{{ROOT}}/curriculum/lohe-hypersphere/sections/03-tokens-as-paths.html">03 &middot; Tokens as paths: where you end up is meaning</a>
-        <span class="toc-sub">Track one state vector bending toward a context with live path-length vs. displacement readout, watch two nearby states diverge across a watershed, and bridge to Track 2 &amp; Track 3.</span>
+        <a href="{{ROOT}}/curriculum/lohe-hypersphere/sections/03-tokens-as-paths.html">03 &middot; How far did a token travel?</a>
+        <span class="toc-sub">Trace two routes on a globe. Find out how two close starting points can lead to very different destinations.</span>
       </span>
     </li>
   </ol>

@@ -1,15 +1,25 @@
 <!-- @meta
 {
-  "title": "14. Why Three Families of Matter? — The Cosmic Sudoku",
+  "title": "14. Why three families of matter?",
   "track": "curriculum",
   "trackLabel": "Part IV · Universe in Plain Geometry",
-  "subtitle": "How vacuum balance, force unification, and stable atoms leave only one whole-number answer — 3 families at (7, 5, 1) — plus the narrowing hallway that spreads particle weights across six decades",
-  "description": "Zero-jargon interactive lesson: test 2, 3, 4, and 5 families of matter in the Cosmic Sudoku to see why only 3 families at (7, 5, 1) survive, and slide particles down a warped 5D hallway to see huge weight spreads arise geometrically.",
+  "subtitle": "Try two ways of asking whether geometry can explain a pattern in the particles we see.",
+  "description": "Explore how a narrow hallway could model particle masses, then find the assumptions behind a calculation that picks out one family pattern.",
   "prerequisites": [
-    { "label": "13. Black Holes as Cosmic Hard Drives", "href": "/curriculum/cosmos/02-black-holes-cosmic-hard-drives.html" }
+    {
+      "label": "13. A diary in a black hole",
+      "href": "/curriculum/cosmos/02-black-holes-cosmic-hard-drives.html"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
-  "scripts": ["/js/curriculum/cosmos_toys.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/cosmos_toys.js"
+  ]
 }
 @endmeta -->
 
@@ -23,90 +33,73 @@
   <span class="section-num">Lesson 14 / 16</span>
 </nav>
 
-<h1>14. Why Three Families of Matter? &mdash; The Cosmic Sudoku<span class="subtitle">Why nature copied every matter particle three times, why gravity feels ten quadrillion ($10^{16}$) times weaker than particle forces, and why the top quark outweighs the electron by $340{,}000\times$</span></h1>
+<h1>14. Why three families of matter?<span class="subtitle">Try two ways of asking whether geometry can explain a pattern in the particles we see.</span></h1>
 
-<p class="lead">
-  Everything you can touch&mdash;water, granite, stars, and your own body&mdash;is built from just <strong>one family</strong> of particles (up quarks, down quarks, and electrons). Yet particle colliders discovered two heavier carbon copies: the muon and tau families. For decades, physicists asked I.&nbsp;I. Rabi&rsquo;s famous question: <em>&ldquo;Who ordered that?&rdquo;</em>
-</p>
+<p class="lead">A muon carries the same electric charge as an electron and weighs far more. A tau is heavier still. These three relatives belong to a wider pattern. The particles of matter we know fall into <strong>three families</strong>. Why should nature repeat herself?</p>
 
-<h2>The Cosmic Sudoku: Only One Integer Solution Survives</h2>
-
-<p>
-  Think of a Sudoku puzzle where every row, column, and box must balance at once. Nature&rsquo;s matter menu has to satisfy four simultaneous self-consistency rules at the same time:
-</p>
-<ol>
-  <li><strong>Vacuum Balance:</strong> Every particle adds tiny quantum buzz to empty space&mdash;force-carrying particles (<strong>bosons</strong>) push that energy one way while matter particles (<strong>fermions</strong>) pull it the opposite way. Requiring them to balance cleanly ($\mathrm{Str}[1] = 0$) links the number of matter families $N_g$ directly to how many extra companion particles $(n_3, n_8, n_1)$ exist.</li>
-  <li><strong>Forces Meeting Smoothly:</strong> At higher and higher energies, the Electromagnetic, Weak, and Strong forces (light/electricity, radioactive decay, and nuclear glue) drift toward one another. They must stay well-behaved (no blow-ups) and meet at a single unified scale.</li>
-  <li><strong>Stable Atoms (The Super-K Wall):</strong> If the three forces meet at too low an energy, protons decay too fast&mdash;violating Japan&rsquo;s Super-Kamiokande underground water tank, which has watched tons of protons for decades without seeing a single one break apart.</li>
-  <li><strong>Matter Beating Antimatter:</strong> With fewer than 3 families, the way particles transform into one another has zero built-in tilt favoring matter over antimatter ($J \equiv 0$), meaning nothing could have survived the early universe.</li>
-</ol>
-
-<p>
-  When we test every possible whole-number combination $(N_g, n_3, n_8, n_1)$ using computer-verified math proofs (Lean 4) and high-precision force calculations, 46 out of 47 candidates crash into one of those walls. Exactly <strong>one</strong> whole-number solution threads every needle: <strong><code>N_g = 3</code> families paired with <code>(7, 5, 1)</code></strong> companion states (7 strong-force triplets, 5 octets, and 1 completely neutral particle)&mdash;and notice that trailing <code>1</code>! It automatically predicts one neutral, invisible companion particle that becomes our dark matter candidate in Lesson 15.
-</p>
-
-<div class="predict-card">
-  <div class="predict-kicker">Pause &amp; Predict</div>
-  <p class="no-indent">
-    Click <strong>2</strong>, <strong>3</strong>, <strong>4</strong>, and <strong>5</strong> families ($N_g$) below to watch the three force lines run across energy scales. Why do 2 and 4 families fail against the red Super-K Proton-Decay Wall while 5 families blow up? Then drag the <strong>Warped 5D Hallway</strong> slider on the right to see how small half-integer steps stretch particle mass across six orders of magnitude!
-  </p>
-</div>
+<h2>An imaginary hallway</h2>
+<p>Imagine a voice fading by half with every step away from a doorway. After a few steps, the voice is barely a whisper. In one proposal, particles have different amounts of contact with the Higgs field, which helps give them mass. Distance along a hidden dimension could change that contact very quickly.</p>
+<p>Start on the right. Follow the mass as you step away from the Higgs door. Then keep the slider still and change the family count on the left. Which part of the picture changes?</p>
 
 <figure class="interactive-panel learn-toy-stage" id="fig-cosmos-sudoku">
-  <canvas id="canvas-cosmos-sudoku" width="740" height="390" aria-label="Interactive Cosmic Sudoku showing force unification for N_g = 2, 3, 4, 5 families beside a Warped 5D Hallway mass dial"></canvas>
+  <canvas id="canvas-cosmos-sudoku" width="740" height="390" aria-label="A family-count comparison on the left and an independent slider illustrating particle mass along a narrowing hallway on the right."></canvas>
   <div class="learn-controls-bar">
     <div class="control-actions">
-      <button type="button" data-sudoku-ng="2">N<sub>g</sub> = 2</button>
-      <button type="button" data-sudoku-ng="3" class="primary">N<sub>g</sub> = 3 · (7, 5, 1)</button>
-      <button type="button" data-sudoku-ng="4">N<sub>g</sub> = 4</button>
-      <button type="button" data-sudoku-ng="5">N<sub>g</sub> = 5</button>
+      <button type="button" id="sudoku-ng-2" data-sudoku-ng="2">N<sub>g</sub> = 2</button>
+      <button type="button" id="sudoku-ng-3" data-sudoku-ng="3" class="primary">N<sub>g</sub> = 3 · (7, 5, 1)</button>
+      <button type="button" id="sudoku-ng-4" data-sudoku-ng="4">N<sub>g</sub> = 4</button>
+      <button type="button" id="sudoku-ng-5" data-sudoku-ng="5">N<sub>g</sub> = 5</button>
     </div>
     <div class="control">
       <label for="sudoku-hallway-slider"><span>Warped Hallway Step</span> <span class="val" id="sudoku-hallway-val">q = 1.5</span></label>
       <input id="sudoku-hallway-slider" type="range" min="0" max="4.0" step="0.5" value="1.5">
     </div>
     <div class="control-actions">
-      <button type="button" data-fermion-q="0">Top Quark</button>
-      <button type="button" data-fermion-q="1.0">Bottom / Tau</button>
-      <button type="button" data-fermion-q="2.0">Muon</button>
-      <button type="button" data-fermion-q="4.0">Electron</button>
+      <button type="button" id="fermion-q-0" data-fermion-q="0">Top Quark</button>
+      <button type="button" id="fermion-q-1-0" data-fermion-q="1.0">Bottom / Tau</button>
+      <button type="button" id="fermion-q-2-0" data-fermion-q="2.0">Muon</button>
+      <button type="button" id="fermion-q-4-0" data-fermion-q="4.0">Electron</button>
     </div>
   </div>
   <div class="learn-status-line" id="sudoku-status" aria-live="polite">
-    Only N_g = 3 at (7, 5, 1) threads every lock cleanly above the Super-K proton-decay wall.
+    Choose a particle or move the slider to see how quickly the example mass changes.
   </div>
   <figcaption>
-    <strong>Interactive Toy #3:</strong> Left: clicking family count $N_g$ runs the Electromagnetic, Weak, and Strong forces across energy; only <strong>$N_g = 3$ at $(7, 5, 1)$</strong> meets cleanly at a very high energy ($M_U = 4.18\times 10^{17}\,\text{GeV}$) above the Super-K proton-decay wall. Right: sliding a particle along a gently narrowing 5th-dimensional hallway changes its overlap with the Higgs exponentially&mdash;explaining a $340{,}000\times$ mass spread geometrically instead of hand-tuning extreme tiny fractions.
+    Take two equal steps along the hallway. Compare the factor by which the mass shrinks each time. We set the endpoints to approximate top quark and electron masses and interpolate exponentially between them. Other names are landmarks. The force lines on the left are preset sketches of a separate calculation.
   </figcaption>
 </figure>
 
-<h2>The Warped Hallway: How Geometry Creates a 340,000&times; Weight Spread</h2>
+<h2>Where did the number three come from?</h2>
+<p>Think of the left panel as a puzzle with clues already filled in. <strong>We begin with evidence for at least three families.</strong> We then ask which lists of extra particles could satisfy a particular set of rules. We require certain contributions to balance, restrict how the forces change with energy and limit one kind of neutral companion to at most two.</p>
+<p>Under those conditions the puzzle picks out one list. Its shorthand is <strong>3, 7, 5, 1</strong>. The first number counts families. The other three count different kinds of proposed companions. The last place on that list is a possibility for a particle, far from a discovery of dark matter.</p>
 
-<p>
-  Imagine standing inside a magical acoustic hallway whose walls pinch exponentially from left to right. Gravity lives near the wide left doorway; the Higgs field (which gives particles mass) lives near the narrow right doorway.
-</p>
+<div class="predict-card">
+  <div class="predict-kicker">Try changing an assumption</div>
+  <p class="no-indent">Imagine lifting the limit on neutral companions. Would the list still be unique?</p>
+  <details><summary>See what changed in the wider search</summary>
+    <p>In the wider numerical search, three lists with three families survived the force and proton checks. They ended in one, nine and twelve neutral companions. The limit of two does real work in choosing the first list. <a href="{{ROOT}}/physics/standard-model/#eq-sm-uniqueness">Inspect the assumptions and surviving lists</a>.</p>
+  </details>
+</div>
 
-<p>
-  Because the hallway narrows exponentially, you don&rsquo;t need wildly tiny hand-tuned fractions to explain why gravity is $10^{16}\times$ weaker than particle forces, or why a top quark is $340{,}000\times$ heavier than an electron. A top quark simply hangs out right next to the Higgs doorway ($q = 0$), while an electron sits a few mild half-integer steps further back toward the gravity doorway ($q = 4$). Even better: on a <strong>living</strong> 5D crystal slab (where bond strengths adapt under alignment-coupled <code>CliffordCLR</code> rather than sitting frozen), 1st-order bulk peeling removes $SO(10)$ and $SO(11)$ (Tier-D #27) and selects <strong>5D $SU(5)$</strong>, while our Modular Two-Stage Living Benchmark pairs distinct flat 9-layer gauge and warped 6-layer PQ/seesaw slabs with $13.39\,\text{TeV}$ confinement (retiring a single 14-decade throat without baryon symmetry, Tier-D #28). Turning on a <strong>zero-SUSY polyharmonic Maa&szlig; $S_4 \subset W(A_4)$</strong> living potential with <strong>zero explicit CP phases</strong> widens the CP-breaking band $3.09\times$ matched-$y$ / $30.76\times$ raw ($11.38\%$) and fits all <strong>19 quark+lepton observables</strong> (JUNO $-0.07\sigma$, $\sum m_\nu = 59.65\,\text{meV}$, exact matter&ndash;antimatter sign) in <strong>17 flat / 18 warped real inputs</strong> (alongside 16-input holomorphic C2, vs. 22 in the Standard Model), paired with recomputed bulk $SU(5)$ $\mathbf{10}_3$ EWPO ($f_H^{\min} = 5.99\text{--}9.25\,\text{TeV}$) and a post-inflationary PQ axion DM candidate.
-</p>
+<p><strong>Falsified / retired.</strong> Some versions of the extra dimension predicted protons would break apart too quickly. Others could keep protons stable only at the cost of a poor match to particle masses. Fitting both with the same rules is a much stronger demand than drawing either pattern alone.</p>
 
 <div class="equation-block" id="eq-cosmos-sudoku">
   <div class="eq-status-row">
-    <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 54, 60&ndash;61</span>
+    <span class="status-pill preliminary">HYPOTHESIS · A conditional count and a separate mass model</span>
   </div>
   $$
   \begin{aligned}
-  \htmlData{symbol=Str_1}{\htmlClass{eq-symbol struct}{\mathrm{Str}[1]}} = 0 \;\wedge\; \htmlData{symbol=B_unif}{\htmlClass{eq-symbol struct}{B(N_g,n_3,n_8)}} \gt 0.7172 &\;\Longleftrightarrow\; \htmlData{symbol=Witness_B}{\htmlClass{eq-symbol param}{(N_g,n_3,n_8,n_1) = (3,7,5,1)}}, \qquad \htmlData{symbol=F_FN_q}{\htmlClass{eq-symbol op}{\mathcal{F}_{\mathrm{FN}}(q, R)}} = \frac{2 q}{R^{2 q} - 1}
+  \htmlData{symbol=Str_1}{\htmlClass{eq-symbol struct}{\mathrm{Str}[1]}} = 0 \;\wedge\; N_g \ge 3 \;\wedge\; n_1 \le 2 \;\wedge\; b_{2,3} \lt 0 \;\wedge\; \htmlData{symbol=B_unif}{\htmlClass{eq-symbol struct}{B(N_g,n_3,n_8)}} \gt 0.7172 &\;\Longleftrightarrow\; \htmlData{symbol=Witness_B}{\htmlClass{eq-symbol param}{(N_g,n_3,n_8,n_1) = (3,7,5,1)}}, \\ \htmlData{symbol=F_FN_q}{\htmlClass{eq-symbol op}{\mathcal{F}_{\mathrm{FN}}(q, R)}} &= \frac{2 q}{R^{2 q} - 1}\quad(q \gt 0)
   \end{aligned}
   $$
-  <p class="eq-prompt">Click or hover any colored symbol to inspect the Cosmic Sudoku lock and quantized hallway profile.</p>
+  <p class="eq-prompt">Select a coloured symbol to explore its meaning.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
-    <span class="label">In plain English</span>
-    Balancing vacuum energy ($\mathrm{Str}[1] = 0$) and forcing the three forces to meet safely ($B \gt 0.7172$) leaves one whole-number answer: 3 families and $(7, 5, 1)$. Meanwhile, stepping along the living 5D $SU(5)$ hallway paired with zero-SUSY polyharmonic Maa&szlig; $S_4 \cong \Gamma_4 \subset S_5$ flavor and zero explicit CP phases fits all 19 quark+lepton observables (JUNO $-0.07\sigma$, $\sum m_\nu = 59.65\,\text{meV}$) in 17 flat / 18 warped real inputs alongside 16-input holomorphic C2 (vs. 22 SM Majorana flavor).
+    <span class="label">How to read this</span>
+    The first expression records a result under the counting rules above. The second describes a possible change of overlap with distance. The drawing uses a simpler fading curve. The counting result does not establish that the hallway exists.
   </div>
   <div class="eq-provenance">
-    <span>Technical Deep Dive:</span>
+    <span>Follow the evidence</span>
     <a href="{{ROOT}}/physics/standard-model/">Ch 02 &middot; Two-Stage Living 5D $SU(5)$ &amp; Zero-SUSY Maa&szlig; Flavor &rarr;</a>
   </div>
 </div>
@@ -115,21 +108,19 @@
 
 <section class="recall-check" data-recall-id="cosmos-03" data-answer="a" aria-labelledby="recall-cosmos-03-q">
   <div class="recall-kicker">Check Your Intuition</div>
-  <h3 class="recall-question" id="recall-cosmos-03-q">How does the Warped 5D Hallway explain why the top quark is more than 300,000 times heavier than the electron without hand-tuning tiny numbers?</h3>
+  <h3 class="recall-question" id="recall-cosmos-03-q">Why can a few steps in the hallway make such a large difference?</h3>
   <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="Exactly right! Sitting just a few mild half-integer steps closer to or further from the Higgs doorway in an exponentially warped hallway naturally produces a 300,000× mass spread.">
-      Because small half-integer steps along an exponentially narrowing hallway dramatically change how strongly each particle overlaps the Higgs doorway.
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Yes. Repeatedly taking a fraction of what remains can make a large quantity very small.">
+      Each step reduces the remaining overlap by a factor.
     </button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Just the opposite — the whole point of the warped hallway is eliminating hand-tuned microscopic dials by letting geometry create the exponential hierarchy.">
-      Because someone hand-tuned 15 different microscopic knobs to match every particle mass by hand.
+    <button type="button" class="recall-option" data-choice="b" data-feedback="The family buttons and the mass slider explore separate questions.">
+      Changing the slider creates more families.
     </button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Not quite — the electron and top quark both belong to the exact same 3-generation Witness B (3, 7, 5, 1) universe; they simply localize at different steps along the warped 5th dimension.">
-      Because electrons live in a 2-family universe while top quarks live in a 4-family universe.
+    <button type="button" class="recall-option" data-choice="c" data-feedback="The puzzle counts families. Their masses are a separate puzzle.">
+      The first three families have to weigh the same.
     </button>
   </div>
   <div class="recall-feedback" aria-live="polite"></div>
 </section>
 
-<p class="no-indent" style="margin-top:2rem;">
-  We now have our living spacetime, finite-core black holes, and the exact three-family cast of particles. Let&rsquo;s put the whole cast in motion and watch the universe unfold from $t = 0$ to today in <a href="{{ROOT}}/curriculum/cosmos/04-cosmic-timeline.html"><strong>Lesson 15: From $t = 0$ to Today &rarr;</strong></a>
-</p>
+<p class="no-indent" style="margin-top:2rem;">How far back could we look for traces of these particles? <a href="{{ROOT}}/curriculum/cosmos/04-cosmic-timeline.html"><strong>Travel through cosmic time &rarr;</strong></a></p>

@@ -257,14 +257,14 @@ import {
       const barY = ry + 84;
       const barW = rw - 32;
       drawGlassPanel(ctx, barX, barY, barW, 18, { radius: 4, accentColor: obs.border });
-      ctx.fillStyle = gamma < 0.8 ? obs.crimson : obs.emerald;
+      ctx.fillStyle = m.pr < 1.1 ? obs.crimson : obs.emerald;
       ctx.globalAlpha = 0.82;
       ctx.fillRect(barX, barY, Math.max(8, (m.pr / 3) * barW), 18);
       ctx.globalAlpha = 1.0;
       ctx.fillStyle = obs.dark ? '#f3f5f9' : '#1e2430';
       ctx.font = '600 10px "SF Mono", monospace';
       ctx.fillText(
-        gamma < 0.8 ? 'REGIME: Rank-1 Collapse (PR → 1)' : `REGIME: Orthogonal Spread (PR=${m.pr.toFixed(2)})`,
+        `Effective axes: ${m.pr.toFixed(2)} of 3`,
         barX + 6,
         barY + 13
       );
@@ -289,18 +289,19 @@ import {
 
       ctx.fillStyle = obs.textSoft;
       ctx.font = '10px "SF Mono", monospace';
-      ctx.fillText('Higham NCM: CKA = 0.9991 (zero NN/SGD)', rx + 16, ry + rh - 20);
+      ctx.fillText('Separate benchmark: CKA = 0.9991', rx + 16, ry + rh - 20);
 
       if (readout) {
-        readout.textContent = `γ_nem = ${gamma.toFixed(1)} · PR(Z) = ${m.pr.toFixed(2)} · |LHS − RHS| = ${m.absErr.toExponential(2)} (Float64 O(N²) summation roundoff; analytic identity = 0) · CKA = 0.9991`;
+        readout.textContent = `γ_nem = ${gamma.toFixed(1)} · PR(Z) = ${m.pr.toFixed(2)} · |LHS − RHS| = ${m.absErr.toExponential(2)} (Float64 O(N²) summation roundoff; analytic identity = 0)`;
       }
     }
 
+    let seed = 0;
     function updateGamma(val) {
       gamma = val;
       if (gammaSlider) gammaSlider.value = val.toFixed(1);
       if (gammaVal) gammaVal.textContent = val.toFixed(1);
-      initBeads(0);
+      initBeads(seed);
       integrate(90, 0.12);
       drawSim();
     }
@@ -321,8 +322,8 @@ import {
       drawSim();
     });
     btnReset?.addEventListener('click', () => {
-      initBeads(Math.round(gamma * 10) + 1);
-      integrate(12, 0.08);
+      initBeads(++seed);
+      integrate(90, 0.12);
       camera.yaw = 0.55;
       camera.pitch = -0.34;
       drawSim();
@@ -389,8 +390,8 @@ import {
       ctx.fillText(`Anti-Collapse Pareto Frontier (${yc.label})`, box.x, 12);
 
       const families = [
-        { key: 'nematic', prefix: 'nematic_lohe_', color: obs.gold, short: 'Nematic Lohe (59.9%)' },
-        { key: 'nystrom', prefix: 'nystrom_', color: obs.cyan, short: 'Nyström (59.3%)' },
+        { key: 'nematic', prefix: 'nematic_lohe_', color: obs.gold, short: 'Nematic Lohe' },
+        { key: 'nystrom', prefix: 'nystrom_', color: obs.cyan, short: 'Nyström' },
         { key: 'boltzmann', prefix: 'boltzmann_lohe_', color: obs.emerald, short: 'Boltzmann-Lohe' },
       ];
 
@@ -418,7 +419,7 @@ import {
         ctx.font = '600 10px "SF Mono", monospace';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'bottom';
-        ctx.fillText(`LLM-to-LLM Ceiling: ${yc.fmt(ref[metric])}`, box.x + box.w - 6, refY - 5);
+        ctx.fillText(`Pairwise reference: ${yc.fmt(ref[metric])}`, box.x + box.w - 6, refY - 5);
       }
 
       for (const fam of families) {
@@ -450,9 +451,15 @@ import {
       }
 
       if (readout2) {
-        const n40 = pareto['nematic_lohe_g=40'];
-        const ny05 = pareto['nystrom_t=0.5'];
-        readout2.textContent = `Filter: ${focusFamily} · Nematic Lohe γ=40: Top-10 ${(n40.mean_5llm_top10 * 100).toFixed(1)}% (PR ${n40.PR_train}) · Nyström t=0.5: ${(ny05.mean_5llm_top10 * 100).toFixed(1)}% (PR ${ny05.PR_train}) · LLM ceiling ${(ref.mean_5llm_top10 * 100).toFixed(1)}%`;
+        const comparisons = families.filter(fam => focusFamily === 'all' || focusFamily === fam.key)
+          .map(fam => {
+            const values = Object.entries(pareto)
+              .filter(([k, row]) => k.startsWith(fam.prefix) && Number.isFinite(row[metric]))
+              .map(([, row]) => row[metric]);
+            return values.length ? `${fam.short} ${yc.fmt(Math.min(...values))} to ${yc.fmt(Math.max(...values))}` : '';
+          });
+        if (ref?.[metric] != null) comparisons.push(`model-pair reference ${yc.fmt(ref[metric])}`);
+        readout2.textContent = `${yc.label} · ${comparisons.filter(Boolean).join(' · ')}`;
       }
     }
 

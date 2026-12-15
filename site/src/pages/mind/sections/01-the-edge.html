@@ -3,8 +3,8 @@
   "title": "01 · The Edge & Open-Graph Flux",
   "track": "mind",
   "trackLabel": "Living Mind",
-  "subtitle": "Genuine Kuramoto/CLR criticality, Fiedler bridge repair, PAS ≈ 0.766, and open-graph flux I = dC/dt ≥ 0",
-  "description": "Live numerical Kuramoto/CLR ensemble sweep replacing synthetic Gaussians, clickable critical lattice with Fiedler/Shannon toggle, cross-substrate PAS gauges, and open-graph capacity saturation.",
+  "subtitle": "When does a little disturbance travel furthest?",
+  "description": "Perturb a noisy grid, compare agreement and diversity in a separate sweep and ask which assumptions make a score rise.",
   "wide": true,
   "prev": { "label": "Track 4 Overview", "href": "/mind/" },
   "next": { "label": "02 · Holonomy & Strange Loops", "href": "/mind/sections/02-holonomy-strange-loop.html" },
@@ -25,58 +25,60 @@
   <span class="section-num">Section 01 &middot; The Critical Edge &amp; Open-Graph Flux</span>
 </nav>
 
-<h1>The Edge Is Where Coherence Responds<span class="subtitle">Peak capital, peak susceptibility, and why open graphs are required for sustained flux</span></h1>
+<h1>Where does a ripple travel?<span class="subtitle">Try to disturb a crowd that keeps its own time</span></h1>
 
-<p class="lead">
-  Neither chaos nor rigid unison can compute or adapt. A frozen crystal ($I_\phi \to 1, \rho \to 0$) is deaf to perturbations; thermal noise ($I_\phi \to 0$) forgets them instantly. Between them sits the critical <dfn class="glossary-term" data-term="bkt">BKT edge</dfn>, where circular diversity $\rho$, <dfn class="glossary-term" data-term="coherence_capital">coherence capital</dfn> $C = I_{\text{pos}} \cdot \rho$, and fluctuation susceptibility $\chi = N(\langle I_\phi^2\rangle - \langle I_\phi\rangle^2)$ all peak together.
+<p class="lead">Turn a few clocks forward. If the links are too weak, the neighbors may barely notice. If they are strong, the crowd can pull the clocks straight back. Somewhere between those extremes, can a small change travel further?
 </p>
 
 {{PEDAGOGY_BOX}}
 
-<h2>Layer 2: Live Lattice &amp; Genuine Kuramoto Ensemble Sweep</h2>
-<p class="no-indent">
-  Unlike static sketches, the curves on the right are computed at page load from an actual 8-seed cooling numerical $10 \times 10$ Kuramoto lattice sweep across $K \in [0.15, 2.20]$ with Gaussian thermal noise. Click inside the $14 \times 14$ lattice on the left to inject a local phase twist: at the critical edge ($K \approx K_{\text{BKT}}$), the disturbance lingers and propagates; in chaos or frozen unison, it vanishes rapidly.
-  <span class="status-pill preliminary">Empirical Definition</span> ($C = I_\phi \cdot \rho$, $\chi = N\,\mathrm{Var}(I_\phi)$ unformalized; hot-edge locus linked via <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code></a> &middot;
-  <span class="status-pill proven">PROVEN · Lean 4</span> Fiedler bridge sensitivity <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.JointCoherenceAscent.fiedler_coherence_ascent"><code>fiedler_coherence_ascent</code></a> &amp; <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.simpleFiedlerEdgeEigenbranch_derivative"><code>simpleFiedlerEdgeEigenbranch_derivative</code></a>)
+<h2>1. Send a ripple across the grid</h2>
+<p>Tap the grid or choose <strong>Nudge center</strong>. A second, invisible grid starts from the same instant without the nudge. Both then receive identical noise. Thin circles mark clocks in the nudged patch. A thick gold ring outside it means the two copies differ there by at least 0.1 radians. How far does the effect travel?</p>
+<p>Pause, nudge and check the outside count. At this instant it should be zero. Resume, then try weak and strong links. Each nudge makes a fresh comparison. Changing the slider or switching modes clears it.
 </p>
+<p>Choose <strong>Let links adapt</strong>. The slider now sets the initial strength on restart and changes the cost of maintaining a link. The live mean can drift away from that setting. For a repeatable side-by-side test, try the <a href="{{ROOT}}/curriculum/living-k/sections/01-quenched.html">two grids</a>.</p>
 
 <figure class="interactive-panel" id="fig-edge">
-  <canvas id="canvas-edge" width="680" height="430" aria-label="Live 14x14 clickable lattice and genuine numerical Kuramoto sweep of C, rho, and susceptibility chi"></canvas>
+  <canvas id="canvas-edge" width="680" height="430" aria-label="Live 14x14 clickable lattice and separate fixed-link sweep of capital, diversity and variation across runs"></canvas>
   <div class="controls">
     <div class="control">
-      <label for="edge-s"><span>Coupling sweep $s$</span> <span class="val" id="edge-regime">critical</span></label>
+      <label for="edge-s"><span>Link setting</span> <span class="val" id="edge-regime">0.68</span></label>
       <input type="range" id="edge-s" min="0" max="1" step="0.005" value="0.26">
     </div>
-    <button type="button" id="edge-clr-toggle">CLR: Fixed K (dK/dt = 0)</button>
+    <button type="button" id="edge-clr-toggle" aria-pressed="false">Let links adapt</button>
+    <button type="button" id="edge-poke">Nudge center</button>
+    <button type="button" id="edge-pause">Pause</button>
     <button type="button" id="edge-reseed">Reseed</button>
   </div>
   <figcaption>
-    <strong>Left:</strong> live $14 \times 14$ rotor lattice (click to poke) with $\pm 1$ topological vortices and pulse strip $I_\phi(t)$. Toggle <em>CLR: Living</em> to activate $dK/dt \neq 0$ with <dfn class="glossary-term" data-term="fiedler">Fiedler sensitivity</dfn> $S_{ij}$. <strong>Right:</strong> genuine numerical sweep across 23 couplings showing normalized $\rho$, $C$, and $\chi = N\,\mathrm{Var}(I_\phi)$.
-    <span class="readout" id="edge-readout">K = 0.84 · I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
+    On the left, plus and minus signs mark opposite directions of winding. On the right, each curve is scaled to its own peak. The moving line marks the live grid’s agreement. The gold dot picks the nearest sample in a separate sweep.
+    <span class="readout" id="edge-readout">Choose a nudge to start a comparison.</span>
   </figcaption>
 </figure>
 
-<h2>The Cross-Substrate Attractor ($\text{PAS} \approx 0.766$) <span class="status-pill preliminary">OPEN HYPOTHESIS</span></h2>
-<p>
-  Across independent empirical substrates—organic molecular electron densities ($0.7656 \pm 0.004$ across $999$ compounds), cortical EEG recordings ($\approx 0.760$), and coherent language trajectories ($\approx 0.756$)—measured <dfn class="glossary-term" data-term="pas">Phase Alignment Scores</dfn> cluster inside the metastable band $[0.60, 0.90]$, anchored just above the <dfn class="glossary-term" data-term="r0">$R_0$</dfn> composites <code id="comp-freeze">1 − R₀(1)</code> and <code id="comp-unfreeze">1 − R₀(K_BKT)</code> (<a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound">$R_0(2/\pi) = 0.30320246$</a>).
-</p>
+<details>
+  <summary>How the two experiments differ</summary>
+  <p><span class="status-pill preliminary">PRELIMINARY / EXPLORATORY</span> The live grid wraps around at its edges and has $14\times14$ clocks. Adaptive mode combines local reinforcement with an estimated <a href="{{ROOT}}/curriculum/living-k/sections/03-repair.html">Fiedler correction</a>. We limit strengths to $0.05$ through $2.2$. For the alignment readout we count horizontal and vertical neighbors inside the frame.</p>
+  <p>The plot uses a separate $10\times10$ grid with open edges. Eight seeded runs step down through 23 fixed couplings from $2.2$ to $0.15$. Each setting gets 80 settling steps and 40 samples. The horizontal axis is $A=(1+\langle\cos\Delta\theta\rangle)/2$. The gold curve uses the positive part of the original mean cosine times circular diversity. The violet curve is $100$ times the variance of the eight run means of $A$.</p>
+  <p>Run-to-run variability can suggest where to investigate. The paired grids at left measure the effect of one nudge. Comparing typical responses would require many matched starts. Peaks need not coincide. A maximum here cannot identify a universal transition.</p>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.JointCoherenceAscent.fiedler_coherence_ascent"><code>fiedler_coherence_ascent</code></a> and <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.simpleFiedlerEdgeEigenbranch_derivative"><code>simpleFiedlerEdgeEigenbranch_derivative</code></a> address specified dynamics and simple eigenbranches. The noisy simulation includes clipping and finite steps.</p>
+</details>
 
+<h2>2. Can similar numbers mean different things?</h2>
+<p><span class="status-pill preliminary">HYPOTHESIS</span> A proposed common operating range came from comparing summary values near 0.76 for molecular, cortical and language data. These historical reference points raise a question. Would the similarity survive a shared definition, independent data and matched random controls?</p>
 <figure class="interactive-panel" id="fig-gauges">
-  <canvas id="canvas-gauges" width="680" height="170" aria-label="Three substrate PAS gauges settling near 0.76"></canvas>
-  <figcaption>Three substrates settling into the $[0.60, 0.90]$ metastable band around $\text{PAS} \approx 0.766$.</figcaption>
+  <canvas id="canvas-gauges" width="680" height="170" aria-label="Fixed reference values of 0.7656 for molecules, 0.760 for EEG and 0.756 for text"></canvas>
+  <figcaption>Three fixed reference values. Shading marks the proposed interval 0.60 to 0.90. The dashed line is a proposed reference at 0.766. No raw measurements are loaded here.</figcaption>
 </figure>
 
 <div class="flag-callout">
-  <span class="flag-label">Honest Frontier</span>
-  <p style="margin:0;">
-    The existence of the critical band where $C$ and $\chi$ peak is robustly established, and $\text{PAS} \approx 0.76$ across molecules, cortex, and language is a measured empirical regularity. However, deriving the exact $0.766$ attractor value from first principles (above the analytic <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung1.K_BKT">$2/\pi \approx 0.637$</a> premise) remains an <strong>open analytical hypothesis</strong>, and the preregistered human EEG awake-vs-anesthesia positive control remains <strong>pending / staged</strong>.
-  </p>
+  <span class="flag-label">A check on the interpretation</span>
+  <p>A global phase alignment score measures the length of an average arrow. The first panel measures neighboring pairs. A smooth wave around a ring can score high on the second measure and zero on the first. Matching labels cannot make those measurements interchangeable.</p>
+  <p>In the <a href="{{ROOT}}/mind/sections/03-criteria-c1-c4.html">blind human tests</a>, none of 16 passive measures survived. The proposed common range remains open. The separate circular-model values <code id="comp-freeze">1 − R₀(1)</code> and <code id="comp-unfreeze">1 − R₀(K_BKT)</code> follow from choosing two inputs. Neither the <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound">bound on $R_0(2/\pi)$</a> nor <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT">the corresponding band calculation</a> derives 0.766.</p>
 </div>
 
-<h2>Layer 3: Open-Graph Flux ($I(t) = dC/dt \ge 0$)</h2>
-<p>
-  On any finite closed graph, coherence capital $C(t)$ climbs until it hits the graph&rsquo;s capacity ceiling, driving the flux $I(t) = dC/dt \to 0$. Sustained adaptation therefore requires an <strong>open system</strong> that adds oscillators and couplings as old basins saturate. A frozen static topology ($dK/dt = 0$) holds banked geometric capital at rest; only during an active trajectory or in an open living lattice does flux stay nonzero.
-</p>
+<h2>3. What if we give a score more room?</h2>
+<p>Imagine an archive with a limited number of shelves. At each step we fill a fixed fraction of the space still free. The fuller it gets, the less we add. What happens to the rate when we add shelves?</p>
 
 <div class="equation-block" id="eq-flux">
   <div class="eq-display">
@@ -84,13 +86,13 @@
     &nbsp;:=&nbsp;
     <span class="eq-symbol op" data-symbol="dCdt">dC/dt</span>
     &nbsp;=&nbsp;
-    <span class="eq-symbol param" data-symbol="rate">coherence-capital flux &ge; 0</span>
+    <span class="eq-symbol param" data-symbol="rate">rate of change</span>
   </div>
   <p class="eq-prompt">Click any colored symbol to inspect its physical meaning.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    Coherence capital $C$ measures accumulated structural organization; its time derivative $I(t) = dC/dt$ measures how fast new structure is being formed. Press <em>Grow the graph</em> below to see capacity expansion restore positive flux.
+    A slope measures change. It can have either sign. The example below has a positive slope by construction. The <a href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">ascent theorem</a> makes a different argument for its own potential.
     <div style="margin-top:8px;font-size:0.86em;">
       <span class="status-pill proven">PROVEN · Lean 4</span>
       <a href="{{ROOT}}/lean/02-explorer.html?node=Foundation.Rung0.capital_deriv"><code>capital_deriv</code></a> &amp;
@@ -103,11 +105,13 @@
 <figure class="interactive-panel" id="fig-flux">
   <canvas id="canvas-flux" width="680" height="380" aria-label="Coherence capital C(t) saturation and open-graph growth restoring flux dC/dt"></canvas>
   <div class="controls">
-    <button type="button" id="flux-grow" class="primary">Grow the graph (+capacity)</button>
+    <button type="button" id="flux-grow" class="primary">Grow the graph</button>
     <button type="button" id="flux-reset">Reset</button>
   </div>
   <figcaption>
-    <strong>Top:</strong> $C(t)$ saturating on a finite graph. <strong>Bottom:</strong> flux $I = dC/dt$ decaying to zero at saturation and rebounding whenever capacity expands.
+    The upper plot shows a toy score, the lower its change per step. Each step closes 1.2% of the remaining gap to an imposed ceiling. Growing the graph raises that ceiling by changing a size parameter. No oscillators run in this plot.
     <span class="readout" id="flux-readout">C = 0.000 · I = 0.0000 · N = 64</span>
   </figcaption>
 </figure>
+
+<p>Real networks can reorganize at a fixed size. A constant score can even hide a moving pattern. In the <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">next experiment</a> a traveler returns to the same place, yet something has changed.</p>

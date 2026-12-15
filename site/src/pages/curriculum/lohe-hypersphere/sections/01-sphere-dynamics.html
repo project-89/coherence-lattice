@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "The Sphere: Kuramoto with Room to Move",
+  "title": "From a circle to a sphere",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "The same tangent-space coupling move, one dimension higher, until the circle becomes a hypersphere",
-  "description": "Compare S¹ Kuramoto and S² Lohe synchronization side by side, then explore 40 Lohe oscillators across uniform, two-community, and agreement-chosen couplings.",
+  "subtitle": "A crowd can agree in more than one way",
+  "description": "Learn tangent projection and compare a whole crowd with two communities starting from the same directions.",
   "prev": { "label": "Lohe Module", "href": "/curriculum/lohe-hypersphere/" },
   "next": { "label": "02 · Effective Coupling", "href": "/curriculum/lohe-hypersphere/sections/02-effective-coupling.html" },
   "prerequisites": [
@@ -29,7 +29,7 @@
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Kuramoto's oscillator on the circle $S^1$ moves toward its neighbors while staying on the circle. In 2009 Max Lohe noticed that replacing an angle $\theta_i \in S^1$ with a unit vector $x_i \in S^{D-1}$ requires only one geometric ingredient: orthogonal projection onto the <dfn class="glossary-term" data-term="tangent-space">tangent plane</dfn> $T_{x_i} S^{D-1}$.</p>
+<p class="lead">Stand on a globe and point towards a friend on another continent. The direct line between you goes through the Earth. Which way should you take the first step? Keep only the part of the arrow that runs along the ground beneath your feet. This <dfn class="glossary-term" data-term="tangent-space">tangent projection</dfn> is the move behind the sphere model.</p>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 <div class="math-block" id="eq-lohe">
@@ -49,49 +49,53 @@
 
 <h2>1. See the generalization: one knob, two worlds</h2>
 
-<p>Below, twenty-four Kuramoto oscillators on $S^1$ (left) and twenty-four Lohe oscillators on $S^2$ (right) share one coupling knob $K$. Slide $K$ up to watch both lock simultaneously via their order parameters $R = \lVert \frac{1}{N}\sum_i x_i \rVert$:</p>
+<p>Twenty-four clock hands turn on a circle, and twenty-four arrows turn on a sphere. Raise $K$ slowly. Which group gathers first? Summing the arrows and dividing by the group size gives a mean arrow. Its length $R$ runs from zero for perfect cancellation to one for perfect alignment.</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-ladder">
-  <canvas id="canvas-ladder" width="680" height="330"></canvas>
+  <canvas id="canvas-ladder" aria-label="Comparison of coupled directions on a circle and on a sphere" width="680" height="330"></canvas>
   <div class="controls" id="ladder-controls">
     <div class="control">
-      <label>K (coupling, both worlds) <span class="val" id="ladder-k-val">0.50</span></label>
+      <label for="ladder-k-slider">K (coupling, both worlds) <span class="val" id="ladder-k-val">0.50</span></label>
       <input type="range" id="ladder-k-slider" min="0" max="4" step="0.05" value="0.50">
     </div>
-    <button id="ladder-reseed">Re-scatter both</button>
+    <button type="button" id="ladder-reseed">Re-scatter both</button>
   </div>
-  <figcaption>Circle ($S^1$, Kuramoto) and sphere ($S^2$, Lohe) under one coupling strength $K$. Same transition, one extra geometric dimension. <span id="ladder-readout" class="readout">R&#8321; = &mdash; &nbsp; R&#8322; = &mdash;</span></figcaption>
+  <figcaption>The groups share one coupling setting. Their natural rotations and initial directions differ. Re-scatter to test whether they gather at the same rate every time. <span id="ladder-readout" class="readout">R&#8321; = &mdash; &nbsp; R&#8322; = &mdash;</span></figcaption>
 </figure>
 
 <h2>2. The sphere, live: three wiring regimes</h2>
 
-<p>Because $S^2$ has room for multiple distinct directions, structured clustering emerges directly from coupling topology:</p>
+<p>Each new wiring choice replays the same forty starting directions and intrinsic rotations. Use <strong>Re-scatter</strong> for a new starting set. Hold $K$ steady and ask what changes when only the choice of neighbours changes.</p>
 
 <ul style="margin: 0.4em 0 1em 0; color: var(--text-soft);">
-  <li><strong>Uniform</strong> &mdash; everyone couples equally; past threshold, all oscillators collapse into one locked cluster.</li>
-  <li><strong>Two communities</strong> &mdash; two decoupled subgroups lock internally into separate directions, yielding high internal coherence while global $R$ stays moderate.</li>
-  <li><strong>Agreement-chosen</strong> &mdash; each oscillator couples only to its top-5 current dot-product neighbors, condensing spontaneously into multiple stable clusters.</li>
+  <li><strong>Uniform</strong> gives every other oscillator the same influence.</li>
+  <li><strong>Two communities</strong> connects each group of twenty only to its own members.</li>
+  <li><strong>Agreement-chosen</strong> lets each arrow pick the five closest directions again at every step.</li>
 </ul>
 
 <figure class="interactive-panel" id="fig-lohe">
-  <canvas id="canvas-lohe" width="680" height="460"></canvas>
+  <canvas id="canvas-lohe" aria-label="Directions on a sphere with uniform or grouped coupling" width="680" height="460"></canvas>
   <div class="controls" id="lohe-controls">
     <div class="control">
-      <label>K (coupling) <span class="val" id="lohe-k-val">1.60</span></label>
+      <label for="lohe-k-slider">K (coupling) <span class="val" id="lohe-k-val">1.60</span></label>
       <input type="range" id="lohe-k-slider" min="0" max="4" step="0.05" value="1.60">
     </div>
-    <button id="lohe-uniform" class="primary">Uniform</button>
-    <button id="lohe-two">Two communities</button>
-    <button id="lohe-agree">Agreement-chosen</button>
-    <button id="lohe-reseed">Re-scatter</button>
+    <button type="button" id="lohe-uniform" class="primary">Uniform</button>
+    <button type="button" id="lohe-two">Two communities</button>
+    <button type="button" id="lohe-agree">Agreement-chosen</button>
+    <button type="button" id="lohe-reseed">Re-scatter</button>
   </div>
-  <figcaption>Forty Lohe oscillators on $S^2$. Notice under <strong>Two communities</strong> that global $R$ can look low even when every subgroup is tightly locked &mdash; demonstrating why higher-order structural metrics matter. <span id="lohe-readout" class="readout">R = &mdash;</span></figcaption>
+  <figcaption>Compare the two group readings to the global one. A chord grows louder as the global mean length rises. The cluster count is a rough tally. Each uncounted direction groups nearby arrows within about 26°, so the order of counting can matter. <span id="lohe-readout" class="readout">R = &mdash;</span></figcaption>
 </figure>
 
 <div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
 <div class="pedagogy-card">
-  <strong>Low-dimensional visualization vs. $S^{D-1}$ concentration of measure</strong>
-  <p>These simulations run on $S^2$ ($D=3$) so every trajectory stays visible. Real state manifolds in <a href="{{ROOT}}/lohecore/">Track 3</a> live on hyperspheres $S^{D-1}$ with $D \sim 10^2\text{--}10^3$, where random unit vectors are nearly orthogonal by concentration of measure and attention kernels compute agreement weights dynamically across layers.</p>
+  <strong>From three coordinates to hundreds</strong>
+  <p>On this globe you see a projection. Two dots can look close while one lies on the far side. The readings use all three coordinates. The <a href="{{ROOT}}/curriculum/inside-a-transformer/sections/04-sphere.html">random directions experiment</a> asks how surprising a close match would be in higher dimensions.</p>
 </div>
 
+<details class="study-note">
+  <summary>Does this happen inside a language model?</summary>
+  <p>Start with <a href="{{ROOT}}/lohecore/">transformer geometry</a> to compare a model’s write with the tangent projection in this lesson.</p>
+</details>

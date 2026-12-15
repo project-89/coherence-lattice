@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Repair: The Flagship Demonstration",
+  "title": "What can grow back?",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "A geometric memory stored in K_{ij} heals frayed bonds automatically — and Fiedler protection rescues broken bridges",
-  "description": "Probe, fray, vaporize, and heal a memory stored in a 10x10 coupling lattice, then test Shannon-only vs. Fiedler-protected CLR on an 8-node barbell bridge.",
+  "subtitle": "Does repairing a link restore a pattern?",
+  "description": "Distinguish regrowth from recall. Run matched damage tests with and without a reminder, then cut a bridge and try a graph-wide signal.",
   "prev": { "label": "02 · The Rule in Motion", "href": "/curriculum/living-k/sections/02-the-rule.html" },
   "next": { "label": "BKT Transition Module", "href": "/curriculum/bkt-transition/" },
   "prerequisites": [
@@ -24,41 +24,57 @@
   <span class="section-num">living K 03 / 03 &middot; advanced</span>
 </nav>
 
-<h1>Repair<span class="subtitle">A memory stored in $K_{ij}$ that heals frayed bonds &mdash; and the bridge only topology can save</span></h1>
+<h1>What can grow back?<span class="subtitle">A connection can recover while a memory disappears</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">In <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">Foundations &sect;05</a>, an attractor was stored as fixed couplings $K_{ij} \propto \cos(\xi_i - \xi_j)$. Now turn the dynamical law back on: because the memory <em>lives inside the coupling field</em>, fraying bonds weakens recall, yet letting the network settle in its pattern regrows every damaged bond automatically &mdash; without a copy, teacher, or error gradient.</p>
+<p class="lead">Imagine two choirs singing half a beat apart. Each choir keeps perfect time inside its own group. If everyone starts singing on the same beat, the room sounds beautifully synchronized. Has it remembered the song?
+</p>
 
-<h2>1. Fray it, and it heals &mdash; vaporize it, and it stays dead</h2>
+<h2>1. Remember the boundary</h2>
+<p>Here each half of the grid is a choir. Bright links bind neighbors within a group. A weaker seam separates the halves. Unlike the <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">signed memory</a>, every initial link is attractive. The seam lets the groups move apart without actively pushing them into opposition.</p>
 
-<p>The $10 \times 10$ lattice stores a two-phase flag strictly in its bond weights $K_{ij}$. Run <strong>Probe recall</strong> (45%-corrupted cues settled with $K$ frozen), <strong>Fray</strong> (cut 55% of pattern bonds down to $K = 0.03$), then <strong>Heal (sleep episode)</strong> and probe again. Finally reset and try <strong>Vaporize instead</strong> ($K = 0.00$): because $R_0(0) = 0$, $K=0$ is an absorbing state that alignment alone can never re-ignite.</p>
+<ol>
+  <li><strong>Probe recall.</strong> Each of five repeatable cues keeps each clock in its intended phase with 45% probability and randomizes the others. The probe settles a copy for 800 steps with the links fixed.</li>
+  <li><strong>Fray</strong> weakens a repeatable selection of internal links to $0.03$ (55% selection probability). Probe, run <strong>Adapt with reminder</strong> and probe again. The reminder supplies the two original phases with a little jitter.</li>
+  <li>Fray again to restore exactly the same damage. This time <strong>Adapt from random</strong> using the same noise during adaptation. Which run regrows more links? Which keeps the groups distinct?</li>
+  <li>Repeat with <strong>Cut to zero</strong>. The same links now start at exactly zero. Can a reminder alone bring them back?</li>
+</ol>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-repair">
-  <canvas id="canvas-repair" width="680" height="470"></canvas>
+  <canvas id="canvas-repair" aria-label="Grid of two groups, with bright strong links and damaged links marked in red. The probe reports accuracy within and across groups." width="680" height="470"></canvas>
   <div class="controls" id="repair-controls">
     <button id="rp-probe" class="primary">Probe recall</button>
-    <button id="rp-fray">Fray the memory</button>
-    <button id="rp-vaporize">Vaporize instead</button>
-    <button id="rp-heal">Heal (sleep episode)</button>
-    <button id="rp-reset">Reset &amp; re-carve</button>
+    <button id="rp-fray">Fray</button>
+    <button id="rp-vaporize">Cut to zero</button>
+    <button id="rp-heal">Adapt with reminder</button>
+    <button id="rp-unassisted">Adapt from random</button>
+    <button id="rp-reset">Reset grid</button>
   </div>
-  <figcaption>A $10 \times 10$ lattice storing a two-domain attractor in $K_{ij}$. Frayed bonds ($K=0.03$) regrow during settled sleep via neighbor-held alignment; vaporized bonds ($K=0$) remain permanently dead at the $R_0(0) = 0$ absorbing state. <span id="rp-readout" class="readout">recall = &mdash;</span></figcaption>
+  <figcaption>Each run updates the wiring for 10,000 steps. Between runs only the clocks move. A damaged link counts as regrown when $K>0.8$. <span id="rp-readout" class="readout" role="status">recall = &mdash;</span></figcaption>
 </figure>
 
-<h2>2. The bridge only structural sensitivity can save</h2>
+<details open>
+  <summary>How could a forgotten pattern score 94%?</summary>
+  <p>There are 170 links within groups and just 10 across the seam. Unison gets all 170 internal links right and all 10 seam links wrong. Counting links equally gives $170/180 \approx 94\%$. We now give each group of links half the score, so unison gets 50%.</p>
+  <p>Probe the untouched grid first. If the seam already fails before damage, an improvement after a reminder could mean that the reminder wrote the pattern into the links. That result cannot establish spontaneous recovery.</p>
+  <p>Within a group, neighbors should be less than a quarter-turn apart. Across the seam they should be more than a quarter-turn apart. This tests local relationships. A perfect score still allows gradual twisting within a group.</p>
+</details>
 
-<p>Two 4-node cliques with opposing natural frequencies are connected by one bridge edge. Under local Shannon-only adaptation, phase shear across the bridge kills the bridge bond ($K_{\text{bridge}} \to 0$) and collapses algebraic connectivity $\lambda_2 \to 0$. Switch on the budget-conserving <strong>Fiedler structural channel</strong> from <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a> and <a href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">Graphs &amp; Spectra &sect;03</a>: because it adds sensitivity $(v_{2,i}-v_{2,j})^2$ independently of $R_0(K)$, it both preserves living bridges and resurrects severed ones:</p>
+<h2>2. Can a severed link ever recover?</h2>
+<p>The local rule has a blind spot. At zero strength the reward and cost both vanish. Now give the system a second source of information. The <a href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">Fiedler vector</a> helps find a link that would connect two otherwise separate groups.</p>
+<p>With the structural channel off, <strong>Cut bridge</strong>. Watch its strength and the connectivity $\lambda_2$. Turn the channel on. The model still knows which two sites <em>could</em> connect, even while their link is zero.</p>
 
 <figure class="interactive-panel" id="fig-bridge">
-  <canvas id="canvas-bridge" width="680" height="400"></canvas>
+  <canvas id="canvas-bridge" aria-label="Two groups of four joined by a single adjustable bridge. A graph tracks estimated connectivity." width="680" height="400"></canvas>
   <div class="controls" id="bridge-controls">
-    <button id="br-toggle" class="primary">Structural channel: OFF</button>
+    <button id="br-toggle" class="primary" aria-pressed="false">Structural channel OFF</button>
+    <button id="br-cut">Cut bridge</button>
     <button id="br-reset">Restart</button>
   </div>
-  <figcaption>Two frequency-detuned 4-node clusters joined by a single bridge. With the structural channel OFF, the bridge dies and $\lambda_2 \to 0$; toggle it ON (even after death) to rebuild the bridge and restore $C$. <span id="br-readout" class="readout">bridge K = &mdash; &middot; &lambda;&#8322; = &mdash;</span></figcaption>
+  <figcaption>The extra signal depends on connectivity across the whole graph. The displayed score multiplies positive local alignment by the fraction of initial connectivity retained, capped at one. <span id="br-readout" class="readout">bridge K = &mdash; &middot; &lambda;&#8322; = &mdash;</span></figcaption>
 </figure>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
@@ -71,9 +87,10 @@
   $$
   \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}_{ij}}} = \htmlData{symbol=eta_shannon}{\htmlClass{eq-symbol param}{\eta_{\text{shannon}}}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos\Delta\theta_{ij}}} - \frac{2\htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}}\right) + \htmlData{symbol=eta_struct}{\htmlClass{eq-symbol param}{\eta_{\text{struct}}}}\,\htmlData{symbol=Iphi}{\htmlClass{eq-symbol struct}{I_\phi}}\left[\htmlData{symbol=v2gap}{\htmlClass{eq-symbol op}{(v_{2,i}-v_{2,j})^2}} - \overline{\Delta v_2^2}\right]
   $$
-  <p class="math-note">At $K_{ij} = 0$, the Shannon term vanishes identically ($R_0(0) = 0$), creating the absorbing silence seen under vaporization. Only the additive Fiedler sensitivity term $(v_{2,i}-v_{2,j})^2 - \overline{\Delta v_2^2}$ can inject coupling across an unseeded topological bottleneck.</p>
+  <p class="math-note">The local term vanishes at $K_{ij}=0$. The second term can be positive there if alignment is positive and the edge spans a larger than average gap in the Fiedler vector. Subtracting the mean makes this correction sum to zero before clipping. The whole update can still change total coupling.</p>
+  <p>In the bridge panel we use $r=5.9$, local rate $0.5$ and structural rate $1.4$. The simulation refreshes its estimate of the second eigenvalue, the vector and the alignment gate every 40 steps. It clips negative strengths to zero.</p>
 </div>
 
 <div class="layer-badge evidence">Layer 4 &middot; Evidence &amp; Bridge</div>
-<p>In the 100-cell simulation above across seeded trials, fraying 55% of bonds drops recall from $\sim 94\%$ to $\sim 88\%$, and one sleep episode restores $100\%$ recall while pruning misaligned boundary edges; vaporizing leaves $0\%$ regrowth. At full lattice scale in <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a>, adding the budget-conserving Fiedler structural correction recovers coherence capital $C$ monotonically from zero across vortexed configurations.</p>
-
+<p><span class="status-pill preliminary">PRELIMINARY / EXPLORATORY</span> The first experiment separates regrowth, cued recall and help from a reminder. A single repeatable damage pattern cannot tell us how often recovery succeeds. In the second experiment, restoring a known candidate link leaves open the harder task of finding a missing connection.</p>
+<p>The Lean results above concern an eigenvalue derivative for a simple eigenbranch and an ascent identity under specified dynamics. Cutting the bridge makes the zero eigenvalue repeated. Those results alone cannot guarantee repair in this discrete simulation.</p>

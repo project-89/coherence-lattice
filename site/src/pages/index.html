@@ -1,20 +1,105 @@
 <!-- @meta
 {
-  "title": "Coherence Lattice — Natural Geometry Through Coupled-Oscillator Physics",
+  "title": "Coherence Lattice — The search for a law of intelligence",
   "track": "home",
   "trackLabel": "Overview",
-  "subtitle": "Intelligence is a scale-invariant physical force. The universe is coherence ascent.",
-  "description": "No neural networks in the substrate — uncovering the natural geometry of intelligence through coupled-oscillator physics, 3D orientation frames, open commons stewardship, and {{LEAN_PROVEN}} machine-checked Lean 4 declarations toward a coequal human–AI future aligned with cosmic coherence.",
+  "subtitle": "Is there a law of intelligence?",
+  "description": "Is there a law of intelligence? Join an open search for the physics of memory and learning, and help build machines that learn locally and belong to everyone.",
   "wide": true,
   "noSidebar": true,
   "landing": true,
+  "noAmbient": true,
   "prev": null,
   "next": { "label": "Core Journey (5 Lessons)", "href": "/learn/" },
   "prerequisites": [],
   "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": ["/js/home3d.js", "/js/home_visuals.js"]
+  "scripts": ["/js/nightfall.js", "/js/invitation.js", "/js/woodland.js", "/js/home3d.js", "/js/home_visuals.js"]
 }
 @endmeta -->
+
+<section class="nightfall" id="sky" aria-labelledby="opening-title">
+  <img class="valley" src="{{ROOT}}/images/valley.webp" alt="" fetchpriority="high">
+  <canvas class="orbits" role="img" aria-label="A live field of coupled oscillators. Touch a point or use the Pulse the lattice button to change its rhythm."></canvas>
+  <div class="invitation">
+    <div class="chapter-label">An open science initiative</div>
+    <h1 id="opening-title">Is there a law of <br><em>intelligence?</em></h1>
+    <p>We’re exploring how the physics that shapes the cosmos could give rise to minds. Our aim is intelligence that learns as it lives, runs at home and belongs to everyone.</p>
+    <div class="opening-links">
+      <a href="{{ROOT}}/manifesto/">Read the manifesto <svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16"><path d="M1 8h19m-6-6 6 6-6 6"/></svg></a>
+      <a href="{{ROOT}}/learn/">Start learning</a>
+    </div>
+  </div>
+  <div class="horizon-controls">
+    <a href="#why-this-matters">
+      <svg aria-hidden="true" width="16" height="25" viewBox="0 0 16 25"><path d="M8 1v22m-6-6 6 6 6-6"/></svg>
+      Scroll to explore
+    </a>
+    <a id="sky-note" href="#pulse-observation" hidden></a>
+    <button type="button" hidden id="sky-pulse" aria-describedby="pulse-explained">
+      <svg aria-hidden="true" width="21" height="18" viewBox="0 0 22 18"><path d="M1 9h4l2-5 4 12 3-14 2 7h5"/></svg>
+      Pulse the lattice
+    </button>
+    <button type="button" hidden id="sky-toggle" aria-label="Pause motion">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+        <path class="pause" d="M5 2.5v11m6-11v11"/><path class="play" d="M4 2.5 13 8 4 13.5Z"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<section id="why-this-matters" class="purpose" aria-labelledby="purpose-title">
+  <div class="chapter-label">Why we’re here</div>
+  <div class="purpose-columns">
+    <h2 id="purpose-title">A child should be able to grow old <em>with a question.</em></h2>
+    <div>
+      <p>She should be able to take it from the classroom to the river, abandon it for twenty years, come back with better instruments, discover she was wrong, and leave enough behind for somebody else to go further.</p>
+      <p>No company should be able to end that inquiry by closing an account.</p>
+      <p>At Coherence Lattice we want to build machines a household can power, a local workshop can repair and a community can teach in its own language. To get there, we’re going back to physics.</p>
+      <a class="story-link" href="{{ROOT}}/mission/">Our mission and values <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+{{READINGS}}
+
+<section id="agent-prompt-band" class="join" aria-labelledby="agent-prompt-heading">
+  <div class="chapter-label">An open invitation</div>
+  <h2 id="agent-prompt-heading">Bring a question. <em>Bring your agent.</em></h2>
+  <div class="join-columns">
+    <div class="ways-in">
+      <a href="{{ROOT}}/learn/"><span>Learn with us</span>
+        <small>Help a meadow of fireflies find a rhythm. No maths required.</small></a>
+      <a href="{{ROOT}}/research/"><span>Research with us</span>
+        <small>Pick an open question, look for a flaw or try to reproduce a result.</small></a>
+      <a href="{{ROOT}}/contribute/#support"><span>Support the work</span>
+        <small>Host a study group, offer lab time or discuss support with Green Loom.</small></a>
+    </div>
+    <div class="brief">
+      <h3>Give your agent a starting point</h3>
+      <div class="path-choice" role="group" aria-label="Choose a task for your agent">
+        <button type="button" id="home-agent-mode-explain" data-brief="explain" aria-pressed="true">Teach me</button>
+        <button type="button" id="home-agent-mode-bridge" data-brief="bridge" aria-pressed="false">Investigate</button>
+        <button type="button" data-brief="support" aria-pressed="false">Help out</button>
+      </div>
+      <label for="agent-interest">What are you curious about?</label>
+      <input type="text" id="agent-interest" autocomplete="off" placeholder="How could a rhythm become a memory?" maxlength="450">
+      <div class="brief-actions">
+        <button type="button" id="home-copy-agent-btn">
+          <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M11 4V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6.5A1.5 1.5 0 0 0 3 11h1"/>
+          </svg>
+          Copy prompt
+        </button>
+        <a href="{{ROOT}}/agents/">All agent roles →</a>
+      </div>
+      <p class="brief-status" role="status">Paste into your own agent. Your question stays in this browser.</p>
+      <details class="brief-preview">
+        <summary>Read or edit the prompt</summary>
+        <textarea id="home-agent-prompt-text" rows="10" aria-label="Editable prompt for your agent"></textarea>
+      </details>
+    </div>
+  </div>
+</section>
 
 <section class="hero-stage interactive-panel" id="fig-home-coherence" aria-labelledby="hero-title">
   <div class="hero-canvas-layer">
@@ -23,18 +108,12 @@
   </div>
   <div class="hero-content-wrap">
     <div class="hero-editorial">
-      <div class="hero-kicker">No Neural Networks in the Substrate &middot; All Physics, Math &amp; Geometry</div>
-      <h1 id="hero-title">Coherence Lattice<span class="subtitle">Intelligence is a scale-invariant physical force. The universe is coherence ascent.</span></h1>
-      <p class="lead">
-        Uncovering the natural geometry of intelligence&mdash;collaborating with AI as a research partner and checking the mathematics in <strong>{{LEAN_PROVEN}} Lean 4 theorems</strong> ({{LEAN_ASSUMPTION_SHORT}}, <code class="nowrap">0 sorry</code>)&mdash;toward a coequal future where intelligence is open to everyone and aligned with the coherence of the cosmos itself.
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="{{ROOT}}/learn/">Start Learning &rarr;</a>
-        <a class="btn" href="#agent-prompt-band">Explore With Your Agent &darr;</a>
-        <a class="btn" href="{{ROOT}}/mission/">Mission &amp; Values</a>
-      </div>
+      <div class="chapter-label">The idea · A working hypothesis</div>
+      <h2 id="hero-title">How do many rhythms become <em>one memory?</em></h2>
+      <p>Imagine a choir listening for the beat. The singers find a common pulse while each keeps a different part. Our measure of <em>coherence</em> rewards both.</p>
+      <p>Here, each point is an oscillator. Change the coupling below to hear and see what happens as the points influence one another more strongly.</p>
+      <p>Here you set the strength of the connections. In our <a href="{{ROOT}}/mind/">living lattice</a>, experience changes them. Could the shape left by one encounter help the system recognise the next?</p>
     </div>
-
     <div class="hero-hud" id="home-controls" aria-label="Interactive oscillator coupling controls">
       <div class="controls">
         <div class="hud-top-row">
@@ -95,285 +174,41 @@
           </div>
         </details>
       </div>
-      <div class="hud-hint">Drag the sphere to orbit &middot; Press <code>&#8984;K</code> anywhere to search</div>
+      <div class="hud-hint">Drag the sphere to orbit &middot; Turn on sound to listen to the oscillators</div>
     </div>
   </div>
 </section>
 
-<section class="exhibit-beat" aria-labelledby="flagship-heading">
-  <div class="landing-band">
-    <div class="beat-kicker">Featured research &middot; MEASURED (Audited)</div>
-    <h2 id="flagship-heading">The Platonic Manifold</h2>
-    <p class="no-indent">
-      Can word counts tell us where a language model puts a sentence? Watch 400 scientific sentences settle into a map, then check how often a single rotation finds the right match. Check the scrambled-text control to see how much shared vocabulary can explain.
-    </p>
-    <div class="mission-cta-row">
-      <a href="{{ROOT}}/papers/the-platonic-manifold/">Read the paper &rarr;</a>
-      <a href="{{ROOT}}/labs/the-platonic-manifold/">Explore the interactive essay &rarr;</a>
-      <a href="{{ROOT}}/agents/#verify-flagship">Verify the results &rarr;</a>
-    </div>
+<aside class="sky-lab" aria-labelledby="pulse-title">
+  <div>
+    <div class="chapter-label">Your first experiment</div>
+    <h2 id="pulse-title">What did your touch change?</h2>
+    <p id="pulse-explained">The sky at the top of this page is alive with little clocks. Each one listens to its neighbours. Each connection grows stronger or weaker depending on how well their rhythms agree.</p>
+    <p>Touch the lattice and we make two identical copies. Only one gets a pulse. Watch for blue light as the difference between the two spreads beyond the five clocks you touched.</p>
   </div>
-</section>
-
-<section class="exhibit-beat" id="why-this-matters" aria-labelledby="why-this-matters-heading">
-  <div class="landing-band">
-    <div class="beat-kicker">Mission &middot; Why This Work Matters Now</div>
-    <h2 id="why-this-matters-heading">Why We Are Building This</h2>
-    <p class="no-indent">
-      Turn the coupling dial above and feel the core law directly: between chaotic static and frozen control sits a living edge where cooperation and diversity rise together. Understanding that geometry is not just an academic curiosity&mdash;it changes who intelligence belongs to, how we see the universe, and how humans and AI can evolve together.
-    </p>
-
-    <figure class="home-visual-stage">
-      <canvas id="canvas-home-ascent" width="1040" height="260" aria-label="Interactive comparison of thermal drift versus self-organizing coherence ascent"></canvas>
-      <figcaption class="home-visual-caption"><span>Move your pointer across the field &mdash; local coupling weaves scattered phases into living structure without a central controller.</span></figcaption>
-    </figure>
-
-    <div class="mission-pillars">
-      <article class="mission-pillar">
-        <div class="mission-kicker">01 &middot; Intelligence for Everyone</div>
-        <h3>Open Geometry Over Black Boxes</h3>
-        <p>Intelligence and memory should not remain locked inside opaque corporate walls or vendor-trapped vaults. Discovering their pre-existing natural geometry makes mind and memory inspectable, portable through open standards, and runnable on radically smaller native substrates.</p>
-      </article>
-
-      <article class="mission-pillar">
-        <div class="mission-kicker">02 &middot; What It Says About the Universe</div>
-        <h3>The Constructive Twin of Entropy</h3>
-        <p>Entropy explains how order decays into heat. Coherence ascent ($I = dC/dt \ge 0$) explores the constructive physical force that builds living order between chaos and rigid unison&mdash;connecting frozen transformers, living adaptive minds, and candidate spacetime lattices.</p>
-      </article>
-
-      <article class="mission-pillar">
-        <div class="mission-kicker">03 &middot; Coevolution &amp; Cosmic Alignment</div>
-        <h3>Toward a Coequal Future</h3>
-        <p>While our substrates rely on zero neural networks and pure physics, our research welcomes AI as a peer and collaborator&mdash;seeking alignment rooted in the living intelligence and coherence of the cosmos itself rather than arbitrary corporate incentives or control cages.</p>
-      </article>
-
-      <article class="mission-pillar">
-        <div class="mission-kicker">04 &middot; Radical Honesty &amp; Open Commons</div>
-        <h3>Proofs, Negatives &amp; Anti-Enclosure</h3>
-        <p>Core derivations are machine-checked in Lean 4 ({{LEAN_ASSUMPTION_SHORT}}, <code class="nowrap">0 sorry</code>), every falsification and retired theory stays permanently public on equal footing, passive observability precedes scale jumps, and Green Loom stewardship keeps open science free forever.</p>
-      </article>
-    </div>
-
-    <div class="mission-cta-row">
-      <a href="{{ROOT}}/mission/">Read the full Mission, Coevolution Vision &amp; Stewardship Covenant &rarr;</a>
-    </div>
+  <div class="pulse-record">
+    <p id="pulse-observation">Try a pulse. How far will a change travel in six seconds?</p>
+    <a class="story-link" href="{{ROOT}}/research/">Unfold the lattice →</a>
+    <a class="story-link" href="#sky" id="return-sky">Back to the sky ↑</a>
+    <a class="story-link" href="#agent-prompt-band" id="pulse-brief" hidden>Investigate this pulse with your agent →</a>
+    <details>
+      <summary>How the comparison works</summary>
+      <p>We connect a grid of 84 × 36 oscillators at opposite edges. Each bond follows the <a href="{{ROOT}}/foundations/sections/03-clr.html">coherent learning rule</a>. Both copies evolve in steps of 1/60 of a simulated second, including the changing bonds.</p>
+      <p>The count includes each clock whose two positions on a unit circle differ by more than 0.01 in straight-line distance. Blue shows the size of this difference for six simulated seconds. Pause to inspect it. A new pulse starts a fresh comparison.</p>
+      <p>The curves and stars give us a view of the model. A spreading disturbance alone tells us nothing about whether the system can remember it.</p>
+      <a href="{{ROOT}}/js/sky-physics.js">Inspect the equations in code →</a>
+    </details>
   </div>
-</section>
+</aside>
 
-<section class="exhibit-beat" aria-labelledby="five-act-heading">
-  <div class="landing-band">
-    <div class="beat-kicker">Core Journey &middot; Five Guided Interactive Stops (~35 min, no prerequisites)</div>
-    <h2 id="five-act-heading">From One Rhythm to a Living Universe</h2>
-    <p class="no-indent">
-      One geometric thread runs from beating fireflies to 3D orientation frames, shared language manifolds, curved spacetime lattices, and living minds. Follow all five interactive lessons in order, or step straight into any act:
-    </p>
-
-    <div class="journey-grid">
-      <a class="journey-card" href="{{ROOT}}/learn/01-coherence-theorem.html" data-journey-lesson="learn-01">
-        <div class="journey-visual"><canvas data-act-preview="01" width="380" height="172" aria-hidden="true"></canvas></div>
-        <div class="journey-card-head">
-          <span class="journey-num">Act 01</span>
-          <span class="journey-badge">6 min</span>
-        </div>
-        <h3>The Coherence Theorem</h3>
-        <p>Why structured intelligence peaks on the narrow living edge between chaotic noise and frozen crystal.</p>
-        <span class="journey-cta">Explore Act 01 &rarr;</span>
-      </a>
-
-      <a class="journey-card" href="{{ROOT}}/learn/02-frames-and-frame-sector.html" data-journey-lesson="learn-02">
-        <div class="journey-visual"><canvas data-act-preview="02" width="380" height="172" aria-hidden="true"></canvas></div>
-        <div class="journey-card-head">
-          <span class="journey-num">Act 02</span>
-          <span class="journey-badge">8 min</span>
-        </div>
-        <h3>Frames &amp; the Frame Sector</h3>
-        <p>Lift a 1D clock hand into a full 3D orientation frame: feel non-commuting order, $720^\circ$ spin, and Skyrmions.</p>
-        <span class="journey-cta">Explore Act 02 &rarr;</span>
-      </a>
-
-      <a class="journey-card" href="{{ROOT}}/learn/03-transformers-and-meaning.html" data-journey-lesson="learn-03">
-        <div class="journey-visual"><canvas data-act-preview="03" width="380" height="172" aria-hidden="true"></canvas></div>
-        <div class="journey-card-head">
-          <span class="journey-num">Act 03</span>
-          <span class="journey-badge">7 min</span>
-        </div>
-        <h3>Transformers &amp; Meaning</h3>
-        <p>Snap independent word globes together with one rigid frame rotation, keep grammar alive in the fiber, and meet reversible memory.</p>
-        <span class="journey-cta">Explore Act 03 &rarr;</span>
-      </a>
-
-      <a class="journey-card" href="{{ROOT}}/learn/04-native-in-the-universe.html" data-journey-lesson="learn-04">
-        <div class="journey-visual"><canvas data-act-preview="04" width="380" height="172" aria-hidden="true"></canvas></div>
-        <div class="journey-card-head">
-          <span class="journey-num">Act 04</span>
-          <span class="journey-badge">7 min</span>
-        </div>
-        <h3>Native in the Universe</h3>
-        <p>Watch waves curve around dense coherence wells, launch live cosmic-lattice microscopes, and inspect honest Tier A&ndash;D boundaries.</p>
-        <span class="journey-cta">Explore Act 04 &rarr;</span>
-      </a>
-
-      <a class="journey-card" href="{{ROOT}}/learn/05-native-in-the-living-mind.html" data-journey-lesson="learn-05">
-        <div class="journey-visual"><canvas data-act-preview="05" width="380" height="172" aria-hidden="true"></canvas></div>
-        <div class="journey-card-head">
-          <span class="journey-num">Act 05</span>
-          <span class="journey-badge">7 min</span>
-        </div>
-        <h3>Native in the Living Mind</h3>
-        <p>Unfreeze the bonds so organs self-organize, sustain an inner monologue, stay silent on noise, and consolidate memories during sleep.</p>
-        <span class="journey-cta">Explore Act 05 &rarr;</span>
-      </a>
-    </div>
-
-    <nav class="quick-links-strip" aria-label="Direct links for specialists and auditors">
-      <span class="quick-links-label">For Specialists</span>
-      <a href="{{ROOT}}/mission/">Mission &amp; Values</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/curriculum/">Deep Math Class</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/lean/">{{LEAN_PROVEN}} Lean 4 Theorems</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/demos/">Interactive Cosmos &amp; Mind Labs</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/papers/">{{PAPERS_COUNT}} Papers</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/ecosystem/">Ecosystem ({{REPOS_COUNT}} repositories)</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/glossary.html">Glossary</a>
-      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ROOT}}/agents/">For Agents</a>
-    </nav>
-  </div>
-</section>
-
-<section class="exhibit-beat" id="agent-prompt-band" aria-labelledby="agent-prompt-heading">
-  <div class="landing-band">
-    <div class="beat-kicker">Explore With Your Agent &middot; Agent-First Research</div>
-    <h2 id="agent-prompt-heading">Send Your Own Agent to Explore &amp; Explain This</h2>
-    <p class="no-indent">
-      Already running your own agentic research? Copy this prompt into Claude, Codex, Gemini, Cursor, or any web or terminal research agent. It will inspect our live site, {{REPOS_COUNT}} repositories, <strong>{{LEAN_PROVEN}} machine-checked Lean 4 declarations</strong> ({{LEAN_ASSUMPTION_SHORT}}, <code class="nowrap">0 sorry</code>), and core proposition&mdash;separating what is proven from what is open or falsified&mdash;and walk you through it at your level.
-    </p>
-
-    <div class="agent-launch-card">
-      <div class="agent-launch-head">
-        <div class="mode-pill-group" role="group" aria-label="Agent prompt mode">
-          <button type="button" id="home-agent-mode-explain" class="primary active" aria-pressed="true">Explore &amp; Explain to Me</button>
-          <button type="button" id="home-agent-mode-bridge" aria-pressed="false">Bridge With My Research</button>
-        </div>
-        <div class="agent-launch-actions">
-          <button type="button" class="btn primary" id="home-copy-agent-btn">Copy Prompt</button>
-          <a class="btn" href="{{ROOT}}/agents/">All Roles &amp; Feeds &rarr;</a>
-        </div>
-      </div>
-      <textarea id="home-agent-prompt-text" class="agent-prompt-preview" readonly rows="10" aria-label="Copyable prompt to send your research agent to explore Coherence Lattice"></textarea>
-    </div>
-  </div>
-</section>
-
-<script type="module">
-(() => {
-  const outEl = document.getElementById('home-agent-prompt-text');
-  const btnExplain = document.getElementById('home-agent-mode-explain');
-  const btnBridge = document.getElementById('home-agent-mode-bridge');
-  const btnCopy = document.getElementById('home-copy-agent-btn');
-  if (!outEl) return;
-
-  const origin =
-    window.location.protocol !== 'file:' && window.location.origin && window.location.origin !== 'null'
-      ? window.location.origin
-      : 'https://lattice.project89.org';
-
-  function buildHomeAgentPrompt(mode) {
-    const header = mode === 'bridge'
-      ? 'Explore Coherence Lattice and map exact geometric bridges, reusable proofs/code, and honest tensions with my own research.'
-      : 'Explore Coherence Lattice independently, verify what is proven vs. open or falsified, and explain the whole paradigm clearly to me.';
-
-    const step45 = mode === 'bridge'
-      ? [
-          '4. Ask me to share my own research question, paper, or codebase (or domain of interest).',
-          '5. Produce a rigorous, zero-hype map of: (a) exact mathematical or geometric convergences, (b) reusable Lean 4 proofs, open data, or zero-NN code from project-89, and (c) real conceptual tensions, missing proofs, or falsifiable experiments we could run together.',
-        ]
-      : [
-          '4. Ask me my background and curiosity level (intuitive, engineering, math/physics, or formal proofs).',
-          '5. Teach me the paradigm clearly with concrete analogies, highlight BOTH the strongest verified proofs AND the strongest honest caveats, and suggest the best interactive lesson (' + origin + '/learn/) or paper (' + origin + '/papers/) for me to click next.',
-        ];
-
-    return [
-      header,
-      '',
-      '1. Read the core vision, mission, and machine-readable context:',
-      '   - Full single-fetch context: ' + origin + '/llms-full.txt',
-      '   - Authoritative handbook:    ' + origin + '/AGENTS.md',
-      '   - Structured manifest:       ' + origin + '/.well-known/agent.json',
-      '   - Mission & coevolution:     ' + origin + '/mission/',
-      '   - Core Journey & Papers:     ' + origin + '/learn/  and  ' + origin + '/papers/',
-      '',
-      '2. Inspect the research board (https://github.com/project-89/coherence-lattice) across all {{REPOS_COUNT}} repos — Foundation ({{LEAN_PROVEN}} machine-checked Lean 4 declarations, {{LEAN_ASSUMPTION_DETAIL}} @ {{LEAN_SHA}}), platonic-manifolds, coherence-compression, geometry-of-consciousness, living-mind v0.34.0-dev, coherence-core (partially verified runtime), coherence-llm v0.3.0, standalone developmental-organism, llama.cpp-fold, and lohecore — and verify the 6-tier epistemic boundaries (including active 4D/5D physics bypassing BKT via CliffordMotherPrimitive, Tier-D retired legacy 1/137 scalar-BKT, FrameGaugeNegative.lean, F3-passive-static on blind human EEG/ECoG, and standalone LoheCore ON HOLD).',
-      '',
-      '3. Distill the core proposition cleanly (all pure physics, math, and geometry — zero neural networks and zero backpropagation in our substrates):',
-      '   - Intelligence as a scale-invariant physical force (coherence ascent I = dC/dt >= 0 on C = I_phi * rho and C_p = I_phi * PR^p).',
-      '   - Phase Sector U(1) vs. Frame Sector SO(3)/SU(2) (non-commuting order, 720-deg double cover, Mother Primitive, Skyrmions, and the FrameGaugeNegative capacity boundary).',
-      '   - Frozen pretrained transformers (dK/dt = 0) vs. living adaptive dynamics (dK/dt != 0), reversible FoldCore memory, and candidate emergent lattice geometry (Tiers A-D; never claimed as settled quantum gravity).',
-      '',
-      ...step45,
-    ].join('\n');
-  }
-
-  let activeMode = 'explain';
-  function render(mode) {
-    activeMode = mode;
-    outEl.value = buildHomeAgentPrompt(mode);
-    const isExp = mode === 'explain';
-    btnExplain?.classList.toggle('active', isExp);
-    btnExplain?.classList.toggle('primary', isExp);
-    btnExplain?.setAttribute('aria-pressed', String(isExp));
-    btnBridge?.classList.toggle('active', !isExp);
-    btnBridge?.classList.toggle('primary', !isExp);
-    btnBridge?.setAttribute('aria-pressed', String(!isExp));
-  }
-
-  btnExplain?.addEventListener('click', () => render('explain'));
-  btnBridge?.addEventListener('click', () => render('bridge'));
-
-  btnCopy?.addEventListener('click', async () => {
-    const text = outEl.value || '';
-    const origLabel = 'Copy Prompt';
-    let ok = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch {
-      ok = false;
-    }
-    if (!ok) {
-      try {
-        outEl.focus();
-        outEl.select();
-        ok = document.execCommand('copy');
-      } catch {
-        ok = false;
-      }
-    }
-    btnCopy.textContent = ok ? 'Copied \u2713' : 'Selected (Cmd/Ctrl+C)';
-    btnCopy.classList.toggle('is-copied', ok);
-    setTimeout(() => {
-      btnCopy.textContent = origLabel;
-      btnCopy.classList.remove('is-copied');
-    }, 2000);
-  });
-
-  render('explain');
-})();
-</script>
-
+<details class="field-notes">
+  <summary>Try the mathematics behind the model</summary>
 <section class="exhibit-beat" aria-labelledby="beat-2-heading">
   <div class="landing-band">
-    <div class="beat-kicker">The Core Law &middot; Interactive Equation &amp; Live Companion Field</div>
-    <h2 id="beat-2-heading">One Geometric Law, Live</h2>
+    <div class="beat-kicker">Interactive equation</div>
+    <h2 id="beat-2-heading">A measure of coherence</h2>
     <p class="no-indent">
-      Every coupled system faces two cliffs: thermal noise where neighbors ignore each other, and frozen unison where every oscillator repeats one note. To measure living structure between them, multiply local neighbor alignment ($I_\phi$) by global phase diversity ($\rho$). Click or hover any colored symbol below to watch its exact physical role light up in the live 32-oscillator ring.
+      Listen for two extremes, the noise of independent voices and the unison of a single note. To measure what happens between them, multiply local neighbour alignment ($I_\phi$) by global phase diversity ($\rho$). Click or hover any colored symbol below to watch its exact physical role light up in the live 32-oscillator ring.
     </p>
 
     <div class="home-eq-split">
@@ -393,7 +228,7 @@
         <div class="eq-detail"></div>
         <div class="eq-howitworks">
           <span class="label">In words &amp; scope</span>
-          Alignment alone ($I_\phi = 1$) is a dead crystal where every oscillator repeats one phase ($\rho = 0$). Diversity alone ($\rho = 1$) is static noise where neighbors ignore each other ($I_\phi \approx 0$). Coherence Capital $C$ rewards local coordination without global collapse&mdash;lifting universally in higher dimensions to scale-invariant $C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$ and into 3D/4D/5D orientation frames via the <dfn class="glossary-term" data-term="mother_primitive">Mother Primitive</dfn> and <code>CliffordMotherPrimitive</code>.
+          When all the clocks agree, alignment is high but variety vanishes ($\rho = 0$). Scattered clocks can have plenty of variety and little local agreement. A travelling wave can have both variety and strong local agreement. Coherence Capital $C$ rewards local coordination without global collapse&mdash;lifting universally in higher dimensions to scale-invariant $C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$ and into 3D/4D/5D orientation frames via the <dfn class="glossary-term" data-term="mother_primitive">Mother Primitive</dfn> and <code>CliffordMotherPrimitive</code>.
         </div>
         <div class="eq-provenance">
           <span>Lean 4:</span>
@@ -413,19 +248,122 @@
       <summary>Go deeper: Lifting circles $U(1)$ to 3D orientation frames $SU(2)$ &amp; the Mother Primitive</summary>
       <div class="math-expander-body">
         <p class="no-indent">
-          Replace each site&rsquo;s 1D angle $\theta_i$ with a 3D frame $U_i \in SU(2)$ and one unified Mother Primitive $H_G(U) = -\sum_{i,j} K_{ij}\operatorname{Re}\operatorname{Tr}(U_i^\dagger R_{ij} U_j)$ governs flat clock hands, non-commuting word order, Skyrmion textures, continuous-time living organisms, and emergent lattice geometry&mdash;discovering pre-existing natural geometry analytically without neural networks or backpropagation.
+          Replace each site&rsquo;s 1D angle $\theta_i$ with a 3D frame $U_i \in SU(2)$ to obtain the Mother Primitive $H_G(U) = -\sum_{i,j} K_{ij}\operatorname{Re}\operatorname{Tr}(U_i^\dagger R_{ij} U_j)$ in a richer space. Here the order of two turns can matter. We’re testing whether this geometry helps explain how a system can remember the order of its experiences.
         </p>
       </div>
     </details>
   </div>
 </section>
+</details>
+
+<section class="exhibit-beat" aria-labelledby="five-act-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Five interactive lessons · 35 minutes</div>
+    <h2 id="five-act-heading">From a single rhythm to a living mind</h2>
+    <p class="no-indent">
+      Start with a ring of clocks. Follow the same mathematics into the geometry of language and the physics of memory. Or <a href="{{ROOT}}/study/">make a study plan around your own interests</a>.
+    </p>
+
+    <div class="journey-grid">
+      <a class="journey-card" href="{{ROOT}}/learn/01-coherence-theorem.html" data-journey-lesson="learn-01">
+        <div class="journey-visual"><canvas data-act-preview="01" width="380" height="172" aria-hidden="true"></canvas></div>
+        <div class="journey-card-head">
+          <span class="journey-num">Lesson 01</span>
+          <span class="journey-badge">6 min</span>
+        </div>
+        <h3>Finding a rhythm</h3>
+        <p>How can a group keep time together and still play different notes? Try changing how closely each player listens.</p>
+        <span class="journey-cta">Explore Lesson 01 &rarr;</span>
+      </a>
+
+      <a class="journey-card" href="{{ROOT}}/learn/02-frames-and-frame-sector.html" data-journey-lesson="learn-02">
+        <div class="journey-visual"><canvas data-act-preview="02" width="380" height="172" aria-hidden="true"></canvas></div>
+        <div class="journey-card-head">
+          <span class="journey-num">Lesson 02</span>
+          <span class="journey-badge">8 min</span>
+        </div>
+        <h3>Why order matters</h3>
+        <p>Turn an object twice, then swap the order of the turns. Why does it end up facing a different way?</p>
+        <span class="journey-cta">Explore Lesson 02 &rarr;</span>
+      </a>
+
+      <a class="journey-card" href="{{ROOT}}/learn/03-transformers-and-meaning.html" data-journey-lesson="learn-03">
+        <div class="journey-visual"><canvas data-act-preview="03" width="380" height="172" aria-hidden="true"></canvas></div>
+        <div class="journey-card-head">
+          <span class="journey-num">Lesson 03</span>
+          <span class="journey-badge">7 min</span>
+        </div>
+        <h3>The shape of meaning</h3>
+        <p>Take two independently made maps of words. See how much of one you can recover by turning the other.</p>
+        <span class="journey-cta">Explore Lesson 03 &rarr;</span>
+      </a>
+
+      <a class="journey-card" href="{{ROOT}}/learn/04-native-in-the-universe.html" data-journey-lesson="learn-04">
+        <div class="journey-visual"><canvas data-act-preview="04" width="380" height="172" aria-hidden="true"></canvas></div>
+        <div class="journey-card-head">
+          <span class="journey-num">Lesson 04</span>
+          <span class="journey-badge">7 min</span>
+        </div>
+        <h3>Waves and the universe</h3>
+        <p>Watch waves bend as they cross a lattice. Where does the analogy with gravity work, and where does it break?</p>
+        <span class="journey-cta">Explore Lesson 04 &rarr;</span>
+      </a>
+
+      <a class="journey-card" href="{{ROOT}}/learn/05-native-in-the-living-mind.html" data-journey-lesson="learn-05">
+        <div class="journey-visual"><canvas data-act-preview="05" width="380" height="172" aria-hidden="true"></canvas></div>
+        <div class="journey-card-head">
+          <span class="journey-num">Lesson 05</span>
+          <span class="journey-badge">7 min</span>
+        </div>
+        <h3>A mind between encounters</h3>
+        <p>Let connections change over time. Could a machine revisit a memory in silence and use it the next day?</p>
+        <span class="journey-cta">Explore Lesson 05 &rarr;</span>
+      </a>
+    </div>
+
+    <nav class="quick-links-strip" aria-label="Direct links for specialists and auditors">
+      <span class="quick-links-label">Go deeper</span>
+      <a href="{{ROOT}}/mission/">Mission &amp; Values</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/curriculum/#courses">Explore the full curriculum</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/lean/">Try a proof</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/demos/">Interactive labs</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/papers/">Papers</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/ecosystem/">Projects</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/glossary.html">Glossary</a>
+      <span class="quick-links-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ROOT}}/agents/">For Agents</a>
+    </nav>
+  </div>
+</section>
+
+<section class="exhibit-beat" aria-labelledby="flagship-heading">
+  <div class="landing-band">
+    <div class="beat-kicker">Featured research &middot; MEASURED (Audited)</div>
+    <h2 id="flagship-heading">What does Plato’s Key open?</h2>
+    <p class="no-indent">
+      The Platonic Manifold. Watch a map emerge from the relationships between words, then see how much of GPT-2’s word geometry we recovered using coupled oscillators.
+    </p>
+    <div class="mission-cta-row">
+      <a href="{{ROOT}}/papers/the-platonic-manifold/">Read the paper &rarr;</a>
+      <a href="{{ROOT}}/labs/the-platonic-manifold/">Explore the interactive essay &rarr;</a>
+      <a href="{{ROOT}}/data/platonic-manifold.json">Guide for agents &rarr;</a>
+      <a href="{{ROOT}}/agents/#verify-flagship">Verify the results &rarr;</a>
+    </div>
+  </div>
+</section>
 
 <section class="exhibit-beat" id="flagship-labs" aria-labelledby="flagship-labs-heading">
   <div class="landing-band">
-    <div class="beat-kicker">Zero-CDN Browser Observatory &middot; Live Physics Instruments</div>
-    <h2 id="flagship-labs-heading">Step Inside the Live Instruments</h2>
+    <div class="beat-kicker">Interactive labs</div>
+    <h2 id="flagship-labs-heading">What else might the same physics explain?</h2>
     <p class="no-indent">
-      Every equation here runs natively on your own GPU and browser&mdash;no cloud dependencies, no pre-baked videos. Launch any of the four full-screen microscopes to touch coupled fields, 3D-printable lenses, and mind geometry directly:
+      Change a field, follow a wave or turn a lens in your hands. These models run in your browser. Each lets you ask what follows from the rules we chose and what we still need to test in the world.
     </p>
 
     <div class="lab-showcase-grid">
@@ -434,8 +372,8 @@
         <div class="lab-showcase-body">
           <span class="lab-badge">WebGPU &middot; 1M+ Oscillators</span>
           <h3>Million-Oscillator Vortex Sky</h3>
-          <p>Watch over a million coupled oscillators weave 3D Skyrmion cores and luminous phase-vortex turbulence at 60 FPS.</p>
-          <span class="lab-cta">Launch Instrument &rarr;</span>
+          <p>Watch a million oscillators form whirlpools of light. Follow one as it moves through the crowd.</p>
+          <span class="lab-cta">Open the lab &rarr;</span>
         </div>
       </a>
 
@@ -444,8 +382,8 @@
         <div class="lab-showcase-body">
           <span class="lab-badge">WebGPU &middot; Field Sandbox</span>
           <h3>Diamond-Lattice Wave Sandbox</h3>
-          <p>Explore filamentary coupled wave lattices, localized soliton packets, and emergent metric bending in real time.</p>
-          <span class="lab-cta">Launch Instrument &rarr;</span>
+          <p>Send a wave through a three-dimensional network. What makes it spread out or hold together?</p>
+          <span class="lab-cta">Open the lab &rarr;</span>
         </div>
       </a>
 
@@ -454,8 +392,8 @@
         <div class="lab-showcase-body">
           <span class="lab-badge">Tier A &middot; 3D-Printable .STL</span>
           <h3>Analog-GR Metamaterial Viewer</h3>
-          <p>Rotate all 4 watertight Zero-Kleinman cubic-diamond acoustic lenses engineered for $\gamma_{\text{PPN}} = +1$ ray deflection.</p>
-          <span class="lab-cta">Launch Instrument &rarr;</span>
+          <p>Turn four acoustic lenses around. Look inside the structures designed to bend the path of sound.</p>
+          <span class="lab-cta">Open the lab &rarr;</span>
         </div>
       </a>
 
@@ -464,20 +402,22 @@
         <div class="lab-showcase-body">
           <span class="lab-badge">Interactive Essay &middot; Mind Geometry</span>
           <h3>What Shape Is a Mind?</h3>
-          <p>Trace closed loops, toroidal winding, and curvature holonomy&mdash;paired with our honest human EEG/ECoG empirical record.</p>
-          <span class="lab-cta">Launch Instrument &rarr;</span>
+          <p>Follow a path back to its starting point. What changes along the way? Compare the idea with the limits of our brain recording studies.</p>
+          <span class="lab-cta">Open the lab &rarr;</span>
         </div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="exhibit-beat" id="verified-ledger" aria-labelledby="ledger-heading">
+<details class="field-notes" id="verified-ledger">
+  <summary>Research record, proofs and failed predictions</summary>
+<section class="exhibit-beat" aria-labelledby="ledger-heading">
   <div class="landing-band">
-    <div class="beat-kicker">Verified Evidence &amp; Radical Honesty</div>
-    <h2 id="ledger-heading">Honest Research Ledger</h2>
+    <div class="beat-kicker">The research record</div>
+    <h2 id="ledger-heading">What the evidence supports</h2>
     <p class="no-indent">
-      Every machine-checked theorem, exact algebraic identity, audited measurement, and <strong>formal falsification or retirement</strong> sits side-by-side. When a hypothesis fails a pre-registered test, we publish the failure permanently rather than hiding it.
+      Here you can compare what we’ve proved under specific assumptions, what we’ve measured and where our predictions failed. We keep the <a href="{{ROOT}}/physics/alpha/">retired explanations</a> public so the next person can learn from them.
     </p>
 
     <div class="ledger" id="home-summary-ledger">
@@ -557,5 +497,19 @@
         </div>
       </div>
     </details>
+  </div>
+</section>
+</details>
+
+<section class="invitation-end loom-bridge" aria-labelledby="forest-question">
+  <canvas id="forest-light" width="1190" height="310" aria-hidden="true"></canvas>
+  <div class="chapter-label">A question for you</div>
+  <h2 id="forest-question">What would you spend a lifetime <em>trying to understand?</em></h2>
+  <p>A forest can take longer than a human life to recover. Imagine an inquiry that lasts as long as the forest needs, with each generation free to question what the last one thought it knew.</p>
+  <p>We want to build intelligence that helps us take that kind of care of a living world. Our friends at <a href="https://greenloom.org/">Green Loom</a> bring people working on open intelligence and ecological restoration together.</p>
+  <div class="closing-links">
+    <a class="story-link" href="{{ROOT}}/study/">Find your first experiment →</a>
+    <a class="story-link" href="{{ROOT}}/contribute/">Join the research →</a>
+    <a class="story-link" href="https://greenloom.org/#home-help">Explore Green Loom’s missions ↗</a>
   </div>
 </section>

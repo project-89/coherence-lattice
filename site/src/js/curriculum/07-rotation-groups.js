@@ -9,7 +9,7 @@ wireEquation('eq-sod', {
   so3: {
     name: 'SO(3) — 3D rotations are non-abelian',
     pronounce: '"S-O of three"',
-    description: 'Overlapping planes tilt each other’s rotation axes, so $AB \\ne BA$. Measured directly by the $120^\\circ$ difference between Cube A and Cube B.',
+    description: 'Some rotations commute. In the quarter-turn example the axes differ, and $AB \\ne BA$. Measured directly by the $120^\\circ$ difference between Cube A and Cube B.',
   },
   sod: {
     name: 'Canonical block decomposition of SO(D)',

@@ -3,68 +3,7 @@ import '../glossary-terms.js';
 
 const FREQ_SCALE = 260;
 
-function spectrum(edges, n, k) {
-  const L = Array.from({ length: n }, () => new Float64Array(n));
-  for (const e of edges) {
-    const a = e[0], b = e[1], w = e[2] ?? 1;
-    L[a][b] -= w; L[b][a] -= w; L[a][a] += w; L[b][b] += w;
-  }
-  let maxdeg = 0;
-  for (let i = 0; i < n; i++) maxdeg = Math.max(maxdeg, L[i][i]);
-  const c = 2 * maxdeg + 1;
-  const found = [];
-  for (let m = 0; m < k; m++) {
-    let v = Float64Array.from({ length: n }, () => Math.random() - 0.5);
-    for (let it = 0; it < 3000; it++) {
-      for (const f of found) {
-        let d = 0;
-        for (let i = 0; i < n; i++) d += v[i] * f.v[i];
-        for (let i = 0; i < n; i++) v[i] -= d * f.v[i];
-      }
-      const w2 = new Float64Array(n);
-      for (let i = 0; i < n; i++) {
-        let Lv = 0;
-        for (let j = 0; j < n; j++) Lv += L[i][j] * v[j];
-        w2[i] = c * v[i] - Lv;
-      }
-      let norm = 0;
-      for (let i = 0; i < n; i++) norm += w2[i] * w2[i];
-      norm = Math.sqrt(norm) + 1e-12;
-      for (let i = 0; i < n; i++) v[i] = w2[i] / norm;
-    }
-    let lam = 0;
-    for (let i = 0; i < n; i++) {
-      let Lv = 0;
-      for (let j = 0; j < n; j++) Lv += L[i][j] * v[j];
-      lam += v[i] * Lv;
-    }
-    found.push({ lam: Math.max(0, lam), v });
-  }
-  found.sort((a, b) => a.lam - b.lam);
-  for (const f of found) {
-    if (f.v[0] > 0) for (let i = 0; i < n; i++) f.v[i] = -f.v[i];
-    let mx = 0;
-    for (let i = 0; i < n; i++) mx = Math.max(mx, Math.abs(f.v[i]));
-    if (mx > 1e-9) for (let i = 0; i < n; i++) f.v[i] /= mx;
-  }
-  return found;
-}
-
-const N12 = 12;
-const CLUSTER_EDGES = [
-  [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,2],[3,5],
-  [6,7],[7,8],[8,9],[9,10],[10,11],[11,6],[6,8],[7,10],[9,11],
-];
-const BRIDGE = [2, 8];
-const POS12 = [];
-for (let i = 0; i < 6; i++) {
-  const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
-  POS12.push([-1.05 + Math.cos(a) * 0.55, Math.sin(a) * 0.55]);
-}
-for (let i = 0; i < 6; i++) {
-  const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
-  POS12.push([1.05 + Math.cos(a) * 0.55, Math.sin(a) * 0.55]);
-}
+import { spectrum, CLUSTER_EDGES, BRIDGE, POS12, motion, report, N12 } from './network.js';
 
 // ============================================================
 // FIG A: Fiedler split painter
@@ -78,7 +17,7 @@ for (let i = 0; i < 6; i++) {
   function barbell() {
     const edges = [], pos = [];
     for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) { edges.push([i, j]); edges.push([i + 5, j + 5]); }
-    edges.push([4, 5]);
+    edges.push([0, 5]);
     for (let i = 0; i < 5; i++) {
       const a = (i / 5) * Math.PI * 2;
       pos.push([-1.15 + Math.cos(a) * 0.5, Math.sin(a) * 0.5]);
@@ -109,8 +48,13 @@ for (let i = 0; i < 6; i++) {
     return { edges, pos, n: 16, name: 'grid' };
   }
 
-  let g = barbell(), modes = spectrum(g.edges, g.n, 2);
-  function pick(maker) { g = maker(); modes = spectrum(g.edges, g.n, 2); }
+  let g, modes;
+  function pick(maker) {
+    g = maker();
+    modes = spectrum(g.edges, g.n, 3);
+    for (const key of ['barbell','ring','grid']) document.getElementById('pg-'+key).setAttribute('aria-pressed',String(g.name===key));
+  }
+  pick(barbell);
   document.getElementById('pg-barbell').addEventListener('click', () => pick(barbell));
   document.getElementById('pg-ring').addEventListener('click', () => pick(ring));
   document.getElementById('pg-grid').addEventListener('click', () => pick(grid));
@@ -119,24 +63,28 @@ for (let i = 0; i < 6; i++) {
     ctx.clearRect(0, 0, 680, 400);
     const cx = 340, cy = 185, s = 128;
     const fied = modes[1];
+    const peak = Math.max(...fied.v.map(Math.abs));
     const px = (i) => cx + g.pos[i][0] * s;
     const py = (i) => cy - g.pos[i][1] * s;
     for (const [a, b] of g.edges) {
-      const crossing = (fied.v[a] > 0) !== (fied.v[b] > 0);
+      const crossing = fied.v[a]*fied.v[b] < -1e-12;
       ctx.strokeStyle = crossing ? palette.burgundy : palette.axis;
       ctx.lineWidth = crossing ? 2.6 : 1.3;
       ctx.beginPath(); ctx.moveTo(px(a), py(a)); ctx.lineTo(px(b), py(b)); ctx.stroke();
     }
     for (let i = 0; i < g.n; i++) {
       const v = fied.v[i];
-      ctx.fillStyle = v > 0
-        ? lerpColor(palette.textFaint, palette.blue, 0.35 + 0.65 * Math.min(1, Math.abs(v)))
-        : lerpColor(palette.textFaint, palette.orange, 0.35 + 0.65 * Math.min(1, Math.abs(v)));
-      ctx.beginPath(); ctx.arc(px(i), py(i), 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = Math.abs(v) < 1e-9 ? palette.textFaint : v > 0
+        ? lerpColor(palette.textFaint, palette.blue, 0.38 + 0.62 * Math.abs(v)/peak)
+        : lerpColor(palette.textFaint, palette.orange, 0.38 + 0.62 * Math.abs(v)/peak);
+      ctx.beginPath(); ctx.arc(px(i), py(i), 14, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign='center';
+      ctx.fillStyle=palette.bg; ctx.font='600 18px sans-serif';
+      ctx.fillText(Math.abs(v)<1e-9 ? '0' : v>0 ? '+' : '−',px(i),py(i)+6);
     }
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
-    ctx.fillText('burgundy edges = where the split pays its whole cost', 340, 378);
-    readout.textContent = `λ₂ = ${fied.lam.toFixed(3)} (${g.name})`;
+    ctx.fillText('Highlighted edges join opposite signs', 340, 378);
+    report(readout, g.name + ' · λ₂ = ' + fied.lam.toFixed(3) + (Math.abs(modes[2].lam-fied.lam)<1e-9 ? ' · several equally slow patterns' : ' · one slowest pattern up to sign'));
   }
   runWhenVisible(canvas, draw);
 })();
@@ -158,26 +106,25 @@ for (let i = 0; i < 6; i++) {
     const s = spectrum(CLUSTER_EDGES.concat([[BRIDGE[0], BRIDGE[1], ww]]), N12, 2);
     CURVE.push({ w: ww, lam: s[1].lam });
   }
-  let w = parseFloat(slider.value);
-  let modes = spectrum(CLUSTER_EDGES.concat([[BRIDGE[0], BRIDGE[1], Math.max(w, 1e-9)]]), N12, 2);
-  let pending = null;
-  slider.addEventListener('input', () => {
-    w = parseFloat(slider.value);
+  const running = motion('weaken-motion');
+  let w, modes;
+  function update() {
+    w = Number(slider.value);
     wval.textContent = w.toFixed(2);
-    clearTimeout(pending);
-    pending = setTimeout(() => {
-      modes = spectrum(CLUSTER_EDGES.concat([[BRIDGE[0], BRIDGE[1], Math.max(w, 1e-9)]]), N12, 2);
-    }, 50);
-  });
+    modes = spectrum(CLUSTER_EDGES.concat([[...BRIDGE,w]]), N12, 2);
+    if (!w) modes[1].v = Float64Array.from({length:N12},(_,i)=>(i<6?1:-1)/Math.sqrt(N12));
+  }
+  slider.addEventListener('input', update);
+  update();
 
-  const sound = makeSoundToggle(document.getElementById('weaken-controls'), { label: 'hear the siren sag' });
+  const sound = makeSoundToggle(document.getElementById('weaken-controls'), { label: 'Hear the bridge mode' });
   const voice = makeVoices(sound, 1, { freq: 220 });
 
   let t = 0;
   function draw() {
     const fied = modes[1];
-    const wobble = fied.lam < 1e-5 ? 0.4 : 0.9 + 1.5 * Math.sqrt(fied.lam);
-    t += wobble * 0.045;
+    const peak = Math.max(...fied.v.map(Math.abs));
+    if (running()) t += 0.075 * Math.sqrt(fied.lam);
 
     ctx.clearRect(0, 0, 680, 400);
     const cx = 200, cy = 160, s = 100;
@@ -189,7 +136,7 @@ for (let i = 0; i < 6; i++) {
     }
     ctx.save();
     ctx.strokeStyle = palette.burgundy; ctx.lineWidth = Math.max(0.5, w * 4);
-    ctx.globalAlpha = Math.max(0.25, w);
+    ctx.globalAlpha = w === 0 ? 0 : Math.max(0.25, w);
     ctx.beginPath(); ctx.moveTo(px(BRIDGE[0]), py(BRIDGE[0])); ctx.lineTo(px(BRIDGE[1]), py(BRIDGE[1])); ctx.stroke();
     ctx.restore();
     for (let i = 0; i < N12; i++) {
@@ -200,7 +147,7 @@ for (let i = 0; i < 6; i++) {
 
     const gx = 430, gy = 60, gw = 210, gh = 220;
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1; ctx.strokeRect(gx, gy, gw, gh);
-    const lamMax = 0.24;
+    const lamMax = CURVE.at(-1).lam * 1.1;
     ctx.strokeStyle = palette.blue; ctx.lineWidth = 2;
     ctx.beginPath();
     CURVE.forEach((p, i) => {
@@ -215,10 +162,11 @@ for (let i = 0; i < 6; i++) {
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px serif'; ctx.textAlign = 'center';
     ctx.fillText('bridge strength →', gx + gw / 2, gy + gh + 18);
     ctx.save(); ctx.translate(gx - 12, gy + gh / 2); ctx.rotate(-Math.PI / 2);
-    ctx.fillText('λ₂ — fragility meter', 0, 0); ctx.restore();
+    ctx.fillText('λ₂ · connectivity', 0, 0); ctx.restore();
 
-    readout.textContent = w < 0.01 ? 'λ₂ = 0.000 — two pieces (the curve lands exactly on zero)'
-      : `λ₂ = ${lam.toFixed(3)} — connected, ${lam < 0.05 ? 'critically fragile' : lam < 0.13 ? 'fragile' : 'sturdy'}`;
+    const sensitivity = (fied.v[BRIDGE[0]]-fied.v[BRIDGE[1]])**2;
+    report(readout, w === 0 ? 'Two components · λ₂ = 0 · silent'
+      : 'Connected · λ₂ = ' + lam.toFixed(4) + ' · ' + (FREQ_SCALE*Math.sqrt(lam)).toFixed(1) + ' Hz · slope ' + sensitivity.toFixed(3));
 
     voice.set(0, Math.max(1, FREQ_SCALE * Math.sqrt(lam)), lam < 1e-4 ? 0 : 0.9);
   }
@@ -237,10 +185,12 @@ for (let i = 0; i < 6; i++) {
   const FULL_EDGES = CLUSTER_EDGES.concat([BRIDGE]);
   const MODES_FULL = spectrum(FULL_EDGES, N12, 5);
 
+  const running = motion('bridge-motion');
   let cut = false;
   let modes = MODES_FULL;
   cutBtn.addEventListener('click', () => {
     cut = !cut;
+    t = 0;
     modes = cut ? spectrum(CLUSTER_EDGES, N12, 5) : MODES_FULL;
     if (cut) {
       modes[1] = { lam: 0, v: Float64Array.from({ length: N12 }, (_, i) => (i < 6 ? -1 : 1)) };
@@ -255,8 +205,8 @@ for (let i = 0; i < 6; i++) {
   let t = 0;
   function draw() {
     const fied = modes[1];
-    const w = fied.lam < 1e-6 ? 0.5 : 0.9 + 1.5 * Math.sqrt(fied.lam);
-    t += w * 0.045;
+    const peak = Math.max(...fied.v.map(Math.abs));
+    if (running()) t += 0.075 * Math.sqrt(fied.lam);
 
     ctx.clearRect(0, 0, 680, 380);
     const cx = 210, cy = 165, s = 105;
@@ -282,7 +232,7 @@ for (let i = 0; i < 6; i++) {
 
     const by = 240, bw = 42, bh = 80;
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px serif'; ctx.textAlign = 'left';
-    ctx.fillText('the chord — one bar per mode, height ∝ pitch', 434, by - bh - 16);
+    ctx.fillText('Pitch of four modes', 434, by - bh - 16);
     for (let m = 1; m <= NV; m++) {
       const lam = modes[m].lam;
       const h = Math.min(1, Math.sqrt(lam) / 2.0) * bh;
@@ -299,11 +249,11 @@ for (let i = 0; i < 6; i++) {
 
     ctx.fillStyle = cut ? palette.burgundy : palette.green;
     ctx.font = '600 15px "SF Mono", monospace'; ctx.textAlign = 'left';
-    ctx.fillText(cut ? 'λ₂ = 0.000 — fallen apart' : `λ₂ = ${modes[1].lam.toFixed(3)} — connected, fragile`, 40, 340);
+    ctx.fillText(cut ? 'λ₂ = 0.000 — fallen apart' : `λ₂ = ${modes[1].lam.toFixed(3)} — connected`, 40, 340);
 
-    readout.textContent = cut
-      ? 'λ₂ = 0.000 — splitting is free: the split already happened'
-      : `λ₂ = ${modes[1].lam.toFixed(3)} — the cost of the gentlest split`;
+    report(readout, cut
+      ? 'λ₂ = 0.000 — two independent groups'
+      : `λ₂ = ${modes[1].lam.toFixed(3)} — one connected group`);
 
     for (let m = 1; m <= NV; m++) {
       const lam = modes[m].lam;

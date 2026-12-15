@@ -1,0 +1,69 @@
+<!-- @meta
+{
+  "title": "A test for learning",
+  "track": "curriculum",
+  "trackLabel": "Inquiry",
+  "description": "Compare a changing coupling with two fixed controls on a new pair of phases.",
+  "prerequisites": [
+    {
+      "label": "Local plasticity",
+      "href": "/curriculum/living-k/sections/02-the-rule.html"
+    },
+    {
+      "label": "Probability",
+      "href": "/curriculum/maths/08-chance.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>A test for learning</h1>
+<figure class="instrument" id="notebook" data-instrument="transfer">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="Each row starts the test at the same fresh gap. Scores on the right reward agreement with the requested relation. No test answer enters the update." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Practice pairs <output id="value0" for="param0">5</output>
+      <input type="range" id="param0" min="0" max="12" step="1" value="5">
+    </label>
+    <label for="param1">New phase gap (°) <output id="value1" for="param1">60</output>
+      <input type="range" id="param1" min="0" max="180" step="5" value="60">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" data-example="1,1">Same rule</button><button type="button" data-example="1,-1">Reversed rule</button><button type="button" data-example="-1,-1">Swap practice</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>Each row starts the test at the same fresh gap. Scores on the right reward agreement with the requested relation. No test answer enters the update.</figcaption>
+</figure>
+
+<h2 id="explanation">Separate the practice from the test.</h2>
+<p>This is a constructed teaching model. During practice the pair is held together or opposite. Its bond starts at zero. Each example moves the bond a quarter of the remaining distance toward the cosine of that practice gap, either $+1$ or $-1$. With no examples it has no preference.</p>
+<p>Release a new pair with a chosen gap. Each hand responds once to the other through the saved bond. Compare with two fixed controls, one always attractive and one always repulsive. All three start at the same gap and get one step of duration $h=0.25$. The requested relation enters only when scoring.</p>
+
+<div class="math-block" id="eq-transfer">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_10_0}{\htmlClass{eq-symbol state}{\delta_{\mathrm{next}}}} = \htmlData{symbol=maths_10_1}{\htmlClass{eq-symbol param}{\delta}} - 2 \htmlData{symbol=maths_10_2}{\htmlClass{eq-symbol op}{h}} \htmlData{symbol=maths_10_3}{\htmlClass{eq-symbol struct}{K}} \sin(\htmlData{symbol=maths_10_1}{\htmlClass{eq-symbol param}{\delta}})
+  $$
+</div>
+
+<p>For a together test the score is the cosine of the new gap. For an opposite test it is the negative cosine. A score of one is ideal. Reversing the requested relation reverses the scores while leaving all movements untouched. For this single step a correctly chosen fixed preference is at least as good as the practised bond.</p>
+
+<details class="worked-example">
+  <summary>What would a stronger test demand?</summary>
+  <p>Alternate the two practice relations across trials, with fresh initial gaps. Choose each fixed control before revealing the trial. Hold the test step, computation and exposure equal. Check both transfer and the cost of a misleading history. This example demonstrates a simple history effect. It cannot establish general intelligence.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">Turn this small test into a research question with a clear failure condition. <a href="{{ROOT}}/research/">Design a comparison →</a></p>

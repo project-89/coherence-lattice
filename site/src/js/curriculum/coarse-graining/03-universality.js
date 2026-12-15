@@ -1,80 +1,7 @@
 import { setupHiDPICanvas, palette } from '../../common.js';
 import '../glossary-terms.js';
 
-function mkRng(seed) {
-  let s = seed >>> 0;
-  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-}
-function metro(s, L, T, sweeps, rnd) {
-  for (let sw = 0; sw < sweeps; sw++) for (let n = 0; n < L * L; n++) {
-    const i = (rnd() * L * L) | 0;
-    const x = i % L, y = (i / L) | 0;
-    const nn = s[((x + 1) % L) + y * L] + s[((x - 1 + L) % L) + y * L] + s[x + ((y + 1) % L) * L] + s[x + ((y - 1 + L) % L) * L];
-    const dE = 2 * s[i] * nn;
-    if (dE <= 0 || rnd() < Math.exp(-dE / T)) s[i] = -s[i];
-  }
-}
-function caStep(s, L, q, rnd) {
-  const out = new Int8Array(L * L);
-  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
-    const i = x + y * L;
-    const vote = s[i] + s[((x + 1) % L) + y * L] + s[((x - 1 + L) % L) + y * L] + s[x + ((y + 1) % L) * L] + s[x + ((y - 1 + L) % L) * L];
-    let v = vote > 0 ? 1 : -1;
-    if (rnd() < q) v = -v;
-    out[i] = v;
-  }
-  return out;
-}
-function squint(s, L) {
-  const M = L >> 1;
-  const out = new Int8Array(M * M);
-  for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
-    const a = s[2 * x + 2 * y * L], b = s[2 * x + 1 + 2 * y * L], c = s[2 * x + (2 * y + 1) * L], d = s[2 * x + 1 + (2 * y + 1) * L];
-    const sum = a + b + c + d;
-    out[x + y * M] = sum > 0 ? 1 : sum < 0 ? -1 : a;
-  }
-  return out;
-}
-function agreement(s, L) {
-  let ag = 0, tot = 0;
-  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
-    const i = x + y * L;
-    if (s[i] === s[((x + 1) % L) + y * L]) ag++;
-    if (s[i] === s[x + ((y + 1) % L) * L]) ag++;
-    tot += 2;
-  }
-  return ag / tot;
-}
-function blob(L, rnd) {
-  const s = new Int8Array(L * L);
-  const waves = Array.from({ length: 5 }, () => ({ kx: (rnd() - 0.5) * 0.22, ky: (rnd() - 0.5) * 0.22, ph: rnd() * Math.PI * 2 }));
-  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
-    let v = 0;
-    for (const w of waves) v += Math.cos(w.kx * x + w.ky * y + w.ph);
-    s[x + y * L] = v > 0 ? 1 : -1;
-  }
-  return s;
-}
-const _latCache = new Map();
-function drawLattice(ctx, s, L, x0, y0, size) {
-  let oc = _latCache.get(L);
-  if (!oc) { oc = document.createElement('canvas'); oc.width = L; oc.height = L; _latCache.set(L, oc); }
-  const octx = oc.getContext('2d');
-  const img = octx.createImageData(L, L);
-  for (let i = 0; i < L * L; i++) {
-    const up = s[i] > 0, o = i * 4;
-    img.data[o] = up ? 228 : 52; img.data[o + 1] = up ? 196 : 46; img.data[o + 2] = up ? 128 : 40; img.data[o + 3] = 255;
-  }
-  octx.putImageData(img, 0, 0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(oc, x0, y0, size, size);
-  ctx.strokeStyle = palette.axis; ctx.lineWidth = 1;
-  ctx.strokeRect(x0, y0, size, size);
-}
-function runThermal(start, L, rnd) { const s = Int8Array.from(start); metro(s, L, 1.8, 80, rnd); return s; }
-function runVoting(start, L, rnd) { let s = Int8Array.from(start); for (let k = 0; k < 150; k++) s = caStep(s, L, 0.02, rnd); return s; }
-
-const L0 = 128;
+import { L0, mkRng, squint, agreement, drawLattice, blob, runThermal, runVoting } from './spin-grid.js';
 
 // ============================================================
 // FIG A: two engines, one start
@@ -108,6 +35,7 @@ const L0 = 128;
   function draw() {
     ctx.clearRect(0, 0, 680, 460);
     const l = L0 >> lv;
+    document.getElementById('tw-squint').disabled = !ran || lv >= 2;
     drawLattice(ctx, A[lv], l, 30, 26, 290);
     drawLattice(ctx, B[lv], l, 360, 26, 290);
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
@@ -174,7 +102,7 @@ const L0 = 128;
     const bucket = squinted ? score.coarse : score.micro;
     bucket[1]++;
     if (g === truth) bucket[0]++;
-    revealed = `it was the ${truth === 'thermal' ? 'thermal engine' : 'voting machine'} — ${g === truth ? 'correct' : 'wrong'}`;
+    revealed = `It was the ${truth === 'thermal' ? 'thermal engine' : 'voting machine'} — ${g === truth ? 'correct' : 'try another round'}`;
   }
   document.getElementById('gs-thermal').addEventListener('click', () => { guess('thermal'); draw(); });
   document.getElementById('gs-voting').addEventListener('click', () => { guess('voting'); draw(); });
@@ -182,6 +110,7 @@ const L0 = 128;
 
   function draw() {
     ctx.clearRect(0, 0, 680, 360);
+    for (const id of ['gs-thermal', 'gs-voting']) document.getElementById(id).disabled = Boolean(revealed);
     drawLattice(ctx, mystery.s, mystery.l, 40, 40, 260);
     ctx.fillStyle = palette.textSoft; ctx.font = 'italic 13px serif'; ctx.textAlign = 'center';
     ctx.fillText(squinted ? 'mystery — after two squints' : 'mystery — under the microscope', 170, 28);
@@ -196,8 +125,8 @@ const L0 = 128;
       ctx.fillText(lab, 552, iy + 60);
     }
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
-    ctx.fillText(revealed || 'name the machine', 170, 330);
-    readout.textContent = `microscope: ${score.micro[0]}/${score.micro[1]} · squinted: ${score.coarse[0]}/${score.coarse[1]}`;
+    ctx.fillText(revealed ? 'Result below' : 'Name the machine', 170, 330);
+    readout.textContent = (revealed ? revealed + ' · ' : '') + `microscope: ${score.micro[0]}/${score.micro[1]} · squinted: ${score.coarse[0]}/${score.coarse[1]}`;
   }
   draw();
   document.addEventListener('themechange', draw);

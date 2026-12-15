@@ -548,24 +548,12 @@ function draw3DArrow(ctx, p0, p1, color, width = 2.2) {
   function updateStatus() {
     if (valEl) valEl.textContent = `${Math.round(angleDeg)}\u00b0`;
     if (!statusEl) return;
-    const halfRad = (angleDeg * Math.PI) / 360;
-    const signVal = Math.cos(halfRad);
-    if (Math.abs(angleDeg - 360) <= 12) {
-      statusEl.textContent =
-        `360\u00b0: Cube looks identical, yet ribbon carries a full 2\u03c0 twist and spinor flips sign (U = \u2212I)!`;
-    } else if (angleDeg >= 708) {
-      statusEl.textContent =
-        `720\u00b0: Ribbon untwists completely and the spinor returns cleanly to U = +I (SU(2) double cover).`;
-    } else if (angleDeg <= 12) {
-      statusEl.textContent =
-        `0\u00b0: Untwisted ribbon at identity U = +I. Drag to 360\u00b0, then keep going to 720\u00b0!`;
-    } else if (angleDeg < 360) {
-      statusEl.textContent =
-        `${Math.round(angleDeg)}\u00b0: Ribbon winding up \u2014 cos(\u03b8/2) = ${signVal.toFixed(2)} heading toward \u2212I.`;
-    } else {
-      statusEl.textContent =
-        `${Math.round(angleDeg)}\u00b0: Belt loops over the cube to unwind \u2014 cos(\u03b8/2) = ${signVal.toFixed(2)} returning to +I.`;
-    }
+    statusEl.textContent = angleDeg === 360
+      ? 'One turn. The cube is home, but the marker is opposite its starting point.'
+      : angleDeg === 720 ? 'Two turns. The cube and the marker are both home.'
+      : angleDeg === 0 ? 'Start with one turn, then try a second.'
+      : angleDeg < 360 ? 'Watch the marker travel to the opposite side.'
+      : 'Watch the marker return as the ribbon unwinds.';
   }
 
   function draw() {

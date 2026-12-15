@@ -1,0 +1,65 @@
+<!-- @meta
+{
+  "title": "Climbing a curve",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Connect a derivative to an update rule and find a step size that breaks ascent.",
+  "prerequisites": [
+    {
+      "label": "Rates",
+      "href": "/curriculum/maths/02-functions.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>Climbing a curve</h1>
+<figure class="instrument" id="notebook" data-instrument="gradients">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="The hill is the score 4 − x². The starting point is blue. The gold path connects successive positions, with the newest one brightest." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Step size <output id="value0" for="param0">0.25</output>
+      <input type="range" id="param0" min="0" max="1.2" step="0.05" value="0.25">
+    </label>
+    <label for="param1">Steps taken <output id="value1" for="param1">3</output>
+      <input type="range" id="param1" min="0" max="5" step="1" value="3">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" id="play-scene" data-index="1">Play the steps</button>
+    <button type="button" data-example="0.25,4">Gentle</button><button type="button" data-example="0.5,1">Land exactly</button><button type="button" data-example="1.1,4">Overshoot</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>The hill is the score 4 − x². The starting point is blue. The gold path connects successive positions, with the newest one brightest.</figcaption>
+</figure>
+
+<h2 id="explanation">The hill gives advice at one point.</h2>
+<p>The slope of $4-x^2$ is $-2x$. To the left of zero the slope is positive. To the right it is negative. Multiply this advice by the step size $\eta$ and add it to the current position. In several dimensions the vector of slopes is called the <em>gradient</em>.</p>
+
+<div class="math-block" id="eq-gradients">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_09_0}{\htmlClass{eq-symbol state}{x_{n+1}}} = \htmlData{symbol=maths_09_1}{\htmlClass{eq-symbol param}{x_n}} + \htmlData{symbol=maths_09_2}{\htmlClass{eq-symbol op}{\eta}}(-2\htmlData{symbol=maths_09_1}{\htmlClass{eq-symbol param}{x_n}}) = (1-2\htmlData{symbol=maths_09_2}{\htmlClass{eq-symbol op}{\eta}})\htmlData{symbol=maths_09_1}{\htmlClass{eq-symbol param}{x_n}}
+  $$
+</div>
+
+<p>The distance to zero is multiplied by $|1-2\eta|$. For $0&lt;\eta&lt;1$ this factor is smaller than one. Every step away from a nonzero starting position increases the score. For $\eta>1$ the distance grows. This threshold belongs to this particular hill.</p>
+
+<details class="worked-example">
+  <summary>Why is the half step special?</summary>
+  <p>When $\eta=1/2$, the factor is zero. Any starting position lands exactly on the peak. When $\eta=1$, the factor is $-1$. The point changes sides and stays equally high.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">When reading a coherence theorem, look for the quantity that rises and the precise rule that makes it rise. <a href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">Read the ascent argument →</a></p>

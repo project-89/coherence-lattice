@@ -1,3 +1,4 @@
+import { winding, torusLoop } from './loops.js';
 import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
 
 // FIG A: draw winding number
@@ -8,17 +9,17 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
   const readout = document.getElementById('winding-readout');
   const hx = 340, hy = 185, hr = 30;
 
-  let path = [], drawing = false, total = 0, prevAng = 0, closed = false, closedW = 0;
+  let path = [], drawing = false, turns = 0, closed = false, closedW = 0;
 
-  function seedSampleLoop() {
+  function seedSampleLoop(direction=1) {
     path = [];
     for (let i = 0; i <= 24; i++) {
       const a = (i / 24) * Math.PI * 2;
-      path.push({ x: hx + Math.cos(a) * 86, y: hy + Math.sin(a) * 72 });
+      path.push({ x: hx + Math.cos(a) * 86, y: hy - direction*Math.sin(a) * 72 });
     }
-    total = Math.PI * 2;
+    turns = winding(path,hx,hy,hr,true);
     closed = true;
-    closedW = 1;
+    closedW = turns;
   }
   seedSampleLoop();
 
@@ -28,13 +29,10 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
     const cy = e.touches ? e.touches[0].clientY : e.clientY;
     return { x: ((cx - rect.left) * W) / rect.width, y: ((cy - rect.top) * H) / rect.height };
   }
-  function wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
-
   function down(e) {
     const p = toXY(e);
     if (Math.hypot(p.x - hx, p.y - hy) < hr + 4) return;
-    drawing = true; closed = false; path = [p]; total = 0;
-    prevAng = Math.atan2(p.y - hy, p.x - hx);
+    drawing = true; closed = false; path = [p]; turns = 0;
     e.preventDefault();
   }
   function move(e) {
@@ -43,19 +41,16 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
     const last = path[path.length - 1];
     if (Math.hypot(p.x - last.x, p.y - last.y) < 3) return;
     path.push(p);
-    if (Math.hypot(p.x - hx, p.y - hy) > hr) {
-      const a = Math.atan2(p.y - hy, p.x - hx);
-      total += wrap(a - prevAng);
-      prevAng = a;
-    }
+    turns = winding(path,hx,hy,hr);
     e.preventDefault();
   }
   function up() {
     if (!drawing) return;
     drawing = false;
-    if (path.length > 10 && Math.hypot(path[path.length - 1].x - path[0].x, path[path.length - 1].y - path[0].y) < 26) {
-      closed = true;
-      closedW = Math.round(total / (Math.PI * 2));
+    if (path.length > 2 && Math.hypot(path[path.length - 1].x - path[0].x, path[path.length - 1].y - path[0].y) < 26) {
+      turns = winding(path,hx,hy,hr,true);
+      closed = turns !== null;
+      closedW = turns;
       path.push(path[0]);
     }
   }
@@ -65,7 +60,11 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
   canvas.addEventListener('touchstart', down, { passive: false });
   canvas.addEventListener('touchmove', move, { passive: false });
   canvas.addEventListener('touchend', up);
-  document.getElementById('winding-clear').addEventListener('click', () => { path = []; total = 0; closed = false; readout.textContent = 'draw a loop…'; draw(); });
+  for (const b of document.querySelectorAll('[data-turns]')) b.addEventListener('click',()=>{
+    seedSampleLoop(+b.dataset.turns);
+    draw();
+  });
+  document.getElementById('winding-clear').addEventListener('click', () => { path = []; turns = 0; closed = false; readout.textContent = 'draw a loop…'; draw(); });
 
   function draw() {
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = palette.bg; ctx.fillRect(0, 0, W, H);
@@ -93,8 +92,8 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
       ctx.fillText('press and drag — loop around the hole or avoid it', hx, 60);
     }
 
-    const turns = total / (Math.PI * 2);
-    if (closed) readout.textContent = `closed loop — winding number w = ${closedW}`;
+    if (turns === null) readout.textContent = 'The path touches the hole. Try again outside the shaded disk.';
+    else if (closed) readout.textContent = `closed loop — winding number w = ${closedW}`;
     else if (path.length) readout.textContent = `wound so far: ${turns.toFixed(2)} turns (close at green dot)`;
   }
   runWhenVisible(canvas, draw);
@@ -149,21 +148,18 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
     if (Math.hypot(dx, dy) > 80) { lastM = p; return; }
     lastM = p;
     ux += dx; uy += dy;
-    const cur = segs[segs.length - 1];
-    const prev = cur[cur.length - 1];
-    const wrappedJump = Math.floor(prev.x / BW) !== Math.floor(ux / BW) || Math.floor(prev.y / BH) !== Math.floor(uy / BH);
-    cur.push({ x: ux, y: uy });
-    if (wrappedJump) segs.push([{ x: ux, y: uy }]);
+    segs[0].push({x:ux, y:uy});
     e.preventDefault();
   }
   function up() {
     if (!drawing) return;
     drawing = false;
-    const ddx = mod(ux - sx + BW / 2, BW) - BW / 2;
-    const ddy = mod(uy - sy + BH / 2, BH) - BH / 2;
-    if (Math.hypot(ddx, ddy) < 24 && Math.hypot(ux - sx, uy - sy) + Math.hypot(ddx, ddy) > 40) {
+    const pair = torusLoop(segs[0],BW,BH,24);
+    if (pair) {
       closed = true;
-      cw = [Math.round((ux - sx - ddx) / BW), Math.round(-(uy - sy - ddy) / BH)];
+      cw = pair;
+      ux = sx+cw[0]*BW; uy = sy-cw[1]*BH;
+      segs[0].push({x:ux,y:uy});
     }
   }
   canvas.addEventListener('mousedown', down);
@@ -186,15 +182,20 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
     ctx.fillText('leave right, re-enter left · leave top, re-enter bottom', BX + BW / 2, BY + BH + 40);
 
     ctx.strokeStyle = palette.orange; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
-    segs.forEach((seg) => {
-      if (seg.length < 2) return;
-      ctx.beginPath();
-      seg.forEach((p, i) => {
-        const x = BX + mod(p.x, BW), y = BY + mod(p.y, BH);
-        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      });
-      ctx.stroke();
-    });
+    // Clip copies of lifted segments on both sides of each seam. Joining two
+    // already-wrapped endpoints would draw a spurious chord across the square.
+    ctx.save();
+    ctx.beginPath(); ctx.rect(BX,BY,BW,BH); ctx.clip();
+    ctx.beginPath();
+    for (const seg of segs) for (let i=1; i<seg.length; i++) {
+      const a=seg[i-1], b=seg[i];
+      for (const tx of new Set([Math.floor(a.x/BW),Math.floor(b.x/BW)]))
+        for (const ty of new Set([Math.floor(a.y/BH),Math.floor(b.y/BH)])){
+          ctx.moveTo(BX+a.x-tx*BW,BY+a.y-ty*BH);
+          ctx.lineTo(BX+b.x-tx*BW,BY+b.y-ty*BH);
+        }
+    }
+    ctx.stroke(); ctx.restore();
     if (segs.length && segs[0].length) {
       ctx.fillStyle = palette.green;
       ctx.beginPath(); ctx.arc(BX + mod(sx, BW), BY + mod(sy, BH), 6, 0, Math.PI * 2); ctx.fill();

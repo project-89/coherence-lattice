@@ -8,7 +8,8 @@
   "prev": { "label": "Track 1: Core Law", "href": "/foundations/" },
   "next": { "label": "§02 Coherence Capital", "href": "/foundations/sections/02-capital.html" },
   "prerequisites": [
-    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" },
+    { "label": "Phasors", "href": "/curriculum/maths/06-phasors.html" }
   ],
   "layerTags": ["intuition", "interactive", "formalism"],
   "scripts": ["/js/foundations/01-oscillators.js"]
@@ -26,7 +27,7 @@
 <h1>Oscillators on a Graph<span class="subtitle">Kuramoto, fireflies, and the math of the unit circle</span></h1>
 
 <p class="lead">
-  Before we scale up, a minute of geometry. An oscillator&rsquo;s state is a single angle on a circle, and every theorem in this curriculum eventually reduces to how two angles interact.
+  Imagine two clocks that can see each other. Each has a preferred pace. When one falls behind, how much should it speed up? To invent a rule, we first need a way to measure the gap that works across midnight.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -34,28 +35,32 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    If <em>phase</em>, <em>frequency</em>, or <em>coupling</em> are new words&mdash;or you would rather meet them with your ears first&mdash;take ten minutes with <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">the Phase &amp; Sound primer</a>. It builds everything this section uses from nothing, audibly. This page&rsquo;s figures have sound too.
-  </p>
+    Try <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">hearing two beats</a> and <a href="{{ROOT}}/curriculum/maths/06-phasors.html">drawing a turning arrow</a>. Here each clock is one dot, and each line between dots lets two clocks influence one another.
+</p>
 </div>
 
 <h2>Two Angles on a Circle</h2>
 
 <p>
-  A phase $\theta$ is a point on the unit circle $S^1$. Two coordinates fall out of any point: $\cos\theta$ (its horizontal projection) and $\sin\theta$ (its vertical projection). When two oscillators carry phases $\theta_A$ and $\theta_B$, their <em>phase difference</em> is $\Delta\theta = \theta_B - \theta_A$, and two numbers measure how they relate:
+  The phase $\theta$ tells us where we are in one turn. A point on the unit circle has coordinates $(\cos\theta,\sin\theta)$. Measure the gap $\Delta\theta = \theta_B - \theta_A$ in radians. Two functions of that same angle answer different questions.
 </p>
 
 <ul>
-  <li>$\cos(\Delta\theta)$ &mdash; how aligned they are: $+1$ when identical, $0$ when perpendicular, $-1$ when opposite.</li>
-  <li>$\sin(\Delta\theta)$ &mdash; the signed disagreement: $0$ when aligned or opposite, maximal when perpendicular. This is the restoring torque pulling them together.</li>
+  <li><strong>How close?</strong> $\cos(\Delta\theta)$ runs from $+1$ at the same point through zero a quarter turn away to $-1$ at opposite points.</li>
+  <li><strong>Which way?</strong> In our model $\sin(\Delta\theta)$ sets the pull on A for a positive unit coupling. It changes sign when A and B trade places.</li>
 </ul>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-circle-math">
-  <canvas id="canvas-circle" width="680" height="340"></canvas>
-  <div class="controls" id="circle-controls"></div>
+  <canvas id="canvas-circle" aria-label="Two phase dots with their separation, agreement and signed pull. Use the slider below to move B." width="680" height="340"></canvas>
+  <div class="controls" id="circle-controls">
+    <label for="circle-gap">Move B relative to A <output id="circle-degrees" for="circle-gap">90°</output></label>
+    <input id="circle-gap" type="range" min="-180" max="180" step="1" value="90" aria-describedby="circle-score">
+  </div>
   <figcaption>
-    Drag either phase dot around the circle. The chord between them, the arc of $\Delta\theta$, and the values of $\cos(\Delta\theta)$ and $\sin(\Delta\theta)$ update live. <em>Sound on: one steady tone whose loudness tracks agreement $(1 + \cos\Delta\theta)/2$ so your ears can hear $\cos(\Delta\theta)$ directly.</em>
+    Drag a dot or use the slider. Positive angles run clockwise on this dial. At half a turn the two directions around the circle are equally short. Move just a degree either way. What happens to the sign of the pull? Sound maps agreement to the amplitude of a steady tone.
+    <span class="readout" id="circle-score"></span>
   </figcaption>
 </figure>
 
@@ -68,13 +73,13 @@
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 
 <p>
-  In 1975, Yoshiki Kuramoto wrote a minimal equation explaining how a population of oscillators&mdash;each with its own preferred rhythm $\omega_i$&mdash;spontaneously locks into shared rhythm. Place $N$ oscillators on the vertices of a graph. Each nudges its phase toward neighbors in proportion to the signed disagreement $\sin(\theta_j - \theta_i)$:
+  Place one clock at each vertex of a graph. Give each a preferred speed $\omega_i$. Each neighbour contributes a pull. Add those pulls to get the Kuramoto equation for the clock’s new speed.
 </p>
 
 <div class="equation-block" id="eq-kuramoto">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ContinuumThermodynamicLimitTransfer.dyadicSparseKuramoto_continuumLaw"><code>dyadicSparseKuramoto_continuumLaw</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ContinuumThermodynamicLimitTransfer.dyadicSparseKuramoto_continuumLaw">Related continuum result · <code>dyadicSparseKuramoto_continuumLaw</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="thetadot">$\dot{\theta}_i$</span>
@@ -96,20 +101,20 @@
 </div>
 
 <p>
-  This is how Southeast Asian fireflies synchronize along a riverbank: each firefly follows its own rhythm, senses neighboring flashes, and nudges its phase slightly toward the local consensus until a kilometer of riverbank pulses together.
+  Try the equation on just two clocks. A sees a positive sine when B is a quarter turn ahead. B sees the negative of the same sine. Their speeds change in opposite directions. Can they settle into one pace with a <em>nonzero</em> gap?
 </p>
 
 <h2>Measuring Synchronization</h2>
 
 <p>
-  We summarize global alignment by averaging $\cos(\Delta\theta)$ over every edge $(i, j) \in E$:
+  An edge is a line connecting two clocks. Average the agreement on each edge. Two distant groups can keep different times while scoring highly because this measure only sees neighbours.
 </p>
 
 <div class="equation-block" id="eq-iphase">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill identity">Algebraic Identity</span>
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.MotherSpine.motherEnergy_u1_eq_twistedEnergy"><code>motherEnergy_u1_eq_twistedEnergy</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.MotherSpine.motherEnergy_u1_eq_twistedEnergy">Related energy identity · <code>motherEnergy_u1_eq_twistedEnergy</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="Iphase">$I_\phi$</span>
@@ -124,18 +129,18 @@
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    Across every bond, $\cos(\theta_j - \theta_i)$ ranges from $-1$ (anti-aligned) to $+1$ (locked). Averaging over all $|E|$ bonds produces $I_\phi \in [-1, 1]$, independent of network size.
+    Across every bond, $\cos(\theta_j - \theta_i)$ ranges from $-1$ (anti-aligned) to $+1$ (aligned). Averaging over all $|E|$ bonds produces $I_\phi \in [-1, 1]$, independent of network size.
   </div>
 </div>
 
 <h2>On a Ring</h2>
 
 <p>
-  Twenty-four oscillators arranged on a ring, each connected to its two nearest neighbors. Each glows brightly when its phase passes zero.
+  In this fixed-coupling comparison, each of the 24 clocks hears just two neighbours. Each glows brightly when its phase passes zero.
 </p>
 
 <figure class="interactive-panel" id="fig-ring">
-  <canvas id="canvas-ring" width="680" height="420"></canvas>
+  <canvas id="canvas-ring" aria-label="A ring of 24 phase lights. Follow the neighbour score below as coupling changes." width="680" height="420"></canvas>
   <div class="controls">
     <div class="control">
       <label for="ring-k-slider"><span>$K$ (coupling)</span> <span class="val" id="ring-k-val">0.40</span></label>
@@ -145,26 +150,25 @@
     <button type="button" id="ring-new-freqs">New natural frequencies</button>
   </div>
   <figcaption>
-    24 Kuramoto oscillators on a ring. Slide $K$ from chaos to coherence waves to unison. <em>Sound on: eight sample oscillators play at their instantaneous frequencies $\dot{\theta}_i$&mdash;listen to the detuned cluster collapse into a single pitch as they lock.</em>
+    Start at $K=0$. Raise the coupling slowly and wait. Can you hear pitches merge before all the lights agree? The sound maps eight smoothed angular speeds to audible pitches. Each speed contributes 90 Hz per radian per model time unit above a 170 Hz reference.
     <span id="ring-readout" class="readout">I_φ = 0.000</span>
   </figcaption>
 </figure>
 
 <ul>
-  <li><strong>Low $K$:</strong> each oscillator follows its own $\omega_i$; flashes are incoherent.</li>
-  <li><strong>Intermediate $K$:</strong> local clusters form and traveling waves of coherence sweep the ring.</li>
-  <li><strong>High $K$:</strong> frequencies lock to a shared tempo, with subtle equilibrium phase offsets reflecting each unit&rsquo;s $\omega_i$.</li>
-  <li><strong>Very high $K$ ($&gt; 4$):</strong> offsets compress toward zero and $I_\phi \to 1$.</li>
+  <li><strong>With little pull</strong> each clock stays close to its preferred pace.</li>
+  <li><strong>As the pull grows</strong> neighbouring groups may settle into a common rhythm.</li>
+  <li><strong>Try resetting the phases.</strong> A ring can hold a twist. Frequency locking means the gaps hold steady, even if the hands never all meet.</li>
 </ul>
 
 <h2>On a Two-Dimensional Grid</h2>
 
 <p>
-  Keep the exact same equation, but change the graph topology from a 1D ring ($z = 2$ neighbors) to a 2D square grid ($z = 4$ neighbors).
+  Keep the equation and change the pattern of links. Each clock on the square grid has four neighbours. The edges wrap around, so a clock on the left can influence one on the right.
 </p>
 
 <figure class="interactive-panel" id="fig-grid">
-  <canvas id="canvas-grid" width="680" height="440"></canvas>
+  <canvas id="canvas-grid" aria-label="A square of phase lights with opposite sides joined. Compare the agreement reading with the ring." width="680" height="440"></canvas>
   <div class="controls">
     <div class="control">
       <label for="grid-k-slider"><span>$K$ (coupling)</span> <span class="val" id="grid-k-val">0.60</span></label>
@@ -174,17 +178,17 @@
     <button type="button" id="grid-new-freqs">New natural frequencies</button>
   </div>
   <figcaption>
-    196 Kuramoto oscillators on a $14 \times 14$ periodic grid. At medium $K$, islands of coherence form separated by phase boundaries where topological defects can nucleate.
+    Look for patches of neighbouring clocks that keep time. Where do their rhythms meet? This grid has $14\times14$ clocks.
     <span id="grid-readout" class="readout">I_φ = 0.000</span>
   </figcaption>
 </figure>
 
 <p>
-  In two dimensions, intermediate $K$ produces <strong>islands of coherence</strong> separated by walls of disagreement where <dfn class="glossary-term" data-term="bkt">topological vortices</dfn> can live (explored in <a href="{{ROOT}}/curriculum/bkt-transition/">the BKT Transition primer</a> and <a href="{{ROOT}}/physics/alpha/sections/08-diamond.html">Track 5 on the $z=4$ diamond lattice</a>).
+  Trace a small loop around four neighbours. Sometimes the angles turn all the way around the circle. The <a href="{{ROOT}}/curriculum/bkt-transition/">vortex exercise</a> explains how to count that turn. A snapshot of this driven grid cannot establish an equilibrium phase transition.
 </p>
 
 <h2>What Is Missing</h2>
 
 <p>
-  So far $K$ is a global knob we slide by hand, and maximizing $I_\phi$ alone drives every oscillator to identical unison ($I_\phi \to 1$). Yet total unison carries zero differentiation&mdash;a cortex where every neuron fires identically is a seizure, not thought. The next section introduces the missing second factor that measures structural diversity.
+  Two arrangements can both show high neighbour agreement. In one, all the lights flash together. In the other, a wave moves across the grid. Which one preserves more distinct phases? Keep both images in mind for the next lesson.
 </p>

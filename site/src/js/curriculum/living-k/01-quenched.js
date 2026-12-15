@@ -12,7 +12,9 @@ import '../glossary-terms.js';
 
   const L = 8, N = 64, r = 5.9, dt = 0.05;
   let eta = parseFloat(etaSlider.value);
-  let liveFrozen = false;
+  const freeze = document.getElementById('tw-freeze');
+  const pause = document.getElementById('tw-pause');
+  let liveFrozen = false, paused = false, steps = 0, crossing = null;
 
   let seed = 12345;
   function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
@@ -26,7 +28,11 @@ import '../glossary-terms.js';
 
   let om, thF, thL, KF, KL, K0, hist;
   function reset() {
-    seed = (Math.floor(Math.random() * 1e9) >>> 0) || 12345;
+    seed = 12345;
+    steps = 0; crossing = null; paused = false;
+    pause.textContent = 'Pause';
+    freeze.disabled = false;
+    etaSlider.disabled = false;
     om = Array.from({ length: N }, () => 0.8 + (rnd() - 0.5) * 1.2);
     const th0 = Array.from({ length: N }, () => rnd() * Math.PI * 2);
     thF = th0.slice(); thL = th0.slice();
@@ -37,7 +43,15 @@ import '../glossary-terms.js';
 
   etaSlider.addEventListener('input', () => { eta = parseFloat(etaSlider.value); etaVal.textContent = eta.toFixed(2); });
   document.getElementById('tw-reset').addEventListener('click', reset);
-  document.getElementById('tw-freeze').addEventListener('click', () => { liveFrozen = true; });
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.textContent = paused ? 'Resume' : 'Pause';
+  });
+  freeze.addEventListener('click', () => {
+    liveFrozen = true;
+    etaSlider.disabled = true;
+    freeze.disabled = true;
+  });
 
   function stepOne(th, Ks, learn) {
     const acc = new Float64Array(N);
@@ -75,12 +89,14 @@ import '../glossary-terms.js';
   }
 
   function draw() {
-    for (let s = 0; s < 3; s++) {
+    for (let s = 0; !paused && s < 3; s++) {
       stepOne(thF, KF, false);
       stepOne(thL, KL, !liveFrozen);
+      steps++;
+      if (crossing === null && divergence() >= 0.1) crossing = steps;
     }
     const d = divergence();
-    hist.push(d); if (hist.length > 340) hist.shift();
+    if (!paused) hist.push(d); if (hist.length > 340) hist.shift();
 
     ctx.clearRect(0, 0, W, H);
     const cell = 21, gw = L * cell, top = 34;
@@ -88,7 +104,7 @@ import '../glossary-terms.js';
 
     ctx.fillStyle = palette.textSoft; ctx.font = 'italic 13px serif'; ctx.textAlign = 'center';
     ctx.fillText('frozen (quenched)', lx + gw / 2, top - 10);
-    ctx.fillText(liveFrozen ? 'living — now frozen too' : 'living', rx + gw / 2, top - 10);
+    ctx.fillText(liveFrozen ? 'frozen at its new strengths' : eta ? 'adaptive' : 'fixed at η = 0', rx + gw / 2, top - 10);
     drawGrid(lx, top, thF, cell);
     drawGrid(rx, top, thL, cell);
 
@@ -106,7 +122,7 @@ import '../glossary-terms.js';
     }
     ctx.stroke();
 
-    readout.textContent = `divergence = ${d.toFixed(2)} · wiring drift = ${wiringDrift().toFixed(2)}${liveFrozen ? ' · both frozen' : ''}`;
+    readout.textContent = `Step ${steps} · D = ${d.toFixed(3)} · wiring drift = ${wiringDrift().toFixed(3)} · first D ≥ 0.1 at step ${crossing ?? "—"}`;
   }
 
   runWhenVisible(canvas, draw);

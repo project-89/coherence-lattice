@@ -78,7 +78,7 @@ registerTrack3Glossary();
     ctx.arc(cx1, cy1, R, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Right: Model B frame (Native vs Gate 18 Procrustes Aligned)
+    // Right: Model B frame (Native vs Fitted to these eight landmarks)
     ctx.beginPath();
     ctx.arc(cx2, cy2, R, 0, Math.PI * 2);
     ctx.stroke();
@@ -88,7 +88,7 @@ registerTrack3Glossary();
     ctx.textAlign = 'center';
     ctx.fillText('Model A · Static Coupling Topology (dK/dt = 0)', cx1, 28);
     ctx.fillText(
-      aligned ? 'Model B · Gate 18 Aligned Frame (R ∈ O(D))' : 'Model B · Native Unaligned Frame (+62°)',
+      aligned ? 'Model B · Fitted frame (Q ∈ O(2))' : 'Model B · Native Unaligned Frame (+62°)',
       cx2,
       28
     );
@@ -165,7 +165,7 @@ registerTrack3Glossary();
     ctx.fillText(`β = ${beta.toFixed(1)}`, 360, 191);
 
     if (readout) {
-      readout.textContent = `frame = ${aligned ? 'Gate 18 Procrustes Aligned' : 'Native (+62° offset)'} · β = ${beta.toFixed(1)} · mean cos = ${meanCos.toFixed(3)} · Q* angle = ${proc.angleDeg.toFixed(1)}°`;
+      readout.textContent = `frame = ${aligned ? 'Fitted to these eight landmarks' : 'Native (+62° offset)'} · β = ${beta.toFixed(1)} · mean cos = ${meanCos.toFixed(3)} · Q* angle = ${proc.angleDeg.toFixed(1)}°`;
     }
   }
 
@@ -179,7 +179,7 @@ registerTrack3Glossary();
   if (frameBtn) {
     frameBtn.addEventListener('click', () => {
       aligned = !aligned;
-      frameBtn.textContent = aligned ? 'Switch to Native Frame' : 'Apply Orthogonal Alignment R ∈ O(D)';
+      frameBtn.textContent = aligned ? 'Show original maps' : 'Align the maps';
       draw();
     });
   }

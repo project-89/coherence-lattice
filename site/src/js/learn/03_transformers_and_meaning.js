@@ -7,8 +7,8 @@
  *   Wired via EquationBridge to #eq-learn-procrustes-fiber.
  */
 
+import { lessonSurface } from './lesson-surface.js';
 import {
-  setupHiDPICanvas,
   runWhenVisible,
   redrawOnTheme,
   wireEquationBridge,
@@ -260,7 +260,8 @@ function normalizeSym(sym) {
 
   const W = 740;
   const H = 355;
-  const ctx = setupHiDPICanvas(canvas, W, H);
+  const surface = lessonSurface(canvas, H, 484, draw);
+  const { ctx } = surface;
 
   const slider = document.getElementById('procrustes-t-slider');
   const valEl = document.getElementById('procrustes-t-val');
@@ -303,7 +304,7 @@ function normalizeSym(sym) {
   };
 
   let dataMode = 'toy'; // 'toy' | 'real'
-  let realDataset = null; // cached { itemsA, rawPtsB, provenance, domains, alignedCos }
+  let realDataset = null; // cached { itemsA, rawPtsB, domains }
   let realLoading = false;
 
   let activeItems = TOY_LANDMARKS;
@@ -397,19 +398,10 @@ function normalizeSym(sym) {
           };
         });
         const rawPtsB = rr.B3d.map(norm3);
-        const Qtest = solveProcrustesO3(itemsA.map((x) => x.v), rawPtsB, false);
-        let cSum = 0;
-        for (let i = 0; i < itemsA.length; i++) {
-          const qb = matVec3(Qtest, rawPtsB[i]);
-          cSum += itemsA[i].v[0] * qb[0] + itemsA[i].v[1] * qb[1] + itemsA[i].v[2] * qb[2];
-        }
         realDataset = {
           itemsA,
           rawPtsB,
           domains,
-          provenance: rr.provenance || {},
-          alignedCos: cSum / Math.max(1, itemsA.length),
-          det: det3(Qtest) < 0 ? -1 : 1,
         };
       } catch (err) {
         console.warn('[procrustes] could not load real embeddings:', err);
@@ -425,14 +417,7 @@ function normalizeSym(sym) {
     if (dataMode !== 'real' || !realDataset) return;
     applyDataset(realDataset.itemsA, realDataset.rawPtsB, false);
     if (dataNoteEl) {
-      const evA = realDataset.provenance.explained_variance_top3?.A;
-      const evB = realDataset.provenance.explained_variance_top3?.B;
-      const evTxt =
-        evA && evB
-          ? `Top-3 PCA captures ${(evA * 100).toFixed(1)}% / ${(evB * 100).toFixed(1)}% variance.`
-          : '';
-      dataNoteEl.textContent =
-        `Empirical bundle (e1_e7_manifold.json): 36 real texts across Astronomy, Molecular Biology & Cryptography from gemini-embedding-001 (768d) vs openai-text-embedding-3-large (3072d). ${evTxt} 3D O(3) Procrustes reaches mean cos = ${realDataset.alignedCos.toFixed(3)} (det Q* = ${realDataset.det}); full-D (D=128) reaches 99.3% held-out Top-1 across 600 texts.`;
+      dataNoteEl.textContent = 'The dots and rings show 36 texts about astronomy, molecular biology and cryptography, projected into three dimensions. Their best fit uses the same texts you see here.';
       dataNoteEl.hidden = false;
     }
     draw(false);
@@ -475,35 +460,16 @@ function normalizeSym(sym) {
     canvas.style.cursor = 'grab';
   });
 
-  function updateStatus(meanCos, remDeg) {
+  function updateStatus(meanCos) {
     const pct = Math.round(tCur * 100);
     if (valEl) valEl.textContent = `${pct}%`;
     if (slider && animatingSnap) slider.value = String(pct);
     if (!statusEl) return;
-    const grp = qDecomp.isReflection ? 'O(3) (det = \u22121)' : 'SO(3)';
-    if (dataMode === 'real') {
-      if (pct >= 98) {
-        statusEl.textContent =
-          `Real Gemini vs OpenAI (36 texts): one rigid map Q* \u2208 ${grp} snaps mean 3D cosine to ${meanCos.toFixed(3)}!`;
-      } else if (pct <= 2) {
-        statusEl.textContent =
-          `Real Gemini vs OpenAI (36 texts): unaligned raw 3D cosine = ${meanCos.toFixed(3)}. Click "Snap Frames Q*" to solve Q* \u2208 ${grp}!`;
-      } else {
-        statusEl.textContent =
-          `Aligning OpenAI \u2192 Gemini along Q*(${pct}%): mean 3D cosine = ${meanCos.toFixed(3)}.`;
-      }
-      return;
-    }
-    if (pct >= 98) {
-      statusEl.textContent =
-        `Aligned by one rigid rotation Q* \u2208 SO(3): mean cosine = ${meanCos.toFixed(3)} \u00b7 zero distortion of angles or distances!`;
-    } else if (pct <= 2) {
-      statusEl.textContent =
-        `Two independent frames rotated by ${remDeg.toFixed(0)}\u00b0: raw cosine = ${meanCos.toFixed(3)}. Drag slider or click "Snap Frames Q*"!`;
-    } else {
-      statusEl.textContent =
-        `Rotating Model B along geodesic Q*(${pct}%): mean cosine = ${meanCos.toFixed(3)} \u00b7 remaining angle = ${remDeg.toFixed(0)}\u00b0.`;
-    }
+    statusEl.textContent = dataMode === 'real'
+      ? 'Gemini and OpenAI, fitted on the same 36 texts. Mean cosine ' + meanCos.toFixed(2) + '.'
+      : pct >= 98 ? 'The rings now sit close to their dots. Compare two nearby words.'
+      : pct <= 2 ? 'One map is turned away. Try lining up the rings with the dots.'
+      : 'The whole map turns together. Its internal distances stay fixed.';
   }
 
   function draw(advance = true) {
@@ -525,6 +491,7 @@ function normalizeSym(sym) {
 
     const isLight = getTheme() === 'light';
     ctx.fillStyle = palette.bg;
+    surface.begin();
     ctx.fillRect(0, 0, W, H);
 
     const cx = 250;
@@ -540,7 +507,7 @@ function normalizeSym(sym) {
     ctx.fillText(
       dataMode === 'real'
         ? 'Real Models (36 Texts): Gemini (Orbs) vs OpenAI (Rings)'
-        : 'Shared Semantic Sphere: Model A (Orbs) vs Model B (Rings)',
+        : 'One map in dots, its copy in rings',
       20,
       26
     );
@@ -682,6 +649,7 @@ function normalizeSym(sym) {
       }
     }
 
+    surface.legend();
     // --- RIGHT PANEL: Live Geometric Invariance Telemetry ---
     const px = 490;
     const py = 54;
@@ -698,13 +666,13 @@ function normalizeSym(sym) {
     ctx.textAlign = 'left';
     ctx.fillStyle = palette.text;
     ctx.font = '600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    ctx.fillText(isReal ? 'Real O(3) Procrustes Q*(t)' : 'Rigid Frame Alignment Q*(t)', px + 14, py + 26);
+    ctx.fillText(isReal ? 'Model data' : 'The practice map', px + 14, py + 26);
 
     const rows = [
-      { label: 'Geodesic progress', val: `${Math.round(tCur * 100)}%`, col: palette.orange, frac: tCur },
-      { label: 'Pairwise cosine I_\u03c6', val: meanCos.toFixed(3), col: palette.blue, frac: Math.max(0, (meanCos + 1) / 2) },
-      { label: 'Effective dim PR', val: bridgeState.PR.toFixed(2), col: palette.green, frac: bridgeState.PR / 3.0 },
-      { label: 'Capital C_p = I_\u03c6\u221aPR', val: bridgeState.Cp.toFixed(2), col: palette.purple, frac: Math.min(1, bridgeState.Cp / 1.8) },
+      { label: 'Turn completed', val: `${Math.round(tCur * 100)}%`, col: palette.orange, frac: tCur },
+      { label: 'Mean cosine', val: meanCos.toFixed(3), col: palette.blue, frac: Math.max(0, (meanCos + 1) / 2) },
+      { label: 'Dimensions used', val: bridgeState.PR.toFixed(2), col: palette.green, frac: bridgeState.PR / 3.0 },
+      { label: 'Balance score', val: bridgeState.Cp.toFixed(2), col: palette.purple, frac: Math.min(1, bridgeState.Cp / 1.8) },
     ];
 
     rows.forEach((r, idx) => {
@@ -727,11 +695,12 @@ function normalizeSym(sym) {
     ctx.fillStyle = palette.textFaint;
     ctx.font = '10.5px "SF Mono", "IBM Plex Mono", monospace';
     const footerTxt = qDecomp.isReflection
-      ? `O(3) det = \u22121 · turn: ${remDeg.toFixed(1)}\u00b0`
+      ? `Reflection and turn ${remDeg.toFixed(1)}\u00b0`
       : `Remaining turn: ${remDeg.toFixed(1)}\u00b0`;
     ctx.fillText(footerTxt, px + 14, py + ph - 22);
 
-    updateStatus(meanCos, remDeg);
+    surface.end();
+    updateStatus(meanCos);
   }
 
   slider?.addEventListener('input', () => {
@@ -770,7 +739,8 @@ function normalizeSym(sym) {
 
   const W = 740;
   const H = 335;
-  const ctx = setupHiDPICanvas(canvas, W, H);
+  const surface = lessonSurface(canvas, H, 446, draw);
+  const { ctx } = surface;
 
   const btnDogMan = document.getElementById('order-dog-man');
   const btnManDog = document.getElementById('order-man-dog');
@@ -857,13 +827,9 @@ function normalizeSym(sym) {
     bridgeState.orderGapDeg = mode === 'phase' ? 0 : FRAME_GAP_DEG;
     if (!statusEl) return;
     const sent = activeSeq === 'A' ? '"Dog bites man"' : '"Man bites dog"';
-    if (mode === 'phase') {
-      statusEl.textContent =
-        `Commuting Phases: ${sent} sums to the EXACT same angle (218\u00b0) \u2014 gap = 0.0\u00b0 (who bit whom is erased!).`;
-    } else {
-      statusEl.textContent =
-        `Non-Commuting Frames: ${sent} traces a distinct path on the sphere \u2014 endpoints separate by ${FRAME_GAP_DEG.toFixed(0)}\u00b0!`;
-    }
+    statusEl.textContent = mode === 'phase'
+      ? sent + ' ends at the same point as its reversal.'
+      : sent + ' follows a different path and reaches a different endpoint.';
   }
 
   function triggerSentence(which) {
@@ -895,6 +861,7 @@ function normalizeSym(sym) {
 
     const isLight = getTheme() === 'light';
     ctx.fillStyle = palette.bg;
+    surface.begin();
     ctx.fillRect(0, 0, W, H);
 
     // Divider
@@ -913,8 +880,8 @@ function normalizeSym(sym) {
     ctx.textAlign = 'left';
     ctx.fillText(
       mode === 'phase'
-        ? 'Commuting Phase Sum (U(1)): Order Collapses'
-        : 'Non-Commuting Frame Path (SO(3)): Order Preserved',
+        ? 'Adding the angles'
+        : 'Turning the frame',
       20,
       26
     );
@@ -1074,6 +1041,7 @@ function normalizeSym(sym) {
       }
     }
 
+    surface.legend();
     // --- RIGHT PANEL: Base + Fiber Readout Card ---
     const rx = 468;
     const ry = 44;
@@ -1090,7 +1058,7 @@ function normalizeSym(sym) {
     ctx.textAlign = 'left';
     ctx.fillStyle = palette.text;
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    ctx.fillText('Base \u2295 Fiber Decomposition', rx + 14, ry + 26);
+    ctx.fillText('Two ways to read a sentence', rx + 14, ry + 26);
 
     // Base box
     ctx.fillStyle = palette.surfaceWell;
@@ -1099,7 +1067,7 @@ function normalizeSym(sym) {
     ctx.fill();
     ctx.fillStyle = palette.textFaint;
     ctx.font = '600 10px "SF Mono", "IBM Plex Mono", monospace';
-    ctx.fillText('BASE (INVARIANT CONTENT)', rx + 24, ry + 60);
+    ctx.fillText('SAME THREE WORDS', rx + 24, ry + 60);
     ctx.fillStyle = palette.text;
     ctx.font = '12px "SF Mono", "IBM Plex Mono", monospace';
     ctx.fillText('{ dog, bites, man }', rx + 24, ry + 82);
@@ -1112,7 +1080,7 @@ function normalizeSym(sym) {
     ctx.fillStyle = mode === 'phase' ? palette.burgundy : palette.green;
     ctx.font = '600 10px "SF Mono", "IBM Plex Mono", monospace';
     ctx.fillText(
-      mode === 'phase' ? 'FIBER: U(1) COMMUTING' : 'FIBER: SO(3) NON-COMMUTING',
+      mode === 'phase' ? 'ADD ANGLES' : 'TURN FRAMES',
       rx + 24,
       ry + 128
     );
@@ -1127,7 +1095,7 @@ function normalizeSym(sym) {
     ctx.font = '600 12.5px "SF Mono", "IBM Plex Mono", monospace';
     ctx.fillText(
       mode === 'phase'
-        ? 'Endpoint gap: 0.0\u00b0 (ambiguous)'
+        ? 'Same endpoint'
         : `Endpoint gap: ${FRAME_GAP_DEG.toFixed(0)}\u00b0 (distinct!)`,
       rx + 24,
       ry + 180
@@ -1148,6 +1116,7 @@ function normalizeSym(sym) {
     ctx.fill();
     ctx.fillStyle = palette.textSoft;
     ctx.fillText('"Man bites dog"', rx + 34, ry + 246);
+    surface.end();
   }
 
   bridgeState.redrawB = () => draw(false);

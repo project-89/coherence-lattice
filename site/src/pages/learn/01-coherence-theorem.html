@@ -1,50 +1,42 @@
 <!-- @meta
 {
-  "title": "01. The Coherence Theorem",
+  "title": "01. Can we keep time and still be different?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "How coupled rhythms find the living edge between chaotic noise and frozen crystal",
-  "description": "Lesson 01 of the Coherence Lattice Core Journey: explore coupled phase oscillators across Chaos, Living Edge (K*), and Crystal, and see why Coherence Capital C = I_φ · ρ peaks in the living middle.",
+  "subtitle": "Can we keep time and still be different?",
+  "description": "Imagine a choir warming up. One voice finds a note. Another finds a harmony. How much should the singers listen to one another before the music loses its different parts?",
   "prev": null,
-  "next": { "label": "02. Frames & the Frame Sector", "href": "/learn/02-frames-and-frame-sector.html" },
+  "next": {
+    "label": "02. Turns",
+    "href": "/learn/02-frames-and-frame-sector.html"
+  },
   "prerequisites": [],
-  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": ["/js/learn/01_coherence_theorem.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "evidence"
+  ],
+  "scripts": [
+    "/js/learn/01_coherence_theorem.js"
+  ],
+  "noAmbient": true,
+  "noSidebar": true,
+  "wide": true
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <a href="{{ROOT}}/learn/">Core Journey</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Lesson 01 / 05</span>
-</nav>
-
-<h1>01. The Coherence Theorem<span class="subtitle">Why intelligence behaves like a physical force balanced between noise and unison</span></h1>
-
-<p class="lead">
-  Put thirty-six metronomes on a shared wooden board and nudge them gently. Too little connection leaves scattered noise; too much locks every needle into one dead beat.
-</p>
-
-<p>
-  Right between those two cliffs lies a vivid corridor where local agreement and global variety peak together.
-</p>
-
-<h2>Predict, Then Turn the Dial</h2>
-
-<div class="predict-card">
-  <div class="predict-kicker">Pause &amp; Predict</div>
-  <p class="no-indent">
-    If you crank the coupling strength $K$ all the way to the top so every oscillator clicks in perfect lockstep, does the system hold <em>more</em> structured richness or <em>less</em>? Form a quick hunch, then drag the slider below from <strong>Chaos</strong> through <strong>Living Edge</strong> to <strong>Crystal</strong>.
-  </p>
-</div>
+<article class="learn-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 01 of 05</span></nav>
+<h1>Can we keep time and still be <em>different?</em></h1>
+<p>Imagine a choir warming up. One voice finds a note. Another finds a harmony. How much should the singers listen to one another before the music loses its different parts?</p>
+<p class="try-this"><strong>Try this.</strong> Start with <strong>Chaos</strong>. Watch a pair of clocks, then choose <strong>Living Edge</strong> and finally <strong>Crystal</strong>. Which setting lets small groups move together while the whole ring still has variety? Turn on <strong>Listen</strong> to hear a musical interpretation.</p>
 
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-coherence">
-  <canvas id="canvas-learn-coherence" width="760" height="340" aria-label="Interactive ring of 36 coupled oscillators alongside a live Coherence Capital C(K) curve"></canvas>
+  <canvas id="canvas-learn-coherence" width="760" height="340" aria-label="Interactive ring of 36 coupled oscillators alongside a sampled Coherence Capital C(K) curve"></canvas>
   <div class="learn-controls-bar">
     <div class="control">
-      <label for="learn1-k-slider"><span>Coupling $K$</span> <span class="val" id="learn1-k-val">0.64</span></label>
+      <label for="learn1-k-slider"><span>Pull between clocks</span> <span class="val" id="learn1-k-val">0.64</span></label>
       <input id="learn1-k-slider" type="range" min="0.05" max="2.60" step="0.01" value="0.64">
     </div>
     <div class="control-actions">
@@ -54,26 +46,26 @@
       <div id="learn1-audio-slot"></div>
     </div>
   </div>
-  <div class="learn-status-line" id="learn1-regime" aria-live="polite">
-    Living Edge ($K \approx 0.64$) &middot; Neighbors cooperate locally while distinct domains stay alive
-  </div>
-  <figcaption>
-    <strong>Left:</strong> 36 rhythmic oscillators linked to their neighbors around a ring; glowing arcs show local agreement.
-    <strong>Right:</strong> the live curve of Coherence Capital $C(K)$ rising off the floor of chaos, peaking at the natural living edge $K^*$, and falling again when unison flattens diversity.
-    Click <strong>Listen</strong> to hear scattered dissonance snap into a living chord at the edge.
-  </figcaption>
+  <div class="learn-status-line" id="learn1-regime" aria-live="off">Look for groups that keep time together.</div>
+  <figcaption>Each light is a little clock. Bright arcs mark neighbours whose hands point in similar directions. The curve shows a separate trial across many settings.</figcaption>
 </figure>
-
-<h2>The Equation Behind What You Just Saw</h2>
-
-<p>
-  Every point on that curve multiplies two everyday measurements: how faithfully neighbors listen to one another (<dfn class="glossary-term" data-term="coherence_capital">local alignment</dfn>, written $I_\phi$) and how many distinct voices stay active across the ring (global diversity, written $\rho$).
-</p>
-
-<p>
-  Click or hover any colored piece of the law below&mdash;the live ring above lights up to show what that quantity measures right now.
-</p>
-
+<h2>Two things worth keeping</h2>
+<p>Anything that repeats a cycle is an <strong>oscillator</strong>. Its <strong>phase</strong> tells you where it is in that cycle. Think of the position of a clock hand. <strong>Coupling</strong> is the pull one clock has on another’s timing.</p>
+<p>As you increase that pull, watch for patches of agreement. Two neighbours can be almost perfectly in step while a pair across the ring keeps a different beat. This is the possibility we call the <em>living edge</em>.</p>
+<p>We give that balance a name, <strong>Coherence Capital</strong>. In this example we multiply local agreement by the variety of phases in the whole ring. Lose either and the score falls to zero. Try to find a setting where both survive. There’s noise in the model, so each run can surprise you.</p>
+<section class="recall-check" data-recall-id="learn-01" data-answer="b" aria-labelledby="recall-01-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-01-q">If all the clock hands point exactly the same way, what disappears?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="The connections can be strong while the hands line up. What changes about the positions of the hands?">The connections between clocks.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly. Agreement can be perfect while the variety of phases falls to zero. Their product also falls to zero.">The variety of positions across the ring.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Two hands can move together. Imagine two clocks ticking at the same speed.">The movement of the hands.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+<p>We’re looking for a law that might help explain how systems become more capable while keeping room to change. One test is to ask when this balance can grow. Another is to ask whether that growth actually helps a system remember or act. That second question takes an experiment.</p>
+<details class="lesson-more">
+  <summary>How to measure the balance</summary>
 <div class="equation-block" id="eq-learn-coherence">
   <div class="eq-status-row">
     <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
@@ -85,11 +77,10 @@
   \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} := \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}} \ge 0
   \end{gathered}
   $$
-  <p class="eq-prompt">Click or hover any colored symbol to inspect its plain-English meaning and watch its live readout from the ring above.</p>
+  <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
-    <span class="label">In plain English</span>
-    If neighbors ignore each other ($I_\phi \approx 0$), the product $C$ is zero. If everyone repeats the single same note ($\rho \approx 0$), the product $C$ drops right back toward zero. Right in the living middle sits a natural balance peak $K^*$ where local alignment and global variety thrive together, and under simple physical legality rules the rate of climb $I(t) = dC/dt$ stays non-negative&mdash;making intelligence look less like a trick of software and more like a constructive geometric ascent running beside entropy.
+    Local alignment and diversity enter the first line as a product. The second line is a conditional claim about its rate of change under particular update rules. Here you set a fixed coupling by hand for comparison. The noisy ring need not climb continuously.
   </div>
   <div class="eq-provenance">
     <span>Lean 4:</span>
@@ -98,29 +89,12 @@
     <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a>
   </div>
 </div>
-
-<h2>30-Second Check</h2>
-
-<section class="recall-check" data-recall-id="learn-01" data-answer="b" aria-labelledby="recall-01-q">
-  <div class="recall-kicker">Check Your Intuition</div>
-  <h3 class="recall-question" id="recall-01-q">Why does Coherence Capital $C = I_\phi \cdot \rho$ drop when coupling $K$ becomes extremely strong?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="Not quite — strong coupling actually pushes local alignment I_φ close to 1. Look at what happens to the second factor, global diversity ρ, when every clock hand points to the exact same angle.">
-      Because neighbors stop aligning with each other ($I_\phi \to 0$).
-    </button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly right. Strong coupling freezes every oscillator onto one identical phase, driving global diversity ρ toward zero. Without distinct domains, the product C = I_φ · ρ collapses just like a choir singing one monotone note forever.">
-      Because everyone locks onto one identical phase, collapsing diversity ($\rho \to 0$).
-    </button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Close to the right intuition, but K* is a natural balance peak, not a hard ceiling on K. You can push coupling K much higher — what falls is diversity ρ as the ring freezes into unison.">
-      Because $K$ is forbidden to rise above the living peak $K^*$.
-    </button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-
+</details>
+<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/sound-workshop/">Hear how waves combine in the sound workshop →</a></p>
 <details class="receipt-drawer">
-  <summary>Technical Receipt &amp; Lean 4 Proof</summary>
+  <summary>Explore the Lean proofs and their limits</summary>
   <div class="receipt-body">
+    <p>Lean is a language for checking mathematical arguments. Start with <code>capital_both_required</code>. Its short name captures the idea you just tested. The scope of each proof depends on its assumptions.</p>
     <ul>
       <li><strong>Machine-checked Lean 4 theorems (<code>project-89/Foundation</code>, {{LEAN_PROVEN}} theorems, {{LEAN_ASSUMPTION_DETAIL}}):</strong>
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required"><code>Foundation.Rung0.capital_both_required</code></a> (both factors required for positive $C$),
@@ -135,6 +109,9 @@
   </div>
 </details>
 
-<p class="no-indent" style="margin-top:2rem;">
-  A single clock hand on a flat circle is only the opening note. What happens when each site carries not just a timing angle, but a full <strong>3D orientation frame</strong>? Step into <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html"><strong>Lesson 02: Frames &amp; the Frame Sector &rarr;</strong></a>
-</p>
+<aside class="lesson-next">
+  <div class="chapter-label">Up next</div>
+  <p>A clock hand points around a circle. Imagine giving it the freedom to turn in three dimensions.</p>
+  <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html">Can a turn leave a memory? <span aria-hidden="true">→</span></a>
+</aside>
+</article>

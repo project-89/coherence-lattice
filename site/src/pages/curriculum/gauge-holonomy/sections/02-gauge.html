@@ -53,29 +53,32 @@
   <canvas id="canvas-maps" width="680" height="400"></canvas>
   <div class="controls" id="maps-controls">
     <div class="control">
-      <label for="maps-d-slider"><span>B's north offset from A's</span> <span class="val" id="maps-d-val">0&deg;</span></label>
+      <label for="maps-d-slider"><span>Your correction from B to A</span> <span class="val" id="maps-d-val">0&deg;</span></label>
       <input type="range" id="maps-d-slider" min="0" max="359" step="1" value="0">
     </div>
     <button id="maps-new">New hidden convention</button>
   </div>
-  <figcaption>Mapmaker $A$ (left) and mapmaker $B$ (right) chart the same three landmark arrows in different local frames. Slide the dictionary angle until $B$'s translated ghosts snap onto $A$'s landmarks. <span id="maps-readout" class="readout">translation match = &mdash;</span></figcaption>
+  <figcaption>Mapmaker $A$ (left) and mapmaker $B$ (right) chart the same three landmark arrows in different local frames. Turn the dial until the green dashed arrows from B cover the blue arrows at A to the nearest degree. If each point needed a different correction, could the difference come from a change of north alone? <span id="maps-readout" class="readout">Gap &mdash;</span></figcaption>
 </figure>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 <div class="math-block" id="eq-gauge">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill identity">Algebraic Identity</span>
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.FrameGaugeNegative.singlePattern_holonomy_zero"><code>singlePattern_holonomy_zero</code> &rarr;</a>
   </div>
   $$
   \begin{aligned}
-  \htmlData{symbol=th_prime}{\htmlClass{eq-symbol state}{\theta'_i}} &= \htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_i}} - \htmlData{symbol=chi_gauge}{\htmlClass{eq-symbol param}{\chi_i}}, \qquad \htmlData{symbol=A_prime}{\htmlClass{eq-symbol struct}{A'_{ij}}} = \htmlData{symbol=Aij}{\htmlClass{eq-symbol struct}{A_{ij}}} + \htmlData{symbol=chi_gauge}{\htmlClass{eq-symbol param}{\chi_j - \chi_i}}, \\
+  \htmlData{symbol=th_prime}{\htmlClass{eq-symbol state}{\theta'_i}} &= \htmlData{symbol=theta}{\htmlClass{eq-symbol state}{\theta_i}} - \htmlData{symbol=chi_gauge}{\htmlClass{eq-symbol param}{\chi_i}}, \qquad \htmlData{symbol=A_prime}{\htmlClass{eq-symbol struct}{A'_{ij}}} = \htmlData{symbol=Aij}{\htmlClass{eq-symbol struct}{A_{ij}}} + \htmlData{symbol=chi_gauge}{\htmlClass{eq-symbol param}{\chi_i - \chi_j}}, \\
   \htmlData{symbol=loop_inv}{\htmlClass{eq-symbol op}{\sum_{(i,j)\in\gamma} (\theta_j - \theta_i - A_{ij})}} &= \text{invariant}
   \end{aligned}
   $$
-  <p class="math-note">Re-gauging shifts phases by local offsets $\chi_i$ and shifts edge connections $A_{ij}$ by $\chi_j - \chi_i$. The gauge-invariant loop sum $\text{Hol}(\gamma) = \oint_\gamma A$ measures pure curvature that no choice of coordinates can cancel.</p>
+  <p class="math-note">Turn the compass at the start of a link by ten degrees. The starting reading loses ten degrees, so the end reading minus the start gains ten. Add those same ten degrees to the connection. The corrected difference on that link stays fixed. Around a closed loop the compass corrections also cancel in pairs. Compare the <a href="{{ROOT}}/lean/">three-compass experiment</a>.</p>
 </div>
+<details class="worked-example">
+  <summary>What does Lean prove here?</summary>
+  <p>For a single stored pattern and the stated positive weights, the twist around a closed walk is zero. This is a special case. Other connections can have nonzero loop sums.</p>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.singlePattern_holonomy_zero"><code>singlePattern_holonomy_zero</code> &rarr;</a></p>
+</details>
 
 <h2>3. A pendulum that does the carrying for you</h2>
 

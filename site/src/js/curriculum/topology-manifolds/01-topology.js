@@ -177,7 +177,7 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
     { holes: 1, seed: 51 }, { holes: 3, seed: 67 }, { holes: 2, seed: 83 },
     { holes: 0, seed: 95 }, { holes: 3, seed: 107 },
   ];
-  let round = 0, score = 0, answered = false, feedback = '';
+  let round = 0, attempts = 0, score = 0, answered = false, feedback = '';
 
   function blobPath(cx, cy, baseR, wobble, rnd, nPts = 26) {
     const amps = [0.5 + rnd(), 0.5 + rnd(), 0.4 + rnd()].map((a) => a * wobble);
@@ -217,14 +217,14 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
   function answer(n) {
     if (answered) return;
     const truth = ROUNDS[round % ROUNDS.length].holes;
-    answered = true;
+    answered = true; attempts++;
     if (n === truth) {
       score++;
       feedback = `yes — ${truth} hole${truth === 1 ? '' : 's'}.`;
     } else {
       feedback = `it has ${truth} hole${truth === 1 ? '' : 's'}.`;
     }
-    readout.textContent = `${feedback} score ${score}/${Math.min(round + 1, ROUNDS.length)}`;
+    readout.textContent = `${feedback} score ${score}/${attempts}`;
     draw();
   }
   [0, 1, 2, 3].forEach((n) => document.getElementById('holes-' + n).addEventListener('click', () => answer(n)));

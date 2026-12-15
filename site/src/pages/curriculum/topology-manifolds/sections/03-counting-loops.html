@@ -40,10 +40,12 @@
 <figure class="interactive-panel" id="fig-winding">
   <canvas id="canvas-winding" width="680" height="380"></canvas>
   <div class="controls" id="winding-controls">
+    <button type="button" data-turns="1">One turn left</button>
+    <button type="button" data-turns="-1">One turn right</button>
     <button type="button" id="winding-clear">Clear</button>
   </div>
   <figcaption>
-    Press and drag around (or away from) the central hole, closing at the green dot. Any closed loop carries an integer winding number $w \in \mathbb{Z}$.
+    Trace a path outside the shaded disk. Finish at the green dot. A full anticlockwise circuit adds one and a clockwise circuit subtracts one. Can you draw a closed path for which they cancel?
     <span id="winding-readout" class="readout">draw a loop&hellip;</span>
   </figcaption>
 </figure>
@@ -56,7 +58,7 @@
     <button type="button" id="torusdraw-clear">Clear</button>
   </div>
   <figcaption>
-    Opposite edges wrap seamlessly. Cross the right/left and top/bottom edges to record net integer pairs $(w_{\text{around}}, w_{\text{through}}) \in \mathbb{Z}^2$.
+    Start near the left edge and drag right by one square width. The pen reappears on the left. Finish on the green dot. Right and up count as positive turns. A loop entirely inside the square gives $(0,0)$. Closed paths give pairs $(w_{\text{around}}, w_{\text{through}}) \in \mathbb{Z}^2$.
     <span id="torusdraw-readout" class="readout">draw on the square&hellip;</span>
   </figcaption>
 </figure>
@@ -79,8 +81,6 @@
 <div class="math-block" id="eq-counting-loops">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill identity">Algebraic Identity</span>
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.windingResidual_closure"><code>windingResidual_closure</code> &rarr;</a>
   </div>
   $$
   \begin{aligned}
@@ -89,6 +89,11 @@
   \end{aligned}
   $$
 </div>
+<details class="worked-example">
+  <summary>What does Lean prove here?</summary>
+  <p>For a nonzero number of steps, the specified residual and offset add up to a whole number of turns. The integer is an input to this result. The drawing tool estimates it from your path.</p>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.windingResidual_closure"><code>windingResidual_closure</code> &rarr;</a></p>
+</details>
 
 <div class="flag-callout">
   <span class="flag-label">Layer 4 &middot; Where Used Downstream</span>

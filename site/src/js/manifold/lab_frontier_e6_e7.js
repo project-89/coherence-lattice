@@ -53,6 +53,7 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
     function drawRetraction() {
       drawObservatoryBackdrop(ctx, W, H, { cx: 166, cy: 176 });
 
+      const maxStep = Number(etaSlider.max);
       const etaCrit = 1 / Math.max(0.05, a0);
       const { traj, dots, g } = retractSteps(a0, eta, 6);
       const normFactorSq = 1 + eta * eta * (1 - a0 * a0);
@@ -94,6 +95,11 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       const vPerp0 = [g[0] - a0 * z0[0], g[1] - a0 * z0[1]];
       const unnorm = [z0[0] + eta * vPerp0[0], z0[1] + eta * vPerp0[1]];
 
+      // Long tangent steps can extend past the panel. Preserve the direction.
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(16, 40, 300, H - 82);
+      ctx.clip();
       ctx.strokeStyle = palette.orange;
       ctx.setLineDash([4, 3]);
       ctx.lineWidth = 1.6;
@@ -102,17 +108,18 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       ctx.lineTo(cx + unnorm[0] * R, cy - unnorm[1] * R);
       ctx.lineTo(cx, cy);
       ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.restore();
 
-      // Trajectory dots z^(0..6)
-      traj.forEach((pt, idx) => {
+      // Draw the first step last so later iterates cannot hide the target hit.
+      [6, 5, 4, 3, 2, 0, 1].forEach(idx => {
+        const pt = traj[idx];
         const px = cx + pt[0] * R;
         const py = cy - pt[1] * R;
         ctx.fillStyle = idx === 0 ? palette.blue : idx === 1 ? palette.orange : palette.purple;
         ctx.beginPath();
         ctx.arc(px, py, idx <= 1 ? 5 : 3.5, 0, Math.PI * 2);
         ctx.fill();
-        if (idx <= 2) {
+        if (idx <= 1) {
           ctx.font = '10px "SF Mono", monospace';
           ctx.fillText(`z^(${idx})`, px + 6, py - 6);
         }
@@ -121,7 +128,7 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       ctx.fillStyle = eta > etaCrit ? palette.burgundy : palette.green;
       ctx.font = '600 10.5px "SF Mono", monospace';
       ctx.fillText(
-        eta > etaCrit ? `OVERSHOOT: η=${eta.toFixed(2)} > 1/a` : `MONOTONE: η=${eta.toFixed(2)} ≤ 1/a`,
+        eta > etaCrit ? `OVERSHOOT: η=${eta.toFixed(2)} > 1/a` : `FIRST STEP η=${eta.toFixed(2)} ≤ 1/a`,
         24,
         H - 22
       );
@@ -129,10 +136,10 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       // Right panel: Non-monotonicity curve <g, z^(1)(eta)> vs eta
       const box = { x: 380, y: 44, w: W - 404, h: H - 94 };
       const { mapX, mapY } = drawChartFrame(ctx, box, {
-        xTicks: [0, 1, 2, 3],
+        xTicks: [0, 1, 2, 3, 4, 5, 6],
         yTicks: [0.2, 0.5, 0.8, 1.0],
         xMin: 0,
-        xMax: 3.5,
+        xMax: maxStep,
         yMin: 0.15,
         yMax: 1.04,
         xLabel: 'Step size η',
@@ -143,8 +150,8 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       ctx.strokeStyle = palette.blue;
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      for (let k = 0; k <= 70; k++) {
-        const e = (k / 70) * 3.5;
+      for (let k = 0; k <= 120; k++) {
+        const e = (k / 120) * maxStep;
         const d1 = (a0 + e * (1 - a0 * a0)) / Math.sqrt(1 + e * e * (1 - a0 * a0));
         const px = mapX(e);
         const py = mapY(d1);
@@ -154,7 +161,7 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       ctx.stroke();
 
       // Mark threshold eta = 1/a
-      if (etaCrit <= 3.5) {
+      if (etaCrit <= maxStep) {
         ctx.strokeStyle = palette.burgundy;
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
@@ -178,10 +185,10 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       ctx.font = '10px "SF Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(`Online Nyström: ${online?.nystrom_online?.ms_per_entity || 0.0215} ms/entity`, box.x + 8, box.y + box.h - 24);
-      ctx.fillText(`Lohe T=20: ${online?.lohe_frozen_bath_curve?.['T=20']?.ms_per_entity || 0.6019} ms (${online?.vs_transductive_full_recompute_oracle?.speedup_T20_vs_recompute || 1626.6}× faster)`, box.x + 8, box.y + box.h - 10);
+      ctx.fillText(`Benchmark T=20: ${online?.lohe_frozen_bath_curve?.['T=20']?.ms_per_entity || 0.6019} ms (${online?.vs_transductive_full_recompute_oracle?.speedup_T20_vs_recompute || 1626.6}× faster)`, box.x + 8, box.y + box.h - 10);
 
       if (readout) {
-        readout.textContent = `a = ${a0.toFixed(2)} (1/a = ${etaCrit.toFixed(2)}) · η = ${eta.toFixed(2)} · ⟨g, z^(1)⟩ = ${dots[1].toFixed(4)} · ||z+ηv⊥||² = ${normFactorSq.toFixed(3)} · Lohe T=20: 0.6019 ms (1,626.6× speedup)`;
+        readout.textContent = `a = ${a0.toFixed(2)} (1/a = ${etaCrit.toFixed(2)}) · η = ${eta.toFixed(2)} · ⟨g, z^(1)⟩ = ${dots[1].toFixed(4)} · ||z+ηv⊥||² = ${normFactorSq.toFixed(3)} · Benchmark T=20: 0.6019 ms (1,626.6× speedup)`;
       }
     }
 
@@ -196,13 +203,13 @@ import { drawObservatoryBackdrop, drawGlassPanel } from './orbit3d.js';
       drawRetraction();
     });
     btnMonotone?.addEventListener('click', () => {
-      eta = Math.min(3.5, Math.max(0.2, +(0.6 / a0).toFixed(2)));
+      eta = Math.round(20 * 0.6 / a0) / 20;
       if (etaSlider) etaSlider.value = eta.toFixed(2);
       if (etaVal) etaVal.textContent = eta.toFixed(2);
       drawRetraction();
     });
     btnOvershoot?.addEventListener('click', () => {
-      eta = Math.min(3.5, Math.max(1.5, +(1.8 / a0).toFixed(2)));
+      eta = Math.round(20 * 1.2 / a0) / 20;
       if (etaSlider) etaSlider.value = eta.toFixed(2);
       if (etaVal) etaVal.textContent = eta.toFixed(2);
       drawRetraction();

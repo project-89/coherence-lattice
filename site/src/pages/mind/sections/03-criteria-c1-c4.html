@@ -3,8 +3,8 @@
   "title": "03 · Criteria C1–C4, CRT & GoC Honest Negatives",
   "track": "mind",
   "trackLabel": "Living Mind",
-  "subtitle": "Operationalized C1–C4 simulator, tangent vs. radial CRT dynamics, and full negative/retracted ledger",
-  "description": "Live operationalized C1-C4 and I(gamma) diagnostic simulator, CRT tangent vs radial correlation interactive, and live hydrated GoC honest negatives for GPT-2 v3, Pythia-410M Arm B, and Qwen2.5 Arm C.",
+  "subtitle": "How could a loop fool a test for consciousness?",
+  "description": "Investigate four proposed criteria with synthetic paths, an independent oscillator grid and the recorded failures of passive tests.",
   "wide": true,
   "prev": { "label": "02 · Holonomy & Strange Loops", "href": "/mind/sections/02-holonomy-strange-loop.html" },
   "next": { "label": "04 · Living Mind Organ Flow & Wave 4–6", "href": "/mind/sections/04-living-mind-arch.html" },
@@ -25,37 +25,42 @@
   <span class="section-num">Section 03 &middot; Criteria C1&ndash;C4 &amp; Honest Negatives</span>
 </nav>
 
-<h1>The Four Criteria (C1&ndash;C4) &amp; Honest Negatives<span class="subtitle">Falsifiable geometric tests applied symmetrically to living oscillators, controls, and frozen topologies</span></h1>
+<h1>What can a loop tell us?<span class="subtitle">A beautiful pattern can fool a test</span></h1>
 
-<p class="lead">
-  How do we separate genuine adaptive geometry from simple periodic loops or frozen echoes? Under the Geometry of Consciousness framework, any candidate system is tested against four operational criteria—and negative controls are built to catch false positives.
+<p class="lead">A circle drawn by a machine comes back to its beginning with perfect regularity. Does that tell you anything about experience? In the Geometry of Consciousness project we ask which measurements can distinguish competing explanations. A convincing test must survive simple counterexamples.
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="c14-interactive">
-  <h2 id="c14-interactive">1. See &amp; Touch First: Live C1&ndash;C4 &amp; $\mathcal{I}(\gamma)$ Diagnostic</h2>
+  <h2 id="c14-interactive">1. Try to fool the checks</h2>
   <div class="pedagogy-card">
     <p class="no-indent" style="margin-bottom:0;">
-      <strong>The Intuition:</strong> Think of four filters: <strong>(C1)</strong> Does the trajectory form real multi-cycle loops instead of random noise? <strong>(C2)</strong> Does it wind around two independent cycles? <strong>(C3)</strong> Does parallel transport twist around those loops? <strong>(C4)</strong> Does oscillator coherence stay in the critical edge band rather than freezing or scattering? Switch regimes below to see why a sleep grid-cell module passes C1 and C2 yet fails C3 and C4.
-    </p>
+      Start with the torus, then flatten it. Count turns around the hole and around the tube. Can you keep both turns while changing how far a carried direction twists? Try the random cloud. Even a messy path can leave a large twist.</p>
+    <p>Now pause on any shape and change the grid slider. The first three checks use the path. The fourth reads a <strong>separate</strong> noisy grid of 64 clocks with fixed links. You can make the fourth result change without moving the path at all. That is the point of the control.
+</p>
   </div>
 
   <figure class="interactive-panel">
-    <canvas id="canvas-criteria-sim" width="680" height="310" aria-label="Live C1-C4 dynamical regime trajectory and criterion bars"></canvas>
+    <canvas id="canvas-criteria-sim" width="680" height="310" aria-label="Synthetic shape and three path checks with a fourth reading from a separate grid"></canvas>
     <div class="controls" id="sys-row">
-      <button type="button" data-sys="critical_torus" class="primary">Critical Torus ($T^2$, Living)</button>
-      <button type="button" data-sys="sleep_grid">Sleep Grid Module</button>
-      <button type="button" data-sys="shuffled_control">Shuffled-Weight Control</button>
-      <button type="button" data-sys="limit_cycle">Driven Limit Cycle</button>
+      <button type="button" id="crit-critical-torus" data-sys="critical_torus" class="primary">Torus</button>
+      <button type="button" id="crit-sleep-grid" data-sys="sleep_grid">Flattened torus</button>
+      <button type="button" id="crit-shuffled-control" data-sys="shuffled_control">Random cloud</button>
+      <button type="button" id="crit-limit-cycle" data-sys="limit_cycle">Circle</button>
+      <button type="button" id="crit-pause">Pause</button>
+      <div class="control">
+        <label for="crit-k">Independent grid coupling <span id="crit-k-val" class="val">1.20</span></label>
+        <input type="range" id="crit-k" min="0" max="2.4" step="0.05" value="1.20">
+      </div>
     </div>
     <div class="table-scroll">
       <table class="evidence-table">
         <thead>
           <tr>
-            <th>Pass</th>
+            <th>Meets cutoff</th>
             <th>Criterion</th>
-            <th>Live Computed Diagnostic</th>
+            <th>Reading</th>
           </tr>
         </thead>
         <tbody id="crit-body"></tbody>
@@ -69,36 +74,44 @@
       </div>
       <div class="readout" id="iota-val" style="margin-top:8px;"></div>
     </div>
+    <figcaption>Every path is closed by construction. The table gives numerical readings. These cutoffs illustrate choices one could test. They cannot diagnose consciousness.</figcaption>
   </figure>
+  <details>
+    <summary>What exactly do the checks measure?</summary>
+    <ol>
+      <li><strong>Order.</strong> Shuffle the sampled points with a fixed seed. Does the path become more than twice as long? A smooth line can also pass. This calculation does not detect a topological hole.</li>
+      <li><strong>Turns.</strong> Require the first check, more than 0.7 turns in each coordinate and cross-sectional spread above 0.08. The coordinates presume a torus aligned with the plot axes. Counts on a cloud can be meaningless.</li>
+      <li><strong>Twist.</strong> Carry an arrow perpendicular to successive path segments by the smallest rotation between their directions. Its final displacement must exceed 0.25. This frame follows a space curve. The <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">previous lesson</a> used a surface. Here the index uses path length divided by the largest sampled distance.</li>
+      <li><strong>Grid alignment.</strong> Average the phase arrows, take the length and smooth it over time. The interval from 0.60 to 0.90 is a proposed range. Changing the slider restarts the grid with the same seed.</li>
+    </ol>
+  </details>
 </section>
 
 <section aria-labelledby="c14-crt">
-  <h2 id="c14-crt">2. Play &amp; Explore: Tangent vs. Radial Dynamics (CRT Hypothesis)</h2>
-  <p class="no-indent">
-    When EEG recordings and language-substrate trajectories are aligned via an orthogonal Canonical Resonance Transform (CRT, an unformalized operational hypothesis), the measured correspondence ($r_{\text{curv}} \approx 0.71$, $r_{\text{temp}} \approx 0.79$) resides in <strong>rotational tangent velocity</strong> rather than radial amplitude.
-  </p>
+  <h2 id="c14-crt">2. What can a rotation reveal?</h2>
+  <p>Two synthetic paths share a sequence of directions. We gave them different radii, added small disturbances and rotated the gold one. Choose <strong>Undo rotation</strong>. Compare their motion along the circle, then compare distances from the center. Which reading stays the same when you reset?</p>
 
   <figure class="interactive-panel" id="fig-bl">
-    <canvas id="canvas-bl" width="680" height="340" aria-label="CRT alignment showing tangent correlation rising while radial correlation stays near zero"></canvas>
+    <canvas id="canvas-bl" width="680" height="340" aria-label="Two synthetic paths with a known rotation. Compare tangent motion and distances from the center."></canvas>
     <div class="controls" id="bl-controls">
-      <button type="button" id="bl-align" class="primary">Align (CRT)</button>
+      <button type="button" id="bl-align" class="primary">Undo rotation</button>
       <button type="button" id="bl-reset">Reset</button>
-      <button type="button" id="bl-toggle">Compare: tangent</button>
+      <button type="button" id="bl-toggle">Compare radii</button>
     </div>
     <figcaption>
-      Lissajous illustration of why comparing radial norm hides alignment while tangent-space rotation reveals shared geometry.
-      <span class="readout" id="bl-readout">tangent correlation = —</span>
+      The tangent score is the cosine of two sequences of projected steps. The radial score is the correlation of the two radius sequences. The demo knows the rotation in advance. A proposed alignment of EEG with language (CRT) would need to estimate it on one sample and test it on independent data.
+      <span class="readout" id="bl-readout">Tangent cosine = —</span>
     </figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="c14-formal">
-  <h2 id="c14-formal">3. Formal Math &amp; Honest Hypothesis Scope</h2>
+  <h2 id="c14-formal">3. Which claims survived testing?</h2>
   <details class="math-expander">
-    <summary>Operational Equations for C1&ndash;C4 &amp; CRT Alignment</summary>
+    <summary>Proposed geometric criteria and their limits</summary>
     <div class="math-block" id="eq-criteria-c1-c4">
       <div class="eq-status-row">
-        <span class="status-pill proven">27 GoC Lean 4 Theorems</span>
+        <span class="status-pill preliminary">HYPOTHESIS</span>
         <span class="status-pill falsified">F3-passive-static Fired</span>
       </div>
       $$
@@ -108,24 +121,26 @@
   \end{aligned}
   $$
       <div class="eq-provenance">
-        <span>Lean 4:</span>
+        <p>These are proposed mathematical conditions. The path checks above are teaching approximations. In particular, the second formula accepts one nonzero winding, while the demo asks for both coordinates. A theorem about transport does not establish that these criteria distinguish conscious states.</p>
+        <span>Related Lean result</span>
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.UnifiedManifold.curvedQuatTriangle_holonomy_obstruction"><code>curvedQuatTriangle_holonomy_obstruction</code></a>
-        <span class="prov-note">(Plus 27 kernel-checked invariance &amp; poise theorems in <code>GoCMeasurementInvarianceAndPoiseLaws.lean</code>; extended to C1&ndash;C5)</span>
+        <span class="prov-note">The later program adds C5. See <code>GoCMeasurementInvarianceAndPoiseLaws.lean</code> for measurement identities.</span>
       </div>
     </div>
   </details>
 
   <div class="flag-callout">
-    <span class="flag-label">HUMAN BRAIN CAMPAIGNS COMPLETED · F3-PASSIVE-STATIC FIRED</span>
-    Blind human brain tests have <strong>already executed</strong> across clinical EEG (<code>OpenNeuro ds005620</code>, propofol vs. awake), overnight sleep (<code>ANPHY-Sleep</code>, curvature claim rescinded after audit revealed 93&ndash;100% covariance anisotropy), direct-on-cortex human ECoG (<code>PRIOS ds004370</code>, <code>0/14</code> intrinsic passive curvature NULL under cured <code>C3''</code> / <code>protocols-v0.8</code>), and <code>NHD-REM</code> (<code>0/16</code> passive <code>O3</code> survivors). Together they formally fired <strong><code>F3-passive-static</code></strong>: passive macroscopic static-shape geometry does not separate conscious states. Remaining blind passive cohorts (<code>EPCTL13&ndash;29</code>, <code>ds004541</code>) are <strong>explicitly locked</strong> and must not be spent on passive tests; active GoC research has pivoted to pure-physics perturbational probing (<code>protocols-v0.9</code>).
+    <span class="flag-label">FALSIFIED / RETIRED · F3-passive-static</span>
+    <p>The passive tests did not reliably separate the states under study. The program included propofol and awake EEG (<code>ds005620</code>). In <code>ANPHY-Sleep</code> the curvature interpretation was withdrawn after an audit attributed 93–100% of the effect to covariance anisotropy.</p>
+    <p>Direct cortical recordings (<code>PRIOS ds004370</code>) gave <strong>0/14</strong> intrinsic passive curvature detections under corrected <code>C3''</code> in <code>protocols-v0.8</code>. In <code>NHD-REM</code>, <strong>0/16</strong> passive <code>O3</code> tests survived. The remaining blind cohorts (<code>EPCTL13–29</code>, <code>ds004541</code>) stay locked. The next question in <code>protocols-v0.9</code> concerns response to a perturbation.</p>
   </div>
 </section>
 
 <section aria-labelledby="c14-ledger">
-  <h2 id="c14-ledger">4. GoC Honest Negative &amp; Retraction Ledger (<code>living_mind_alpha.json</code>)</h2>
+  <h2 id="c14-ledger">4. How did fixed language models fare?</h2>
   <p class="no-indent">
-    Every preregistered run on frozen open-weights topologies ($dK/dt = 0$) is reported directly from <code>goc_honest</code>—including failures, unvalidated rulers, and struck runs:
-  </p>
+    Compare raw and adjusted probabilities. Testing seven axes gives more opportunities for a chance result. The Holm adjustment accounts for that family of tests. The <a href="{{ROOT}}/data/living_mind_alpha.json">recorded results</a> distinguish a failed test from an instrument that never passed calibration.
+</p>
 
   <h3>GPT-2 Battery v3 (Static $dK/dt = 0$ Substrate)</h3>
   <div class="table-scroll">

@@ -15,32 +15,36 @@
  *   - op     (violet):  derivatives, operators, sums, integrals, maps
  */
 
+import { labSymbols } from './lab-symbols.js';
+import { mathsSymbols } from './maths-symbols.js';
+
 export const SYMBOL_LEXICON = {
+  ...mathsSymbols,
   C: {
     name: "$C$ — Coherence Capital",
     pronounce: "\"C\" or \"coherence capital\"",
-    description: "The product of local phase alignment and global diversity ($C = I_\\phi \\cdot \\rho$). It vanishes in both thermal chaos and rigid unison, and peaks inside the living critical band where coherent domains coexist.",
+    description: "This score multiplies local agreement by a measure of diversity. It is small when either factor is small. A high value alone cannot establish criticality, learning or consciousness.",
     link: "/foundations/sections/02-capital.html",
     linkLabel: "Built in Core Law §02 →",
   },
   Iphi: {
     name: "$I_\\phi$ — Local Phase Alignment",
     pronounce: "\"I sub phi\" or \"I phase\"",
-    description: "Average cosine agreement $\\cos(\\theta_j - \\theta_i)$ across neighboring bonds, measuring how strongly local neighbors lock in step.",
+    description: "The mean cosine of phase gaps across neighboring pairs. The capital demo takes the positive part of this mean. Two clocks can also keep a constant gap while pointing in different directions.",
     link: "/foundations/sections/01-oscillators.html",
     linkLabel: "Built in Core Law §01 →",
   },
   rho: {
     name: "$\\rho$ — Structural Richness (Circular Diversity)",
     pronounce: "\"rho\" (rhymes with \"go\")",
-    description: "Circular phase diversity $1 - |\\langle e^{i\\theta}\\rangle|$, measuring how many distinct phase directions coexist across the system. Drops to $0$ when every oscillator says the exact same thing.",
+    description: "One minus the length of the average unit arrow. Unison gives zero. Two opposite groups of equal size and a whole circle of evenly spaced arrows both give one.",
     link: "/foundations/sections/02-capital.html",
     linkLabel: "Built in Core Law §02 →",
   },
   It: {
-    name: "$I(t)$ — Intelligence Flux",
+    name: "$I(t)$ — Proposed intelligence flux",
     pronounce: "\"I of t\"",
-    description: "The time rate of change of coherence capital, $I(t) := dC/dt$. Under legal local coupling updates, $I(t) \\ge 0$ — the system climbs toward richer, more coherent organization.",
+    description: "The slope of a chosen score. It can be negative. The ascent theorem concerns a specific free capital under specified dynamics. Interpreting a slope as intelligence is a hypothesis.",
     link: "/foundations/sections/04-coherence-theorem.html",
     linkLabel: "Built in Core Law §04 →",
   },
@@ -75,7 +79,7 @@ export const SYMBOL_LEXICON = {
   Kij: {
     name: "$K_{ij}$ — Bond Coupling Between Sites $i$ and $j$",
     pronounce: "\"K sub i j\"",
-    description: "The live strength of the connection between oscillator $i$ and oscillator $j$. In frozen systems $dK_{ij}/dt = 0$; in living systems each bond grows with resonance and decays with mismatch.",
+    description: "The strength of one link. A baseline can hold it fixed while the phases move. In the local adaptive model, alignment competes with a maintenance cost.",
     link: "/curriculum/living-k/",
     linkLabel: "Built in Living K Primer →",
   },
@@ -124,7 +128,7 @@ export const SYMBOL_LEXICON = {
   VK: {
     name: "$V(K)$ — Effective Bond Potential",
     pronounce: "\"V of K\"",
-    description: "The energy landscape whose valleys correspond to stable coupling strengths $K^*$. The Coherent Learning Rule simply rolls downhill on $V(K)$.",
+    description: "With the alignment held fixed, the local coupling rule moves downhill on this potential. Moving phases change the landscape itself.",
     link: "/foundations/sections/03-clr.html",
     linkLabel: "Built in Core Law §03 →",
   },
@@ -138,7 +142,7 @@ export const SYMBOL_LEXICON = {
   r_param: {
     name: "$r$ — Gain-to-Decay Budget Ratio",
     pronounce: "\"r\" (or \"budget ratio r\")",
-    description: "Sets the balance between resonant reinforcement and natural decay. A bond can only survive if $r \\cdot \\cos(\\Delta\\theta) > 4$; below that threshold, $K = 0$ is the only attractor.",
+    description: "Increasing $r$ reduces the cost of carrying a bond. For local CLR at fixed alignment $c$, a positive equilibrium requires $rc>4$. A brief crossing does not determine the future of an evolving bond.",
     link: "/foundations/sections/03-clr.html",
     linkLabel: "Built in Core Law §03 →",
   },
@@ -166,14 +170,14 @@ export const SYMBOL_LEXICON = {
   dthetadot: {
     name: "$\\Delta\\dot{\\theta}$ — Rate of Change of Phase Gap",
     pronounce: "\"delta theta dot\"",
-    description: "How quickly the angle between two oscillators is opening or closing. When $\\Delta\\dot{\\theta} = 0$, the pair has locked onto a steady phase offset.",
+    description: "The rate of change of the angular gap. A zero at one instant can be a turning point. Phase locking requires the gap to stay constant.",
     link: "/curriculum/living-k/sections/02-the-rule.html",
     linkLabel: "Built in Living K §02 →",
   },
   domega: {
     name: "$\\Delta\\omega$ — Natural Frequency Mismatch (Detuning)",
     pronounce: "\"delta omega\"",
-    description: "The difference between two oscillators’ intrinsic tempos $\\omega_1 - \\omega_2$. Coupling $K$ must overcome $|\\Delta\\omega|$ for the pair to phase-lock.",
+    description: "The signed difference of the two natural rates, in the same order as the phase difference. For a mutually coupled pair the largest correcting rate is $2K$.",
     link: "/curriculum/sections/00-phase-and-sound.html",
     linkLabel: "Built in Phase & Sound Primer →",
   },
@@ -195,8 +199,8 @@ export const SYMBOL_LEXICON = {
     name: "$e^{i\\theta_j}$ — Complex Unit Phasor",
     pronounce: "\"e to the i theta sub j\"",
     description: "Euler’s shorthand for a point $(\\cos\\theta_j, \\sin\\theta_j)$ on the unit circle. Averaging phasors across all $N$ oscillators gives the global order vector $R$.",
-    link: "/curriculum/sections/01-rotations.html",
-    linkLabel: "Built in Rotations Primer →",
+    link: "/curriculum/maths/06-phasors.html",
+    linkLabel: "Try Euler’s formula with two rotating arrows →",
   },
   mean_res: {
     name: "$|\\frac{1}{N}\\sum e^{i\\theta_j}|$ — Mean Resultant Length $R$",
@@ -206,23 +210,23 @@ export const SYMBOL_LEXICON = {
     linkLabel: "Built in Core Law §02 →",
   },
   PAS: {
-    name: "$\\mathrm{PAS}$ — Phase Alignment Score",
+    name: "$\\mathrm{PAS}$ — Phase alignment score",
     pronounce: "\"P-A-S\" or \"phase alignment score\"",
-    description: "The global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The liquid-crystal poise corridor sits in $\\mathrm{PAS} \\in (0.60, 0.90)$ (proven in GoCMeasurementInvarianceAndPoiseLaws), regulated continuously by smooth $C^1$ differential poise without hardcoded switches.",
+    description: "The length of the mean phase arrow. One means unison. Near zero can indicate either disordered phases or balanced opposing groups. The proposed poise interval is a modeling choice.",
     link: "/mind/sections/01-the-edge.html",
     linkLabel: "Built in Living Mind §01 →",
   },
   H_theta: {
     name: "$H(\\theta)$ — Oscillator Energy (Hamiltonian)",
     pronounce: "\"H of theta\"",
-    description: "The total interaction energy of a phase configuration. Aligned neighbors lower the energy, carving stable valleys (memory basins) that the dynamics naturally settle into.",
+    description: "A sum over pairs. Positive weights favor alignment and negative weights favor opposite phases. The factor $1/2$ removes double counting when both directions are included.",
     link: "/foundations/sections/05-memory-basins.html",
     linkLabel: "Built in Core Law §05 →",
   },
   dbasin: {
-    name: "$d_{\\text{basin}}$ — Memory Basin Pinning Depth",
+    name: "$d_{\\text{basin}}$ — Strength of the stored couplings",
     pronounce: "\"d sub basin\"",
-    description: "Strength of the local bias anchoring each oscillator toward a stored target pattern $\\phi_i^*$. Stronger pinning deepens the attractor basin against noise.",
+    description: "Multiplies the stored pair weights. At zero the phases receive no help from their neighbors. This parameter does not force any one clock to a target angle.",
     link: "/foundations/sections/05-memory-basins.html",
     linkLabel: "Built in Core Law §05 →",
   },
@@ -236,7 +240,7 @@ export const SYMBOL_LEXICON = {
   overlap_m: {
     name: "$m$ — Memory Recall Overlap",
     pronounce: "\"m\" (or \"overlap m\")",
-    description: "Normalized similarity between the current oscillator pattern $\\theta$ and the stored pattern $\\phi^*$, ranging from $0$ (opposite) through $0.5$ (unrelated) to $1$ (exact recall).",
+    description: "Average the arrows for the phase errors, then take the length. One means every error is the same, even if the whole pattern is rotated by half a turn. Zero means those error arrows cancel.",
     link: "/foundations/sections/05-memory-basins.html",
     linkLabel: "Built in Core Law §05 →",
   },
@@ -467,21 +471,21 @@ export const SYMBOL_LEXICON = {
   Aij: {
     name: "$A_{ij}$ — Gauge Connection (Dictionary Between Neighbors)",
     pronounce: "\"A sub i j\"",
-    description: "Stores the angle shift needed to compare phases between site $i$ and site $j$. Transforms as $A'_{ij} = A_{ij} + \\chi_j - \\chi_i$ so physical loop sums remain strictly invariant.",
+    description: "Stores the angle shift needed to compare phases between site $i$ and site $j$. Transforms as $A'_{ij} = A_{ij} + \\chi_i - \\chi_j$ so physical loop sums remain strictly invariant.",
     link: "/curriculum/gauge-holonomy/sections/02-gauge.html",
     linkLabel: "Built in Gauge & Holonomy §02 →",
   },
   loop_inv: {
     name: "$\\sum (\\theta_j - \\theta_i - A_{ij})$ — Gauge-Invariant Loop Sum",
     pronounce: "\"sum around gamma of theta j minus theta i minus A i j\"",
-    description: "Around any closed loop, all local convention shifts $\\chi_i$ cancel out pairwise, leaving pure physical curvature/flux.",
+    description: "With this sign convention the frame changes cancel in each corrected edge difference. Around a loop the added compass offsets in the connection also telescope to zero.",
     link: "/curriculum/gauge-holonomy/sections/02-gauge.html",
     linkLabel: "Built in Gauge & Holonomy §02 →",
   },
   Hol: {
     name: "$\\operatorname{Hol}(\\gamma)$ — Loop Holonomy Operator",
     pronounce: "\"holonomy of gamma\"",
-    description: "The path-ordered transformation accumulated around closed loop $\\gamma$. Non-trivial holonomy ($\\operatorname{Hol}(\\gamma) \\neq I$) proves the underlying space is genuinely curved.",
+    description: "The transformation of a carried direction around a closed path. Curvature can produce a nonzero turn even on a loop that shrinks to a point. Interpreting the turn also requires knowing the transport rule and the topology.",
     link: "/curriculum/gauge-holonomy/sections/03-holonomy.html",
     linkLabel: "Built in Gauge & Holonomy §03 →",
   },
@@ -495,7 +499,7 @@ export const SYMBOL_LEXICON = {
   F_curv: {
     name: "$\\iint_\\Omega F$ — Enclosed Field Curvature (Flux)",
     pronounce: "\"double integral over omega of curvature F\"",
-    description: "Non-Abelian Stokes law: the net rotation around the boundary loop $\\gamma$ equals the curvature $F$ integrated over the enclosed surface $\\Omega$.",
+    description: "For oriented tangent planes on a sphere the rotations commute. Integrating the Gaussian curvature over the enclosed region gives the turn modulo a full revolution. General noncommuting transport needs more information.",
     link: "/curriculum/gauge-holonomy/sections/03-holonomy.html",
     linkLabel: "Built in Gauge & Holonomy §03 →",
   },
@@ -568,6 +572,11 @@ export const SYMBOL_LEXICON = {
     description: "Friction slowly shrinks the pendulum swing amplitude over time at damping rate $\\gamma$, turning closed orbits into inward spirals.",
     link: "/curriculum/sound-workshop/sections/01-harmonograph.html",
     linkLabel: "Built in Sound Workshop §01 →",
+  },
+  ratio_domega: {
+    name: "$\\Delta\\omega = q\\omega_x - p\\omega_y$ — Weighted detuning",
+    pronounce: "delta omega",
+    description: "Compare the two free angular rates after allowing for the desired ratio. The strongest available correction has magnitude $(p+q)K$.",
   },
   psi_rel: {
     name: "$\\dot{\\psi} = q\\dot{\\theta}_x - p\\dot{\\theta}_y$ — Rational-Ratio Relative Phase",
@@ -682,9 +691,9 @@ export const SYMBOL_LEXICON = {
     linkLabel: "Built in Living K §01 →",
   },
   tau_valid: {
-    name: "$\\tau_{\\text{valid}} \\sim O(\\eta^{-1})$ — Quenched Validity Horizon",
-    pronounce: "\"tau sub valid scales as big-O of eta inverse\"",
-    description: "How long a frozen-weight approximation stays faithful to a living network: inversely proportional to the coupling adaptation speed $\\eta$.",
+    name: "$\\tau_K$ — Approximate adaptation time",
+    pronounce: "“tau sub K”",
+    description: "With positive $\\eta$ and sustained drift of roughly constant size, doubling the rate roughly halves the time to move a fixed distance in coupling space. Phase error needs its own check.",
     link: "/curriculum/living-k/sections/01-quenched.html",
     linkLabel: "Built in Living K §01 →",
   },
@@ -878,44 +887,44 @@ export const SYMBOL_LEXICON = {
     linkLabel: "Built in Living Mind →",
   },
   Psi_next: {
-    name: "$\\Psi_{t+1} = \\mathrm{Settle}(\\mathrm{Project}(\\Psi_t))$ — Organism Commit Step",
+    name: "$\\Psi_{t+1}$ — Proposed update of an internal estimate",
     pronounce: "\"Psi sub t plus one equals Settle of Project of Psi sub t\"",
-    description: "One Living Mind tick: project sensory input onto the invariant manifold, then settle coupled oscillator banks into a self-consistent attractor.",
+    description: "A proposed cycle of projecting and settling a state. The one-dimensional plot uses a chosen contraction to illustrate convergence. It does not implement the full architecture.",
     link: "/mind/sections/04-living-mind-arch.html",
     linkLabel: "Built in Living Mind §04 →",
   },
   credit_eq: {
     name: "Reverse Credit Sum $=$ Forward Eligibility",
     pronounce: "\"reverse credit sum equals forward eligibility at terminal horizon\"",
-    description: "Exact algebraic equivalence (proven in <code>d411</code> / Lean Wave 6) showing that local forward eligibility traces compute the exact same delayed temporal credit as backward propagation—with zero backpropagation.",
+    description: "The forward recurrence and a reverse weighted sum agree for the specified trace. A tiny old contribution can be computed exactly and still have little influence on a decision.",
     link: "/mind/sections/04-living-mind-arch.html",
     linkLabel: "Built in Living Mind §04 →",
   },
   C1_crit: {
     name: "$C_1$: $H_1(\\mathcal{M}) \\neq 0$ — Non-Trivial Loop Topology",
     pronounce: "\"Criterion C-one: first homology of M is non-zero\"",
-    description: "Requires genuine closed recurrent loops (holes) in the system’s state trajectory rather than a flat tree or open feed-forward path.",
+    description: "Nonzero first homology means the space supports a loop which is not a boundary. The toy path check looks for short steps in the original order. That alone cannot establish homology.",
     link: "/mind/sections/03-criteria-c1-c4.html",
     linkLabel: "Built in Living Mind §03 →",
   },
   C2_crit: {
     name: "$C_2$: $(w_1, w_2) \\neq (0, 0)$ — Active Toroidal Winding",
     pronounce: "\"Criterion C-two: winding pair w-one comma w-two is non-zero\"",
-    description: "Requires state trajectories to actually wind around the torus/loop rather than sitting stationary at a single fixed point.",
+    description: "At least one nonzero count suffices for the displayed condition. The teaching control asks for both turns to be present and also checks spread and order.",
     link: "/mind/sections/03-criteria-c1-c4.html",
     linkLabel: "Built in Living Mind §03 →",
   },
   C3_crit: {
     name: "$C_3$: $\\|\\operatorname{Hol}(\\gamma) - I\\| > \\delta_{\\text{crit}}$ — Non-Trivial Loop Holonomy",
     pronounce: "\"Criterion C-three: norm of holonomy of gamma minus identity exceeds delta sub crit\"",
-    description: "Requires genuine path-dependent geometric twist around closed loops (curvature above noise floor $\\delta_{\\text{crit}}$).",
+    description: "Compare a direction transported around a loop with its starting direction. A useful cutoff has to account for sampling and noise. The example carries a frame along a space curve.",
     link: "/mind/sections/03-criteria-c1-c4.html",
     linkLabel: "Built in Living Mind §03 →",
   },
   C4_crit: {
-    name: "$C_4$: $\\mathrm{PAS} \\in (0.60, 0.90)$ — Poised Critical Corridor",
+    name: "$C_4$ — Proposed phase alignment range $[0.60,0.90]$",
     pronounce: "\"Criterion C-four: Phase Alignment Score lies in zero-point-six-zero to zero-point-nine-zero\"",
-    description: "Requires the system to stay poised inside the critical liquid-crystal corridor—neither dissolved in noise nor frozen in rigid unison.",
+    description: "An illustrative interval for the length of a mean phase arrow. The demonstration computes it on a separate noisy grid. Landing here alone cannot establish criticality or awareness.",
     link: "/mind/sections/03-criteria-c1-c4.html",
     linkLabel: "Built in Living Mind §03 →",
   },
@@ -1027,7 +1036,7 @@ export const SYMBOL_LEXICON = {
   eligibility: {
     name: "$\\sum \\lambda^{T-t} e_t$ — Exponentially Decaying Eligibility Trace",
     pronounce: "\"sum from t equals zero to T of lambda to the T minus t times e sub t\"",
-    description: "Local memory trace of recent bond activity decaying at rate $\\lambda^\\Delta$ per step, carrying local temporal credit across delayed horizons with zero backpropagation.",
+    description: "Each event loses a fraction of its influence at every step. Over a delay of $\\Delta$, an isolated event retains $\\lambda^\\Delta$ of its contribution. The slider calls this retention factor $\\gamma$.",
     link: "/mind/sections/04-living-mind-arch.html",
     linkLabel: "Built in Living Mind §04 →",
   },
@@ -1244,7 +1253,7 @@ export const SYMBOL_LEXICON = {
   delta_hol: {
     name: "$\\delta$ — Non-Trivial Holonomy Threshold",
     pronounce: "\"delta\"",
-    description: "Minimum loop-transport discrepancy $\\|\\operatorname{Hol}(\\gamma) - I\\| > \\delta$ confirming genuine curvature rather than numerical flat-space noise.",
+    description: "Chosen cutoff for a loop discrepancy. To decide whether a turn is surprising, first test a known flat example under comparable noise.",
     link: "/mind/sections/03-criteria-c1-c4.html",
     linkLabel: "Used in Criteria C1–C4 →",
   },
@@ -1948,16 +1957,16 @@ export const SYMBOL_LEXICON = {
     name: "$\\mathrm{Str}[1] = n_B - n_F = 0$ — Four-Dimensional Supertrace Closure",
     pronounce: "\"supertrace of one equals zero\"",
     role: "struct",
-    description: "Quartic vacuum-energy balance matching real bosonic and fermionic degrees of freedom: $28 + 3 n_3 + 8 n_8 + n_1 = 30 N_g$. Combined with asymptotic freedom, unification, and Jarlskog CP, uniquely isolates $(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$.",
+    description: "In this candidate spectrum the real bosonic and fermionic degrees of freedom balance when $28 + 3 n_3 + 8 n_8 + n_1 = 30 N_g$. Many lists can balance. Check the restrictions on the number of families and neutral singlets before drawing a conclusion.",
     link: "/physics/standard-model/",
     learnHref: "/physics/standard-model/",
     linkLabel: "Built in Ch 02 · Standard Model & Flavor →",
   },
   Witness_B: {
-    name: "$(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$ — Unique Witness B Spectrum",
+    name: "$(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$ — Witness B under the stated constraints",
     pronounce: "\"N sub g, n-three, n-eight, n-one equals three, seven, five, one\"",
     role: "param",
-    description: "Unique joint generation–spectrum solution across all of $\\mathbb{N}^4$ clearing $\\mathrm{Str}[1] = 0$, asymptotic freedom, 2-loop PDG 2024 unification, Super-Kamiokande, non-custodial EWPT, and $\\varepsilon_K$ flavor: 3 generations, 7 $SU(2)_L$ triplets, 5 $SU(3)_c$ octets, and 1 $\\mathbb{Z}_2$-odd dark-matter singlet.",
+    description: "This historical benchmark assumes at least three families ($N_g \\ge 3$) and at most two neutral singlets ($n_1 \\le 2$). With the balance, asymptotic freedom and unification conditions shown, one list survives. Lifting the singlet cap admits alternatives. This calculation leaves the existence of the proposed particles open.",
     link: "/physics/standard-model/",
     learnHref: "/physics/standard-model/",
     linkLabel: "Built in Ch 02 · Standard Model & Flavor →",
@@ -2077,6 +2086,7 @@ export const SYMBOL_LEXICON = {
  * Any symbol key not listed here automatically falls back to SYMBOL_LEXICON.
  */
 export const EQUATION_CATALOG = {
+  ...labSymbols,
   "eq-vortex": {
     sum_int: {
       name: "$\\sum_{k \\in \\mathrm{int}(\\gamma)}$ — Sum Over Enclosed Cores",
@@ -2141,7 +2151,7 @@ export const EQUATION_CATALOG = {
     A_prime: {
       name: "$A'_{ij}$ — Updated Bond Connection",
       pronounce: "\"A prime sub i j\"",
-      description: "Shifts by $+(\\chi_j - \\chi_i)$ to absorb both endpoints’ compass changes so physical relative angles never change.",
+      description: "Shifts by $+(\\chi_i - \\chi_j)$ to absorb both endpoints’ compass changes so physical relative angles never change.",
       link: "/curriculum/gauge-holonomy/sections/02-gauge.html",
       linkLabel: "Built in Gauge & Holonomy §02 →",
     },
@@ -2268,7 +2278,7 @@ export const EQUATION_CATALOG = {
     C: {
       name: "$C = I_\\phi \\cdot \\rho$ — Coherence Capital",
       pronounce: "\"C equals I sub phi times rho\"",
-      description: "Measures living organization: high only when local neighbors harmonize ($I_\\phi$) WITHOUT collapsing the whole population into one flat unison ($\\rho$). Peaks sharply on the living edge.",
+      description: "High values require both local agreement and global diversity. Test which one falls first as the coupling changes.",
       link: "/learn/01-coherence-theorem.html",
       learnHref: "/learn/01-coherence-theorem.html",
       linkLabel: "Core Journey · Lesson 01 →",
@@ -2284,7 +2294,7 @@ export const EQUATION_CATALOG = {
     rho: {
       name: "$\\rho$ — Global Phase Diversity",
       pronounce: "\"rho\"",
-      description: "How many distinct directions stay alive across the whole ring ($1 - |\\langle e^{i\\theta}\\rangle|$). Drops to $0$ when the lattice freezes into boring uniformity.",
+      description: "One minus the length of the mean arrow. Opposite pairs can give the same value as a whole circle of evenly spaced phases.",
       link: "/foundations/sections/02-capital.html",
       learnHref: "/learn/01-coherence-theorem.html",
       linkLabel: "Deep Dive in Core Law §02 →",
@@ -2298,9 +2308,9 @@ export const EQUATION_CATALOG = {
       linkLabel: "Deep Dive in BKT Transition →",
     },
     It: {
-      name: "$I(t) = dC/dt \\ge 0$ — Intelligence Flux",
+      name: "$I(t) = dC/dt$ — Proposed intelligence flux",
       pronounce: "\"I of t equals d C by d t\"",
-      description: "The rate at which a system climbs Coherence Capital over time. Under legal local coupling updates, coherence ascent acts as a physical organizing force.",
+      description: "The rate of change of a chosen score. Some dynamics guarantee ascent of a specified potential. The wider interpretation as intelligence remains open.",
       link: "/foundations/sections/04-coherence-theorem.html",
       learnHref: "/learn/01-coherence-theorem.html",
       linkLabel: "Deep Dive in Core Law §04 →",

@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Modes: A Network's Natural Wobbles",
+  "title": "The hidden notes in a pluck",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Eigenvalues as natural pitches — pluck a chain, step through graph modes, and build your own graph chord",
-  "description": "Explore eigenmodes and eigenvalues physically by plucking a six-mass spring chain, stepping through the spectral modes of a 12-node bridged network, and editing an interactive 8-node graph.",
+  "subtitle": "Move one mass and listen for the pattern that stays still.",
+  "description": "Pull one end of a chain and let go. A whole handful of rhythms begin at once. Move your finger just one place along the chain and one of those rhythms goes missing. Where did it go?",
   "prev": { "label": "Graphs & Spectra", "href": "/curriculum/graphs-spectra/" },
   "next": { "label": "02 · The Laplacian", "href": "/curriculum/graphs-spectra/sections/02-laplacian.html" },
   "prerequisites": [
@@ -23,46 +23,45 @@
   <span class="section-num">section 01 / 03 &middot; intermediate</span>
 </nav>
 
-<h1>Modes: a network's natural wobbles<span class="subtitle">Eigenvalues, finally, taught by plucking strings and editing graphs</span></h1>
+<h1>The hidden notes in a pluck<span class="subtitle">Move one mass and listen for the pattern that stays still.</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Here is what textbook notation hides: <strong>an eigenvalue is a stiffness &mdash; and for anything that rings, stiffness is pitch.</strong> A coupled system &mdash; a chain of springs, a drumhead, or an oscillator lattice &mdash; possesses a small set of invariant standing shapes, each vibrating at its own frequency. Only after you have plucked them, seen them, and heard them do we put their formal symbols on screen.</p>
+<p class="lead">Pull one end of a chain and let go. A whole handful of rhythms begin at once. Move your finger just one place along the chain and one of those rhythms goes missing. Where did it go?</p>
 
-<h2>1. A graph is who-nudges-whom</h2>
+<h2>Who can pull on whom?</h2>
+<p>A <strong>graph</strong> records which points are linked. The points are nodes and each link is an edge. Here six equal masses are the nodes. Five identical springs connect them in a row, with both ends free.</p>
 
-<p>Strip a network down to its coupling skeleton and you obtain a <strong>graph</strong>: nodes (oscillators, resonators, or state vectors) connected by edges carrying coupling strength $K_{ij}$. In this module unit edge weights suffice so that pure connectivity geometry does the talking.</p>
-
-<h2>2. Pluck it and listen to what it's made of</h2>
-
-<p>Six masses joined by five springs move in what looks like tangled motion when you pull one end. Yet that motion is an exact linear mixture of six orthogonal <dfn class="glossary-term" data-term="eigenmode">eigenmodes</dfn>: uniform drift ($k=0$), see-saw ($k=1$), S-curve ($k=2$), and higher ripples. Each mode evolves independently without trading energy across modes.</p>
+<h2>Find the missing pattern</h2>
+<p>A <dfn class="glossary-term" data-term="eigenmode">mode</dfn> is a pattern that can move on its own. The six masses have five vibrating modes and one way to shift together without stretching any spring. The meters show the five that ring.</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-springs">
-  <canvas id="canvas-springs" width="680" height="380"></canvas>
+  <canvas id="canvas-springs" width="680" height="380" aria-label="Six coupled masses and the energy of five vibrating modes"></canvas>
   <div class="controls" id="springs-controls">
+    <button id="springs-motion">Pause motion</button>
     <button id="pluck-end" class="primary">Pluck the end</button>
     <button id="pluck-1">Pluck mass 2</button>
     <button id="pluck-shape">Start in the see-saw shape</button>
   </div>
-  <figcaption>Six masses, five springs, free ends. Try <strong>Pluck mass 2</strong> (the S-curve meter stays zero because mass 2 sits on a node of that pattern) and <strong>Start in the see-saw shape</strong> (one pure eigenmode, ringing a single pitch). <span id="springs-readout" class="readout">&mdash;</span></figcaption>
+  <figcaption>Watch the S-curve meter when you pluck mass 2. That mass stays still in this pattern, so displacing it alone gives the pattern no energy. Starting in the see-saw shape excites just one mode. <span id="springs-readout" class="readout">&mdash;</span></figcaption>
 </figure>
 
-<h2>3. Networks are drums</h2>
-
-<p>A connected graph vibrates in its own set of spatial modes &mdash; just like the Chladni plates in <a href="{{ROOT}}/curriculum/sound-workshop/sections/02-chladni.html">the sound workshop</a> and <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">memory basins</a>. Below are two six-node cliques joined by a single bridge edge. Step through its modes from gentlest to stiffest:</p>
+<h2>Follow one pattern at a time</h2>
+<p>The next graph has twelve points in two groups. Step back to mode 0. Every point shifts by the same amount and stays there. Now step forward. In mode 1 the two groups rock against each other. Look closely for small differences within each group.</p>
 
 <figure class="interactive-panel" id="fig-modes">
-  <canvas id="canvas-modes" width="680" height="380"></canvas>
+  <canvas id="canvas-modes" width="680" height="380" aria-label="A twelve-node graph moving in the selected mode"></canvas>
   <div class="controls" id="modes-controls">
+    <button id="modes-motion">Pause motion</button>
     <button id="mode-prev">&#9664; mode</button>
     <button id="mode-next" class="primary">mode &#9654;</button>
   </div>
-  <figcaption>Live eigenvectors of the 12-node bridged graph. Mode 0 is uniform shift ($\lambda_0 = 0$, silent). Mode 1 bends only the bridge edge ($\lambda_1 = \lambda_2$ in spectral indexing) and oscillates slowest. <span id="modes-readout" class="readout">mode 1 &middot; &lambda; = &mdash;</span></figcaption>
+  <figcaption>Five of twelve modes are shown. The colours follow the sign of the pattern. We slow down the motion and shift the pitches into the audible range. <span id="modes-readout" role="status" class="readout">mode 1 &middot; &lambda; = &mdash;</span></figcaption>
 </figure>
 
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="layer-badge formalism">Read the mathematics</div>
 <div class="math-block" id="eq-eigen">
   <div class="eq-status-row">
     <span class="status-pill identity">Algebraic Identity</span>
@@ -73,30 +72,27 @@
   \htmlData{symbol=cos_chain}{\htmlClass{eq-symbol state}{v_k^{(\text{chain})}(i)}} &= \cos\!\left(\frac{k\pi(i + \tfrac{1}{2})}{n}\right)
   \end{aligned}
   $$
-  <p class="math-note">An <dfn class="glossary-term" data-term="eigenvector">eigenvector</dfn> $v_k$ preserves its spatial profile under the coupling operator $L$, merely scaling by its <dfn class="glossary-term" data-term="eigenvalue">eigenvalue</dfn> $\lambda_k$. For oscillatory dynamics $\ddot x = -L x$, oscillation frequencies equal $\sqrt{\lambda_k}$.</p>
+  <p class="math-note">An eigenvector $v_k$ gives the shape of the motion. The eigenvalue $\lambda_k$ measures stiffness here. For undamped unit masses the angular frequency is its square root. In the chain formula both $i$ and $k$ start at zero. Our mode 1 therefore has the second eigenvalue, written $\lambda_2$ when counting from one.</p>
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+    <span class="prov-note">Free ends and unit masses.</span>
   </div>
 </div>
 
-<h2>4. Now build your own graph</h2>
-
-<p>Click any node, then click another node to add or remove an edge between them. Watch the spectrum recompute live and listen to how closing loops raises stiffness while severing bridges sends $\lambda_2 \to 0$:</p>
+<h2>Build your own instrument</h2>
+<p>Choose Two squares + bridge. Select nodes 2 and 6 to remove their link. Select them again to put it back. Can you add a second crossing that keeps the groups together when you cut the first one?</p>
 
 <figure class="interactive-panel" id="fig-editor">
-  <canvas id="canvas-editor" width="680" height="420"></canvas>
+  <canvas id="canvas-editor" width="680" height="420" aria-label="A graph with eight numbered nodes and three pitch bars"></canvas>
+  <div class="controls" id="ed-nodes" role="group" aria-label="Choose two endpoints"><button type="button" id="ed-node-1" aria-label="Node 1">1</button><button type="button" id="ed-node-2" aria-label="Node 2">2</button><button type="button" id="ed-node-3" aria-label="Node 3">3</button><button type="button" id="ed-node-4" aria-label="Node 4">4</button><button type="button" id="ed-node-5" aria-label="Node 5">5</button><button type="button" id="ed-node-6" aria-label="Node 6">6</button><button type="button" id="ed-node-7" aria-label="Node 7">7</button><button type="button" id="ed-node-8" aria-label="Node 8">8</button></div>
   <div class="controls" id="editor-controls">
+    <button id="editor-motion">Pause motion</button>
     <button id="ed-ring">Ring</button>
     <button id="ed-path">Path</button>
     <button id="ed-clusters" class="primary">Two squares + bridge</button>
     <button id="ed-complete">Everyone-to-everyone</button>
   </div>
-  <figcaption>Click two nodes to toggle an edge, or choose a preset. When the graph breaks into disconnected components, $\lambda_2$ collapses to $0.000$ and the lowest voice vanishes. <span id="editor-readout" class="readout">&lambda;&#8322; = &mdash;</span></figcaption>
+  <figcaption>Tap two points or use the numbered buttons. The bars show pitches of the next three modes after the uniform shift. A second silent mode means the graph has come apart. <span id="editor-readout" role="status" class="readout">&lambda;&#8322; = &mdash;</span></figcaption>
 </figure>
 
-<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
-<div class="pedagogy-card">
-  <strong>Exact live computation &amp; research scale</strong>
-  <p>Every spectrum, eigenvector, and audio pitch $\propto \sqrt{\lambda}$ on this page is computed live via deflated power iteration on $cI - L$ (no pre-canned results). At full lattice scale (thousands of sites or high-dimensional state representations in <a href="{{ROOT}}/lohecore/">Track 3</a>), the exact same slow eigenmodes govern relaxation timescales and critical stability.</p>
-</div>
-
+<h2>What carries over?</h2>
+<p>The chain uses a cosine formula and a small amount of damping. For the other graphs a numerical solver finds the modes of the symmetric Laplacian. The same geometry can help explain a quieter process. <a href="{{ROOT}}/curriculum/graphs-spectra/sections/02-laplacian.html">What changes when the nodes exchange heat?</a></p>

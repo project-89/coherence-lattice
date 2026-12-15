@@ -46,11 +46,12 @@ function wrap(a) {
     onChange: v => { K = v; },
   });
 
+  document.querySelector('#ledger-controls input').setAttribute('aria-label', 'Stiffness K');
   function draw() {
     ctx.clearRect(0, 0, 680, 420);
     const x0 = 70, y0 = 40, w = 560, h = 300;
     const lnMin = Math.log(2.5), lnMax = Math.log(75);
-    const yMax = Math.max(2 * lnMax, 1.25 * Math.PI * lnMax) + 2;
+    const yMax = 1.2 * E1.at(-1) + 2;
     const X = ln => x0 + (ln - lnMin) / (lnMax - lnMin) * w;
     const Y = v => y0 + h - Math.max(0, v) / yMax * h;
 
@@ -71,24 +72,22 @@ function wrap(a) {
       ctx.beginPath(); ctx.arc(X(Math.log(R)), Y(K * E1[i]), 4, 0, Math.PI * 2); ctx.fill();
     });
     ctx.strokeStyle = palette.orange; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
-    const b = K * (E1[4] - Math.PI * slope1 / Math.PI * Math.log(RS[4]));
+    const b = K * E1.slice(2).reduce((sum, v, i) => sum + v - slope1 * Math.log(RS[i+2]), 0) / (E1.length-2);
     ctx.beginPath();
     ctx.moveTo(X(lnMin), Y(K * slope1 * lnMin + b));
     ctx.lineTo(X(lnMax), Y(K * slope1 * lnMax + b));
     ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = palette.orange;
-    ctx.fillText('cost (measured, slope ≈ πK)', X(lnMin) + 8, Y(K * slope1 * lnMax + b) + (K > 0.63 ? -8 : 18));
-
+    ctx.fillText('Cost · lattice data and fitted line', x0 + 12, y0 + 30);
     const eSlope = K * slope1;
-    const verdict = Math.abs(K - K_BKT) < 0.012 ? 'THE WALL — slopes tie'
-      : eSlope > 2 ? 'cost wins at every scale — vortices only in bound pairs'
-      : 'payoff wins at every scale — free vortices proliferate';
-    ctx.fillStyle = palette.textSoft; ctx.font = 'italic 13px serif'; ctx.textAlign = 'left';
-    ctx.fillText(verdict, x0 + 10, y0 + 22);
-
-    readout.textContent = `measured slope/K = ${slope1.toFixed(3)} (π = 3.142) · at this K: cost slope ${eSlope.toFixed(2)} vs payoff 2 · tie at K = 2/π = ${K_BKT.toFixed(3)}`;
+    const verdict = Math.abs(eSlope - 2) < 0.01 ? 'The slopes agree to within 0.01.'
+      : eSlope > 2 ? 'Cost grows faster.' : 'Entropy grows faster.';
+    readout.textContent = verdict + ' Fitted slope ' + eSlope.toFixed(3) + ' · continuum πK = ' +
+      (Math.PI*K).toFixed(3) + ' · entropy slope 2 · continuum tie at K = ' + K_BKT.toFixed(3);
   }
-  runWhenVisible(canvas, draw);
+  draw();
+  document.querySelector('#ledger-controls input').addEventListener('input', draw);
+  document.addEventListener('themechange', draw);
 })();
 
 // ============================================================
@@ -102,17 +101,23 @@ function wrap(a) {
   const L = 28;
   let th = new Float64Array(L * L);
   let K = 0.5;
-  let slider;
+  let slider, nvEMA = null, steps = 0;
+  const pause = document.getElementById('sim-pause');
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => { pause.textContent = paused ? 'Play' : 'Pause'; };
+  label();
+  pause.addEventListener('click', () => { paused = !paused; label(); });
 
-  function scatter() { for (let i = 0; i < L * L; i++) th[i] = Math.random() * 2 * Math.PI; }
+  function scatter() { steps = 0; nvEMA = null; for (let i = 0; i < L * L; i++) th[i] = Math.random() * 2 * Math.PI; }
   scatter();
 
   slider = makeSlider(document.getElementById('sim-controls'), {
     label: 'K (bond coupling)', min: 0.2, max: 1.5, step: 0.01, value: 0.5,
-    onChange: v => { K = v; },
+    onChange: v => { K = v; nvEMA = null; },
   });
-  document.getElementById('sim-below').addEventListener('click', () => { K = 0.5; slider.value = 0.5; });
-  document.getElementById('sim-above').addEventListener('click', () => { K = 1.2; slider.value = 1.2; });
+  document.querySelector('#sim-controls input').setAttribute('aria-label', 'Bond coupling K');
+  document.getElementById('sim-below').addEventListener('click', () => { nvEMA = null; K = 0.5; slider.value = 0.5; });
+  document.getElementById('sim-above').addEventListener('click', () => { nvEMA = null; K = 1.2; slider.value = 1.2; });
   document.getElementById('sim-rescatter').addEventListener('click', scatter);
 
   function gauss() {
@@ -129,22 +134,28 @@ function wrap(a) {
       nt[i] = th[i] + d * dt + noise * gauss();
     }
     th = nt;
+    steps++;
   }
+  document.getElementById('sim-step').addEventListener('click', () => {
+    paused = true;
+    label();
+    for (let n = 0; n < 120; n++) step();
+    nvEMA = null;
+    draw();
+  });
   function vortices() {
     const out = [];
     for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
       const xp = (x + 1) % L, yp = (y + 1) % L;
       const a = th[y * L + x], b2 = th[y * L + xp], c2 = th[yp * L + xp], d2 = th[yp * L + x];
       const w = wrap(b2 - a) + wrap(c2 - b2) + wrap(d2 - c2) + wrap(a - d2);
-      if (Math.abs(w) > 3) out.push({ x: x + 0.5, y: y + 0.5, q: Math.sign(w) });
+      if (Math.abs(w) > 3) out.push({ x: x + 1, y: y + 1, q: Math.sign(w) });
     }
     return out;
   }
 
-  let nvEMA = null;
-
   function draw() {
-    for (let s = 0; s < 6; s++) step();
+    if (!paused) for (let s = 0; s < 6; s++) step();
     ctx.clearRect(0, 0, 680, 440);
     const x0 = 160, y0 = 20, w = 380, cell = w / L;
     for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
@@ -163,6 +174,10 @@ function wrap(a) {
       ctx.stroke();
     }
     const vs = vortices();
+    // Count both signs independently. Adjacent marks may share a neighbour.
+    const charges = new Map(vs.map(({x,y,q})=>[(x%L) + (y%L)*L,q]));
+    const isolated = vs.filter(({x,y,q}) => [[1,0],[-1,0],[0,1],[0,-1]].every(
+      ([dx,dy]) => charges.get((x+dx)%L + ((y+dy)%L)*L) !== -q)).length;
     vs.forEach(v => {
       ctx.fillStyle = v.q > 0 ? palette.orange : palette.purple;
       ctx.beginPath(); ctx.arc(x0 + v.x * cell, y0 + v.y * cell, 4.5, 0, Math.PI * 2); ctx.fill();
@@ -170,9 +185,10 @@ function wrap(a) {
     });
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, w, w);
 
-    nvEMA = nvEMA === null ? vs.length : 0.95 * nvEMA + 0.05 * vs.length;
-    const regime = K < 0.75 ? 'a gas of free vortices' : K < 1.05 ? 'thinning out (crossover)' : 'rare, bound, short-lived';
-    readout.textContent = `K = ${K.toFixed(2)} · vortices now: ${vs.length} (mean ${nvEMA.toFixed(0)}) · ${regime}`;
+    if (nvEMA === null) nvEMA = vs.length;
+    else if (!paused) nvEMA += 0.05 * (vs.length - nvEMA);
+    readout.textContent = 'K = ' + K.toFixed(2) + ' · steps ' + steps + ' · vortices ' + vs.length + ' (recent mean ' +
+      nvEMA.toFixed(0) + ') · no opposite neighbour ' + isolated;
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
     ctx.fillText('orange +1 · purple −1 · found by measuring every plaquette’s winding', x0 + w / 2, y0 + w + 22);
   }

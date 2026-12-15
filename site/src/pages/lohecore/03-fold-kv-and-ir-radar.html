@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "M7+M8 Fold-KV & Analytical U(1) IR-Radar",
+  "title": "Fold-KV and IR-Radar",
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
-  "subtitle": "Analytical UV/IR Cutoff (θ_m B ≥ π/2, No Learned Weights), RG Semantic IVF (4.74×), 64K Streaming at 0.39% History, and Honest Gate 17C/Anderson Disclosures",
-  "description": "Live M7+M8 analytical U(1) IR-Radar simulator with Dirichlet boxcar attenuation, RG Semantic IVF vs contiguous tree dilution, multi-family Gate 15-17 benchmarks (Qwen3-8B, Gemma 4 26B, DeepSeek-V2-Lite MLA, 64K 0.39%), plus Gate 17C WITHHELD_OPUS_P0_2 and Anderson-IPR falsification.",
+  "subtitle": "Which clock hands survive an average?",
+  "description": "Change the block size to see the exact boxcar response. Compare indexing strategies and check recorded long-context results.",
   "wide": false,
   "prev": { "label": "Ch 02: Spectral Collapse & Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" },
   "next": { "label": "Ch 04: Gate 18 Portable Memory", "href": "/lohecore/04-gate18-portable-memory.html" },
@@ -26,32 +26,32 @@
   <span class="section-num">chapter 03 &middot; fold-kv &amp; ir-radar</span>
 </nav>
 
-<h1>Fold-KV &amp; Analytical $U(1)$ IR-Radar<span class="subtitle">Coarse-Graining Cold History Without Neural Network Retraining ($4.74\times$ Semantic IVF, $0.39\%$ History at 64K)</span></h1>
+<h1>Finding a clue in a long story<span class="subtitle">Which clock hands survive an average?</span></h1>
 
 <p class="lead">
-  Block-averaging <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> keys over $B$ tokens acts as an analytical low-pass filter: fast UV frequencies ($\theta_m B \ge \pi/2$) dephase and cancel via the Dirichlet boxcar kernel, leaving slow IR modes as a compact $54$-byte compass for 3-bit KIVI cold memory—achieving $4.74\times$ node reduction via <dfn class="glossary-term" data-term="semantic_ivf">RG Semantic IVF</dfn> and $12/12$ 64K recall at $0.39\%$ history, while explicitly disclosing <code>Gate 17C</code> (<code>WITHHELD_OPUS_P0_2</code>) and the Anderson-IPR falsification.
+  Somewhere near the start of a book is the line you need. You could reread every page. Or you could keep a small index, use it to find likely pages, and read those in detail. What should the index remember?
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch3-intuition">
-  <h2 id="ch3-intuition">1. Intuition &middot; Why Slow Clock Hands Survive Averaging</h2>
+  <h2 id="ch3-intuition">1. An index built from slow turns</h2>
   <div class="pedagogy-card">
     <p>
-      In Chapter 01 you saw that RoPE spins fast UV clock hands wildly from token to token while slow IR hands drift gently across pages. Suppose you want to summarize a block of $B = 32$ past tokens into one tiny hot index pointing into a 3-bit KIVI cold store. If you average all frequencies inside the block, the fast UV hands point every which way and cancel to zero—leaving only noise. Worse, min/max bounding boxes (like Quest) inflate around those wild UV oscillations, wasting $136$ bytes per block and hallucinating false matches.
+      Draw an arrow for each of 32 consecutive positions. With a slow <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> turn, the arrows stay close together. Their average still points somewhere. With a quick turn, some arrows face opposite ways and cancel.
     </p>
     <p>
-      <dfn class="glossary-term" data-term="ir_radar">Analytical $U(1)$ IR-Radar (<code>M7+M8</code>)</dfn> simply drops every fast UV plane above the exact analytical cutoff $\theta_m B \ge \pi/2$ and keeps only the slow IR centroid—a crisp $54$-byte compass (<code>100/128</code> dims on <code>Qwen3-8B</code>, <code>98/128</code> on <code>R1-Distill-Llama-8B</code>, <code>400/512</code> on <code>Gemma 4</code>). And when sequences reach $32\text{K–}64\text{K}$, <dfn class="glossary-term" data-term="semantic_ivf">RG Semantic IVF</dfn> clusters fine $B=32$ centroids by meaning instead of contiguous position, avoiding the 15-token needle dilution that breaks contiguous $B=256$ trees.
+      <dfn class="glossary-term" data-term="ir_radar">IR-Radar</dfn> keeps the slow pairs of coordinates as clues to where the original keys and values might be useful. The fast pairs are often called UV. The boundary at $\theta_m B=\pi/2$ is a design choice. A quarter turn still leaves a substantial average.
     </p>
   </div>
 </section>
 
 <section aria-labelledby="ch3-interactive">
-  <h2 id="ch3-interactive">2. Interactive &middot; Live IR-Radar, Semantic IVF &amp; Gate 15–17 Benchmarks</h2>
+  <h2 id="ch3-interactive">2. Build the index, then test its limits</h2>
 
-  <h3>1. Live Analytical $U(1)$ IR-Radar Simulator</h3>
+  <h3>Which pairs make the cut?</h3>
   <p class="no-indent">
-    Slide block size $B$ and switch frozen architectures ($dK/dt = 0$) to compute the exact Dirichlet boxcar attenuation $A(\theta_m, B)$ across every RoPE plane and watch the fixed-threshold analytical cutoff $\theta_m B = \pi/2$ (no learned weights) separate dephased UV modes from the coherent IR compass.
+    Choose a frozen architecture ($dK/dt = 0$) and double the block size. Find the new boundary. Count the coordinates still kept. What happened to the average length of an arrow from a pair near the old boundary?
   </p>
 
   <figure class="interactive-panel" id="fig-ir-radar">
@@ -71,14 +71,14 @@
       </div>
     </div>
     <figcaption>
-      Exact boxcar attenuation $A(\theta_m, B)$ and analytical $\theta_m B \ge \pi/2$ boundary. Architecture-aware rule checks <code>hasattr(attn, 'k_norm')</code> to select <code>ir_centroid_norm</code> vs <code>content_ir_only_box</code>.
+      The curve gives the exact length of the mean for a unit arrow turning at a constant rate. Content can change in real keys. The byte estimates scale from a reference layout. They exclude the stored history and are illustrative.
       <span class="readout" id="radar-readout">B = 32 · IR dims = 100/128 · radar ≈ 54 B/blk</span>
     </figcaption>
   </figure>
 
-  <h3>2. RG Semantic IVF ($4.74\times$) vs. Contiguous Tree Needle Dilution</h3>
+  <h3>Group passages by position or by similarity?</h3>
   <p>
-    Toggle between <strong>RG Semantic IVF</strong> and a <strong>Contiguous $B=256$ Tree</strong>, and move the 15-token needle across a 32K context to see why contiguous averaging dilutes small needles while semantic IVF preserves $20/20$ strict recall scanning only $214.3$ nodes.
+    Slide the short clue along the strip. A contiguous tree groups adjacent passages. A <dfn class="glossary-term" data-term="semantic_ivf">semantic index</dfn> groups passages by similarity, even if they are far apart. The strip is a schematic with assigned heights. The bars below it are measurements from separate trials and stay fixed as the clue moves.
   </p>
 
   <figure class="interactive-panel" id="fig-semantic-ivf">
@@ -97,14 +97,14 @@
       </div>
     </div>
     <figcaption>
-      On 32K history (<code>1016</code> blocks), RG Semantic IVF scans $214.3$ nodes ($4.74\times$ reduction) with $20/20$ strict 1-needle accuracy (McNemar $p = 0.0020$ vs contiguous tree $10/20$).
+      The 32K test compared an average of $214.3$ nodes visited against $1016$ for a flat index, a $4.74\times$ reduction. Strict recall was $20/20$ for semantic grouping and $10/20$ for the contiguous tree (McNemar $p=0.0020$).
       <span class="readout" id="ivf-readout">RG Semantic IVF: 20/20 strict 1N · 214.3 nodes (4.74×)</span>
     </figcaption>
   </figure>
 
-  <h3>3. Multi-Family Gate 15–17 Benchmark Explorer</h3>
+  <h3>Does the result carry to another model?</h3>
   <p class="no-indent">
-    Select among audited frozen-checkpoint ($dK/dt = 0$) evaluations from <code>lohecore_compression.json</code>—including dense, MoE (with the honest <code>k=4</code> tie), DeepSeek-V2-Lite MLA, and 64K content-rebased streaming.
+    Choose a test in the menu and compare methods at the same retrieval budget. Look for the tie at $k=4$ in the mixture-of-experts result. A win on one architecture need not survive a change in how keys are normalized.
   </p>
   <figure class="interactive-panel" id="fig-gate16-bench">
     <canvas id="canvas-gate16-bench" width="720" height="320" aria-label="Measured Gate 16A, 16B, 17A, and 17D retrieval benchmarks"></canvas>
@@ -121,7 +121,7 @@
       </div>
     </div>
     <figcaption>
-      Hydrated directly from <code>gates_16_17</code> in <code>lohecore_compression.json</code>. All runs operate on frozen pretrained checkpoints ($dK/dt = 0$) with 3-bit KIVI cold KV.
+      The chart uses the gates 16–17 records in <code>lohecore_compression.json</code>. The checkpoints were frozen during evaluation.
       <span class="readout" id="bench-readout">Qwen3-8B: IR-Radar k=4 beats Quest k=4 (45/50 vs 7/50, p=7.46e-11)</span>
     </figcaption>
   </figure>
@@ -131,7 +131,7 @@
   <h2 id="ch3-formalism">3. Formalism &middot; Dirichlet Kernel &amp; Architecture-Aware Radar</h2>
   <div class="equation-block" id="eq-ir-radar">
     <div class="eq-status-row">
-      <span class="status-pill identity">Algebraic + Empirical (0 Lean Nodes)</span>
+      <span class="status-pill identity">Algebraic identity and empirical tests</span>
     </div>
     <div style="margin-bottom:6px;">
       $$
@@ -147,17 +147,17 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">In words</span>
-      Block averaging over $B$ tokens acts as a low-pass renormalization filter on $U(1)^{d_h/2}$: planes with $\theta_m B \ge \pi/2$ cancel, while planes with $\theta_m B &lt; \pi/2$ preserve a phase-coherent centroid. Architecture selection reads <code>hasattr(attn, 'k_norm')</code> to apply normalized centroid radar on Qwen3/Gemma 4 or IR-only content bounds on un-normed Llama.
+      Average $B$ identical unit arrows rotated by successive multiples of $\theta_m$. The geometric sum gives the length above. For $B \gt 1$ the first full cancellation occurs at $\theta_m=2\pi/B$. The index starts excluding coordinates much earlier, at $\theta_m B=\pi/2$. Its selection rule also depends on whether the architecture normalizes keys.
     </div>
     <div class="eq-provenance">
       <span>Verification:</span>
-      <span class="prov-note">0 Lean nodes — analytical Dirichlet filter &amp; Gate 15–17 benchmarks (unformalized)</span>
+      <span class="prov-note">The filter follows from the sum of a geometric series. Gates 15–17 test the implementation.</span>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="ch3-evidence">
-  <h2 id="ch3-evidence">4. Verified Ledger &amp; Withheld / Falsified Checks</h2>
+  <h2 id="ch3-evidence">4. Recall, failures and withheld results</h2>
   <div class="table-scroll">
     <table class="evidence-table">
       <thead>

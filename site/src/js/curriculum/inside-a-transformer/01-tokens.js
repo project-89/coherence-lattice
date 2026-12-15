@@ -1,5 +1,7 @@
 import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
 
+import { steerArrow } from './keyboard.js';
+
 function canvasPos(canvas, W, e) {
   const rect = canvas.getBoundingClientRect();
   const t = e.touches ? e.touches[0] : e;
@@ -20,6 +22,7 @@ const WORDS = [
   const readout = document.getElementById('token-readout');
   const cx = 240, cy = 170, s = 120;
   let ax = 0.55, ay = 0.65;
+  steerArrow(canvas, () => [ax, ay], (x, y) => { ax = x; ay = y; }, 0.01, 1.35);
   let dragging = false;
 
   function onDown(e) { dragging = true; onMove(e); e.preventDefault(); }
@@ -28,6 +31,7 @@ const WORDS = [
     const [mx, my] = canvasPos(canvas, 680, e);
     ax = (mx - cx) / s; ay = (cy - my) / s;
     const L = Math.hypot(ax, ay);
+    if (L < 0.01) { ax = 0.01; ay = 0; }
     if (L > 1.35) { ax = ax / L * 1.35; ay = ay / L * 1.35; }
     e.preventDefault();
   }
@@ -100,6 +104,7 @@ const WORDS = [
   const DIST_COLOR = { warm: 'orange', cold: 'blue', sky: 'purple' };
 
   let px = 0.5, py = -0.4;
+  steerArrow(canvas, () => [px, py], (x, y) => { px = x; py = y; }, 0.01, 1.2);
   let dragging = false;
   function onDown(e) { dragging = true; onMove(e); e.preventDefault(); }
   function onMove(e) {
@@ -107,6 +112,7 @@ const WORDS = [
     const [mx, my] = canvasPos(canvas, 680, e);
     px = (mx - cx) / s; py = (cy - my) / s;
     const L = Math.hypot(px, py);
+    if (L < 0.01) { px = 0.01; py = 0; }
     if (L > 1.2) { px = px / L * 1.2; py = py / L * 1.2; }
     e.preventDefault();
   }

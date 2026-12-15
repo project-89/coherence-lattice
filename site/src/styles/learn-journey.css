@@ -1,0 +1,146 @@
+/* The introductory journey. The meadow has a fixed dusk palette in both themes. */
+.page:has(> .learn-path) { max-width: 1200px; }
+.page:has(> .learn-chapter) { max-width: 960px; background-image: none; }
+.learn-path .meadow {
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #041924;
+  color: #fff7e7;
+  min-height: clamp(490px, 57vh, 700px);
+  padding: 64px 6% 95px;
+  border-radius: 10px;
+}
+.meadow canvas { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -1; }
+.meadow .chapter-label { color: #ffd493; }
+.meadow h1, .learn-chapter h1 {
+  color: inherit;
+  font: 390 clamp(2.7rem, 5.1vw, 4.25rem)/1.04 var(--font-display);
+  margin: .4em 0 .25em;
+  letter-spacing: -.04em;
+}
+.meadow h1 em { color: #ffd493; }
+.meadow-copy { width: 50%; }
+.meadow-copy p { font: 390 1rem/1.6 var(--font-sans); width: min(95%, 22rem); }
+.meadow-controls { display: flex; gap: 12px; margin-top: 30px; }
+.meadow-controls button {
+  cursor: pointer;
+  background: #08212b80;
+  color: inherit;
+  border-radius: 40px;
+  border: 1px solid #ffefcd80;
+  padding: 13px 22px;
+  font: 520 .83rem/1.3 var(--font-sans);
+}
+#meadow-join { color: #031521; background: #f5cf91; border-color: transparent; }
+.meadow-controls button:hover, #meadow-join:hover { background: #fff5de; color: #031521; }
+#meadow-description {
+  position: absolute;
+  bottom: 5%;
+  left: 6%;
+  right: 6%;
+  margin: 0;
+  font: 420 .84rem/1.45 var(--font-sans);
+}
+.trail-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; padding: 4rem 3% 2rem; }
+.trail-intro > div + div { padding-top: 1.8rem; }
+.learn-path h2, .learn-chapter h2 {
+  font: 410 clamp(2.1rem, 3.6vw, 3.25rem)/1.1 var(--font-display);
+  letter-spacing: -.036em;
+  margin: .4em 0 .34em;
+}
+.trail-intro em, .learn-chapter h1 em { color: var(--brass); font-weight: 380; }
+.learn-path p, .learn-chapter p { text-indent: 0; }
+.trail-intro p, .trail-list > p, .learn-chapter > p { font-size: 1.12rem; line-height: 1.65; }
+.meadow-note, .trail-library, .trail-list { margin: 0 3%; }
+.meadow-note { border-block: 1px solid var(--rule-strong); }
+.meadow-note summary, .lesson-more > summary {
+  font: 475 1.12rem/1.35 var(--font-display);
+  cursor: pointer;
+  color: var(--text);
+  padding: 20px 0;
+}
+.meadow-note summary::marker, .lesson-more summary::marker { color: var(--brass); }
+.trail-library, .trail-list { padding-top: 4rem; }
+#journey-progress-summary { font: .8rem/1.5 var(--font-sans); color: var(--text-soft); margin-bottom: 2rem; }
+.trail-stop {
+  display: grid;
+  grid-template-columns: 30% 1fr auto;
+  align-items: center;
+  gap: 4%;
+  color: inherit;
+  padding: 24px 0;
+  border-block: 1px solid var(--rule);
+  margin-top: -1px;
+}
+.trail-stop .journey-visual { margin: 0; width: 100%; border-radius: 5px; height: 145px; }
+.trail-stop .journey-meta {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font: 500 .68rem/1 var(--font-sans);
+  color: var(--brass);
+}
+.trail-stop h3, .trail-library strong { font: 450 1.55rem/1.14 var(--font-display); letter-spacing: -.026em; margin: 14px 0 6px; }
+.trail-stop p, .trail-library a span { margin: 0; color: var(--text-soft); font-size: .97rem; line-height: 1.5; }
+.trail-arrow { font-size: 1.75rem; color: var(--brass); }
+.trail-stop:hover h3, .trail-library a:hover strong, .meadow-note summary:hover, .lesson-more summary:hover { color: var(--brass); }
+.trail-library a { display: grid; align-items: center; grid-template-columns: 45% 1fr; gap: 12px; padding: 17px 0; border-color: var(--rule); color: inherit; }
+.trail-library strong { margin: 0; font-size: 1.28rem; }
+.trail-library strong::after { content: ' →'; color: var(--brass); }
+.learn-chapter { padding-top: 1rem; }
+.learn-chapter .chapter-label { display: flex; gap: 16px; align-items: center; font-size: .67rem; }
+.learn-chapter .chapter-label a { color: inherit; }
+.learn-chapter h1 { color: var(--text); margin-block: .49em .4em; font-size: clamp(2.6rem, 5vw, 4.04rem); }
+.learn-chapter > p { max-width: 66ch; }
+.learn-chapter .try-this { border-left: 2px solid var(--brass); padding-left: 16px; color: var(--text-soft); font: 400 .94rem/1.62 var(--font-sans); }
+.learn-chapter .try-this strong { color: var(--text); font-weight: 550; }
+.learn-chapter h2 { font-size: clamp(1.76rem, 3.5vw, 2.65rem); margin-top: 1.4em; }
+.learn-chapter .learn-toy-stage { margin: 1.5rem 0 2rem; border-radius: 12px; padding: 18px; }
+.learn-chapter .learn-controls-bar button { border-radius: 22px; min-height: 40px; }
+.learn-chapter .learn-controls-bar button.primary { color: var(--cta-fg); background: var(--cta-bg); border-color: var(--cta-bg); }
+.learn-chapter .learn-status-line { font: 420 .84rem/1.55 var(--font-sans); }
+.learn-chapter .learn-toy-stage figcaption { font-family: var(--font-serif); font-size: .92rem; line-height: 1.55; }
+.learn-chapter .recall-check { margin: 2.2rem 0; border-radius: 10px; padding: clamp(18px,3vw,36px); }
+.learn-chapter .recall-question { font: 430 1.48rem/1.26 var(--font-display); }
+.learn-chapter .recall-kicker { font: 520 .72rem/1.5 var(--font-sans); letter-spacing: .12em; color: var(--brass); }
+.learn-chapter .recall-option { font: 400 .91rem/1.58 var(--font-sans); }
+.lesson-more { border-top: 1px solid var(--rule-strong); }
+.lesson-more[open] { padding-bottom: 20px; }
+.lesson-more li { overflow-wrap: anywhere; }
+.lesson-next { margin-top: 2.5rem; border-top: 1px solid var(--rule); padding: 32px 0 0; }
+.lesson-next p { color: var(--text-soft); margin: 10px 0; }
+.lesson-next a { font: 420 clamp(1.5rem, 3vw, 2rem)/1.3 var(--font-display); color: var(--brass); border: none; }
+@media (max-width: 790px) {
+  .learn-path .meadow { min-height: 640px; align-items: start; padding-top: 42px; }
+  .meadow-copy { width: 100%; }
+  .meadow h1 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
+  .meadow-controls { gap: 8px; margin-top: 20px; }
+  .meadow-controls button { padding: 11px 15px; font-size: .77rem; }
+  .meadow-copy p { font-size: .92rem; }
+  #meadow-description { bottom: 4%; font-size: .76rem; }
+  .trail-intro, .trail-library a { grid-template-columns: auto; gap: 0; }
+  .trail-intro > div + div { padding-top: 0; }
+  .trail-intro, .trail-library, .trail-list { padding-top: 2.6rem; }
+  .trail-stop { grid-template-columns: 1fr; gap: 18px; }
+  .trail-stop .journey-visual { height: 175px; }
+  .trail-stop h3 { font-size: 1.43rem; margin-top: 12px; }
+  .trail-arrow { display: none; }
+  .learn-chapter .learn-toy-stage { padding: 10px; }
+  .learn-chapter .learn-controls-bar button { white-space: normal; min-height: 42px; }
+  .learn-chapter .chapter-label { font-size: .59rem; letter-spacing: .12em; }
+  .learn-chapter > p, .trail-intro p, .trail-list > p { font-size: 1.02rem; }
+  .learn-chapter .try-this { font-size: .89rem; }
+  .learn-chapter .recall-option { font-size: .86rem; }
+  .learn-path .trail-library a span { margin-top: 7px; }
+}
+@media (max-width: 420px) {
+  .learn-path .meadow { padding-top: 34px; }
+  .meadow-controls button { padding: 10px 11px; font-size: .74rem; }
+}
+.learn-chapter .lesson-deeper { font: 480 .91rem/1.6 var(--font-sans); margin: 1rem 0; }
+.learn-chapter .lesson-deeper a { color: var(--brass); }

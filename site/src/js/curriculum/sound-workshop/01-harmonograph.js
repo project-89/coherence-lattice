@@ -23,12 +23,13 @@ import { setupHiDPICanvas, runWhenVisible, palette, makeSoundToggle, makeVoices 
 
   let thx = 0, thy = offset, t = 0;
   let vx = F0, vy = F0;
-  let psiDot = 0;
+  let psiDot = 0, settled = 0;
   let trace = [];
   const CAP = 9000;
 
   function resetPen(clear = true) {
-    thx = 0; thy = offset * p; t = 0;
+    thx = 0; thy = offset; t = 0; settled = 0;
+    vx = p*F0; vy = q*F0*(1+detune);
     if (clear) trace = [];
   }
 
@@ -43,21 +44,25 @@ import { setupHiDPICanvas, runWhenVisible, palette, makeSoundToggle, makeVoices 
   document.getElementById('drop-pen').addEventListener('click', () => resetPen());
 
   offSlider.addEventListener('input', () => {
+    settled = 0;
     const nv = parseFloat(offSlider.value) * Math.PI / 180;
     thy += (nv - offset); offset = nv;
     offVal.textContent = offSlider.value + '°';
     trace = [];
   });
   detSlider.addEventListener('input', () => {
+    settled = 0;
     detune = parseFloat(detSlider.value) / 100;
     detVal.textContent = parseFloat(detSlider.value).toFixed(1) + '%';
   });
   dampSlider.addEventListener('input', () => {
+    settled = 0;
     damp = parseFloat(dampSlider.value);
     dampVal.textContent = damp.toFixed(2);
     resetPen();
   });
   kSlider.addEventListener('input', () => {
+    settled = 0;
     K = parseFloat(kSlider.value);
     kVal.textContent = K.toFixed(3);
   });
@@ -71,7 +76,8 @@ import { setupHiDPICanvas, runWhenVisible, palette, makeSoundToggle, makeVoices 
     thx += dthx * dt; thy += dthy * dt; t += dt;
     vx = 0.95 * vx + 0.05 * (dthx / (2 * Math.PI));
     vy = 0.95 * vy + 0.05 * (dthy / (2 * Math.PI));
-    psiDot = 0.97 * psiDot + 0.03 * (q * dthx - p * dthy);
+    psiDot = q*dthx - p*dthy;
+    settled = Math.abs(psiDot)<0.002 ? settled+dt : 0;
     const env = Math.exp(-damp * t);
     if (env > 0.02) {
       trace.push({ x: Math.sin(thx) * env, y: Math.sin(thy) * env });
@@ -113,15 +119,14 @@ import { setupHiDPICanvas, runWhenVisible, palette, makeSoundToggle, makeVoices 
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px "Charter", serif'; ctx.textAlign = 'left';
     ctx.fillText(`ratio ${p} : ${q}`, 16, 22);
 
-    const drift = Math.abs(psiDot) * 3.6;
-    const resting = damp > 0 && Math.exp(-damp * t) <= 0.02;
-    let msg;
-    if (resting) msg = 'pen at rest — press Drop the pen';
-    else if (detune < 0.0005) msg = 'still life — no detune, nothing to fight';
-    else if (drift < 0.1) msg = 'LOCKED — drift 0.00, the figure holds still';
-    else msg = `precessing — drift ${drift.toFixed(2)} rad/s`;
+    const drift = Math.abs(psiDot);
+    const threshold = 2*Math.PI*F0*p*q*Math.abs(detune)/(p+q);
+    const resting = damp > 0 && Math.exp(-damp*t)<=0.02;
+    const quiet = K>=threshold && settled>1;
+    const state = resting ? 'Pen at rest' : K<threshold ? 'Slipping' : quiet ? 'Steady ratio' : 'Watch the gap';
+    const msg = `${state} · drift ${drift.toFixed(3)} rad/s · threshold ${threshold.toFixed(3)}`;
     readout.textContent = msg;
-    ctx.fillStyle = drift < 0.03 && detune >= 0.0005 && !resting ? palette.green : palette.textFaint;
+    ctx.fillStyle = quiet && !resting ? palette.green : palette.textFaint;
     ctx.font = '12px "SF Mono", monospace';
     ctx.fillText(msg, 16, 414);
 

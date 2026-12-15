@@ -11,11 +11,13 @@ wireEquation('eq-sphere-ln', {
   std: {
     name: '1/√d — isotropic concentration scale',
     pronounce: '"one over the square root of d"',
-    description: 'Two independent isotropic unit vectors in $\\mathbb{R}^d$ have inner product variance $1/d$, setting the universal dead-head scale $\\tau \\propto 1/\\sqrt{d}$.',
+    description: 'Two independent isotropic unit vectors in $\\mathbb{R}^d$ have inner product variance $1/d$, a random-direction baseline, with no guarantee for real attention heads. A historical rule used $\\tau \\propto 1/\\sqrt{d}$.',
     link: '/lohecore/02-spectral-collapse-and-bundle.html',
     linkLabel: 'Applied in Track 3 Coupling Manifold →',
   },
 });
+
+import { steerArrow } from './keyboard.js';
 
 function canvasPos(canvas, W, e) {
   const rect = canvas.getBoundingClientRect();
@@ -30,7 +32,8 @@ function canvasPos(canvas, W, e) {
   const ctx = setupHiDPICanvas(canvas, 680, 340);
   const readout = document.getElementById('norm-readout');
   const cx = 250, cy = 170, R = 105;
-  let px = 1.6, py = 0.6;
+  let px = 1.35, py = 0.6;
+  steerArrow(canvas, () => [px, py], (x, y) => { px = x; py = y; }, 0.05, 1.55);
   let dragging = false;
 
   function onDown(e) { dragging = true; onMove(e); e.preventDefault(); }
@@ -40,7 +43,7 @@ function canvasPos(canvas, W, e) {
     px = (mx - cx) / R; py = (cy - my) / R;
     const L = Math.hypot(px, py);
     if (L > 1.55) { px = px / L * 1.55; py = py / L * 1.55; }
-    if (L < 0.05) { px = 0.05; py = 0; }
+    if (L < 0.05) { px = L ? .05 * px / L : .05; py = L ? .05 * py / L : 0; }
     e.preventDefault();
   }
   function onUp() { dragging = false; }

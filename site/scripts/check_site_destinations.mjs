@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+// Run after npm run build. Local only unless --external is requested.
+// node scripts/check_site_destinations.mjs [dist-directory] [--json] [--external]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { discoverSite } from '../qa/lib/discover.mjs';
+import { matchRedirect } from '../qa/lib/server.mjs';
+
+const args = process.argv.slice(2);
+const dir = args.find(arg => !arg.startsWith('--')) ?? fileURLToPath(new URL('../dist/', import.meta.url));
+const site = discoverSite(dir);
+if (!site.routes.length) throw Error('No built HTML found in ' + dir);
+const read = route => fs.readFileSync(path.join(site.rootDir, route), 'utf8');
+const data = new Map(site.dataFiles.map(f => [f.relPath, JSON.parse(read(f.relPath))]));
+const registry = data.get('/data/lean_foundation.json');
+const declarations = new Set(registry?.nodes.map(n => n.decl));
+const modules = new Set([...(registry?.modules ?? []), ...(registry?.frontier_modules ?? [])].map(m => m.id));
+const pages = new Map();
+const links = [];
+const external = new Set();
+const errors = [];
+const origin = new URL(process.env.SITE_URL || process.env.URL || 'https://lattice.project89.org').origin;
+const counts = { pages: site.routes.length, anchors: 0, downloads: 0, controls: 0, local: 0, fragments: 0, generated: 0, declarations: 0, modules: 0, scriptLinks: 0, external: 0 };
+
+// Only read the emitted markup. Script templates can otherwise create phantom
+// anchors and links. Handle quoted attributes containing >, including inline SVG.
+function decode(s) {
+  return s.replace(/&(amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi, (_,key) => {
+    if (key[0] === '#') return String.fromCodePoint(Number('0' + key.slice(1)));
+    return { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' }[key.toLowerCase()];
+  });
+}
+for (const {route} of site.routes) {
+  const html = read(route);
+  const ids = new Set();
+  pages.set(route, {ids, html, generated:new Set()});
+  const tags = /<!--[\s\S]*?-->|<([a-z][\w:-]*)\b((?:"[^"]*"|'[^']*'|[^"'>])*)>/gi;
+  for (let m; (m = tags.exec(html)); ) {
+    if (!m[1]) continue;
+    const tag = m[1].toLowerCase();
+    const attrs = new Map();
+    for (const a of m[2].matchAll(/\s([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+)))?/g)) {
+      attrs.set(a[1].toLowerCase(), decode(a[2] ?? a[3] ?? a[4] ?? ''));
+    }
+    if (['script','style','textarea','template'].includes(tag)) {
+      const end = html.indexOf('</'+tag+'>', tags.lastIndex);
+      if (end >= 0) tags.lastIndex = end + tag.length + 3;
+    }
+    if (attrs.get('id')) ids.add(attrs.get('id'));
+    if (tag === 'a' && attrs.get('name')) ids.add(attrs.get('name'));
+    if (tag === 'a' || tag === 'area') {
+      if (!attrs.get('href') || attrs.get('href') === '#') {
+        if (attrs.get('role') === 'button' || attrs.has('onclick') || (attrs.has('name') && !attrs.has('href'))) {
+          counts.controls++;
+          continue;
+        }
+        errors.push({from:route, url:attrs.get('href') ?? '', reason:'anchor without a destination'});
+        continue;
+      }
+      counts.anchors++;
+      if (attrs.has('download')) counts.downloads++;
+    }
+    for (const name of ['href','src','poster','action','xlink:href']) {
+      if (attrs.has(name)) links.push([route,attrs.get(name)]);
+    }
+  }
+}
+
+// A generated identifier is valid only if the corresponding page still
+// renders that identifier and handles fragment navigation after its fetch.
+function dynamic(route, template, keys) {
+  const page = pages.get(route);
+  if (page?.html.includes(template) && page.html.includes('hashchange')) {
+    for (const k of keys) if (k) page.generated.add(k);
+  }
+}
+const eco = data.get('/data/ecosystem_sync.json');
+const terms = data.get('/data/glossary.json')?.terms ?? [];
+dynamic('/glossary.html', 'id="${esc(slug)}"', terms.map(t => t.key));
+dynamic('/contribute/index.html', 'id="${esc(it.id)}"', eco?.open_problems?.map(t => t.id) ?? []);
+dynamic('/ecosystem/index.html', 'id="${esc(row.id)}"', eco?.program_map?.map(t => t.id) ?? []);
+
+// Search, study plans, lesson files, paper pages and agent feeds publish
+// root-relative URLs, some of which have no static anchor in the HTML.
+function visit(value, from) {
+  if (Array.isArray(value)) value.forEach((v,i) => visit(v,from+'['+i+']'));
+  else if (value && typeof value === 'object') {
+    for (const [key,v] of Object.entries(value)) visit(v,from+'.'+key);
+  } else if (typeof value==='string' && (value.startsWith('/') || /^https?:\/\/\S+$/.test(value))) {
+    links.push([from,value]);
+  }
+}
+for (const [name,doc] of data) visit(doc,name);
+for (const name of ['/.well-known/agent.json','/routes.json']) {
+  if (fs.existsSync(path.join(site.rootDir,name))) visit(JSON.parse(read(name)),name);
+}
+for (const t of terms) {
+  for (const decl of t.lean_decls ?? []) links.push(['/glossary.html','/lean/explorer.html?node='+encodeURIComponent(decl)]);
+}
+
+// Match the static QA server's forced rules, files, directory indexes and
+// ordinary redirects in that order. Keep an exact-case index even on macOS.
+const files = new Set(fs.readdirSync(site.rootDir,{recursive:true,withFileTypes:true})
+  .filter(f=>f.isFile()).map(f=>'/'+path.relative(site.rootDir,path.join(f.parentPath,f.name)).split(path.sep).join('/')));
+
+// Include the plain-text agent feeds and legacy bookmarks. Exercise splats
+// against actual files so the check also detects a missing target directory.
+for (const name of ['/llms.txt','/llms-full.txt','/agents.txt']) {
+  if (!files.has(name)) continue;
+  for (const [,url] of read(name).matchAll(/(?:^|[\s`(])(\/[\w.?#%=&/-]+)/gm)) {
+    if (url.slice(1).includes('/') || url.includes('.')) links.push([name,url.replace(/\.+$/,'')]);
+  }
+}
+for (const {from,to} of site.redirects) {
+  if (!from.includes('*')) {
+    links.push(['/_redirects',from],['/_redirects',to]);
+  } else {
+    const [prefix] = to.split(':splat');
+    const targets = [...files].filter(f=>f.startsWith(prefix)&&f.endsWith('.html'));
+    if (!targets.length) errors.push({from,url:to,reason:'empty wildcard redirect target'});
+    for (const f of targets) links.push(['/_redirects',from.replace('*',f.slice(prefix.length))]);
+  }
+}
+for (const file of files) {
+  if (!file.endsWith('.css')) continue;
+  for (const [,url] of read(file).matchAll(/\burl\(\s*["']?([^"'()\s]+)["']?\s*\)/g))
+    if (!url.startsWith('data:') && !url.startsWith('#')) links.push([file,url]);
+}
+
+// Literal destinations in tooltips, lab symbols, menus and theorem cards.
+// Skip partial strings that are followed by concatenation or interpolated.
+for (const file of files) {
+  if (!file.startsWith('/js/') || !file.endsWith('.js')) continue;
+  const destinations = /\b(?:link|href|url)\s*[:=]\s*(["'`])(\/[^"'`$\s]*)\1(?!\s*\+)/g;
+  for (const [, ,url] of read(file).matchAll(destinations)) {
+    links.push([file,decode(url)]);
+    counts.scriptLinks++;
+  }
+}
+function check(from, raw) {
+  const url = new URL(raw, new URL(from,origin));
+  if (!raw.trim() || raw.trim()==='#' || url.protocol==='javascript:') return 'placeholder';
+  if (url.protocol==='data:') return;
+  if (url.origin!==origin) {
+    counts.external++;
+    if (url.protocol==='https:') external.add(url.href);
+    return;
+  }
+  counts.local++;
+  let pathname = decodeURIComponent(url.pathname);
+  const seen = new Set();
+  while (true) {
+    if (seen.has(pathname)) return 'redirect cycle';
+    seen.add(pathname);
+    const file = files.has(pathname) ? pathname : pathname.replace(/\/?$/, '/index.html');
+    const redirect = matchRedirect(site.redirects,pathname,{forcedOnly:true}) ??
+      (!files.has(file) && matchRedirect(site.redirects,pathname));
+    if (!redirect) {
+      if (!files.has(file)) return 'missing file or directory index';
+      pathname = file;
+      break;
+    }
+    if (!redirect.location.startsWith('/')) return 'redirect outside local site';
+    const redirected = new URL(redirect.location,origin);
+    if (redirected.hash) url.hash = redirected.hash;
+    if (redirected.search) url.search = redirected.search;
+    pathname = decodeURIComponent(redirected.pathname);
+  }
+  const fragment = decodeURIComponent(url.hash.slice(1));
+  if (from.startsWith('/data/search_index.json.lean_modules[')) {
+    counts.modules++;
+    const id = url.searchParams.get('q');
+    if (pathname !== '/lean/explorer.html' || !modules.has(id)) return 'unknown Lean module destination';
+  }
+  const decl = url.searchParams.get('node') ?? (fragment.startsWith('node=') ? fragment.slice(5) : null);
+  if (decl !== null && pathname.startsWith('/lean/')) {
+    counts.declarations++;
+    if (!declarations.has(decl)) return 'unknown Lean declaration';
+    if (fragment.startsWith('node=')) return;
+  }
+  const target = pages.get(pathname);
+  if (fragment && target) {
+    counts.fragments++;
+    if (target.ids.has(fragment) || fragment.toLowerCase()==='top') return;
+    if (target.generated.has(fragment)) { counts.generated++; return; }
+    return 'missing HTML fragment';
+  }
+}
+for (const [from,raw] of links) {
+  try {
+    const reason = check(from,raw);
+    if (reason) errors.push({from,url:raw,reason});
+  } catch (e) {
+    errors.push({from,url:raw,reason:e.message});
+  }
+}
+if (args.includes('--external')) {
+  const {checkExternal} = await import('./check_external_links.mjs');
+  const result = await checkExternal(external);
+  counts.network = result.counts;
+  errors.push(...result.errors);
+}
+if (args.includes('--json')) console.log(JSON.stringify({counts,errors},null,2));
+else {
+  console.log('Site destination audit', counts);
+  for (const e of errors) console.error(e.from, '→', e.url, '—', e.reason);
+  console.log(errors.length+' unresolved destinations.'+(args.includes('--external') ? '' : ' External sites and runtime behaviour require separate checks.'));
+}
+if (errors.length) process.exitCode = 1;

@@ -1,0 +1,63 @@
+<!-- @meta
+{
+  "title": "A wave from a wheel",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Measure an angle in radians and read sine and cosine as two coordinates of a unit arrow.",
+  "prerequisites": [
+    {
+      "label": "Vectors",
+      "href": "/curriculum/maths/03-vectors.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>A wave from a wheel</h1>
+<figure class="instrument" id="notebook" data-instrument="unit-circle">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="The gold point on the wheel and the one on the graph always have the same height. The graph records the angle along its horizontal axis." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Angle in degrees <output id="value0" for="param0">45</output>
+      <input type="range" id="param0" min="0" max="360" step="1" value="45">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" id="play-scene" data-index="0">Trace the wave</button>
+    <button type="button" data-example="90">Quarter turn</button><button type="button" data-example="180">Half turn</button><button type="button" data-example="360">Full turn</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>The gold point on the wheel and the one on the graph always have the same height. The graph records the angle along its horizontal axis.</figcaption>
+</figure>
+
+<h2 id="explanation">Measure the turn with a piece of string.</h2>
+<p>Cut a string as long as a wheel’s radius. Wrap it along the rim. The angle it spans at the centre is one <em>radian</em>. A whole turn is $360°$, or $2\pi$ radians. A quarter is $90°$, or $\pi/2$.</p>
+<p>Start the arrow pointing right and turn anticlockwise. Its horizontal reach is called <em>cosine</em>. Its height is called <em>sine</em>. The pair is an address on a circle of radius one.</p>
+
+<div class="math-block" id="eq-unit-circle">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_04_0}{\htmlClass{eq-symbol state}{u(\theta)}} = (\htmlData{symbol=maths_04_1}{\htmlClass{eq-symbol param}{\cos\theta}},\;\htmlData{symbol=maths_04_2}{\htmlClass{eq-symbol op}{\sin\theta}})
+  $$
+</div>
+
+<p>At the top the point moves sideways, so its height barely changes. At the rightmost point the tip moves straight up. For steady rotation the height changes fastest at the two crossings of the centre line.</p>
+
+<details class="worked-example">
+  <summary>Where does the wave go below zero?</summary>
+  <p>Between $180°$ and $360°$ the arrow points below the horizontal axis. Its vertical coordinate is negative, reaching $-1$ at $270°$. Its length stays one throughout.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">The two coordinates fit into a single number with its own rule for turning. <a href="{{ROOT}}/curriculum/maths/05-complex-numbers.html">Meet the imaginary unit →</a></p>

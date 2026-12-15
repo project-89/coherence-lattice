@@ -5,14 +5,37 @@
   "trackLabel": "Track 0 · Toolkit",
   "subtitle": "From ink in water to F = E − TS, polar vs. nematic order, and why C = I_φ · ρ forbids collapse",
   "description": "Interactive N=64 coupled-rotor Langevin explorer for F = E - TS, polar (m1) vs nematic (m2, C = Z^T Z / N) liquid-crystal order, and C = I_φ · ρ trade-off.",
-  "prev": { "label": "SVD & Orthogonal Procrustes", "href": "/curriculum/sections/svd-procrustes.html" },
-  "next": { "label": "08. Lohe Hypersphere", "href": "/curriculum/lohe-hypersphere/" },
+  "prev": {
+    "label": "SVD & Orthogonal Procrustes",
+    "href": "/curriculum/sections/svd-procrustes.html"
+  },
+  "next": {
+    "label": "08. Lohe Hypersphere",
+    "href": "/curriculum/lohe-hypersphere/"
+  },
   "prerequisites": [
-    { "label": "06. The von Mises Circle", "href": "/curriculum/sections/06-von-mises.html" },
-    { "label": "Core Law §02 Capital", "href": "/foundations/sections/02-capital.html" }
+    {
+      "label": "06. The von Mises Circle",
+      "href": "/curriculum/sections/06-von-mises.html"
+    },
+    {
+      "label": "Core Law §02 Capital",
+      "href": "/foundations/sections/02-capital.html"
+    },
+    {
+      "href": "/curriculum/maths/08-chance.html",
+      "label": "Probability"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": ["/js/curriculum/free-energy-entropy.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "evidence"
+  ],
+  "scripts": [
+    "/js/curriculum/free-energy-entropy.js"
+  ]
 }
 @endmeta -->
 
@@ -27,7 +50,7 @@
 <h1>Free Energy, Entropy &amp; Liquid-Crystal Order<span class="subtitle">From ink in water to $F = E - TS$, nematic vs. polar alignment, and $C = I_\phi \cdot \rho$</span></h1>
 
 <p class="lead">
-  Why doesn&rsquo;t nature freeze every oscillator into zero-temperature unison, nor dissolve every structure into thermal dust? Because systems balance <strong>energy $E$</strong> (wanting neighbors to align) against <strong>entropy $S$</strong> (counting how many arrangements exist) at exchange rate <strong>temperature $T$</strong>: $F = E - TS$.
+  Lay a handful of pencils on a table, some pointing left and some right. Their tips disagree, yet every pencil lies along one axis. That difference between an arrow and an axis changes what we should measure.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -37,11 +60,11 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    <strong>Polar</strong> arrows care about direction ($\theta$ vs. $\theta + \pi$ cancel out), like bar magnets pointing north. <strong>Nematic</strong> liquid-crystal rods care only about <em>axis</em> ($\pm x_i$ identify together, $\cos 2(\theta_i - \theta_j)$), so opposite pairs $\theta \in \{0, \pi\}$ yield zero polar bias ($m_1 = |\langle e^{i\theta}\rangle| = 0$) while achieving maximal nematic order ($m_2 = |\langle e^{i 2\theta}\rangle| = 1$)! That sign invariance is why Nematic Lohe geometry avoids rank-1 representation collapse.
+For <strong>polar</strong> order, average the arrows. For <strong>nematic</strong> order, double each angle first. Opposite directions then coincide. Two equal groups at $0$ and $\pi$ have $m_1=0$ and $m_2=1$. They occupy only one axis.
   </p>
 </div>
 
-<div class="layer-badge interactive">Layer 2 &middot; Interactive 1 &middot; N=64 Langevin Circle &amp; Free Energy Curve</div>
+<div class="layer-badge interactive">Layer 2 &middot; Interactive 1 &middot; N=64 Langevin circle and measured directions</div>
 
 <figure class="interactive-panel" id="fig-free-energy">
   <canvas id="canvas-free-energy" width="680" height="360"></canvas>
@@ -63,15 +86,15 @@
     <button type="button" id="fe-preset-chaos">Thermal Chaos</button>
   </div>
   <figcaption>
-    <strong>Left:</strong> 64 Langevin-coupled rotors on $S^1$ with thermal kicks $\sqrt{2T\,dt}$. <strong>Right:</strong> mean-field free energy $F(m) = E - TS$ with live order dot, global polar resultant $m_1 = |\langle e^{i\theta}\rangle|$ (distinct from nearest-neighbor bond $I_\phi = \langle\cos\Delta\theta\rangle$ in Panel 2), nematic $m_2$, and Frobenius isotropy $\|C\|_F^2$ of $C = \frac{1}{N}Z^\top Z \in [\frac{1}{2}, 1]$.
-    <span id="fe-readout" class="readout">E = 0.00 · S = 0.00 · F = 0.00 · m₁ = 0.00 · m₂ = 0.00</span>
+Left, 64 noisy rotors. Right, counts in 16 equal angular bins. The tallest bar sets the vertical scale. Compare one peak, two opposing peaks and a broad spread. Count how many bins are occupied before looking at the moments.
+    <span id="fe-readout" class="readout">E = 0.00 · S = 0.00 · F* = 0.00 · m₁ = 0.00 · m₂ = 0.00</span>
   </figcaption>
 </figure>
 
-<h2>2. Why $C = I_\phi \cdot \rho$ Mirrors Nematic Isotropy $\|C\|_F^2$</h2>
+<h2>2. Can two kinds of diversity disagree?</h2>
 
 <p>
-  In both <a href="{{ROOT}}/foundations/sections/02-capital.html">Core Law &sect;02</a> and <a href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">Nematic Lohe Equivalence</a>, trivial rank-1 collapse ($\theta_i \equiv \theta_0$) drives $\|C\|_F^2 \to 1$ and $\rho \to 0$, whereas balanced liquid-crystal domains keep $\|C\|_F^2$ near its isotropic floor $1/D$ while sustaining local coherence $I_\phi &gt; 0$.
+A global mean of zero can describe two opposite clusters or an even ring. Both maximise the circular diversity proxy $\rho$. Their second moments tell them apart. In two dimensions the squared Frobenius norm of the second moment is $(1+m_2^2)/2$. Try to find high local agreement without one dominant axis.
 </p>
 
 <figure class="interactive-panel" id="fig-capital-fe">
@@ -97,9 +120,9 @@
 <div class="equation-block" id="eq-free-energy">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.SpineNoise.gibbsLaw_minimizes_freeEnergy"><code>gibbsLaw_minimizes_freeEnergy</code> &rarr;</a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.unit_sphere_nematic_isotropy_bound"><code>unit_sphere_nematic_isotropy_bound</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineNoise.gibbsLaw_minimizes_freeEnergy"><code>gibbsLaw_minimizes_freeEnergy</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.unit_sphere_nematic_isotropy_bound"><code>unit_sphere_nematic_isotropy_bound</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="fe">$F = E - T S$</span>,
@@ -112,15 +135,15 @@
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    Thermodynamics minimizes $F = E - TS$. In Nematic Lohe geometry, balancing coupling alignment against the Frobenius isotropy penalty $\|Z^\top Z\|_F^2$ prevents rank-1 collapse and keeps representations spread smoothly over $S^{D-1}$.
+At fixed temperature, volume and particle number, equilibrium minimises the Helmholtz free energy. Here the readout $F^*$ uses the sampled angular histogram and entropy divided by $\log 16$. This illustrative score can fluctuate. It is neither a calibrated thermodynamic free energy nor a guarantee of convergence.
   </div>
 </div>
 
 <div class="flag-callout">
-  <span class="flag-label">Layer 4 &middot; Lean 4 &amp; Machine-Precision Identity</span>
+  <span class="flag-label">Layer 4 &middot; The scope of the proof</span>
   <span class="status-pill identity">Algebraic Identity</span>
   <span class="status-pill proven">PROVEN (Lean 4)</span>
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>,
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.unit_sphere_nematic_isotropy_bound"><code>unit_sphere_nematic_isotropy_bound</code> &rarr;</a> ($1/D \le \|C\|_F^2 \le 1$), and
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.antipodal_basis_isotropic_equilibrium_witness"><code>antipodal_basis_isotropic_equilibrium_witness</code> &rarr;</a> verify these identities with $0$ <code>sorry</code> (and $|\text{err}| \le 2.22 \times 10^{-16}$ numerically). <strong>Exact boundary:</strong> quadratic moment expansion equals log-sum-exp cumulant identically when $\bar{z} = 0$. Continues in <a href="{{ROOT}}/curriculum/bkt-transition/">BKT Transition</a> and <a href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">Track 2 &sect;02</a>.
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>,
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.unit_sphere_nematic_isotropy_bound"><code>unit_sphere_nematic_isotropy_bound</code> &rarr;</a> ($1/D \le \|C\|_F^2 \le 1$), and
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.antipodal_basis_isotropic_equilibrium_witness"><code>antipodal_basis_isotropic_equilibrium_witness</code> →</a>. The quadratic identity concerns the second-order expression. Higher-order terms remain in the full contrastive objective.
 </div>

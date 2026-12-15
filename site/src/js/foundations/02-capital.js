@@ -83,39 +83,47 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
   }
 }
 
-// FIGURE A: Three-regime comparison (Chaos · Critical Band · Trivial Unison)
+// FIGURE A: Matched fixed couplings, from weak to strong
 (() => {
   const canvas = document.getElementById('canvas-three');
   if (!canvas) return;
   const ctx = setupHiDPICanvas(canvas, 680, 380);
 
   const L = 10, N = L * L;
-  const panels = [
-    { label: 'chaos (K = 0.02)',              K: 0.02, thetas: new Float32Array(N), next: new Float32Array(N), omegas: new Float32Array(N), mode: 'chaos' },
-    { label: 'critical band (K = 0.64)',      K: 0.64, thetas: new Float32Array(N), next: new Float32Array(N), omegas: new Float32Array(N), mode: 'critical' },
-    { label: 'trivial unison (K = 3.00)',     K: 3.00, thetas: new Float32Array(N), next: new Float32Array(N), omegas: new Float32Array(N), mode: 'crystal' },
-  ];
-
-  panels.forEach((p) => {
-    for (let y = 0; y < L; y++) {
-      for (let x = 0; x < L; x++) {
-        const i = y * L + x;
-        if (p.mode === 'crystal') {
-          p.thetas[i] = 0.8 + (Math.random() - 0.5) * 0.15;
-          p.omegas[i] = 0.75 + (Math.random() - 0.5) * 0.35;
-        } else if (p.mode === 'critical') {
-          // Structured smooth harmonic frequency field sustains coherent multi-phase domains (high I_phi AND high rho)
-          const fx = Math.cos((2 * Math.PI * x) / L);
-          const fy = Math.sin((2 * Math.PI * y) / L);
-          p.thetas[i] = Math.atan2(fy, fx) + (Math.random() - 0.5) * 0.6;
-          p.omegas[i] = 0.8 + 0.58 * fx + 0.48 * fy + (Math.random() - 0.5) * 0.25;
-        } else {
-          p.thetas[i] = Math.random() * Math.PI * 2;
-          p.omegas[i] = 0.8 + (Math.random() - 0.5) * 2.2;
-        }
+  // Matched fixed-K comparison. Holding one field common isolates coupling.
+  const panels = [0.02,0.64,3].map(K=>({
+    K, label: 'K = ' + K.toFixed(2), thetas:new Float64Array(N),
+    next:new Float64Array(N), omegas:new Float64Array(N)
+  }));
+  const pause = document.getElementById('three-pause');
+  const scores = document.getElementById('three-scores');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let steps = 0;
+  function reset() {
+    steps = 0;
+    let state = 12345;
+    const random = () => (state = (Math.imul(1664525,state)+1013904223)>>>0) / 4294967296;
+    for(let i=0;i<N;i++) {
+      const a = random()*2*Math.PI;
+      const speed = .8 + .48*Math.cos((i%L)*2*Math.PI/L)
+        + .4*Math.sin(Math.floor(i/L)*2*Math.PI/L) + .7*(random()-.5);
+      for (const panel of panels) {
+        panel.thetas[i] = a;
+        panel.omegas[i] = speed;
       }
     }
+  }
+  function setPaused(value) {
+    paused=value;
+    pause.textContent = value ? 'Play' : 'Pause';
+  }
+  pause.addEventListener('click',()=>setPaused(!paused));
+  document.getElementById('three-replay').addEventListener('click',()=>{
+    reset();
+    setPaused(false);
   });
+  reset();
+  setPaused(paused);
 
   function stepPanel(p) {
     const dt = 0.04;
@@ -139,14 +147,12 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
     p.next = th;
   }
 
-  // Warm up 60 steps so all three regimes are unmistakably differentiated on frame 1
-  for (let w = 0; w < 60; w++) panels.forEach(stepPanel);
-
   function draw() {
     const isLight = getTheme() === 'light';
     ctx.clearRect(0, 0, 680, 380);
     const cell = 18, gridW = L * cell, padX = (680 - 3 * gridW) / 4, y0 = 32;
 
+    const values = [];
     panels.forEach((p, idx) => {
       const x0 = padX + idx * (gridW + padX);
       drawPhaseGrid(ctx, p.thetas, L, x0, y0, cell, isLight);
@@ -181,7 +187,7 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
       [
         [m.Ipos, my + 5, palette.seriesB, 1],
         [m.rho, my + 33, palette.burgundy, 1],
-        [m.C, my + 61, palette.seriesA, 0.6],
+        [m.C, my + 61, palette.seriesA, 1],
       ].forEach(([v, by, color, vmax]) => {
         ctx.fillStyle = palette.bgSoft;
         ctx.strokeStyle = palette.grid;
@@ -192,8 +198,11 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
         ctx.fillRect(x0, by, Math.min(1, v / vmax) * barW, barH);
       });
 
-      stepPanel(p);
+      values.push(m.C.toFixed(2));
+      if (!paused) stepPanel(p);
     });
+    scores.textContent = 'Step ' + steps + ' · scores from left to right ' + values.join(' · ');
+    if (!paused) steps++;
   }
 
   runWhenVisible(canvas, draw);
@@ -227,7 +236,9 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
       }
     }
   }
+  const history = [];
   function resetThetas() {
+    history.length = 0;
     for (let i = 0; i < N; i++) thetas[i] = Math.random() * Math.PI * 2;
   }
   newFreqs();
@@ -273,7 +284,7 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
     ctx.fillStyle = palette.textFaint;
     ctx.font = 'italic 12px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('the network (live)', x0 + gridW / 2, y0 - 10);
+    ctx.fillText('phase field', x0 + gridW / 2, y0 - 10);
 
     const m = computeMetrics(thetas, L);
     readout.textContent = `I_φ = ${m.Ipos.toFixed(3)} · ρ = ${m.rho.toFixed(3)} · C = ${m.C.toFixed(3)}`;
@@ -282,7 +293,7 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
     const barSet = [
       ['I_φ', m.Ipos, 1, palette.seriesB, y0 + 30],
       ['ρ', m.rho, 1, palette.burgundy, y0 + 80],
-      ['C', m.C, 0.6, palette.seriesA, y0 + 130],
+      ['C', m.C, 1, palette.seriesA, y0 + 130],
     ];
     barSet.forEach(([label, val, vmax, color, by]) => {
       ctx.fillStyle = palette.bgSoft;
@@ -363,8 +374,21 @@ function drawPhaseGrid(ctx, thetas, L, x0, y0, cell, isLight) {
     ctx.fillStyle = palette.textFaint;
     ctx.font = 'italic 12px serif';
     ctx.textAlign = 'left';
-    ctx.fillText('The dot is your state. The curves are lines of equal C = I_φ · ρ.', 30, y0 + gridW + 40);
-    ctx.fillText('C peaks where the dot sits on the largest-C contour it can reach.', 30, y0 + gridW + 58);
+    history.push(m.C);
+    if (history.length > 300) history.shift();
+    ctx.fillText('Coherence capital · last 300 steps', 30, 291);
+    ctx.strokeStyle = palette.grid;
+    ctx.lineWidth = 1;
+    for (const v of [0,.5,1]) {
+      const y=404-96*v;
+      ctx.fillText(String(v),30,y+4);
+      ctx.beginPath(); ctx.moveTo(60,y); ctx.lineTo(650,y); ctx.stroke();
+    }
+    ctx.strokeStyle = palette.seriesA;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    history.forEach((value,i)=>ctx.lineTo(60+590*i/299,404-96*value));
+    ctx.stroke();
   }
 
   runWhenVisible(canvas, draw);

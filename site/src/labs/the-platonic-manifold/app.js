@@ -16,6 +16,44 @@
   ];
 
   let DATA = null;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Both globes draw on demand. A scene may request another frame while
+  // playing, but never spends time advancing a hidden or offscreen animation.
+  function observeScene(canvas, draw) {
+    let visible = false, pending = false, last = null;
+    function requestDraw() {
+      if (!pending && visible && !document.hidden) {
+        pending = true;
+        requestAnimationFrame(frame);
+      }
+    }
+    function frame(now) {
+      pending = false;
+      if (!visible || document.hidden) return;
+      const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (draw(dt)) requestDraw();
+      else last = null;
+    }
+    function resume() {
+      last = null;
+      requestDraw();
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      resume();
+    }).observe(canvas);
+    new ResizeObserver(requestDraw).observe(canvas.parentElement);
+    document.addEventListener("visibilitychange", resume);
+    document.fonts.ready.then(requestDraw);
+    return requestDraw;
+  }
+
+  function selectButton(button, selected) {
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
 
   // ---------- Bulletproof Canvas Setup (parent-sized, never self-amplifies) ----------
   function setupCanvas(canvas) {
@@ -32,48 +70,6 @@
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w, h };
-  }
-
-  // ---------- Quaternion SLERP & 3D Rigid Rotation Math ----------
-  function slerpQuat(qTarget, t) {
-    // Interpolate smoothly from identity [1, 0, 0, 0] to unit quaternion qTarget [w, x, y, z]
-    let w = qTarget[0], x = qTarget[1], y = qTarget[2], z = qTarget[3];
-    if (w < 0) { w = -w; x = -x; y = -y; z = -z; }
-    const cosHalf = Math.min(1.0, Math.max(-1.0, w));
-    if (cosHalf > 0.9999) {
-      const n = Math.hypot(1 - t + t * w, t * x, t * y, t * z) || 1;
-      return [(1 - t + t * w) / n, (t * x) / n, (t * y) / n, (t * z) / n];
-    }
-    const halfTheta = Math.acos(cosHalf);
-    const sinHalf = Math.sin(halfTheta);
-    const a = Math.sin((1 - t) * halfTheta) / sinHalf;
-    const b = Math.sin(t * halfTheta) / sinHalf;
-    return [a + b * w, b * x, b * y, b * z];
-  }
-
-  function quatToMat3(q) {
-    const [w, x, y, z] = q;
-    const xx = x * x, yy = y * y, zz = z * z;
-    const xy = x * y, xz = x * z, yz = y * z;
-    const wx = w * x, wy = w * y, wz = w * z;
-    return [
-      [1 - 2 * (yy + zz), 2 * (xy - wz), 2 * (xz + wy)],
-      [2 * (xy + wz), 1 - 2 * (xx + zz), 2 * (yz - wx)],
-      [2 * (xz - wy), 2 * (yz + wx), 1 - 2 * (xx + yy)],
-    ];
-  }
-
-  function rotMatVec(M, p) {
-    return [
-      M[0][0] * p[0] + M[0][1] * p[1] + M[0][2] * p[2],
-      M[1][0] * p[0] + M[1][1] * p[1] + M[1][2] * p[2],
-      M[2][0] * p[0] + M[2][1] * p[1] + M[2][2] * p[2],
-    ];
-  }
-
-  function rotYMat(a) {
-    const c = Math.cos(a), s = Math.sin(a);
-    return [[c, 0, -s], [0, 1, 0], [s, 0, c]];
   }
 
   function projectUnitSphere(p, rotY, rotX, cx, cy, R) {
@@ -127,20 +123,9 @@
   }
 
   function attachOrbitDrag(el, state) {
-    let dragging = false, lx = 0, ly = 0;
-    const down = (e) => {
-      dragging = true;
-      const pt = e.touches ? e.touches[0] : e;
-      lx = pt.clientX; ly = pt.clientY;
+    let pointer = null, lx = 0, ly = 0;
+    const move = (dx, dy) => {
       state.autoSpin = false;
-      if (state.onDragStart) state.onDragStart();
-    };
-    const move = (e) => {
-      if (!dragging) return;
-      const pt = e.touches ? e.touches[0] : e;
-      const dx = pt.clientX - lx;
-      const dy = pt.clientY - ly;
-      lx = pt.clientX; ly = pt.clientY;
       if (state.dragTarget === "twist") {
         // Step 3: reader drags the physics globe directly against OpenAI's rings!
         state.userTwistY += dx * 0.011;
@@ -148,299 +133,29 @@
         state.rotY += dx * 0.008;
         state.rotX = Math.max(-1.25, Math.min(1.25, state.rotX + dy * 0.008));
       }
+      state.invalidate();
     };
-    const up = () => { dragging = false; };
-    el.addEventListener("mousedown", down);
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseup", up);
-    el.addEventListener("touchstart", down, { passive: true });
-    window.addEventListener("touchmove", move, { passive: true });
-    window.addEventListener("touchend", up);
-  }
-
-  // =========================================================================
-  // FIGURE 1: BIG SURFACE GLOBE — TANGLE -> SETTLE -> REAL RIGID ROTATION
-  // =========================================================================
-  function initHero() {
-    const hero = DATA.hero;
-    const frames = hero.frames;
-    const edges = hero.edges;
-    const domIds = DATA.points_meta.dom_ids;
-    const texts = DATA.points_meta.texts;
-    const topicLabels = DATA.meta.topic_labels;
-    const oaiPts = hero.ghost_openai;
-
-    const canvas = document.getElementById("heroCanvas");
-    const scoreVal = document.getElementById("heroScoreVal");
-    const scoreLbl = document.getElementById("heroScoreLbl");
-    const capEl = document.getElementById("heroStepCap");
-    const hoverTip = document.getElementById("heroHoverTip");
-    const dragHint = document.getElementById("heroDragHint");
-    const playBtn = document.getElementById("heroPlayBtn");
-    const pills = Array.from(document.querySelectorAll("#heroBar .anim-step"));
-
-    const cam = { rotY: 0.35, rotX: 0.22, autoSpin: true, dragTarget: "cam", userTwistY: 0 };
-    attachOrbitDrag(canvas, cam);
-
-    let playing = true;
-    let stage = 0; // 0: Tangle, 1: Physics settles, 2: Rigid rotation onto OpenAI
-    let stageTime = 0;
-    let framePos = 0;
-    let rotFrac = 0;      // 0 -> 1 quaternion SLERP turning physics globe onto OpenAI
-    let ringsAlpha = 0;   // 0 -> 1 fade-in for OpenAI target rings
-    let lastScreenPts = [];
-    let hoverIdx = -1;
-
-    function setStage(idx, manual) {
-      stage = idx;
-      stageTime = 0;
-      cam.userTwistY = 0;
-      cam.dragTarget = idx === 2 ? "twist" : "cam";
-      dragHint.textContent = idx === 2 ? "Drag to twist the globe" : "Drag to rotate";
-
-      if (manual) {
-        playing = false;
-        playBtn.innerHTML = "&#9654;";
-      }
-      pills.forEach((p, i) => p.classList.toggle("active", i === stage));
-
-      if (stage === 0) {
-        framePos = 0;
-        rotFrac = 0;
-        ringsAlpha = 0;
-        capEl.innerHTML = `<strong>Tangled text.</strong> 400 real science sentences, scattered across a sphere. Thin lines join sentences that share meaningful words.`;
-      } else if (stage === 1) {
-        framePos = 0; // always animate the physical pull-in smoothly!
-        rotFrac = 0;
-        ringsAlpha = 0;
-        capEl.innerHTML = `<strong>Physics settles.</strong> Shared words pull; crowding pushes. With no neural network, the tangle relaxes into ten topic clusters, and the match to OpenAI climbs from 10.8% to 97.5% on these 400 sentences.`;
-      } else {
-        framePos = frames.length - 1;
-        rotFrac = 0; // always animate the REAL rigid 3-D turn onto OpenAI!
-        ringsAlpha = 1;
-        capEl.innerHTML = `<strong>Rotate onto OpenAI.</strong> Open rings mark where OpenAI’s <code>text-embedding-3-large</code> puts each sentence. The physics globe starts 112&deg; away, then turns as one rigid body until every dot sits in its ring. Drag to twist it yourself.`;
-      }
-    }
-
-    pills.forEach((b) => b.addEventListener("click", () => setStage(parseInt(b.dataset.step, 10), true)));
-    playBtn.addEventListener("click", () => {
-      playing = !playing;
-      playBtn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
-      if (playing && stage === 2 && stageTime > 3.5) setStage(0, false);
+    el.style.touchAction = "pan-y pinch-zoom";
+    el.tabIndex = 0;
+    el.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      pointer = e.pointerId;
+      lx = e.clientX;
+      ly = e.clientY;
+      el.setPointerCapture(pointer);
     });
-
-    // Hover any dot on the globe to read its real sentence!
-    canvas.addEventListener("mousemove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      let best = -1, bestD2 = 144; // 12px radius
-      for (let i = 0; i < lastScreenPts.length; i++) {
-        const sp = lastScreenPts[i];
-        if (sp.z < -0.15) continue; // prioritize front hemisphere
-        const dx = sp.x - mx, dy = sp.y - my;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < bestD2) { bestD2 = d2; best = sp.i; }
-      }
-      hoverIdx = best;
-      if (best >= 0) {
-        const d = domIds[best];
-        hoverTip.innerHTML = `<strong style="color:${TOPIC_COLORS[d]}">${topicLabels[d]}:</strong> ${texts[best]}`;
-        hoverTip.classList.add("show");
-      } else {
-        hoverTip.classList.remove("show");
-      }
+    el.addEventListener("pointermove", (e) => {
+      if (pointer !== e.pointerId) return;
+      move(e.clientX - lx, e.clientY - ly);
+      lx = e.clientX;
+      ly = e.clientY;
     });
-    canvas.addEventListener("mouseleave", () => {
-      hoverIdx = -1;
-      hoverTip.classList.remove("show");
+    el.addEventListener("lostpointercapture", () => { pointer = null; });
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      move(e.key === "ArrowLeft" ? -18 : 18, 0);
     });
-
-    setStage(0, false);
-
-    let last = performance.now();
-    function tick(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (cam.autoSpin && stage !== 2) cam.rotY += dt * 0.20;
-      else if (cam.autoSpin && stage === 2) cam.rotY += dt * 0.08;
-
-      stageTime += dt;
-      if (stage === 0) {
-        framePos = 0;
-        rotFrac = 0;
-        ringsAlpha = Math.max(0, ringsAlpha - dt * 3);
-        if (playing && stageTime >= 2.2) setStage(1, false);
-      } else if (stage === 1) {
-        const frac = Math.min(1, stageTime / 4.2);
-        const eased = 1 - Math.pow(1 - frac, 1.55);
-        framePos = eased * (frames.length - 1);
-        rotFrac = 0;
-        ringsAlpha = Math.max(0, ringsAlpha - dt * 3);
-        if (playing && stageTime >= 5.3) setStage(2, false);
-      } else {
-        framePos = frames.length - 1;
-        ringsAlpha = Math.min(1, stageTime / 0.55);
-        // Pause 0.7s so reader SEES the two globes sitting misaligned, then perform smooth rigid turn over 2.0s!
-        const turnT = Math.max(0, Math.min(1, (stageTime - 0.7) / 2.0));
-        // Smooth cubic ease-in-out
-        rotFrac = turnT < 0.5 ? 4 * turnT * turnT * turnT : 1 - Math.pow(-2 * turnT + 2, 3) / 2;
-        if (playing && stageTime >= 6.4) setStage(0, false);
-      }
-
-      const i0 = Math.floor(framePos);
-      const i1 = Math.min(frames.length - 1, i0 + 1);
-      const a = framePos - i0;
-      const f0 = frames[i0], f1 = frames[i1];
-
-      // Build current rigid 3-D rotation matrix for physics globe (SLERP + optional manual twist!)
-      const qCur = slerpQuat(hero.align_quat, rotFrac);
-      let Mrot = quatToMat3(qCur);
-      if (Math.abs(cam.userTwistY) > 1e-4) {
-        const Mt = rotYMat(cam.userTwistY);
-        // Mt * Mrot
-        const C = [[0,0,0],[0,0,0],[0,0,0]];
-        for (let r = 0; r < 3; r++)
-          for (let c = 0; c < 3; c++)
-            C[r][c] = Mt[r][0]*Mrot[0][c] + Mt[r][1]*Mrot[1][c] + Mt[r][2]*Mrot[2][c];
-        Mrot = C;
-      }
-
-      // Interpolate surface points & keep unit length on S^2
-      const N = f0.pts.length;
-      const curPts = new Array(N);
-      for (let i = 0; i < N; i++) {
-        const p0 = f0.pts[i], p1 = f1.pts[i];
-        let vx = p0[0] + (p1[0] - p0[0]) * a;
-        let vy = p0[1] + (p1[1] - p0[1]) * a;
-        let vz = p0[2] + (p1[2] - p0[2]) * a;
-        const vn = Math.hypot(vx, vy, vz) || 1;
-        vx /= vn; vy /= vn; vz /= vn;
-        curPts[i] = rotMatVec(Mrot, [vx, vy, vz]);
-      }
-
-      const { ctx, w, h } = setupCanvas(canvas);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, w, h);
-
-      const cx = w * 0.5, cy = h * 0.50;
-      const R = Math.min(w, h) * 0.44;
-      drawCrispGlobe(ctx, cam.rotY, cam.rotX, cx, cy, R);
-
-      // Project all points
-      const proj = new Array(N);
-      for (let i = 0; i < N; i++) {
-        const pr = projectUnitSphere(curPts[i], cam.rotY, cam.rotX, cx, cy, R);
-        proj[i] = { x: pr.x, y: pr.y, z: pr.z, s: pr.s, d: domIds[i], i };
-      }
-
-      // Draw real coupling threads (dramatic hairball on Step 1 -> pull tight into knots on Step 2 -> fade out cleanly on Step 3!)
-      const edgeAlpha = stage === 0 ? 0.24 : stage === 1 ? Math.max(0.08, 0.24 - (framePos / frames.length) * 0.14) : 0.0;
-      if (edgeAlpha > 0.01) {
-        ctx.save();
-        ctx.lineWidth = 0.85;
-        for (let k = 0; k < edges.length; k++) {
-          const pa = proj[edges[k][0]];
-          const pb = proj[edges[k][1]];
-          const front = (pa.z + pb.z) * 0.5;
-          const al = front > -0.1 ? edgeAlpha : edgeAlpha * 0.28;
-          ctx.strokeStyle = `rgba(15, 118, 110, ${al.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(pa.x, pa.y);
-          ctx.lineTo(pb.x, pb.y);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // Step 3: Draw OpenAI target open rings + leftover residual tethers once rotated close!
-      if (ringsAlpha > 0.01) {
-        ctx.save();
-        const tetherAlpha = ringsAlpha * Math.max(0, (rotFrac - 0.55) / 0.45) * 0.24;
-        if (tetherAlpha > 0.01 && Math.abs(cam.userTwistY) < 0.2) {
-          ctx.lineWidth = 0.75;
-          ctx.strokeStyle = `rgba(37, 99, 235, ${tetherAlpha.toFixed(3)})`;
-          for (let i = 0; i < N; i += 2) {
-            const g = projectUnitSphere(oaiPts[i], cam.rotY, cam.rotX, cx, cy, R);
-            if (g.z < -0.05 && proj[i].z < -0.05) continue;
-            ctx.beginPath();
-            ctx.moveTo(proj[i].x, proj[i].y);
-            ctx.lineTo(g.x, g.y);
-            ctx.stroke();
-          }
-        }
-        for (let i = 0; i < N; i++) {
-          const g = projectUnitSphere(oaiPts[i], cam.rotY, cam.rotX, cx, cy, R);
-          const front = g.z >= 0;
-          ctx.strokeStyle = TOPIC_COLORS[domIds[i] % TOPIC_COLORS.length];
-          ctx.globalAlpha = ringsAlpha * (front ? 0.56 : 0.14);
-          ctx.lineWidth = front ? 1.25 : 0.8;
-          ctx.beginPath();
-          ctx.arc(g.x, g.y, 4.9 * g.s, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // Depth-sorted unit-sphere dots (front hemisphere solid, back hemisphere soft faint!)
-      const sorted = proj.slice().sort((a, b) => a.z - b.z);
-      lastScreenPts = sorted;
-      for (let k = 0; k < sorted.length; k++) {
-        const it = sorted[k];
-        const isFront = it.z >= 0;
-        const isHov = it.i === hoverIdx;
-        ctx.globalAlpha = isHov ? 1.0 : (isFront ? 0.62 + 0.34 * it.z : 0.13 + 0.14 * (it.z + 1));
-        ctx.fillStyle = TOPIC_COLORS[it.d % TOPIC_COLORS.length];
-        ctx.beginPath();
-        ctx.arc(it.x, it.y, (isHov ? 6.2 : 3.55) * it.s, 0, Math.PI * 2);
-        ctx.fill();
-        if (isHov) {
-          ctx.strokeStyle = "#111827";
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1.0;
-
-      // Direct ON-GLOBE topic labels (fade in smoothly as knots form — NO separate legend!)
-      const labelAlpha = stage === 0 ? 0.0 : stage === 1 ? Math.max(0, (framePos / frames.length - 0.35) / 0.65) : 1.0;
-      if (labelAlpha > 0.02) {
-        ctx.save();
-        ctx.font = "600 12px Inter, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        for (let tid = 0; tid < hero.topic_centers_own.length; tid++) {
-          const pRot = rotMatVec(Mrot, hero.topic_centers_own[tid]);
-          const q = projectUnitSphere(pRot, cam.rotY, cam.rotX, cx, cy, R);
-          if (q.z < -0.05) continue; // only label patches on the visible front hemisphere!
-          const al = labelAlpha * Math.min(1, (q.z + 0.15) * 1.4);
-          ctx.globalAlpha = al;
-          // Crisp white halo behind ink label
-          ctx.lineWidth = 3.6;
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-          ctx.strokeText(topicLabels[tid], q.x, q.y);
-          ctx.fillStyle = TOPIC_COLORS[tid];
-          ctx.fillText(topicLabels[tid], q.x, q.y);
-        }
-        ctx.restore();
-      }
-
-      // Live single ticking score in top-right corner
-      const curT10 = f0.openai_t10 + (f1.openai_t10 - f0.openai_t10) * a;
-      if (stage === 2 && Math.abs(cam.userTwistY) > 0.08) {
-        const twistDeg = Math.round(Math.abs(((cam.userTwistY * 180 / Math.PI) % 360 + 540) % 360 - 180));
-        scoreVal.textContent = `${twistDeg}° off`;
-        scoreVal.style.color = "#c2410c";
-        scoreLbl.textContent = "manual rotation offset";
-      } else {
-        scoreVal.textContent = `${curT10.toFixed(1)}%`;
-        scoreVal.style.color = curT10 > 70 ? "#0f766e" : "#6b7280";
-        scoreLbl.textContent = stage === 2 && rotFrac < 0.98 ? "rotating rigid body…" : "top-10 match to OpenAI";
-      }
-
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
   }
 
   // =========================================================================
@@ -516,9 +231,17 @@
     let scaleIdx = 6;
 
     function attachTileHover(canvas, u8, palette, top4, regimeLabel) {
-      canvas.addEventListener("mousemove", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const row = Math.max(0, Math.min(size - 1, Math.floor(((e.clientY - rect.top) / rect.height) * size)));
+      canvas.tabIndex = 0;
+      canvas.setAttribute("role", "slider");
+      canvas.setAttribute("aria-label", regimeLabel + " sentence row");
+      canvas.setAttribute("aria-orientation", "vertical");
+      canvas.setAttribute("aria-valuemin", "1");
+      canvas.setAttribute("aria-valuemax", String(size));
+      canvas.setAttribute("aria-valuenow", "1");
+      let current = 0;
+      function highlight(row) {
+        current = Math.max(0, Math.min(size - 1, row));
+        row = current;
         renderSimilarityTile(canvas, u8, size, palette, row);
         const origIdx = subIdx[row];
         const tName = topicLabels[domIds[origIdx]];
@@ -528,13 +251,31 @@
           return `<span style="color:${TOPIC_COLORS[nd]};font-weight:600">${topicLabels[nd]}</span>`;
         }).join(", ");
         hoverOut.innerHTML = `<strong>${regimeLabel}</strong> &middot; <span style="color:${TOPIC_COLORS[domIds[origIdx]]};font-weight:600">${tName}:</span> “${texts[origIdx].slice(0, 78)}…” &rarr; nearest neighbors: ${nbrs}`;
+        canvas.setAttribute("aria-valuenow", String(row + 1));
+        canvas.setAttribute("aria-valuetext", hoverOut.textContent);
+      }
+      function inspect(e) {
+        const rect = canvas.getBoundingClientRect();
+        highlight(Math.floor(((e.clientY - rect.top) / rect.height) * size));
+      }
+      canvas.addEventListener("pointerdown", inspect);
+      canvas.addEventListener("mousemove", inspect);
+      canvas.addEventListener("focus", () => highlight(current));
+      canvas.addEventListener("keydown", e => {
+        const next = { ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: size - 1 };
+        if (!Object.hasOwn(next, e.key)) return;
+        e.preventDefault();
+        highlight(next[e.key]);
       });
+      const clear = () => renderSimilarityTile(canvas, u8, size, palette, -1);
+      canvas.addEventListener("blur", clear);
       canvas.addEventListener("mouseleave", () => {
-        renderSimilarityTile(canvas, u8, size, palette, -1);
+        if (document.activeElement !== canvas) clear();
       });
     }
 
     function renderView() {
+      hoverOut.textContent = "Tap a row, hover or use the up and down arrows to explore each sentence and its closest neighbors.";
       if (mode === "three") {
         scaleWrap.style.display = "none";
         stageEl.innerHTML = `<div class="tiles-row-3">
@@ -565,7 +306,7 @@
         attachTileHover(cBal, u8Balanced, "teal", T.balanced.top4, "Coherence Capital");
         attachTileHover(cFlat, u8Flat, "teal", T.flat.top4, "Forced flat");
 
-        capEl.innerHTML = `<strong>Three regimes.</strong> Similarity among 100 real sentences, sorted by topic. Too much pull: one smeared block (${T.collapsed.pr} effective directions). Coherence Capital: ten clean topic tiles (${T.balanced.pr}). Every direction forced equal: the tiles fade into static.`;
+        capEl.innerHTML = `<strong>Three regimes.</strong> These 100 sentences are sorted by topic. Too much pull blurs the groups into one. Coherence Capital keeps ten topics distinct. Force every direction to count equally and the tiles fade into static.`;
       } else {
         scaleWrap.style.display = "flex";
         const s = T.scale_sweep[scaleIdx];
@@ -591,13 +332,13 @@
         attachTileHover(cCC, u8CCRef, "teal", T.cc_ref_top4, "Coherence Capital");
         attachTileHover(cFix, u8ScaleFixed[scaleIdx], collapsed ? "danger" : "teal", s.fixed_top4, `Hand-set (${s.label})`);
 
-        capEl.innerHTML = `<strong>Scale test (${s.label}).</strong> Drag the slider. Coherence Capital (left) doesn’t move, to machine precision (${s.cc_pr} directions). The hand-set push (right) ${collapsed ? "melts into one smeared block" : "begins to degrade"} (${s.fixed_pr} directions).`;
+        capEl.innerHTML = `<strong>Scale test (${s.label}).</strong> Change the strength of every connection. The self-tuning map keeps ${s.cc_pr} effective directions. The hand-set map ${collapsed ? "collapses to" : "starts with"} ${s.fixed_pr}.`;
       }
     }
 
     pills.forEach((b) => b.addEventListener("click", () => {
       mode = b.dataset.tmode;
-      pills.forEach((p) => p.classList.toggle("active", p === b));
+      pills.forEach((p) => selectButton(p, p === b));
       renderView();
     }));
 
@@ -606,6 +347,7 @@
       renderView();
     });
 
+    pills.forEach((p) => selectButton(p, p.dataset.tmode === mode));
     renderView();
   }
 
@@ -629,15 +371,18 @@
     const nbrList = document.getElementById("liveNeighbors");
     const pills = Array.from(document.querySelectorAll("#liveBar .anim-step"));
 
-    const cam = { rotY: 0.45, rotX: 0.24, autoSpin: true, dragTarget: "cam" };
+    const cam = { rotY: 0.45, rotX: 0.24, dragTarget: "cam" };
+    cam.invalidate = observeScene(canvas, tick);
     attachOrbitDrag(canvas, cam);
+    canvas.setAttribute("aria-label", "Your sentence settles among 400 fixed points. Use the left and right arrows to turn the globe. Redrawing shows an independent example.");
+    readout.setAttribute("role", "status");
+    reduced.addEventListener("change", cam.invalidate);
 
     let redrawMode = false;
     let redrawAnim = 0.0; // 0 = locked in rings, 1 = streaked out into shattered rebuilt positions!
     let activeTrail = []; // ONLY genuine physical descent positions on S^2 (no invented center!)
     let pullAnchorIds = []; // real anchor sentences sharing words with user query!
     let animProgress = 1.0;
-    let activeNeighbors = [];
     let highlightSet = null;
 
     function projectZToUnitS2(z) {
@@ -666,11 +411,16 @@
       const D = eng.dim;
       const N = eng.Z_anchors.length;
 
+      cam.invalidate();
+      redrawMode = false;
+      redrawAnim = 0;
+      readout.classList.remove("broken");
+      pills.forEach((p) => selectButton(p, p.dataset.live === "frozen"));
       // 1. Real sparse word-overlap TF-IDF coupling to 400 fixed sentences
       const toks = (sentence.toLowerCase().match(/[a-z]{3,}/g) || []);
       const counts = Object.create(null);
       for (const w of toks) {
-        if (eng.idf[w] !== undefined) counts[w] = (counts[w] || 0) + 1;
+        if (Object.hasOwn(eng.idf, w)) counts[w] = (counts[w] || 0) + 1;
       }
       const qWeights = Object.create(null);
       let qNormSq = 0;
@@ -681,14 +431,12 @@
       }
 
       const wCoupling = new Float64Array(N);
-      let matchedWords = 0;
       if (qNormSq > 0) {
         const invQ = 1.0 / Math.sqrt(qNormSq);
         for (const w in qWeights) {
           const qw = qWeights[w] * invQ;
           const postings = eng.inv_index[w];
           if (!postings) continue;
-          matchedWords++;
           for (let k = 0; k < postings.length; k++) {
             wCoupling[postings[k][0]] += qw * postings[k][1];
           }
@@ -706,8 +454,13 @@
       pullAnchorIds = pulled.slice(0, 14).map((x) => x.i);
 
       if (degQ <= 1e-12) {
-        for (let i = 0; i < N; i++) wCoupling[i] = 1e-3;
-        degQ = N * 1e-3;
+        // With no shared words a uniform invented pull would suggest spurious neighbours.
+        activeTrail = [];
+        highlightSet = null;
+        animProgress = 1;
+        nbrList.replaceChildren();
+        readout.textContent = "No shared words found. Try a sentence about a planet, a laser or a cell, or choose one of the examples.";
+        return;
       }
       const invSqrtQ = 1.0 / Math.sqrt(degQ);
 
@@ -830,16 +583,8 @@
 
       activeTrail = trail;
       animProgress = 0.0;
-      activeNeighbors = top3.map((x) => x.i);
-      highlightSet = new Set(activeNeighbors);
-      redrawMode = false;
-      redrawAnim = 0.0;
-      pills.forEach((p) => p.classList.toggle("active", p.dataset.live === "frozen"));
-
-      readout.classList.remove("broken");
-      readout.innerHTML = matchedWords > 0
-        ? `Settled in <strong>${elapsedMs.toFixed(2)} ms</strong> &middot; <strong>400 anchors held fixed</strong> &middot; ${pullAnchorIds.length} word-sharing pulls &middot; Pocket: <strong>${topLabel}</strong>`
-        : `Low vocabulary overlap with the 400 fixed sentences &middot; Settled in <strong>${elapsedMs.toFixed(2)} ms</strong>`;
+      highlightSet = new Set(top3.map((x) => x.i));
+      readout.innerHTML = `Settled in <strong>${elapsedMs.toFixed(2)} ms</strong> · ${pulled.length} of ${N} fixed sentences shared words · Nearest sentence’s topic <strong>${topLabel}</strong>`;
 
       nbrList.innerHTML = top3.map((item) => {
         const dIdx = domIds[item.i];
@@ -861,26 +606,28 @@
 
     goBtn.addEventListener("click", () => {
       const txt = input.value.trim();
-      if (txt) settleSentenceLive(txt);
+      settleSentenceLive(txt);
     });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         const txt = input.value.trim();
-        if (txt) settleSentenceLive(txt);
+        settleSentenceLive(txt);
       }
     });
 
     pills.forEach((btn) => {
       btn.addEventListener("click", () => {
         redrawMode = btn.dataset.live === "redraw";
-        pills.forEach((p) => p.classList.toggle("active", p === btn));
+        pills.forEach((p) => selectButton(p, p === btn));
         if (redrawMode) {
           redrawAnim = 0.0;
+          nbrList.replaceChildren();
           readout.classList.add("broken");
-          readout.innerHTML = `Benchmark replay (2.6 s to redraw vs. 0.171 ms per sentence) &middot; <strong>Every dot leaves its ring</strong> &middot; Matches fall <strong>98.2% &rarr; 6.7%</strong>`;
+          readout.innerHTML = "Separate benchmark on 600 test sentences. Keeping the original alignment, top-ten matches went from <strong>98.2%</strong> with fixed anchors to <strong>6.7%</strong> after rebuilding. The globe illustrates the shift.";
+          cam.invalidate();
         } else {
-          settleSentenceLive(input.value.trim() || eng.sample_prompts[0].text);
+          settleSentenceLive(input.value.trim());
         }
       });
     });
@@ -888,13 +635,14 @@
     input.value = eng.sample_prompts[0].text;
     settleSentenceLive(eng.sample_prompts[0].text);
 
-    let last = performance.now();
-    function tick(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (cam.autoSpin) cam.rotY += dt * 0.12;
-      if (!redrawMode && animProgress < 1.0) animProgress = Math.min(1.0, animProgress + dt * 1.1);
-      if (redrawMode && redrawAnim < 1.0) redrawAnim = Math.min(1.0, redrawAnim + dt * 0.9);
+    function tick(dt) {
+      if (reduced.matches) {
+        redrawAnim = animProgress = 1;
+      } else if (redrawMode) {
+        redrawAnim = Math.min(1, redrawAnim + dt * 0.9);
+      } else {
+        animProgress = Math.min(1, animProgress + dt * 1.1);
+      }
 
       const { ctx, w, h } = setupCanvas(canvas);
       ctx.fillStyle = "#ffffff";
@@ -907,7 +655,7 @@
       const N = anchorsS2.length;
 
       if (redrawMode) {
-        // ACT 2: Every dot streaks smoothly out of its locked ring into the rebuilt flipped position!
+        // The interpolation shows a change of coordinates, not the solver's time course.
         const eased = 1 - Math.pow(1 - redrawAnim, 2.2);
         // Locked target rings stay behind (empty!)
         ctx.save();
@@ -1013,9 +761,8 @@
         }
       }
 
-      requestAnimationFrame(tick);
+      return redrawMode ? redrawAnim < 1 : animProgress < 1;
     }
-    requestAnimationFrame(tick);
   }
 
   // =========================================================================
@@ -1036,7 +783,35 @@
     let activePinIdx = 1; // 16 pins
     let timer = null;
 
+    let narrow = svgHost.clientWidth < 560;
     function renderSteeringSVG() {
+      capEl.innerHTML = "<strong>Which cue works?</strong> In all five models the intended subject beat a wrong subject from the same area. The clustered map (24.8%) scored about as well as the original (24.6%).";
+      if (narrow) {
+        // At phone widths put the values above the marks, leaving the whole
+        // width for the chart, with no need to zoom the schematic.
+        const rows = [{ name: "All five", primary: pooled.physics, null: pooled.control }, ...models];
+        const x = v => 8 + v * 9.4;
+        svgHost.innerHTML = `<svg viewBox="0 0 346 330" role="img" aria-label="How often the target answer appeared with a wrong subject and the intended one">
+          <g font-family="Inter, sans-serif" font-size="13" fill="#374151">
+            <text x="8" y="16">Target answers</text>
+            <text x="218" y="16" text-anchor="end">Wrong cue</text>
+            <text x="338" y="16" text-anchor="end" fill="#0f766e">Intended cue</text>
+            ${rows.map((m, i) => {
+              const y = 40 + i * 47;
+              return `<g font-weight="${i === 0 ? 700 : 500}">
+                <text x="8" y="${y}">${m.name}</text>
+                <text x="218" y="${y}" text-anchor="end">${m.null.toFixed(1)}%</text>
+                <text x="338" y="${y}" text-anchor="end" fill="#0f766e">${m.primary.toFixed(1)}%</text>
+                <line x1="8" x2="337" y1="${y+14}" y2="${y+14}" stroke="#e5e7eb"/>
+                <line x1="${x(m.null)}" x2="${x(m.primary)}" y1="${y+14}" y2="${y+14}" stroke="#5cb4a4" stroke-width="2"/>
+                <circle cx="${x(m.null)}" cy="${y+14}" r="4" fill="#fff" stroke="#4b5563"/>
+                <circle cx="${x(m.primary)}" cy="${y+14}" r="5" fill="#0f766e"/>
+              </g>`;
+            }).join("")}
+            ${[0,10,20,30].map(t => `<text x="${x(t)}" y="317">${t}%</text>`).join("")}
+          </g></svg>`;
+        return;
+      }
       const W = 720, H = 370;
       const left = 138, right = 656;
       const maxVal = 35;
@@ -1057,7 +832,7 @@
       svg += `<polygon points="310,46 318,50 310,54" fill="#94a3b8"/>`;
       svg += `<circle cx="232" cy="50" r="15" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>`;
       svg += `<text x="232" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0f766e">R</text>`;
-      svg += `<text x="232" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">One rigid rotation</text>`;
+      svg += `<text x="232" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">One turn per model</text>`;
 
       // Frozen LLM stack of horizontal layer lines (x=332..474), entry ~1/4 up!
       const lx1 = 332, lx2 = 474;
@@ -1078,15 +853,15 @@
       // Subtle hairline divider between schematic and measured results
       svg += `<line x1="20" y1="114" x2="${W - 20}" y2="114" stroke="#f1f5f9" stroke-width="1.2"/>`;
 
-      // --- MEASURED DUMBBELL ROWS + POOLED CLASS-AVERAGE ROW ---
+      // Measured rates for each model, with the pooled clustering control.
       const top = 148, rowH = 32;
       // Legend (generous collision-free spacing across left=138..656)
       svg += `<circle cx="${left + 6}" cy="130" r="4.5" fill="#0f766e"/>
               <text x="${left + 16}" y="134" font-family="Inter, sans-serif" font-size="11.5" fill="#1b1f23">Physics map (no neural net)</text>
               <polygon points="${left + 188},125 ${left + 193},130 ${left + 188},135 ${left + 183},130" fill="#ffffff" stroke="#1b1f23" stroke-width="1.5"/>
-              <text x="${left + 200}" y="134" font-family="Inter, sans-serif" font-size="11.5" fill="#374151">Answer-class average (24.8%)</text>
+              <text x="${left + 200}" y="134" font-family="Inter, sans-serif" font-size="11.5" fill="#374151">Clustered map (24.8%)</text>
               <circle cx="${left + 382}" cy="130" r="4.2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
-              <text x="${left + 392}" y="134" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">Same-subject control</text>`;
+              <text x="${left + 392}" y="134" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">Wrong cue, same domain</text>`;
 
       for (const tick of [0, 10, 20, 30]) {
         const x = xOf(tick);
@@ -1094,7 +869,7 @@
         svg += `<text x="${x}" y="${top + 6 * rowH + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9ca3af">${tick}%</text>`;
       }
 
-      // Pooled row FIRST with all 3 marks (putting the answer-class scope visually right inside the chart!)
+      // The exported class_avg field refers to k-means clusters within a domain.
       {
         const y = top + 12;
         const xC = xOf(pooled.control), xP = xOf(pooled.physics), xA = xOf(pooled.class_avg);
@@ -1104,7 +879,7 @@
         svg += `<circle cx="${xP}" cy="${y}" r="5.8" fill="#0f766e"/>`;
         // Hollow diamond right beside at 24.8%
         svg += `<polygon points="${xA},${y - 5.5} ${xA + 5.5},${y} ${xA},${y + 5.5} ${xA - 5.5},${y}" fill="#ffffff" stroke="#1b1f23" stroke-width="1.6"/>`;
-        svg += `<text x="${xA + 12}" y="${y + 4}" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#0f766e">24.6% (class average 24.8%)</text>`;
+        svg += `<text x="${xA + 12}" y="${y + 4}" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#0f766e">24.6% (clustered 24.8%)</text>`;
       }
 
       models.forEach((m, i) => {
@@ -1119,44 +894,43 @@
 
       svg += `</svg>`;
       svgHost.innerHTML = svg;
-      capEl.innerHTML = `<strong>Steer five live models.</strong> Blindfolded physics coordinates flip answers in all five models far more often than a same-subject control (24.6% vs. 2.9%), and about as often as their answer-class average (24.8%): the right kind of answer, not yet the specific one.`;
     }
 
     function renderAnchorsSVG() {
-      const W = 720, H = 285;
+      const W = narrow ? 356 : 720, H = 285;
       const cur = anchors[activePinIdx];
       const locked = cur.n > 0;
 
-      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Blank globe schematic showing how 16 labelled example pairs lock domain labels across five LLMs">`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Improvement over the control, in percentage points, for six different counts of paired examples">`;
 
-      // --- LEFT: SCHEMATIC BLANK GLOBE WITH 10 PATCHES & PINS ---
-      const gcx = 135, gcy = 132, gR = 88;
-      svg += `<circle cx="${gcx}" cy="${gcy}" r="${gR}" fill="#f8fafc" stroke="${locked ? "#0f766e" : "#c2410c"}" stroke-width="1.5" stroke-opacity="0.45"/>`;
-      svg += `<ellipse cx="${gcx}" cy="${gcy}" rx="${gR}" ry="28" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
-      svg += `<ellipse cx="${gcx}" cy="${gcy}" rx="34" ry="${gR}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+      // A labelled patch diagram illustrates the idea, not a measured assignment.
+      if (!narrow) {
+        const gcx = 135, gcy = 132, gR = 88;
+        svg += `<circle cx="${gcx}" cy="${gcy}" r="${gR}" fill="#f8fafc" stroke="${locked ? "#0f766e" : "#c2410c"}" stroke-width="1.5" stroke-opacity="0.45"/>`;
+        svg += `<ellipse cx="${gcx}" cy="${gcy}" rx="${gR}" ry="28" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+        svg += `<ellipse cx="${gcx}" cy="${gcy}" rx="34" ry="${gR}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
 
-      const patches = [
-        [-44, -46, "Astro"], [14, -56, "Bio"], [54, -22, "Neuro"], [-58, -4, "Quant"], [0, -10, "Thermo"],
-        [52, 24, "Optics"], [-46, 42, "Crypto"], [10, 48, "Comp"], [-16, 18, "NLP"], [32, -4, "Num"],
-      ];
-      patches.forEach(([dx, dy, short], i) => {
-        const px = gcx + dx, py = gcy + dy;
-        svg += `<circle cx="${px}" cy="${py}" r="12" fill="${TOPIC_COLORS[i]}" fill-opacity="${locked ? 0.18 : 0.12}" stroke="${TOPIC_COLORS[i]}" stroke-width="1.1" stroke-opacity="${locked ? 0.75 : 0.35}"/>`;
-        if (!locked) {
-          svg += `<text x="${px}" y="${py + 4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#c2410c">?</text>`;
-        } else {
-          svg += `<text x="${px}" y="${py + 3.5}" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" fill="#1b1f23">${short}</text>`;
-          // Pin head on locked patches!
-          if (cur.n >= 128 || i % 2 === 0) {
-            svg += `<circle cx="${px + 8}" cy="${py - 8}" r="3" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>`;
+        const patches = [
+          [-44, -46, "Astro"], [14, -56, "Bio"], [54, -22, "Neuro"], [-58, -4, "Quant"], [0, -10, "Thermo"],
+          [52, 24, "Optics"], [-46, 42, "Crypto"], [10, 48, "Comp"], [-16, 18, "NLP"], [32, -4, "Num"],
+        ];
+        patches.forEach(([dx, dy, short], i) => {
+          const px = gcx + dx, py = gcy + dy;
+          svg += `<circle cx="${px}" cy="${py}" r="12" fill="${TOPIC_COLORS[i]}" fill-opacity="${locked ? 0.18 : 0.12}" stroke="${TOPIC_COLORS[i]}" stroke-width="1.1" stroke-opacity="${locked ? 0.75 : 0.35}"/>`;
+          if (!locked) {
+            svg += `<text x="${px}" y="${py + 4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#c2410c">?</text>`;
+          } else {
+            svg += `<text x="${px}" y="${py + 3.5}" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" fill="#1b1f23">${short}</text>`;
+            // Pin head on locked patches!
+            if (cur.n >= 128 || i % 2 === 0) {
+              svg += `<circle cx="${px + 8}" cy="${py - 8}" r="3" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>`;
+            }
           }
-        }
-      });
-      svg += `<text x="${gcx}" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${locked ? "#0f766e" : "#c2410c"}">${locked ? `${cur.n} pins lock the patches` : "0 pins: patches unlabelled"}</text>`;
-      svg += `<text x="${gcx}" y="262" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6b7280">${cur.lift >= 0 ? "+" : ""}${cur.lift.toFixed(1)} points net lift</text>`;
-
-      // --- RIGHT: CLEAN THRESHOLD CURVE (ZERO OVERLAPPING LABELS!) ---
-      const left = 296, right = 682, top = 36, bottom = 222;
+        });
+        svg += `<text x="${gcx}" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${locked ? "#0f766e" : "#c2410c"}">${locked ? `${cur.n} paired examples` : "No paired examples"}</text>`;
+        svg += `<text x="${gcx}" y="262" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6b7280">${cur.lift >= 0 ? "+" : ""}${cur.lift.toFixed(1)} points net lift</text>`;
+      }
+      const left = narrow ? 42 : 296, right = W - 31, top = 36, bottom = 222;
       const xs = anchors.map((_, i) => left + (i / (anchors.length - 1)) * (right - left));
       const yOf = (v) => bottom - ((v + 2) / 24) * (bottom - top);
       const yZero = yOf(0);
@@ -1172,10 +946,7 @@
       const ptsStr = anchors.map((a, i) => `${xs[i].toFixed(1)},${yOf(a.lift).toFixed(1)}`).join(" ");
       svg += `<polyline points="${ptsStr}" fill="none" stroke="#0f766e" stroke-width="2.4"/>`;
 
-      // Clean non-overlapping callout strictly above the +5.4 label (put +5.4 cleanly below dot!)
-      const x16 = xs[1], y16 = yOf(anchors[1].lift);
-      svg += `<line x1="${x16}" y1="${y16 - 10}" x2="${x16}" y2="${top + 14}" stroke="#0f766e" stroke-width="1" stroke-dasharray="2 3"/>`;
-      svg += `<text x="${x16 + 6}" y="${top + 20}" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0f766e">16 pins breaks symmetry (5/5 LLMs)</text>`;
+      svg += `<text x="${left}" y="16" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f766e">Gain over control (percentage points)</text>`;
 
       anchors.forEach((a, i) => {
         const x = xs[i], y = yOf(a.lift);
@@ -1193,20 +964,21 @@
 
       svg += `</svg>`;
       svgHost.innerHTML = svg;
-      capEl.innerHTML = `<strong>How many labelled pairs?</strong> With none, the map knows the angles between its regions but not which region is which, so steering sits at chance (&minus;0.3 points). Sixteen pairs lock it in (+5.4), rising to +12.9 at 128 and +19.8 at 900.`;
+      capEl.innerHTML = `<strong>${cur.n} paired examples.</strong> The target response rate was ${Math.abs(cur.lift).toFixed(1)} percentage points ${cur.lift < 0 ? "below" : "above"} the control. The first positive result among the counts tested came at 16 pairs. Each point marks a separate test.`;
     }
 
     function setChart(c) {
       chart = c;
-      pills.forEach((p) => p.classList.toggle("active", p.dataset.chart === chart));
+      pills.forEach((p) => selectButton(p, p.dataset.chart === chart));
       pinRow.classList.toggle("visible", chart === "anchors");
       if (chart === "steering") renderSteeringSVG();
       else renderAnchorsSVG();
     }
 
     pinBtns.forEach((b) => b.addEventListener("click", () => {
+      if (timer) { clearInterval(timer); timer = null; playBtn.innerHTML = "&#9654;"; }
       activePinIdx = parseInt(b.dataset.pidx, 10);
-      pinBtns.forEach((p) => p.classList.toggle("active", p === b));
+      pinBtns.forEach((p) => selectButton(p, p === b));
       renderAnchorsSVG();
     }));
 
@@ -1227,6 +999,13 @@
       }
     });
 
+    pinBtns.forEach((p) => selectButton(p, Number(p.dataset.pidx) === activePinIdx));
+    new ResizeObserver(() => {
+      const next = svgHost.clientWidth < 560;
+      if (narrow === next) return;
+      narrow = next;
+      setChart(chart);
+    }).observe(svgHost);
     setChart("steering");
   }
 
@@ -1258,14 +1037,14 @@
     tipEl.style.minHeight = "22px";
     tipEl.style.marginTop = "4px";
     tipEl.style.textAlign = "center";
-    tipEl.textContent = "Hover, focus, or tap any marker or bar to inspect exact per-model ranges.";
+    tipEl.textContent = "Hover, focus or tap a marker or bar to inspect its value.";
     svgHost.innerHTML = "";
     svgHost.appendChild(chartSlot);
     svgHost.appendChild(tipEl);
 
     function wireTips() {
       const nodes = chartSlot.querySelectorAll("[data-tip]");
-      const defaultTip = "Hover, focus, or tap any marker or bar to inspect exact per-model ranges.";
+      const defaultTip = "Hover, focus or tap a marker or bar to inspect its value.";
       const showTip = (el) => {
         const html = el.getAttribute("data-tip");
         if (!html) return;
@@ -1284,12 +1063,12 @@
         el.addEventListener("mouseleave", hideTip);
         el.addEventListener("blur", hideTip);
       });
-      chartSlot.addEventListener("click", hideTip);
+      chartSlot.onclick = hideTip;
     }
 
     function fmtTip(series, axisLbl, pt, isSteering) {
       const rng = (pt.min != null && pt.max != null) ? ` &middot; 5-LLM range ${pt.min.toFixed(1)}&ndash;${pt.max.toFixed(1)}%` : "";
-      const ctrl = (pt.null_b != null) ? ` &middot; control ${pt.null_b.toFixed(1)}%` : "";
+      const ctrl = (pt.null_b != null) ? ` &middot; wrong cue ${pt.null_b.toFixed(1)}%` : "";
       const nPart = isSteering ? ` &middot; n=${nObsStr}` : "";
       return `<strong>${series}</strong> (${axisLbl}): <strong>${pt.val.toFixed(1)}%</strong>${rng}${ctrl}${nPart}`;
     }
@@ -1326,12 +1105,12 @@
         svg += `<circle cx="${left + 5}" cy="16" r="4" fill="#0f766e"/><text x="${left + 14}" y="20" font-family="Inter, sans-serif" font-size="${fBody}" font-weight="600" fill="#1b1f23">300M English</text>
                 <polygon points="${left + 145},11 ${left + 150},16 ${left + 145},21 ${left + 140},16" fill="#ffffff" stroke="#0284c7" stroke-width="2"/><text x="${left + 156}" y="20" font-family="Inter, sans-serif" font-size="${fBody}" fill="#0284c7">Oscillator solver</text>
                 <line x1="${left}" y1="38" x2="${left + 16}" y2="38" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/><text x="${left + 22}" y="42" font-family="Inter, sans-serif" font-size="${fBody}" fill="#64748b">1M English</text>
-                <circle cx="${left + 145}" cy="38" r="4" fill="#d97706"/><text x="${left + 156}" y="42" font-family="Inter, sans-serif" font-size="${fBody}" fill="#b45309">300M Blindfolded</text>`;
+                <circle cx="${left + 145}" cy="38" r="4" fill="#d97706"/><text x="${left + 156}" y="42" font-family="Inter, sans-serif" font-size="${fBody}" fill="#b45309">300M Redacted</text>`;
       } else {
         svg += `<circle cx="${left + 6}" cy="18" r="4" fill="#0f766e"/><text x="${left + 16}" y="22" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1b1f23">300M English</text>
                 <polygon points="${left + 128},13 ${left + 133},18 ${left + 128},23 ${left + 123},18" fill="#ffffff" stroke="#0284c7" stroke-width="2"/><text x="${left + 140}" y="22" font-family="Inter, sans-serif" font-size="11.5" fill="#0284c7">Oscillator solver</text>
                 <line x1="${left + 266}" y1="18" x2="${left + 284}" y2="18" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/><text x="${left + 290}" y="22" font-family="Inter, sans-serif" font-size="11.5" fill="#64748b">1M English</text>
-                <circle cx="${left + 390}" cy="18" r="4" fill="#d97706"/><text x="${left + 400}" y="22" font-family="Inter, sans-serif" font-size="11.5" fill="#b45309">300M Blindfolded</text>`;
+                <circle cx="${left + 390}" cy="18" r="4" fill="#d97706"/><text x="${left + 400}" y="22" font-family="Inter, sans-serif" font-size="11.5" fill="#b45309">300M Redacted</text>`;
       }
 
       for (const tick of [10, 20, 30, 40, 50]) {
@@ -1382,9 +1161,9 @@
       });
       s300r.forEach((p) => {
         const cx = xOf(p.x).toFixed(1), cy = yOf(p.val).toFixed(1);
-        const tip = fmtTip("300M Blindfolded", `width ${p.x}`, p, true);
+        const tip = fmtTip("300M Redacted", `width ${p.x}`, p, true);
         svg += `<circle cx="${cx}" cy="${cy}" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>`;
-        svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="transparent" tabindex="0" data-tip="${tip.replace(/"/g, "&quot;")}"><title>300M Blindfolded (${p.x}D): ${p.val.toFixed(1)}%</title></circle>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="transparent" tabindex="0" data-tip="${tip.replace(/"/g, "&quot;")}"><title>300M Redacted (${p.x}D): ${p.val.toFixed(1)}%</title></circle>`;
         if (p.x === 768) {
           svg += `<text x="${xOf(768) - 6}" y="${yOf(p.val) + 18}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${fMono}" font-weight="500" fill="#b45309">${narrow ? "28.3%" : "28.3% (levels off)"}</text>`;
         }
@@ -1408,7 +1187,7 @@
       svg += `</svg>`;
       chartSlot.innerHTML = svg;
       wireTips();
-      capEl.innerHTML = `<strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). At 768 dimensions the blindfolded result is <strong>28.3%</strong> and self-swap reaches 57.4%.`;
+      capEl.innerHTML = `<strong>Wider map.</strong> With unredacted profiles, the target answer appeared 20.7% of the time at 32 dimensions and <strong>45.8%</strong> at 768. Masking answers in the profiles lowered the 768 result to <strong>28.3%</strong>. This exploratory test has no matched wrong-subject control at that width. The oscillator solver (diamonds) came within 0.6 points of the spectral method at each shared width.`;
     }
 
     function renderTokensSVG() {
@@ -1502,7 +1281,7 @@
       svg += `</svg>`;
       chartSlot.innerHTML = svg;
       wireTips();
-      capEl.innerHTML = `<strong>More text.</strong> Top: the true match lands in the top ten for <strong>99.7%</strong> of held-out GPT-2 words and <strong>100%</strong> of OpenAI sentences. Bottom: the oscillator solver’s steering rises 7.9 points with article text and 10.1 blindfolded from 1M to 300M tokens, with one small dip (0.3 points) at 100M.`;
+      capEl.innerHTML = `<strong>More text.</strong> At 300 million tokens, the true match ranked in the top ten for <strong>99.7%</strong> of held-out GPT-2 words and <strong>100%</strong> of the OpenAI sentences tested. The lower chart asks a harder question. How often did the cue change the answer? Moving from 1 to 300 million tokens raised the target answer rate by 7.9 percentage points with unredacted profiles and 10.1 with answers masked.`;
     }
 
     function renderModelsSVG() {
@@ -1541,7 +1320,7 @@
       } else {
         svg += `<line x1="${left}" y1="33" x2="${left + 18}" y2="33" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/><text x="${left + 24}" y="37" font-family="Inter, sans-serif" font-size="11.5" fill="#64748b">Qwen2.5-7B reference</text>
                 <circle cx="${left + 186}" cy="33" r="4" fill="#0f766e"/><text x="${left + 196}" y="37" font-family="Inter, sans-serif" font-size="11.5" fill="#0f766e">Fixed 0%-Wiki physics map</text>
-                <circle cx="${left + 382}" cy="33" r="4" fill="#d97706"/><text x="${left + 392}" y="37" font-family="Inter, sans-serif" font-size="11.5" fill="#b45309">Fixed blindfolded physics (1B)</text>`;
+                <circle cx="${left + 382}" cy="33" r="4" fill="#d97706"/><text x="${left + 392}" y="37" font-family="Inter, sans-serif" font-size="11.5" fill="#b45309">Fixed redacted map (1B)</text>`;
       }
 
       for (const tk of [0, 50, 100]) {
@@ -1570,7 +1349,7 @@
       };
 
       drawPySeries("xf_nn", "#64748b", 2.0, "5 3", "Qwen2.5-7B reference");
-      drawPySeries("zero_blind", "#d97706", 2.2, "", "Fixed blindfolded physics (1B)");
+      drawPySeries("zero_blind", "#d97706", 2.2, "", "Fixed redacted map (1B)");
       drawPySeries("zero_0w", "#0f766e", 2.6, "", "Fixed 0%-Wiki physics map");
 
       const pyLast = py[py.length - 1];
@@ -1590,7 +1369,7 @@
       } else {
         svg += `<line x1="${left}" y1="${top2 - 14}" x2="${left + 18}" y2="${top2 - 14}" stroke="#1b1f23" stroke-width="2" stroke-dasharray="4 3"/><text x="${left + 24}" y="${top2 - 10}" font-family="Inter, sans-serif" font-size="11.5" fill="#1b1f23">Self-swap (own hidden state)</text>
                 <circle cx="${left + 224}" cy="${top2 - 14}" r="4" fill="#0f766e"/><text x="${left + 234}" y="${top2 - 10}" font-family="Inter, sans-serif" font-size="11.5" fill="#0f766e">Fixed 0%-Wiki physics</text>
-                <circle cx="${left + 394}" cy="${top2 - 14}" r="4" fill="#d97706"/><text x="${left + 404}" y="${top2 - 10}" font-family="Inter, sans-serif" font-size="11.5" fill="#b45309">Fixed blindfolded physics (1B)</text>`;
+                <circle cx="${left + 394}" cy="${top2 - 14}" r="4" fill="#d97706"/><text x="${left + 404}" y="${top2 - 10}" font-family="Inter, sans-serif" font-size="11.5" fill="#b45309">Fixed redacted map (1B)</text>`;
       }
 
       for (const tk of [0, 25, 50]) {
@@ -1620,7 +1399,7 @@
 
       drawQwSeries("self_swap", "#1b1f23", 2.1, "5 3", "Self-swap (own hidden state)");
       drawQwSeries("zero_0w", "#0f766e", 2.5, "", "Fixed 0%-Wiki physics map");
-      drawQwSeries("zero_blind", "#d97706", 2.4, "", "Fixed blindfolded physics (1B)");
+      drawQwSeries("zero_blind", "#d97706", 2.4, "", "Fixed redacted map (1B)");
 
       const qwLast = qw[qw.length - 1];
       svg += `<text x="${xQw(qwLast.params_b) - 6}" y="${(y2(qwLast.self_swap) - 9).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${fMono}" font-weight="500" fill="#1b1f23">${narrow ? `${qwLast.self_swap.toFixed(1)}% self` : `${qwLast.self_swap.toFixed(1)}% self-swap`}</text>`;
@@ -1631,12 +1410,18 @@
       svg += `</svg>`;
       chartSlot.innerHTML = svg;
       wireTips();
-      capEl.innerHTML = `<strong>Bigger AI, fixed physics map.</strong> Top: scaling Pythia 100&times; on identical text pulls it monotonically closer to our fixed 0%-Wikipedia map (<strong>43.8% &rarr; 70.6%</strong>, +26.8 points), while cross-model alignment to Qwen2.5-7B stays higher (87.6%). Bottom: across Qwen2.5 (already near 70% statically), live blindfolded steering climbs monotonically from <strong>18.3% to 27.4%</strong> (+9.1 points, <em>p</em> = 0.00025), and the 0%-Wikipedia map tracks self-swap across all four sizes.`;
+      capEl.innerHTML = "<strong>Bigger models, fixed map.</strong> At a fixed width of 192, Pythia’s top-ten match rate rose from <strong>43.8% to 70.6%</strong> across model sizes. In a different test with Qwen, the masked cue produced the target answer in <strong>18.3% to 27.4%</strong> of swaps across four sizes. These results concern specific models, layers and tasks.";
     }
 
     function renderOracleSVG() {
       const narrow = isNarrow();
-      const rows = SC.oracle;
+      // The receipt distinguishes clustering before alignment from the
+      // separate answer-label oracle. Keep this distinction in every view.
+      const rows = SC.oracle.map(r => ({
+        ...r,
+        label: r.label.replace("Blindfolded", "Redacted").replace("blindfolded", "redacted").replace("Class average", "Clustered map").replace("Small curated graph (Fig. 2)", "Curated graph, full text").replace("Random rotation", "Random sphere (192D)"),
+        note: r.note.replace("class avg", "clusters").replace("class upper ref", "answer labels"),
+      }));
       const COLOR_BY_GROUP = {
         oracle: "#475569",
         self: "#1b1f23",
@@ -1654,7 +1439,7 @@
         const maxVal = 66;
         const xOf = (v) => left + (v / maxVal) * (right - left);
 
-        svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal comparison of Zero-NN 300M steering accuracy against the curated graph, class averages, and self-swap reference">`;
+        svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal comparison of Zero-NN 300M steering accuracy against the curated graph, controls and self-swap reference">`;
         rows.forEach((r, i) => {
           const y = 14 + i * rowH;
           const col = COLOR_BY_GROUP[r.group] || "#0f766e";
@@ -1666,7 +1451,7 @@
           svg += `<rect x="${left}" y="${y + 17}" width="${Math.max(3, xOf(r.val) - left).toFixed(1)}" height="10" rx="3" fill="${col}" ${r.group === "oracle" ? 'fill-opacity="0.72"' : ""}/>`;
           svg += `<rect x="${left}" y="${y}" width="${right - left}" height="${rowH - 2}" fill="transparent" tabindex="0" data-tip="${tip.replace(/"/g, "&quot;")}"><title>${r.label}: ${r.val.toFixed(1)}%</title></rect>`;
         });
-        svg += `<text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#9ca3af">Pooled accuracy across 5 LLMs (${nObsStr} swaps/arm)</text>`;
+        svg += `<text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#9ca3af">Pooled swap rate across 5 LLMs (${nObsStr} swaps/arm)</text>`;
         svg += `</svg>`;
       } else {
         const W = 720;
@@ -1676,7 +1461,7 @@
         const maxVal = 66;
         const xOf = (v) => left + (v / maxVal) * (right - left);
 
-        svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal comparison of Zero-NN 300M steering accuracy against the curated graph, class averages, and self-swap reference">`;
+        svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal comparison of Zero-NN 300M steering accuracy against the curated graph, controls and self-swap reference">`;
         for (const tick of [0, 20, 40, 60]) {
           const x = xOf(tick);
           svg += `<line x1="${x}" y1="10" x2="${x}" y2="${H - 42}" stroke="#f3f4f6" stroke-width="1"/>`;
@@ -1692,16 +1477,17 @@
           svg += `<text x="${(xOf(r.val) + 8).toFixed(1)}" y="${y + 14}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${bold ? 500 : 400}" fill="${bold ? "#1b1f23" : "#6b7280"}">${r.note}</text>`;
           svg += `<rect x="4" y="${y}" width="${W - 8}" height="${rowH}" fill="transparent" tabindex="0" data-tip="${tip.replace(/"/g, "&quot;")}"><title>${r.label}: ${r.val.toFixed(1)}%</title></rect>`;
         });
-        svg += `<text x="${(left + right) / 2}" y="${H - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#9ca3af">Pooled live steering accuracy across 5 frozen 7B&ndash;9B LLMs (${nObsStr} swaps/arm)</text>`;
+        svg += `<text x="${(left + right) / 2}" y="${H - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#9ca3af">Pooled swap rate across 5 frozen 7B&ndash;9B LLMs (${nObsStr} swaps/arm)</text>`;
         svg += `</svg>`;
       }
       chartSlot.innerHTML = svg;
       wireTips();
-      capEl.innerHTML = `<strong>Against self-swap.</strong> On the same 437 swaps, the English map reaches <strong>45.8%</strong>, 80% of splicing in the model’s own hidden state (57.4%). It reads each entity’s Wikipedia article, which can name the answer; blindfolded, it reaches 28.3%. The small curated graph scores 48.6% and an answer-class oracle scores 60.4%. <strong>PRELIMINARY / EXPLORATORY.</strong> Fusing the graph and map reaches 51.6%.`;
+      capEl.innerHTML = "<strong>PRELIMINARY / EXPLORATORY.</strong> Across the same 437 pairs per model, the English map reached <strong>45.8%</strong> with unredacted profiles that could name the answer, and 28.3% with answers masked. The model’s own cue scored 57.4%. A reference using the known answer class reached 60.4%.";
     }
 
     function renderCurrent() {
       tipEl.classList.remove("show");
+      tipEl.textContent = "Hover, focus or tap a marker or bar to inspect its value.";
       if (curView === "dim") renderDimSVG();
       else if (curView === "tokens") renderTokensSVG();
       else if (curView === "models") renderModelsSVG();
@@ -1710,7 +1496,7 @@
 
     function setView(v) {
       curView = v;
-      pills.forEach((p) => p.classList.toggle("active", p.dataset.sview === curView));
+      pills.forEach((p) => selectButton(p, p.dataset.sview === curView));
       renderCurrent();
     }
 
@@ -1749,7 +1535,7 @@
     .then((r) => r.json())
     .then((json) => {
       DATA = json;
-      initHero();
+      window.ManifoldFormation.mount(DATA,observeScene,reduced);
       initTiles();
       initLiveEngine();
       initFig4();

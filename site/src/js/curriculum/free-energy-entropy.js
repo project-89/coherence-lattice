@@ -120,7 +120,7 @@ function gaussianRand() {
     }
     const S_pos = Math.max(0, 1 + S / Math.log(B)); // normalized entropy in [0, 1]
     const F = E - T * S_pos;
-    return { m1, m2, normF2, E, S: S_pos, F };
+    return { m1, m2, normF2, bins, E, S: S_pos, F };
   }
 
   function draw() {
@@ -183,51 +183,23 @@ function gaussianRand() {
     ctx.fillStyle = palette.green;
     ctx.fillText('green = nematic axis m₂', cx + 60, 332);
 
-    // Right: Mean-field Free Energy landscape F(m) = -0.5*J_eff*m^2 - T*S(m)
-    const px0 = 330, py0 = 34, pw = 320, ph = 185;
+    // Measure the actual distribution. A one-parameter surrogate landscape
+    // would lose the distinction between polar and antipodal samples.
+    const px0 = 330, py0 = 40, pw = 320, ph = 168;
+    const peak = Math.max(1,...m.bins);
     ctx.strokeStyle = palette.axis;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(px0, py0, pw, ph);
-
-    const Jeff = Math.max(J1, J2);
-    const Fcurve = [];
-    let fMin = Infinity, fMax = -Infinity;
-    for (let i = 0; i <= 60; i++) {
-      const mm = (i / 60) * 0.96;
-      const S_mf = Math.sqrt(Math.max(0, 1 - mm * mm));
-      const fVal = -0.5 * Jeff * mm * mm - T * S_mf;
-      Fcurve.push([mm, fVal]);
-      if (fVal < fMin) fMin = fVal;
-      if (fVal > fMax) fMax = fVal;
-    }
-    const fSpan = Math.max(0.25, fMax - fMin);
-    const mapX = (mm) => px0 + mm * pw;
-    const mapY = (fv) => py0 + ph - ((fv - (fMin - 0.1 * fSpan)) / (1.2 * fSpan)) * ph;
-
-    ctx.strokeStyle = palette.blue;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    Fcurve.forEach(([mm, fv], idx) => {
-      const x = mapX(mm), y = mapY(fv);
-      idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    ctx.strokeRect(px0,py0,pw,ph);
+    m.bins.forEach((count,i)=>{
+      ctx.fillStyle = palette.blue;
+      const height = ph * count/peak;
+      ctx.fillRect(px0 + i*pw/m.bins.length + 1,py0+ph-height,pw/m.bins.length - 2,height);
     });
-    ctx.stroke();
-
-    const activeOrder = J2 > J1 ? m.m2 : m.m1;
-    const S_cur = Math.sqrt(Math.max(0, 1 - activeOrder * activeOrder));
-    const F_cur = -0.5 * Jeff * activeOrder * activeOrder - T * S_cur;
-    ctx.fillStyle = palette.orange;
-    ctx.beginPath();
-    ctx.arc(mapX(Math.min(0.96, activeOrder)), mapY(F_cur), 6, 0, Math.PI * 2);
-    ctx.fill();
-
     ctx.fillStyle = palette.textSoft;
-    ctx.font = 'italic 12px serif';
+    ctx.font = '14px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('mean-field F(m) = E(m) − T·S(m)', px0 + pw / 2, py0 - 10);
-    ctx.fillText('order parameter m →', px0 + pw / 2, py0 + ph + 18);
+    ctx.fillText('Directions · tallest bin = '+peak+' rotors', px0+pw/2,24);
+    for (let i=0;i<3;i++) ctx.fillText(['0°','180°','360°'][i],px0+i*pw/2,py0+ph+20);
 
-    // Bars below F(m)
     const by = 258;
     ctx.textAlign = 'left';
     ctx.font = '12px "SF Mono", monospace';
@@ -238,9 +210,9 @@ function gaussianRand() {
     ctx.fillStyle = palette.orange;
     ctx.fillText(`‖C‖_F² ∈ [.5, 1]     = ${m.normF2.toFixed(3)}`, px0, by + 44);
     ctx.fillStyle = palette.burgundy;
-    ctx.fillText(`E=${m.E.toFixed(2)}  S=${m.S.toFixed(2)}  F=${m.F.toFixed(2)}`, px0, by + 68);
+    ctx.fillText(`E=${m.E.toFixed(2)}  S=${m.S.toFixed(2)}  F*=${m.F.toFixed(2)}`, px0, by + 68);
 
-    readout.textContent = `E = ${m.E.toFixed(2)} · S = ${m.S.toFixed(2)} · F = ${m.F.toFixed(2)} · m₁ = ${m.m1.toFixed(3)} · m₂ = ${m.m2.toFixed(3)} · ‖C‖_F² = ${m.normF2.toFixed(3)}`;
+    readout.textContent = `E = ${m.E.toFixed(2)} · S = ${m.S.toFixed(2)} · F* = ${m.F.toFixed(2)} · m₁ = ${m.m1.toFixed(3)} · m₂ = ${m.m2.toFixed(3)} · ‖C‖_F² = ${m.normF2.toFixed(3)}`;
   }
 
   runWhenVisible(canvas, draw);
@@ -339,7 +311,7 @@ function gaussianRand() {
     const bars = [
       ['I_φ (local alignment)', Ipos, 1, palette.blue],
       ['ρ (diversity)', rho, 1, palette.burgundy],
-      ['C = I_φ · ρ', C, 0.6, palette.orange],
+      ['C = I_φ · ρ', C, 1, palette.orange],
       ['‖C_cov‖_F² ∈ [0.5, 1]', normF2, 1, palette.green],
     ];
     bars.forEach(([label, val, vmax, color], idx) => {

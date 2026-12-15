@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "The Residual Stream",
+  "title": "The residual stream",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "The shared field riding through the layer stack: x^(L) = x^(0) + ∑ Δx^(ℓ)",
-  "description": "Section 3 of Inside a Transformer: interactive residual-stream flow, toggleable 5-layer vector sum, and depth-by-depth directional probing.",
+  "subtitle": "Five writes to one running state",
+  "description": "Remove a contribution, inspect the sum and move a fixed probe through five layers in an illustrated example.",
   "prev": { "label": "02. Attention", "href": "/curriculum/inside-a-transformer/sections/02-attention.html" },
   "next": { "label": "04. LayerNorm & The Sphere", "href": "/curriculum/inside-a-transformer/sections/04-sphere.html" },
   "prerequisites": [
@@ -25,33 +25,33 @@
   <span class="section-num">section 03 / 04</span>
 </nav>
 
-<h1>The Residual Stream<span class="subtitle">A shared field riding through the layer stack &mdash; additive writes, zero overwrites</span></h1>
+<h1>The residual stream<span class="subtitle">What can survive a sequence of additions?</span></h1>
 
 <p class="lead">
-  A transformer stacks dozens of identical layers. Each token rides along a continuous lane&mdash;the <strong>residual stream</strong>&mdash;where each attention or MLP block adds a small vector nudge $\Delta x^{(\ell)}$ onto the shared state rather than erasing it.
+  Imagine reading “the cat chased the ball until it tired”. Which clues would pull <em>it</em> towards <em>cat</em>? In a transformer, each position carries a list of numbers from one layer to the next. This running state is the <strong>residual stream</strong>. A block reads the current state, computes a change and adds it back.
 </p>
 
 {{PEDAGOGY_BOX}}
 
-<h2>1. The Riding Shared Field</h2>
+<h2>1. A lane for every token</h2>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-stream">
-  <canvas id="canvas-stream" width="680" height="320"></canvas>
+  <canvas id="canvas-stream" aria-label="Information added to the residual stream over successive layers" width="680" height="320"></canvas>
   <figcaption>
-    Three tokens propagate left-to-right across layers; faint arcs mark inter-token attention writes nudging each lane&rsquo;s direction.
+    Read from left to right. The arcs illustrate how a message can pass between positions. The turning arrows are scripted so you can follow a single lane.
   </figcaption>
 </figure>
 
 <h2>2. The State Is an Additive Sum</h2>
 
 <p>
-  Because each block simply adds $\Delta x^{(\ell)}$, the representation at depth $L$ is literally the sum $x^{(L)} = x^{(0)} + \sum_{\ell=1}^L \Delta x^{(\ell)}$. Toggle any layer below to watch the resultant vector for <code>it</code> recompute live.
+  Begin at the arrow for <em>it</em>. Attention can bring information from other tokens. A feed-forward block (MLP) transforms the information at one position. Here we have chosen a fixed arrow for each of five contributions. You can add them by placing each tail at the previous tip.
 </p>
 
 <figure class="interactive-panel" id="fig-sum">
-  <canvas id="canvas-sum" width="680" height="380"></canvas>
+  <canvas id="canvas-sum" aria-label="Five contributions to a running vector sum" width="680" height="380"></canvas>
   <div class="controls" id="sum-controls">
     <span style="font-size:0.88em;color:var(--text-faint);">contributions:</span>
     <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="sum-l1" checked> L1 attn</label>
@@ -61,7 +61,7 @@
     <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="sum-l5" checked> L5 attn</label>
   </div>
   <figcaption>
-    Head-to-tail chain of additive writes starting from stored <code>it</code>. Uncheck any block and watch the sum shift immediately.
+    Try turning off L4. Even a small contribution can change the direction of the sum. Here later arrows stay fixed. In a real model, removing one block can also change what the next one computes.
     <span id="sum-readout" class="readout">state = &mdash;</span>
   </figcaption>
 </figure>
@@ -69,7 +69,7 @@
 <h2>3. Read the Field at Any Depth</h2>
 
 <figure class="interactive-panel" id="fig-probe">
-  <canvas id="canvas-probe" width="680" height="360"></canvas>
+  <canvas id="canvas-probe" aria-label="A fixed probe compares word directions at the selected depth" width="680" height="360"></canvas>
   <div class="controls">
     <div class="control">
       <label for="probe-d-slider">Probe depth (layer) <span class="val" id="probe-d-val">0</span></label>
@@ -77,7 +77,7 @@
     </div>
   </div>
   <figcaption>
-    Sweep probe depth $0 \to 5$: each additive layer steers the pronoun toward <code>cat</code>.
+    This separate probe restores all five contributions. Move from depth 0 to 5. The label gives the closest of five fixed directions by cosine score. Does its identity change before the last step?
     <span id="probe-readout" class="readout">depth 0 &mdash; reads: &mdash;</span>
   </figcaption>
 </figure>
@@ -91,6 +91,6 @@
   \htmlData{symbol=xL}{\htmlClass{eq-symbol state}{x_i^{(L)}}} \;=\; \htmlData{symbol=x0}{\htmlClass{eq-symbol state}{x_i^{(0)}}} \;+\; \htmlData{symbol=sum_dx}{\htmlClass{eq-symbol op}{\sum_{\ell=1}^{L} \Delta x_i^{(\ell)}}}
   $$
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+    <span class="prov-note">This identity describes an additive stream between two chosen depths. Opposite contributions can cancel exactly.</span>
   </div>
 </div>

@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "LayerNorm and the Sphere",
+  "title": "Normalization and the sphere",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Directional projection onto S^{D−1}, 1/√d measure concentration, and Pre-LN / Zero-NN scope",
-  "description": "Section 4 of Inside a Transformer: interactive LayerNorm projection onto the unit sphere, live Box-Muller 1/√d concentration histogram, and Pre-LN / Zero-NN boundaries.",
+  "subtitle": "How much can a direction tell us?",
+  "description": "Separate length from direction and sample random vectors. Compare unit projection with what LayerNorm and RMSNorm do.",
   "prev": { "label": "03. The Residual Stream", "href": "/curriculum/inside-a-transformer/sections/03-residual-stream.html" },
   "next": { "label": "04. Gauge & Holonomy", "href": "/curriculum/gauge-holonomy/" },
   "prerequisites": [
@@ -25,34 +25,34 @@
   <span class="section-num">section 04 / 04</span>
 </nav>
 
-<h1>LayerNorm and the Sphere<span class="subtitle">Directional normalization, concentration of measure $1/\sqrt{d}$, and the oscillator-network correspondence</span></h1>
+<h1>Length and direction<span class="subtitle">What the sphere picture captures about normalization</span></h1>
 
 <p class="lead">
-  Left unconstrained, additive residual writes would grow norms unboundedly. Normalization projects vectors directionally onto a sphere of fixed radius so directional coupling governs the computation.
+  Two arrows can point the same way even if one is twice as long. Which part of the signal should the next layer see? First try the simplest possible rule. Keep the direction and set the length to one.
 </p>
 
 {{PEDAGOGY_BOX}}
 
-<h2>1. LayerNorm: Directional Projection</h2>
+<h2>1. Draw every direction on one circle</h2>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-norm">
-  <canvas id="canvas-norm" width="680" height="340"></canvas>
-  <figcaption>
-    Drag the raw point anywhere inside or outside the circle. Normalization projects $\hat{x} = x / \|x\|_2$ along the ray, keeping direction invariant.
+  <canvas id="canvas-norm" aria-label="An adjustable arrow and its unit direction on the circle. Use left and right to turn the arrow, up and down to change its length." width="680" height="340"></canvas>
+  <figcaption>Use left and right to turn the arrow, up and down to change its length.
+    Drag the raw point along one ray. The tip of the unit arrow stays put until you change direction. At the origin there is no direction to keep, so the demo stops just short of it.
     <span id="norm-readout" class="readout">length = &mdash;</span>
   </figcaption>
 </figure>
 
-<h2>2. Why High-Dimensional Spheres Are Roomy ($1/\sqrt{d}$)</h2>
+<h2>2. How surprising is an agreement?</h2>
 
 <p>
-  Sample 3,000 random unit-vector pairs in dimension $d \in \{3, 16, 64, 512\}$ via Box&ndash;Muller Gaussian normalization. As $d$ increases, random dot products concentrate around zero with standard deviation $1/\sqrt{d}$, leaving vast nearly-orthogonal room so genuine directional alignment stands out cleanly.
+  Pick two directions independently and uniformly on a sphere. Their dot product tells you how well they agree. On the ordinary sphere, even a large agreement can occur by chance. Raise the number of coordinates and see how much harder it becomes to score near 1.
 </p>
 
 <figure class="interactive-panel" id="fig-conc">
-  <canvas id="canvas-conc" width="680" height="360"></canvas>
+  <canvas id="canvas-conc" aria-label="Histogram of similarities between random unit directions" width="680" height="360"></canvas>
   <div class="controls">
     <div class="control">
       <label for="conc-d-slider"><span>Dimension $d$</span> <span class="val" id="conc-d-val">3</span></label>
@@ -60,7 +60,7 @@
     </div>
   </div>
   <figcaption>
-    Live sampled inner-product distribution over $3{,}000$ random unit vector pairs on $S^{d-1}$. Standard deviation narrows strictly as $1/\sqrt{d}$.
+    Each histogram uses 3,000 pairs of independent Gaussian vectors scaled to unit length. The theoretical standard deviation is $1/\sqrt{d}$. The measured value varies a little with each sample. Compare widths, since each chart sets its own peak height.
     <span id="conc-readout" class="readout">d = 3</span>
   </figcaption>
 </figure>
@@ -78,16 +78,21 @@
     &nbsp;&nbsp;&nbsp;
     <span class="eq-symbol param" data-symbol="std">$\operatorname{std}(u \cdot v) = \frac{1}{\sqrt{d}}$</span>
   </div>
-  <p class="eq-prompt">Click each colored clause to inspect its role in Track 3.</p>
+  <p class="eq-prompt">Select the projection or the spread to examine its assumptions.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    Normalization holds inputs on a spherical shell while concentration of measure scales noise floors down as $1/\sqrt{d}$, turning a frozen transformer ($dK/dt = 0$) into a directed coupled-oscillator transport on $S^{D-1}$.
+    Fix one arrow as the first coordinate axis. The score is the first coordinate of the other arrow. By symmetry its mean is zero and all $d$ coordinates have the same mean square. Their squares sum to one, so each has mean square $1/d$.
   </div>
 </div>
 
 <div class="flag-callout">
   <span class="flag-label">Layer 4 &middot; Zero-NN &amp; Pre-LN Scope Boundary</span>
-  <span class="status-pill measured">PRE-LN SCOPE</span>
-  In real Pre-LN transformer architectures, LayerNorm is applied at the <em>inputs</em> to attention/MLP sub-blocks rather than hard-projecting the residual stream itself, so residual norms $\|x_\ell\|$ grow $10\times\text{&ndash;}100\times$ with depth (yielding relative write-norm decay $M_1$ in <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">Track 3 &sect;01</a>). Furthermore, <a href="{{ROOT}}/manifold/04-zero-nn-frontier-e6-e7.html">E6 v4</a> demonstrates that the underlying relational manifold can be solved analytically on a CPU purely via coherence physics. Continue to <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">Track 3: Sphere Anatomy</a>, <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Coupling Manifold</a>, <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Fiber-Bundle Transport</a>, or <a href="{{ROOT}}/curriculum/lohe-hypersphere/">Lohe Dynamics on $S^{D-1}$</a>.
+  <strong>What real LayerNorm changes</strong>
+  In a pre-normalized transformer, each block reads a normalized copy of the stream. LayerNorm subtracts the coordinate mean, divides by a stabilized standard deviation and can apply learned scales and shifts. RMSNorm skips the centering step. Neither operation forces the running sum to stay on a unit sphere. Try the <a href="{{ROOT}}/curriculum/lohe-hypersphere/">sphere model</a> next, then <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">compare it with model measurements</a>.
 </div>
+
+<details class="study-note">
+  <summary>Where does the sphere appear next?</summary>
+  <p>Try <a href="{{ROOT}}/manifold/04-zero-nn-frontier-e6-e7.html">adding a point to a map</a>. Then ask <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">how much space the map uses</a> and <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">what a summary can keep</a>.</p>
+</details>

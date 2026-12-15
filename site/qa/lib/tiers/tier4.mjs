@@ -27,20 +27,28 @@ const STAGE_A_PATTERNS = [
   { id: 'A16', re: /\bAI\s+model'?s\s+internal\s+activity\b/i },
 ];
 
-const STAGE_B_TRIGGERS = [
-  { id: 'T1', re: /\b(?:neural\s+networks?|artificial\s+intelligence|deep\s+learning|machine\s+learning)\b/i },
-  { id: 'T2', re: /\bAI\s+(?:models?|systems?|agents?|research)\b/i },
-  { id: 'T3', re: /\b(?:backpropagation|gradient\s+descent|Hopfield\s+network)\b/i },
-  { id: 'T4', re: /\b(?:train|trained|training|retrain|retraining)\b/i, preStripT4: true },
+// Remove historical/economic uses only from the T1 check. Other mechanisms
+// mentioned in the same sentence still need their own scientific context.
+const T1_SAFE_STRIP_PATTERNS = [
+  /\bhistory of artificial intelligence\b/gi,
+  /\bmachines of artificial intelligence(?= cost\b)/gi,
 ];
 
 const T4_SAFE_STRIP_PATTERNS = [
+  /\btrain of thought\b/gi,
   /\btrain\s+(?:set|split|subset|items?|pairs?|anchors?|entities|objects|prompts?|labels?|drugs?|molecules?|cohort|data|domain|distribution)\b/gi,
   /\btrain-?fit\b/gi,
   /\btrain\s+object-centroid\b/gi,
   /\bname-bearing\s+train\b/gi,
   /\bpre-?registered\s+train\b/gi,
   /\b(?:wave|pulse|spike|eigenstate)\s+train\b/gi,
+];
+
+const STAGE_B_TRIGGERS = [
+  { id: 'T1', re: /\b(?:neural\s+networks?|artificial\s+intelligence|deep\s+learning|machine\s+learning)\b/i, strip: T1_SAFE_STRIP_PATTERNS },
+  { id: 'T2', re: /\bAI\s+(?:models?|systems?|agents?|research)\b/i },
+  { id: 'T3', re: /\b(?:backpropagation|gradient\s+descent|Hopfield\s+network)\b/i },
+  { id: 'T4', re: /\b(?:train|trained|training|retrain|retraining)\b/i, strip: T4_SAFE_STRIP_PATTERNS },
 ];
 
 const ALLOWLIST_A =
@@ -95,14 +103,10 @@ export function lintFramingText(rawText, sourceLabel = 'text') {
   const sentences = text.split(/(?<=[.!?])\s+|\n+/);
   for (const sent of sentences) {
     if (!sent) continue;
-    let stripped = sent;
-    for (const pat of T4_SAFE_STRIP_PATTERNS) {
-      stripped = stripped.replace(pat, ' ');
-    }
-
     const matchedTriggers = [];
     for (const trig of STAGE_B_TRIGGERS) {
-      const target = trig.preStripT4 ? stripped : sent;
+      let target = sent;
+      for (const pat of trig.strip || []) target = target.replace(pat, ' ');
       const m = trig.re.exec(target);
       if (m) matchedTriggers.push({ id: trig.id, match: m[0] });
     }
@@ -130,6 +134,10 @@ export function lintFramingText(rawText, sourceLabel = 'text') {
 
 export const FRAMING_LINT_UNIT_CASES = {
   mustFail: [
+    'Our lattice uses a neural network to study the history of artificial intelligence.',
+    'The machines of artificial intelligence cost less when our substrate uses deep learning.',
+    'Backpropagation sustains the inner train of thought.',
+    'Training changes the train of thought.',
     'In a transformer, that epoch is training: gradient descent sculpting the coupling field.',
     'Training was its life. Inference is its afterlife.',
     'Slider: synchronization (training)',
@@ -142,6 +150,9 @@ export const FRAMING_LINT_UNIT_CASES = {
     'Gradient descent finds the optimal weights for coherence capital.',
   ],
   mustPass: [
+    'A different history of artificial intelligence could begin here.',
+    'When the machines of artificial intelligence cost fortunes to build, access matters.',
+    'I lost my train of thought.',
     'No AI, No Neural Networks, All Physics/Math/Geometry.',
     'Rather than training neural networks, we solve the convex spherical equilibrium analytically via Nematic Lohe physics.',
     'Gradient descent / contrastive learning is an expensive, high-variance iterative approximation of a pre-existing spherical equilibrium.',

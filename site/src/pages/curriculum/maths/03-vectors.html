@@ -1,0 +1,65 @@
+<!-- @meta
+{
+  "title": "The crow’s route",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Build a vector from two signed steps and compute its length.",
+  "prerequisites": [
+    {
+      "label": "Signed steps",
+      "href": "/curriculum/maths/01-number-line.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>The crow’s route</h1>
+<figure class="instrument" id="notebook" data-instrument="vectors">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="Dashed legs follow the street grid. The gold arrow shows the same displacement in a single flight." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Eastward blocks <output id="value0" for="param0">3</output>
+      <input type="range" id="param0" min="-5" max="5" step="1" value="3">
+    </label>
+    <label for="param1">Northward blocks <output id="value1" for="param1">4</output>
+      <input type="range" id="param1" min="-5" max="5" step="1" value="4">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" data-example="3,4">3–4 walk</button><button type="button" data-example="-3,4">Reflect</button><button type="button" data-example="-3,-4">Reverse</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>Dashed legs follow the street grid. The gold arrow shows the same displacement in a single flight.</figcaption>
+</figure>
+
+<h2 id="explanation">An address can also give directions.</h2>
+<p>A pair $(3,4)$ can name a corner relative to a chosen origin. Read it as an instruction and it becomes a <em>vector</em> — move three units along the first axis, then four along the second. The same instruction works from any starting corner.</p>
+<p>Lay the two movements tip to tail. The diagonal joins the first tail to the last tip. It gives the vector sum. Because the axes are perpendicular, the Pythagorean theorem gives its length.</p>
+
+<div class="math-block" id="eq-vectors">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_03_0}{\htmlClass{eq-symbol state}{\lVert v\rVert}} = \sqrt{\htmlData{symbol=maths_03_1}{\htmlClass{eq-symbol param}{x}}^2+\htmlData{symbol=maths_03_2}{\htmlClass{eq-symbol op}{y}}^2}
+  $$
+</div>
+
+<p>Dividing each component by the length makes a <em>unit vector</em> pointing in the same direction. For the 3–4 walk this is $(0.6,0.8)$. Try setting both sliders to zero. A zero vector has no direction to preserve.</p>
+
+<details class="worked-example">
+  <summary>Why does the reflected route have the same length?</summary>
+  <p>Changing $3$ to $-3$ changes where the trip ends, yet $(-3)^2=9$. Both routes have diagonal length $\sqrt{9+16}=5$. Walking the streets takes seven blocks.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">Keep the length at one and let the arrow turn. Its tip draws a circle. <a href="{{ROOT}}/curriculum/maths/04-unit-circle.html">Trace a sine wave →</a></p>

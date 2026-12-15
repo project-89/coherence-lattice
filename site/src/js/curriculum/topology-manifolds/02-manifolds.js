@@ -164,17 +164,20 @@ import { setupHiDPICanvas, runWhenVisible, palette } from '../../common.js';
     drawChart(315, 'chart A', cA, a1, a2, keepA, 0);
     drawChart(505, 'chart B (rotated)', cB, b1, b2, keepB, rotB);
 
-    const ov = samples.filter((s) => s.inA && s.inB);
-    let err = 0, cnt = 0;
-    for (let i = 0; i < ov.length; i += 2) for (let j = i + 2; j < ov.length; j += 3) {
-      const pa1 = chart(ov[i].p, cA, a1, a2), pa2 = chart(ov[j].p, cA, a1, a2);
-      const pb1 = chart(ov[i].p, cB, b1, b2), pb2 = chart(ov[j].p, cB, b1, b2);
-      const dA = Math.hypot(pa1[0] - pa2[0], pa1[1] - pa2[1]);
-      const dB = Math.hypot(pb1[0] - pb2[0], pb1[1] - pb2[1]);
-      err += Math.abs(dA - dB); cnt++;
+    const shared = samples.filter(s=>s.inA && s.inB);
+    // Compare the flat charts separately from the physical point recovered
+    // through the inverse orthographic projection on the visible hemisphere.
+    const c=Math.cos(rotB), s=Math.sin(rotB);
+    let maxError=0;
+    for (const {p} of shared) {
+      const [u,v]=chart(p,cB,b1,b2);
+      const x=c*u-s*v, y=s*u+c*v;
+      const depth=Math.sqrt(Math.max(0,1-x*x-y*y));
+      const diff=p.map((v,i)=>depth*cB[i]+(c*x+s*y)*b1[i]+(c*y-s*x)*b2[i]-v);
+      maxError=Math.max(maxError,Math.hypot(...diff));
     }
-    const agree = cnt ? 100 * (1 - Math.min(1, (err / cnt) * 12)) : 100;
-    readout.textContent = `overlap agreement: ${agree.toFixed(0)}% across all chart rotations`;
+    const [u,v]=chart(shared[0].p,cB,b1,b2);
+    readout.textContent = `One green point on B · (${(c*u-s*v).toFixed(3)}, ${(s*u+c*v).toFixed(3)}) · Largest return error across ${shared.length} points: ${maxError<1e-12?'below 10⁻¹²':maxError.toExponential(2)} sphere radii`;
   }
   runWhenVisible(canvas, draw);
 })();

@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Zero-NN Analytical Manifold (E1–E7, R3D v0)",
+  "title": "Maps of meaning",
   "track": "manifold",
   "trackLabel": "Zero-NN Manifold",
-  "subtitle": "Discovering one pre-existing geometry across frozen encoders, sequences, and molecules",
-  "description": "Track 2 overview: 3D Platonic rotation (99.3%, D*=109), three-way Nematic Lohe equivalence (analytic = 0; Float64 roundoff <= 2.22e-16, CKA=0.9991), E1-E7 causal steering, online retraction, and R3D v0 electron density.",
+  "subtitle": "Do two readers see the same neighbourhoods?",
+  "description": "Fit maps across frozen encoders. Follow a second-order identity, causal tests, limits of alignment and a molecular example.",
   "wide": true,
   "prev": { "label": "Track 1: The Core Law", "href": "/foundations/" },
   "next": { "label": "Ch 1: Platonic Rotation", "href": "/manifold/01-platonic-rotation.html" },
@@ -24,60 +24,55 @@
   <span class="section-num">track 2 &middot; zero-nn analytical manifold</span>
 </nav>
 
-<h1>Zero-NN Analytical Manifold<span class="subtitle">Why separate maps, sequences, and molecules share one underlying natural geometry</span></h1>
+<header class="track-entry">
+  <h1>Do two maps of meaning <em>agree?</em></h1>
+  <p class="lead">Draw the night sky on two sheets of paper. Turn one upside down. The stars are in different places, yet the same stars are neighbours. Could two readings of a sentence have that much in common?</p>
+  <a class="story-link" href="{{ROOT}}/learn/03-transformers-and-meaning.html">Begin with a single sentence →</a>
+</header>
 
-<div class="track-bridge-bar">
-  Want the plain-English intuition first? Take the 7-minute visual guide: <a href="{{ROOT}}/learn/03-transformers-and-meaning.html">Lesson 03 &mdash; Transformers &amp; Meaning &rarr;</a>
-</div>
-
-<p class="lead">
-  Under the standing principle—<strong>No AI, No Neural Networks, All Physics, Math &amp; Geometry</strong>—separate frozen encoders do not invent incompatible worlds. They draw the same underlying relational geometry with different rotated compasses, and <dfn class="glossary-term" data-term="nematic_lohe">Nematic Lohe</dfn> physics constructs that geometry directly in closed or convex spherical form.
-</p>
-
-{{PEDAGOGY_BOX}}
-
-<section aria-labelledby="t2-preview">
-  <h2 id="t2-preview">1. See &amp; Touch First: 3D Platonic Rotation &amp; Anti-Collapse</h2>
-  <p class="no-indent">
-    Imagine two cartographers mapping the same globe from different angles. Drag the 3D sphere on the left to orbit real 36-sentence clouds from <code>openai-text-embedding-3-large</code> (rings) and <code>gemini-embedding-001</code> (dots), then slide or click <strong>Align via 3D Procrustes Q*</strong> to watch a single rigid rotation snap them together—beside the real <code>E7</code> Pareto frontier.
-  </p>
-
+<section class="track-trial" aria-labelledby="t2-preview">
+  <h2 id="t2-preview">Turn one map onto the other</h2>
+  <p class="no-indent">Look at the globe on the left. A ring and a dot mark two readings of the same sentence. Drag the globe, then slide the maps into alignment. Which pairs still sit apart?</p>
   <figure class="interactive-panel" id="fig-manifold-preview">
-    <canvas id="canvas-manifold-preview" width="720" height="320" aria-label="Interactive 3D Platonic rotation alignment preview and E7 Pareto anti-collapse curve"></canvas>
+    <canvas id="canvas-manifold-preview" width="720" height="320" aria-label="Interactive Projected sentence pairs and a separate chart comparing retrieval with spread"></canvas>
     <div class="controls">
       <div class="control">
-        <label for="preview-angle-slider"><span>3D Procrustes snap $t$</span> <span class="val" id="preview-angle-val">0%</span></label>
+        <label for="preview-angle-slider"><span>Alignment</span> <span class="val" id="preview-angle-val">0%</span></label>
         <input id="preview-angle-slider" type="range" min="0" max="1" step="0.01" value="0">
       </div>
       <div class="control-actions">
-        <button type="button" id="preview-align-btn" class="primary">Align via 3D Procrustes Q*</button>
-        <button type="button" id="preview-scramble-btn">Scramble 3D Frame</button>
+        <button type="button" id="preview-align-btn" class="primary">Align the maps</button>
+        <button type="button" id="preview-scramble-btn">Turn the map</button>
       </div>
     </div>
-    <figcaption>
-      <strong>Left:</strong> 3D projection of 36 sentences across 3 topics (<code>rotation_real</code>). <strong>Right:</strong> <code>pareto_collapse</code> (<dfn class="glossary-term" data-term="deff">Participation Ratio</dfn> vs. 5-LLM Top-10).
-      <span class="readout" id="manifold-preview-readout">Loading e1_e7_manifold.json…</span>
-    </figcaption>
+    <figcaption>The separate chart on the right follows retrieval across several ways of building maps. A higher participation ratio means variation spreads more evenly across directions. Look for the points with the best retrieval. Do they always sit farthest to the right?</figcaption>
   </figure>
+  <details class="study-note">
+    <summary>How the maps were made</summary>
+    <p>The rings come from <code>openai-text-embedding-3-large</code> and the dots from <code>gemini-embedding-001</code>. The models stay fixed. Here you see a projection of 36 sentences into three dimensions. The best rigid match is called a Procrustes alignment. A projection can lose information. To test a shared geometry, we also need to measure how well the match carries over to sentences kept out of the fit.</p>
+      <span class="readout" id="manifold-preview-readout">Loading e1_e7_manifold.json…</span>
+  </details>
 </section>
 
+{{PEDAGOGY_BOX}}
+
 <section aria-labelledby="t2-chapters">
-  <h2 id="t2-chapters">2. Play &amp; Explore: Five Interactive Chapters</h2>
+  <h2 id="t2-chapters">The geometry of meaning</h2>
   <div class="card-grid">
     <a class="pillar-card" href="{{ROOT}}/manifold/01-platonic-rotation.html">
       <div class="pillar-card-head">
         <h3>1. Platonic Rotation</h3>
         <span class="card-meta">99.3% Top-1</span>
       </div>
-      <p>Shared map, different compasses: 3D Procrustes SVD, 7-encoder zoo, intrinsic rank $D^* = 109 / 134$, LODO holdout, and noise controls.</p>
+      <p>Fit one turn to pairs you know. Hold back the next 600 pairs. Can you reunite the right sentences?</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">
       <div class="pillar-card-head">
-        <h3>2. Nematic Lohe Equivalence</h3>
+        <h3>2. Nematic Lohe and crowding</h3>
         <span class="card-meta">CKA 0.9991</span>
       </div>
-      <p>Orbitable 3D $S^2$ liquid-crystal simulator, Lean-proven InfoNCE 2nd-order identity ($|\text{err}|$ at Float64 roundoff), Higham NCM, and Pareto anti-collapse.</p>
+      <p>Keep related points together without squeezing the whole map into one spot. Try it with 24 beads.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/manifold/03-causal-steering-e1-e5.html">
@@ -85,7 +80,7 @@
         <h3>3. Causal Steering (E1–E5)</h3>
         <span class="card-meta">H1–H8 Ledger</span>
       </div>
-      <p>Verified <dfn class="glossary-term" data-term="platonic_centroid">Platonic Centroid</dfn> steering ($48.44\%$ vs. $36.83\%$), $O(M)$ hub non-inferiority, honest <code>H5</code> tie &amp; <code>H7</code> retirement, plus <dfn class="glossary-term" data-term="causal_prefix">Causal Prefix</dfn> $C_{&lt;t}$ ($6.9\% \to 90.8\%$).</p>
+      <p>Change one model’s predictions with clues from another. Can those same clues warn you when the advice is wrong?</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/manifold/04-zero-nn-frontier-e6-e7.html">
@@ -93,7 +88,7 @@
         <h3>4. Zero-NN Frontier (E6–E7)</h3>
         <span class="card-meta">1,626.6&times; Speedup</span>
       </div>
-      <p><code>E6 v4</code> answer-class geometry ($24.61\%$ vs. $2.92\%$), <dfn class="glossary-term" data-term="online_retraction">online retraction</dfn> ($\eta &gt; 1/a$), <code>E7b</code> $K!$ swap barrier ($3.84\%$ vs. $4.11\%$), and honest <code>E7a</code> inconclusive disclosure.</p>
+      <p>Place a new point among fixed landmarks. Then remove the names of entire islands and see what the geometry can still tell you.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">
@@ -101,7 +96,7 @@
         <h3>5. Chemistry &amp; R3D v0</h3>
         <span class="card-meta">E7c 34.68%</span>
       </div>
-      <p>Pure-SMILES <code>E7c</code> alignment ($34.68\%$ vs. $2.03\%$), 3D-orbitable clean-room <dfn class="glossary-term" data-term="r3d">R3D v0</dfn> Debye X-ray &amp; electrostatic physics ($T_1\text{–}T_7$), and legacy quarantine.</p>
+      <p>Turn a molecule and watch its scattering curve. Then replace one atom. What did the curve keep, and what did it miss?</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lean/">
@@ -109,27 +104,27 @@
         <h3>6. Lean 4 Spine &amp; Boundaries</h3>
         <span class="status-pill proven">PROVEN (Lean 4)</span>
       </div>
-      <p>Inspect machine-checked Rung-0 theorems (Procrustes optimality, InfoNCE identity, sphere retraction, and $K!$ swap obstructions) alongside empirical boundaries.</p>
+      <p>Read the assumptions behind the proofs. Which results would still depend on an experiment?</p>
     </a>
   </div>
 </section>
 
 <section aria-labelledby="t2-formalism">
-  <h2 id="t2-formalism">3. Intuition &amp; Expandable Formal Math</h2>
+  <h2 id="t2-formalism">What would an exact match require?</h2>
   <div class="pedagogy-card">
     <p class="no-indent" style="margin-bottom:0;">
-      <strong>Why does a rigid turn work across independent encoders?</strong> When two independent observers measure pairwise distances among thousands of concepts, their coordinate axes are arbitrary—only inner products $\langle x_i, x_j \rangle$ are physical. Any two representations with the same Gram matrix are related by an orthogonal matrix $Q^\star \in O(D)$, found in one shot via singular value decomposition rather than iterative fitting.
+      A Gram matrix lists every pairwise dot product. When two sets of vectors in the same dimension have identical Gram matrices, a single orthogonal transformation can map one set to the other. It may include a reflection. Real data usually give only an approximate match. We fit the best transformation we can and ask how well it works on unseen examples.
     </p>
   </div>
 
   <details class="math-expander">
-    <summary>Core Equations: Orthogonal Procrustes &amp; Nematic Lohe Equivalence (Lean 4)</summary>
+    <summary>Fitting an orthogonal map and expanding a contrastive kernel</summary>
     <div class="math-block" id="eq-manifold-index">
       <div class="eq-status-row">
         <span class="status-pill proven">PROVEN (Lean 4)</span>
       </div>
       $$
-  \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} = \htmlData{symbol=argminO}{\htmlClass{eq-symbol op}{\arg\min_{Q \in O(D)}}} \htmlData{symbol=frob_AB}{\htmlClass{eq-symbol struct}{\| A - B Q^\top \|_F}} = \htmlData{symbol=UVt}{\htmlClass{eq-symbol struct}{U V^\top}}, \qquad \htmlData{symbol=AtB}{\htmlClass{eq-symbol state}{A^\top B}} = \htmlData{symbol=USVt}{\htmlClass{eq-symbol struct}{U \Sigma V^\top}}
+  \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} \in \htmlData{symbol=argminO}{\htmlClass{eq-symbol op}{\arg\min_{Q \in O(D)}}} \htmlData{symbol=frob_AB}{\htmlClass{eq-symbol struct}{\| A - B Q^\top \|_F}}, \quad Q^\star = \htmlData{symbol=UVt}{\htmlClass{eq-symbol struct}{U V^\top}}, \qquad \htmlData{symbol=AtB}{\htmlClass{eq-symbol state}{A^\top B}} = \htmlData{symbol=USVt}{\htmlClass{eq-symbol struct}{U \Sigma V^\top}}
   $$
       $$
   \htmlData{symbol=InfoNCE2}{\htmlClass{eq-symbol op}{\frac{1}{N^2}\sum_{i,j=1}^N \left(1 + \beta\langle z_i, z_j\rangle + \frac{\beta^2}{2}\langle z_i, z_j\rangle^2\right)}} \equiv 1 + \htmlData{symbol=beta_invT}{\htmlClass{eq-symbol param}{\beta}}\|\htmlData{symbol=z_bar}{\htmlClass{eq-symbol state}{\bar{z}}}\|^2 + \frac{\htmlData{symbol=beta_invT}{\htmlClass{eq-symbol param}{\beta}}^2}{2}\htmlData{symbol=M2_norm}{\htmlClass{eq-symbol struct}{\|C\|_F^2}}
@@ -144,7 +139,7 @@
 </section>
 
 <section aria-labelledby="t2-ledger">
-  <h2 id="t2-ledger">4. Track 2 Ground-Truth Summary Ledger</h2>
+  <h2 id="t2-ledger">What the experiments found</h2>
 
   <div class="ledger">
     <div class="ledger-cell">
@@ -153,9 +148,9 @@
       <div class="ledger-label" id="ledger-rot-sub">Held-out 2-encoder top-1 (D* = 109 / 134)</div>
     </div>
     <div class="ledger-cell">
-      <span class="card-meta">3-Way Equivalence</span>
+      <span class="card-meta">Measured map similarity</span>
       <div class="ledger-val">CKA 0.9991</div>
-      <div class="ledger-label">InfoNCE 2nd-order proven (analytic $= 0$; Float64 roundoff $\le 2.22\times 10^{-16}$)</div>
+      <div class="ledger-label">Nematic Lohe compared with a nearest-correlation-matrix solver</div>
     </div>
     <div class="ledger-cell">
       <span class="card-meta">E6 v4 &amp; Online</span>
@@ -184,13 +179,13 @@
           <td><strong>Platonic Rotation (7 Encoders)</strong></td>
           <td><span class="status-pill measured">MEASURED</span> <span class="status-pill proven">Q* PROVEN</span></td>
           <td>$99.3\%$ held-out top-1; $D^* = 109 / 134$; LODO $0.955\text{–}1.000$</td>
-          <td>Requires paired train anchors ($N \ge 200\text{–}1400$); $N=0$ hits the $K!$ barrier; noise $\varepsilon \ge 0.4$ collapses retrieval (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code> &rarr;</a>)</td>
+          <td>The fit uses paired examples. The zero-anchor symmetry result for interchangeable blocks has additional assumptions.</td>
         </tr>
         <tr>
           <td><strong>Nematic Lohe &harr; Higham &harr; InfoNCE</strong></td>
-          <td><span class="status-pill proven">InfoNCE PROVEN</span> <span class="status-pill measured">NCM MEASURED</span></td>
-          <td>InfoNCE 2nd-order identity (analytic $= 0$; Float64 roundoff $\le 2.22\times 10^{-16}$); Higham NCM $\text{CKA} = 0.9991$; Top-10 $59.9\%$</td>
-          <td>Static graph trails $94.79\%$ LLM-to-LLM ceiling on fine-grained tail (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>)</td>
+          <td><span class="status-pill proven">QUADRATIC IDENTITY PROVEN</span> <span class="status-pill measured">NCM MEASURED</span></td>
+          <td>The quadratic identity is exact. Float64 spacing at 1 is about 2.22e-16. The separate comparison with Higham NCM measured $\text{CKA} = 0.9991$; Top-10 $59.9\%$</td>
+          <td>Static graph trails $94.79\%$ model-pair reference on fine-grained tail (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>)</td>
         </tr>
         <tr>
           <td><strong>E1–E5 &amp; Causal Prefix $C_{&lt;t}$</strong></td>

@@ -1,0 +1,65 @@
+<!-- @meta
+{
+  "title": "A moving grid",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Read a matrix by following its two basis arrows and watch its determinant change sign.",
+  "prerequisites": [
+    {
+      "label": "Vectors",
+      "href": "/curriculum/maths/03-vectors.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>A moving grid</h1>
+<figure class="instrument" id="notebook" data-instrument="matrices">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="The thin grid stays put. The bright grid shows the image of each line. The shaded cell began as a unit square." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Top edge shift <output id="value0" for="param0">0.5</output>
+      <input type="range" id="param0" min="-1" max="1" step="0.05" value="0.5">
+    </label>
+    <label for="param1">Signed height <output id="value1" for="param1">1</output>
+      <input type="range" id="param1" min="-1.5" max="1.5" step="0.05" value="1">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" data-example="1,1">Shear</button><button type="button" data-example="0.5,0">Flatten</button><button type="button" data-example="0,-1">Flip</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>The thin grid stays put. The bright grid shows the image of each line. The shaded cell began as a unit square.</figcaption>
+</figure>
+
+<h2 id="explanation">Read the columns as instructions.</h2>
+<p>One step east and one step north form a <em>basis</em>. Every point on the plane is a combination of those two steps. A linear transformation respects addition and scaling. Once we know where the two steps go, we know where every point goes.</p>
+<p>The first column here keeps east fixed at $(1,0)$. The second sends north to $(s,h)$. A point $(x,y)$ goes to $(x+sy,hy)$. Each old vertical line can slant while parallel lines still travel together.</p>
+
+<div class="math-block" id="eq-matrices">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_07_0}{\htmlClass{eq-symbol state}{\det}}\begin{pmatrix}1&\htmlData{symbol=maths_07_1}{\htmlClass{eq-symbol param}{s}}\\0&\htmlData{symbol=maths_07_2}{\htmlClass{eq-symbol op}{h}}\end{pmatrix}=\htmlData{symbol=maths_07_2}{\htmlClass{eq-symbol op}{h}}
+  $$
+</div>
+
+<p>The base still measures one. The ordinary area is the absolute height $|h|$. The <em>determinant</em> also remembers orientation. Zero means the whole plane was squeezed onto a line. A rotation preserves lengths, angles and orientation.</p>
+
+<details class="worked-example">
+  <summary>Can you undo a shear?</summary>
+  <p>For $h=1$, subtract $s$ times the vertical coordinate from the horizontal one. This undoes the slide. When $h=0$ no such recovery is possible because the vertical coordinate has been lost.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">Use that distinction to check whether a fitted alignment turned a map or reflected it. <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">Test a mirror match →</a></p>

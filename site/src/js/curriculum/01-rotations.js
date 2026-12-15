@@ -76,7 +76,7 @@ function rot(p, a) {
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 13px serif';
     ctx.fillText('internal distances:', 470, 110);
     PAIRS.forEach(([i, j], k) => {
-      const d = Math.hypot(STARS[i][0] - STARS[j][0], STARS[i][1] - STARS[j][1]);
+      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
       ctx.fillStyle = colors[k];
       ctx.font = '13px "SF Mono", monospace';
       ctx.fillText(`${LABELS[i]}↔${LABELS[j]}  ${d.toFixed(3)}`, 470, 140 + k * 26);
@@ -173,7 +173,7 @@ function rot(p, a) {
       m += (A[i][0] * B[i][0] + A[i][1] * B[i][1]) / (na * nb);
     }
     m /= A.length;
-    const pct = Math.max(0, m) * 100;
+    const fraction = (1+m)/2;
 
     ctx.strokeStyle = palette.grid; ctx.lineWidth = 1;
     for (let i = 0; i < A.length; i++) {
@@ -197,17 +197,17 @@ function rot(p, a) {
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1; ctx.strokeRect(mx, my, mw, mh);
     ctx.save();
     ctx.globalAlpha = 0.28;
-    ctx.fillStyle = pct > 95 ? palette.green : palette.orange;
-    ctx.fillRect(mx, my + mh - (pct / 100) * mh, mw, (pct / 100) * mh);
+    ctx.fillStyle = m > .95 ? palette.green : palette.orange;
+    ctx.fillRect(mx, my + mh - (fraction) * mh, mw, (fraction) * mh);
     ctx.restore();
-    ctx.fillStyle = pct > 95 ? palette.green : palette.orange;
+    ctx.fillStyle = m > .95 ? palette.green : palette.orange;
     ctx.font = '600 22px "SF Mono", monospace'; ctx.textAlign = 'center';
-    ctx.fillText(pct.toFixed(0) + '%', mx + mw / 2, my + mh / 2);
+    ctx.fillText(m.toFixed(3), mx + mw / 2, my + mh / 2);
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px serif';
-    ctx.fillText('match', mx + mw / 2, my + mh / 2 + 20);
-    if (pct > 95) ctx.fillText('one shape.', mx + mw / 2, my + mh + 20);
+    ctx.fillText('mean cosine', mx + mw / 2, my + mh / 2 + 20);
+    if (m > .95) ctx.fillText('near alignment', mx + mw / 2, my + mh + 20);
 
-    readout.textContent = `match = ${pct.toFixed(0)}%`;
+    readout.textContent = `mean cosine = ${m.toFixed(3)}`;
   }
   runWhenVisible(canvas, draw);
 })();

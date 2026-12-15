@@ -14,32 +14,7 @@ import {
 
 registerTrack3Glossary();
 
-wireEquation('eq-bundle-gauge', {
-  deff: {
-    name: 'd_eff — Participation Ratio of Singular Values',
-    pronounce: 'd effective',
-    description: 'Effective active dimensionality (Σ σ_i²)² / Σ σ_i⁴. On GPT-2, the coupling manifold averages 87.8× compression (d_eff ≈ 3.75 at Layer 0 inside 768 dims).',
-    link: '/curriculum/sections/svd-procrustes.html',
-    linkLabel: 'SVD & Participation Ratio →',
-  },
-  Wv: {
-    name: 'W_V — Value projection (Fiber content map)',
-    pronounce: 'W sub V',
-    description: 'Projects residual states into the per-head fiber. Multiplying W_V on the right by any invertible G ∈ GL(d_h, ℝ) re-expresses the fiber in a new basis.',
-  },
-  G: {
-    name: 'G ∈ GL(d_h, ℝ) — Continuous Fiber Gauge Symmetry',
-    pronounce: 'G in G L d_h',
-    description: 'Any invertible d_h × d_h change of coordinates inside a head’s value-output subspace leaves W_V W_O invariant when paired with G⁻¹.',
-    link: '/curriculum/gauge-holonomy/',
-    linkLabel: 'Gauge & Local Charts →',
-  },
-  Wo: {
-    name: 'W_O — Output projection back to residual stream',
-    pronounce: 'W sub O',
-    description: 'Maps transported fiber vectors back into the shared residual medium. Because (W_V G)(G⁻¹ W_O) = W_V W_O identically, the ambient fiber coordinates carry a genuine gauge degree of freedom.',
-  },
-});
+wireEquation('eq-bundle-gauge');
 
 // ============================================================
 // FIG 1: Real Measured Spectra Explorer (Zero Mocks)

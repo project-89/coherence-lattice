@@ -247,7 +247,7 @@ import {
       ctx.font = '11px "SF Mono", monospace';
       ctx.fillText(`Residual ‖A−B‖_F = ${resFrob.toFixed(2)}`, mx + mw / 2, my + 132);
       ctx.fillStyle = obs.gold;
-      ctx.fillText(`3D shadow top-1: ${(ret * 100).toFixed(0)}%`, mx + mw / 2, my + 152);
+      ctx.fillText(`3D in-sample top-1: ${(ret * 100).toFixed(0)}%`, mx + mw / 2, my + 152);
       ctx.fillStyle = obs.textSoft;
       ctx.fillText(`Snap progress: ${Math.round(interpT * 100)}%`, mx + mw / 2, my + 174);
       ctx.fillStyle = obs.textFaint;
@@ -255,7 +255,7 @@ import {
 
       ctx.fillStyle = obs.textSoft;
       ctx.font = '10.5px "SF Mono", monospace';
-      ctx.fillText('Full-D (D=128): 99.3% top-1', mx + mw / 2, my + mh + 22);
+      ctx.fillText('Held-out (D=128): 99.3%', mx + mw / 2, my + mh + 22);
       ctx.fillStyle = obs.textFaint;
       ctx.fillText(
         `σ = (${proc.sv.map((s) => s.toFixed(1)).join(', ')})`,
@@ -270,7 +270,7 @@ import {
 
       if (readout) {
         readout.textContent =
-          `3D cos sim = ${(cosMean * 100).toFixed(1)}% · ‖A − Q(t)B‖_F = ${resFrob.toFixed(2)} · 3D shadow top-1 = ${(ret * 100).toFixed(0)}% · θ* = ${((proc.angleRad * 180) / Math.PI).toFixed(1)}° · full-D held-out = 99.3%`;
+          `3D mean cosine = ${cosMean.toFixed(3)} · ‖A − Q(t)B‖_F = ${resFrob.toFixed(2)} · 3D in-sample top-1 = ${(ret * 100).toFixed(0)}% · θ* = ${((proc.angleRad * 180) / Math.PI).toFixed(1)}° · held-out D=128 = 99.3%`;
       }
     }
 
@@ -369,7 +369,7 @@ import {
           yMax: 1.04,
           xLabel: 'Chart Dimension D',
           yLabel: 'Held-out Top-1',
-          title: 'Dimensional Collapse & Intrinsic Rank D* = 109 / 134',
+          title: 'Retrieval by dimension · D* depends on tolerance',
           yFmt: (v) => `${Math.round(v * 100)}%`,
         });
 

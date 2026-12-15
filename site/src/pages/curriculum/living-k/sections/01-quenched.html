@@ -23,54 +23,52 @@
   <span class="section-num">living K 01 / 03 &middot; advanced</span>
 </nav>
 
-<h1>The quenched approximation<span class="subtitle">How long a frozen picture of a living coupling field stays honest</span></h1>
+<h1>The quenched approximation<span class="subtitle">How long can you trust a snapshot of the wiring?</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Almost every elementary demonstration holds coupling $K$ constant while phases evolve. Physicists call frozen structure <dfn class="glossary-term" data-term="quenched">quenched</dfn> &mdash; plunged into cold water before bonds rearrange. A quenched calculation is not wrong; it is <em>temporarily valid</em> for times shorter than the coupling adaptation timescale $1/\eta$.</p>
+<p class="lead">Imagine photographing every link in a network and building a copy with exactly those strengths. The clocks keep moving on both grids. Only the original can change its links. Physicists call the fixed wiring <em>quenched</em>. How soon could you tell the two grids apart?
+</p>
 
 <h2>1. One lattice, two futures</h2>
 
-<p>Below, two identical $8 \times 8$ oscillator lattices start from the exact same phases, natural frequencies, and coupling $K_0 = 0.5$. The left twin stays quenched ($dK/dt = 0$); the right twin runs the local <a href="{{ROOT}}/foundations/sections/03-clr.html">Coherent Adaptation Law</a> ($\eta$ sets the adaptation rate). Watch their phase divergence climb, and click <em>Freeze the living one too</em> mid-run to see why accumulated $K$-differences permanently separate their trajectories:</p>
+<p>First set the adaptation rate to zero and choose <strong>Restart both</strong>. Both grids receive the same initial phases, speeds and link strengths. Raise the rate and watch the readout. When the wiring has drifted, choose <strong>Freeze the right grid</strong>. Which number stops changing?
+</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-twins">
-  <canvas id="canvas-twins" width="680" height="430"></canvas>
+  <canvas id="canvas-twins" aria-label="Left grid with fixed links, right grid with adjustable links, and a trace of their phase difference." width="680" height="430"></canvas>
   <div class="controls" id="twins-controls">
     <div class="control">
-      <label>&eta; (adaptation rate) <span class="val" id="tw-eta-val">0.60</span></label>
-      <input type="range" id="tw-eta-slider" min="0.1" max="1.5" step="0.05" value="0.60">
+      <label for="tw-eta-slider">&eta; (adaptation rate) <span class="val" id="tw-eta-val">0.60</span></label>
+      <input type="range" id="tw-eta-slider" min="0" max="1.5" step="0.05" value="0.60">
     </div>
-    <button id="tw-freeze">Freeze the living one too</button>
+    <button id="tw-freeze">Freeze the right grid</button>
+    <button id="tw-pause">Pause</button>
     <button id="tw-reset" class="primary">Restart both</button>
   </div>
-  <figcaption>Identical deterministic $8 \times 8$ twins: quenched left vs. adaptive right. Divergence $D(t) = \frac{1}{N}\sum_i (1 - \cos(\theta_i^{\text{live}} - \theta_i^{\text{quench}})) \in [0, 2]$. <span id="tw-readout" class="readout">divergence = 0.00</span></figcaption>
+  <figcaption>Brightness shows the cosine of each phase. The graph compares the full angles, including differences that brightness alone can hide. Wiring drift is the average absolute change from $K=0.5$. <span id="tw-readout" class="readout">divergence = 0.00</span></figcaption>
 </figure>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 <div class="math-block" id="eq-quench">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.frozen_bath_zero_anchor_drift"><code>frozen_bath_zero_anchor_drift</code> &rarr;</a>
-    <span class="status-pill preliminary">Open / Unformalized</span>
-  </div>
+  <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Timescale estimate</span>
   $$
   \begin{aligned}
   \htmlData{symbol=Dt_div}{\htmlClass{eq-symbol struct}{D(t)}} &= \frac{1}{N}\sum_{i=1}^N \bigl[1 - \htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\theta_i^{\text{live}}(t) - \theta_i^{\text{quench}}(t))}}\bigr], \\
-  \htmlData{symbol=tau_valid}{\htmlClass{eq-symbol param}{\tau_{\text{valid}}}} &\sim \mathcal{O}(\htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta^{-1}}})
+  \htmlData{symbol=tau_valid}{\htmlClass{eq-symbol param}{\tau_K}} &\sim \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta^{-1}}}\quad (\eta>0)
   \end{aligned}
   $$
-  <p class="math-note">Freezing the living twin mid-run pins wiring drift $\Delta K$, yet phase divergence keeps growing because two static lattices with different bond matrices $K^{\text{live}} \neq K^{\text{quench}}$ define different dynamical vector fields.</p>
+  <p class="math-note">The first line defines the distance we plot. Identical angles give $D=0$. If every pair is half a turn apart, $D=2$. An average near zero can still hide a few large errors. The second line estimates how long changes in the wiring take to accumulate.</p>
 </div>
 
-<h2>2. Why Track 3 labels fixed-$K$ readings explicitly</h2>
-
-<p>In <a href="{{ROOT}}/curriculum/lohe-hypersphere/sections/02-effective-coupling.html">Lohe Effective Coupling</a>, frozen wiring preserves past clusters while living wiring adapts to new input. When <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">Track 3</a> analyzes a transformer at inference as a static coupling field ($dK/dt = 0$), that quenched reading is exact for the inference pass precisely because slow coupling adaptation is suspended between context windows.</p>
+<h2>2. Which clock sets the limit?</h2>
+<p>In the <a href="{{ROOT}}/foundations/sections/03-clr.html">local rule</a>, $\eta$ multiplies the right side of the bond equation. If that driving term stays roughly constant and nonzero, doubling $\eta$ roughly halves the time for a given change in $K$. Near equilibrium, a link might barely move. A phase difference can grow, shrink or settle while the wiring stays still.</p>
+<p>To decide when the snapshot fails, choose an error you care about. Try $D=0.1$. At which step does each run first cross it? Some runs may never cross. <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">Transformer inference</a> poses a related distinction. The learned weights can stay fixed while the attention paid to a word changes with the surrounding text.</p>
 
 <div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
 <div class="pedagogy-card">
-  <strong>Deterministic timescale separation</strong>
-  <p>Both twins share identical random seeds at reset, so divergence is purely dynamical rather than stochastic. Whenever an analysis assumes fixed $K$, its validity horizon shrinks proportionally to $1/\eta$.</p>
+  <strong>A narrower result in Lean</strong>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.frozen_bath_zero_anchor_drift"><code>frozen_bath_zero_anchor_drift</code></a> treats an anchor in a frozen bath. The inverse-rate estimate here concerns a moving bond. The theorem supplies no deadline for the two grids to disagree.</p>
 </div>
-

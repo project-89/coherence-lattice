@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Nematic Lohe Equivalence & Anti-Collapse",
+  "title": "Nematic Lohe and the second-order identity",
   "track": "manifold",
   "trackLabel": "Zero-NN Manifold",
-  "subtitle": "Magnetized beads and liquid crystals: three seemingly unrelated geometries collapse to one algebraic law",
-  "description": "Live 3D orbitable N-bead S^{D-1} Nematic Lohe physics simulator, 2nd-order InfoNCE identity (analytic = 0; Float64 roundoff <= 2.22e-16), Higham NCM equivalence (CKA=0.9991), and Pareto collapse curves.",
+  "subtitle": "How to reward agreement and leave room for differences",
+  "description": "Move 24 beads, compare effective dimensions and check the quadratic identity behind one link to InfoNCE. Inspect separate retrieval measurements.",
   "wide": false,
   "prev": { "label": "Ch 1: Platonic Rotation", "href": "/manifold/01-platonic-rotation.html" },
   "next": { "label": "Ch 3: Causal Steering (E1–E5)", "href": "/manifold/03-causal-steering-e1-e5.html" },
@@ -26,24 +26,24 @@
   <span class="section-num">chapter 02 &middot; nematic lohe equivalence</span>
 </nav>
 
-<h1>Nematic Lohe Equivalence<span class="subtitle">Why Zero-NN Nematic Lohe, Higham Nearest Correlation Matrices, and 2nd-Order InfoNCE are the exact same geometry</span></h1>
+<h1>Keeping the map open<span class="subtitle">How to reward agreement and leave room for differences</span></h1>
 
 <p class="lead">
-  Rather than using gradient descent or neural networks to iteratively search for representations, <dfn class="glossary-term" data-term="nematic_lohe">Nematic Lohe dynamics</dfn> places unit-vector beads on a hypersphere $S^{D-1}$ and lets liquid-crystal alignment and orthogonal repulsion settle into equilibrium. Remarkably, this physical law is <strong>algebraically identical</strong> to second-order InfoNCE contrastive geometry (analytic identity $= 0$; Float64 roundoff $|\text{LHS} - \text{RHS}| \le 2.22 \times 10^{-16}$) and matches the <dfn class="glossary-term" data-term="higham_ncm">Higham Nearest Correlation Matrix (NCM)</dfn> cone projection at <strong>$\text{CKA} = 0.9991$</strong>.
+  If every pair of friends tries to stand closer together, the easiest solution may be a single crowd. A map that puts everyone in one place is useless for finding a particular friend. Can we make it expensive to crowd a direction without breaking up the local groups?
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch2-interactive">
-  <h2 id="ch2-interactive">1. See &amp; Touch: 3D $S^2$ Nematic Lohe Simulator</h2>
+  <h2 id="ch2-interactive">1. Give the beads room to move</h2>
   <div class="pedagogy-card">
     <p class="no-indent" style="margin-bottom:0;">
-      <strong>The Intuition:</strong> Imagine 24 magnetized beads gliding on a frictionless 3D sphere. Related clusters attract along similarity bonds $\tilde{K}_{ij}$. At $\gamma_{\text{nem}} = 0$, attraction wins and every bead collapses to one pole (<dfn class="glossary-term" data-term="deff">PR</dfn> $\to 1$). Raise $\gamma_{\text{nem}} &gt; 0$ and liquid-crystal repulsion spreads distinct clusters onto clean orthogonal axes. <strong>Drag the 3D sphere</strong> to orbit it from any angle while watching $|\text{LHS} - \text{RHS}|$ hold at machine roundoff.
+      Twenty-four beads start in four groups. Each feels a stronger pull from its own group. <strong>Collapse</strong> lets attraction act alone. <strong>Spread</strong> adds a penalty for crowding the same axes. Turn the globe and compare the <dfn class="glossary-term" data-term="deff">participation ratio</dfn> (PR). It approaches one when one axis dominates and three when the three axes carry equal weight.
     </p>
   </div>
 
   <figure class="interactive-panel" id="fig-nematic-sim">
-    <canvas id="canvas-nematic-sim" width="680" height="360" aria-label="Interactive 3D N-bead S^2 Nematic Lohe simulator and live Float64 InfoNCE identity check"></canvas>
+    <canvas id="canvas-nematic-sim" width="680" height="360" aria-label="Interactive 3D N-bead S^2 Nematic Lohe simulator and check of the second-order polynomial identity"></canvas>
     <div class="controls">
       <div class="control">
         <label for="nem-gamma-slider"><span>Nematic anti-collapse $\gamma_{\text{nem}}$</span> <span class="val" id="nem-gamma-val">4.0</span></label>
@@ -61,16 +61,16 @@
       </div>
     </div>
     <figcaption>
-      Even as beads move across $S^2$, $|\text{LHS} - \text{RHS}|$ stays at Float64 $O(N^2)$ summation roundoff (analytic identity $= 0$), demonstrating the equivalence is an exact algebraic theorem rather than a numerical fit.
+      Now change only $\beta$. The bead positions stay fixed while two calculations update. One visits every pair. The other uses the mean and a matrix of second moments. Compare their difference with the scale of the numbers. The small error reflects finite precision.
       <span class="readout" id="nem-sim-readout">γ_nem = 4.0 · PR(Z) = —</span>
     </figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="ch2-pareto">
-  <h2 id="ch2-pareto">2. Play &amp; Explore: Anti-Collapse Pareto Frontier &amp; Higham NCM</h2>
+  <h2 id="ch2-pareto">2. Does more room improve retrieval?</h2>
   <p class="no-indent">
-    Compare real anti-collapse trajectories across Nematic Lohe, Nystr&ouml;m spectral diffusion, and Boltzmann-Lohe on <code>e1_e7_manifold.json</code>, plotted against the 5-LLM alignment ceiling.
+    Find two points with similar participation ratios but different retrieval scores. The chart compares recorded runs of three algorithms. Each score asks how often a correct match appears among the first ten guesses. A map can use many directions while getting the wrong neighbours.
   </p>
   <figure class="interactive-panel" id="fig-nematic-pareto">
     <canvas id="canvas-nematic-pareto" width="680" height="330" aria-label="Pareto collapse comparison across Nematic Lohe, Nystrom spectral, Boltzmann-Lohe, and 5-LLM ceiling"></canvas>
@@ -92,7 +92,7 @@
       </div>
     </div>
     <figcaption>
-      Verified <code>pareto_collapse</code> data from <code>e1_e7_manifold.json</code>. Nematic Lohe ($\gamma=40$: $59.9\%$ Top-10, $\text{PR}=134.7$) and Nyström ($t=0.5$: $59.3\%$ Top-10, $\text{PR}=146.6$) achieve nearly identical geometry, while matching Higham NCM at $\text{CKA} = 0.9991$.
+      The points come from the <code>pareto_collapse</code> measurements. Nematic Lohe and Nyström reached similar Top-10 retrieval rates here, about 60%. That score cannot tell us whether their maps have identical geometry. A separate comparison with a nearest-correlation-matrix solver appears below.
       <span class="readout" id="pareto-readout">Loading Pareto frontier…</span>
     </figcaption>
   </figure>
@@ -101,10 +101,10 @@
 <section aria-labelledby="ch2-formalism">
   <h2 id="ch2-formalism">3. Formal Math &amp; Lean 4 Proof</h2>
   <details class="math-expander">
-    <summary>Three-Way Algebraic Collapse &amp; 2nd-Order InfoNCE Identity (Lean 4)</summary>
+    <summary>Why the two second-order calculations agree</summary>
     <div class="equation-block" id="eq-nematic-collapse">
       <div class="eq-status-row">
-        <span class="status-pill proven">InfoNCE: PROVEN (Lean 4)</span>
+        <span class="status-pill proven">Second-order kernel · PROVEN (Lean 4)</span>
         <span class="status-pill measured">Higham NCM: CKA 0.9991</span>
       </div>
       <div style="margin-bottom:6px;">
@@ -122,7 +122,7 @@
       <div class="eq-detail"></div>
       <div class="eq-howitworks">
         <span class="label">In words</span>
-        Expanding the InfoNCE contrastive denominator to second order turns pairwise repulsion into the squared Frobenius norm $\|C\|_F^2 = \frac{1}{N^2}\sum_{i,j}\langle z_i, z_j\rangle^2$—literally the Nematic Lohe potential—without neural networks or stochastic gradient descent. Projecting the unconstrained Gram spectrum onto the positive-semidefinite unit-diagonal cone yields Higham NCM, empirically matching Nematic Lohe at $\text{CKA} = 0.9991$.
+        The first formula averages a quadratic approximation to an exponential kernel over all pairs, including self-pairs. The linear term depends only on the mean. The quadratic term depends on the squared entries of the second moment $C$. The rearrangement is exact for that polynomial. The full InfoNCE loss also contains higher-order effects and a logarithm. The next equation describes a related motion. The browser example scales the crowding force by a quarter and adds a smaller penalty on the mean.
       </div>
       <div class="eq-provenance">
         <span>Lean 4:</span>
@@ -135,7 +135,7 @@
 </section>
 
 <section aria-labelledby="ch2-evidence">
-  <h2 id="ch2-evidence">4. Verified Equivalences &amp; Static Graph Ceiling</h2>
+  <h2 id="ch2-evidence">4. Which connections are exact?</h2>
 
   <div class="table-scroll">
     <table class="evidence-table">
@@ -158,7 +158,7 @@
           <td><strong>Nematic Lohe &harr; Higham NCM</strong></td>
           <td><span class="status-pill measured">MEASURED</span></td>
           <td>$\text{CKA} = 0.9991$ ($r = 0.776$ vs. 400-epoch SGD InfoNCE)</td>
-          <td>Numerical correspondence between two distinct solvers; iterative contrastive optimization approaches this pre-existing equilibrium cone</td>
+          <td>The two solvers produced very similar geometry in this comparison. The algebra above does not guarantee they converge to the same answer.</td>
         </tr>
         <tr>
           <td><strong>Pareto Anti-Collapse Peak</strong></td>
@@ -167,10 +167,10 @@
           <td>Pure graph coupling at $\gamma=2$ collapses to $\text{PR}=8.50$ and $26.39\%$ Top-10</td>
         </tr>
         <tr>
-          <td><strong>Frozen LLM-to-LLM Ceiling</strong></td>
+          <td><strong>Frozen LLM-to-LLM comparison</strong></td>
           <td><span class="status-pill preliminary">HONEST CEILING</span></td>
           <td>$94.79\%$ Top-10 ($\text{MRR}=0.7990$) on 20 pairs</td>
-          <td>Static entity-graph Zero-NN reaches $\sim 60\%$ Top-10; closing the remaining $\sim 35\%$ gap requires richer relational/sequence context</td>
+          <td>The static graph reached about 60% here. Richer context is one hypothesis for narrowing the gap.</td>
         </tr>
       </tbody>
     </table>
@@ -178,61 +178,11 @@
 
   <div class="flag-callout">
     <span class="flag-label">Honest Boundary</span>
-    <strong>No Free Lunch from Graph Topology Alone:</strong> While Nematic Lohe ($\gamma=40$) and Nyström ($t=0.5$) avoid rank-1 collapse and match at $\approx 59.3\%\text{–}59.9\%$ Top-10, both sit below the $94.79\%$ ceiling of direct LLM-to-LLM alignment because a sparse entity co-occurrence graph omits fine-grained compositional syntax.
+    <strong>A test you can take further.</strong> The best score in this sweep may reflect the particular graph, solver and test set. Hold the solver fixed and try the same comparison after shuffling the graph. See the <a href="{{ROOT}}/labs/the-platonic-manifold/#oscillator-math">three-word example and derivation</a> for a smaller case.
   </div>
 </section>
 
 <script type="module">
 import { wireEquation } from '../js/common.js';
-wireEquation('eq-nematic-collapse', {
-  PT: {
-    name: 'P_{T_z} — Tangent Sphere Projection',
-    pronounce: '"P tangent z"',
-    description: 'Projects any ambient force v onto the tangent plane of S^{D-1} via v − ⟨v, z⟩z so vectors stay unit-norm.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-  Ktilde: {
-    name: 'K̃ — Symmetrically Normalized Coupling Graph',
-    pronounce: '"K tilde"',
-    description: 'D^{-1/2} W D^{-1/2} coupling matrix encoding attractive structural relations between items.',
-    link: '/curriculum/graphs-spectra/',
-    linkLabel: 'Built in Graphs & Spectra →',
-  },
-  z: {
-    name: 'z_i ∈ S^{D-1} — Unit-Sphere State Vectors',
-    pronounce: '"z sub i"',
-    description: 'Normalized state vectors living on the unit hypersphere S^{D-1}.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-  gamma: {
-    name: 'γ_nem — Nematic Anti-Collapse Strength',
-    pronounce: '"gamma nematic"',
-    description: 'Controls repulsive strength against the second-moment tensor C. γ=0 collapses to rank-1; γ>0 spreads modes orthogonally.',
-    link: '/curriculum/sections/free-energy-entropy.html',
-    linkLabel: 'Built in Free Energy & Entropy →',
-  },
-  Cmat: {
-    name: 'C = (1/N) Σ z_j z_jᵀ — Second-Moment Tensor',
-    pronounce: '"moment tensor C"',
-    description: 'Captures how variance is distributed across axes; ||C||_F^2 equals the average squared cosine similarity.',
-    link: '/curriculum/sections/svd-procrustes.html',
-    linkLabel: 'Built in SVD & Procrustes →',
-  },
-  NCM: {
-    name: 'Higham Nearest Correlation Matrix Cone',
-    pronounce: '"N-C-M"',
-    description: 'Convex projection onto symmetric PSD matrices with unit diagonal; matches Nematic Lohe at CKA = 0.9991.',
-    link: '/curriculum/sections/svd-procrustes.html',
-    linkLabel: 'Built in SVD & Procrustes →',
-  },
-  InfoNCE: {
-    name: 'Second-Order InfoNCE Uniformity',
-    pronounce: '"InfoNCE second order"',
-    description: 'Quadratic Taylor expansion of log-sum-exp repulsion; algebraically identical to 1 + β||z̄||² + (β²/2)||C||_F² (analytic identity = 0; Float64 roundoff ≤ 2.22e-16).',
-    link: '/curriculum/sections/free-energy-entropy.html',
-    linkLabel: 'Built in Free Energy & Entropy →',
-  },
-});
+wireEquation('eq-nematic-collapse');
 </script>

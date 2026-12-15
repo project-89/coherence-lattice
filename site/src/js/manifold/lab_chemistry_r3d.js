@@ -387,7 +387,7 @@ function computeDebyeBlocksJS(mol, distMat) {
       const isD1 = specType === 'D1';
       const arr3D = isD1 ? resRot.D1 : resRot.S_q;
       const arrAbl = isD1 ? resAbl.D1 : resAbl.S_q;
-      const yMin = isD1 ? -4.8 : -0.2;
+      const yMin = Math.min(isD1 ? -4.8 : -0.2, ...arr3D, ...arrAbl);
       const yMax = isD1 ? 0.2 : Math.max(1.8, ...arr3D, ...arrAbl) * 1.1;
 
       const box = { x: 292, y: 42, w: W - 314, h: H - 90 };
@@ -438,16 +438,16 @@ function computeDebyeBlocksJS(mol, distMat) {
       ctx.font = '10.5px "SF Mono", monospace';
       ctx.textAlign = 'right';
       ctx.fillStyle = obs.cyan;
-      ctx.fillText('— Clean-Room 3D E(3) Physics', box.x + box.w - 8, box.y + 16);
+      ctx.fillText('— 3D pair distances', box.x + box.w - 8, box.y + 16);
       if (showAblated) {
         ctx.fillStyle = obs.gold;
         ctx.fillText('-- Geometry-Ablated (1.45·d_graph)', box.x + box.w - 8, box.y + 32);
       }
 
       if (readout) {
-        const v6 = resRot.D1[resRot.D1.length - 1];
-        const a6 = resAbl.D1[resAbl.D1.length - 1];
-        readout.textContent = `${mol.name} · SO(3)=(${yawDeg.toFixed(0)}°,${pitchDeg.toFixed(0)}°) · E(3) max |ΔD₁| = ${maxErr.toExponential(2)} · log P_ρ(6.0) = ${v6.toFixed(3)} (1.45·d_graph: ${a6.toFixed(3)})`;
+        const v6 = arr3D[arr3D.length - 1];
+        const a6 = arrAbl[arrAbl.length - 1];
+        readout.textContent = `${mol.name} · SO(3)=(${yawDeg.toFixed(0)}°,${pitchDeg.toFixed(0)}°) · E(3) max |ΔD₁| = ${maxErr.toExponential(2)} · ${isD1 ? "log P_ρ" : "S_q"}(6.0) = ${v6.toFixed(3)} (1.45·d_graph: ${a6.toFixed(3)})`;
       }
     }
 

@@ -3,8 +3,8 @@
   "title": "The Rule in Motion",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Click the (Δθ, K) phase portrait to watch bistability, dead zones, and binary K-field formation",
-  "description": "Explore the CLR phase portrait in the (Δθ, K) plane showing dead zones, equilibrium curves, and cold vs. warm basins, then simulate 60 bonds self-organizing into a binary field.",
+  "subtitle": "Can one pair of clocks have two futures?",
+  "description": "Join a changing phase gap to a changing link strength. Compare two starting strengths, then look for weak, strong and intermediate bonds in a ring.",
   "prev": { "label": "01 · The Quenched Approximation", "href": "/curriculum/living-k/sections/01-quenched.html" },
   "next": { "label": "03 · Repair", "href": "/curriculum/living-k/sections/03-repair.html" },
   "prerequisites": [
@@ -23,30 +23,34 @@
   <span class="section-num">living K 02 / 03 &middot; advanced</span>
 </nav>
 
-<h1>The rule in motion<span class="subtitle">The $(\Delta\theta, K)$ phase portrait &mdash; birth, decay, bistability, and binary condensation</span></h1>
+<h1>The rule in motion<span class="subtitle">Two clocks, one connection and two possible futures</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">In <a href="{{ROOT}}/foundations/sections/03-clr.html">Foundations &sect;03</a> we wrote the local coupling law $\dot K = \eta[R_0(K)\cos(\Delta\theta) - 2K/r]$. Drawing its full vector field in the $(\Delta\theta, K)$ plane reveals every bond's possible destiny at once: the shaded <dfn class="glossary-term" data-term="dead-zone">dead zone</dfn> where $\cos\Delta\theta < 4/r$, the <dfn class="glossary-term" data-term="bistability">bistable</dfn> basins separating locked bonds from extinguished ones, and why collective lattice grip allows bonds to bootstrap.</p>
+<p class="lead">The clocks pull on one another through a link. Every moment they spend close together can strengthen it. But if they pass each other too quickly, the link may never get strong enough to hold them. Will they lock if we give the link a head start?
+</p>
 
-<h2>1. Click anywhere in the phase portrait</h2>
+<h2>1. Read a path through two kinds of change</h2>
 
-<p>Click on the $(\Delta\theta, K)$ plane or launch the <em>Warm start</em> vs. <em>Cold start</em> presets at frequency detuning $\Delta\omega$. The green curve plots the coupling equilibrium $K^*(\cos\Delta\theta)$ and the blue curve plots the phase-locking boundary $\Delta\omega = 2K\sin\Delta\theta$:</p>
+<p>Move right on this map to increase the phase gap. Move up to strengthen the link. Each arrow gives the next direction of travel. The left and right edges meet, like midnight on a clock.</p>
+<p>Try <strong>Warm start</strong> and <strong>Cold start</strong> at a frequency gap of 1.20. Both begin 0.4 radians apart. The green curve marks positive strengths where $K$ pauses. On the blue curve the phase gap pauses. Where the curves cross, both can hold steady. Tap the map to launch another pair.
+</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-portrait">
-  <canvas id="canvas-portrait" width="680" height="430"></canvas>
+  <canvas id="canvas-portrait" aria-label="Arrows trace the evolution of phase gap and link strength. Use the warm and cold buttons to launch two paths." width="680" height="430"></canvas>
   <div class="controls" id="portrait-controls">
     <div class="control">
-      <label>frequency gap <span class="val" id="pp-gap-val">1.20</span></label>
+      <label for="pp-gap-slider">Frequency gap <span class="val" id="pp-gap-val">1.20</span></label>
       <input type="range" id="pp-gap-slider" min="0" max="2.5" step="0.05" value="1.20">
     </div>
     <button id="pp-warm">Warm start (K = 1.5)</button>
-    <button id="pp-cold">Cold start (K &asymp; 0)</button>
+    <button id="pp-cold">Cold start (K = 0.06)</button>
+    <button id="pp-zero">Start at zero</button>
     <button id="pp-clear">Clear trails</button>
   </div>
-  <figcaption>Phase portrait of a single pair at $r = 5.9$. At gap $1.20$, a warm seed spirals into the upper locked fixed point ($K^* \approx 1.9$), whereas a cold seed drifts repeatedly through the dead zone and collapses to $K = 0$. <span id="pp-readout" class="readout">click to seed a bond</span></figcaption>
+  <figcaption>In the shaded region every positive link weakens. A visit there can be brief. Change the frequency gap to clear the paths, then compare a tiny initial strength with exactly zero at matching speeds. <span id="pp-readout" class="readout">Choose a start</span></figcaption>
 </figure>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
@@ -62,25 +66,29 @@
   \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}}} &= \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K)}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\Delta\theta)}} - \frac{2\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}}{\htmlData{symbol=r_param}{\htmlClass{eq-symbol param}{r}}}\right)
   \end{aligned}
   $$
-  <p class="math-note">Because $R_0(K)/K \le \tfrac{1}{2}$, coupling can only sustain nonzero $K^*$ when $r\cos(\Delta\theta) > 4$. On a two-body island, $K \approx 0$ fails to hold alignment against $\Delta\omega$; on a lattice, surrounding neighbors pin $\Delta\theta$ small so weak seeds can bootstrap into the upper basin.</p>
+  <p class="math-note">Read the first line as the contest between a natural speed difference and the pull from both ends of the link. The greatest correction possible is $2K$. In the second line, alignment competes with the cost of keeping the link strong. Here $r=5.9$ and $\eta=0.8$.</p>
+  <p>The Lean results concern the <a href="{{ROOT}}/foundations/sections/03-clr.html">local rule</a> at fixed alignment $c=\cos\Delta\theta$. A positive equilibrium requires $rc>4$. At $K=0$ the local update is exactly zero. Deciding where a moving pair ends up requires following both equations.
+</p>
 </div>
 
-<h2>2. Sixty bonds at once: the binary $K$-field</h2>
+<h2>2. What changes when each clock has two neighbors?</h2>
 
-<p>Initialize sixty oscillators on a ring with identical middling couplings $K_i(0) = 0.6$ and heterogeneous natural frequencies. Watch the unimodal histogram split cleanly into a dead pile at $K = 0$ and a live locked pile near $K^* \approx 2$:</p>
+<p>Every link on this ring begins at the same strength. A neighbor on one side can now slow a clock enough for the link on the other side to grow. Predict whether the links will stay alike. Then choose <strong>New natural frequencies</strong> to change only the intrinsic speeds at the start of the run.
+</p>
 
 <figure class="interactive-panel" id="fig-population">
-  <canvas id="canvas-population" width="680" height="360"></canvas>
+  <canvas id="canvas-population" aria-label="A ring of 60 clocks with stronger links drawn thicker. The histogram counts links by strength." width="680" height="360"></canvas>
   <div class="controls" id="pop-controls">
     <button id="pop-reset" class="primary">Restart</button>
     <button id="pop-freqs">New natural frequencies</button>
   </div>
-  <figcaption>60-site coupled ring evolving from uniform $K = 0.6$. The middle empties out completely as each bond commits to either dead ($0$) or locked ($K^*$). <span id="pop-readout" class="readout">alive &mdash; &middot; dead &mdash;</span></figcaption>
+  <figcaption>All sixty links start at $K=0.6$. The histogram bins them by current strength, from zero to three. We count links below $0.15$ as weak and above $0.8$ as strong. These are display cutoffs. <span id="pop-readout" class="readout">Strong &mdash; &middot; weak &mdash;</span></figcaption>
 </figure>
 
 <div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
 <div class="pedagogy-card">
   <strong>Isolated pair vs. collective lattice</strong>
-  <p>The portrait in Fig. 1 isolates a single bond without neighbors, highlighting why cold starts fail alone. Fig. 2 demonstrates that in multi-neighbor graphs, shared phase pinning creates spontaneous binary structure without global supervision.</p>
+  <p>Two clusters in a histogram tell us about this ring at this time. They leave open whether the gaps have locked, whether a weak bond will recover and whether other graphs will show the same split. The <a href="{{ROOT}}/curriculum/living-k/sections/03-repair.html">next lesson</a> tests how much difference a surviving link makes.
+</p>
 </div>
 

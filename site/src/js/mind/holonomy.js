@@ -30,12 +30,12 @@ wireEquation('eq-holonomy', {
   Hol: {
     name: 'Hol(γ) — Holonomy Operator',
     pronounce: '"holonomy of gamma"',
-    description: 'Path-ordered parallel transport around loop γ. Hol(γ) = I on flat space; Hol(γ) ≠ I encodes enclosed curvature.',
+    description: 'Carry a direction around the loop and compare its final orientation with the original. In the plane shown here the map is the identity.',
   },
   Lratio: {
     name: 'L(γ) / diam(M) — Normalized Loop Span',
     pronounce: '"L over diameter"',
-    description: 'Prevents tiny noisy wiggles from registering; requires the loop to span a macroscopic fraction of the manifold.',
+    description: 'The ratio grows with path length. Repeating a small loop can also increase it, so a large value alone cannot establish that the loop spans the space.',
   },
 });
 
@@ -56,7 +56,7 @@ wireEquation('eq-holonomy', {
   const verdicts = {
     circle: 'π₁(S¹) = ℤ. A loop on a circle returns with one integer winding count—real, but one-dimensional.',
     sphere: 'π₁(S²) = 0. Every loop on a sphere slides off to a point. No non-contractible winding persists.',
-    torus: 'π₁(T²) = ℤ × ℤ. Two independent cycles: a trajectory winds the tube while circling the ring, carrying a non-contractible record.',
+    torus: 'π₁(T²) = ℤ × ℤ. Two independent winding counts track turns around the hole and around the tube.',
   };
 
   const cx = 340;
@@ -428,7 +428,7 @@ wireEquation('eq-holonomy', {
     }
 
     if (readout) {
-      readout.textContent = `Ω = ${Omega.toFixed(2)} sr · holonomy = ${((Delta * 180) / Math.PI).toFixed(0)}° · 𝓘(γ) = ${Iidx.toFixed(2)}`;
+      readout.textContent = `${curved ? "Ω = " + Omega.toFixed(2) + " sr" : "Flat floor"} · holonomy = ${((Delta * 180) / Math.PI).toFixed(0)}° · 𝓘(γ) = ${Iidx.toFixed(2)}`;
     }
   }
 
@@ -513,8 +513,10 @@ wireEquation('eq-holonomy', {
     const vs = [v0];
     let v = v0;
     for (let i = 1; i < pts.length; i++) {
-      const p = pts[i];
-      v = norm(sub(v, mul(p, dot(v, p))));
+      // Exact unit-sphere transport along the shorter great-circle arc.
+      // Consecutive samples here are close, never antipodal.
+      const p = pts[i - 1], q = pts[i];
+      v = norm(sub(v, mul(add(p, q), dot(v, q) / (1 + dot(p, q)))));
       vs.push(v);
     }
     return vs;
@@ -527,8 +529,8 @@ wireEquation('eq-holonomy', {
     const A = [-w / 2, -0.45, 0];
     const B = [w / 2, -0.45, 0];
     const C = [0, -0.45 + h, 0];
-    const seg = (p, q, k) => Array.from({ length: n }, (_, i) => add(p, mul(sub(q, p), (i + (k ? 1 : 0)) / n)));
-    return [...seg(A, B, 0), ...seg(B, C, 1), ...seg(C, A, 1), A];
+    const seg = (p, q) => Array.from({ length: n }, (_, i) => add(p, mul(sub(q, p), (i + 1) / n)));
+    return [A, ...seg(A, B), ...seg(B, C), ...seg(C, A)];
   }
 
   function view(p) {
@@ -740,12 +742,17 @@ wireEquation('eq-holonomy', {
 
     const vEnd = vs[last];
     const turned = Math.acos(Math.max(-1, Math.min(1, dot(vs[0], vEnd)))) / deg;
-    const omegaSr = turned * deg;
+    // Solid angle from the three corners, independent of the transported arrow.
+    const A = pts[0], B = pts[last / 3], C = pts[2 * last / 3];
+    const omegaSr = mode === 'sphere' ? 2 * Math.atan2(
+      Math.abs(dot(A, [B[1] * C[2] - B[2] * C[1], B[2] * C[0] - B[0] * C[2], B[0] * C[1] - B[1] * C[0]])),
+      1 + dot(A, B) + dot(B, C) + dot(C, A)
+    ) : 0;
     if (readout) {
       if (t >= 1) {
         readout.textContent = mode === 'sphere'
-          ? `Back at start: arrow twisted ${turned.toFixed(1)}° = solid angle Ω (${omegaSr.toFixed(3)} sr) · width ${thDeg.toFixed(0)}°, peak lat ${peakDeg.toFixed(0)}°`
-          : `Back at start: arrow twisted 0.0° (0.000 sr) — flat geometry holds zero holonomy.`;
+          ? `Turn ${turned.toFixed(1)}° (${(turned * deg).toFixed(3)} rad) · solid angle ${omegaSr.toFixed(3)} sr`
+          : `Turn ${turned.toFixed(1)}° · the flat floor leaves the direction unchanged.`;
       } else {
         readout.textContent = 'Carrying the parallel-transported vector around the geodesic loop…';
       }
@@ -796,7 +803,7 @@ wireEquation('eq-holonomy', {
     const el = document.getElementById('pythia-armb-note');
     if (el && armB) {
       const anom = armB.c5a_diagnostics?.step143000_anomaly;
-      el.textContent = `Pythia-410M Arm B (frozen dK/dt = 0): 0/7 own-twin axes survive Holm; step-143,000 ΔR² = ${anom?.T0_dR2?.toFixed(4) ?? '-0.0781'} (p = ${anom?.T0_p_perm ?? 1}).`;
+      el.textContent = `Pythia-410M Arm B (frozen dK/dt = 0): 0/7 own-twin axes survive Holm correction. At step 143,000, ΔR² = ${anom?.T0_dR2?.toFixed(4) ?? '-0.0781'} (p = ${anom?.T0_p_perm ?? 1}).`;
     }
   } catch (_) {}
 })();

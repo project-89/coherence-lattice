@@ -1,0 +1,135 @@
+/* Plain inline print and SVG, scoped to the essay's three-clock example. */
+#oscillator-math {
+  --om-teal: #06786f;
+  --om-rust: #b63e25;
+  --om-rule: #d7e1e1;
+  --om-slate: #516267;
+  max-width: 710px;
+  margin-inline: auto;
+}
+#oscillator-math .om-lab {
+  margin: 1.6rem 0;
+  padding: 1.2rem 0 .8rem;
+  border-block: 1px solid var(--om-rule);
+}
+#oscillator-math .om-legend {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(18px,6vw,42px);
+  font:italic 490 clamp(1.15rem,4vw,1.4rem)/1.2 var(--font-display);
+}
+#oscillator-math .om-legend span { display:flex; align-items:center; gap:.4em; }
+#oscillator-math .om-legend span::before {
+  content:'';
+  width:.41em;
+  height:.41em;
+  background:currentColor;
+  border-radius:50%;
+  margin-bottom:.13em;
+}
+#oscillator-math .om-dials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  margin: 1.15rem 0 1.2rem;
+}
+#oscillator-math .om-dial {
+  color: var(--ink-strong);
+  font: 480 clamp(.93rem, 3.8vw, 1.35rem)/1.3 var(--font-display);
+  letter-spacing: -.02em;
+}
+#oscillator-math .om-dial + .om-dial { border-left: 1px solid var(--om-rule); }
+#oscillator-math .om-dial > svg { width: 100%; max-width: 282px; display: block; margin: .45rem auto .5rem; }
+#oscillator-math .om-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 26px);
+}
+#oscillator-math .om-details .om-controls { margin-bottom:.9rem; }
+#oscillator-math #om-outcome {
+  margin: .8rem auto 0;
+  padding: 0;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 54ch;
+  min-height: 3em;
+  color: var(--om-slate);
+  font: 420 .84rem/1.5 var(--font-sans);
+}
+#oscillator-math .om-formula {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .26em;
+  margin: 1.1em auto .4em;
+  font: 480 clamp(1.75rem, 7vw, 2.3rem)/1 var(--font-display);
+}
+#oscillator-math .om-formula button {
+  appearance: none;
+  min-width: 26px;
+  min-height: 30px;
+  background: transparent;
+  padding: .19em .08em 0;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  font: inherit;
+  line-height: 1.06;
+}
+#oscillator-math .om-formula button:is(:hover, [aria-pressed="true"]) { border-bottom: 2px solid; }
+#oscillator-math .om-formula .om-param {
+  font-size: .66em;
+  margin-left: .08em;
+  padding-inline: .2em;
+  vertical-align: super;
+  color: #604da2;
+}
+#oscillator-math .om-state { color: var(--om-teal); }
+#oscillator-math .om-struct { color: var(--om-rust); }
+#oscillator-math .om-op { color: var(--om-slate); }
+#oscillator-math .om-formula sub { font-size: .62em; line-height: 0; }
+#oscillator-math #om-gloss {
+  color: var(--om-slate);
+  text-align: center;
+  text-wrap: balance;
+  max-width: 56ch;
+  margin: 0 auto 1.4rem;
+  font: 400 .87rem/1.5 var(--font-sans);
+}
+#oscillator-math .om-details {
+  border-block: 1px solid var(--om-rule);
+  margin: 1rem 0 2.1rem;
+  font-size: .91rem;
+}
+#oscillator-math .om-details summary {
+  cursor: pointer;
+  color: var(--om-teal);
+  padding: .85em 0;
+  font: 540 .93rem/1.4 var(--font-sans);
+}
+#oscillator-math .om-details table,
+#oscillator-math .om-values {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1rem;
+  font: 430 clamp(.73rem, 2.9vw, .86rem)/1.45 var(--font-sans);
+}
+#oscillator-math .om-details th { text-align: left; font-weight: 510; }
+#oscillator-math .om-details th:not(:first-child),
+#oscillator-math .om-details td { text-align: right; padding-left: .55em; }
+#oscillator-math .om-details th, #oscillator-math .om-details td,
+#oscillator-math .om-values div { padding-block: .5em; border-bottom: 1px solid var(--om-rule); }
+#oscillator-math .om-values div { display: flex; justify-content: space-between; gap: .8em; }
+#oscillator-math .om-details td,
+#oscillator-math .om-values dd { margin: 0; color: var(--om-teal); font-variant-numeric: tabular-nums; }
+#oscillator-math .om-values div:last-child dd { color: var(--om-rust); }
+#oscillator-math :is(input, button, summary):focus-visible {
+  outline: 2px solid var(--om-teal);
+  outline-offset: 4px;
+}
+@media (max-width: 390px) {
+
+  #oscillator-math .om-dial { font-size: 16px; }
+  #oscillator-math #om-outcome { min-height: 4.5em; }
+}

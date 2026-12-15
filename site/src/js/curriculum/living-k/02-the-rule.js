@@ -5,7 +5,7 @@ const r = 5.9;
 
 function Kstar(c) {
   if (c <= 4 / r) return 0;
-  let lo = 0.05, hi = 6;
+  let lo = 0, hi = 6;
   for (let i = 0; i < 60; i++) {
     const m = (lo + hi) / 2;
     (R0(m) * c - 2 * m / r > 0) ? lo = m : hi = m;
@@ -34,16 +34,17 @@ function Kstar(c) {
   const Y = (K) => py0 + ph - (K / Kmax) * ph;
 
   let trails = [];
-  function seed(dth, K) {
-    trails.push({ dth, K, trail: [[dth, K]], done: '' });
+  function seed(dth, K, label = 'Tap') {
+    trails.push({ dth, K, label, trail: [[dth, K]], done: '' });
     if (trails.length > 6) trails.shift();
   }
-  gapSlider.addEventListener('input', () => { gap = parseFloat(gapSlider.value); gapVal.textContent = gap.toFixed(2); });
-  document.getElementById('pp-warm').addEventListener('click', () => seed(0.4, 1.5));
-  document.getElementById('pp-cold').addEventListener('click', () => seed(0.4, 0.06));
-  document.getElementById('pp-clear').addEventListener('click', () => { trails = []; readout.textContent = 'click to seed a bond'; });
+  gapSlider.addEventListener('input', () => { gap = parseFloat(gapSlider.value); gapVal.textContent = gap.toFixed(2); trails = []; });
+  document.getElementById('pp-warm').addEventListener('click', () => seed(0.4, 1.5, 'Warm'));
+  document.getElementById('pp-cold').addEventListener('click', () => seed(0.4, 0.06, 'Cold'));
+  document.getElementById('pp-zero').addEventListener('click', () => seed(0.4, 0, 'Zero'));
+  document.getElementById('pp-clear').addEventListener('click', () => { trails = []; readout.textContent = 'Choose a start'; });
 
-  canvas.addEventListener('mousedown', (e) => {
+  canvas.addEventListener('pointerdown', (e) => {
     const rect = canvas.getBoundingClientRect();
     const mx = (e.clientX - rect.left) * (680 / rect.width);
     const my = (e.clientY - rect.top) * (430 / rect.height);
@@ -68,17 +69,14 @@ function Kstar(c) {
       tr.trail.push([tr.dth, tr.K]);
       if (tr.trail.length > 600) tr.trail.shift();
       const [dd, dKdt] = flow(tr.dth, tr.K);
-      if (tr.K < 0.02 && tr.trail.length > 80) tr.done = 'dead';
-      else if (Math.abs(dd) < 0.02 && Math.abs(dKdt) < 0.004 && tr.K > 0.3) tr.done = 'locked';
+      if (tr.K < 0.02 && tr.trail.length > 80) tr.done = 'weak';
+      else if (Math.abs(dd) < 0.02 && Math.abs(dKdt) < 0.004 && tr.K > 0.3) tr.done = 'near rest';
       else tr.done = '';
     }
-    const last = trails[trails.length - 1];
-    if (last) {
-      readout.textContent = last.done === 'locked'
-        ? `LOCKED — alive at K = ${last.K.toFixed(2)}`
-        : last.done === 'dead' ? 'dead — K decayed to 0'
-        : `K = ${last.K.toFixed(2)}, drifting…`;
-    }
+    readout.textContent = trails.map(tr => {
+      const strength = tr.K > 0 && tr.K < 0.005 ? '<0.005' : tr.K.toFixed(2);
+      return `${tr.label} K ${strength}${tr.done ? ' (' + tr.done + ')' : ''}`;
+    }).join(' · ') || 'Choose a start';
 
     ctx.clearRect(0, 0, W, H);
 
@@ -89,7 +87,7 @@ function Kstar(c) {
     ctx.fillRect(X(a0), py0, X(2 * Math.PI - a0) - X(a0), ph);
     ctx.restore();
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px serif'; ctx.textAlign = 'center';
-    ctx.fillText('the dead zone — cos(Δθ) < 4/r: coupling can only shrink', X(Math.PI), py0 + 16);
+    ctx.fillText('cos(Δθ) < 4/r   ·   positive links weaken', X(Math.PI), py0 + 16);
 
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1;
     ctx.strokeRect(px0, py0, pw, ph);
@@ -138,7 +136,7 @@ function Kstar(c) {
     for (let i = 1; i < 300; i++) {
       const dth = (i / 300) * 2 * Math.PI;
       const s = Math.sin(dth);
-      if (s > 0.03) {
+      if (gap > 0 && s > 0) {
         const K = gap / (2 * s);
         if (K < Kmax) { const x = X(dth), y = Y(K); pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; }
         else pen = false;
@@ -146,9 +144,17 @@ function Kstar(c) {
     }
     ctx.stroke();
 
-    let fp = null;
+    if (gap === 0) {
+      ctx.beginPath();
+      for (const angle of [0, Math.PI, 2 * Math.PI]) {
+        ctx.moveTo(X(angle), Y(0)); ctx.lineTo(X(angle), Y(Kmax));
+      }
+      ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(2 * Math.PI), Y(0)); ctx.stroke();
+    }
+
+    let fp = gap === 0 ? 0 : null;
     let prev = gap - 2 * Kstar(Math.cos(0.001)) * Math.sin(0.001);
-    for (let i = 2; i < 200; i++) {
+    for (let i = 2; gap > 0 && i < 200; i++) {
       const dth = (i / 200) * a0;
       const val = gap - 2 * Kstar(Math.cos(dth)) * Math.sin(dth);
       if (prev > 0 !== val > 0) { fp = dth; break; }
@@ -160,7 +166,7 @@ function Kstar(c) {
       ctx.beginPath(); ctx.arc(X(fp), Y(ks), 5.5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = palette.bg; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px serif'; ctx.textAlign = 'left';
-      ctx.fillText('locked — alive', X(fp) + 10, Y(ks) - 6);
+      ctx.fillText('steady gap and link', X(fp) + 10, Y(ks) - 6);
     }
 
     const cols = [palette.orange, palette.blue, palette.burgundy, palette.purple, palette.green, palette.text];
@@ -186,7 +192,7 @@ function Kstar(c) {
 })();
 
 // ============================================================
-// FIG B: 60-bond binary K-field
+// FIG B: 60-bond adaptive ring
 // ============================================================
 (() => {
   const W = 680, H = 360;
@@ -198,7 +204,8 @@ function Kstar(c) {
   const N = 60, dt = 0.05, eta = 0.6;
   let om, th, Ks;
   function newFreqs() { om = Array.from({ length: N }, () => 0.8 + (Math.random() - 0.5) * 1.6); }
-  function reset() { th = Array.from({ length: N }, () => Math.random() * Math.PI * 2); Ks = Array.from({ length: N }, () => 0.6); }
+  const initial = Array.from({ length: N }, () => Math.random() * Math.PI * 2);
+  function reset() { th = initial.slice(); Ks = Array.from({ length: N }, () => 0.6); }
   newFreqs(); reset();
 
   document.getElementById('pop-reset').addEventListener('click', reset);
@@ -252,7 +259,7 @@ function Kstar(c) {
       const bw = hw / 20;
       const bh = (b / bmax) * (hh - 10);
       ctx.save();
-      ctx.fillStyle = i < 2 ? palette.burgundy : palette.orange;
+      ctx.fillStyle = i === 0 ? palette.burgundy : palette.orange;
       ctx.globalAlpha = 0.82;
       ctx.fillRect(hx + i * bw + 1, hy + hh - bh, bw - 2, bh);
       ctx.restore();
@@ -261,12 +268,12 @@ function Kstar(c) {
     ctx.textAlign = 'center';
     ctx.fillText('0', hx, hy + hh + 14);
     ctx.fillText('K = 3', hx + hw, hy + hh + 14);
-    ctx.fillText('the coupling field, as a histogram — watch the middle empty out', hx + hw / 2, hy - 10);
+    ctx.fillText('Link counts by strength', hx + hw / 2, hy - 10);
 
     const dead = Ks.filter(k => k < 0.15).length;
     const alive = Ks.filter(k => k > 0.8);
     const mid = N - dead - alive.length;
-    readout.textContent = `alive ${alive.length} (mean K ${alive.length ? (alive.reduce((a, b) => a + b, 0) / alive.length).toFixed(2) : '—'}) · dead ${dead} · in between ${mid}`;
+    readout.textContent = `Strong ${alive.length} (mean K ${alive.length ? (alive.reduce((a, b) => a + b, 0) / alive.length).toFixed(2) : '—'}) · weak ${dead} · in between ${mid}`;
   }
 
   runWhenVisible(canvas, draw);

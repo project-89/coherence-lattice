@@ -39,10 +39,10 @@ function drawField(ctx, theta, N, x0, y0, w, cores) {
 function borderWinding(theta, N) {
   const pts = [];
   const m = 1.5;
-  for (let x = m; x <= N - m; x += 0.5) pts.push([x, m]);
-  for (let y = m; y <= N - m; y += 0.5) pts.push([N - m, y]);
-  for (let x = N - m; x >= m; x -= 0.5) pts.push([x, N - m]);
-  for (let y = N - m; y >= m; y -= 0.5) pts.push([m, y]);
+  for (let x = m; x <= N - m; x += 0.125) pts.push([x, m]);
+  for (let y = m; y <= N - m; y += 0.125) pts.push([N - m, y]);
+  for (let x = N - m; x >= m; x -= 0.125) pts.push([x, N - m]);
+  for (let y = N - m; y >= m; y -= 0.125) pts.push([m, y]);
   let tot = 0, prev = theta(pts[0][0], pts[0][1]);
   for (let i = 1; i <= pts.length; i++) {
     const t = theta(pts[i % pts.length][0], pts[i % pts.length][1]);
@@ -82,9 +82,19 @@ function borderWinding(theta, N) {
     const px = (e.clientX - r.left) * (680 / r.width), py = (e.clientY - r.top) * (430 / r.height);
     const gx = (px - x0) / (w / N), gy = (py - y0) / (w / N);
     if (gx > 2 && gx < N - 2 && gy > 2 && gy < N - 2 && cores.length < 6) cores.push({ x: gx, y: gy, q: sign });
+    draw();
+  });
+
+  const add = document.getElementById('place-add');
+  add.addEventListener('click', () => {
+    if (cores.length >= 6) return;
+    const angle = Math.PI * cores.length / 3;
+    cores.push({x: N / 2 + 10 * Math.cos(angle), y: N / 2 + 10 * Math.sin(angle), q: sign});
+    draw();
   });
 
   function draw() {
+    add.disabled = cores.length >= 6;
     ctx.clearRect(0, 0, 680, 430);
     drawField(ctx, theta, N, x0, y0, w, cores);
     const wind = borderWinding(theta, N);
@@ -93,7 +103,8 @@ function borderWinding(theta, N) {
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
     ctx.fillText('click inside the box to place (max 6)', x0 + w / 2, y0 + w + 22);
   }
-  runWhenVisible(canvas, draw);
+  draw();
+  document.addEventListener('themechange', draw);
 })();
 
 // ============================================================
@@ -117,8 +128,15 @@ function borderWinding(theta, N) {
     relaxing = false;
   }
   seed();
-  document.getElementById('comb-relax').addEventListener('click', () => { relaxing = true; });
-  document.getElementById('comb-reset').addEventListener('click', seed);
+  const run = document.getElementById('comb-relax');
+  run.addEventListener('click', () => {
+    relaxing = !relaxing;
+    run.textContent = relaxing ? 'Pause' : 'Relax both fields';
+  });
+  document.getElementById('comb-reset').addEventListener('click', () => {
+    seed();
+    run.textContent = 'Relax both fields';
+  });
 
   function relaxStep(th) {
     const nt = new Float64Array(th);
@@ -133,10 +151,10 @@ function borderWinding(theta, N) {
   }
   function gradE(th) {
     let E = 0;
-    for (let y = 0; y < N - 1; y++) for (let x = 0; x < N - 1; x++) {
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const i = y * N + x;
-      E += 1 - Math.cos(wrap(th[i + 1] - th[i]));
-      E += 1 - Math.cos(wrap(th[i + N] - th[i]));
+      if (x+1 < N) E += 1 - Math.cos(wrap(th[i + 1] - th[i]));
+      if (y+1 < N) E += 1 - Math.cos(wrap(th[i + N] - th[i]));
     }
     return E;
   }
@@ -167,7 +185,7 @@ function borderWinding(theta, N) {
     ctx.fillText('smooth ripple', xL + w / 2, y0 + w + 20);
     ctx.fillText('one vortex', xR + w / 2, y0 + w + 20);
     const eR = gradE(ripple), eV = gradE(vortex), wV = windCenter(vortex);
-    readout.textContent = `ripple energy ${eR.toFixed(1)} · vortex energy ${eV.toFixed(1)} · vortex winding still ${wV}`;
+    readout.textContent = `ripple energy ${eR.toFixed(1)} · vortex energy ${eV.toFixed(1)} · loop winding ${wV}`;
   }
   runWhenVisible(canvas, draw);
 })();
@@ -190,10 +208,12 @@ function borderWinding(theta, N) {
   }
   seed();
   document.getElementById('pair-step')?.addEventListener('click', () => {
-    if (!alive) seed();
+    if (!alive) return;
     else {
-      plus.x += 2.2;
-      minus.x -= 2.2;
+      const dx = minus.x - plus.x, dy = minus.y - plus.y;
+      const f = Math.min(0.5, 2.2 / Math.hypot(dx, dy));
+      plus.x += f * dx; plus.y += f * dy;
+      minus.x -= f * dx; minus.y -= f * dy;
       if (Math.hypot(plus.x - minus.x, plus.y - minus.y) < 2.4) alive = false;
     }
     draw();
@@ -251,9 +271,10 @@ function borderWinding(theta, N) {
   function draw() {
     ctx.clearRect(0, 0, 680, 430);
     drawField(ctx, theta, N, x0, y0, w, alive ? [plus, minus] : null);
+    document.getElementById('pair-step').disabled = !alive;
     if (!alive) {
       ctx.fillStyle = palette.textSoft; ctx.font = 'italic 15px serif'; ctx.textAlign = 'center';
-      ctx.fillText('annihilated — the lawn is combed', x0 + w / 2, y0 + w / 2);
+      ctx.fillText('Pair removed · winding zero', x0 + w / 2, y0 + w / 2);
       readout.textContent = 'annihilated · far-field disturbance 0.000';
     } else {
       const sep = Math.hypot(plus.x - minus.x, plus.y - minus.y);

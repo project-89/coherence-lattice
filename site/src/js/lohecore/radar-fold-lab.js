@@ -7,32 +7,7 @@ import {
 
 registerTrack3Glossary();
 
-wireEquation('eq-ir-radar', {
-  kernel: {
-    name: 'A(θ_m, B) — Dirichlet Boxcar Attenuation Kernel',
-    pronounce: 'A of theta sub m and B',
-    description: 'Exact magnitude of averaging B consecutive RoPE phase steps: |sin(B θ_m / 2)| / (B |sin(θ_m / 2)|). Slow IR modes stay near 1; fast UV modes collapse.',
-    link: '/curriculum/coarse-graining/',
-    linkLabel: 'Coarse-Graining & RG →',
-  },
-  cutoff: {
-    name: 'θ_m B ≥ π / 2 — Analytical UV/IR Cutoff',
-    pronounce: 'theta sub m times B at least pi over two',
-    description: 'Analytical fixed-threshold band separation (no learned weights): planes with θ_m B ≥ π/2 dephase inside a block of size B (UV), while planes with θ_m B < π/2 remain phase-coherent (IR) as a 54-byte radar index.',
-  },
-  thetam: {
-    name: 'θ_m = θ_base^{−2m / d_h} — RoPE Frequency Ladder',
-    pronounce: 'theta sub m',
-    description: 'Geometric frequency progression across 2D head planes m = 0…d_h/2 − 1 (e.g., θ_base = 1,000,000 in Qwen3-8B, giving 100/128 IR dims at B = 32; 98/128 in Llama; 400/512 in Gemma 4).',
-    link: '/lohecore/01-transformer-anatomy.html',
-    linkLabel: 'RoPE U(1) Clock Hands →',
-  },
-  Bblock: {
-    name: 'B — Cold-KV Block Size',
-    pronounce: 'block size B',
-    description: 'Number of contiguous history tokens summarized by one IR centroid (B = 32 in M7+M8). Larger B shrinks hot radar memory while pushing more planes above the π/2 UV cutoff.',
-  },
-});
+wireEquation('eq-ir-radar');
 
 // ============================================================
 // FIG 1: Live Analytical U(1) IR-Radar Attenuation Simulator
@@ -150,22 +125,22 @@ wireEquation('eq-ir-radar', {
     ctx.fillStyle = palette.textSoft;
     ctx.font = '600 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`${cfg.label} · Analytical Cutoff θ_m·B = π/2`, padL, 24);
+    ctx.fillText(`${cfg.label} · Rule θ_m·B = π/2`, padL, 24);
 
     ctx.fillStyle = palette.burgundy;
     ctx.font = '11px "SF Mono", monospace';
-    const uvText = (splitX - padL) < 160 ? `UV (${uvDims} dims)` : `UV dephased (${uvDims} dims)`;
+    const uvText = (splitX - padL) < 160 ? `UV (${uvDims} dims)` : `UV omitted (${uvDims} dims)`;
     ctx.fillText(uvText, padL + 8, padT + 17);
     ctx.fillStyle = palette.green;
     ctx.textAlign = 'right';
-    ctx.fillText(`IR coherent (${irDims}/${cfg.dh} dims)`, padL + pw - 8, padT + 17);
+    ctx.fillText(`IR retained (${irDims}/${cfg.dh} dims)`, padL + pw - 8, padT + 17);
 
     ctx.fillStyle = palette.textFaint;
     ctx.textAlign = 'center';
     ctx.fillText(`RoPE frequency plane index m = 0 (fast UV) → ${nPairs - 1} (slow IR)`, padL + pw / 2, padT + ph + 24);
 
     if (readout) {
-      readout.textContent = `B = ${B} · IR dims = ${irDims}/${cfg.dh} · rule = ${cfg.rule} · radar ≈ ${centroidBytes} B/blk (vs ${questBytes} B Quest) · theoretical hot ratio ≈ ${hotSavings.toFixed(1)}×`;
+      readout.textContent = `B = ${B} · IR dims = ${irDims}/${cfg.dh} · rule = ${cfg.rule} · estimated index ${centroidBytes} B/block (Quest ${questBytes} B) · raw fp16 keys / (index + 8 B) ≈ ${hotSavings.toFixed(1)}×`;
     }
   }
 

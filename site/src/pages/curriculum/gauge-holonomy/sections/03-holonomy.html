@@ -32,7 +32,7 @@
 
 <h2>1. Draw a loop. Any loop.</h2>
 
-<p>Drag directly across the sphere to sketch any closed path; release to close it. The canvas immediately performs <strong>two independent computations</strong>: (1) discrete Levi-Civita parallel transport of a tangent vector step by step around every edge, and (2) exact spherical solid-angle triangulation from the loop centroid without touching any transported vector.</p>
+<p>Trace a small circle on the visible side of the sphere. On release, the last point joins the first by a short great-circle arc. One calculation carries a tangent arrow along those arcs. A second adds the signed areas of triangles. Before you reverse the loop, predict what will change.</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-freeloop">
@@ -48,8 +48,6 @@
 <div class="math-block" id="eq-holonomy-primer">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill identity">Algebraic Identity</span>
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.OrthogonalHub.hasTrivialIsometryTriangles_iff_hasZeroTriangleHolonomy"><code>hasTrivialIsometryTriangles_iff_hasZeroTriangleHolonomy</code> &rarr;</a>
   </div>
   $$
   \begin{aligned}
@@ -57,18 +55,21 @@
   \htmlData{symbol=dth_hol}{\htmlClass{eq-symbol state}{\Delta\theta_{\text{transport}}(\gamma)}} &\equiv \htmlData{symbol=Omega_area}{\htmlClass{eq-symbol param}{\Omega(\gamma)}} \pmod{2\pi}
   \end{aligned}
   $$
-  <p class="math-note">Hover symbols in the readout or draw any custom loop above: the transport integral along $\partial\Omega$ and the solid angle $\Omega$ over the enclosed cap agree to numerical precision regardless of any local coordinate convention.</p>
+  <p class="math-note">For this sphere the tangent planes have two dimensions. A rotation in one plane needs only an angle, and these angles add. With the orientation in the picture, $F$ is signed area on the unit sphere. The display counts the two readings as close if they differ by less than $1.5^\circ$ after removing complete turns. Compare a simple loop with one that crosses itself.</p>
 </div>
+<details class="worked-example">
+  <summary>What does Lean prove here?</summary>
+  <p>For a family of linear isometries this theorem relates trivial triangle transport to zero triangle holonomy. The sphere experiment is a numerical check of a different formula.</p>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.OrthogonalHub.hasTrivialIsometryTriangles_iff_hasZeroTriangleHolonomy"><code>hasTrivialIsometryTriangles_iff_hasZeroTriangleHolonomy</code> &rarr;</a></p>
+</details>
 
-<h2>2. Why loop holonomy is geometric memory</h2>
-
-<p>In <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">The Physics of Mind &sect;02 (Holonomy &amp; Strange Loops)</a>, trajectories looping through a curved state space return rotated by what they circled &mdash; encoding relational memory geometrically in the returned state rather than in an external tape. When a self-referential loop traverses the system's own state representation, that returned holonomy anchors the observer invariant explored in <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html">&sect;04 (Living Mind Architecture)</a>.</p>
-
-<p>In frozen transformer geometry, positional encodings act as an explicit neighbor-dictionary connection along the token sequence &mdash; which is why frozen architectures ($dK/dt = 0$) are analyzed throughout Track 3 as <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">geometric fiber bundles</a>, and why transport-preserving projections are exact differential geometry rather than heuristic approximations.</p>
+<h2>Could a path leave a memory?</h2>
+<p>Two travellers can return to the same point with their arrows facing different ways. The endpoint alone loses a distinction the arrows preserve. But two different loops enclosing the same signed area can return identical arrows. How much of the route could you recover?</p>
+<p><span class="status-pill hypothesis">HYPOTHESIS</span> A system that preserves a transported direction might use it to tell past experiences apart. To test that idea, give it two histories ending at the same point. Change only the returned direction, then check whether the choice changes. Try the <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">memory exercise</a>.</p>
 
 <div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
 <div class="pedagogy-card">
   <strong>2D $S^2$ exact law vs. $S^{D-1}$ bundle holonomy</strong>
-  <p>On the two-dimensional unit sphere, holonomy belongs to $SO(2) \cong U(1)$ and reduces to a single scalar angle equal to enclosed solid angle. On high-dimensional unit hyperspheres $S^{D-1}$ in <a href="{{ROOT}}/lohecore/">Track 3</a> and <a href="{{ROOT}}/mind/">Track 4</a>, holonomy is a full $SO(D-1)$ orthogonal transformation measured numerically around detected loops in state space.</p>
+  <p>On the two-dimensional unit sphere, holonomy belongs to $SO(2) \cong U(1)$ and reduces to a single scalar angle equal to enclosed solid angle. On high-dimensional unit hyperspheres $S^{D-1}$ in <a href="{{ROOT}}/lohecore/">Track 3</a> and <a href="{{ROOT}}/mind/">Track 4</a>, holonomy is a full $SO(D-1)$ orthogonal transformation on the tangent space. Its action may require several independent angles. In general, changing the order of turns can change the answer.</p>
 </div>
 

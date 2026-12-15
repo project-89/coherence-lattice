@@ -221,14 +221,27 @@ function makeSandRig(NP) {
     const mx = (ev.clientX - rect.left) * (680 / rect.width);
     const my = (ev.clientY - rect.top) * (620 / rect.height);
     if (mx < PX || mx > PX + PW || my < PY || my > PY + PW) return;
-    const x = (mx - PX) / PW, y = (my - PY) / PW;
+    press((mx-PX)/PW, (my-PY)/PW);
+  });
+  const cursor={x:0.5,y:0.5};
+  canvas.addEventListener('keydown', event=>{
+    const movement={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+    if (movement){
+      cursor.x=Math.min(0.98,Math.max(0.02,cursor.x+movement[0]*0.04));
+      cursor.y=Math.min(0.98,Math.max(0.02,cursor.y+movement[1]*0.04));
+    } else if (event.key===' ' || event.key==='Enter'){
+      if(!event.repeat)press(cursor.x,cursor.y);
+    } else return;
+    event.preventDefault();
+  });
+  function press(x,y) {
     for (let p = 0; p < pins.length; p++) {
       if (Math.hypot(pins[p].x - x, pins[p].y - y) < 0.05) { pins.splice(p, 1); rebuildPins(); return; }
     }
     if (pins.length >= 4) return;
     pins.push({ x, y });
     rebuildPins();
-  });
+  }
   function rebuildPins() {
     eng.pinMask.fill(0);
     for (const p of pins) {
@@ -266,6 +279,14 @@ function makeSandRig(NP) {
       ctx.beginPath(); ctx.arc(PX + p.x * PW, PY + p.y * PW, 7, 0, Math.PI * 2); ctx.stroke();
     }
 
+    if (document.activeElement===canvas) {
+      const x=PX+cursor.x*PW,y=PY+cursor.y*PW;
+      ctx.save();
+      ctx.beginPath();ctx.arc(x,y,11,0,2*Math.PI);
+      ctx.lineWidth=4;ctx.strokeStyle='#12212c';ctx.stroke();
+      ctx.lineWidth=2;ctx.strokeStyle='#fff5d7';ctx.stroke();
+      ctx.restore();
+    }
     const rx = PX + PW + 22;
     ctx.fillStyle = palette.textSoft; ctx.font = 'italic 13px "Charter", serif'; ctx.textAlign = 'left';
     ctx.fillText(nearestModeLabel(), rx, 56);
@@ -273,7 +294,7 @@ function makeSandRig(NP) {
     ctx.fillText('sand on quiet', rx, 100);
     ctx.fillText('lines: ' + (rig.settled() * 100).toFixed(0) + '%', rx, 118);
     ctx.fillText('click plate = finger', rx, 160);
-    ctx.fillText('(forced quiet spot)', rx, 178);
+    ctx.fillText('(local damping)', rx, 178);
     if (fkhz > 16) {
       ctx.fillStyle = palette.purple;
       ctx.fillText('ultrasonic —', rx, 226);
@@ -286,9 +307,9 @@ function makeSandRig(NP) {
     ctx.save();
     ctx.globalAlpha = 0.12;
     ctx.fillStyle = palette.purple;
-    ctx.fillRect(xAt(16), sy0, xAt(20) - xAt(16), sh);
+    ctx.fillRect(xAt(14), sy0, xAt(16) - xAt(14), sh);
     ctx.globalAlpha = 0.22;
-    ctx.fillRect(xAt(20), sy0, sx0 + sw - xAt(20), sh);
+    ctx.fillRect(xAt(16), sy0, sx0 + sw - xAt(16), sh);
     ctx.restore();
 
     ctx.strokeStyle = palette.orange; ctx.lineWidth = 1.6;
@@ -303,11 +324,11 @@ function makeSandRig(NP) {
     ctx.fillStyle = palette.blue;
     ctx.beginPath(); ctx.arc(xAt(fkhz), sy0 + sh - strip[Math.round((STRIP_PTS - 1) * (fkhz - 1.2) / (24 - 1.2))] * (sh - 8), 4.5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px "Charter", serif'; ctx.textAlign = 'left';
-    ctx.fillText('plate mode ledger response — peaks are resonances', sx0 + 4, sy0 + 14);
+    ctx.fillText('Predicted peaks without finger damping', sx0 + 4, sy0 + 14);
     ctx.textAlign = 'center';
-    ctx.fillText('audible', (sx0 + xAt(16)) / 2, sy0 + sh + 16);
-    ctx.fillText('fading', (xAt(16) + xAt(20)) / 2, sy0 + sh + 16);
-    ctx.fillText('ultrasonic', (xAt(20) + sx0 + sw) / 2, sy0 + sh + 16);
+    ctx.fillText('Tone on', (sx0 + xAt(14)) / 2, sy0 + sh + 16);
+    ctx.fillText('Fades', (xAt(14) + xAt(16)) / 2, sy0 + sh + 16);
+    ctx.fillText('Silent', (xAt(16) + sx0 + sw) / 2, sy0 + sh + 16);
 
     const gain = fkhz < 14 ? 0.9 : fkhz < 16 ? 0.9 * (16 - fkhz) / 2 : 0;
     voice.set(0, fkhz * 1000, gain);
@@ -349,12 +370,12 @@ function makeSandRig(NP) {
   function draw() {
     const f1 = f1k / KHZ_PER_SIM, f2 = f1 * (1 + det);
     const w1 = 2 * Math.PI * f1, w2 = 2 * Math.PI * f2;
-    let beatAcc = 0;
+    let pitchA = 0, pitchB = 0;
     for (let s = 0; s < 40; s++) {
       const dth1 = w1 + K * Math.sin(th2 - th1);
       const dth2 = w2 + K * Math.sin(th1 - th2);
       th1 += dth1 * DT; th2 += dth2 * DT;
-      beatAcc += Math.abs(dth2 - dth1);
+      pitchA += dth1; pitchB += dth2;
       eng.step((un) => {
         un[d1.j * N + d1.i] += DRIVE_SCALE * Math.sin(th1);
         un[d2.j * N + d2.i] += DRIVE_SCALE * Math.sin(th2);
@@ -375,8 +396,11 @@ function makeSandRig(NP) {
       churnMeter = 0.7 * churnMeter + 0.3 * (num / (den || 1));
     }
     const churn = churnMeter;
-    const simPerSec = 40 * DT * 60;
-    const beatHz = (beatAcc / 40 / (2 * Math.PI)) * simPerSec;
+    // Average the two rates that drove the field over this frame. Use the same
+    // frequency scale as the dial, independent of the monitor refresh rate.
+    const toHz = KHZ_PER_SIM * 1000 / (40 * 2 * Math.PI);
+    pitchA *= toHz; pitchB *= toHz;
+    const beatHz = Math.abs(pitchB - pitchA);
     beatSmooth = 0.9 * beatSmooth + 0.1 * beatHz;
 
     ctx.clearRect(0, 0, 680, 560);
@@ -391,13 +415,13 @@ function makeSandRig(NP) {
 
     const rx = 480;
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px "Charter", serif'; ctx.textAlign = 'left';
-    ctx.fillText('beat rate', rx, 60);
-    const locked = beatSmooth < 0.05 && det > 0.001;
+    ctx.fillText('pitch gap', rx, 60);
+    const locked = beatSmooth < 0.05 && det > 0.001 && K > Math.PI * Math.abs(f2-f1);
     ctx.fillStyle = locked ? palette.green : palette.orange;
     ctx.font = '600 20px "SF Mono", monospace';
-    ctx.fillText(beatSmooth.toFixed(2) + '/s', rx, 86);
+    ctx.fillText(beatSmooth.toFixed(2) + ' Hz', rx, 86);
     ctx.fillStyle = locked ? palette.green : palette.textFaint; ctx.font = 'italic 12px "Charter", serif';
-    ctx.fillText(locked ? 'LOCKED — crystallized' : det < 0.001 ? 'no detune' : 'drifting — breathing', rx, 110);
+    ctx.fillText(locked ? 'rates close' : det < 0.001 ? 'no detune' : 'drifting — breathing', rx, 110);
 
     ctx.fillStyle = palette.textFaint;
     ctx.fillText('pattern churn', rx, 160);
@@ -412,10 +436,10 @@ function makeSandRig(NP) {
     ctx.fillText('sand settled: ' + (rig.settled() * 100).toFixed(0) + '%', rx, 216);
     ctx.fillText('threshold: K ≈ ' + (Math.PI * (f2 - f1)).toFixed(2), rx, 250);
 
-    voices.set(0, f1k * 1000, 0.9);
-    voices.set(1, f1k * (1 + det) * 1000, 0.9);
+    voices.set(0, pitchA, 0.9);
+    voices.set(1, pitchB, 0.9);
 
-    readout.textContent = (locked ? 'LOCKED · ' : '') + 'beat ' + beatSmooth.toFixed(2) + '/s · churn ' + churn.toFixed(3) + ' · sand ' + (rig.settled() * 100).toFixed(0) + '%';
+    readout.textContent = (locked ? 'rates close · ' : '') + 'pitch gap ' + beatSmooth.toFixed(2) + ' Hz · churn ' + churn.toFixed(3) + ' · sand ' + (rig.settled() * 100).toFixed(0) + '%';
   }
   runWhenVisible(canvas, draw);
 })();

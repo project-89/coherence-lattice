@@ -1,6 +1,6 @@
 /**
  * Track 4 §01: The Edge & Open-Graph Flux
- * Genuine numerical Kuramoto/CLR ensemble sweep across K in [0.15, 2.20]
+ * Fixed-link Kuramoto ensemble sweep across K in [0.15, 2.20]
  * (Box-Muller Gaussian thermal noise, open-boundary order metrics), live clickable
  * poke lattice with Fiedler/Shannon CLR toggle (dK/dt != 0 vs dK/dt = 0),
  * cross-substrate PAS gauges, and open-graph flux.
@@ -37,7 +37,7 @@ import {
 })();
 
 // =========================================================================
-// Genuine Numerical Ensemble Sweep (8-seed Gaussian cooling ensemble)
+// Genuine Numerical Ensemble Sweep (8-seed Gaussian noise ensemble)
 // =========================================================================
 const Dnoise = 0.65;
 const Klo = 0.15;
@@ -70,7 +70,7 @@ export function computeGenuineSweep() {
   const stepsEquil = 80;
   const stepsSample = 40;
 
-  // Initialize 8 independent cooling ensembles from K = Khi down to Klo
+  // Initialize 8 independent runs from K = Khi down to Klo
   const seeds = [];
   for (let s = 0; s < nSeeds; s++) {
     const rng = mulberry32(202604 + s * 97);
@@ -84,7 +84,7 @@ export function computeGenuineSweep() {
   }
 
   const pts = [];
-  // Cool from Khi down to Klo so thermal fluctuations unbind smoothly across K_BKT = 2/pi
+  // Descend in K at fixed noise amplitude. Continue each run from the previous setting.
   for (let ki = nK; ki >= 0; ki--) {
     const K = Klo + ((Khi - Klo) * ki) / nK;
     const seedI = [];
@@ -195,10 +195,22 @@ function nearestByIphi(val) {
   const om = new Float32Array(N);
   const Kh = new Float64Array(N);
   const Kv = new Float64Array(N);
-  let lastSens = null;
+  const live = { th, Kh, Kv, sensitivity: null };
+  const kicks = new Float64Array(N);
   let frameCount = 0;
 
+  const ihist = [];
+  let twin = null;
+  let paused = false;
+  document.getElementById('edge-pause')?.addEventListener('click', e => {
+    paused = !paused;
+    e.currentTarget.textContent = paused ? 'Resume' : 'Pause';
+  });
+
   function reseed() {
+    ihist.length = 0;
+    twin = null;
+    frameCount = 0;
     const K0 = Kof(s);
     for (let i = 0; i < N; i++) {
       th[i] = Math.random() * Math.PI * 2;
@@ -206,12 +218,13 @@ function nearestByIphi(val) {
       Kh[i] = K0;
       Kv[i] = K0;
     }
-    lastSens = null;
+    live.sensitivity = null;
   }
   reseed();
 
   slider?.addEventListener('input', () => {
     s = parseFloat(slider.value);
+    twin = null;
     if (!livingCLR) {
       const K0 = Kof(s);
       Kh.fill(K0);
@@ -221,7 +234,10 @@ function nearestByIphi(val) {
   reseedBtn?.addEventListener('click', reseed);
   clrBtn?.addEventListener('click', () => {
     livingCLR = !livingCLR;
-    clrBtn.textContent = livingCLR ? 'CLR: Living (dK/dt ≠ 0, Fiedler)' : 'CLR: Fixed K (dK/dt = 0)';
+    twin = null;
+    clrBtn.textContent = livingCLR ? 'Use fixed links' : 'Let links adapt';
+    clrBtn.setAttribute('aria-pressed', String(livingCLR));
+    frameCount = 0;
     clrBtn.classList.toggle('primary', livingCLR);
     if (!livingCLR) {
       const K0 = Kof(s);
@@ -238,24 +254,35 @@ function nearestByIphi(val) {
   const pw = 352;
   const ph = 248;
 
-  const ihist = [];
-  const ripples = [];
-
   function pokeAt(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     const lx = (clientX - rect.left) * (W / rect.width);
     const ly = (clientY - rect.top) * (H / rect.height);
-    if (lx < gx || lx > gx + gw || ly < gy || ly > gy + gw) return;
+    if (lx < gx || lx >= gx + gw || ly < gy || ly >= gy + gw) return;
     const cell = gw / L;
     const cx = Math.floor((lx - gx) / cell);
     const cy = Math.floor((ly - gy) / cell);
+    nudge(cx, cy);
+  }
+  document.getElementById('edge-poke')?.addEventListener('click', () => nudge(L >> 1, L >> 1));
+  function nudge(cx, cy) {
+    // Copy before the impulse. Cached sensitivities are read-only and replaced
+    // independently on the next scheduled refresh for each of the two grids.
+    twin = {
+      th: th.slice(), Kh: Kh.slice(), Kv: Kv.slice(), sensitivity: live.sensitivity,
+      touched: new Uint8Array(N), age: 0,
+    };
     for (let y = 0; y < L; y++) {
       for (let x = 0; x < L; x++) {
-        const d2 = (x - cx) ** 2 + (y - cy) ** 2;
-        if (d2 <= 9) th[y * L + x] += 2.4 * Math.exp(-d2 / 5);
+        const dx = Math.abs(x - cx), dy = Math.abs(y - cy);
+        const d2 = Math.min(dx, L - dx) ** 2 + Math.min(dy, L - dy) ** 2;
+        const i = y * L + x;
+        if (d2 <= 9) {
+          th[i] += 2.4 * Math.exp(-d2 / 5);
+          twin.touched[i] = 1;
+        }
       }
     }
-    ripples.push({ x: cx, y: cy, t: 0 });
   }
   canvas.style.cursor = 'crosshair';
   canvas.addEventListener('pointerdown', (e) => pokeAt(e.clientX, e.clientY));
@@ -279,9 +306,22 @@ function nearestByIphi(val) {
   }
 
   function stepLive() {
+    for (let i = 0; i < N; i++) kicks[i] = gaussianRng(Math.random);
+    advance(live);
+    if (twin) {
+      advance(twin);
+      twin.age++;
+    }
+    frameCount++;
+  }
+
+  function advance(state) {
+    const { th, Kh, Kv } = state;
     const dt = 0.05;
     const sq = Math.sqrt(2 * Dnoise * dt);
     const nt = new Float32Array(N);
+    const nextH = livingCLR ? new Float64Array(N) : null;
+    const nextV = livingCLR ? new Float64Array(N) : null;
     const Ktarget = Kof(s);
     const lam = 0.5 / Math.max(0.25, Ktarget * 2.5);
     const eta = 0.35;
@@ -289,7 +329,7 @@ function nearestByIphi(val) {
     if (livingCLR && frameCount % 12 === 0) {
       const lap = gridLaplacian({ L, Kh, Kv });
       const { v_2 } = computeFiedler({ applyL: lap.applyL, N, m: 18, seed: 7 });
-      lastSens = gridFiedlerSensitivity({ L, v: v_2 });
+      state.sensitivity = gridFiedlerSensitivity({ L, v: v_2 });
     }
 
     for (let y = 0; y < L; y++) {
@@ -308,21 +348,21 @@ function nearestByIphi(val) {
           kW * Math.sin(th[y * L + xm] - th[i]) +
           kS * Math.sin(th[yp * L + x] - th[i]) +
           kN * Math.sin(th[ym * L + x] - th[i]);
-        nt[i] = th[i] + (om[i] + c) * dt + gaussianRng(Math.random) * sq;
+        nt[i] = th[i] + (om[i] + c) * dt + kicks[i] * sq;
 
         if (livingCLR) {
-          const shE = lastSens ? lastSens.Sh[i] : 0;
-          const shS = lastSens ? lastSens.Sv[i] : 0;
-          Kh[i] = Math.max(0.05, Math.min(2.2, kE + eta * (R0(kE) * Math.cos(th[y * L + xp] - th[i]) - 2 * lam * kE + 0.35 * shE) * dt));
-          Kv[i] = Math.max(0.05, Math.min(2.2, kS + eta * (R0(kS) * Math.cos(th[yp * L + x] - th[i]) - 2 * lam * kS + 0.35 * shS) * dt));
+          const shE = state.sensitivity ? state.sensitivity.Sh[i] : 0;
+          const shS = state.sensitivity ? state.sensitivity.Sv[i] : 0;
+          nextH[i] = Math.max(0.05, Math.min(2.2, kE + eta * (R0(kE) * Math.cos(th[y * L + xp] - th[i]) - 2 * lam * kE + 0.35 * shE) * dt));
+          nextV[i] = Math.max(0.05, Math.min(2.2, kS + eta * (R0(kS) * Math.cos(th[yp * L + x] - th[i]) - 2 * lam * kS + 0.35 * shS) * dt));
         }
       }
     }
-    th = nt;
-    frameCount++;
+    if (livingCLR) { Kh.set(nextH); Kv.set(nextV); }
+    th.set(nt);
   }
 
-  const xMin = 0.45;
+  const xMin = 0;
   const xMax = 1.0;
   const X = (iphi) => px + ((Math.min(xMax, Math.max(xMin, iphi)) - xMin) / (xMax - xMin)) * pw;
   const Y = (v) => py + ph - Math.min(1, Math.max(0, v)) * ph;
@@ -340,7 +380,7 @@ function nearestByIphi(val) {
   }
 
   function draw() {
-    for (let r = 0; r < 2; r++) stepLive();
+    if (!paused) for (let r = 0; r < 2; r++) stepLive();
     const obs = obsColors();
     ctx.clearRect(0, 0, W, H);
     drawObservatoryBackdrop(ctx, W, H, { cx: gx + gw / 2, cy: gy + gw / 2, stars: false });
@@ -349,7 +389,7 @@ function nearestByIphi(val) {
     const Iphi = m.Iphat;
     const sw = nearestByIphi(Iphi);
     const vlist = vortices();
-    ihist.push(Iphi);
+    if (!paused) ihist.push(Iphi);
     if (ihist.length > 220) ihist.shift();
 
     // Live lattice
@@ -382,18 +422,27 @@ function nearestByIphi(val) {
     vlist.forEach((v) => {
       const vx = gx + (v.x + 1) * cell;
       const vy = gy + (v.y + 1) * cell;
-      drawGlowOrb(ctx, vx, vy, cell * 0.28, v.n > 0 ? obs.crimson : obs.cyan, { glowScale: 2.2 });
+      drawGlowOrb(ctx, vx, vy, cell * 0.34, v.n > 0 ? obs.crimson : obs.cyan, { glowScale: 2.2 });
+      ctx.font = 'bold 10px monospace';
+      ctx.fillStyle = obs.dark ? '#111' : '#fff';
+      ctx.textAlign = 'center';
+      ctx.fillText(v.n > 0 ? '+' : '−', vx, vy + 3);
     });
 
-    for (let k = ripples.length - 1; k >= 0; k--) {
-      const rp = ripples[k];
-      rp.t += 1;
-      ctx.strokeStyle = `rgba(240,192,96,${Math.max(0, 0.85 - rp.t / 38)})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(gx + (rp.x + 0.5) * cell, gy + (rp.y + 0.5) * cell, rp.t * cell * 0.34, 0, Math.PI * 2);
-      ctx.stroke();
-      if (rp.t > 38) ripples.splice(k, 1);
+    let outside = 0;
+    if (twin) {
+      for (let i = 0; i < N; i++) {
+        const difference = Math.abs(wrapPi(th[i] - twin.th[i]));
+        if (difference < 0.1) continue;
+        if (!twin.touched[i]) outside++;
+        const x = gx + (i % L + 0.5) * cell;
+        const y = gy + (Math.floor(i / L) + 0.5) * cell;
+        ctx.beginPath();
+        ctx.arc(x, y, cell * 0.4, 0, Math.PI * 2);
+        ctx.lineWidth = twin.touched[i] ? 1 : 2.2;
+        ctx.strokeStyle = twin.touched[i] ? obs.textSoft : obs.goldBright;
+        ctx.stroke();
+      }
     }
 
     ctx.strokeStyle = obs.border;
@@ -413,7 +462,7 @@ function nearestByIphi(val) {
     ctx.beginPath();
     for (let i = 0; i < ihist.length; i++) {
       const xx = gx + (i / 220) * gw;
-      let yy = hy + hh - ((ihist[i] - 0.45) / 0.55) * hh;
+      let yy = hy + hh - ihist[i] * hh;
       yy = Math.max(hy, Math.min(hy + hh, yy));
       if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
     }
@@ -421,27 +470,10 @@ function nearestByIphi(val) {
     ctx.fillStyle = obs.textFaint;
     ctx.font = 'italic 10px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText('I_φ(t) — lattice pulse', gx + 5, hy + 13);
+    ctx.fillText('A(t) · neighbor agreement', gx + 5, hy + 13);
 
     // Sweep plot (from genuine numerical simulation!)
     drawGlassPanel(ctx, px, py, pw, ph, { radius: 8 });
-    ctx.fillStyle = obs.dark ? 'rgba(240, 192, 96, 0.08)' : 'rgba(217, 114, 54, 0.08)';
-    ctx.fillRect(X(0.6), py, X(0.9) - X(0.6), ph);
-
-    // 0.766 attractor line
-    ctx.strokeStyle = obs.violet;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(X(0.766), py);
-    ctx.lineTo(X(0.766), py + ph);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = obs.violet;
-    ctx.font = '10px "SF Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('0.766', X(0.766), py - 6);
-
     drawCurve('chiN', obs.violet, 1.8);
     drawCurve('rhoN', obs.cyan, 1.8);
     drawCurve('CN', obs.gold, 2.4);
@@ -454,23 +486,23 @@ function nearestByIphi(val) {
     ctx.lineTo(X(Iphi), py + ph);
     ctx.stroke();
     ctx.setLineDash([]);
-    drawGlowOrb(ctx, X(Iphi), Y(sw.CN), 4.8, obs.goldBright, { glowScale: 2.5 });
+    drawGlowOrb(ctx, X(sw.Iphi), Y(sw.CN), 4.8, obs.goldBright, { glowScale: 2.5 });
 
     ctx.fillStyle = obs.textFaint;
     ctx.font = 'italic 11px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText('chaos', px, py + ph + 16);
+    ctx.fillText('0 · opposed', px, py + ph + 16);
     ctx.textAlign = 'right';
-    ctx.fillText('frozen (unison)', px + pw, py + ph + 16);
+    ctx.fillText('1 · aligned', px + pw, py + ph + 16);
     ctx.textAlign = 'center';
-    ctx.fillText('I_φ (order parameter / PAS) — real Kuramoto sweep →', px + pw / 2, py + ph + 34);
+    ctx.fillText('Neighbor agreement A →', px + pw / 2, py + ph + 34);
 
     const lx = px + 8;
     const ly = py + 14;
     const leg = [
       ['C  coherence capital (I_pos·ρ)', obs.gold],
       ['ρ  circular diversity (1−|⟨e^{iθ}⟩|)', obs.cyan],
-      ['χ  susceptibility N·Var(I_φ)', obs.violet],
+      ['χ  variation across runs', obs.violet],
     ];
     ctx.font = '10.5px "SF Mono", monospace';
     ctx.textAlign = 'left';
@@ -481,12 +513,11 @@ function nearestByIphi(val) {
       ctx.fillText(t, lx + 20, ly + i * 16 - 1);
     });
 
-    let reg = 'critical';
-    if (s < 0.16) reg = 'chaotic';
-    else if (s > 0.65) reg = 'frozen';
-    if (regimeEl) regimeEl.textContent = reg;
+    const meanK = (Kh.reduce((a, b) => a + b) + Kv.reduce((a, b) => a + b)) / (2 * N);
+    if (regimeEl) regimeEl.textContent = Kof(s).toFixed(2);
     if (readout) {
-      readout.textContent = `K = ${Kof(s).toFixed(2)} · I_φ = ${Iphi.toFixed(3)} · ρ = ${m.rho.toFixed(3)} · C = ${m.C.toFixed(3)} · χ_norm = ${sw.chiN.toFixed(2)} · vortices = ${vlist.length}`;
+      readout.textContent = `${livingCLR ? "Adaptive" : "Fixed"} · mean K = ${meanK.toFixed(2)} · A = ${Iphi.toFixed(3)} · ρ = ${m.rho.toFixed(3)} · C = ${m.C.toFixed(3)} · vortices = ${vlist.length}` +
+        (twin ? ` · step ${twin.age} after nudge · ${outside} outside the patch differ by ≥ 0.1 rad` : '');
     }
   }
 
@@ -503,9 +534,9 @@ function nearestByIphi(val) {
   const H = 170;
   const ctx = setupHiDPICanvas(canvas, W, H);
   const subs = [
-    { name: 'molecule', sub: '999 organic, electron density', target: 0.7656, v: 0.64 },
-    { name: 'brain (EEG)', sub: 'cortical recordings', target: 0.760, v: 0.62 },
-    { name: 'text', sub: 'coherent language', target: 0.756, v: 0.61 },
+    { name: 'molecule', sub: '999 organic, electron density', v: 0.7656 },
+    { name: 'brain (EEG)', sub: 'cortical recordings', v: 0.760 },
+    { name: 'text', sub: 'coherent language', v: 0.756 },
   ];
   const gw = 200;
   const gap = (W - 3 * gw) / 4;
@@ -518,7 +549,7 @@ function nearestByIphi(val) {
     drawObservatoryBackdrop(ctx, W, H, { stars: false });
     subs.forEach((d, i) => {
       const x0 = gap + i * (gw + gap);
-      d.v += (d.target - d.v) * 0.14 + (Math.random() - 0.5) * 0.0012;
+      // Reference values only. An animated trajectory would imply a measured time series.
 
       ctx.fillStyle = obs.textSoft;
       ctx.font = 'italic 14px Georgia, serif';
@@ -564,19 +595,19 @@ wireEquation('eq-flux', {
   I: {
     name: 'I(t) — Coherence-Capital Flux',
     pronounce: '"eye of t"',
-    description: 'The rate of coherence-capital growth at time t. Adaptation is sustained positive flux; equilibrium knowledge is accumulated capital; saturation occurs on a closed finite graph.',
+    description: 'A name for how quickly the chosen score changes. A flat score alone cannot tell you whether the underlying state is still moving.',
   },
   dCdt: {
     name: 'dC/dt — Time Derivative of C',
     pronounce: '"dee-C dee-t"',
-    description: 'Guaranteed non-negative under legal Coherent Learning Rule dynamics.',
+    description: 'The instantaneous slope of C. In the plot we use the change over one discrete step.',
     link: '/foundations/sections/03-clr.html',
     linkLabel: 'Built in Core Law §03 →',
   },
   rate: {
-    name: 'Open-System Growth Requirement',
-    pronounce: '"strictly positive on an open graph"',
-    description: 'Once a fixed graph reaches its capacity ceiling, dC/dt → 0. Sustained adaptation requires adding oscillators and couplings.',
+    name: 'Change per step in this model',
+    pronounce: '"rate of change"',
+    description: 'In this example growth is proportional to the unused capacity. The ceiling rises by assumption when the size parameter increases.',
   },
 });
 

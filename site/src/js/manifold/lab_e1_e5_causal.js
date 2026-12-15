@@ -325,15 +325,15 @@ import { drawObservatoryBackdrop } from './orbit3d.js';
       // Left panel: Live PR(Z_{<t}) trajectory along causal sequence t = 1..S
       const boxL = { x: 56, y: 42, w: 280, h: H - 92 };
       const { mapX: mxL, mapY: myL } = drawChartFrame(ctx, boxL, {
-        xTicks: [1, Math.max(2, Math.round(depth / 2)), depth],
+        xTicks: [...new Set([1, Math.max(2, Math.round(depth / 2)), depth])],
         yTicks: [1, 3, 5, 7],
         xMin: 1,
         xMax: Math.max(2, depth),
         yMin: 0.8,
         yMax: 8.2,
         xLabel: 'Causal Prefix Step t ≤ S',
-        yLabel: 'Prefix PR(Z_{<t})',
-        title: `Live C_{<t} Prefix Rank (γ=${gamma.toFixed(1)})`,
+        yLabel: 'PR after t keys',
+        title: `Simulated prefix PR (γ=${gamma.toFixed(1)})`,
       });
 
       const plotCurve = (arr, col, dashed = false) => {
@@ -418,7 +418,7 @@ import { drawObservatoryBackdrop } from './orbit3d.js';
 
       if (readout2) {
         const finalPr = sim.prCurve[sim.prCurve.length - 1];
-        readout2.textContent = `γ_nem = ${gamma.toFixed(1)} · S = ${depth} · live prefix PR = ${finalPr.toFixed(2)} · MQAR benchmark: 6.9% (γ=0) → 90.8% (γ=8) · future leak = 0.0e+00`;
+        readout2.textContent = `γ_nem = ${gamma.toFixed(1)} · S = ${depth} · live prefix PR = ${finalPr.toFixed(2)} · MQAR benchmark: 6.9% (γ=0) → 90.8% (γ=8) · recorded leak = 0.0e+00`;
       }
     }
 

@@ -5,13 +5,33 @@
   "trackLabel": "Track 0 · Toolkit",
   "subtitle": "How to average angles honestly, the bell curve on S¹, and R₀(2/π) ≈ 0.30320246",
   "description": "Circular statistics without wrap traps: unit-vector resultants, the von Mises distribution, and the exact Bessel ratio R₀(K) = I₁(K)/I₀(K) at K_BKT = 2/π.",
-  "prev": { "label": "Graphs & Spectra", "href": "/curriculum/graphs-spectra/" },
-  "next": { "label": "07. Rotation Groups SO(D)", "href": "/curriculum/sections/07-rotation-groups.html" },
+  "prev": {
+    "label": "Graphs & Spectra",
+    "href": "/curriculum/graphs-spectra/"
+  },
+  "next": {
+    "label": "07. Rotation Groups SO(D)",
+    "href": "/curriculum/sections/07-rotation-groups.html"
+  },
   "prerequisites": [
-    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+    {
+      "label": "Phase & Sound",
+      "href": "/curriculum/sections/00-phase-and-sound.html"
+    },
+    {
+      "href": "/curriculum/maths/06-phasors.html",
+      "label": "Euler’s formula"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": ["/js/curriculum/06-von-mises.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "evidence"
+  ],
+  "scripts": [
+    "/js/curriculum/06-von-mises.js"
+  ]
 }
 @endmeta -->
 
@@ -26,7 +46,7 @@
 <h1>The von Mises Circle: Where $0.303$ Comes From<span class="subtitle">How to average angles honestly, the bell curve of the circle, and the birth certificate of $R_0(K_{\text{BKT}})$</span></h1>
 
 <p class="lead">
-  One number threads through the entire paradigm: <dfn class="glossary-term" data-term="r0">$0.30320246$</dfn>. It marks the critical engagement threshold in <a href="{{ROOT}}/foundations/sections/05-memory-basins.html">Core Law &sect;05</a>, gates live modes in <a href="{{ROOT}}/mind/sections/01-the-edge.html">Living Mind</a>, and serves as a building block in the exploratory $\alpha = 1/137$ hypothesis in <a href="{{ROOT}}/physics/alpha/">Track 5</a>. Here is what it is, starting from one question: <em>how do you average angles on a circle?</em>
+  One reading sits a degree before midnight, another a degree after. Averaging the numbers gives noon. Turn each reading into an arrow and look at their midpoint instead. This is the same <a href="{{ROOT}}/curriculum/maths/06-phasors.html">phasor average</a> that let two signals cancel.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -36,7 +56,7 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    Average $359^\circ$ and $1^\circ$ numerically and you get $180^\circ$ (due south!)&mdash;the exact opposite of both readings. Treat each angle instead as a unit arrow $e^{i\theta}$ and sum the arrows head-to-tail: the resultant arrow always points between the readings cleanly.
+    Average $359^\circ$ and $1^\circ$ as ordinary numbers and you get $180^\circ$. Yet both readings sit beside zero. Draw each as a unit arrow $e^{i\theta}$ and add the arrows. Their vertical parts cancel and the sum points at zero degrees. Two opposite arrows would cancel entirely, leaving no mean direction.
   </p>
 </div>
 
@@ -76,17 +96,17 @@
   </figcaption>
 </figure>
 
-<h2>3. $R_0(K)$ and the Critical Wall $K_{\text{BKT}} = 2/\pi$</h2>
+<h2>3. $R_0(K)$ at a Reference Value $K_{\text{BKT}} = 2/\pi$</h2>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 
 <div class="equation-block" id="eq-von-mises">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code> &rarr;</a>
     <span class="status-pill preliminary">Assumed in Lean</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="pdf">$p(\theta; K) = \frac{e^{K\cos\theta}}{2\pi I_0(K)}$</span>,
@@ -99,7 +119,7 @@
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    $I_0(K)$ normalizes the circle probability; $I_1(K)$ weights by $\cos\theta$. Their ratio $R_0(K)$ is the exact expected alignment at coupling $K$. Evaluated at the 2D BKT vortex-unbinding wall $K_{\text{BKT}} = 2/\pi$, it equals $0.30320246\dots$
+For one von Mises distribution, the concentration $K$ controls how tightly directions cluster. $I_0$ supplies the normalising factor and $I_1$ weights the integral by cosine. Their ratio is the population mean projection on the preferred direction. The length of a small sample mean fluctuates and tends to be biased upward.
   </div>
 </div>
 
@@ -112,7 +132,7 @@
     </div>
   </div>
   <figcaption>
-    Exact $R_0(K) = I_1(K)/I_0(K)$ curve computed live. Purple vertical dashed line: $K_{\text{BKT}} = 2/\pi \approx 0.6366$, crossing at $R_0 \approx 0.30320246$.
+The curve evaluates the Bessel ratio numerically. The dashed reference at $2/\pi$ gives about $0.3032$. The curve itself is smooth there.
     <span id="r0-readout" class="readout">&nbsp;</span>
   </figcaption>
 </figure>
@@ -121,9 +141,9 @@
   <span class="flag-label">Layer 4 &middot; Lean 4 &amp; Honest Scope</span>
   <span class="status-pill proven">PROVEN (Lean 4)</span>
   The Bessel monotonicity, derivative positivity, and bound $R_0(2/\pi) \approx 0.303$ are machine-verified via
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.I1_pos"><code>I1_pos</code> &rarr;</a>,
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_deriv_pos"><code>R0_deriv_pos</code> &rarr;</a>,
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>, and
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code> &rarr;</a>.
-  Why 2D topological unbinding sits at $2/\pi$ is built in <a href="{{ROOT}}/curriculum/bkt-transition/">the BKT Transition primer</a>, and its exploratory physics role in the $\alpha = 1/137$ hypothesis is tiered transparently in <a href="{{ROOT}}/physics/alpha/sections/13-alpha-formula.html">Track 5</a>.
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Bessel.I1_pos"><code>I1_pos</code> &rarr;</a>,
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Bessel.R0_deriv_pos"><code>R0_deriv_pos</code> &rarr;</a>,
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Bessel.R0_two_div_pi_bound"><code>R0_two_div_pi_bound</code> &rarr;</a>, and
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Bessel.band_edge_is_KBKT"><code>band_edge_is_KBKT</code> &rarr;</a>.
+The <a href="{{ROOT}}/curriculum/bkt-transition/">BKT course</a> explains why $2/\pi$ appears for a particular rescaled stiffness. Identifying it with a concentration here is a choice of reference. The old <a href="{{ROOT}}/physics/alpha/">scalar model of the fine-structure constant</a> is <strong>FALSIFIED / RETIRED</strong>.
 </div>

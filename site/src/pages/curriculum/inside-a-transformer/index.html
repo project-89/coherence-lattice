@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Inside a Transformer (Frozen Coupling Anatomy)",
+  "title": "Inside a transformer",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Tokens as unit vectors on S^{D−1}, attention as frozen coupling topology, residual stream as shared field, and LayerNorm concentration",
-  "description": "Four-section visual & audible anatomy of a frozen-weight transformer (dK/dt = 0): tokens on the sphere, softmax attention coupling, residual stream sum, and LayerNorm measure concentration.",
+  "subtitle": "How a word changes with its neighbours",
+  "description": "Trace a word from an embedding through attention and the residual stream. See why normalization and length matter.",
   "prev": { "label": "Topology & Manifolds", "href": "/curriculum/topology-manifolds/" },
   "next": { "label": "01. Tokens and Embeddings", "href": "/curriculum/inside-a-transformer/sections/01-tokens.html" },
   "prerequisites": [
@@ -23,10 +23,10 @@
   <span class="section-num">inside a transformer &middot; intermediate</span>
 </nav>
 
-<h1>Inside a Transformer<span class="subtitle">Every moving part, draggable, in four short sections &mdash; read purely as frozen-coupling geometry ($dK/dt = 0$)</span></h1>
+<h1>Inside a transformer<span class="subtitle">Follow a word through four changes of perspective</span></h1>
 
 <p class="lead">
-  Terms like <em>token</em>, <em>attention head</em>, <em>residual stream</em>, and <em>LayerNorm</em> turn out to name simple physical geometry. Using only <a href="{{ROOT}}/curriculum/sections/01-rotations.html">Primer 01</a> (arrows and dot products), these four sections let you drag, toggle, and hear every part&mdash;bridging straight to <a href="{{ROOT}}/lohecore/">Track 3: Transformer Anatomy &amp; LoheCore</a>.
+  A cool evening and a cool trick share a word. What would have to change inside a machine for it to tell those two uses apart? Begin with <a href="{{ROOT}}/curriculum/sections/01-rotations.html">arrows and dot products</a>. Then move a word, listen to a choice and take a layer out of a calculation. These small examples let you see every number. The <a href="{{ROOT}}/lohecore/">transformer anatomy lab</a> asks which patterns also appear in measured models.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -35,32 +35,32 @@
   <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/01-tokens.html">
     <div class="pillar-card-head">
       <h3>01. Tokens &amp; Embeddings</h3>
-      <span class="layer-badge intuition">3 Canvases</span>
+      <span class="layer-badge intuition">Drag</span>
     </div>
-    <p>Words as unit directions encoding co-occurrence geography; drag probes and watch context pull an ambiguous token.</p>
+    <p>Find the nearest word on a map, then give “cool” two different neighbours.</p>
   </a>
 
   <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/02-attention.html">
     <div class="pillar-card-head">
       <h3>02. Attention Coupling</h3>
-      <span class="layer-badge interactive">3 Canvases + Audio</span>
+      <span class="layer-badge interactive">Listen</span>
     </div>
-    <p>Softmax $Q \cdot K$ coupling you can hear, two specialized heads, and the causal mask.</p>
+    <p>Hear four voices share one listener’s attention. Which voices can it hear before a sentence is finished?</p>
   </a>
 
   <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/03-residual-stream.html">
     <div class="pillar-card-head">
       <h3>03. Residual Stream</h3>
-      <span class="layer-badge formalism">3 Canvases</span>
+      <span class="layer-badge formalism">Compare</span>
     </div>
-    <p>The shared field carrying a running sum $x^{(L)} = x^{(0)} + \sum_\ell \Delta x^{(\ell)}$, toggleable layer by layer.</p>
+    <p>Add five arrows to a pronoun. Remove one and see how the final direction changes.</p>
   </a>
 
   <a class="pillar-card" href="{{ROOT}}/curriculum/inside-a-transformer/sections/04-sphere.html">
     <div class="pillar-card-head">
       <h3>04. LayerNorm &amp; Sphere</h3>
-      <span class="layer-badge evidence">Pre-LN Scope</span>
+      <span class="layer-badge formalism">Measure</span>
     </div>
-    <p>Directional projection onto $S^{D-1}$, live $1/\sqrt{d}$ concentration of measure, and Pre-LN / Zero-NN boundaries.</p>
+    <p>Separate length from direction. See why two random arrows usually meet at nearly a right angle in a large space.</p>
   </a>
 </div>

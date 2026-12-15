@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Interactive Demos & Live Physics Labs — Coherence Lattice",
+  "title": "Interactive gallery",
   "track": "demos",
   "trackLabel": "Interactive Demos",
-  "subtitle": "Every hands-on cosmic lattice microscope, 3D frame sandbox, coupled-oscillator lab, and proof explorer in one browsable gallery",
-  "description": "Filterable directory of embedded interactive physics labs (Million-Oscillator Vortex Sky, Diamond-Lattice Wave Sandbox, 3D analog-GR metamaterial viewer, What Shape Is a Mind), Frame Sector non-commutativity & spinor toys, Kuramoto/Lohe sphere labs, Procrustes alignment demos, R3D molecular viewers, and the Lean 4 constellation explorer.",
+  "subtitle": "Try a small experiment, visit a lab or find a question to study.",
+  "description": "Connect a meadow of lights, hear a musical interval draw a flower, replay a pulse or turn a compass. Explore interactive labs on sound, matter, memory, language and mathematical proof.",
   "wide": true,
   "prev": { "label": "Papers Hub", "href": "/papers/" },
   "next": { "label": "Contribute & Frontiers", "href": "/contribute/" },
@@ -13,156 +13,156 @@
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Ecosystem &middot; Interactive Demos &amp; Live Labs</span>
-</nav>
+<header class="track-entry">
+  <h1>What will you <em>try?</em></h1>
+  <p class="lead">Start with a meadow at dusk. Watch the lights blink for a moment, then let them listen to each other. How will you tell when they’ve found a shared rhythm?</p>
+  <a class="story-link" href="{{ROOT}}/learn/">Step into the meadow →</a>
+</header>
 
-<h1>Interactive Demos &amp; Live Physics Labs<span class="subtitle">Touch the geometry directly &mdash; real physics integrators, zero external CDNs, every equation clickable</span></h1>
-
-<p class="lead">
-  Every demonstration below runs live physics or exact linear algebra directly in your browser using self-hosted shaders and ingested ground-truth data. Launch one of the four full-screen observatory labs below, explore the Frame Sector toys, or filter the complete gallery by topic.
-</p>
-
-{{PEDAGOGY_BOX}}
-
-<section aria-labelledby="flagship-labs-heading">
-  <div class="beat-kicker">Flagship Zero-CDN Observatory Labs</div>
-  <h2 id="flagship-labs-heading">Four Full-Screen Interactive Microscopes</h2>
-  <div class="lab-embed-grid">
-    <a class="lab-embed-card" href="{{ROOT}}/labs/webgpu-cosmos/">
-      <span class="lab-badge">WebGPU &middot; 1M+ Oscillators</span>
-      <h3>Million-Oscillator Vortex Sky</h3>
-      <p>Real-time coupled lattice hosting continuous $O(3)$ Skyrmion matter cores, hyperbolic waves, and emergent coherence domains at 60 FPS.</p>
-      <span class="lab-cta">Launch Lab &rarr;</span>
-    </a>
-
-    <a class="lab-embed-card" href="{{ROOT}}/labs/webgpu-universe/">
-      <span class="lab-badge">WebGPU &middot; Field Sandbox</span>
-      <h3>Diamond-Lattice Wave Sandbox</h3>
-      <p>Live 3D field laboratory for coupled wave packets, Frame-Sector solitons, and emergent curvature dynamics.</p>
-      <span class="lab-cta">Launch Lab &rarr;</span>
-    </a>
-
-    <a class="lab-embed-card" href="{{ROOT}}/labs/metamaterial-viewer/">
-      <span class="lab-badge">Tier A &middot; 3D-Printable .STL</span>
-      <h3>Analog-GR Metamaterial Viewer</h3>
-      <p>Inspect all 4 watertight Zero-Kleinman NN+NNN <code>.STL</code> acoustic lenses engineered for $\gamma_{\text{PPN}} = +1$ Einstein ray deflection.</p>
-      <span class="lab-cta">Launch Lab &rarr;</span>
-    </a>
-
-    <a class="lab-embed-card" href="{{ROOT}}/labs/what-shape-is-a-mind.html">
-      <span class="lab-badge">Interactive Essay &middot; Mind Geometry</span>
-      <h3>What Shape Is a Mind?</h3>
-      <p>Walk through loops, toroidal winding, curvature holonomy, and liquid-crystal poise&mdash;paired with our honest December 2026 empirical status.</p>
-      <span class="lab-cta">Open Interactive Essay &rarr;</span>
-    </a>
-  </div>
-</section>
-
-<div class="predict-card">
-  <div class="predict-kicker">Featured &middot; Frame Sector &amp; Mother Primitive</div>
-  <p class="no-indent">
-    Want to feel why 3D orientation frames refuse to commute ($R_A R_B \neq R_B R_A$), twist a $720^\circ$ Dirac spinor belt, and switch live between a $U(1)$ Phase vortex and an $SU(2)$ Hopf Skyrmion? Jump straight into <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html"><strong>Core Journey Lesson 02: Frames &amp; the Frame Sector &rarr;</strong></a>
-  </p>
+<div class="filter-chips" id="demo-filters" role="group" aria-label="Filter the gallery by topic">
+  <button type="button" class="filter-chip active" data-cat="all" aria-pressed="true">Everything</button>
+  <button type="button" class="filter-chip" data-cat="oscillators" aria-pressed="false">Sound &amp; waves</button>
+  <button type="button" class="filter-chip" data-cat="3d" aria-pressed="false">Shapes &amp; turns</button>
+  <button type="button" class="filter-chip" data-cat="manifold" aria-pressed="false">Matter &amp; geometry</button>
+  <button type="button" class="filter-chip" data-cat="systems" aria-pressed="false">Language &amp; memory</button>
+  <button type="button" class="filter-chip" data-cat="lean" aria-pressed="false">Proofs &amp; puzzles</button>
 </div>
 
-<section aria-label="Filter demos" style="margin-top:2rem;">
-  <div class="filter-chips" id="demo-filters" role="group" aria-label="Filter demos by category">
-    <button type="button" class="filter-chip active" data-cat="all">All Exhibits (14)</button>
-    <button type="button" class="filter-chip" data-cat="3d">3D &amp; Frames</button>
-    <button type="button" class="filter-chip" data-cat="oscillators">Oscillators &amp; Waves</button>
-    <button type="button" class="filter-chip" data-cat="manifold">Manifold &amp; Chemistry</button>
-    <button type="button" class="filter-chip" data-cat="systems">Transformers &amp; Fold-KV</button>
-    <button type="button" class="filter-chip" data-cat="lean">Lean 4 &amp; Living Mind</button>
-  </div>
-</section>
+<div id="demos-grid">
+  <section aria-labelledby="first-experiments">
+    <h2 id="first-experiments">A first experiment</h2>
+    <div class="card-grid">
+      <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/learn/">
+        <h3>A meadow of fireflies</h3>
+        <p>Connect the lights. Pick a pair and watch for the moment they begin to keep time together.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators 3d" href="{{ROOT}}/curriculum/">
+        <h3>Draw with music</h3>
+        <p>Let two notes draw a flower. Change the interval, listen to the harmony and count the petals.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators systems" href="{{ROOT}}/research/">
+        <h3>Rewind a ripple</h3>
+        <p>Send a pulse into a field of lights. Rewind to see exactly where its path diverges from a copy left alone.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d lean" href="{{ROOT}}/lean/">
+        <h3>Turn a compass</h3>
+        <p>Redraw north while an arrow travels around a loop. Open the loop and find the assumption that makes the proof work.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/foundations/">
+        <h3>Make a travelling wave</h3>
+        <p>Start a field of lights at different points in their cycles. What happens to the wave when every light rises together?</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d oscillators" href="{{ROOT}}/index.html#fig-home-coherence">
+        <h3>A choir on a sphere</h3>
+        <p>Turn up the influence each voice has on its neighbours. Can you hear a common beat and still pick out different parts?</p>
+      </a>
+    </div>
+  </section>
 
-<section id="demos-grid" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:16px;">
-  <a class="pillar-card demo-card" data-cat="3d oscillators" href="{{ROOT}}/index.html">
-    <div class="pillar-card-head"><h3>3D Living Sphere (Kuramoto&ndash;Langevin)</h3><span class="status-pill proven">WebGL 3D</span></div>
-    <p>Orbit 144 coupled phase oscillators on S&sup2; across Chaos, Living Edge (K*), and Frozen Crystal with live EquationBridge highlights.</p>
-  </a>
+  <section aria-labelledby="flagship-labs-heading">
+    <h2 id="flagship-labs-heading">Inside the labs</h2>
+    <div class="card-grid">
+      <a class="pillar-card demo-card" data-cat="systems 3d manifold" href="{{ROOT}}/labs/the-platonic-manifold/">
+        <h3>The Platonic Manifold</h3>
+        <p>Watch oscillators form a map of language. Compare it with GPT-2’s map, then give a sentence of your own a place on the map.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d lean systems" href="{{ROOT}}/labs/what-shape-is-a-mind.html">
+        <h3>What Shape Is a Mind?</h3>
+        <p>Carry an arrow across a floor and around a globe. Explore what this difference might teach us about measuring minds.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d oscillators manifold" href="{{ROOT}}/labs/metamaterial-viewer/">
+        <h3>Inside an acoustic lens</h3>
+        <p>Slice through a printable lattice. Follow the changing structure designed to bend the path of a sound wave.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators manifold" href="{{ROOT}}/labs/webgpu-cosmos/">
+        <h3>A sky of vortices</h3>
+        <p>Start with random snow and look for swirls that hold together. Try another starting pattern in this WebGPU simulation.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators 3d manifold" href="{{ROOT}}/labs/webgpu-universe/">
+        <h3>Waves in a diamond lattice</h3>
+        <p>Launch a pulse through a model universe. Pause the WebGPU simulation and trace the path of the wave.</p>
+      </a>
+    </div>
+  </section>
 
-  <a class="pillar-card demo-card" data-cat="3d oscillators" href="{{ROOT}}/learn/02-frames-and-frame-sector.html">
-    <div class="pillar-card-head"><h3>Frame Sector: Order, 720&deg; Spin &amp; Skyrmions</h3><span class="status-pill identity">SU(2) Frames</span></div>
-    <p>Compare Pitch&rarr;Yaw vs. Yaw&rarr;Pitch 3D frames, drag the 720&deg; Dirac spinor belt, and toggle between a U(1) vortex and an SU(2) Hopf Skyrmion.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="3d systems" href="{{ROOT}}/learn/03-transformers-and-meaning.html">
-    <div class="pillar-card-head"><h3>Base &oplus; Fiber Word-Order Machine</h3><span class="status-pill identity">Non-Commuting</span></div>
-    <p>Watch &ldquo;Dog bites man&rdquo; vs. &ldquo;Man bites dog&rdquo; collide under commuting phases yet separate cleanly under non-commuting frame rotations.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/01-platonic-rotation.html">
-    <div class="pillar-card-head"><h3>3D Platonic Procrustes Snap</h3><span class="status-pill measured">99.3% Real Data</span></div>
-    <p>Orbit real Gemini-001 and OpenAI-3-large sentence clouds and watch a single closed-form orthogonal rotation Q* = UV&top; lock them together.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">
-    <div class="pillar-card-head"><h3>3D Nematic Lohe Liquid Crystal</h3><span class="status-pill identity">InfoNCE &equiv; Lohe</span></div>
-    <p>Explore dipolar collapse vs. nematic anti-collapse on S&sup2; alongside the Higham NCM correspondence (CKA 0.9991) and 5-LLM Pareto curve.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">
-    <div class="pillar-card-head"><h3>3D R3D Electron Density &amp; Debye Lab</h3><span class="status-pill measured">E(3) Invariant</span></div>
-    <p>Rotate 3D molecules and inspect orientation-invariant Waasmaier&ndash;Kirfel Debye X-ray spectra P_&rho;(k), Lebedev surface ESP, and T1&ndash;T7 physics gates.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/sound-workshop/sections/03-why-the-pattern.html">
-    <div class="pillar-card-head"><h3>2D Chladni Wave PDE Plate</h3><span class="status-pill identity">96&times;96 PDE</span></div>
-    <p>Excite a real 2D damped wave plate &part;&sup2;u/&part;t&sup2; = c&sup2;&nabla;&sup2;u &minus; &gamma;&part;u/&part;t + f_drive and watch standing nodal geometry crystallize at resonant eigenmodes.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">
-    <div class="pillar-card-head"><h3>Fiedler Bottleneck &amp; Bridge Rescue</h3><span class="status-pill proven">Lanczos &lambda;&#8322;</span></div>
-    <p>Cut and heal weighted network edges while a live Lanczos solver tracks &lambda;&#8322; and pinpoints the exact weakest bridge via v&#8322; sign flips.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/bkt-transition/sections/01-vortices.html">
-    <div class="pillar-card-head"><h3>2D XY Vortices &amp; BKT Wall</h3><span class="status-pill preliminary">K_BKT = 2/&pi;</span></div>
-    <p>Trace winding integers around +1/&minus;1 vortex-antivortex pairs and sweep temperature across the Berezinskii&ndash;Kosterlitz&ndash;Thouless unbinding transition.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="systems" href="{{ROOT}}/lohecore/01-transformer-anatomy.html">
-    <div class="pillar-card-head"><h3>Pre-LN Transformer Sphere Anatomy</h3><span class="status-pill proven">Lean 4 Identity</span></div>
-    <p>Inspect frozen-weight (dK/dt = 0) attention heads as tangential Lohe transport on S^{D-1} with real layerwise angular kicks &Delta;&theta;_h and norm schedules.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="systems" href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">
-    <div class="pillar-card-head"><h3>RoPE UV/IR Fold-KV Radar</h3><span class="status-pill measured">4.74&times; Semantic IVF</span></div>
-    <p>Sweep block size B across the exact analytical UV/IR cutoff &theta;_m B &ge; &pi;/2 to see why slow IR planes recover 16K&ndash;64K needles under 100% streaming compression.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="3d lean" href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">
-    <div class="pillar-card-head"><h3>Levi-Civita Holonomy Globe</h3><span class="status-pill identity">C1&ndash;C4 Geometry</span></div>
-    <p>Parallel-transport a tangent arrow around closed spherical loops and measure exact solid-angle holonomy defect &Delta;&theta; = &iint; K dA.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="lean" href="{{ROOT}}/mind/sections/04-living-mind-arch.html">
-    <div class="pillar-card-head"><h3>Living Mind 18-Organ Flow</h3><span class="status-pill measured">d404&ndash;d411</span></div>
-    <p>Step through continuous dK/dt &ne; 0 organ dynamics, working-context latches (d410), non-Abelian 2T/Q32&minus; obstructions, and explicit d411 decay falsification.</p>
-  </a>
-
-  <a class="pillar-card demo-card" data-cat="lean" href="{{ROOT}}/lean/explorer.html">
-    <div class="pillar-card-head"><h3>Foundation Lean 4 Constellation</h3><span class="status-pill proven">{{LEAN_PROVEN}} Theorems</span></div>
-    <p>Pan, zoom, and search {{LEAN_PROVEN}} machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_SHORT}}, <span class="nowrap">0 sorry</span>) across {{LEAN_FILES}} files and {{LEAN_EDGES}} module import edges with interactive KaTeX theorem cards.</p>
-  </a>
-</section>
+  <section aria-labelledby="course-experiments">
+    <h2 id="course-experiments">Go deeper with a lesson</h2>
+    <div class="card-grid">
+      <a class="pillar-card demo-card" data-cat="3d" href="{{ROOT}}/learn/02-frames-and-frame-sector.html">
+        <h3>Swap the order of two turns</h3>
+        <p>Pitch and then turn. Reverse the moves and compare where you end up.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d systems" href="{{ROOT}}/learn/03-transformers-and-meaning.html">
+        <h3>Who bit whom?</h3>
+        <p>Swap the words in “Dog bites man.” Give each word a turn and see which kinds of motion preserve the difference.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d manifold systems" href="{{ROOT}}/manifold/01-platonic-rotation.html">
+        <h3>Align two maps of language</h3>
+        <p>Match clouds of points from different language models. Study how the Procrustes method finds the best fit.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">
+        <h3>What keeps a cloud from collapsing?</h3>
+        <p>Change how points interact on a sphere. Compare the rules that draw them together and keep them spread out.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d manifold" href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">
+        <h3>Turn a molecule</h3>
+        <p>Rotate a molecule and look for features of its calculated X-ray scattering pattern that stay the same.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators" href="{{ROOT}}/curriculum/sound-workshop/sections/03-why-the-pattern.html">
+        <h3>Where does a vibrating plate stay still?</h3>
+        <p>Change the driving note. Look for the quiet lines between moving regions that give Chladni patterns their shape.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators lean" href="{{ROOT}}/curriculum/graphs-spectra/sections/03-fiedler.html">
+        <h3>Find the weakest bridge</h3>
+        <p>Weaken a connection between groups. Look for an early warning that the network is about to split.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="oscillators manifold" href="{{ROOT}}/curriculum/bkt-transition/sections/01-vortices.html">
+        <h3>Count the twists</h3>
+        <p>Place vortices in a flat field. Trace a loop around them and see when opposite twists cancel.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="systems 3d" href="{{ROOT}}/lohecore/01-transformer-anatomy.html">
+        <h3>Inside a transformer</h3>
+        <p>Follow a direction through a frozen language model. Find the layers where attention changes its course.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="systems" href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">
+        <h3>Which details survive compression?</h3>
+        <p>Change how much text Fold-KV groups together. Compare what happens to slow and fast rotations.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="3d lean" href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">
+        <h3>Come home facing another way</h3>
+        <p>Move an arrow around a sphere. How does its final turn depend on the area inside the loop?</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="systems lean" href="{{ROOT}}/mind/sections/04-living-mind-arch.html">
+        <h3>How could a system remember?</h3>
+        <p>Follow a signal through the Living Mind model. Examine a test where the memory faded.</p>
+      </a>
+      <a class="pillar-card demo-card" data-cat="lean" href="{{ROOT}}/lean/explorer.html">
+        <h3>Explore the Lean proof library</h3>
+        <p>Pick a theorem, read its assumptions and trace the earlier results it relies on.</p>
+      </a>
+    </div>
+  </section>
+</div>
 
 <script type="module">
-const chipsEl = document.getElementById('demo-filters');
-const cards = [...document.querySelectorAll('.demo-card')];
-chipsEl?.addEventListener('click', (e) => {
-  const btn = e.target.closest('.filter-chip');
-  if (!btn) return;
-  chipsEl.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  const cat = btn.dataset.cat || 'all';
-  for (const c of cards) {
-    const cats = (c.dataset.cat || '').split(/\s+/);
-    c.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+const filters = document.getElementById('demo-filters');
+const groups = document.querySelectorAll('#demos-grid > section');
+filters.addEventListener('click', (event) => {
+  const choice = event.target.closest('.filter-chip');
+  if (!choice) return;
+  for (const button of filters.querySelectorAll('button')) {
+    button.classList.toggle('active', button === choice);
+    button.setAttribute('aria-pressed', String(button === choice));
+  }
+  const topic = choice.dataset.cat;
+  for (const group of groups) {
+    let visible = false;
+    for (const card of group.querySelectorAll('.demo-card')) {
+      const show = topic === 'all' || card.dataset.cat.split(' ').includes(topic);
+      card.style.display = show ? '' : 'none';
+      visible ||= show;
+    }
+    group.hidden = !visible;
   }
 });
 </script>

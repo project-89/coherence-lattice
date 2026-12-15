@@ -3,46 +3,7 @@ import '../glossary-terms.js';
 
 const FREQ_SCALE = 260;
 
-function spectrum(edges, n, k) {
-  const L = Array.from({ length: n }, () => new Float64Array(n));
-  for (const e of edges) {
-    const a = e[0], b = e[1], w = e[2] ?? 1;
-    L[a][b] -= w; L[b][a] -= w; L[a][a] += w; L[b][b] += w;
-  }
-  let maxdeg = 0;
-  for (let i = 0; i < n; i++) maxdeg = Math.max(maxdeg, L[i][i]);
-  const c = 2 * maxdeg + 1;
-  const found = [];
-  for (let m = 0; m < k; m++) {
-    let v = Float64Array.from({ length: n }, () => Math.random() - 0.5);
-    for (let it = 0; it < 3000; it++) {
-      for (const f of found) {
-        let d = 0;
-        for (let i = 0; i < n; i++) d += v[i] * f.v[i];
-        for (let i = 0; i < n; i++) v[i] -= d * f.v[i];
-      }
-      const w2 = new Float64Array(n);
-      for (let i = 0; i < n; i++) {
-        let Lv = 0;
-        for (let j = 0; j < n; j++) Lv += L[i][j] * v[j];
-        w2[i] = c * v[i] - Lv;
-      }
-      let norm = 0;
-      for (let i = 0; i < n; i++) norm += w2[i] * w2[i];
-      norm = Math.sqrt(norm) + 1e-12;
-      for (let i = 0; i < n; i++) v[i] = w2[i] / norm;
-    }
-    let lam = 0;
-    for (let i = 0; i < n; i++) {
-      let Lv = 0;
-      for (let j = 0; j < n; j++) Lv += L[i][j] * v[j];
-      lam += v[i] * Lv;
-    }
-    found.push({ lam: Math.max(0, lam), v });
-  }
-  found.sort((a, b) => a.lam - b.lam);
-  return found;
-}
+import { spectrum, CLUSTER_EDGES, BRIDGE, POS12, motion, report } from './network.js';
 
 function divergingColor(v) {
   if (v > 0.03) return lerpColor(palette.textFaint, palette.blue, 0.35 + 0.65 * Math.min(1, v));
@@ -73,7 +34,12 @@ function divergingColor(v) {
   const py = (i) => cy0 + Math.floor(i / 3) * gap;
 
   let x = new Float64Array(n);
-  const set = (vals) => { x = Float64Array.from(vals); };
+  const node = document.getElementById('pt-node');
+  const level = document.getElementById('pt-level');
+  function sync() { level.value = x[Number(node.value)]; }
+  node.addEventListener('change', sync);
+  level.addEventListener('input', () => { x[Number(node.value)] = Number(level.value); });
+  const set = (vals) => { x = Float64Array.from(vals); sync(); };
   document.getElementById('pt-equal').addEventListener('click', () => set([0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3]));
   document.getElementById('pt-rebel').addEventListener('click', () => set([0,0,0,0,1,0,0,0,0]));
   document.getElementById('pt-tilt').addEventListener('click', () => set([-0.8,-0.8,-0.8,0,0,0,0.8,0.8,0.8]));
@@ -91,19 +57,20 @@ function divergingColor(v) {
   const pyd = (i) => py(i) - x[i] * 38;
   function down(e) {
     const [mx, my] = pointerPos(e);
-    for (let i = 0; i < n; i++) if (Math.hypot(mx - px(i), my - pyd(i)) < 26) { dragging = i; e.preventDefault(); return; }
+    for (let i = 0; i < n; i++) if (Math.hypot(mx - px(i), my - pyd(i)) < 26) { dragging = i; node.value = String(i); sync(); e.preventDefault(); return; }
   }
   function move(e) {
     if (dragging < 0) return;
     const [, my] = pointerPos(e);
     x[dragging] = Math.max(-1, Math.min(1, (py(dragging) - my) / 38));
+    sync();
     e.preventDefault();
   }
   canvas.addEventListener('pointerdown', down);
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', () => { dragging = -1; });
-  canvas.addEventListener('touchstart', down, { passive: false });
-  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.style.touchAction = 'none';
+  window.addEventListener('pointercancel', () => { dragging = -1; });
 
   function draw() {
     ctx.clearRect(0, 0, 680, 400);
@@ -116,18 +83,18 @@ function divergingColor(v) {
 
     for (let i = 0; i < n; i++) {
       const avg = nbrs[i].reduce((s, j) => s + x[j], 0) / nbrs[i].length;
-      const dis = x[i] - avg;
+      const dis = (x[i] - avg) * nbrs[i].length;
       ctx.fillStyle = divergingColor(x[i]);
       ctx.beginPath(); ctx.arc(px(i), pyd(i), 17, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = Math.abs(dis) < 0.03 ? palette.green : palette.axis;
-      ctx.lineWidth = Math.abs(dis) < 0.03 ? 2.5 : 1;
+      ctx.strokeStyle = Math.abs(dis) < 1e-9 ? palette.green : palette.axis;
+      ctx.lineWidth = Math.abs(dis) < 1e-9 ? 2.5 : 1;
       ctx.beginPath(); ctx.arc(px(i), pyd(i), 17, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = palette.text; ctx.font = '11px "SF Mono", monospace'; ctx.textAlign = 'center';
       ctx.fillText(x[i].toFixed(2), px(i), pyd(i) + 4);
-      const len = Math.min(1.2, Math.abs(dis)) * 38;
-      if (len > 3) {
+      const len = Math.min(8, Math.abs(dis)) * 7;
+      if (len > 1e-8) {
         const dir = dis > 0 ? 1 : -1;
-        const ax = px(i) + 30, ay = pyd(i);
+        const ax = px(i) + (dis>0 ? 30 : 45), ay = pyd(i);
         ctx.strokeStyle = palette.burgundy; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, ay + dir * len); ctx.stroke();
         ctx.fillStyle = palette.burgundy;
@@ -140,7 +107,9 @@ function divergingColor(v) {
     }
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'left';
     ctx.fillText('drag a node up or down · green ring = locally content (zero force)', 160, 385);
-    readout.textContent = `total disagreement = ${energy.toFixed(2)}`;
+    const i = Number(node.value);
+    const force = nbrs[i].reduce((sum,j)=>sum+x[j]-x[i],0);
+    report(readout, 'Selected value ' + x[i].toFixed(2) + ' · pull ' + force.toFixed(2) + ' · total disagreement ' + energy.toFixed(2));
   }
   runWhenVisible(canvas, draw);
 })();
@@ -155,36 +124,28 @@ function divergingColor(v) {
   const readout = document.getElementById('diffuse-readout');
 
   const n = 12;
-  const CLUSTER_EDGES = [
-    [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,2],[3,5],
-    [6,7],[7,8],[8,9],[9,10],[10,11],[11,6],[6,8],[7,10],[9,11],
-  ];
-  const BRIDGE = [2, 8];
   const EDGES = CLUSTER_EDGES.concat([BRIDGE]);
-  const POS = [];
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
-    POS.push([-1.05 + Math.cos(a) * 0.55, Math.sin(a) * 0.55]);
-  }
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
-    POS.push([1.05 + Math.cos(a) * 0.55, Math.sin(a) * 0.55]);
-  }
+  const POS = POS12;
   const MODES = spectrum(EDGES, n, 5);
   const L = Array.from({ length: n }, () => new Float64Array(n));
   for (const [a, b] of EDGES) { L[a][b] -= 1; L[b][a] -= 1; L[a][a] += 1; L[b][b] += 1; }
 
   let x = new Float64Array(n);
+  const running = motion('diffuse-motion');
+  let scale = 1;
   function seed(mode) {
+    if (mode === 'pure') { x = Float64Array.from(MODES[4].v); scale = 1; return; }
     if (mode === 'hot') { x = new Float64Array(n); x[4] = 1.6; }
     else if (mode === 'checker') x = Float64Array.from({ length: n }, (_, i) => (i % 2 ? 0.9 : -0.9));
     else x = Float64Array.from({ length: n }, () => (Math.random() - 0.5) * 2);
     const mean = x.reduce((a, b) => a + b, 0) / n;
     for (let i = 0; i < n; i++) x[i] -= mean;
+    scale = Math.max(1,...MODES.slice(1).map(m=>Math.abs(m.v.reduce((sum,a,i)=>sum+a*x[i],0))));
   }
   document.getElementById('df-hot').addEventListener('click', () => seed('hot'));
   document.getElementById('df-checker').addEventListener('click', () => seed('checker'));
   document.getElementById('df-random').addEventListener('click', () => seed('random'));
+  document.getElementById('df-pure').addEventListener('click',()=>seed('pure'));
   seed('hot');
 
   const sound = makeSoundToggle(document.getElementById('diffuse-controls'), { label: 'hear it drain' });
@@ -199,7 +160,7 @@ function divergingColor(v) {
       for (let j = 0; j < n; j++) Lx += L[i][j] * x[j];
       nx[i] = x[i] - dt * Lx;
     }
-    x = nx;
+    if (running()) x = nx;
 
     ctx.clearRect(0, 0, 680, 420);
     const cx = 220, cy = 160, s = 105;
@@ -227,7 +188,7 @@ function divergingColor(v) {
     ctx.fillText('how much of each mode remains', bx0, by - bh - 14);
     amps.forEach((a, i) => {
       const xb = bx0 + i * (bw + 14);
-      const h = Math.min(1, a / 1.1) * bh;
+      const h = Math.min(1, a / scale) * bh;
       ctx.fillStyle = palette.bgSoft; ctx.strokeStyle = palette.axis; ctx.lineWidth = 1;
       ctx.fillRect(xb, by - bh, bw, bh); ctx.strokeRect(xb, by - bh, bw, bh);
       ctx.fillStyle = i === 0 ? palette.burgundy : palette.blue;
@@ -244,11 +205,8 @@ function divergingColor(v) {
     const survivor = fieldMax > 0.03 && amps[0] > 0.02 && amps[0] / (total + 1e-9) > 0.7;
     ctx.fillStyle = survivor ? palette.burgundy : palette.textFaint;
     ctx.font = 'italic 12px serif';
-    ctx.fillText(fieldMax < 0.02 ? 'uniform — disagreement fully drained' : survivor ? 'mode 1 is the last survivor, as always' : 'draining…', 452, 270);
-
-    readout.textContent = fieldMax < 0.02 ? 'flat — press a preset to re-seed'
-      : total < 0.04 ? 'alive in patterns finer than the four meters — they die fastest of all'
-      : `modes alive: ${amps.filter(a => a > 0.02).length} of 4`;
+    ctx.fillText(fieldMax < 0.02 ? 'Nearly flat' : survivor ? 'Mode 1 leads these four' : 'Watch the relative heights', 452, 270);
+    report(readout, 'Amplitudes, slow to fast · ' + amps.map(a=>a.toFixed(3)).join(' · '));
     amps.forEach((a, i) => voices.set(i, FREQ_SCALE * Math.sqrt(MODES[i + 1].lam), Math.min(1, a * 1.4)));
   }
   runWhenVisible(canvas, draw);

@@ -51,14 +51,17 @@
 <div class="math-block" id="eq-parallel-transport">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill identity">Algebraic Identity</span>
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.OrthogonalHub.triangleHolonomy_le_sum_hub_errors"><code>triangleHolonomy_le_sum_hub_errors</code> &rarr;</a>
   </div>
   $$
-  \htmlData{symbol=nabla_v}{\htmlClass{eq-symbol op}{\nabla_{\dot\gamma} v = 0}} \quad\implies\quad \htmlData{symbol=dth_hol}{\htmlClass{eq-symbol state}{\Delta\theta_{\text{hol}}(\gamma)}} = \htmlData{symbol=gauss_curv}{\htmlClass{eq-symbol struct}{\iint_{\Omega} K_G\, dA}}
+  \htmlData{symbol=nabla_v}{\htmlClass{eq-symbol op}{\nabla_{\dot\gamma} v = 0}} \quad\Longrightarrow\quad \htmlData{symbol=dth_hol}{\htmlClass{eq-symbol state}{\Delta\theta_{\text{hol}}(\gamma)}} \equiv \htmlData{symbol=gauss_curv}{\htmlClass{eq-symbol struct}{\iint_{\Omega} K_G\, dA}}\pmod{2\pi}
   $$
-  <p class="math-note">On the unit sphere, Gaussian curvature $K_G = 1$ everywhere. For a geodesic triangle bounded by two meridians separated by longitude $W$ and the equator, the solid angle is $\Omega = W\cdot 1 = W$, so parallel transport around the boundary rotates every tangent vector by exactly $W$ radians.</p>
+  <p class="math-note">For an oriented simple loop bounding a disk on a smooth surface, compare the rotation modulo full turns. On the unit sphere, Gaussian curvature $K_G = 1$ everywhere. For a geodesic triangle bounded by two meridians separated by longitude $W$ and the equator, the solid angle is $\Omega = W\cdot 1 = W$, so parallel transport around the boundary rotates every tangent vector by exactly $W$ radians.</p>
 </div>
+<details class="worked-example">
+  <summary>What does Lean prove here?</summary>
+  <p>The theorem bounds a triangle’s transport error using three comparisons to a common frame. The area rule for a sphere is a separate geometric result.</p>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.OrthogonalHub.triangleHolonomy_le_sum_hub_errors"><code>triangleHolonomy_le_sum_hub_errors</code> &rarr;</a></p>
+</details>
 
 <h2>2. The cone: curvature can hide in a single point</h2>
 
@@ -76,7 +79,7 @@
   <figcaption><strong>Left &mdash; unrolled sector:</strong> locally flat transport keeps the arrow constant across the paper until it hits the glued seam. <strong>Right &mdash; assembled cone:</strong> the loop never touches the apex, yet the arrow returns rotated by the deficit angle $\delta$. <span id="cone-readout" class="readout">returns rotated 90&deg; = the missing wedge</span></figcaption>
 </figure>
 
-<p>This cone-tip geometry is the exact mechanism behind phase <dfn class="glossary-term" data-term="vortex">vortices</dfn> in <a href="{{ROOT}}/curriculum/bkt-transition/">the BKT transition module</a> and <a href="{{ROOT}}/mind/sections/01-the-edge.html">Track 4 &middot; Living Mind &sect;01</a>: a phase field can be smooth almost everywhere while harboring concentrated singular cores whose winding number $2\pi n$ only closed loops can detect.</p>
+<p>Can you detect a defect without stepping on it? On a cone, measure the rotation of the arrow. For a <a href="{{ROOT}}/curriculum/bkt-transition/">phase vortex</a>, count how often the phase turns as you walk around the core. A wedge can have any deficit angle. Winding in a continuous circle-valued field comes in whole turns.</p>
 
 <h2>3. Two roads, two answers</h2>
 

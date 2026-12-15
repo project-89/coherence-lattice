@@ -1,5 +1,5 @@
 /**
- * Track 4 Overview Interactive: Living CLR + C4 Homeostat (dK/dt != 0) vs Frozen (dK/dt = 0)
+ * Track 4 overview. Local coupling drift versus a matched fixed-link control.
  * + Hydrated Living Mind & GoC Summary Ledger from living_mind_alpha.json.
  */
 import {
@@ -11,7 +11,6 @@ import {
   getTheme,
   palette,
   R0,
-  K_BKT,
 } from '../common.js';
 import {
   obsColors,
@@ -35,7 +34,13 @@ import {
   const history = [];
 
   let living = true;
-  let driveK = K_BKT;
+  let driveK = Number(document.getElementById('mind-hero-k').value);
+  const nextH = new Float32Array(N), nextV = new Float32Array(N);
+  let seed = 129, paused = false;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
   let lastPasLoc = 0.78;
 
   function computeLocalPAS() {
@@ -61,18 +66,7 @@ import {
     const noise = 0.48;
     const sq = Math.sqrt(2 * noise * dt);
 
-    const m = coherenceMetrics(th, L);
-    const pasLoc = computeLocalPAS();
-    lastPasLoc = pasLoc;
-    const rGlob = 1 - m.rho;
-
-    // Smooth C4 poise homeostat targeting interior liquid-crystal band PAS in [0.72, 0.85]
-    // while penalizing global rigid unison (rGlob > 0.28)
-    const errP = pasLoc - 0.785;
-    const overLock = Math.max(0, rGlob - 0.28);
-    const lamHomeo = Math.max(0.03, Math.min(2.6, 0.14 + 1.35 * errP + 1.85 * overLock));
-    const bolster = Math.max(0, 0.785 - pasLoc) * 2.4;
-    const kScale = !living && driveK > 1.3 ? 1 + 0.9 * (driveK - 1.3) : 1.0;
+    const eta = 0.6, lambda = 1 / 5.9;
 
     for (let y = 0; y < L; y++) {
       for (let x = 0; x < L; x++) {
@@ -83,39 +77,41 @@ import {
         if (y + 1 < L) coup += Kv[i] * Math.sin(th[i + L] - th[i]);
         if (y > 0) coup += Kv[i - L] * Math.sin(th[i - L] - th[i]);
 
-        thNext[i] = th[i] + (om[i] + kScale * coup) * dt + (Math.random() - 0.5) * 2 * sq;
+        thNext[i] = th[i] + (om[i] + coup) * dt + (random() - 0.5) * 2 * sq;
 
         if (living) {
-          const eta = 1.1;
+          // Read both directions of an edge from the same time slice.
           if (x + 1 < L) {
             const kE = Kh[i];
             const cE = Math.cos(th[i + 1] - th[i]);
-            const drive = R0(kE) * (cE > 0.35 ? cE + bolster : cE * 0.35) - 2 * lamHomeo * kE;
-            Kh[i] = Math.max(0.03, Math.min(2.2, kE + eta * drive * dt));
+            const drive = R0(kE) * cE - 2 * lambda * kE;
+            nextH[i] = Math.max(0, kE + eta * drive * dt);
           }
           if (y + 1 < L) {
             const kS = Kv[i];
             const cS = Math.cos(th[i + L] - th[i]);
-            const drive = R0(kS) * (cS > 0.35 ? cS + bolster : cS * 0.35) - 2 * lamHomeo * kS;
-            Kv[i] = Math.max(0.03, Math.min(2.2, kS + eta * drive * dt));
+            const drive = R0(kS) * cS - 2 * lambda * kS;
+            nextV[i] = Math.max(0, kS + eta * drive * dt);
           }
         }
       }
     }
+    if (living) { Kh.set(nextH); Kv.set(nextV); }
     const swap = th;
     th = thNext;
     thNext = swap;
   }
 
   function reset() {
+    seed = 129;
     let meanOm = 0;
     for (let y = 0; y < L; y++) {
       for (let x = 0; x < L; x++) {
         const i = y * L + x;
-        th[i] = Math.random() * Math.PI * 2;
+        th[i] = random() * Math.PI * 2;
         const qx = x < L / 2 ? 1 : -1;
         const qy = y < L / 2 ? 1 : -1;
-        om[i] = 0.26 * qx + 0.18 * qy + (Math.random() - 0.5) * 0.95;
+        om[i] = 0.26 * qx + 0.18 * qy + (random() - 0.5) * 0.95;
         meanOm += om[i];
         Kh[i] = driveK;
         Kv[i] = driveK;
@@ -124,13 +120,6 @@ import {
     meanOm /= N;
     for (let i = 0; i < N; i++) om[i] -= meanOm;
     history.length = 0;
-    // Warm up into self-regulated poise so C(t) starts inside the living corridor
-    for (let w = 0; w < 140; w++) {
-      step();
-      if (w >= 80 && w % 2 === 0) {
-        history.push(coherenceMetrics(th, L).C);
-      }
-    }
   }
   reset();
 
@@ -152,7 +141,7 @@ import {
 
   modeBtn?.addEventListener('click', () => {
     living = !living;
-    modeBtn.textContent = living ? 'Mode: Living (dK/dt ≠ 0)' : 'Mode: Frozen (dK/dt = 0)';
+    modeBtn.textContent = living ? 'Try fixed connections' : 'Let connections adapt';
     modeBtn.classList.toggle('primary', living);
     if (!living) {
       Kh.fill(driveK);
@@ -161,6 +150,10 @@ import {
     draw();
   });
 
+  document.getElementById('mind-hero-pause').addEventListener('click', e => {
+    paused = !paused;
+    e.currentTarget.textContent = paused ? 'Resume' : 'Pause';
+  });
   resetBtn?.addEventListener('click', () => {
     reset();
     draw();
@@ -193,13 +186,14 @@ import {
   }
 
   function draw() {
-    for (let r = 0; r < 2; r++) step();
+    if (!paused) for (let r = 0; r < 2; r++) step();
+    lastPasLoc = computeLocalPAS();
     const isLight = getTheme() === 'light';
     const obs = obsColors();
     drawObservatoryBackdrop(ctx, W, H, { cx: 155, cy: 155, stars: false });
 
     const metrics = coherenceMetrics(th, L);
-    history.push(metrics.C);
+    if (!paused) history.push(metrics.C);
     if (history.length > 140) history.shift();
 
     const gx = 18;
@@ -283,50 +277,46 @@ import {
     }
     meanK /= Math.max(1, bondCount);
 
-    const inPoise = lastPasLoc >= 0.72 && lastPasLoc <= 0.85;
+
     ctx.fillStyle = obs.text;
     ctx.font = '600 12px "SF Mono", Menlo, monospace';
     ctx.textAlign = 'left';
     ctx.fillText(
-      living ? 'Living CLR + C4 Homeostat (dK/dt ≠ 0)' : 'Frozen Topology (dK/dt = 0)',
+      living ? 'Adaptive links · local rule' : 'Fixed-link control',
       rx,
       160
     );
 
-    // Live PAS poise corridor meter [0.72, 0.85]
+    // Average local resultant length, including each center site.
     const barY = 172;
     const barW = rw;
     const barH = 10;
     ctx.fillStyle = palette.bgSoft;
     ctx.fillRect(rx, barY, barW, barH);
-    // Shaded living band [0.72, 0.85]
-    ctx.fillStyle = isLight ? 'rgba(31, 107, 67, 0.24)' : 'rgba(114, 185, 134, 0.26)';
-    ctx.fillRect(rx + 0.72 * barW, barY, (0.85 - 0.72) * barW, barH);
     ctx.strokeStyle = palette.axis;
     ctx.lineWidth = 0.8;
     ctx.strokeRect(rx, barY, barW, barH);
     // Current PAS marker
     const px = rx + Math.max(0, Math.min(1, lastPasLoc)) * barW;
-    ctx.fillStyle = inPoise ? palette.green : palette.seriesA;
+    ctx.fillStyle = palette.seriesA;
     ctx.fillRect(px - 2.5, barY - 2, 5, barH + 4);
 
-    ctx.fillStyle = inPoise ? palette.green : palette.seriesA;
+    ctx.fillStyle = palette.seriesA;
     ctx.font = '600 11px "SF Mono", Menlo, monospace';
     ctx.fillText(
-      `Local PAS = ${lastPasLoc.toFixed(3)} · Poise band [0.72, 0.85] ${inPoise ? '✓' : '⚠'}`,
+      `Local alignment = ${lastPasLoc.toFixed(3)}`,
       rx,
       200
     );
 
     ctx.fillStyle = obs.textSoft;
     ctx.font = '12px Georgia, serif';
-    ctx.fillText(`Mean adaptive coupling ⟨K⟩ = ${meanK.toFixed(3)} (K_BKT = ${K_BKT.toFixed(3)})`, rx, 224);
-    ctx.fillText(`R₀(2/π) = ${R0(K_BKT).toFixed(8)} · Amber lines = live K_ij bonds`, rx, 246);
-    ctx.fillText('• Living dK/dt ≠ 0 reinforces domains & melts seams.', rx, 270);
-    ctx.fillText('• Frozen dK/dt = 0 melts at low K or freezes at high K.', rx, 290);
+    ctx.fillText(`Mean link strength = ${meanK.toFixed(3)}`, rx, 224);
+    ctx.fillText('Watch one group of neighboring arrows.', rx, 250);
+    ctx.fillText('Do they turn together while the grid stays varied?', rx, 271);
 
     if (readoutEl) {
-      readoutEl.textContent = `I_φ = ${metrics.Ipos.toFixed(3)} · ρ = ${metrics.rho.toFixed(3)} · C = ${metrics.C.toFixed(3)} · PAS = ${lastPasLoc.toFixed(3)} · ⟨K⟩ = ${meanK.toFixed(3)}`;
+      readoutEl.textContent = `I_φ = ${metrics.Ipos.toFixed(3)} · ρ = ${metrics.rho.toFixed(3)} · C = ${metrics.C.toFixed(3)} · local alignment = ${lastPasLoc.toFixed(3)} · ⟨K⟩ = ${meanK.toFixed(3)}`;
     }
   }
 

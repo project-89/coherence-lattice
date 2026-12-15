@@ -186,7 +186,7 @@ import {
       yMax: 1.08,
       xLabel: 'Participation Ratio (PR)',
       yLabel: '5-LLM Top-10',
-      title: '2. Anti-Collapse Pareto (E7)',
+      title: '2. Retrieval and spread',
       yFmt: (v) => `${Math.round(v * 100)}%`,
     });
 
@@ -202,7 +202,7 @@ import {
     ctx.font = '10px "SF Mono", monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(`LLM ceiling ${(llmCeil * 100).toFixed(1)}%`, box.x + box.w - 6, mapY(llmCeil) - 4);
+    ctx.fillText(`Pairwise reference ${(llmCeil * 100).toFixed(1)}%`, box.x + box.w - 6, mapY(llmCeil) - 4);
 
     const drawSeries = (prefix, color) => {
       const pts = Object.entries(pareto)
@@ -243,7 +243,7 @@ import {
     ctx.fillText('● Boltzmann Lohe', box.x + box.w - 8, box.y + box.h - 10);
 
     if (readout) {
-      readout.textContent = `3D cos sim = ${(cosMean * 100).toFixed(1)}% · 3D shadow top-1 = ${(ret * 100).toFixed(0)}% · full-D = 99.3% (D* = 109) · CKA = 0.9991`;
+      readout.textContent = `3D mean cosine ${cosMean.toFixed(3)} · 3D fitted matches ${(ret * 100).toFixed(0)}% · separate held-out test at D=128, 99.3%`;
     }
   }
 

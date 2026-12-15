@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "The BKT Transition: Why the Wall Sits at 2/π",
+  "title": "The BKT transition",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Vortices as topological defects, free energy F = E - TS, and why critical coupling lands at K = 2/π",
-  "description": "Explore topological vortices in phase fields, measure the logarithmic energy-entropy ledger F(R) = (πK - 2T)ln(R/a), and inspect correlation decay across K_BKT = 2/π.",
+  "subtitle": "Why can a whirl change the behaviour of a whole sheet?",
+  "description": "Count how arrows turn along a loop, compare the costs of a vortex and explore how far orientation survives in a thermal grid.",
   "prev": { "label": "03 · Repair", "href": "/curriculum/living-k/sections/03-repair.html" },
   "next": { "label": "01 · Vortices", "href": "/curriculum/bkt-transition/sections/01-vortices.html" },
   "prerequisites": [
@@ -26,12 +26,12 @@
   <span class="section-num">BKT transition &middot; advanced</span>
 </nav>
 
-<h1>The BKT transition<span class="subtitle">Why the wall sits at $K_{\text{BKT}} = 2/\pi$ &mdash; the site's central boundary derived from defects</span></h1>
+<h1>The BKT transition<span class="subtitle">Why can a whirl change the behaviour of a whole sheet?</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead"><a href="{{ROOT}}/curriculum/sections/06-von-mises.html">The von Mises primer</a> introduced $R_0(K_{\text{BKT}}) \approx 0.303$ as the mean resultant at critical coupling. Why is there a critical boundary at all, and why does the 2D XY topological unbinding wall land cleanly at $K_{\text{BKT}} = 2/\pi$? This module answers both via topological <dfn class="glossary-term" data-term="vortex">vortices</dfn> and the logarithmic energy&ndash;entropy tug-of-war.</p>
+<p class="lead">Picture a field of tiny compass needles. Trace a loop. Some loops return having turned a full circle, others barely turn at all. What happens when a pair of opposite whirls drifts apart? This is the starting point of the Berezinskii–Kosterlitz–Thouless transition in a two-dimensional model of angles.</p>
 
 <p>Assumes <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">Phase &amp; Sound</a>, <a href="{{ROOT}}/curriculum/topology-manifolds/">Topology &amp; Manifolds</a>, <a href="{{ROOT}}/curriculum/sections/06-von-mises.html">von Mises</a>, and <a href="{{ROOT}}/curriculum/sections/free-energy-entropy.html">Free Energy &amp; Entropy</a>.</p>
 
@@ -40,19 +40,19 @@
     <li>
       <span class="toc-item">
         <a href="{{ROOT}}/curriculum/bkt-transition/sections/01-vortices.html">01 &middot; Vortices: whirlpools in a field of phases</a>
-        <span class="toc-sub">Drop $+1$ and $-1$ vortices, watch topological protection forbid local smoothing, and annihilate opposite-charge pairs.</span>
+        <span class="toc-sub">Place two opposite whirls. Measure the turn around the edge, then watch what survives smoothing.</span>
       </span>
     </li>
     <li>
       <span class="toc-item">
         <a href="{{ROOT}}/curriculum/bkt-transition/sections/02-the-argument.html">02 &middot; The argument: energy versus entropy</a>
-        <span class="toc-sub">Measure single-vortex energy $\pi K\ln(R/a)$ live against positional entropy $2T\ln(R/a)$, then simulate a live $28\times 28$ thermal XY lattice across the crossover.</span>
+        <span class="toc-sub">Measure the energy of one vortex and compare it with the number of places the vortex could sit.</span>
       </span>
     </li>
     <li>
       <span class="toc-item">
-        <a href="{{ROOT}}/curriculum/bkt-transition/sections/03-the-wall.html">03 &middot; The wall: what unbinding destroys</a>
-        <span class="toc-sub">Measure correlation $\langle\cos\Delta\theta(r)\rangle$ below and above the wall, read $R_0(2/\pi) = 0.30320246$ live, and bridge to $\alpha$ and Track 4.</span>
+        <a href="{{ROOT}}/curriculum/bkt-transition/sections/03-the-wall.html">03 &middot; How far a rhythm travels</a>
+        <span class="toc-sub">Run two noisy grids with the same random kicks. How far can a shared direction reach?</span>
       </span>
     </li>
   </ol>

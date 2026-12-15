@@ -2,6 +2,14 @@ import { setupHiDPICanvas, runWhenVisible, palette, R0, makeSoundToggle, makeVoi
 
 const r = 5.9;
 
+// Separate repeatable streams so viewing time and probe clicks cannot change a trial.
+function generator(seed) {
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
 // ============================================================
 // FIG A: healing memory
 // ============================================================
@@ -23,10 +31,21 @@ const r = 5.9;
   }
   let Ks, th, om, damagedSet, mode, healLeft, lastRecall;
 
+  let jitter, reminder;
+  const probe = document.getElementById('rp-probe');
+  const heal = document.getElementById('rp-heal');
+  const randomStart = document.getElementById('rp-unassisted');
+  function lockControls(locked) {
+    probe.disabled = heal.disabled = randomStart.disabled = locked;
+  }
   function carve() {
+    lockControls(false);
+    reminder = null;
+    const rnd = generator(781);
+    jitter = generator(136);
     Ks = bonds.map(([i, j]) => Math.cos(patt[i] - patt[j]) > 0 ? 1.6 : 0.35);
-    om = Array.from({ length: N }, () => (Math.random() - 0.5) * 0.15);
-    th = patt.map(p => p + (Math.random() - 0.5) * 0.3);
+    om = Array.from({ length: N }, () => (rnd() - 0.5) * 0.15);
+    th = patt.map(p => p + (rnd() - 0.5) * 0.3);
     damagedSet = []; mode = 'idle'; healLeft = 0; lastRecall = null;
   }
   carve();
@@ -48,16 +67,22 @@ const r = 5.9;
       }
     }
     SAMP.forEach((idx, k) => { vel[k] = 0.9 * vel[k] + 0.1 * (om[idx] + acc[idx]); });
-    for (let i = 0; i < N; i++) th[i] += (om[i] + acc[i]) * dt + (noise ? (Math.random() - 0.5) * noise : 0);
+    for (let i = 0; i < N; i++) th[i] += (om[i] + acc[i]) * dt + (noise ? (jitter() - 0.5) * noise : 0);
   }
 
+  // 170 edges lie inside a stripe, only 10 cross the boundary.
+  // Weight the two edge classes equally so uniform synchrony scores 50%.
   function scoreState(state) {
-    let ok = 0;
-    for (const [i, j] of bonds) if (Math.cos(state[i] - state[j]) * Math.cos(patt[i] - patt[j]) > 0) ok++;
-    return ok / bonds.length;
+    const right = [0, 0], total = [0, 0];
+    for (const [i, j] of bonds) {
+      const group = Number(patt[i] !== patt[j]);
+      total[group]++;
+      if (Math.cos(state[i] - state[j]) * (group ? -1 : 1) > 0) right[group]++;
+    }
+    return right.map((value, i) => value / total[i]);
   }
-  function probeOnce() {
-    const t2 = patt.map(p => Math.random() < 0.45 ? p : Math.random() * Math.PI * 2);
+  function probeOnce(rnd) {
+    const t2 = patt.map(p => rnd() < 0.45 ? p : rnd() * Math.PI * 2);
     for (let t = 0; t < 800; t++) {
       const acc = new Float64Array(N);
       for (let b = 0; b < bonds.length; b++) {
@@ -67,29 +92,40 @@ const r = 5.9;
       }
       for (let i = 0; i < N; i++) t2[i] += (om[i] + acc[i]) * dt;
     }
-    return { score: scoreState(t2), state: t2 };
+    return scoreState(t2);
   }
 
-  document.getElementById('rp-probe').addEventListener('click', () => {
-    let acc = 0, last = null;
-    for (let k = 0; k < 5; k++) { const p = probeOnce(); acc += p.score; last = p.state; }
-    lastRecall = acc / 5;
-    th = last;
-    mode = 'idle';
+  probe.addEventListener('click', () => {
+    const rnd = generator(494);
+    let within = 0, across = 0;
+    for (let k = 0; k < 5; k++) {
+      const pair = probeOnce(rnd);
+      within += pair[0] / 5;
+      across += pair[1] / 5;
+    }
+    lastRecall = `Balanced ${Math.round(50 * (within + across))}% · within ${Math.round(100 * within)}% · across ${Math.round(100 * across)}%`;
   });
+
   function damage(toK) {
-    damagedSet = [];
+    carve();
+    const draw = generator(584);
     bonds.forEach((bd, k) => {
-      if (Ks[k] > 0.8 && Math.random() < 0.55) { Ks[k] = toK; damagedSet.push(k); }
+      if (Ks[k] > 0.8 && draw() < 0.55) { Ks[k] = toK; damagedSet.push(k); }
     });
-    lastRecall = null;
   }
   document.getElementById('rp-fray').addEventListener('click', () => damage(0.03));
   document.getElementById('rp-vaporize').addEventListener('click', () => damage(0));
-  document.getElementById('rp-heal').addEventListener('click', () => {
-    th = patt.map(p => p + (Math.random() - 0.5) * 0.3);
+  function adapt(withReminder) {
+    reminder = withReminder;
+    const rnd = generator(109);
+    th = patt.map(p => withReminder ? p + (rnd() - 0.5) * 0.3 : rnd() * Math.PI * 2);
+    jitter = generator(136);
+    lastRecall = null;
+    lockControls(true);
     mode = 'healing'; healLeft = 10000;
-  });
+  }
+  heal.addEventListener('click', () => adapt(true));
+  randomStart.addEventListener('click', () => adapt(false));
   document.getElementById('rp-reset').addEventListener('click', carve);
 
   function draw() {
@@ -97,7 +133,7 @@ const r = 5.9;
       const chunk = Math.min(220, healLeft);
       for (let s = 0; s < chunk; s++) stepNet(true, 0.02);
       healLeft -= chunk;
-      if (healLeft <= 0) mode = 'idle';
+      if (healLeft <= 0) { mode = 'idle'; lockControls(false); }
     } else {
       for (let s = 0; s < 3; s++) stepNet(false, 0.01);
     }
@@ -128,15 +164,17 @@ const r = 5.9;
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
     const regrown = damagedSet.filter(k => Ks[k] > 0.8).length;
     ctx.fillText(
-      mode === 'healing' ? `healing — sleep episode ${Math.round(100 - healLeft / 100)}% …`
+      mode === 'healing' ? `Updating links ${Math.round(100 - healLeft / 100)}% …`
         : damagedSet.length ? `damaged bonds: ${damagedSet.length} · regrown so far: ${regrown}`
-        : 'the memory is the web of bright bonds',
+        : 'Bright links connect the two groups internally',
       W / 2, y0 + gw + 12);
 
     voices && SAMP.forEach((idx, k) => voices.set(k, 220 * (1 + vel[k] * 0.55), 1));
 
-    readout.textContent = (lastRecall === null ? 'recall = — (probe to measure)' : `recall = ${(lastRecall * 100).toFixed(0)}%`) +
-      (damagedSet.length ? ` · regrown ${regrown}/${damagedSet.length}` : '');
+    const run = reminder === null ? '' : reminder ? 'Reminder · ' : 'Random start · ';
+    const stage = mode === 'healing' ? 'Updating links…' : lastRecall ?? 'Probe to measure';
+    const result = run + stage + (damagedSet.length ? ` · regrown ${regrown}/${damagedSet.length}` : '');
+    if (readout.textContent !== result) readout.textContent = result;
   }
 
   runWhenVisible(canvas, draw);
@@ -153,7 +191,7 @@ const r = 5.9;
   const readout = document.getElementById('br-readout');
   const toggleBtn = document.getElementById('br-toggle');
 
-  const n = 8, dt = 0.05, eta = 0.5, etaS = 0.35;
+  const n = 8, dt = 0.05, eta = 0.5, etaS = 1.4;
   const edges = [];
   for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) edges.push([a, b]);
   for (let a = 4; a < 8; a++) for (let b = a + 1; b < 8; b++) edges.push([a, b]);
@@ -162,16 +200,24 @@ const r = 5.9;
 
   let Ks, th, om, useF = false, S = null, l2 = 0, l20 = 0, l2hist = [], tick = 0;
   function reset() {
+    const rnd = generator(195);
     Ks = edges.map(() => 1.2);
-    om = Array.from({ length: n }, (_, i) => (i < 4 ? -0.45 : 0.45) + (Math.random() - 0.5) * 0.1);
-    th = Array.from({ length: n }, () => Math.random() * Math.PI * 2);
+    om = Array.from({ length: n }, (_, i) => (i < 4 ? -0.45 : 0.45) + (rnd() - 0.5) * 0.1);
+    th = Array.from({ length: n }, () => rnd() * Math.PI * 2);
     S = null; l2hist = []; tick = 0; l20 = 0;
   }
   reset();
   document.getElementById('br-reset').addEventListener('click', reset);
+  document.getElementById('br-cut').addEventListener('click', () => {
+    Ks[BR] = 0;
+    tick = 0;
+    l2hist.push(0);
+  });
   toggleBtn.addEventListener('click', () => {
     useF = !useF;
-    toggleBtn.textContent = 'Structural channel: ' + (useF ? 'ON' : 'OFF');
+    toggleBtn.setAttribute('aria-pressed', String(useF));
+    tick = 0;
+    toggleBtn.textContent = 'Structural channel ' + (useF ? 'ON' : 'OFF');
     toggleBtn.classList.toggle('primary', !useF);
   });
 
@@ -182,7 +228,8 @@ const r = 5.9;
     });
     let c = 1;
     for (let i = 0; i < n; i++) c = Math.max(c, Lm[i][i] * 2 + 1);
-    let v = Array.from({ length: n }, () => Math.random() - 0.5);
+    const rnd = generator(112);
+    let v = Array.from({ length: n }, () => rnd() - 0.5);
     for (let it = 0; it < 1200; it++) {
       const m = v.reduce((a, b) => a + b, 0) / n;
       for (let i = 0; i < n; i++) v[i] -= m;
@@ -218,7 +265,7 @@ const r = 5.9;
       acc[i] += Ks[b] * s; acc[j] -= Ks[b] * s;
       const c = Math.cos(th[j] - th[i]);
       let dK = eta * (R0(Math.max(0, Ks[b])) * c - 2 * Ks[b] / r);
-      if (useF && S) dK += etaS * cachedIp * S[b] * 4;
+      if (useF && S) dK += etaS * cachedIp * S[b];
       Ks[b] = Math.max(0, Ks[b] + dK * dt);
     });
     for (let i = 0; i < n; i++) th[i] += (om[i] + acc[i]) * dt;
@@ -270,7 +317,7 @@ const r = 5.9;
     edges.forEach(([i, j]) => Ip += Math.cos(th[j] - th[i]));
     Ip = Math.max(0, Ip / edges.length);
     const C = Ip * Math.min(1, l20 ? l2 / l20 : 0);
-    readout.textContent = `bridge K = ${Ks[BR].toFixed(2)} · λ₂ = ${l2.toFixed(2)} · C = ${C.toFixed(2)}${useF ? ' · structural channel ON' : ''}`;
+    readout.textContent = `bridge K = ${Ks[BR].toFixed(2)} · λ₂ = ${l2.toFixed(2)} · connectivity score = ${C.toFixed(2)}${useF ? ' · structural channel ON' : ''}`;
   }
 
   runWhenVisible(canvas, draw);

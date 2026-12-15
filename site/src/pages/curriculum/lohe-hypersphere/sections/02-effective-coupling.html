@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Effective Coupling: The Wiring That Chooses Itself",
+  "title": "Effective coupling",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "State-dependent coupling K_{ij}(x) freezes into structure — and quenching reveals the difference between memory and sensing",
-  "description": "Watch an agreement-chosen coupling matrix K_{ij} co-evolve with oscillators on S², inspect individual bonds, and compare living vs. quenched coupling after perturbation.",
+  "subtitle": "Which neighbours stay connected after a disturbance?",
+  "description": "Inspect the changing links between nearby directions. Freeze one group’s links and give two matched groups a kick.",
   "prev": { "label": "01 · Sphere Dynamics", "href": "/curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html" },
   "next": { "label": "03 · Tokens as Paths", "href": "/curriculum/lohe-hypersphere/sections/03-tokens-as-paths.html" },
   "prerequisites": [
@@ -23,42 +23,42 @@
   <span class="section-num">lohe 02 / 03 &middot; advanced</span>
 </nav>
 
-<h1>Effective coupling: the wiring that chooses itself<span class="subtitle">$K_{ij}$ stops being an external knob and becomes a dynamical matrix</span></h1>
+<h1>When neighbours change<span class="subtitle">Can the links keep a trace of the past?</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Until now coupling $K$ was a scalar knob set from outside. Replace it with a matrix $K_{ij}$ determined instant by instant from current geometric agreement: <em>agreement chooses the wiring, and the wiring drives agreement</em>. When the coupling is free to update, the network adapts to present geometry; when the coupling is quenched ($dK/dt = 0$), the frozen wiring remembers its past.</p>
+<p class="lead">A turn towards one friend can bring someone else within reach. Now let each oscillator choose its five closest neighbours at every step. The connections shape the motion and, a moment later, the motion reshapes the connections.</p>
 
 <h2>1. From scalar knob to live matrix</h2>
 
-<p>On the left, eighteen oscillators evolve on $S^2$; on the right, each row $i$ of the heatmap highlights its current top-5 agreement partners $j$. Click any lit cell to inspect that exact bond on the sphere, and watch wiring churn drop toward zero as clusters condense and lock the matrix in place:</p>
+<p>Each row belongs to one of the eighteen arrows. A lit square marks a direction it listens to. Follow one row as you turn up the coupling. Does the same group of five keep its places? Choose a square and look for the corresponding pair on the globe.</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-matrix">
-  <canvas id="canvas-matrix" width="680" height="440"></canvas>
+  <canvas id="canvas-matrix" aria-label="Directed neighbour choices on a sphere and in a matrix. Use the arrow keys to inspect a row and column." width="680" height="440"></canvas>
   <div class="controls" id="matrix-controls">
     <div class="control">
-      <label>K (coupling) <span class="val" id="mx-k-val">1.80</span></label>
+      <label for="mx-k-slider">K (coupling) <span class="val" id="mx-k-val">1.80</span></label>
       <input type="range" id="mx-k-slider" min="0" max="4" step="0.05" value="1.80">
     </div>
-    <button id="mx-reseed">Re-scatter</button>
+    <button type="button" id="mx-reseed">Re-scatter</button>
   </div>
-  <figcaption>Live effective coupling matrix $K_{ij}$. Click any cell to highlight bond $i \to j$ on the sphere. Churn measures the fraction of chosen partners changing per second. <span id="mx-readout" class="readout">churn = &mdash;</span></figcaption>
+  <figcaption>Use the arrow keys to inspect a row and column. The churn reading compares the current directed links with those 30 simulation steps ago, or with the first step while the window fills. A link that disappears and returns counts as unchanged. <span id="mx-readout" class="readout">churn = &mdash;</span></figcaption>
 </figure>
 
-<h2>2. Living vs. quenched: the quench experiment</h2>
+<h2>2. What survives a kick?</h2>
 
-<p>Two identical twin populations run side by side. Press <strong>Quench the right sphere</strong> to freeze the right population's neighbor list $K_{ij}$ at its current snapshot, then press <strong>Kick both</strong> to scatter both spheres identically. The quenched sphere pulls along stretched historical bonds to rebuild its old clusters (high arrangement memory), while the living sphere re-wires to form new clusters around its post-kick geometry (low arrangement memory):</p>
+<p>First press <strong>Kick both</strong> while both groups can change their links. They start with identical states and receive identical perturbations, so their readings should agree. Reset and wait for clusters to form. Now <strong>Quench the right sphere</strong> to freeze its connections, then kick both groups. Which network recovers more of its earlier neighbours?</p>
 
 <figure class="interactive-panel" id="fig-quench">
-  <canvas id="canvas-quench" width="680" height="430"></canvas>
+  <canvas id="canvas-quench" aria-label="Two matched groups before and after a shared kick" width="680" height="430"></canvas>
   <div class="controls" id="quench-controls">
-    <button id="q-freeze" class="primary">Quench the right sphere</button>
-    <button id="q-kick">Kick both</button>
-    <button id="q-reset">Reset</button>
+    <button type="button" id="q-freeze" class="primary">Quench the right sphere</button>
+    <button type="button" id="q-kick">Kick both</button>
+    <button type="button" id="q-reset">Reset</button>
   </div>
-  <figcaption>Living vs. quenched ($dK/dt = 0$) coupling under identical shocks. Frozen wiring acts as structural memory; living wiring acts as a real-time geometric sensor. <span id="q-readout" class="readout">arrangement memory: living &mdash; &middot; right &mdash;</span></figcaption>
+  <figcaption>Before every kick we record all pairs whose dot product exceeds 0.9. Memory is the number of pairs close both then and now, divided by the number close at either time. If both sets are empty the score is 100% by convention. That case gives no evidence of recall. <span id="q-readout" class="readout">arrangement memory: living &mdash; &middot; right &mdash;</span></figcaption>
 </figure>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
@@ -68,19 +68,23 @@
   </div>
   $$
   \begin{aligned}
-  \htmlData{symbol=Keff}{\htmlClass{eq-symbol struct}{K_{ij}^{\text{eff}}(x)}} &= \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\,\htmlData{symbol=dot_uv}{\htmlClass{eq-symbol op}{\text{Top}_k\text{-align}_j(x_i \cdot x_j)}}, \\
+  \htmlData{symbol=Keff}{\htmlClass{eq-symbol struct}{K_{ij}^{\mathrm{eff}}(x)}} &= \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\,\htmlData{symbol=Keff}{\htmlClass{eq-symbol op}{\frac{1}{k}\,\mathbf{1}_{j\in N_k(i)}}}, \\
   \htmlData{symbol=Kattn}{\htmlClass{eq-symbol struct}{K_{ij}^{\text{attn}}(x)}} &= \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\,\htmlData{symbol=Kattn}{\htmlClass{eq-symbol op}{\frac{\exp(\beta\,q_i \cdot k_j)}{\sum_l \exp(\beta\,q_i \cdot k_l)}}}
   \end{aligned}
   $$
-  <p class="math-note">In <a href="{{ROOT}}/curriculum/inside-a-transformer/">Inside a Transformer</a> and <a href="{{ROOT}}/lohecore/">Track 3</a>, attention kernels act as state-dependent effective couplings recomputed from dot-product alignment at every layer, while static projection matrices hold the quenched scaffold ($dK/dt = 0$).</p>
+  <p class="math-note">$N_k(i)$ contains the $k$ neighbours with the largest dot products with $i$, excluding $i$ itself. The indicator is one for a chosen link and zero otherwise. In both formulas an entire row shares a total coupling budget $K$. Compare equal shares among five neighbours with the <a href="{{ROOT}}/curriculum/inside-a-transformer/sections/02-attention.html">softmax rule</a>, which can give every allowed neighbour a different share.</p>
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — pedagogical &amp; empirical coupling definition</span>
+    <span class="prov-note">The two simulations above use the first rule with $k=5$.</span>
   </div>
 </div>
 
 <div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
 <div class="pedagogy-card">
-  <strong>Top-$k$ pedagogical proxy vs. full softmax attention</strong>
-  <p>Both figures use sparse top-5 agreement coupling rather than dense softmax so multi-cluster condensation remains visually legible on 18&ndash;36 oscillators on $S^2$. For full softmax Lohe coupling and quenched-approximation boundaries on transformers, see <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Track 3 &sect;02</a>.</p>
+  <strong>What changes during inference?</strong>
+  <p>In a frozen transformer the learned projection matrices stay fixed, but a new input can change the attention weights. Freezing the actual list of neighbours is a stronger intervention. See <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">how the attention matrices were measured</a>.</p>
 </div>
 
+<details class="study-note">
+  <summary>How does a model choose neighbours?</summary>
+  <p>See how <a href="{{ROOT}}/curriculum/inside-a-transformer/">attention weights</a> change with context. Then try the <a href="{{ROOT}}/lohecore/">geometry and memory experiments</a>.</p>
+</details>

@@ -574,9 +574,17 @@ export function phaseColor(angle, isLight = getTheme() === 'light', alpha = 1) {
   return alpha >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+// Theme variables use hexadecimal colours. KColor also supplies rgb() strings.
+function rgbChannels(colour) {
+  if (!colour.startsWith('#')) return colour.match(/[\d.]+/g).map(Number);
+  const hex = colour.slice(1);
+  const rgb = hex.length <= 4 ? [...hex].map(c=>c+c).join('') : hex;
+  return [0,2,4].map(i=>parseInt(rgb.slice(i,i+2),16));
+}
+
 export function lerpColor(a, b, t) {
-  const pa = a.match(/\d+/g).map(Number);
-  const pb = b.match(/\d+/g).map(Number);
+  const pa = rgbChannels(a);
+  const pb = rgbChannels(b);
   return `rgb(${Math.round(pa[0] + (pb[0] - pa[0]) * t)},` +
          `${Math.round(pa[1] + (pb[1] - pa[1]) * t)},` +
          `${Math.round(pa[2] + (pb[2] - pa[2]) * t)})`;

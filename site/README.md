@@ -1,11 +1,55 @@
 # Coherence Lattice — Ecosystem Portal & Explorable Explanation (`site/`)
 
-**No AI · No Neural Networks · All Physics, Math & Geometry.**
+**Is there a law of intelligence?** We study how physical systems might learn from experience. Our models use coupled oscillators and geometry without neural networks.
 
 Static, offline-ready, zero-CDN web portal living directly inside `project-89/coherence-lattice/site/`. Builds directly to Netlify via root [`../netlify.toml`](../netlify.toml).
 
+## Mission and essays
+The homepage sky and the unfolded field at `/research/` share a deterministic numerical model in [sky-physics.js](src/js/sky-physics.js). A pulse branches the field into two copies with matching phases and adaptive connections. Blue light marks divergence from the unpulsed copy. The sky projects the field onto decorative orbits over a static landscape. The research page starts a fresh trial with a timeline for replay. The comparison illustrates propagation. A test of memory would also need a later task. The spherical coupling demonstration farther down the homepage has separate controls.
+
+Start at `/learn/` for the firefly meadow and guided lessons, `/curriculum/` for the courses, or `/lean/` for an interactive first proof. The homepage can turn a sequence of pulses into a reproducible prompt for the visitor’s agent. The browser only copies the prompt on request.
+
+The build creates the online [manifesto](../docs/MANIFESTO.md) and [vision](../docs/VISION.md) from the two Markdown originals. Keep their [manifesto PDF](../docs/MANIFESTO.pdf) and [vision PDF](../docs/VISION.pdf) alongside them in the mother repository. The site copies each PDF unchanged and verifies the downloads during `npm test`. When editing either essay, update its print edition too.
+
+## Research launches and The Platonic Manifold
+
+Start with the [research launch guide](docs/RESEARCH_LAUNCH_GUIDE.md). The [first release plan](docs/PLATONIC_MANIFOLD_LAUNCH.md) includes the seven draft posts, follow-ups, media, credit, paper audit and release checks. Share the interactive essay at `/labs/the-platonic-manifold/`. The PDF, source references and citation are available via `/papers/the-platonic-manifold/`. For a web agent, `/.well-known/agent.json` points to `/data/platonic-manifold.json`. The guide links the essay, the paper, the matched controls, the limitations and a reproducible check.
+
+Run the following from this directory after installing the site and QA dependencies. The browser test uses a local Chrome installation. The optional review pack uses the system `zip` utility.
+
+```sh
+npm run build && npm test
+npm run qa:links
+node scripts/check_flagship_release.mjs
+node qa/flagship.mjs
+node scripts/package_manifold.mjs
+node qa/manifold_pack.mjs
+```
+
+The [packaging script](scripts/package_manifold.mjs) produces `qa/artifacts/The-Platonic-Manifold.zip` outside the public build. Extract the whole folder and open `index.html` in a current browser. The essay, its directly linked lessons, cited Lean source and data work offline. The rest of the portal and external references require network access. Keep this editorial copy private until release.
+
+The [link checker](scripts/check_site_destinations.mjs) runs with `npm test`. It checks local files, redirects, fragments, agent feeds and search destinations. The browser test `npm run qa:links` follows filtered results and opens Lean modules and the paper's proof. Run `node scripts/check_site_destinations.mjs --external` for anonymous public checks. It reports inaccessible repositories before requesting any of their individual files. After deployment, run `node scripts/check_flagship_release.mjs --public` against the intended host using `SITE_URL`. None of these commands publishes anything.
+
+The films and social card are local assets under [public/press](public/press/platonic-manifold/). To regenerate them after a build, run `node scripts/render_manifold_media.mjs` with Chrome and FFmpeg installed, then rebuild and test. Use `--stills --out=qa/artifacts/stills` to export individual frames. The [evidence guide](scripts/flagship_guide.mjs) pins the steering and shuffle data to their exact source revision. Check all affected text and visuals together before changing a receipt.
+
+## A study plan for a person or an agent
+
+The [curriculum guide](docs/CURRICULUM_ARCHITECTURE.md) maps the chapters, learning goals and limits. Each activity has a review note with a comparison to try. Start at `/curriculum/#courses` to search the syllabus, or use `/curriculum/#maths` for the foundations. A tutor can follow `courses[].lessons` in the same order using `/data/curriculum.json`.
+
+Open `/study/` and choose an interest, a starting point and a length. For example, `/study/?interest=sound&level=new&length=short` opens four lessons about sound. Starting or saving a plan stores the choices, route and manually completed lessons in the browser. Changing a choice previews another plan. The share link only encodes the choices. An optional personal question appears in the brief the visitor can copy or download. The site never submits a brief to an agent.
+
+An agent can begin at `/.well-known/agent.json`. Follow `endpoints.curriculum_json`, choose `paths[interest].routes[level][length]` and fetch `lessons[url].file` for one lesson at a time. Ask for a prediction before showing the explanation. The lesson points to the controls, the equations with their symbols, and the exact registry entries linked by its author. A lesson with no Lean links has an empty list. The index never infers support from similar words.
+
+The [source reader](scripts/lean_sources.mjs) resolves a full declaration name through `/data/lean_sources.json`. It copies eligible modules and licence information from the pinned Git objects available at build time. A shallow build may link to the corresponding GitHub revision instead. Source line numbers are one-based. Rebuilding the portal does not rerun the Lean kernel.
+
+To add a lesson, update [curriculum lessons](src/data/teaching_curriculum.json) or [research lessons](src/data/teaching_research.json) along with the [ordered syllabus](scripts/course_map.mjs) and [study paths](scripts/study_paths.mjs). Give every chapter an existing visible activity ID. Full courses expand the prerequisite links in chapter metadata. Run `npm run build && npm test` in this directory, then `npm run qa:academy`, `npm run qa:academy -- --desktop`, `node qa/study.mjs` and `node qa/journey.mjs` with the QA dependencies installed.
+
+## Green Loom and coordinated publication
+
+[Green Loom](https://greenloom.org/) connects research volunteers, ecological restoration and founding support. The site points to its public missions and directly to the introduction form for research or funding conversations. The agent guide is a read-only starting point. The links use `/#home-help` (also recognised by the redesigned Green Loom site) and `/join#ways=fund` until the new homepage launches. Check these and the reciprocal links at release time. The research mandate and gift terms are in preparation.
+
 ## What Lives Here
-- **Interactive 4-Layer Curriculum & 6 Paradigm Tracks:** Mathematical Toolkit, Core Law, Zero-NN Manifold (`E1–E7`, `R3D`), Transformer & LoheCore, Living Mind & Holonomy, candidate lattice physics (the scalar-BKT derivation is retired), and Foundation Lean 4 Explorer.
+- **Interactive curriculum.** Mathematical Toolkit, Core Law, Zero-NN Manifold (`E1–E7`, `R3D`), Transformer & LoheCore, Living Mind & Holonomy, candidate lattice physics (the scalar-BKT derivation is retired), and Foundation Lean 4 Explorer.
 - **100% Color-Coded Interactive Equations:** Every display equation across all pages, the Glossary, Papers Hub, and the Lean 4 Theorem Inspector highlights on click and explains what each symbol is, how to pronounce it, and what it means.
 - **Live Submodule Sync (`scripts/ingest_data.mjs`):** Pulls directly from pinned sibling submodules (`../foundation/generated/registry.yaml`, `../foundation/OPEN_PROBLEMS.md`, `../PROGRAM_MAP.md`, `../platonic-manifolds/`, `../coherence-compression/`) into `src/data/lean_foundation.json` and `src/data/ecosystem_sync.json`.
 - **Papers and peer review.** Add a [v1 paper manifest](../PAPER_PUBLISHING_PROTOCOL.md) beside the leaf manuscript. Update the leaf pin and commit the three generated snapshots together. Optional `content/papers/<slug>.json` files supply curated visuals and equations. The archive preserves author and reviewer credits, receipt hashes, evidence tiers and limitations.
@@ -20,6 +64,7 @@ make site-sync     # Refresh Lean, ecosystem and discovery data with all four pi
 make site-build    # Build static HTML + vendored KaTeX into site/dist/
 make site-test     # Run Fiedler, Bessel, Lean integrity, paper manifest, equation & leak tests
 make site-qa       # Run Tier 1 + Tier 4 in Chrome with Poppler pdfinfo for PDF links
+node site/qa/journey.mjs  # Try the learning path and replay controls at phone and desktop sizes
 make site-dev      # Serve no-cache local preview at http://127.0.0.1:8140/
 ```
 

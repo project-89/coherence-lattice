@@ -1,0 +1,236 @@
+/* Each course begins with a small experiment. All the teaching copy and
+   chapter links remain available independently of the canvas. */
+.course-journey {
+  --course-ink: #071523;
+  --course-gold: #f5d49e;
+  --course-text: #f8f3e8;
+}
+.page.wide:has(> .course-journey) {
+  max-width: 1320px;
+  padding-inline: clamp(18px, 5vw, 88px);
+}
+.course-journey [id] { scroll-margin-top: calc(var(--topbar-h) + 24px); }
+.course-journey p { text-indent: 0; text-wrap: pretty; }
+.course-intro, .course-measure {
+  display: grid;
+  align-items: center;
+  grid-template-columns: .95fr 1.05fr;
+  gap: clamp(30px, 6vw, 96px);
+  margin: 22px 0 48px;
+}
+.course-journey h1, .course-journey h2 {
+  font-family: var(--font-display);
+  font-weight: 390;
+  line-height: 1.04;
+  text-wrap: balance;
+  letter-spacing: -.038em;
+}
+.course-journey h1 {
+  font-size: clamp(2.75rem, 5.4vw, 4.33rem);
+  margin: .38em 0 .32em;
+}
+.course-journey h2 {
+  font-size: clamp(2rem, 4vw, 3.45rem);
+  margin: .5em 0 .38em;
+}
+.course-journey :is(h1,h2) em { color: var(--brass); }
+.course-intro p { font-size: clamp(1.03rem, 1.5vw, 1.24rem); line-height: 1.52; }
+.course-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--brass);
+  font: 530 .87rem/1.3 var(--font-sans);
+  padding: .95rem 1.28rem;
+  border-radius: 5em;
+  border: 0;
+  color: var(--bg);
+  margin-top: .3em;
+}
+.course-start:hover { background: var(--text); color: var(--bg); }
+.course-stage {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 16px;
+  background: radial-gradient(ellipse at 50% 33%, #14314b 0, var(--course-ink) 65%);
+  color: var(--course-text);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #8498ab30;
+  font: 410 .86rem/1.4 var(--font-sans);
+  text-align: center;
+  overflow: hidden;
+}
+.course-stage canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+  background: transparent;
+}
+.course-stage .course-tools, .course-stage-foot, .wave-ends {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.course-stage .course-tools { padding-inline: 10px; }
+.course-stage button, .course-stage-foot a {
+  font: 480 .77rem/1.25 var(--font-sans);
+  color: var(--course-text);
+  padding: 9px 13px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #f3daa44f;
+  border-radius: 22px;
+  transition: background .18s, color .18s;
+}
+.course-stage button:is(:hover, :focus-visible), .course-stage-foot a:hover { color: var(--course-gold); border-color: var(--course-gold); }
+.course-stage :is(button[data-interval], .sound-toggle)[aria-pressed="true"] {
+  color: var(--course-ink);
+  border-color: transparent;
+  background: var(--course-gold);
+}
+#chord-audio { display: flex; }
+.course-stage figcaption {
+  color: #ecede9;
+  margin: 15px auto 10px;
+  font: 400 .95rem/1.5 var(--font-serif);
+  text-align: center;
+  padding: 0 24px;
+}
+.course-stage-foot { gap: 12px; }
+.course-stage-foot :is(button,a) {
+  padding: 8px;
+  color: #d3dfe7;
+  font-size: .72rem;
+  border: 0;
+}
+.course-stage label { display: block; font-weight: 530; color: var(--course-gold); }
+#wave-hint { min-height: 3em; }
+#wave-pattern {
+  width: 80%;
+  margin: 6px auto;
+  height: 24px;
+  accent-color: var(--course-gold);
+}
+.wave-ends { width: 84%; margin: 0 auto; justify-content: space-between; color: #dae7ec; font-size: .73rem; }
+.course-journey .course-syllabus, .course-note, .course-continue, .course-measure {
+  max-width: 980px;
+  margin-inline: auto;
+}
+.course-measure { margin-top: 76px; gap: 6%; }
+.course-measure h2 { font-size: clamp(2rem, 3.3vw, 2.7rem); }
+.course-measure .equation-block { min-width: 0; margin: 0; }
+.wave-scales { margin: .25rem 0 1rem; font: 470 .76rem/1.5 var(--font-sans); }
+.wave-scales > div { margin-block: .7rem; }
+.wave-scales dd { margin: 0; display: flex; align-items: center; gap: 16px; }
+.wave-scales dd span { font-family: var(--font-mono); }
+.wave-scales meter { width: 100%; height: .86rem; }
+.wave-scales meter::-webkit-meter-bar { background: var(--rule); border: none; }
+.wave-scales meter::-webkit-meter-optimum-value { background: var(--accent); }
+.wave-scales meter::-moz-meter-bar { background: var(--accent); }
+.wave-scales #wave-product::-webkit-meter-optimum-value { background: var(--brass); }
+.wave-scales #wave-product::-moz-meter-bar { background: var(--brass); }
+.course-note, .course-path { padding: 0; border-block: 1px solid var(--rule-strong); background: none; }
+.course-note summary, .course-path summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 23px 40px 23px 0;
+  font: 440 1.33rem/1.3 var(--font-display);
+  color: var(--text);
+  letter-spacing: -.018em;
+}
+.course-journey summary::-webkit-details-marker { display: none; }
+.course-journey summary:hover { color: var(--brass); }
+.course-journey summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 310 1.55rem/1 var(--font-sans);
+  color: var(--brass);
+}
+.course-journey details[open] > summary::after { content: '−'; }
+.course-journey .course-note p { font-size: .99rem; max-width: 67ch; }
+.course-syllabus, .course-continue { padding-top: clamp(62px, 8vw, 110px); }
+.course-journey :is(.course-syllabus,.course-continue) > p { max-width: 62ch; font-size: 1.08rem; }
+.course-path:first-of-type { margin-top: 2.7rem; }
+.course-path + .course-path { border-top: 0; }
+.course-path summary {
+  font-size: clamp(1.32rem, 2.1vw, 1.77rem);
+  display: grid;
+  gap: 4%;
+  grid-template-columns: 22% auto;
+  align-items: center;
+  padding-block: 1.8rem;
+}
+.course-path summary span {
+  color: var(--brass);
+  font: 530 .69rem/1.6 var(--font-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.course-path[open] { padding-bottom: 2rem; }
+.course-path > :is(p, .story-link), .course-journey .course-path ol { margin-left: 25%; }
+.course-path > p { color: var(--text-soft); }
+.course-journey .course-syllabus ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+.course-journey .course-syllabus li {
+  counter-increment: lesson;
+  border-top: 1px solid var(--rule);
+  position: relative;
+  margin: 0;
+  padding: 1rem 0 1.1rem 3.35rem;
+  color: var(--text-soft);
+  font: 400 .98rem/1.5 var(--font-serif);
+}
+.course-journey .course-syllabus li::before {
+  content: counter(lesson, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--brass);
+  font: italic 420 1.55rem/1.4 var(--font-display);
+}
+.course-syllabus li a {
+  display: block;
+  color: var(--text);
+  font: 440 1.34rem/1.3 var(--font-display);
+  letter-spacing: -.02em;
+  padding-block: .18em;
+  border: none;
+}
+.course-syllabus li a::after {
+  content: ' ↗';
+  font: 420 .81rem/1 var(--font-sans);
+  color: var(--brass);
+}
+.course-syllabus li a:hover { color: var(--brass); }
+.course-journey .course-chapters { margin-top: 2rem; }
+.course-journey .course-chapters li a { font-size: clamp(1.3rem, 2.35vw, 1.8rem); }
+.course-continue .story-link { margin: 4px 1.25rem 0 0; }
+@media (max-width: 960px) {
+  .course-intro, .course-measure { grid-template-columns: 1fr; margin-block: 8px 36px; gap: 34px; }
+  .course-journey .course-intro p { max-width: 52ch; }
+  .course-stage { max-width: 620px; margin-inline: auto; }
+  .course-measure { margin-top: 56px; }
+  .course-path summary { grid-template-columns: 1fr; gap: 10px; padding-block: 1.3rem; }
+  .course-journey .course-path > :is(p, ol, .story-link) { margin-left: 0; }
+}
+@media (max-width: 580px) {
+  .course-stage .course-tools { gap: 4px; }
+  .course-stage .course-tools button { padding: 10px 8px; font-size: .7rem; }
+  .course-stage figcaption { padding-inline: 14px; font-size: .89rem; }
+  #wave-hint { min-height: 4.5em; }
+  .course-journey .course-syllabus li { padding-left: 2.2rem; }
+  .course-journey .course-syllabus li::before { font-size: 1.22rem; margin-top: 4px; }
+  .course-journey .course-syllabus li a { font-size: 1.19rem; }
+  .course-intro h1 { font-size: clamp(2.6rem, 11.6vw, 3.7rem); }
+  .course-journey .course-intro p { font-size: .99rem; }
+  .course-journey .course-tools .sound-toggle-label { display: inline; }
+}

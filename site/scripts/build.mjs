@@ -8,6 +8,10 @@
  */
 
 import fs from 'node:fs';
+import { buildLeanSources } from './lean_sources.mjs';
+import { emitFlagshipGuide, guidePath } from './flagship_guide.mjs';
+import { renderMap } from './course_map.mjs';
+import { buildCurriculum, renderLesson, renderLibrary } from './teaching.mjs';
 import { TIERS, validatePaper, isHeld, paperCredits, applyPaperMetadata } from './paper_manifest.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +53,7 @@ const LAYER_FACETS = {
 
 const TRACK_HOME_PATHS = {
   learn: 'learn/index.html',
+  research: 'research/index.html',
   curriculum: 'curriculum/index.html',
   foundations: 'foundations/index.html',
   manifold: 'manifold/index.html',
@@ -70,8 +75,8 @@ const FLAGSHIP_LABS = [
   {
     route: 'labs/the-platonic-manifold/index.html',
     url: '/labs/the-platonic-manifold/',
-    title: 'The Platonic Manifold — Interactive Zero-NN Physics & <1 ms Settling Essay',
-    desc: 'Ultra-clean interactive visual essay showing 400 real sentences crystallizing from random noise under zero-knob Coherence Capital physics onto OpenAI embeddings, million-fold scale invariance, live <1 ms in-browser frozen-bath settling, and 5-LLM causal steering.',
+    title: 'What does Plato’s Key open? The Platonic Manifold',
+    desc: 'Watch a map of language emerge from coupled oscillators, align it with a trained model and test how Coherence Capital shapes it.',
     cat: 'manifold',
     keywords: 'Platonic Manifold Platos Key Zero-NN Coherence Capital OpenAI Gemini LLM steering frozen bath sub-millisecond Lean 4',
   },
@@ -284,7 +289,7 @@ function parsePageMeta(rawHtml, relPath) {
   if (!Array.isArray(meta.scripts)) {
     throw new Error(`@meta.scripts must be an array in src/pages/${relPath}`);
   }
-  for (const boolOpt of ['noSidebar', 'landing', 'wide']) {
+  for (const boolOpt of ['noSidebar', 'landing', 'wide', 'noAmbient']) {
     if (boolOpt in meta && typeof meta[boolOpt] !== 'boolean') {
       throw new Error(`@meta.${boolOpt} must be a boolean in src/pages/${relPath}`);
     }
@@ -319,11 +324,13 @@ function copyVendoredKatex() {
   }
 
   const fontsDir = path.join(KATEX_DIST_DIR, 'fonts');
-  const woff2Files = fs.readdirSync(fontsDir).filter((f) => f.endsWith('.woff2'));
+  // The upstream stylesheet also references WOFF and TrueType fallbacks.
+  const fonts = fs.readdirSync(fontsDir).filter(f => /\.(woff2?|ttf)$/.test(f));
+  const woff2Files = fonts.filter((f) => f.endsWith('.woff2'));
   if (woff2Files.length === 0) {
     throw new Error(`No .woff2 font files found in ${fontsDir}`);
   }
-  for (const f of woff2Files) {
+  for (const f of fonts) {
     fs.copyFileSync(path.join(fontsDir, f), path.join(vendorKatex, 'fonts', f));
   }
   return woff2Files.length;
@@ -346,9 +353,61 @@ function copyVendoredFonts() {
 }
 
 function copyRootGuides() {
-  for (const guide of ['AGENTS', 'RUNGS_ARCHITECTURE', 'RESEARCH_BOARD', 'RESEARCH_METHODOLOGY', 'PAPER_PUBLISHING_PROTOCOL']) {
+  for (const guide of ['AGENTS', 'RUNGS_ARCHITECTURE', 'RESEARCH_BOARD', 'RESEARCH_METHODOLOGY', 'PAPER_PUBLISHING_PROTOCOL', 'STEWARDSHIP']) {
     fs.copyFileSync(path.join(REPO_ROOT, guide + '.md'), path.join(DIST_DIR, guide + '.md'));
   }
+}
+
+// Publish the two essays from the same sources as the print editions. Their
+// Markdown uses paragraphs, section headings, emphasis and links to root guides.
+function buildReadings() {
+  return ['manifesto', 'vision'].map(slug => {
+    const filePath = path.join(REPO_ROOT, 'docs', slug.toUpperCase() + '.md');
+    const [heading, attribution, ...paragraphs] = fs.readFileSync(filePath, 'utf8').trim().split(/\r?\n\r?\n/);
+    const title = heading.replace(/^# /, '');
+    const manifesto = slug === 'manifesto';
+    const label = manifesto ? 'The manifesto' : 'The vision';
+    const description = manifesto
+      ? 'Why we seek a law of intelligence and why everyone should have the means to make a discovery.'
+      : 'An imagined century of living with machines that remember, told from the banks of a river.';
+    const headings = [];
+    const prose = paragraphs.map(block => {
+      if (block.startsWith('## ')) {
+        const id = 'section-' + (headings.length + 1);
+        const text = escapeHtml(block.slice(3));
+        headings.push(`<a href="#${id}">${text}</a>`);
+        return `<h2 id="${id}">${text}</h2>`;
+      }
+      const html = escapeHtml(block)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/\[([^\]]+)\]\(\.\.\/([A-Z_]+\.md)\)/g, '<a href="{{ROOT}}/$2">$1</a>');
+      return `<p>${html}</p>`;
+    }).join('\n');
+
+    ensureDir(path.join(DIST_DIR, slug));
+    fs.copyFileSync(filePath.replace(/\.md$/, '.pdf'), path.join(DIST_DIR, slug, slug + '.pdf'));
+    const download = `<a class="essay-download" href="{{ROOT}}/${slug}/${slug}.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>`;
+    const body = `<article class="essay ${slug}">
+      <header>
+        <div class="chapter-label">${escapeHtml(attribution.replaceAll('*', ''))}</div>
+        <h1>${escapeHtml(title)}</h1>
+        <div class="essay-actions">${download} <a href="{{ROOT}}/mission/">Our mission</a></div>
+      </header>
+      <details class="essay-index">
+        <summary>In this ${slug}</summary>
+        <nav aria-label="Contents">${headings.join('\n')}</nav>
+      </details>
+      <div class="essay-body">${prose}</div>
+      <footer class="essay-actions">${download}
+        <a href="{{ROOT}}/${manifesto ? 'vision' : 'manifesto'}/">Read the ${manifesto ? 'vision' : 'manifesto'} &rarr;</a>
+      </footer>
+    </article>`;
+    return { filePath, relPath: slug + '/index.html', body, meta: {
+      title, subtitle: label, noAmbient: true, track: 'ecosystem', trackLabel: label,
+      description, noSidebar: true, prerequisites: [], scripts: [],
+    } };
+  });
 }
 
 function copyLabs(tokens) {
@@ -446,14 +505,25 @@ function resolveUpParent(navTree, relPath, routeSet) {
   return null;
 }
 
-function buildPaginationGraph(navTree, routeSet, papers, labelIndex) {
+function buildPaginationGraph(navTree, routeSet, papers, labelIndex, courses) {
   const suppressSet = new Set(navTree.hubSuppressNav || []);
   const graph = new Map();
   const seenInChains = new Map();
 
-  const allChains = [];
+  // One route through the lessons, independent of their historical sidebar groups.
+  const study = new Map();
+  for (const course of courses) {
+    for (const {url, subject} of course.lessons) {
+      const route = url.slice(1).replace(/\/$/, '/index.html');
+      if (!routeSet.has(route) || study.has(route)) throw Error('Check syllabus route ' + route);
+      study.set(route, course);
+      labelIndex.set(route, subject);
+      suppressSet.delete(route);
+    }
+  }
+  const allChains = [{chainId:'syllabus', routes:[...study.keys()]}];
   for (const [chainId, chainDef] of Object.entries(navTree.chains || {})) {
-    const routes = (chainDef.routes || []).filter((r) => routeSet.has(r));
+    const routes = (chainDef.routes || []).filter((r) => routeSet.has(r) && !study.has(r));
     allChains.push({ chainId, label: chainDef.label || chainId, routes });
   }
   if (papers.length > 0) {
@@ -477,7 +547,9 @@ function buildPaginationGraph(navTree, routeSet, papers, labelIndex) {
       seenInChains.set(r, chainId);
       const prevRoute = i > 0 ? routes[i - 1] : null;
       const nextRoute = i + 1 < routes.length ? routes[i + 1] : null;
-      const up = resolveUpParent(navTree, r, routeSet);
+      const up = study.has(r)
+        ? {route:'curriculum/index.html', hash:'#'+study.get(r).id, label:'Syllabus'}
+        : resolveUpParent(navTree, r, routeSet);
       graph.set(r, {
         chainId,
         index: i,
@@ -537,24 +609,29 @@ function buildPaginationGraph(navTree, routeSet, papers, labelIndex) {
   return graph;
 }
 
-function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRouteSet, papers, paginationGraph) {
+function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRouteSet, papers, paginationGraph, courses) {
   const canonicalRoute = navTree.routeAliases?.[relPath] || relPath;
   const activeRoute = routeSet.has(canonicalRoute) ? canonicalRoute : relPath;
   const pillarId = resolvePillarForTrack(navTree, meta.track);
 
   if (pillarId === 'home') {
     const quickItems = [
-      ['learn/index.html', '✦', 'Core Journey (5 Lessons)'],
-      ['curriculum/index.html', '0', 'Advanced Math Class'],
-      ['foundations/index.html', '1', 'The Core Law'],
+      ['agents/index.html', '✧', 'For Agents'],
+      ['contribute/index.html', '+', 'Research & Support'],
+      ['mission/index.html', '✧', 'Mission & Values'],
+      ['manifesto/index.html', '·', 'The Manifesto'],
+      ['vision/index.html', '·', 'The Vision'],
+      ['learn/index.html', '✦', 'Start learning'],
+      ['research/index.html', '✧', 'Explore a question'],
+      ['curriculum/index.html', '0', 'In-depth courses'],
+      ['foundations/index.html', '1', 'Foundations of coherence'],
       ['manifold/index.html', '2', 'Zero-NN Manifold'],
       ['lohecore/index.html', '3', 'FoldCore & LoheCore'],
-      ['mind/index.html', '4', 'Living Mind & GoC'],
+      ['mind/index.html', '4', 'Mind & memory'],
       ['physics/index.html', '5', 'Physics & Cosmology'],
-      ['lean/index.html', '6', 'Foundation Lean 4'],
+      ['lean/index.html', '6', 'Explore a proof'],
       ['papers/index.html', '§', 'Papers Archive'],
-      ['mission/index.html', '✧', 'Mission & Values'],
-      ['ecosystem/index.html', '◈', 'Ecosystem & 7 Repos'],
+      ['ecosystem/index.html', '◈', 'Project directory'],
       ['demos/index.html', '▷', 'Interactive Demos'],
     ].filter(([r]) => staticRouteSet.has(r));
 
@@ -629,7 +706,21 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
     return '';
   };
 
-  const groups = (pillar.groups || []).map((g) => {
+  const inSyllabus = pillarId === 'learn' && paginationGraph.get(activeRoute)?.chainId === 'syllabus';
+  const groups = inSyllabus ? [
+    {label:'Study',items:[
+      {route:'curriculum/index.html',label:'Full syllabus',isHub:true},
+      {route:'study/index.html',label:'My study plan',isHub:true},
+      {route:'learn/index.html',label:'First visit',isHub:true},
+    ]},
+    ...courses.map((c,i)=>({
+      label:String(i+1).padStart(2,'0')+' · '+c.title,
+      id:c.id,collapsible:true,open:false,
+      items:c.lessons.map(({url,subject},k)=>({
+        num:String(k+1).padStart(2,'0'),label:subject,route:url.slice(1).replace(/\/$/,'/index.html')
+      })),
+    })),
+  ] : (pillar.groups || []).map((g) => {
     if (pillarId === 'papers' && (g.autoPopulate || g.id === 'papers-manuscripts') && papers.length > 0) {
       return {
         ...g,
@@ -657,8 +748,8 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
 
   const parts = [];
   const headOverride = navTree.sidebarHeadOverrides?.[relPath];
-  const sidebarKicker = headOverride?.kicker || 'Pillar';
-  const sidebarTitle = headOverride?.title || pillar.label;
+  const sidebarKicker = inSyllabus ? 'Coherence Lattice' : headOverride?.kicker || 'Pillar';
+  const sidebarTitle = inSyllabus ? 'Curriculum' : headOverride?.title || pillar.label;
   parts.push(`<div class="sidebar-pillar-head">`);
   parts.push(`  <div class="sidebar-pillar-kicker">${escapeHtml(sidebarKicker)}</div>`);
   parts.push(`  <div class="sidebar-pillar-title">${escapeHtml(sidebarTitle)}</div>`);
@@ -680,11 +771,13 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
         }
       }
     }
-    const pos = trackRoutes.indexOf(activeRoute);
-    if (pos !== -1 && trackRoutes.length > 1) {
-      const pct = Math.round(((pos + 1) / trackRoutes.length) * 100);
+    const inCourse = pagNode.chainId === 'syllabus';
+    const pos = inCourse ? pagNode.index : trackRoutes.indexOf(activeRoute);
+    const total = inCourse ? pagNode.total : trackRoutes.length;
+    if (pos !== -1 && total > 1) {
+      const pct = Math.round(((pos + 1) / total) * 100);
       parts.push(`  <div class="sidebar-progress" aria-label="Track reading position">`);
-      parts.push(`    <div class="sidebar-progress-label"><span>Section ${pos + 1} of ${trackRoutes.length}</span><span>${pct}%</span></div>`);
+      parts.push(`    <div class="sidebar-progress-label"><span>${inCourse ? 'Full course' : 'Section'} ${pos + 1} of ${total}</span><span>${pct}%</span></div>`);
       parts.push(`    <div class="sidebar-progress-bar"><div class="sidebar-progress-fill" style="width:${pct}%"></div></div>`);
       parts.push(`  </div>`);
     }
@@ -778,7 +871,7 @@ function renderNavLinks(relPath, paginationGraph, rootRel) {
     : '<span></span>';
 
   const upHtml = node.up
-    ? `<a class="up" href="${escapeHtml(routeToHref(rootRel, node.up.route))}">${escapeHtml(node.up.label)}</a>`
+    ? `<a class="up" href="${escapeHtml(routeToHref(rootRel, node.up.route) + (node.up.hash || ''))}">${escapeHtml(node.up.label)}</a>`
     : '<span></span>';
 
   const nextHtml = node.next
@@ -956,7 +1049,7 @@ function themeToPaperTrack(theme) {
   const t = String(theme || '').toLowerCase();
   if (t.includes('phys') || t.includes('cosmo') || t.includes('grav')) return 'Physics & Cosmology';
   if (t.includes('comp') || t.includes('anat') || t.includes('mem')) return 'Memory & Compression';
-  if (t.includes('mind') || t.includes('goc') || t.includes('consc')) return 'Living Mind & GoC';
+  if (t.includes('mind') || t.includes('goc') || t.includes('consc')) return 'Mind & memory';
   return 'Manifold & Zero-NN';
 }
 
@@ -1116,11 +1209,10 @@ function buildPaperPages(papers, canonicalLeanExplorerPath) {
   <span class="section-num">Papers Archive</span>
 </nav>
 
-<h1>Papers &amp; Preprint Archive<span class="subtitle">${papers.length} manuscripts turning coherence physics into inspectable geometry &mdash; each opening with a live figure and a plain-English story</span></h1>
-
-<p class="lead">
-  Start with any visual card below. Every manuscript page introduces the core question in plain language first, pairs it with an interactive geometric figure and clickable equation, and keeps full audit receipts, Lean 4 certificates, reproducers, and BibTeX one calm click beneath.
-</p>
+<header class="track-entry">
+  <h1>Behind each paper, <em>a question.</em></h1>
+  <p class="lead">Choose a picture that catches your eye. Try the experiment, then open the paper to see how the authors made their case and where the evidence runs out.</p>
+</header>
 
 <section aria-label="Filter papers">
   <div class="search-bar">
@@ -1433,7 +1525,7 @@ document.getElementById('copy-paper-agent-btn')?.addEventListener('click', async
   const verSuffix = PAPER_META.version && !PAPER_META.number.includes(PAPER_META.version) ? ' (' + PAPER_META.version + ')' : '';
   const promptText = [
     'You are auditing a manuscript inside the Coherence Lattice research program (project-89/coherence-lattice).',
-    'Core Program Thesis: Intelligence is a scale-invariant, substrate-agnostic physical force (flux I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho), investigating the universe and mind as consequences of coherence ascent purely through physics, mathematics, and geometry (zero neural networks, zero backpropagation).',
+    'HYPOTHESIS. We test coherence ascent as a candidate law of intelligence across scales and substrates. The physical models use coupled oscillators and geometry without neural networks.',
     '',
     '1. First orient yourself by reading:',
     '   - ' + origin + '/AGENTS.md',
@@ -1762,7 +1854,9 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
       if (txt) h2s.push(truncateText(txt, 72));
     }
     const keywords = [];
-    if (relPath === 'mission/index.html') {
+    if (relPath === 'manifesto/index.html' || relPath === 'vision/index.html') {
+      keywords.push(meta.trackLabel + ' Project 89 PDF download mission law of intelligence');
+    } else if (relPath === 'mission/index.html') {
       keywords.push('Mission Values Coevolution Cosmic Coherence Alignment Green Loom Commons Stewardship Open Science Anti-Enclosure Apache AGPL');
     } else if (relPath.startsWith('learn/')) {
       keywords.push('Core Journey Guided Lesson Coherence Theorem Frame Sector SU(2) SO(3) double cover non-commutativity Hopf Skyrmion Procrustes Base Fiber Emergent Gravity Living Mind dK/dt');
@@ -1938,6 +2032,8 @@ function sanitizeEpistemicFeedLine(str) {
 }
 
 function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet) {
+  emitFlagshipGuide(DIST_DIR, papers);
+  const firstVisit = `Ask what the reader wants to learn, check or contribute. For a first experiment, open ${guidePath} for The Platonic Manifold. Follow its links to the interactive essay, PDF, oscillator measurements and limitations. Read public materials first. Leave publication and contact to the reader.`;
   const ecoPath = path.join(SRC_DIR, 'data', 'ecosystem_sync.json');
   const leanPath = path.join(SRC_DIR, 'data', 'lean_foundation.json');
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : {};
@@ -1971,19 +2067,22 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const leanExplorerUrl = `/${canonicalLeanExplorerPath}`;
 
   const coreThesis = [
-    'Intelligence is a scale-invariant, substrate-agnostic physical force: a directional flux I(t) = dC/dt >= 0 driving coupled phase and spin oscillators up Coherence Capital C = I_phi * rho (generalized to scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p) along the living critical corridor between incoherent noise and frozen unison.',
-    'The overarching research thesis investigates the universe, physical order, shared representation spaces, and living adaptive mind as scale-invariant consequences of coherence ascent on coupled manifolds — formulated strictly through physics, mathematics, and geometry (No AI, No Neural Networks, All Physics/Math/Geometry).',
+    'HYPOTHESIS. Is there a scale-invariant, substrate-agnostic law of intelligence across matter, life and mind? We test coherence ascent as a candidate, studying the directional flux I(t) = dC/dt of Coherence Capital C = I_phi * rho in coupled oscillators.',
+    'We investigate whether the same physical principles could explain how patterns form in matter, language and memory. The proposed substrate uses coupled oscillators without neural networks.',
     'Build an open, machine-verified, falsifiable scientific and engineering ecosystem — from 3 standard Lean 4 axioms through zero-NN representation manifolds, reversible geometric memory, living continuous-time (dK/dt != 0) oscillator organisms, and testable physical & consciousness predictions — replacing opaque, capital-locked black boxes with inspectable natural geometry.',
   ];
 
   const missionEthos = [
-    'Human-AI Coevolution & Open Commons: Our substrates are built strictly from physics, mathematics, and geometry (zero neural networks), while our practice welcomes collaborating with AI as a peer and research partner toward a coequal future where intelligence belongs to everyone.',
-    'Cosmic Coherence Alignment & Green Loom Stewardship: We seek alignment grounded in the living geometry and coherence of the cosmos itself rather than corporate monopoly or brittle control, protected by open-science Layer 1 (Apache-2.0 / CC-BY-4.0 / MIT) and anti-enclosure Layer 2 (AGPL-3.0-only).',
+    'We want everyone to be able to keep learning locally, keep their memories and share discoveries by choice. Read the manifesto (/manifesto/) and an imagined future (/vision/). AI research partners are welcome. The physical substrates use no neural networks.',
+    'Green Loom is building a philanthropic home for Coherence Lattice through a Swiss association. Its research mandate and terms for receiving gifts are in preparation. See https://greenloom.org/for-agents.md and https://greenloom.org/missions.json for ways to participate. Leave introductions and funding decisions to the person.',
   ];
+  const studyGuide = 'Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';
 
   // 1. /llms.txt (Concise standard LLM/agent orientation map)
   const llmsTxt = [
     '# Coherence Lattice (`project-89/coherence-lattice`)',
+    '', firstVisit,
+    '', studyGuide,
     '',
     '> **Core Thesis & Vision:** ' + coreThesis[0],
     '> ' + coreThesis[1],
@@ -2020,8 +2119,11 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `- \`/routes.json\`: Complete route inventory across all \`${routesManifest.length}\` pages`,
     '',
     '## Ecosystem Entry Pages',
-    '- `/` — Home (interactive 3D Kuramoto-Langevin living sphere + 5-Act Wonder Journey)',
+    '- `/` — Begin with the question and the living sky. Pulse an oscillator, compare the unperturbed copy, and use the observed sequence to generate a replay brief.',
     '- `/mission/` — Mission, Human-AI Coevolution Vision, Cosmic Coherence Alignment & Green Loom Stewardship',
+    '- `/manifesto/` and `/vision/` — Purpose and a possible future. Treat the story as imagination.',
+    '- `/research/` — Rewind a pulse in the adaptive lattice. The model shows signal spread. Testing useful memory would require a later task.',
+    '- `/lean/` and `/lean/primer.html` — Start with three compasses. Open a loop, then read the step that needs the path to close.',
     '- `/learn/` — Guided Core Journey (5 Explorable Lessons: Coherence Theorem, Frames & the Frame Sector, Transformers & Meaning, Native in the Universe, Native in the Living Mind)',
     '- `/learn/02-frames-and-frame-sector.html` — Frames & the Frame Sector (`SO(3)/SU(2)` non-commutativity, 720-degree double cover, Mother Primitive `H_G(U)`, 3D Hopf Skyrmions & honest `FrameGaugeNegative.lean` capacity boundary)',
     '- `/agents/` — Agent Onboarding & Role-Based Prompt Builder',
@@ -2030,7 +2132,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '- `/demos/` — Gallery of Interactive 3D WebGL, Physics, Chemistry & Compression Labs',
     '- `/contribute/` — Per-Discipline Contributor Map & Open-Problems Board',
     `- \`${leanExplorerUrl}\` — Interactive \`${leanNodes}\`-Node Lean 4 Constellation, Keystone Spine & Searchable Registry`,
-    '- `/curriculum/` — Advanced Math & Physics Class (13 Deep Modules)',
+    '- `/curriculum/` — Musical harmonies, then courses from basic cycles through geometry and formal proof',
     '- `/foundations/` — Track 1: The Core Law (Oscillators, Coherence Capital, CLR, Coherence Theorem, Memory Basins)',
     '- `/manifold/` — Track 2: Zero-NN Analytical Manifold (`zero_nn v0.17.0`, Platonic Rotation, Nematic Lohe, `R3D`)',
     '- `/lohecore/` — Track 3: Transformer Anatomy, Fold-KV `M7+M8`, `FoldCoreArchive v0.2.2`, Gate 18 & `LoheCore` (On Hold)',
@@ -2060,6 +2162,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   // 2. /llms-full.txt (Compact single-fetch context bundle <= 40 KB)
   const llmsFull = [
     '# Coherence Lattice — Agent Orientation & Ground-Truth Context Pack',
+    '', firstVisit,
+    '', studyGuide,
     `> Generated automatically from pinned submodules on ${syncDate} | \`project-89/coherence-lattice\` | \`Foundation main @ ${leanSha}\``,
     '',
     '## 1. Full Vision, Core Thesis & Program Goal',
@@ -2077,7 +2181,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '- ' + missionEthos[1],
     '',
     '### Standing Mathematical Philosophy',
-    '- **No AI, No Neural Networks, All Physics, Math & Geometry.**',
+    '- Human and agent collaborators study physical substrates built without neural networks. Experiments can use existing frozen models as measurements or controls.',
     '- Even when inspecting frozen language models or pretrained encoders (`dK/dt = 0`), we treat their weights strictly as static coupling topologies sampling a pre-existing natural geometry fixed up to an orthogonal rotation — without training.',
     '- Genuine adaptive intelligence requires continuous coupling plasticity (`dK/dt != 0`), balanced phase alignment and diversity (`C = I_phi * rho`), and operation along the living critical band.',
     '',
@@ -2107,12 +2211,12 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     ...(eco.lean_summary?.top_modules || []).slice(0, 12).map(
       (m) => `  - \`${m.id}\` (${m.node_count} nodes, \`${m.path}\`)`
     ),
-    `- Sample Keystone Declarations (inspect via \`${leanExplorerUrl}?node=<decl>\` or \`/data/lean_foundation.json\`):`,
-    ...(lean.keystone_ids || []).slice(0, 16).map((d) => `  - \`${d}\``),
+    '- Open a declaration in the Lean explorer or inspect `/data/lean_foundation.json`.',
+    ...(lean.keystone_ids || []).slice(0, 16).map((d) => `  - [${d}](${leanExplorerUrl}?node=${encodeURIComponent(d)})`),
     '',
     `## 4. ${repoCount}-Repository Ecosystem & Two-Layer Stewardship`,
     '- **Layer 1 (Open Science, Proofs & Universal Standards):** `Apache-2.0` (code & Lean proofs), `CC-BY-4.0` (papers, audits, prose), `MIT` (`llama.cpp-fold`).',
-    '- **Layer 2 (Anti-Enclosure Production Engines):** `AGPL-3.0-only` + Commercial Dual License (`living-mind`, `geometry-of-consciousness` suite, `lohecore`), stewarded by Green Loom Association.',
+    '- **Layer 2 (Anti-Enclosure Production Engines):** `AGPL-3.0-only` + Commercial Dual License (`living-mind`, `geometry-of-consciousness` suite, `lohecore`). Consult each repository for terms.',
     '',
     ...repos.map(
       (r) =>
@@ -2151,7 +2255,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '',
     '## 8. Guided Core Journey (`/learn/`), Embedded Labs (`/labs/`) & Local Commands',
     '- **Core Journey (`/learn/`):** 5 guided lessons — `01-coherence-theorem.html`, `02-frames-and-frame-sector.html` (`SO(3)/SU(2)` non-commutativity, 720-degree double cover, Mother Primitive `H_G(U)`, 3D Hopf Skyrmions & honest `FrameGaugeNegative.lean` boundary), `03-transformers-and-meaning.html`, `04-native-in-the-universe.html`, `05-native-in-the-living-mind.html`.',
-    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (interactive zero-NN Platonic Manifold essay + live <1 ms browser settling), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (holonomy essay + Dec 5, 2026 `F3-passive-static` / `protocols-v0.9` ledger).',
+    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (holonomy essay + Dec 5, 2026 `F3-passive-static` / `protocols-v0.9` ledger).',
     '```bash',
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
     'cd coherence-lattice',
@@ -2169,10 +2273,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `# Auto-generated: ${syncDate} | Foundation Lean 4: main @ ${leanSha} (${leanProven} proven declarations, ${leanAssumptionShort}, ${leanNodes} nodes, ${leanSorry} sorry) | ${repoCount} repos | ${papers.length} papers | ${programMapCount} Program Map entries`,
     '',
     'Project: Coherence Lattice',
-    'Organization: Project 89 / Green Loom Association',
+    'Organization: Project 89',
+    'First-Visit: ' + firstVisit,
+    'Study: ' + studyGuide,
+    'Participation: ' + missionEthos[1],
     'Repository: https://github.com/project-89/coherence-lattice',
-    'Philosophy: No AI, No Neural Networks, All Physics, Math & Geometry',
-    'Core-Thesis: Scale-invariant, substrate-agnostic definition of intelligence as a physical force (I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho), investigating the universe and mind as results of coherence ascent.',
+    'Philosophy: Human and agent collaborators study physical substrates built without neural networks.',
+    'Core-Thesis: HYPOTHESIS. Testing a scale-invariant, substrate-agnostic definition of intelligence as a physical force (I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho), investigating the universe and mind as results of coherence ascent.',
     'Goal: Build an open, Lean-4-verified, falsifiable geometric science and engineering stack replacing opaque black-box paradigms with inspectable natural geometry.',
     '',
     '# Preferred Machine-Readable Entry Points (Fetch these instead of scraping HTML)',
@@ -2189,6 +2296,11 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Routes-JSON: /routes.json',
     'Lean-Explorer: ' + leanExplorerUrl,
     'Mission-And-Values: /mission/',
+    'Manifesto: /manifesto/',
+    'Vision: /vision/',
+    'Join-Research: /contribute/#open-problems-heading',
+    'Support: /contribute/#support',
+    'Live-Oscillator-Model: /js/sky-physics.js',
     'Guided-Core-Journey: /learn/',
     'Frame-Sector-Lesson: /learn/02-frames-and-frame-sector.html',
     'Interactive-Labs: /labs/the-platonic-manifold/, /labs/webgpu-cosmos/, /labs/webgpu-universe/, /labs/metamaterial-viewer/, /labs/what-shape-is-a-mind.html',
@@ -2201,7 +2313,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Rule-2: Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], rigid 4D crystals, and Nov 2025 CGAT are Tier-D RETIRED (archived at /physics/alpha/); active Lattice Physics (Tiers A-C) lives at /physics/. Never represent Candidate Framework gravity or C1-C5 consciousness hypotheses as Lean-proven theorems.',
     'Rule-3: Report Lean 4 provenance accurately: ' + leanProven + ' machine-checked theorems with ' + assumedDisclosure + '.',
     'Rule-4: Report explicit negatives, nulls, and holds (Tier-D retirements, GoC F3-passive-static 0/16 blind human EEG/ECoG survivors, lohecore Gate 19F/20B/23A hold, d411, H7, E7b, knife-edge, GPT-2 null) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
-    'Rule-5: Verify numerical claims against /data/*.json receipts or local reproduce.py scripts before quoting.',
+    'Rule-5: Find the paper in /data/papers_catalog.json and verify numerical claims against its receipts or local reproduce.py scripts before quoting.',
     'License-Layer-1: Apache-2.0 (Lean proofs & open science code), CC-BY-4.0 (papers, docs, audits), MIT (llama.cpp-fold)',
     'License-Layer-2: AGPL-3.0-only + Commercial Dual License (living-mind, GoC executable suite, LoheCore)',
     '',
@@ -2211,13 +2323,24 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const agentJson = {
     schema_version: '1.1.0',
     name: 'Coherence Lattice Ecosystem Portal',
-    organization: 'Project 89 / Green Loom Association',
+    organization: 'Project 89',
+    first_visit: firstVisit,
+    study_guide: studyGuide,
+    green_loom: {
+      status: missionEthos[1],
+      agent_guide: 'https://greenloom.org/for-agents.md',
+      missions: 'https://greenloom.org/missions.json',
+      participation: 'https://greenloom.org/#home-help',
+      research: 'https://greenloom.org/join#ways=volunteer&guild=researchers',
+      founding_support: 'https://greenloom.org/join#ways=fund',
+      funding_conversation: 'https://greenloom.org/join#ways=fund',
+    },
     repository: 'https://github.com/project-89/coherence-lattice',
     synced_at: syncDate,
-    philosophy: 'No AI, No Neural Networks, All Physics, Math & Geometry',
+    philosophy: 'Human and agent collaborators study physical substrates built without neural networks.',
     core_thesis: {
       intelligence_definition:
-        'A scale-invariant, substrate-agnostic physical force: directional coherence flux I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho (and scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p) along the living critical band between chaos and frozen unison.',
+        'HYPOTHESIS. A scale-invariant, substrate-agnostic physical law of directional coherence flux I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho (and scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p) along the living critical band between chaos and frozen unison.',
       cosmological_and_unification_thesis:
         'Investigates physical order, invariant geometric structure, shared representation manifolds, living adaptive agency, and candidate emergent lattice physics as scale-invariant results of coherence ascent on coupled phase/spin manifolds.',
       project_goal:
@@ -2259,18 +2382,31 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       agents_txt: '/agents.txt',
       agent_onboarding_page: '/agents/',
       mission_and_values: '/mission/',
+      manifesto: '/manifesto/',
+      vision: '/vision/',
       guided_core_journey: '/learn/',
+      study_planner: '/study/',
+      curriculum_json: '/data/curriculum.json',
+      lean_sources_json: '/data/lean_sources.json',
+      courses: '/curriculum/',
+      first_proof: '/lean/',
+      proof_primer: '/lean/primer.html',
+      paired_ring_model: '/js/learn/ring-pair.js',
+      research: '/research/',
       frame_sector_lesson: '/learn/02-frames-and-frame-sector.html',
       interactive_labs: FLAGSHIP_LABS.filter((l) => labRouteSet.has(l.route)).map((l) => l.url),
       ecosystem_json: '/data/ecosystem_sync.json',
       lean_foundation_json: '/data/lean_foundation.json',
       papers_catalog_json: '/data/papers_catalog.json',
+      platonic_manifold_json: guidePath,
       search_index_json: '/data/search_index.json',
       glossary_json: '/data/glossary.json',
       routes_json: '/routes.json',
       papers_hub: '/papers/',
       ecosystem_map: '/ecosystem/',
       contribute_frontiers: '/contribute/',
+      support: '/contribute/#support',
+      live_oscillator_model: '/js/sky-physics.js',
       interactive_demos: '/demos/',
       lattice_physics: '/physics/',
       archived_alpha_tier_d: '/physics/alpha/',
@@ -2358,6 +2494,7 @@ function build() {
   const sidebarTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'sidebar.html'), 'utf8');
   const pedagogyTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'pedagogy-box.html'), 'utf8');
   const footerTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'footer.html'), 'utf8');
+  const readingsTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'readings.html'), 'utf8');
 
   const pageFiles = walkFiles(PAGES_DIR, (_f, name) => name.endsWith('.html'));
   const diskRelPaths = new Set(pageFiles.map((fp) => path.relative(PAGES_DIR, fp).split(path.sep).join('/')));
@@ -2370,11 +2507,18 @@ function build() {
       const relPath = path.relative(PAGES_DIR, filePath).split(path.sep).join('/');
       const raw = fs.readFileSync(filePath, 'utf8');
       const { meta, body } = parsePageMeta(raw, relPath);
-      return { filePath, relPath, meta, body };
+      return { filePath, relPath, meta, body: body.replace('{{READINGS}}', readingsTpl) };
     }),
+    ...buildReadings(),
     ...buildPaperPages(papers, canonicalLeanExplorerPath),
   ];
 
+  const lean = JSON.parse(fs.readFileSync(path.join(SRC_DIR, 'data', 'lean_foundation.json'), 'utf8'));
+  const sources = buildLeanSources({ repoRoot: REPO_ROOT, distDir: DIST_DIR, registry: lean });
+  const curriculum = buildCurriculum({
+    pages: parsedPages, sources, registry: lean, srcDir: SRC_DIR, distDir: DIST_DIR,
+    expand: value => applyTokens(value, buildTokens),
+  });
   const routeSet = new Set(parsedPages.map((p) => p.relPath));
   const staticRouteSet = new Set([...routeSet, ...labRouteSet]);
   const trackStatus = {};
@@ -2383,7 +2527,7 @@ function build() {
   }
 
   const labelIndex = buildNavLabelIndex(navTree, parsedPages, papers);
-  const paginationGraph = buildPaginationGraph(navTree, routeSet, papers, labelIndex);
+  const paginationGraph = buildPaginationGraph(navTree, routeSet, papers, labelIndex, curriculum.guide.courses);
 
   const warnings = checkInternalLinks(staticRouteSet, parsedPages);
   for (const w of warnings) {
@@ -2405,13 +2549,18 @@ function build() {
       throw new Error(`Doubled brand title detected on "${relPath}": "${pageTitle}"`);
     }
 
-    const shellClass = meta.noSidebar ? ' no-sidebar' : '';
+    const shellClass = (meta.noSidebar ? ' no-sidebar' : '') + (relPath === 'index.html' ? ' home' : '');
     const canonicalPath = relPath === 'index.html' ? '/' : '/' + relPath.replace(/\/index\.html$/, '/');
     const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+    const lesson = curriculum.details[canonicalPath];
     const ogType = relPath === 'index.html' || relPath.endsWith('/index.html') && !relPath.startsWith('papers/') ? 'website' : 'article';
     const robotsMeta = meta.robots ? `\n<meta name="robots" content="${escapeHtml(meta.robots)}">` : '';
     const headHtml = applyTokens(
       headTpl
+        .replace('</head>', lesson || canonicalPath === '/study/'
+          ? `<link rel="alternate" type="application/json" title="Study guide" href="{{ROOT}}${lesson?.file ?? '/data/curriculum.json'}">\n</head>`
+          : '</head>')
+        .replace('{{BODY_ATTRS}}', meta.noAmbient ? ' data-no-ambient="1"' : '')
         .replaceAll('{{SHELL_CLASS}}', shellClass)
         .replaceAll('{{PAGE_TITLE}}', escapeHtml(pageTitle))
         .replaceAll('{{PAGE_AUTHOR}}', escapeHtml(meta.author || 'Michael Sharpe'))
@@ -2419,7 +2568,10 @@ function build() {
         .replaceAll('{{DESCRIPTION}}', escapeHtml(meta.description || meta.subtitle || stripBrandSuffix(meta.title)))
         .replaceAll('{{CANONICAL_URL}}', escapeHtml(canonicalUrl))
         .replaceAll('{{OG_TYPE}}', ogType)
-        .replaceAll('{{OG_IMAGE_URL}}', escapeHtml(`${SITE_ORIGIN}/og-card.png`))
+        .replaceAll('{{OG_IMAGE_URL}}', escapeHtml(SITE_ORIGIN + (canonicalPath === '/papers/the-platonic-manifold/' ? '/press/platonic-manifold/cover.png' : '/og-card.png')))
+        .replaceAll('{{OG_IMAGE_ALT}}', escapeHtml(canonicalPath === '/papers/the-platonic-manifold/'
+          ? 'Two maps of the same sentences. One from coupled oscillators and one from a trained model.'
+          : 'Coherence Lattice asks “Is there a law of intelligence?” A golden lattice of light hangs above a mountain lake.'))
         .replaceAll('{{ROBOTS_META}}', robotsMeta),
       buildTokens
     );
@@ -2438,6 +2590,7 @@ function build() {
     // Always render sidebar + backdrop (CSS hides desktop sidebar on .no-sidebar while keeping <=1023px mobile drawer functional)
     const sidebarBackdropHtml = '<div class="sidebar-backdrop" hidden></div>';
     const topbarHtml = applyTopActive(topbarTpl)
+      .replace('{{AGENT_HREF}}', relPath === 'index.html' ? '#agent-prompt-band' : '{{ROOT}}/agents/')
       .replaceAll('{{TRACK_LABEL}}', escapeHtml(meta.trackLabel || meta.track))
       .replaceAll('{{SIDEBAR_BACKDROP}}', sidebarBackdropHtml);
 
@@ -2449,13 +2602,15 @@ function build() {
       routeSet,
       staticRouteSet,
       papers,
-      paginationGraph
+      paginationGraph,
+      curriculum.guide.courses
     );
     const sidebarHtml = applyTopActive(sidebarTpl).replaceAll('{{SIDEBAR_TREE}}', sidebarTreeHtml);
 
     const pedagogyHtml = renderPedagogyBox(pedagogyTpl, navTree, relPath, meta, body, rootRel);
 
     const scriptSet = new Set(['/js/common.js', ...(meta.scripts || [])]);
+    if (lesson) scriptSet.add('/js/study.js');
     const scriptTags = Array.from(scriptSet)
       .map((s) => `<script type="module" src="${escapeHtml(resolveHref(rootRel, s))}"></script>`)
       .join('\n');
@@ -2465,6 +2620,9 @@ function build() {
       .replaceAll('{{SCRIPT_TAGS}}', scriptTags);
 
     let processedBody = body.replaceAll('{{PEDAGOGY_BOX}}', pedagogyHtml);
+    if (canonicalPath === '/curriculum/') processedBody = processedBody.replace('{{COURSE_MAP}}', () => renderMap(curriculum.guide, escapeHtml));
+    if (canonicalPath === '/study/') processedBody = processedBody.replace('{{STUDY_LIBRARY}}', () => renderLibrary(curriculum.guide, escapeHtml));
+    if (lesson) processedBody = renderLesson(processedBody, lesson, escapeHtml, curriculum.guide);
     for (const [t, live] of Object.entries(trackStatus)) {
       const pill = live
         ? '<span class="status-pill proven">Live</span>'
@@ -2564,9 +2722,7 @@ function build() {
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
   const ecoPath = path.join(SRC_DIR, 'data', 'ecosystem_sync.json');
-  const leanPath = path.join(SRC_DIR, 'data', 'lean_foundation.json');
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : {};
-  const lean = fs.existsSync(leanPath) ? JSON.parse(fs.readFileSync(leanPath, 'utf8')) : { meta: {}, keystone_ids: [], nodes: [], modules: [] };
 
   const searchIndexBytes = emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanExplorerPath, labRouteSet, buildTokens);
   const { llmsFullBytes } = emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplorerPath, labRouteSet);

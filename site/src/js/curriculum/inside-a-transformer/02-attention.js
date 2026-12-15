@@ -9,18 +9,20 @@ wireEquation('eq-attn', {
   sm: {
     name: 'Causal Softmax Competition',
     pronounce: '"causal softmax of beta q-i dot k-j"',
-    description: 'Boltzmann weights over earlier positions $\\ell \\le i$ controlled by inverse temperature $\\beta$. Note the equivalence to Boltzmann/Nematic partition weights.',
+    description: 'Boltzmann weights over allowed positions $\\ell \\le i$ controlled by inverse temperature $\\beta$. A tie stays a tie for any sharpness.',
     link: '/lohecore/03-fold-kv-and-ir-radar.html',
     linkLabel: 'Directed transport in Track 3 §03 →',
   },
   out: {
     name: 'Δx_i — head write into the residual stream',
     pronounce: '"delta x sub i"',
-    description: 'Weighted blend of value vectors $v_j$ added onto token $i$’s shared residual field.',
+    description: 'For this single-head example we omit the output projection. The result is a weighted blend of value vectors $v_j$ added onto token $i$’s shared residual field.',
     link: '/curriculum/inside-a-transformer/sections/03-residual-stream.html',
     linkLabel: 'Next: Residual Stream →',
   },
 });
+
+import { steerWords } from './keyboard.js';
 
 function canvasPos(canvas, W, e) {
   const rect = canvas.getBoundingClientRect();
@@ -49,6 +51,7 @@ function canvasPos(canvas, W, e) {
     { a: 4.10, label: 'mat' },
     { a: 5.30, label: 'on' },
   ];
+  steerWords(canvas, toks, 0, (word, turn) => { word.a -= turn * Math.PI / 36; });
   const PITCH = [0, 196, 233, 262, 311];
   const voices = makeVoices(sound, toks.length - 1, { freq: 233 });
 
@@ -146,6 +149,9 @@ function canvasPos(canvas, W, e) {
     { label: 'mat', x: 0.92, dir: 0.55 },
   ];
   const LI = 2;
+  steerWords(canvas, toks.filter((t) => !t.listener), 4, (word, turn) => {
+    word.x = Math.max(0, Math.min(1, word.x + turn * 0.025));
+  });
   const X0 = 70, X1 = 610;
   const tx = (t) => X0 + t.x * (X1 - X0);
 

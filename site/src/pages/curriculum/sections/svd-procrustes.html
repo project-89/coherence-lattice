@@ -5,14 +5,37 @@
   "trackLabel": "Track 0 · Toolkit",
   "subtitle": "Every linear map is rotate–stretch–rotate — and Procrustes snaps two manifolds together in one closed-form step",
   "description": "Closed-form 2×2 analytic SVD, 2D/3D Jacobi-SVD Orthogonal Procrustes rigid-rotation solver Q* = UV^T, and spectral participation ratio d_eff explorer.",
-  "prev": { "label": "07. Rotation Groups SO(D)", "href": "/curriculum/sections/07-rotation-groups.html" },
-  "next": { "label": "Free Energy, Entropy & Liquid Crystals", "href": "/curriculum/sections/free-energy-entropy.html" },
+  "prev": {
+    "label": "07. Rotation Groups SO(D)",
+    "href": "/curriculum/sections/07-rotation-groups.html"
+  },
+  "next": {
+    "label": "Free Energy, Entropy & Liquid Crystals",
+    "href": "/curriculum/sections/free-energy-entropy.html"
+  },
   "prerequisites": [
-    { "label": "01. Rotations", "href": "/curriculum/sections/01-rotations.html" },
-    { "label": "07. Rotation Groups SO(D)", "href": "/curriculum/sections/07-rotation-groups.html" }
+    {
+      "label": "01. Rotations",
+      "href": "/curriculum/sections/01-rotations.html"
+    },
+    {
+      "label": "07. Rotation Groups SO(D)",
+      "href": "/curriculum/sections/07-rotation-groups.html"
+    },
+    {
+      "href": "/curriculum/maths/07-matrices.html",
+      "label": "Matrices"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": ["/js/curriculum/svd-procrustes.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "evidence"
+  ],
+  "scripts": [
+    "/js/curriculum/svd-procrustes.js"
+  ]
 }
 @endmeta -->
 
@@ -24,15 +47,15 @@
   <span class="section-num">primer &middot; intermediate</span>
 </nav>
 
-<h1>Singular Values, SVD &amp; Orthogonal Procrustes<span class="subtitle">Every linear map is rotate&ndash;stretch&ndash;rotate &mdash; and Procrustes solves alignment analytically</span></h1>
+<h1>Singular Values, SVD &amp; Orthogonal Procrustes<span class="subtitle">Orthogonal changes of frame can include a reflection</span></h1>
 
 <p class="lead">
-  In <a href="{{ROOT}}/curriculum/sections/01-rotations.html">Primer 01</a> you aligned two star maps by turning a slider by hand. How do you find the exact optimal rotation across $109$ or $768$ dimensions instantaneously, with zero search loops or iterative fitting? You factor a matrix into its <strong>Singular Value Decomposition (SVD)</strong> and strip away the stretch.
+  In <a href="{{ROOT}}/curriculum/sections/01-rotations.html">the star maps</a> you turned a dial by hand. Now imagine that each star has hundreds of coordinates. The singular value decomposition, or SVD, gives an orthogonal alignment from one matrix of paired observations. The formula has a closed form. The numerical routine here finds the axes by successive small rotations.
 </p>
 
 {{PEDAGOGY_BOX}}
 
-<h2>1. Every Linear Map Is Rotate &rarr; Stretch &rarr; Rotate</h2>
+<h2>1. Choose axes, stretch, then change frame</h2>
 
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
@@ -85,7 +108,7 @@
   <canvas id="canvas-procrustes" width="680" height="350"></canvas>
   <div class="controls" id="procrustes-controls">
     <div class="control">
-      <label for="proc-noise"><span>Noise $\sigma_{\text{noise}}$</span> <span class="val" id="proc-noise-val">0.08</span></label>
+      <label for="proc-noise"><span>Maximum noise per coordinate</span> <span class="val" id="proc-noise-val">0.08</span></label>
       <input type="range" id="proc-noise" min="0" max="0.4" step="0.01" value="0.08">
     </div>
     <div class="control-actions">
@@ -147,14 +170,14 @@
   </div>
   <div class="eq-provenance">
     <span>Lean 4:</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.PlatonicProcrustes.exists_real_svd"><code>exists_real_svd</code></a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.exists_real_svd"><code>exists_real_svd</code></a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code></a>
   </div>
 </div>
 
 <div class="flag-callout">
   <span class="flag-label">Layer 4 &middot; Lean 4 &amp; Honest Boundary</span>
   <span class="status-pill proven">PROVEN (Lean 4)</span>
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.PlatonicProcrustes.exists_real_svd"><code>exists_real_svd</code> &rarr;</a> and
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code> &rarr;</a> machine-verify real SVD existence and global $O(D)$ Procrustes optimality with $0$ <code>sorry</code>. <strong>Boundary:</strong> unconstrained $O(D)$ Procrustes permits reflections ($\det Q^\star = -1$); enforcing proper rotations $SO(D)$ requires the Kabsch sign flip on the smallest singular vector. See <a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01</a> and <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Track 3 &sect;02</a>.
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.exists_real_svd"><code>exists_real_svd</code> &rarr;</a> and
+  <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code> &rarr;</a> machine-verify real SVD existence and global $O(D)$ Procrustes optimality with $0$ <code>sorry</code>. <strong>Boundary:</strong> unconstrained $O(D)$ Procrustes permits reflections ($\det Q^\star = -1$); enforcing proper rotations $SO(D)$ requires the Kabsch sign flip on the smallest singular vector. See <a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01</a> and <a href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">Track 3 &sect;02</a>.
 </div>

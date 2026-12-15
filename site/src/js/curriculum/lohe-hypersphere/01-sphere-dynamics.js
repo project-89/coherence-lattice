@@ -146,6 +146,7 @@ function orderParam(X) {
   const N = 40;
   let K = parseFloat(kSlider.value);
   let mode = 'uniform';
+  let startingDirections;
   let X = [], axes = [], speeds = [];
 
   function reseed() {
@@ -155,6 +156,7 @@ function orderParam(X) {
       axes.push(randUnit());
       speeds.push(0.1 + Math.random() * 0.3);
     }
+    startingDirections = X.map(v => v.slice());
   }
   reseed();
 
@@ -166,8 +168,13 @@ function orderParam(X) {
   };
   function setMode(m) {
     mode = m;
-    for (const [name, b] of Object.entries(btns)) b.classList.toggle('primary', name === m);
+    X = startingDirections.map(v => v.slice());
+    for (const [name, b] of Object.entries(btns)) {
+      b.classList.toggle('primary', name === m);
+      b.setAttribute('aria-pressed', String(name === m));
+    }
   }
+  setMode(mode);
   btns.uniform.addEventListener('click', () => setMode('uniform'));
   btns.two.addEventListener('click', () => setMode('two'));
   btns.agree.addEventListener('click', () => setMode('agree'));
@@ -222,11 +229,15 @@ function orderParam(X) {
     ctx.fillText(R.toFixed(3), rx, 234);
 
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif';
-    ctx.fillText('clusters (25° radius)', rx, 275);
+    ctx.fillText('groups (≈26° radius)', rx, 275);
     ctx.fillStyle = palette.orange; ctx.font = '600 22px "SF Mono", monospace';
     ctx.fillText(String(nc), rx, 302);
 
-    readout.textContent = `R = ${R.toFixed(3)} · clusters = ${nc}`;
+    const local = mode === 'two'
+      ? ' · blue R = ' + orderParam(X.slice(0, half)).toFixed(3) +
+        ' · orange R = ' + orderParam(X.slice(half)).toFixed(3)
+      : '';
+    readout.textContent = 'Global R = ' + R.toFixed(3) + local + ' · groups ≈ ' + nc;
 
     voices.set(0, CHORD[0], R); voices.set(1, CHORD[1], R); voices.set(2, CHORD[2], R);
   }

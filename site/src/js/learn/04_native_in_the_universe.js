@@ -1,6 +1,6 @@
 /**
  * 04_native_in_the_universe.js — Lesson 04: Native in the Universe
- * 2D coupled harmonic lattice with an emergent coherence well (curved local tetrads /
+ * 2D coupled harmonic lattice with a prescribed slower region (curved local tetrads /
  * acoustic metric g_mu_nu) that genuinely bends a live propagating wave packet via
  * exact discrete wave PDE dynamics (zero fake trajectories).
  * Wired via EquationBridge to #eq-learn-emergent-gravity.
@@ -13,72 +13,6 @@ import {
   palette,
   getTheme,
 } from '../common.js';
-
-function parseCanvasFont(fontStr) {
-  const m = String(fontStr || '11px monospace').match(/^(.*?)(\d+(?:\.\d+)?)px(.*)$/);
-  if (!m) return { prefix: '', size: 11, suffix: ' monospace' };
-  return { prefix: m[1], size: parseFloat(m[2]), suffix: m[3] };
-}
-
-function drawSub(ctx, base, sub, x, y, opts = {}) {
-  const baseFont = ctx.font;
-  const { prefix, size, suffix } = parseCanvasFont(baseFont);
-  const subSize = Math.max(7.2, +(size * (opts.subScale || 0.72)).toFixed(2));
-  const subFont = `${prefix}${subSize}px${suffix}`;
-  const prevAlign = ctx.textAlign;
-  ctx.textAlign = 'left';
-  let curX = x;
-  if (base) {
-    ctx.fillText(base, curX, y);
-    curX += ctx.measureText(base).width;
-  }
-  if (sub) {
-    ctx.font = subFont;
-    curX += 0.3;
-    ctx.fillText(sub, curX, y + size * (opts.dyEm || 0.28));
-    curX += ctx.measureText(sub).width + 0.4;
-    ctx.font = baseFont;
-  }
-  ctx.textAlign = prevAlign;
-  return curX;
-}
-
-function measureMathRuns(ctx, runs) {
-  const baseFont = ctx.font;
-  const { prefix, size, suffix } = parseCanvasFont(baseFont);
-  const subFont = `${prefix}${Math.max(7.2, +(size * 0.72).toFixed(2))}px${suffix}`;
-  let w = 0;
-  for (const r of runs) {
-    if (typeof r === 'string') {
-      w += ctx.measureText(r).width;
-    } else {
-      if (r.base) w += ctx.measureText(r.base).width;
-      if (r.sub) {
-        ctx.font = subFont;
-        w += ctx.measureText(r.sub).width + 0.7;
-        ctx.font = baseFont;
-      }
-    }
-  }
-  return w;
-}
-
-function drawMathRuns(ctx, runs, x, y, align = 'left') {
-  const prevAlign = ctx.textAlign;
-  const totalW = align === 'left' ? 0 : measureMathRuns(ctx, runs);
-  let curX = align === 'center' ? x - totalW * 0.5 : align === 'right' ? x - totalW : x;
-  ctx.textAlign = 'left';
-  for (const r of runs) {
-    if (typeof r === 'string') {
-      ctx.fillText(r, curX, y);
-      curX += ctx.measureText(r).width;
-    } else {
-      curX = drawSub(ctx, r.base || '', r.sub || '', curX, y);
-    }
-  }
-  ctx.textAlign = prevAlign;
-  return curX;
-}
 
 function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
   const ctx = canvas.getContext('2d');
@@ -333,23 +267,16 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
   }
 
   function syncButtons() {
-    btnFlat?.classList.toggle('primary', wellPct <= 4);
-    btnCurved?.classList.toggle('primary', wellPct > 4);
+    btnFlat?.classList.toggle('primary', wellPct === 0);
+    btnCurved?.classList.toggle('primary', wellPct > 0);
   }
 
   function updateStatus() {
     if (valEl) valEl.textContent = `${Math.round(wellPct)}%`;
     if (!statusEl) return;
-    const m = wellPct / 100;
-    const nPeak = 1 + N_GAIN * m;
-    if (wellPct <= 2) {
-      statusEl.textContent =
-        `Flat Vacuum (n = 1.00): uniform coupling lattice \u2192 wave packet travels dead straight (deflection = 0.0\u00b0).`;
-    } else {
-      const shownAngle = Math.abs(deflectionDeg);
-      statusEl.innerHTML =
-        `Coherence Well (n<sub>core</sub> = ${nPeak.toFixed(2)}): local metric curves wavefront by ${shownAngle.toFixed(1)}\u00b0 without any added force law.`;
-    }
+    statusEl.textContent = wellPct === 0
+      ? 'The pulse crosses a field with the same wave speed everywhere.'
+      : 'The wave travels more slowly near the centre. Watch the gold line.';
   }
 
   function setWell(pct, relaunch = true) {
@@ -388,7 +315,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
             const dx = p1[0] - p0[0];
             const dy = p1[1] - p0[1];
             if (dx > 0.2) {
-              const rawAng = wellPct <= 2 ? 0 : (Math.atan2(dy, dx) * 180) / Math.PI;
+              const rawAng = (Math.atan2(dy, dx) * 180) / Math.PI;
               deflectionDeg = deflectionDeg * 0.72 + rawAng * 0.28;
             }
           }
@@ -434,25 +361,17 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
     ctx.fillStyle = palette.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Header (real typographic g_μν subscript, >= 11px CSS-equivalent on mobile!)
     ctx.fillStyle = palette.textSoft;
-    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    drawMathRuns(
-      ctx,
-      compact
-        ? ['Metric ', { base: 'g', sub: '\u03bc\u03bd' }, ': Wave Lensing']
-        : ['Emergent Lattice Metric ', { base: 'g', sub: '\u03bc\u03bd' }, ': Wave-Packet Geodesic Lensing'],
-      padL,
-      compact ? 21 : 24,
-      'left'
-    );
+    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Wave path', padL, compact ? 21 : 24);
 
     ctx.fillStyle = palette.textFaint;
     ctx.font = '11.5px "SF Mono", "IBM Plex Mono", monospace';
     ctx.textAlign = 'right';
-    const shownAngle = wellPct <= 2 ? 0 : Math.abs(deflectionDeg);
+    const shownAngle = Math.abs(deflectionDeg);
     ctx.fillText(
-      compact ? `Deflection: ${shownAngle.toFixed(1)}\u00b0` : `Measured deflection: ${shownAngle.toFixed(1)}\u00b0`,
+      compact ? `Bend ${shownAngle.toFixed(1)}\u00b0` : `Estimated bend ${shownAngle.toFixed(1)}\u00b0`,
       W - padL,
       compact ? 21 : 24
     );
@@ -496,7 +415,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
 
     // 2. Coherence Well concentric metric contours
     const [wx, wy] = gridToCanvas(WELL_VX, WELL_VY);
-    if (m > 0.02) {
+    if (m > 0) {
       const hlWell = focusedSym === 'C' || focusedSym === 'g_mu_nu' || focusedSym === 'n_hopf';
       const radii = [24, 48, 76, 108].map((r) => r * wellScale);
       radii.forEach((r, idx) => {
@@ -536,7 +455,7 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
       ctx.fillStyle = palette.orange;
       ctx.font = '600 11px "SF Mono", "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('Coherence Well', wx, wy + 4);
+      ctx.fillText('Slow region', wx, wy + 4);
     }
 
     // 3. Flat-space straight reference path (dashed horizontal)
@@ -603,31 +522,10 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
       ctx.fill();
     }
 
-    // Bottom quiet caption (real typographic subscripts, zero raw underscores, >= 11px on mobile!)
-    ctx.fillStyle = palette.textFaint;
-    ctx.font = '11px "SF Mono", "IBM Plex Mono", monospace';
-    const nCore = 1 + N_GAIN * m;
-    if (compact) {
-      drawMathRuns(
-        ctx,
-        [`n(0) = ${nCore.toFixed(2)} \u00b7 `, { base: 'c', sub: 'core' }, ' / ', { base: 'c', sub: '0' }, ` = ${(1 / nCore).toFixed(2)}`],
-        padL,
-        H - 26,
-        'left'
-      );
-      ctx.textAlign = 'left';
-      ctx.fillText('Candidate Framework (Tiers A\u2013D)', padL, H - 10);
-    } else {
-      drawMathRuns(
-        ctx,
-        [`Local acoustic index n(0) = ${nCore.toFixed(2)} \u00b7 `, { base: 'c', sub: 'core' }, ' / ', { base: 'c', sub: '0' }, ` = ${(1 / nCore).toFixed(2)}`],
-        padL,
-        H - 12,
-        'left'
-      );
-      ctx.textAlign = 'right';
-      ctx.fillText('Candidate Framework (Tiers A\u2013D)', W - padL, H - 12);
-    }
+    ctx.fillStyle = palette.textSoft;
+    ctx.font = '12px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Speed at centre · ' + Math.round(100 / (1 + N_GAIN * m)) + '% of full speed', padL, H - 15);
   }
 
   wireEquationBridge('eq-learn-emergent-gravity', {
@@ -639,12 +537,12 @@ function createResponsiveCanvas(canvas, desktopW, desktopH, mobileHeightFn) {
       const k = normalizeSym(sym);
       const m = wellPct / 100;
       const nCore = 1 + N_GAIN * m;
-      const shownAngle = wellPct <= 2 ? 0 : Math.abs(deflectionDeg);
+      const shownAngle = Math.abs(deflectionDeg);
       if (k === 'g_mu_nu') return `Live: n(0) = ${nCore.toFixed(2)} \u00b7 deflection = ${shownAngle.toFixed(1)}\u00b0`;
-      if (k === 'Kij') return `Live: Well density = ${Math.round(wellPct)}% (wave speed ${(1 / nCore).toFixed(2)}\u00d7)`;
-      if (k === 'C') return `Live: Core coherence well = ${(0.25 + 0.65 * m).toFixed(2)}`;
-      if (k === 'n_hopf') return `Live: Skyrmion well density = ${m.toFixed(2)}`;
-      if (k === 'H_mother') return `Live: Geodesic deflection \u03b4\u03b8 = ${shownAngle.toFixed(1)}\u00b0`;
+      if (k === 'Kij') return `Slow-region setting ${Math.round(wellPct)}% (wave speed ${(1 / nCore).toFixed(2)}\u00d7)`;
+      if (k === 'C' || k === 'n_hopf' || k === 'H_mother') {
+        return 'Part of the research hypothesis. The acoustic model does not compute this quantity.';
+      }
       return null;
     },
   });

@@ -25,20 +25,19 @@
   <span class="section-num">Section 02 &middot; Holonomy &amp; Strange Loops</span>
 </nav>
 
-<h1>A Riverbed and a River: Holonomy &amp; Strange Loops<span class="subtitle">Why walking a closed loop on a curved surface twists your compass—and carries geometric memory</span></h1>
+<h1>An arrow comes home<span class="subtitle">Can you return to your starting point with a different direction?</span></h1>
 
-<p class="lead">
-  Think of a river and its bed. The water is the active trajectory; the riverbed is the coupling field $K_{ij}$. In frozen substrates ($dK/dt = 0$), the riverbed never adapts between prompts—on <code>Pythia-410M</code> Arm B, static structural geometry saturates between $0.3\text{B}$ and $4\text{B}$ tokens. In a living substrate ($dK/dt \neq 0$), trajectory and riverbed co-evolve, leaving curvature memory around closed loops.
+<p class="lead">Imagine sliding an arrow around a globe. Keep it flat against the surface. At each corner change the direction of your walk without swiveling the arrow. When you return, will the arrow still point the way it did at the start?
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="hol-globe-sec">
-  <h2 id="hol-globe-sec">1. See &amp; Touch First: 3D Levi-Civita Triangle Globe</h2>
+  <h2 id="hol-globe-sec">1. Carry the arrow</h2>
   <div class="pedagogy-card">
     <p class="no-indent" style="margin-bottom:0;">
-      <strong>The Intuition:</strong> Walk straight ahead around a geodesic triangle on Earth—east along the equator, up to a peak latitude, and straight back to your starting point—keeping a compass arrow pointing &ldquo;straight ahead&rdquo; at every step. On a flat floor, the arrow comes back unchanged ($0^\circ$). On a curved 3D sphere, it comes back <strong>twisted by the exact solid angle $\Omega$ enclosed by your loop</strong>. Drag the 3D globe below to inspect it from any side, or adjust loop width and peak latitude.
-    </p>
+      Choose a loop width of $90^\circ$ and leave the peak at the North Pole. Predict the turn, then choose <strong>Carry the arrow</strong>. Repeat on the flat floor. This rule for carrying a direction without adding a twist is called <em>parallel transport</em>. The change left after a round trip is <em>holonomy</em>.
+</p>
   </div>
 
   <figure class="interactive-panel" id="fig-globe">
@@ -57,17 +56,18 @@
       <button type="button" id="play" class="primary">Carry the arrow</button>
     </div>
     <figcaption>
-      Drag the sphere directly to orbit in 3D. Every edge of the blue loop is a true great-circle geodesic; discrete Levi-Civita transport twists the orange vector by the shaded solid angle $\Omega$.
-      <span class="readout" id="globe-readout">Back at start: arrow twisted 70.0° = solid angle Ω.</span>
+      Drag the globe to change your view. The sides follow great circles. On a unit sphere the magnitude of the turn in radians matches the area enclosed by these triangles. Lower the peak and compare the two independent calculations.
+      <span class="readout" id="globe-readout">The arrow returns with a turn of 70°.</span>
     </figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="hol-pi1-sec">
-  <h2 id="hol-pi1-sec">2. Play &amp; Explore: Which Shapes Hold a Loop? ($\pi_1$)</h2>
+  <h2 id="hol-pi1-sec">2. Can you shrink the path to a point?</h2>
   <p class="no-indent">
-    For a trajectory to return &ldquo;the same, yet changed by what it encircled,&rdquo; the manifold&rsquo;s <dfn class="glossary-term" data-term="topology">fundamental group</dfn> $\pi_1(\mathcal{M})$ must support non-contractible cycles. A sphere $S^2$ shrinks every loop to a point ($\pi_1(S^2) = 0$); a torus $T^2$ ($\pi_1(T^2) = \mathbb{Z} \times \mathbb{Z}$) carries two independent winding counts. Drag the 3D shapes below to orbit them.
-  </p>
+    A rubber band on a sphere can shrink to a point without breaking or leaving the surface. Yet the arrow on that sphere returned twisted. <strong>Winding and holonomy answer different questions.</strong> Winding asks whether you can undo the loop. Holonomy asks what happened to a direction along the way.</p>
+  <p>The <a href="{{ROOT}}/curriculum/topology-manifolds/">fundamental group</a> $\pi_1$ records how loops can deform. On a circle one integer counts turns. On a torus there are two counts, one around the central hole and one around the tube. On a sphere every loop contracts.
+</p>
 
   <figure class="interactive-panel" id="fig-loop">
     <canvas id="canvas-loop" width="680" height="360" aria-label="Comparison of loops on S1 circle, S2 sphere, and T2 torus"></canvas>
@@ -79,7 +79,7 @@
     <figcaption id="loop-cap"></figcaption>
   </figure>
 
-  <h3>Latitude-Loop Holonomy &amp; Compass</h3>
+  <h3>A loop at constant latitude</h3>
   <figure class="interactive-panel" id="fig-hol">
     <canvas id="canvas-hol" width="680" height="360" aria-label="Latitude loop holonomy on curved sphere vs flat patch"></canvas>
     <div class="controls" id="hol-controls">
@@ -87,14 +87,15 @@
       <button type="button" id="hol-curved" class="primary">Curved (sphere)</button>
     </div>
     <figcaption>
-      Drag the $S^2$ globe on the left to orbit in 3D. Faint arrow marks start orientation; orange arrow tracks transported direction.
+      Colatitude is the angle down from the North Pole. Increase it to enclose more area. The dial illustrates the final turn by spreading it evenly over a lap. The readout gives the prediction for a complete lap.
       <span class="readout" id="hol-readout">Ω = 0.00 sr · holonomy = 0° · 𝓘(γ) = 0.00</span>
     </figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="hol-formal-sec">
-  <h2 id="hol-formal-sec">3. Formal Math &amp; Lean 4 Holonomy Obstruction</h2>
+  <h2 id="hol-formal-sec">3. What would count as a memory?</h2>
+  <p>Even a fixed sphere gives the arrow a record of its path. The sphere itself has learned nothing. For an adaptive memory we would need to show that an earlier trip changed what happens to a later traveler under the same conditions.</p>
   <details class="math-expander">
     <summary><span>Self-Observation Index $\mathcal{I}(\gamma)$ &amp; Lean 4 Curvature Theorems</span></summary>
     <div class="equation-block" id="eq-holonomy">
@@ -113,7 +114,7 @@
       <div class="eq-detail"></div>
       <div class="eq-howitworks">
         <span class="label">In words</span>
-        On a 2D sphere ($D=2$), a closed latitude loop at colatitude $\theta_L$ accumulates holonomy angle $\Delta = \Omega = 2\pi(1-\cos\theta_L)$, simplifying to $\mathcal{I}(\gamma) = (1 - \cos\Delta)\,(L/\pi)$. While the scalar $\mathcal{I}(\gamma)$ is an operational empirical index, the underlying curved-space holonomy obstruction is machine-checked in Lean 4.
+        On a unit sphere the tangent plane has dimension $D=2$. A latitude loop at colatitude $\theta_L$ encloses a cap with solid angle $\Omega=2\pi(1-\cos\theta_L)$. For this orientation the turn is $\Delta=\Omega$ modulo a full revolution. The proposed score becomes $(1-\cos\Delta)L/\pi$ using the sphere’s intrinsic diameter $\pi$. Reversing the trip reverses the signed turn while leaving the score unchanged. Lean checks the linked results for particular transport models. The score itself remains a proposal.
       </div>
       <div class="eq-provenance">
         <span>Lean 4:</span>
@@ -132,5 +133,5 @@
 
 <div class="flag-callout">
   <span class="flag-label">Instrument Status (GoC v0.6.0+)</span>
-  Earlier curvature battery <code>C3'</code> failed its noisy calibration ruler and remained <code>NOT_RUN</code> on GPT-2, and an exploratory <code>C3''</code> pass on Pythia-410M Arm B was struck for a sentinel bug. Cured <code>C3''</code> subsequently passed calibration (<code>protocols-v0.4</code>, $S^2 +0.997$, $H^2 -0.743$), measured GPT-2 small as flat/null ($K=-0.011$), and returned <code>0/14</code> intrinsic passive curvature NULL on blind direct-cortex human ECoG (<code>PRIOS</code>)—motivating our 27 Lean 4 GoC invariance theorems and the perturbational <code>protocols-v0.9</code> pivot.
+  Earlier curvature battery <code>C3'</code> failed its noisy calibration ruler and remained <code>NOT_RUN</code> on GPT-2, and an exploratory <code>C3''</code> pass on Pythia-410M Arm B was struck for a sentinel bug. Cured <code>C3''</code> subsequently passed calibration (<code>protocols-v0.4</code>, $S^2 +0.997$, $H^2 -0.743$), measured GPT-2 small as flat/null ($K=-0.011$), and returned <code>0/14</code> intrinsic passive curvature NULL on blind direct-cortex human ECoG (<code>PRIOS</code>). These results motivated a change to perturbation tests in <code>protocols-v0.9</code>.
 </div>

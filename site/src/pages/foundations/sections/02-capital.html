@@ -3,7 +3,7 @@
   "title": "Coherence Capital",
   "track": "foundations",
   "trackLabel": "Track 1 · Core Law",
-  "subtitle": "C = I_φ · ρ — why structured synchrony peaks between chaos and unison",
+  "subtitle": "Compare local agreement with the spread of phases across the whole field",
   "description": "Coherence capital C = I_φ · ρ combines phase alignment with circular diversity so neither thermal static nor rigid unison wins.",
   "prev": { "label": "§01 Oscillators on a Graph", "href": "/foundations/sections/01-oscillators.html" },
   "next": { "label": "§03 The Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" },
@@ -23,10 +23,10 @@
   <span class="section-num">section 02 / 05</span>
 </nav>
 
-<h1>Coherence Capital<span class="subtitle">What a system maximizes when it cares about both alignment and structure</span></h1>
+<h1>Coherence capital<span class="subtitle">What a wave preserves as it travels</span></h1>
 
 <p class="lead">
-  Synchrony alone is not enough. Push coupling $K$ high enough and a grid flashes in rigid unison ($I_\phi \approx 1$), yet rigid unison is the emptiest possible agreement. A brain whose neurons all fired identically would be having a seizure, not a thought.
+  A stadium wave needs the next person to stand a beat after you. If everybody stands at once, the crowd agrees perfectly and the wave disappears. How could a single number pick out that difference?
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -34,20 +34,20 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    What every complex system holds in balance is <em>coordinated diversity</em>. A Bach fugue locks independent voices into harmonic ratios without collapsing them into one note. A living cell coordinates thousands of reactions without flattening them into one molecule.
-  </p>
+    Draw an arrow for each clock. First compare adjacent arrows. Now slide every arrow, without turning it, to the same origin and average them. Which arrangement makes a long average arrow? Which lets all the tips cancel?
+</p>
 </div>
 
 <h2>Two Things Needed at Once</h2>
 
 <p>
-  The network must be <strong>aligned enough</strong> to act coherently, measured by $I_\phi \in [0, 1]$ from Section 01. It must also be <strong>differentiated enough</strong> to hold distinct phase structure simultaneously, measured by <dfn class="glossary-term" data-term="coherence_capital">structural richness</dfn> $\rho$:
+  From the previous lesson, the mean cosine across bonds runs from $-1$ to $1$. In this experiment we clip that mean at zero and call the result $I_\phi$. For the second factor, subtract the length of the average arrow from one. This gives a measure of circular diversity, $\rho$.
 </p>
 
 <div class="math-block" id="eq-rho-proxy">
   <div class="eq-status-row">
-    <span class="status-pill identity">Normalized Proxy (0 Lean Nodes for &rho;)</span>
-    <span class="status-pill proven">Product Structure: PROVEN (Lean 4)</span>
+    <span class="status-pill identity">Circular diversity · teaching model</span>
+    <span class="status-pill proven">Product property · PROVEN (Lean 4)</span>
   </div>
   $$
   \htmlData{symbol=rho}{\htmlClass{eq-symbol struct}{\rho}} \;=\; 1 - \htmlData{symbol=mean_res}{\htmlClass{eq-symbol op}{\left|\frac{1}{N}\sum_{j=1}^N e^{i\theta_j}\right|}} \in [0, 1]
@@ -55,7 +55,7 @@
   <div class="eq-provenance">
     <span>Lean 4:</span>
     <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.capital_both_required"><code>Foundation.Rung0.capital_both_required</code></a>
-    <span class="prov-note">(0 Lean nodes for circular-diversity $\rho$ proxy itself)</span>
+    <span class="prov-note">If either input is zero, their product is zero.</span>
   </div>
 </div>
 
@@ -64,10 +64,8 @@
 </p>
 
 <div class="aside">
-  <span class="label">Full Structural Richness &amp; Simplified Proxy</span>
-  In the full canonical formulation, structural richness combines active bond density, mean coupling, spectral bandwidth, and nested phase-lock depth:
-  $\rho_{\text{full}} = N_{\text{active}} \bar{K} B_{\text{fb}} (1 + \beta_{\text{npd}} \text{NPD})$.
-  Here we track its normalized circular-diversity factor $\rho = 1 - |\langle e^{i\theta}\rangle|$, matching <code>coherenceMetrics()</code> across the site and isolating the essential trade-off: chaos kills $I_\phi$, while trivial unison kills $\rho$.
+  <span class="label">What the score misses</span>
+  Two equally sized groups facing opposite ways give $\rho=1$. So does a perfectly even spread around the circle. Arrange the same arrows in alternating stripes, then in two large patches. The average arrow stays put. The neighbour score changes. This simple proxy leaves out other kinds of structure such as the strength of the bonds or how many independent patterns they support.
 </div>
 
 <h2>Their Product</h2>
@@ -75,13 +73,13 @@
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 
 <p>
-  Neither factor alone captures structured synchrony. Multiply them together and you obtain <dfn class="glossary-term" data-term="coherence_capital">coherence capital</dfn>:
+  Multiply agreement by diversity to get this version of <dfn class="glossary-term" data-term="coherence_capital">coherence capital</dfn>. A field can score highly when neighbours agree locally but different parts of the field point different ways.
 </p>
 
 <div class="equation-block" id="eq-capital">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.capitalStorage_requires_freeEnergy"><code>capitalStorage_requires_freeEnergy</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.capitalStorage_requires_freeEnergy">Related free energy bound · <code>capitalStorage_requires_freeEnergy</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="C">$C$</span>
@@ -94,7 +92,7 @@
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    Coherence capital $C$ is the product of local alignment $I_\phi$ and global phase diversity $\rho$. Both live in $[0, 1]$. If either collapses toward zero&mdash;chaos on the left or rigid unison on the right&mdash;the product $C$ collapses too. Only structured synchrony in the critical band lifts $C$ into its interior peak.
+    If agreement rises from 0.6 to 0.9 while diversity falls from 0.8 to 0.2, the score drops from 0.48 to 0.18. Find a moment like this in the experiment.
   </div>
 </div>
 
@@ -103,26 +101,29 @@
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <p>
-  Three $10 \times 10$ lattices running the exact same Kuramoto equation and natural frequencies, differing only in coupling $K$.
+  Three copies of the same $10 \times 10$ field start with identical phases and preferred speeds. We hold each copy’s coupling fixed at a different strength. Read across a single row of bars. What changes first?
 </p>
 
 <figure class="interactive-panel" id="fig-three-regimes">
-  <canvas id="canvas-three" width="680" height="380"></canvas>
+  <canvas id="canvas-three" aria-label="Three phase grids with identical starts and weak, intermediate and strong coupling. Their scores are shown below." width="680" height="380"></canvas>
+  <div class="controls">
+    <button type="button" id="three-replay">Replay the same field</button>
+    <button type="button" id="three-pause">Pause</button>
+  </div>
   <figcaption>
-    <strong>Left ($K=0.02$):</strong> chaos&mdash;$I_\phi \approx 0$, $\rho$ high, product $C \approx 0$.
-    <strong>Middle ($K=0.20$):</strong> coordinated complexity&mdash;coherent domains form at distinct phases so both $I_\phi$ and $\rho$ are substantial and $C$ peaks.
-    <strong>Right ($K=3.00$):</strong> trivial unison&mdash;$I_\phi \to 1$ while diversity collapses ($\rho \to 0$), pulling $C$ back down.
+    From left to right, $K$ is 0.02, 0.64 and 3.00. Compare the middle field with the strongest one. Even if their neighbours agree equally well, can you still tell the fields apart? All bars run from zero to one.
+    <span class="readout" id="three-scores"></span>
   </figcaption>
 </figure>
 
-<h2>Climbing the Product</h2>
+<h2>Follow the moving dot</h2>
 
 <p>
-  Sweep coupling strength $K$ from $0$ to $4$ on a live $14 \times 14$ lattice and watch the trajectory walk across iso-contours of $C = I_\phi \cdot \rho$ in the $(I_\phi, \rho)$ plane.
+  Move slowly from weak coupling to strong, then back again. Rightward motion means more neighbour agreement. Upward motion means more diversity. Follow a curve to see different mixtures with the same product.
 </p>
 
 <figure class="interactive-panel" id="fig-capital">
-  <canvas id="canvas-capital" width="680" height="440"></canvas>
+  <canvas id="canvas-capital" aria-label="Phase grid, bars, and a moving point whose horizontal position gives agreement and whose height gives phase diversity." width="680" height="440"></canvas>
   <div class="controls">
     <div class="control">
       <label for="cap-k-slider"><span>$K$ (coupling)</span> <span class="val" id="cap-k-val">0.50</span></label>
@@ -132,7 +133,7 @@
     <button type="button" id="cap-new-freqs">New natural frequencies</button>
   </div>
   <figcaption>
-    Slide $K$ from $0$ to $4$. Watch the three bars and the state dot walking across contours of constant $C$ in the $(I_\phi, \rho)$ phase portrait. Notice that $C$ peaks in the interior, never at the rigid-unison boundary.
+    The line underneath records recent scores on this $14 \times 14$ field. Hold the slider still. Does the dot keep moving? Try a new set of preferred speeds before you decide where the best balance lies.
     <span id="cap-readout" class="readout">I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
   </figcaption>
 </figure>
@@ -140,5 +141,5 @@
 <h2>What If the Network Adjusted Its Own Couplings?</h2>
 
 <p>
-  Until now we have adjusted $K$ manually. Imagine instead that each bond $(i, j)$ evolved its own coupling $K_{ij}(t)$ using only local information, following the time derivative $dC/dt$ upward. That local geometric ascent rule is the <strong>Coherent Learning Rule</strong>, derived directly in Section 03.
+  We chose a single strength for all the bonds. What if each pair could change its own connection as it moved? Would that help the network keep a pattern alive? The next lesson introduces the <strong>Coherent Learning Rule</strong> and gives us a test.
 </p>

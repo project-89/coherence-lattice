@@ -84,6 +84,9 @@
 /lean/02-explorer.html                              /lean/explorer.html                     301
 /lean/sections/02-registry-explorer.html            /lean/explorer.html                     301
 
+# The lab collection lives on the homepage.
+/labs/                                              /#flagship-labs                           301
+
 # Flagship Drop 1 short URL -> interactive essay
 /the-platonic-manifold                              /labs/the-platonic-manifold/            301
 /the-platonic-manifold/                             /labs/the-platonic-manifold/            301

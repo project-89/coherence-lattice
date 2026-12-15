@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Flows and the Impossible Temperature",
+  "title": "How patterns change with scale",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Renormalization group fixed points: order, noise, and the critical point that refuses to commit",
-  "description": "Trace block-spin RG trajectories across cold, critical, and hot temperatures, then hunt the Ising critical fixed point T_c ≈ 2.269 by equilibrating and coarse-graining live.",
+  "subtitle": "Follow three grids from individual spins to whole patches.",
+  "description": "Track neighbour agreement at three temperatures, then test your own sample against those same runs.",
   "prev": { "label": "01 · Squinting", "href": "/curriculum/coarse-graining/sections/01-squinting.html" },
   "next": { "label": "03 · Universality", "href": "/curriculum/coarse-graining/sections/03-universality.html" },
   "prerequisites": [
@@ -23,48 +23,46 @@
   <span class="section-num">coarse-graining 02 / 03 &middot; advanced</span>
 </nav>
 
-<h1>Flows and the impossible temperature<span class="subtitle">Repeated squinting drives systems toward fixed points &mdash; and criticality is scale invariance</span></h1>
+<h1>How patterns change with scale<span class="subtitle">Follow three grids from individual spins to whole patches.</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Because coarse-graining changes the statistical parameters of a lattice at each step, iterating $\mathcal{R}_2$ creates a flow. Almost every temperature rushes toward one of two trivial <dfn class="glossary-term" data-term="fixed-point">fixed points</dfn>: solid order ($a \to 1$) or coin-flip noise ($a \to 0.5$). Between them sits a single unstable critical temperature $T_c$ whose domains-within-domains remain self-similar across scales.</p>
+<p class="lead">Imagine watching an archipelago from a rising balloon. At one altitude, tiny islands disappear. At the next, the outline of a continent comes into view. Could a landscape keep showing detail at every height?</p>
 
-<h2>1. Three fates under repeated blocking</h2>
+<h2>Measure what your eye sees</h2>
+<p>Each grid begins with the same number of spins. In a cold sample the cost of a broken bond matters more than it does in a hot one. The middle sample is close to the critical temperature of the square Ising model. Look for patches inside patches.</p>
 
-<p>Squint cold ($T=1.8$), near-critical ($T=2.27$), and hot ($T=3.6$) equilibrated lattices simultaneously and watch their measured trajectories trace the renormalization flow:</p>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<div class="layer-badge interactive">Try it</div>
 <figure class="interactive-panel" id="fig-fates">
-  <canvas id="canvas-fates" width="680" height="470"></canvas>
+  <canvas id="canvas-fates" width="680" height="470" aria-label="Three thermal grids and their measured neighbour agreements after each majority vote."></canvas>
   <div class="controls" id="fates-controls">
     <button id="ft-squint" class="primary">Squint all three</button>
     <button id="ft-reset">New samples</button>
   </div>
-  <figcaption>Cold flows upward toward $a = 1$; hot crashes to $a = 0.5$; near-critical ($T \approx 2.27$) lingers across scales with nested fractal domains. <span id="ft-readout" class="readout">level 0</span></figcaption>
+  <figcaption>Every point comes from the grid above it. The vertical axis measures the fraction of neighbouring pairs that match. Each step to the right doubles the width represented by one cell. <span id="ft-readout" class="readout" role="status">level 0</span></figcaption>
 </figure>
 
-<h2>2. Hunt the scale-invariant fixed point</h2>
-
-<p>Dial any temperature $T \in [1.6, 3.6]$ and click <strong>Equilibrate &amp; run the squints</strong> to prepare a fresh $128\times 128$ Wolff lattice and track two coarse-graining steps against the reference curves:</p>
+<h2>Where does the pattern change most slowly?</h2>
+<p>Pick a temperature between two of the examples. Run it twice without moving the slider. How large is the difference between runs compared with the change caused by a vote?</p>
 
 <figure class="interactive-panel" id="fig-hunt">
-  <canvas id="canvas-hunt" width="680" height="330"></canvas>
+  <canvas id="canvas-hunt" width="680" height="330" aria-label="A new two-step trajectory is plotted against the three measured examples."></canvas>
   <div class="controls" id="hunt-controls">
     <div class="control">
       <label>temperature <span class="val" id="hunt-t-val">2.27</span></label>
       <input type="range" id="hunt-t-slider" min="1.6" max="3.6" step="0.01" value="2.27">
     </div>
-    <button id="hunt-run" class="primary">Equilibrate &amp; run the squints</button>
+    <button id="hunt-run" class="primary">Run a fresh sample</button>
   </div>
-  <figcaption>Near the exact 2D Ising critical temperature $T_c = 2/\ln(1+\sqrt{2}) \approx 2.269$, commitment to order or noise is maximally delayed. <span id="hunt-readout" class="readout">verdict = &mdash;</span></figcaption>
+  <figcaption>The dashed lines show two steps computed from the same three samples you saw above. Blue shows your fresh sample. Choose New samples above to change the comparison. <span id="hunt-readout" class="readout" role="status">Pick a temperature.</span></figcaption>
 </figure>
 
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="layer-badge formalism">Read the mathematics</div>
 <div class="math-block" id="eq-rg-flow">
   <div class="eq-status-row">
-    <span class="status-pill identity">Algebraic Identity ($T_c^{\text{Ising}}$)</span>
-    <span class="status-pill preliminary">Open ($\mathcal{R}_b$)</span>
+    <span class="status-pill identity">Exact Ising temperature</span>
+    <span class="status-pill preliminary">Model of a fixed point</span>
   </div>
   $$
   \begin{aligned}
@@ -72,15 +70,11 @@
   \htmlData{symbol=TcIsing}{\htmlClass{eq-symbol param}{T_c^{\text{Ising}}}} &= \frac{2}{\ln(1+\sqrt{2})} \approx 2.269185
   \end{aligned}
   $$
-  <p class="math-note">In <a href="{{ROOT}}/mind/sections/01-the-edge.html">The Physics of Mind &sect;01</a>, operating near a critical fixed point is what allows macroscopic structure to remain responsive rather than collapsing to frozen uniformity or thermal white noise.</p>
+  <p class="math-note">Imagine collecting all the rules for a system in $K$. A transformation $\mathcal{R}_b$ describes how those rules change when we group cells and rescale. A fixed point $K^*$ reproduces its own rules. The second line gives a temperature from the exact square Ising solution, independent of this simulation.</p>
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — standard RG fixed-point &amp; Onsager Ising identity</span>
+    <span class="prov-note">The temperature formula applies to the infinite square lattice with unit coupling and zero applied field.</span>
   </div>
 </div>
 
-<div class="layer-badge evidence">Layer 4 &middot; Scope &amp; Bridge</div>
-<div class="pedagogy-card">
-  <strong>Finite-size $128\times 128$ shift under majority blocking</strong>
-  <p>On an infinite lattice with exact RG transformation, $K^*$ holds strictly invariant. With a finite $128\times 128$ lattice and truncated $2\times 2$ majority vote, the critical flow drifts slowly downward ($a \approx 0.730 \to 0.641 \to 0.560$ across two squints), yet lingers sharply between the cold ($a \to 1$) and hot ($a \to 0.5$) basins.</p>
-</div>
-
+<h2>A nearly level line can be misleading</h2>
+<p>We start with random spins, take 30 local Metropolis sweeps, 128 Wolff cluster moves and two more local sweeps. A finite run can carry a memory of its start. A single agreement statistic can also hide differences in patch size and shape. To test scale invariance, compare many runs on different grid sizes and measure how agreement falls with distance. <a href="{{ROOT}}/curriculum/coarse-graining/sections/03-universality.html">Could two different rules pass the same test?</a></p>

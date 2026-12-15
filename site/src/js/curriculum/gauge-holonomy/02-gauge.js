@@ -157,16 +157,17 @@ import '../glossary-terms.js';
     let m = 0;
     for (let i = 0; i < 3; i++) m += Math.cos(translated[i] - world[i]);
     m /= 3;
-    const pct = Math.max(0, m) * 100;
+    const error = Math.acos(Math.min(1,Math.max(-1,m)))*180/Math.PI;
+    const aligned = error <= 0.500001; // nearest tick on the one-degree dial
 
-    ctx.fillStyle = pct > 97 ? palette.green : palette.textSoft;
+    ctx.fillStyle = aligned ? palette.green : palette.textSoft;
     ctx.font = '600 15px "SF Mono", monospace'; ctx.textAlign = 'center';
-    ctx.fillText(`translation match: ${pct.toFixed(0)}%`, 340, 372);
-    if (pct > 97) {
+    ctx.fillText(`Remaining angle · ${error.toFixed(1)}°`, 340, 372);
+    if (aligned) {
       ctx.font = 'italic 12px serif'; ctx.fillStyle = palette.textFaint;
-      ctx.fillText('dictionary found — two honest disagreements, one world', 340, 390);
+      ctx.fillText('Aligned to the nearest degree', 340, 390);
     }
-    readout.textContent = `translation match = ${pct.toFixed(0)}%` + (pct > 97 ? ' — dictionary found' : '');
+    readout.textContent = `Gap ${error.toFixed(1)}°` + (aligned ? ' · aligned to the nearest degree' : '');
   }
   runWhenVisible(canvas, draw);
 })();

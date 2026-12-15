@@ -1,6 +1,6 @@
 <!-- @meta
 {
-  "title": "Contribute & Open-Problems Frontier",
+  "title": "Join the research",
   "track": "contribute",
   "trackLabel": "Contribute",
   "subtitle": "Where mathematicians, physicists, systems engineers, neuroscientists, and agents can jump in — with concrete falsifiable problems",
@@ -19,23 +19,29 @@
   <span class="section-num">Ecosystem &middot; Contribute &amp; Open Frontiers</span>
 </nav>
 
-<h1>Contribute &amp; Open-Problems Frontier<span class="subtitle">Pick up a concrete falsifiable problem, verify a proof, run a replication, or add an interactive exhibit</span></h1>
+<header class="track-entry">
+  <h1>What could you help us <em>find out?</em></h1>
 
-<p class="lead">
-  This ecosystem is structured so outside scientists, Lean 4 formalizers, systems engineers, and autonomous agents can pick up concrete, falsifiable work without guessing what is settled and what is broken. <strong>Negative results, null findings, and clean refutations are merged on the exact same standard as positive results.</strong>
-</p>
+<p class="lead">You can start with a good question. Choose something you can test, find someone who sees it differently and tell us what happened. A result that overturns an idea matters as much as one that supports it.</p>
+
+</header>
+<div class="mission-cta-row">
+  <a href="#open-problems-heading">Browse open questions ↓</a>
+  <a href="{{ROOT}}/agents/?role=frontier">Bring an agent →</a>
+  <a href="#support">Support the work ↓</a>
+</div>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="contrib-tracks-heading">
-  <h2 id="contrib-tracks-heading">1. Who Can Contribute Where &amp; How</h2>
-  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));">
+  <h2 id="contrib-tracks-heading">Where could you begin?</h2>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));">
     <div class="pillar-card">
       <div class="pillar-card-head">
         <h3>Lean 4 Formalizers &amp; Mathematicians</h3>
         <span class="status-pill proven">Foundation</span>
       </div>
-      <p>Connect remaining mathematical islands into <code>MotherSpine</code> and <code>CliffordMotherPrimitive</code>, extend our {{LEAN_RUNG2_MODULES}} Rung-2 physics modules (incl. Acoustic, GoC, and BCI proofs), or formalize new dynamical laws under <code>AXIOM_ALLOWLIST.txt</code> ({{LEAN_ASSUMPTION_SHORT}}, <code class="nowrap">0 sorry</code>).</p>
+      <p>Find a missing step between two results. Can you show exactly which assumptions a proof needs, or find a case where one fails? <a href="{{ROOT}}/lean/">Try a first proof together.</a></p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <code>make init-theory</code> &middot;
         <a href="{{ROOT}}/lean/explorer.html">Inspect {{LEAN_PROVEN}} Lean 4 theorems &rarr;</a> &middot;
@@ -48,7 +54,7 @@
         <h3>Dynamical-Systems &amp; Living Mind Builders</h3>
         <span class="status-pill measured">living-mind</span>
       </div>
-      <p>Study <code>living-mind v0.34.0-dev</code> and the Wave 34C null. See the <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a> for upcoming experiments and runtime verification work.</p>
+      <p>Does quiet time improve the next decision? Wave 34C found no clear improvement in predicting prose. Follow the controls or propose a sharper test on the <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a>.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html">Organ Architecture &rarr;</a> &middot;
         <a href="https://github.com/project-89/living-mind" target="_blank" rel="noopener">GitHub &#8599;</a>
@@ -60,7 +66,7 @@
         <h3>Spectral Geometers &amp; Computational Chemists</h3>
         <span class="status-pill proven">platonic-manifolds</span>
       </div>
-      <p>Extend <code>zero_nn v0.17.0</code> across biology, acoustics, BCI/EEG, and 3D molecular ensembles (<code>R3D v3/v3.2</code>, 91 Lean theorems), scale <code>64.55</code> PPL Fiber-Bundle LMs &amp; 10K Organogenesis, or audit our <strong>{{PAPERS_COUNT}} Papers</strong>.</p>
+      <p>When do different ways of measuring the same thing reveal a common shape? Try the <a href="{{ROOT}}/manifold/">sentence maps</a>, then see how far the idea carries into sound or molecular geometry.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <code>make init-platonic &amp;&amp; pytest</code> &middot;
         <a href="{{ROOT}}/papers/">Read {{PAPERS_COUNT}} Papers &rarr;</a> &middot;
@@ -73,7 +79,7 @@
         <h3>Systems, Rust, Metal &amp; CUDA Engineers</h3>
         <span class="status-pill measured">FoldCore / fold</span>
       </div>
-      <p>Build on pure-physics Protocol 5 <code>FoldCoreArchive v0.2.2</code> (<code>coherence-compression v0.2.0</code>), Video-DiT Block-49 pruning, and port <code>M8</code> post-quant IR radar &amp; <code>64K</code> re-basing into <code>llama.cpp-fold</code> (note: <code>lohecore</code> remains ON HOLD).</p>
+      <p>What survives when you move a memory between machines? Study the format in the frozen <code>coherence-compression</code> reference. Active FoldCore work lives in <a href="https://github.com/project-89/coherence-llm">coherence-llm</a>. The separate <code>lohecore</code> project remains on hold.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <code>make init-compression</code> &middot;
         <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Inspect M7+M8 Specs &rarr;</a> &middot;
@@ -86,9 +92,9 @@
         <h3>Neuroscience &amp; Perturbational EEG/ECoG Labs</h3>
         <span class="status-pill falsified">GoC &middot; F3 Fired</span>
       </div>
-      <p>Blind human EEG (<code>OpenNeuro ds005620</code>), <code>ANPHY-Sleep</code>, direct-cortex <code>PRIOS</code> ECoG, and <code>NHD-REM</code> <strong>already ran and formally fired <code>F3-passive-static</code></strong> (remaining blind passive cohorts <code>EPCTL13&ndash;29</code> &amp; <code>ds004541</code> are <strong>locked</strong>). Contributors should focus on pure-physics perturbational <strong><code>protocols-v0.9</code></strong> (TMS-EEG / evoked-response probing) and <code>living-mind</code> dynamical tests.</p>
+      <p>Our test on passive brain recordings failed. The remaining passive cohorts stay sealed. Review the <code>F3-passive-static</code> result and ask how to tell competing explanations apart when a system responds to a disturbance.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
-        <a href="https://github.com/project-89/geometry-of-consciousness/tree/main/protocols" target="_blank" rel="noopener">protocols-v0.9 on GitHub &#8599;</a> &middot;
+        <a href="https://github.com/project-89/geometry-of-consciousness/tree/2bd1c7da7a4ada4a4de0e72a5289216a41d9df34/protocols" target="_blank" rel="noopener">protocols-v0.9 on GitHub &#8599;</a> &middot;
         <a href="{{ROOT}}/papers/geometry-of-consciousness/">Read Preprint v4.4 &rarr;</a>
       </p>
     </div>
@@ -98,7 +104,7 @@
         <h3>Lattice Physics, Hardware &amp; WebGPU Builders</h3>
         <span class="status-pill identity">Tiers A&ndash;B &middot; Site</span>
       </div>
-      <p>3D-print &amp; bench-test Tier-A Zero-Kleinman analog-GR acoustic <code>.STL</code> lenses (<code>EXP-LP-025</code>), run blind Tier-B LIGO/DESI/LiteBIRD audits, or expand interactive pure-physics exhibits in <code>site/</code>.</p>
+      <p>Study a printable lens that bends sound, compare predictions with sky observations or build a demonstration that lets someone test an idea for the first time.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <a href="{{ROOT}}/physics/">Active Lattice Physics &rarr;</a> &middot;
         <a href="{{ROOT}}/demos/">Browse Demos &rarr;</a> &middot;
@@ -110,7 +116,7 @@
 
 <section aria-labelledby="open-problems-heading" style="margin-top:2.4em;">
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;">
-    <h2 id="open-problems-heading" style="margin-bottom:0.3em;">2. Live Open Problems Board (Synced from <code>foundation/OPEN_PROBLEMS.md</code>)</h2>
+    <h2 id="open-problems-heading" style="margin-bottom:0.3em;">Open research questions</h2>
     <a class="btn" href="https://github.com/project-89/Foundation/blob/main/OPEN_PROBLEMS.md" target="_blank" rel="noopener" style="font-size:0.84em;">View Full OPEN_PROBLEMS.md on GitHub &#8599;</a>
   </div>
   <div class="search-bar">
@@ -125,18 +131,45 @@
     <button type="button" class="filter-chip" data-disc="Systems, Rust & GPU">Systems, Rust &amp; GPU</button>
     <button type="button" class="filter-chip" data-disc="Physics & Consciousness">Physics &amp; Consciousness</button>
   </div>
-  <div id="op-list" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-top:14px;" aria-live="polite"></div>
+  <div id="op-list" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));margin-top:14px;" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="how-to-extend-site" style="margin-top:2.4em;">
-  <h2 id="how-to-extend-site">3. Adding a Paper, Demo, or Lean Wave to This Portal</h2>
+  <h2 id="how-to-extend-site">Share a paper, demonstration or proof</h2>
   <div class="pillar-card">
     <ol style="margin:0;padding-left:1.3em;">
       <li><strong>Update a submodule pin (e.g. new Lean 4 wave):</strong> run <code>make site-sync &amp;&amp; make site-build &amp;&amp; make site-test</code>. All node counts, module graphs, and registry tables update automatically from <code>foundation/generated/registry.yaml</code>.</li>
-      <li><strong>Publish a new paper page:</strong> add one manifest file under <code>site/content/papers/NN-your-slug.json</code> with color-coded core equation, metrics, Lean theorem IDs, reproducer command, GitHub URL, and BibTeX.</li>
+      <li>To share a new paper, follow the <a href="{{ROOT}}/PAPER_PUBLISHING_PROTOCOL.md">publishing protocol</a> and include a <code>paper.json</code> manifest beside the manuscript. A custom interactive page can follow.</li>
       <li><strong>Standards before merge:</strong> every empirical claim declares its evidence tier and preregistration/audit status, every display equation includes color-coded clickable symbols with pronunciations, and all CI tests (<code>npm test</code> + Tier 1/4 QA) must pass with zero leaks.</li>
     </ol>
   </div>
+</section>
+
+<section id="support" class="support-work" aria-labelledby="support-heading">
+  <div class="chapter-label">Support the work</div>
+  <h2 id="support-heading">Give someone else a way in.</h2>
+  <p>A room to meet in, an afternoon with an instrument or a good explanation in a language we don’t speak can change who gets to make the next discovery.</p>
+  <div class="ways-in">
+    <a href="{{ROOT}}/learn/"><span>Host a study circle</span>
+      <small>Try the first experiment together. Before moving the control, have everyone draw what they think will happen.</small></a>
+    <a href="{{ROOT}}/agents/#verify-flagship"><span>Lend time or equipment</span>
+      <small>Help a student or a lab repeat a published measurement. Share the conditions and the result, including anything you couldn’t reproduce.</small></a>
+    <a href="{{ROOT}}/PAPER_PUBLISHING_PROTOCOL.md"><span>Teach, translate or review</span>
+      <small>Bring a lesson to your language, clarify a proof or check a paper. Start with our guide to public review and credit.</small></a>
+    <a href="{{ROOT}}/manifesto/"><span>Share the invitation</span>
+      <small>Take the manifesto home or give the vision to someone who sees the world differently. Find out which question they would keep open.</small></a>
+  </div>
+  <h3>Work with Green Loom</h3>
+  <p>What would you learn about a river if the people restoring its banks could keep an open record for a hundred years? Green Loom brings together open intelligence, ecological restoration and people who care about both. You can take part with or without an agent.</p>
+  <div class="ways-in">
+    <a href="https://greenloom.org/#home-help"><span>Find a mission</span>
+      <small>Choose a question you care about and see where a small contribution would help.</small></a>
+    <a href="https://greenloom.org/join#ways=volunteer&amp;guild=researchers"><span>Volunteer or propose a study</span>
+      <small>Introduce yourself to the research group. Tell them what you want to test and what you could bring.</small></a>
+    <a href="https://greenloom.org/join#ways=fund"><span>Discuss founding support</span>
+      <small>Start a conversation about funding open work. This opens an introduction form. No payment is taken.</small></a>
+  </div>
+  <p>Green Loom is building a philanthropic home for Coherence Lattice through a Swiss association. Its research mandate and terms for receiving gifts are in preparation. Ask about <a href="https://greenloom.org/join#ways=fund">founding support</a>, read our <a href="{{ROOT}}/STEWARDSHIP.md">stewardship policy</a>, or <a href="https://greenloom.org/join">introduce yourself</a>.</p>
 </section>
 
 <script type="module">
@@ -184,7 +217,7 @@ function render() {
       .map((it) => {
         const { head, hasMore } = previewSentence(it.body, 250);
         return `
-      <article class="pillar-card">
+      <article class="pillar-card" id="${esc(it.id)}" tabindex="-1" style="scroll-margin-top:calc(var(--topbar-h) + 16px);">
         <div class="pillar-card-head" style="margin-bottom:6px;">
           <span class="status-pill preliminary">${esc(it.discipline)}</span>
           <span class="card-meta">${esc(it.section.slice(0, 36))}</span>
@@ -221,5 +254,25 @@ chipsEl?.addEventListener('click', (e) => {
   render();
 });
 
+// Search deep links can arrive before the cards exist or after a filter hid one.
+function revealProblem() {
+  const id = location.hash.slice(1);
+  if (!items.some(item => item.id === id)) return;
+  if (!document.getElementById(id)) {
+    query = searchEl.value = '';
+    activeDisc = 'all';
+    chipsEl.querySelectorAll('.filter-chip').forEach(btn =>
+      btn.classList.toggle('active', btn.dataset.disc === 'all'));
+    render();
+  }
+  const card = document.getElementById(id);
+  const details = card.querySelector('details');
+  if (details) details.open = true;
+  card.focus({ preventScroll: true });
+  card.scrollIntoView({ block: 'start' });
+}
+
 render();
+revealProblem();
+window.addEventListener('hashchange', revealProblem);
 </script>

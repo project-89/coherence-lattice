@@ -1,17 +1,17 @@
 <!-- @meta
 {
-  "title": "Itemized R10-R2 Parameter Ledger (16–18 Flavor · 37–44 Union), 2026–2045 Falsification, 35 Retired Paths & 4 Open Frontiers",
+  "title": "What did the model have to assume?",
   "track": "physics",
   "trackLabel": "Track 5 · Ch 04 · Falsification & Frontier",
-  "subtitle": "Exact itemized R10-R2 3-row matrix separating flavor compression (16 holo C2, 17 zero-SUSY flat NH-1a, 18 warped NH-2 vs. 22 SM Maj.) from full EFT totals (35–40 standalone / 37–44 union vs. 34 SM+3ν+ΛCDM), Tier-tagged 11-channel 2026–2045 matrix, all 35 Tier-D retired pathways (adding R10 #28–#35), and 4 open frontiers",
-  "description": "Ch 04 (Modules 60–80, EXP-LP-058–076): exact itemized R10-R2 flavor compression (16/17/18 vs. 22 SM Maj.) & full union EFT ledger (37–42 / 38–43 / 39–44 vs. 34 SM+3ν+ΛCDM), Tier-tagged 11-channel 2026–2045 falsification matrix, all 35 permanently retired Tier-D pathways, and 4 open frontiers.",
+  "subtitle": "Count the adjustable inputs, then look for a prediction that could fail.",
+  "description": "Compare parameter counts on equal terms and trace the observations that challenged earlier models.",
   "wide": true,
   "prerequisites": [
     { "label": "Ch 03 · Early-to-Late Cosmology", "href": "/physics/cosmology/" },
     { "label": "Track 5 · Physics & Cosmology Hub", "href": "/physics/" }
   ],
   "layerTags": ["evidence", "formalism", "boundary"],
-  "scripts": []
+  "scripts": ["/js/physics/evidence.js"]
 }
 @endmeta -->
 
@@ -23,17 +23,32 @@
   <span class="section-num">chapter 04 &middot; falsification &amp; frontier</span>
 </nav>
 
-<h1>Itemized R10-R2 Parameter Ledger (16&ndash;18 Flavor &middot; 37&ndash;44 Union), 2026&ndash;2045 Falsification, 35 Retired Paths &amp; 4 Open Frontiers<span class="subtitle">Exact itemized inputs-vs.-outputs 3-row matrix separating <strong>flavor compression ($16$ holo C2, $17$ zero-SUSY flat <code>NH-1a</code>, $18$ warped <code>NH-2</code> vs. 22 SM Majorana flavor)</strong> from full EFT totals (<strong>$35\text{--}40$ standalone / $37\text{--}44$ union</strong> vs. 34 Majorana SM+$3\nu$+$\Lambda$CDM), Tier-tagged 2026&ndash;2045 falsification matrix, all <strong>35 permanently archived Tier-D pathways</strong>, and 4 open frontiers</span></h1>
+<h1>What did the model have to assume?<span class="subtitle">Count the adjustable inputs, then look for a prediction that could fail.</span></h1>
 
-<p class="lead">
-  A unified physical framework earns scientific credibility not merely by the observables it accommodates, but by an itemized accounting of its inputs versus outputs, the sharp experiments capable of falsifying it, the hypotheses it has already forced itself to abandon, and the precision with which it names what remains unsolved. Chapter 04 audits all four dimensions candidly across Paper 07 R10-R2 (Modules <code>60&ndash;80</code>, <code>EXP-LP-058&ndash;076</code>, <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/">Paper 07 R10-R2</a>).
-</p>
+<p class="lead">A short recipe can hide a long shopping list. In particle physics, one way to compare explanations is to count how many quantities we must specify before calculating anything. First count the inputs needed to describe particle families, called flavor. Then add the ingredients needed for a wider account of the universe.</p>
+
+<figure class="interactive-panel" id="compare-falsification" data-evidence="falsification">
+  <h2>Does a saving survive the full count?</h2>
+  <p>Each vertical line marks the relevant reference count, 22 for flavor or 34 for the wider theory. All strips run from 0 to 45 inputs. The lower strips show ranges because the choice of other ingredients varies. The combined list includes options beyond a single model.</p>
+  <div style="margin-block:1.25rem">
+    <label for="input-count">Flavor inputs</label> <output for="input-count"></output>
+    <input id="input-count" aria-label="Flavor inputs" type="range" min="16" max="18" step="1" value="16" style="display:block;width:100%">
+  </div>
+  <div data-chart></div>
+  <p class="learn-status-line" role="status"></p>
+  <figcaption><strong>PRELIMINARY / EXPLORATORY · R10-R2 accounting.</strong> The standalone column adds 19–22 other inputs and the combined list adds 21–26. Both comparisons use the Majorana reference, in which a neutrino is its own antiparticle. A smaller count by itself says nothing about the quality of a fit. <a href="#fals-waterfall">Audit the ingredients counted in each range &darr;</a></figcaption>
+</figure>
+
+<p>Count the inputs before looking at a fit. Then choose one observation in section 2. Write down what the proposed model says should happen, what the instrument can see and which outcome would change your mind. Section 3 records where earlier ideas failed that kind of test.</p>
 
 {{PEDAGOGY_BOX}}
 
+<details class="study-shelf"><summary>Technical scope and experiment references</summary><p>A unified physical framework earns scientific credibility not merely by the observables it accommodates, but by an itemized accounting of its inputs versus outputs, the sharp experiments capable of falsifying it, the hypotheses it has already forced itself to abandon, and the precision with which it names what remains unsolved. Chapter 04 audits all four dimensions candidly across Paper 07 R10-R2 (Modules <code>60&ndash;80</code>, <code>EXP-LP-058&ndash;076</code>, <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/">Paper 07 R10-R2</a>).</p></details>
+
+<p class="no-indent"><strong>Reading the technical record.</strong> The following results belong to a candidate framework. Lean checks deductions under the stated assumptions. Simulation results and comparisons with data remain separate, including when a formula and an experiment appear together.</p>
 <div class="ledger">
   <div class="ledger-cell">
-    <span class="status-pill proven">Flavor Compression &middot; Mods 78 &amp; 80</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Flavor Compression &middot; Mods 78 &amp; 80</span>
     <div class="ledger-val">17/18 Maa&szlig; &middot; 16 C2 &lt; 22</div>
     <div class="ledger-label">19 flavor obs (0 CP phases, JUNO $-0.07\sigma$): zero-SUSY Maa&szlig; <strong>17 flat</strong> (<code>NH-1a</code>, $\mathrm{BIC}=52.03$) / <strong>18 warped</strong> (<code>NH-2</code>, $\tau_p\le 2.85\times 10^{36}\,\mathrm{yr}$) + holo C2 <strong>16 flat</strong> ($\mathrm{BIC}=47.97$)</div>
   </div>
@@ -55,7 +70,8 @@
 </div>
 
 <section aria-labelledby="fals-waterfall">
-  <h2 id="fals-waterfall">1. Exact Itemized R10-R2 Inputs-vs.-Outputs Matrix (16&ndash;18 Flavor &middot; 35&ndash;40 / 37&ndash;44 Union EFT)</h2>
+  <h2 id="fals-waterfall">1. What does each input buy?</h2>
+  <p>Start with one column. Which entries must be chosen before the calculation, and which follow from other entries? A number used twice should only be counted once.</p>
   <p>
     The combined Standard Model, massive Dirac neutrinos, and flat $\Lambda\text{CDM}$ cosmology contain <strong>32 continuous fundamental inputs</strong> ($\mathrm{SM}(19) + \nu_{\text{Dirac}}(7) + \Lambda\text{CDM}(6)$, expanding to <strong>34</strong> with two Majorana phases and <strong>36</strong> against $w_0 w_a\text{CDM}$). Paper 07 R10-R2 separates two distinct counts across an exact 3-row branch matrix without double-counting or omitting BSM dials:
   </p>
@@ -66,7 +82,7 @@
 
   <div class="equation-block" id="eq-fals-waterfall">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; 24 Bridged EFT Decls [14 Active] in Mods 62&ndash;80 (53/53 Mod 79 &middot; 40/40 Mod 80)</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; 24 Bridged EFT Decls [14 Active] in Mods 62&ndash;80 (53/53 Mod 79 &middot; 40/40 Mod 80)</span>
     </div>
     $$
     \begin{aligned}
@@ -199,7 +215,8 @@
 </section>
 
 <section aria-labelledby="fals-matrix">
-  <h2 id="fals-matrix">2. Tier-Tagged 11-Channel Multi-Messenger Falsification Matrix (2026&ndash;2045)</h2>
+  <h2 id="fals-matrix">2. Which observations could change the answer?</h2>
+  <p>Read across a single row. Start with the quantity an instrument can measure, then find the range that would challenge the model. Treat dates as planning assumptions from this research snapshot.</p>
   <p>
     Across our R10 <strong>Modular Two-Stage Living Benchmark</strong> (Stage 1A warped $N_5^{\mathrm{self}}=6$ PQ/seesaw wall, distinct Stage 1B flat UV $N_5=9$ gauge slab, and Stage-2 TeV confinement at $\Lambda_{\mathrm{IR}}=13.39\,\mathrm{TeV}$ [Branch A hypercolor vs.\ Branch B holographic $N=15$]), eleven experimental fronts over 2026&ndash;2045 test the continuum EFT phenomenology&mdash;with explicit <strong>[Tier B] genuine/branch falsification triggers</strong> separated from <strong>[Tier C] non-falsifying parameter constraints / conditional discriminators</strong>:
   </p>
@@ -287,7 +304,8 @@
 </section>
 
 <section aria-labelledby="fals-retired">
-  <h2 id="fals-retired">3. Permanent Tier-D Anti-Woo Ledger &mdash; All 35 Formally Retired Pathways (<code>EXP-LP-020&ndash;076</code>)</h2>
+  <h2 id="fals-retired">3. Why did we set these paths aside?</h2>
+  <p>Start with entries 18 and 19. In one case the signal also appeared in controls. In the other a stronger experimental limit removed the allowed interval. Those failures point to different next experiments.</p>
   <p>
     Every hypothesis refuted by our own Lean 4 no-go theorems, null tests, or real-data audits is preserved permanently on the public record rather than deleted: 27 from R1&ndash;R9 plus <strong>8 decisive R10 retirements (#28&ndash;#35: 5 legacy-claim retirements #28, #30, #31, #32, #33 and 3 internal R10 variant/control kills #29, #34, #35) from <code>EXP-LP-075, 075B, 076</code></strong> (grouping $\gt 42$ individual sub-retirements into 35 uniquely numbered thematic entries):
   </p>
@@ -296,7 +314,7 @@
     <img src="{{ROOT}}/images/physics/fig75_r5_referee_verification_null_tests_lz24_kahler_and_so11.png" alt="Four-panel R6 referee-verification audit (EXP-LP-067): BFS L_G^-1 null-test kill, official HEPData LZ 2024 heavy singlet kill, complex Kahler EDM & Strong CP audit, and archived bulk SO(11) embedding" loading="lazy">
     <figcaption>
       <strong>Figure 75 (<code>EXP-LP-067</code>, 23/23 regression gates &mdash; Four-Panel Null-Test &amp; Data Audit):</strong>
-      <strong>Panel A:</strong> Live 4D CDT BFS-gauge $L_G^{-1}$ TT correlator ($\alpha = 2.012 \pm 0.112$) is reproduced by vertex-shuffled $Q_{\mathrm{tree}}$ ($\alpha = 1.938$) and white noise ($\alpha = 1.817$), retiring BFS-gauge spin-2 $1/r^2$ evidence (<strong>Tier-D #18</strong>).
+      <strong>Panel A:</strong> Live 4D CDT BFS-gauge $L_G^{-1}$ TT correlator ($\alpha = 2.012 \pm 0.112$) falls steeply, as do the controls with vertex-shuffled $Q_{\mathrm{tree}}$ ($\alpha = 1.938$) and white noise ($\alpha = 1.817$), retiring BFS-gauge spin-2 $1/r^2$ evidence (<strong>Tier-D #18</strong>).
       <strong>Panel B:</strong> Official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) raises the heavy singlet threshold to $m_S^{\min} = 30.22\,\text{TeV}$, retiring the $3.45\text{--}19.96\,\text{TeV}$ heavy thermal window (<strong>Tier-D #19</strong>; extended to $1\%\text{--}10\%$ singlets in <strong>#33</strong>).
       <strong>Panel C:</strong> Complex K&auml;hler EDM scan on $S_4$ Branch I ($\varepsilon_{\mathrm{crit}} = 0.0313$ CP-even, $0.0215$ misaligned, $\lt 10^{-4}$ non-universal KK $\delta K_R$, $\det(M_R)=0$ pole at $g_R = -0.5008$, $\bar{\theta}_{\mathrm{tree}} = -0.4230\,\text{rad}$).
       <strong>Panel D:</strong> Exact Lie-algebraic check $SU(3)_c\times SO(5)\times U(1)_X \not\subset SO(10)$ and bulk $SO(11) \supset SO(6)\times SO(5)$ universal Dynkin $(1,4,9)$ (bulk $SO(11)$ subsequently archived after living Mode L2 peeling collapse in <strong>Tier-D #27</strong>).
@@ -320,7 +338,7 @@
         </tr>
         <tr>
           <td><strong>2. Rigid $3\text{D}\times 1\text{D}$ &amp; rigid 4D crystals + heuristic <code>CGAT</code></strong> (<code>EXP-LP-020/037/042/043</code>)</td>
-          <td>$3\text{D}\times 1\text{D}$ dim-4 LIV $\kappa_{\text{LIV}} = +4.12$; no rigid 4D crystal ($A_4, B_4, F_4$) is a 6-design ($5.2\text{--}33.9\%$ birefringence, $10^{13}\times$ GW170817). Heuristic <code>CGAT</code> retired.</td>
+          <td>$3\text{D}\times 1\text{D}$ dim-4 LIV $\kappa_{\text{LIV}} = +4.12$; no rigid 4D crystal ($A_4, B_4, F_4$) is a 6-design ($5.2\text{--}33.9\%$ polarization splitting in these models). Heuristic <code>CGAT</code> retired.</td>
           <td>Conservative ($\gamma = 0$) dynamical Regge&ndash;coherence remeshing &amp; 4D dynamical triangulations ($\mu \to 3.9\times 10^{-28}$, $\kappa_R = 45.71$; live CDT LIV open).</td>
         </tr>
         <tr>
@@ -400,7 +418,7 @@
         </tr>
         <tr>
           <td><strong>18. BFS-gauge $L_G^{-1}$ Poisson-inverted spin-2 $1/r^2$ graviton claim</strong> (<code>EXP-LP-062, 063</code>; killed by <code>EXP-LP-067</code> Part 1)</td>
-          <td>Vertex-shuffled $Q_{\mathrm{tree}}$ ($\alpha = 1.938$) and i.i.d.\ white noise ($\alpha = 1.817$) reproduce live $R_{\mathrm{TT}}$ ($\alpha = 2.012$); global no-holonomy frame is flat ($\alpha = -0.011$).</td>
+          <td>Vertex-shuffled $Q_{\mathrm{tree}}$ ($\alpha = 1.938$) and i.i.d.\ white noise ($\alpha = 1.817$) give steep slopes alongside the original $R_{\mathrm{TT}}$ ($\alpha = 2.012$); global no-holonomy frame is flat ($\alpha = -0.011$).</td>
           <td>Bare Bochner $\Delta_{\mathrm{cov}}^{-1}$ slopes retired by #21; replaced by zero-$L^{-1}$ directional QRC (<code>EXP-LP-070</code>, Mod 72).</td>
         </tr>
         <tr>
@@ -494,7 +512,8 @@
 </section>
 
 <section aria-labelledby="fals-frontier">
-  <h2 id="fals-frontier">4. Four Open Theoretical Frontiers &amp; Tier-A Hardware Outlook</h2>
+  <h2 id="fals-frontier">4. Where could a new test help?</h2>
+  <p>Choose a question with a measurable outcome. Write down a comparison that could distinguish two explanations, including the possibility that the proposed effect is absent.</p>
   <p>
     Holding Paper 07 R10-R2 to the same candor as our 35 retirements and exact $16\text{--}18$ flavor / $37\text{--}44$ union EFT accounting isolates <strong>four open theoretical frontiers</strong>:
   </p>

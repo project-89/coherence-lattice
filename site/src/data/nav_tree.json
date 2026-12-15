@@ -15,12 +15,13 @@
           "collapsible": true,
           "open": true,
           "items": [
-            { "route": "learn/index.html", "label": "Core Journey Hub", "isHub": true },
-            { "route": "learn/01-coherence-theorem.html", "label": "01 · The Coherence Theorem" },
-            { "route": "learn/02-frames-and-frame-sector.html", "label": "02 · Frames & the Frame Sector" },
-            { "route": "learn/03-transformers-and-meaning.html", "label": "03 · Transformers & Meaning" },
-            { "route": "learn/04-native-in-the-universe.html", "label": "04 · Native in the Universe" },
-            { "route": "learn/05-native-in-the-living-mind.html", "label": "05 · Native in the Living Mind" }
+            { "route": "learn/index.html", "label": "The firefly meadow", "isHub": true },
+            { "route": "learn/01-coherence-theorem.html", "label": "01 · Finding a rhythm" },
+            { "route": "learn/02-frames-and-frame-sector.html", "label": "02 · Why order matters" },
+            { "route": "learn/03-transformers-and-meaning.html", "label": "03 · The shape of meaning" },
+            { "route": "learn/04-native-in-the-universe.html", "label": "04 · Waves and the universe" },
+            { "route": "learn/05-native-in-the-living-mind.html", "label": "05 · A trace of memory" },
+            { "route": "study/index.html", "label": "Make a study plan", "isHub": true }
           ]
         },
         {
@@ -40,12 +41,27 @@
         },
         {
           "id": "track-0-advanced-math",
-          "label": "Advanced Math (13)",
+          "label": "Courses in depth",
           "track": "curriculum",
           "collapsible": true,
           "open": false,
           "items": [
-            { "route": "curriculum/index.html", "label": "Advanced Math Overview", "isHub": true },
+            { "route": "curriculum/index.html", "label": "Full syllabus", "isHub": true },
+            {
+              "route": "curriculum/maths/01-number-line.html",
+              "label": "Maths from the beginning",
+              "children": [
+                { "route": "curriculum/maths/02-functions.html", "label": "Rates of change" },
+                { "route": "curriculum/maths/03-vectors.html", "label": "Vectors" },
+                { "route": "curriculum/maths/04-unit-circle.html", "label": "Sine and cosine" },
+                { "route": "curriculum/maths/05-complex-numbers.html", "label": "Complex numbers" },
+                { "route": "curriculum/maths/06-phasors.html", "label": "Euler’s formula" },
+                { "route": "curriculum/maths/07-matrices.html", "label": "Matrices" },
+                { "route": "curriculum/maths/08-chance.html", "label": "Probability" },
+                { "route": "curriculum/maths/09-gradients.html", "label": "Gradients" }
+              ]
+            },
+            { "route": "curriculum/maths/10-transfer.html", "label": "A test for learning" },
             { "route": "curriculum/sections/00-phase-and-sound.html", "label": "00 · Phase, Beats & Sync" },
             {
               "route": "curriculum/sound-workshop/index.html",
@@ -158,9 +174,17 @@
     "research": {
       "id": "research",
       "label": "Research",
-      "href": "/manifold/",
-      "tracks": ["manifold", "lohecore", "mind", "physics"],
+      "href": "/research/",
+      "tracks": ["research", "manifold", "lohecore", "mind", "physics"],
       "groups": [
+        {
+          "id": "research-start",
+          "label": "Start here",
+          "track": "research",
+          "items": [
+            { "route": "research/index.html", "label": "Research with us", "isHub": true }
+          ]
+        },
         {
           "id": "track-2-manifold",
           "label": "Track 2 · Zero-NN Manifold",
@@ -309,7 +333,9 @@
           "track": "ecosystem",
           "items": [
             { "route": "mission/index.html", "label": "Mission & Values", "num": "✧" },
-            { "route": "ecosystem/index.html", "label": "Ecosystem Map & 7 Repos", "num": "◈" },
+            { "route": "manifesto/index.html", "label": "The Manifesto" },
+            { "route": "vision/index.html", "label": "The Vision" },
+            { "route": "ecosystem/index.html", "label": "Project directory", "num": "◈" },
             { "route": "demos/index.html", "label": "Interactive Demos Gallery", "num": "▷" },
             { "route": "contribute/index.html", "label": "Contribute & Open Problems", "num": "+" },
             { "route": "glossary.html", "label": "Glossary & Prerequisites", "num": "?" },
@@ -327,6 +353,8 @@
   },
   "neutralTopbarRoutes": [
     "mission/index.html",
+    "manifesto/index.html",
+    "vision/index.html",
     "404.html"
   ],
   "sidebarHeadOverrides": {
@@ -336,9 +364,13 @@
     }
   },
   "hubSuppressNav": [
+    "study/index.html",
     "index.html",
     "learn/index.html",
+    "research/index.html",
     "mission/index.html",
+    "manifesto/index.html",
+    "vision/index.html",
     "ecosystem/index.html",
     "demos/index.html",
     "contribute/index.html",
@@ -350,7 +382,10 @@
   "hubSuppressPedagogy": [
     "index.html",
     "learn/index.html",
+    "research/index.html",
     "mission/index.html",
+    "manifesto/index.html",
+    "vision/index.html",
     "ecosystem/index.html",
     "demos/index.html",
     "contribute/index.html",
@@ -377,6 +412,15 @@
       "label": "Unified Curriculum & Research Progression",
       "routes": [
         "curriculum/index.html",
+        "curriculum/maths/01-number-line.html",
+        "curriculum/maths/02-functions.html",
+        "curriculum/maths/03-vectors.html",
+        "curriculum/maths/04-unit-circle.html",
+        "curriculum/maths/05-complex-numbers.html",
+        "curriculum/maths/06-phasors.html",
+        "curriculum/maths/07-matrices.html",
+        "curriculum/maths/08-chance.html",
+        "curriculum/maths/09-gradients.html",
         "curriculum/sections/00-phase-and-sound.html",
         "curriculum/sound-workshop/index.html",
         "curriculum/sound-workshop/sections/01-harmonograph.html",
@@ -451,6 +495,7 @@
         "mind/sections/02-holonomy-strange-loop.html",
         "mind/sections/03-criteria-c1-c4.html",
         "mind/sections/04-living-mind-arch.html",
+        "curriculum/maths/10-transfer.html",
         "physics/index.html",
         "physics/gravity/index.html",
         "physics/standard-model/index.html",
@@ -501,16 +546,16 @@
     "learn/index.html": { "route": "index.html", "label": "Home" },
     "mission/index.html": { "route": "index.html", "label": "Home" },
     "curriculum/index.html": { "route": "index.html", "label": "Home" },
-    "curriculum/sound-workshop/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/topology-manifolds/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/inside-a-transformer/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/gauge-holonomy/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/graphs-spectra/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/lohe-hypersphere/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/living-k/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/bkt-transition/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/coarse-graining/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
-    "curriculum/cosmos/index.html": { "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    "curriculum/sound-workshop/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/topology-manifolds/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/inside-a-transformer/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/gauge-holonomy/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/graphs-spectra/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/lohe-hypersphere/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/living-k/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/bkt-transition/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/coarse-graining/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
+    "curriculum/cosmos/index.html": { "route": "curriculum/index.html", "label": "In-depth courses" },
     "foundations/index.html": { "route": "index.html", "label": "Home" },
     "manifold/index.html": { "route": "index.html", "label": "Home" },
     "lohecore/index.html": { "route": "index.html", "label": "Home" },
@@ -520,6 +565,7 @@
     "lean/index.html": { "route": "index.html", "label": "Home" }
   },
   "prefixParents": [
+    { "prefix": "curriculum/maths/", "route": "curriculum/index.html", "label": "Full syllabus" },
     { "prefix": "learn/", "route": "learn/index.html", "label": "Core Journey" },
     { "prefix": "curriculum/sound-workshop/sections/", "route": "curriculum/sound-workshop/index.html", "label": "Sound Workshop" },
     { "prefix": "curriculum/topology-manifolds/sections/", "route": "curriculum/topology-manifolds/index.html", "label": "Topology & Manifolds" },
@@ -531,7 +577,7 @@
     { "prefix": "curriculum/bkt-transition/sections/", "route": "curriculum/bkt-transition/index.html", "label": "The BKT Transition" },
     { "prefix": "curriculum/coarse-graining/sections/", "route": "curriculum/coarse-graining/index.html", "label": "Coarse-Graining & RG" },
     { "prefix": "curriculum/cosmos/", "route": "curriculum/cosmos/index.html", "label": "Part IV · Plain Geometry" },
-    { "prefix": "curriculum/", "route": "curriculum/index.html", "label": "Advanced Math Class" },
+    { "prefix": "curriculum/", "route": "curriculum/index.html", "label": "In-depth courses" },
     { "prefix": "foundations/", "route": "foundations/index.html", "label": "Track 1 · Core Law" },
     { "prefix": "manifold/", "route": "manifold/index.html", "label": "Track 2 · Zero-NN Manifold" },
     { "prefix": "lohecore/", "route": "lohecore/index.html", "label": "Track 3 · FoldCore & LoheCore" },

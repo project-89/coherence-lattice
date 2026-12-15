@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Cross-Modal Chemistry (E7c) & R3D v0 Electron Density",
+  "title": "A molecular fingerprint",
   "track": "manifold",
   "trackLabel": "Zero-NN Manifold",
-  "subtitle": "Orientation-averaged X-ray scattering: pure molecular graphs steer 5 frozen LLMs (34.68% vs 2.03%) and clean-room R3D v0 passes 7/7 E(3) physics gates",
-  "description": "E7c pure-SMILES cross-modal chemistry (34.68% vs 2.03%, H-E7c.2 inconclusive & classcent 41.01% label-informed disclosure) plus interactive clean-room R3D v0 Debye IAM P_rho(k) & S_q(k) simulator (T1-T7 verified, legacy 2025 quarantined 6 P0).",
+  "subtitle": "Which changes leave the scattering curve intact?",
+  "description": "Turn a molecule and compare pair distances with a graph approximation. Explore the R3D descriptor and the separate E7c chemistry tests.",
   "wide": false,
   "prev": { "label": "Ch 4: Zero-NN Frontier (E6–E7)", "href": "/manifold/04-zero-nn-frontier-e6-e7.html" },
   "next": { "label": "Track 3: Transformer & LoheCore", "href": "/lohecore/" },
@@ -26,22 +26,22 @@
   <span class="section-num">chapter 05 &middot; chemistry &amp; r3d v0 electron density</span>
 </nav>
 
-<h1>Cross-Modal Chemistry &amp; R3D v0<span class="subtitle">Zero-NN molecular graphs align with frozen LLMs—and analytical 3D electron density satisfies exact $E(3)$ scattering physics</span></h1>
+<h1>The shape of a molecule<span class="subtitle">A fingerprint that survives a change of viewpoint</span></h1>
 
 <p class="lead">
-  Does the shared manifold cross modalities? In <code>E7c</code>, pure 2D molecular graphs (from SMILES alone, zero text or LLM features) construct a Nematic Lohe space that steers five frozen recipient LLMs onto correct drug classes at <strong>$34.68\%$ vs. $2.03\%$ Null</strong> ($+32.66\text{ pp}$) (with the full 408-molecule R3D vs. 2D/LLM benchmark ingested at <code>52.5%</code> 2D+R3D ATC kNN-10, while <code>H-E7c.2</code> remains inconclusive). To extend from 2D graph topology to genuine 3D stereochemistry and charge, the clean-room <dfn class="glossary-term" data-term="r3d">R3D v0</dfn> engine computes $70\text{D}$ strictly $E(3)$-invariant Debye X-ray scattering and electrostatic spectra—passing <strong>$7/7$ physical unit gates ($T_1\text{–}T_7$)</strong> while explicitly quarantining a flawed legacy 2025 implementation ($6$ P0, $14$ P1).
+  Rotate a molecule and the coordinates of its atoms change. The distance from any one atom to another stays the same. Can we use those distances to describe a molecule without choosing a preferred view? The first experiment asks what we gain. The second asks what that description can predict.
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch5-intuition">
-  <h2 id="ch5-intuition">1. Orientation-Averaged X-Ray Scattering</h2>
+  <h2 id="ch5-intuition">1. What survives a change in viewpoint?</h2>
   <div class="pedagogy-card">
     <p class="no-indent">
-      How can you tell two 3D molecules apart—including mirror/conformer geometry and heavy halogen electron shells—without picking an arbitrary $(x, y, z)$ frame? Shine an X-ray beam at a tumbling cloud of identical molecules in solution. Because the molecules tumble through all rotations $R \in SO(3)$ and translations $\mathbf{t} \in \mathbb{R}^3$, every orientation-dependent artifact vanishes, leaving only the exact pairwise distance interference $\operatorname{sinc}(k r_{ij}) = \frac{\sin(k r_{ij})}{k r_{ij}}$ weighted by each atom&rsquo;s Waasmaier–Kirfel electron form factor $f_i(k)$.
+      Picture a cloud of identical molecules tumbling in solution. Averaging a simple scattering model over every viewing direction leaves a contribution from each pair of atoms. Its size depends on the distance between them and on how strongly each atom scatters.
     </p>
     <p class="no-indent" style="margin-bottom:0;">
-      Rotating or shifting the molecule in 3D space changes $P_\rho(k)$ by less than $4 \times 10^{-16}$, whereas replacing true 3D Euclidean distances $r_{ij}$ with topological graph hops $1.45 \cdot d_{\text{graph}}(i, j)$ visibly shifts the scattering spectrum—separating genuine 3D physics from 2D connectivity.
+      A mirror image also preserves every pair distance. Even a perfectly rotation-invariant curve can miss a difference between left- and right-handed structures. Look for a change this method <em>can</em> detect by replacing bromine with iodine.
     </p>
   </div>
 </section>
@@ -49,7 +49,7 @@
 <section aria-labelledby="ch5-interactive">
   <h2 id="ch5-interactive">2. Lab 5A &amp; 5B: Clean-Room <code>R3D v0</code> Physics &amp; <code>E7c</code> Steering</h2>
   <p class="no-indent">
-    Select a molecule (<code>CH3F</code>, <code>CH3Cl</code>, <code>CH3Br</code>, <code>CH3I</code>, <code>Ethanol</code>, or protonated <code>Dopamine pH 7.4</code>) and rotate it in $SO(3)$ with the slider. Watch the 3D ball-and-stick molecule tumble on the left while the exact Waasmaier–Kirfel Debye spectrum $D_1(k) = \log P_\rho(k)$ on the right remains invariant to $\sim 10^{-16}$, distinct from the dashed $1.45 \cdot d_{\text{graph}}$ geometry-ablated control.
+    Choose CH₃Br and the D1 spectrum. Turn the molecule. Change to CH₃I, then switch on the graph control. It estimates separation by counting bonds and multiplying by 1.45. Where do the two curves disagree most?
   </p>
 
   <figure class="interactive-panel" id="fig-r3d-physics">
@@ -80,14 +80,14 @@
       <button type="button" id="r3d-ablate-btn" class="primary">Toggle $1.45 \cdot d_{\text{graph}}$ Control</button>
     </div>
     <figcaption>
-      Computed live in Float64 JS using exact Waasmaier–Kirfel (1995) 5-Gaussian form factors ($H, C, N, O, F, P, S, Cl, Br, I$) on $k \in [0.3, 6.0]\text{ \AA}^{-1}$.
+      This browser example uses a fitted five-Gaussian scattering model and example coordinates. D1 plots a normalized log intensity. D2 uses charges. The rotation error below measures D1 for the selected example.
       <span class="readout" id="r3d-readout">CH3Br · E(3) max |ΔD1| = —</span>
     </figcaption>
   </figure>
 
-  <h3>Lab 5B: <code>E7c</code> Cross-Modal Steering &amp; Verified Physics Gates ($T_1\text{–}T_7$)</h3>
+  <h3>Compare the steering test with the descriptor checks</h3>
   <p class="no-indent">
-    Inspect per-recipient <code>E7c</code> cross-modal steering across five frozen LLMs (including the label-informed <code>classcent_g10</code> diagnostic) and switch to the seven verified <code>R3D v0</code> physical unit gates ($T_1\text{–}T_7$).
+    The E7c test used two-dimensional molecular graphs aligned with five frozen language models. The R3D v0 checks ask separately whether the three-dimensional calculations obey their specifications. Passing a rotation check cannot establish that a model can predict a drug class.
   </p>
   <figure class="interactive-panel" id="fig-e7c-gates">
     <canvas id="canvas-e7c-gates" width="680" height="330" aria-label="E7c cross-modal chemistry 5-LLM steering bars and R3D v0 T1-T7 verification gates"></canvas>
@@ -131,14 +131,14 @@
     </div>
     <div class="eq-provenance">
       <span>Verification:</span>
-      <span class="prov-note">0 Lean nodes — R3D v0 verified by T₁–T₇ physical unit gates; E7c alignment uses</span>
+      <span class="prov-note">R3D v0 has numerical checks T₁–T₇. The E7c alignment uses</span>
       <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code></a>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="ch5-evidence">
-  <h2 id="ch5-evidence">4. Verified <code>E7c</code> Results, <code>R3D v0</code> Gates &amp; Legacy 2025 Quarantine</h2>
+  <h2 id="ch5-evidence">4. What the checks establish</h2>
 
   <div class="table-scroll">
     <table class="evidence-table">
@@ -193,41 +193,5 @@
 
 <script type="module">
 import { wireEquation } from '../js/common.js';
-wireEquation('eq-r3d-debye', {
-  Prho: {
-    name: 'P_ρ(k) — Orientation-Averaged Debye IAM Power Spectrum',
-    pronounce: '"P rho of k"',
-    description: 'Normalized X-ray scattering intensity averaged over SO(3); log P_ρ(k) over 24 log-spaced k bins forms block D1.',
-    link: '/curriculum/sections/07-rotation-groups.html',
-    linkLabel: 'Built in Rotation Groups →',
-  },
-  fik: {
-    name: 'f_i(k) — Waasmaier–Kirfel (1995) Atomic Form Factor',
-    pronounce: '"f sub i of k"',
-    description: '5-Gaussian radial Fourier transform of element Z electron density, distinguishing C, N, O, F, Cl, Br, I cleanly.',
-    link: '/curriculum/sections/07-rotation-groups.html',
-    linkLabel: 'Built in Rotation Groups →',
-  },
-  sinc: {
-    name: 'sinc(x) = sin(x) / x — Unnormalized Spherical Bessel j₀(x)',
-    pronounce: '"sinc x"',
-    description: 'Exact 3D spherical average of exp(i k · r); equals 1 at r=0 and rings with interatomic distance r_{ij}.',
-    link: '/curriculum/sections/00-phase-and-sound.html',
-    linkLabel: 'Built in Phase & Sound →',
-  },
-  k: {
-    name: 'k ∈ [0.3, 6.0] Å⁻¹ — Momentum Transfer Wavenumber',
-    pronounce: '"k"',
-    description: '24 log-spaced scattering wavenumbers probing spatial scales from whole-molecule radius (~20 Å) down to covalent bonds (~1 Å).',
-    link: '/curriculum/coarse-graining/',
-    linkLabel: 'Built in Coarse-Graining →',
-  },
-  rij: {
-    name: 'r_{ij} = ||r_i − r_j||₂ — E(3)-Invariant Pair Distance',
-    pronounce: '"r sub i j"',
-    description: 'Euclidean distance in Ångströms; replaced by 1.45 · d_graph(i, j) in the geometry-ablated control.',
-    link: '/curriculum/graphs-spectra/',
-    linkLabel: 'Built in Graphs & Spectra →',
-  },
-});
+wireEquation('eq-r3d-debye');
 </script>

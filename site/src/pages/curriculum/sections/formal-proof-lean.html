@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Formal Proof, Type Checking & Lean 4 Graphs",
+  "title": "How to audit a Lean proof",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Plain-language guide to machine-checked mathematics: propositions, AXIOM_ALLOWLIST, sorry: 0, and live proof DAGs",
-  "description": "Zero-prerequisite primer on Lean 4 formal verification, backed live by data/lean_foundation.json with an interactive proof DAG, taint propagation audit, and K_BKT assumed filter.",
+  "subtitle": "Follow a mathematical claim from its assumptions to the files that support it.",
+  "description": "Learn to read a Lean 4 statement, explore actual file imports and distinguish a proven theorem from an assumed physical input.",
   "prev": { "label": "11. Coarse-Graining & RG", "href": "/curriculum/coarse-graining/" },
   "next": { "label": "Track 1: The Core Law", "href": "/foundations/" },
   "prerequisites": [
@@ -23,61 +23,51 @@
   <span class="section-num">primer &middot; advanced</span>
 </nav>
 
-<h1>Formal Proof, Type Checking &amp; Lean 4 Graphs<span class="subtitle">How mathematics checks itself line by line with zero unproven gaps</span></h1>
-
-<p class="lead">
-  Track 6 opens a verified graph of <strong id="lean-hero-nodes">{{LEAN_PROVEN}}</strong> machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_SHORT}}) across <strong id="lean-hero-modules">{{LEAN_FILES}}</strong> files. You do not need a computer-science background to inspect what it guarantees: here are the three ideas behind machine-checked proof, paired with a live interactive subgraph pulled straight from <code>data/lean_foundation.json</code>.
-</p>
+<header class="lean-opening">
+  <h1>What does the proof <em>rely on?</em></h1>
+  <p>Imagine someone finds a mistake in a maths textbook. Which later chapters should we check? Which arguments actually use the mistaken step? Those are two different questions.</p>
+  <p>New to Lean? <a href="{{ROOT}}/lean/">Try the compass experiment</a> and <a href="{{ROOT}}/lean/primer.html">read its four proof steps</a> first.</p>
+</header>
 
 {{PEDAGOGY_BOX}}
 
-<h2>1. Blueprints, Constructions, and the Kernel</h2>
+<h2>Start with one claim</h2>
+<p>In the compass example we agree to end the journey where it began. The claim is that changing local compass references leaves the total turn around that loop unchanged. The assumption about the return journey is part of the statement.</p>
+<p>In Lean, a precise claim is a <strong>proposition</strong>. A proof is a mathematical object whose type is that proposition. Lean’s <strong>kernel</strong> checks whether the object has the required type. Open <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineGauge.gauge_invariance">the actual statement</a> and look for <code>hclosed</code>, the name given to the assumption that the loop closes.</p>
 
-<div class="pedagogy-card">
-  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
-  <ul style="margin-top:0.6em;">
-    <li><strong>Proposition (Type):</strong> a precise blueprint specification&mdash;for example, <em>&ldquo;for every coupling $K \gt 0$, $I_1(K) \gt 0$.&rdquo;</em></li>
-    <li><strong>Proof (Term):</strong> an airtight step-by-step construction matching that blueprint, checked mechanically by Lean&rsquo;s trusted kernel.</li>
-    <li><strong><code>sorry</code>:</strong> a placeholder &ldquo;IOU&rdquo; that skips a proof step. Any declaration containing <code>sorry</code> (or depending on one) fails Gate 2 CI. Here <strong><code>sorry = 0</code></strong> everywhere.</li>
-    <li><strong><code>AXIOM_ALLOWLIST</code>:</strong> the three standard mathematical axioms allowed (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Any custom physics value&mdash;like $K_{\text{BKT}} = 2/\pi$&mdash;is quarantined as <code>kind: "assumed"</code> instead of disguised as a theorem.</li>
-  </ul>
-</div>
-
-<h2>2. Interactive Proof DAG &amp; Taint Auditor (Live <code>lean_foundation.json</code>)</h2>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
-
-<p>
-  Click any node in the Rung 0 &rarr; Rung 1 &rarr; Rung 2 dependency subgraph below to trace its upstream dependencies and downstream dependents directly from the ingested registry. Toggle <strong>Inject hypothetical <code>sorry</code></strong> to watch how one skipped step taints every theorem above it, or filter for the single <code>assumed</code> import (<code>Foundation.Rung1.K_BKT</code>).
-</p>
+<h2>Follow the files</h2>
+<p>Foundation records <strong id="lean-hero-nodes">{{LEAN_PROVEN}}</strong> proven declarations across <strong id="lean-hero-modules">{{LEAN_FILES}}</strong> files. Here are a few of those files. Follow the arrows from <strong>SpineGauge</strong> toward the earlier mathematics it imports. Then imagine editing <strong>Bessel</strong>. Which other files might need to be checked again?</p>
 
 <figure class="interactive-panel" id="fig-lean-dag">
-  <canvas id="canvas-lean-dag" width="680" height="390"></canvas>
+  <canvas id="canvas-lean-dag" width="680" height="390" role="img" aria-label="Selected Foundation files. Each arrow points from a file to one that it imports. Select a file below to read the connections."></canvas>
   <div class="controls" id="lean-controls">
-    <button type="button" id="lean-taint-btn">Inject hypothetical sorry on Bessel.I1_pos</button>
-    <button type="button" id="lean-assumed-btn">Highlight assumed (K_BKT)</button>
-    <button type="button" id="lean-reset-btn">Clear filters</button>
+    <button type="button" id="lean-taint-btn" aria-pressed="false" disabled>Imagine editing Bessel</button>
+    <button type="button" id="lean-assumed-btn" aria-pressed="false" disabled>Find an assumed input</button>
+    <button type="button" id="lean-reset-btn" disabled>Reset</button>
   </div>
-  <div id="lean-node-inspector" class="pedagogy-card" style="margin:12px 0 0;">
-    <strong>Node Inspector:</strong> Loading live registry from <code>data/lean_foundation.json</code>&hellip;
+  <div id="lean-node-buttons" class="filter-chips" role="group" aria-label="Inspect a file"></div>
+  <div id="lean-node-inspector" class="pedagogy-card" style="margin:12px 0 0;overflow-wrap:anywhere" aria-live="polite">
+    Loading the file map from <code>lean_foundation.json</code>…
   </div>
   <figcaption>
-    Live subgraph across Rung 0 (Mathematics Substrate), Rung 1 (2D Criticality), and Rung 2 (3D Diamond Selection). Click any node on the canvas (or use the quick-select buttons below) to inspect its exact <code>decl</code>, <code>module</code>, <code>axiom_basis</code>, and upstream/downstream links.
-    <span id="lean-dag-readout" class="readout">Loading lean_foundation.json...</span>
+    <span id="lean-dag-readout" class="readout"></span>
+    Every arrow is a direct file import from the registry. Only links between the selected files appear here. An import makes earlier results available. To tell which ones a particular proof uses, read the proof and inspect its dependencies.
   </figcaption>
 </figure>
 
-<div id="lean-node-buttons" class="filter-chips" aria-label="Select Lean node to inspect"></div>
+<details class="proof-notes">
+  <summary>Does editing Bessel invalidate the compass theorem?</summary>
+  <p>A file can import hundreds of results and use only a few. A change suggests where to recheck. Even a broken proof in an imported file would not, by itself, show that the compass theorem is false. The exercise only highlights possible effects. It leaves every registry entry unchanged.</p>
+</details>
 
-<h2>3. The Certification Criterion</h2>
-
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<h2>Read the fine print</h2>
+<p>Lean can check a definition even when its physical interpretation is an assumption. Consider <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT"><code>K_BKT</code></a>. Writing down the value $2/\pi$ defines a number. Treating it as the critical coupling in a particular physical model introduces a separate premise.</p>
+<p>For a theorem, begin with these three checks. Select a clause to learn what it tests.</p>
 
 <div class="equation-block" id="eq-lean-cert">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill measured">Empirical Definition</span>
-    <span class="status-pill preliminary">Assumed in Lean</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
+    <span class="status-pill preliminary">Example of an assumed input</span>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="cert">$\text{Certified}(n)$</span>
@@ -88,17 +78,17 @@
     &nbsp;$\land$&nbsp;
     <span class="eq-symbol struct" data-symbol="nosorry">$\text{sorry}(n) = 0$</span>
   </div>
-  <p class="eq-prompt">Click each colored clause to see what CI Gate 2 enforces.</p>
+  <p class="eq-prompt">Select a clause to explore the proof checklist.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    A declaration is certified only when Lean&rsquo;s kernel accepts its type derivation, every transitive axiom sits inside Mathlib&rsquo;s three standard foundations, and zero <code>sorry</code> placeholders exist anywhere in its dependency cone.
+    This checklist asks whether the kernel accepts the proof, its axioms lie in the allowed set and there are no skipped steps. To understand the result you still need to read its premises.
   </div>
 </div>
 
 <div class="flag-callout">
-  <span class="flag-label">Layer 4 &middot; Live Registry Ledger &amp; Bridge to Track 6</span>
-  <span class="status-pill proven">PROVEN (Lean 4)</span>
-  <span id="lean-ledger-summary">{{LEAN_PROVEN}} machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_DETAIL}}) across {{LEAN_FILES}} files and {{LEAN_EDGES}} directed edges in <code>project-89/Foundation</code>.</span>
-  Explore the complete searchable DAG and Keystone Subgraph in <a href="{{ROOT}}/lean/">Track 6: Foundation Lean 4 Explorer</a>.
+  <span class="flag-label">Hard boundary</span>
+  <span id="lean-ledger-summary">The Foundation snapshot records {{LEAN_PROVEN}} proven declarations and {{LEAN_ASSUMED}} assumed declarations across {{LEAN_FILES}} files with {{LEAN_EDGES}} import links.</span>
+  A proof establishes what follows from explicit premises. Whether those premises describe the world remains an experimental question.
 </div>
+<p><a class="story-link" href="{{ROOT}}/lean/explorer.html">Explore the full registry →</a></p>

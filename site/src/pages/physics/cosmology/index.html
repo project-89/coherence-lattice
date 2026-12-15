@@ -1,17 +1,17 @@
 <!-- @meta
 {
-  "title": "Early-to-Late Cosmology Across the Modular Two-Stage Benchmark",
+  "title": "The dark matter window that closed",
   "track": "physics",
   "trackLabel": "Track 5 · Ch 03 · Early-to-Late Cosmology",
-  "subtitle": "Seven cosmic epochs in Paper 07 R10-R2 (Mods 56–61, 64, 67, 69–70, 73, 77–80; EXP-LP-023–076): exact Stage-2 Branch-B coexistence dilution Δ_dil = 2.7543 (retiring 9.61, #30), joint CMB–leptogenesis JP-A / JP-B (3.12–3.29σ below ACT+Planck+DESI n_s), scanned LISA deflagration SNR ≤ 1,120.5 (retiring naive 2.7e6, #31), 152.2 μeV axion DM on 7-layer while 6-layer overproduces (#32), 1–10% singlet kill (#33), JUNO/DESI neutrinos, and Stage-IV weak lensing",
-  "description": "Ch 03 (Modules 56–61, 64, 67, 69–70, 73, 77–80; EXP-LP-023–076): exact Branch-B coexistence Δ_dil = 2.7543, living-vacuum m_K = 3.132e13 GeV & joint JP-A/JP-B CMB–leptogenesis fits (3.12–3.29σ below ACT+Planck+DESI n_s), scanned coexistence LISA SNR ≤ 1,120.5, post-inflationary N_DW=1 152.2 μeV axion DM on 7-layer vs. 6-layer overproduction, LZ24 1–10% heavy singlet kill, JUNO/DESI neutrinos, and F(K_DE)R weak lensing.",
+  "subtitle": "Follow one particle through two generations of detector limits.",
+  "description": "Find out how a revised detector limit changed a candidate for dark matter, then follow independent tests across cosmic history.",
   "wide": true,
   "prerequisites": [
     { "label": "Ch 02 · Standard Model & Flavor", "href": "/physics/standard-model/" },
     { "label": "Track 5 · Physics & Cosmology Hub", "href": "/physics/" }
   ],
   "layerTags": ["intuition", "formalism", "evidence", "boundary"],
-  "scripts": []
+  "scripts": ["/js/physics/evidence.js"]
 }
 @endmeta -->
 
@@ -23,17 +23,32 @@
   <span class="section-num">chapter 03 &middot; early-to-late cosmology</span>
 </nav>
 
-<h1>Early-to-Late Cosmology &amp; Coexistence Audits (Paper 07 R10-R2)<span class="subtitle">Seven cosmic epochs on the Modular Two-Stage Living Benchmark: exact Stage-2 Branch-B FRW coexistence dilution $\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$ (#30), living-vacuum $m_K = 3.132\times 10^{13}\,\mathrm{GeV}$ joint CMB&ndash;leptogenesis points <strong>JP-A / JP-B</strong> ($3.12\text{--}3.29\sigma$ below ACT+Planck+DESI $n_s$), scanned LISA deflagration $\mathrm{SNR}\le 1{,}120.5$ (#31), $152.2\,\mu\mathrm{eV}$ post-inflationary axion DM on 7-layer vs.\ 6-layer overproduction (#32), JUNO/DESI neutrinos, and Stage-IV weak lensing</span></h1>
+<h1>The dark matter window that closed<span class="subtitle">Follow one particle through two generations of detector limits.</span></h1>
 
-<p class="lead">
-  A unified framework cannot address particle physics near the TeV scale and leave cosmology disconnected&mdash;nor can it hide tensions when cosmological bounds push back. Modules <code>56&ndash;61, 64, 67, 69&ndash;70, 73, 77&ndash;80</code> and <code>EXP-LP-023b&ndash;076</code> trace seven epochs from the smooth Euclidean $S^4$ South Pole ($t = 0$) to late-time dark energy ($t_0 = 13.80\,\text{Gyr}$), replacing R9&rsquo;s open $\Delta_{\mathrm{dil}}$ and runaway LISA estimates with <strong>Stage-2 Branch-B exact FRW coexistence dilution ($\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$, retiring naive $9.61$, Tier-D #30)</strong>, <strong>scanned coexistence LISA deflagration ($\mathrm{SNR}\le 1{,}120.5$, retiring naive $2.7\times 10^6$, #31; absent in Branch A)</strong>, explicit joint CMB&ndash;reheating&ndash;leptogenesis points <strong>JP-A / JP-B</strong> ($3.12\text{--}3.29\sigma$ below ACT+Planck+DESI $n_s$), and a quantitative post-inflationary $N_{\mathrm{DW}}=1$ axion audit ($152.2\,\mu\mathrm{eV}$ on 7-layer while literal 6-layer overproduces $10.5\text{--}105\times$, #32).
-</p>
+<p class="lead">Picture two teams drawing on the same mass scale. One marks where a proposed particle could account for the dark matter and the calculation stays reliable. The other marks what a detector could have missed. We need a place where the marks overlap.</p>
+
+<figure class="interactive-panel" id="compare-cosmology" data-evidence="cosmology">
+  <h2>Can you find a mass that works for both?</h2>
+  <p>Move the vertical marker along the same 0–40 TeV scale on both strips. TeV is a unit of energy used here to express particle mass. The second strip continues beyond the right edge. Its starting point is a limit for this particular model.</p>
+  <div style="margin-block:1.25rem">
+    <label for="trial-mass">Trial mass</label> <output for="trial-mass"></output>
+    <input id="trial-mass" aria-label="Trial mass in TeV" type="range" min="0" max="40" step="0.01" value="10" style="display:block;width:100%">
+  </div>
+  <div data-chart></div>
+  <p class="learn-status-line" role="status"></p>
+  <figcaption><strong>FALSIFIED / RETIRED · The heavy thermal singlet window.</strong> The earlier calculation used the 2022 LZ search. The revised bound uses 2024 data and the reference nuclear coupling of 0.30. A particle produced by a different process needs a fresh comparison. <a href="#cosmo-dm">Trace both bounds and the alternatives &darr;</a></figcaption>
+</figure>
+
+<p>Treat each epoch as a separate test. Can a model that fits the early expansion also produce the matter we observe today? Can its predictions survive a search in a laboratory? Where the answer changes, look for the measurement or assumption that moved.</p>
 
 {{PEDAGOGY_BOX}}
 
+<details class="study-shelf"><summary>Technical scope and experiment references</summary><p>A unified framework cannot address particle physics near the TeV scale and leave cosmology disconnected&mdash;nor can it hide tensions when cosmological bounds push back. Modules <code>56&ndash;61, 64, 67, 69&ndash;70, 73, 77&ndash;80</code> and <code>EXP-LP-023b&ndash;076</code> trace seven epochs from the smooth Euclidean $S^4$ South Pole ($t = 0$) to late-time dark energy ($t_0 = 13.80\,\text{Gyr}$), replacing R9&rsquo;s open $\Delta_{\mathrm{dil}}$ and runaway LISA estimates with <strong>Stage-2 Branch-B exact FRW coexistence dilution ($\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$, retiring naive $9.61$, Tier-D #30)</strong>, <strong>scanned coexistence LISA deflagration ($\mathrm{SNR}\le 1{,}120.5$, retiring naive $2.7\times 10^6$, #31; absent in Branch A)</strong>, explicit joint CMB&ndash;reheating&ndash;leptogenesis points <strong>JP-A / JP-B</strong> ($3.12\text{--}3.29\sigma$ below ACT+Planck+DESI $n_s$), and a quantitative post-inflationary $N_{\mathrm{DW}}=1$ axion audit ($152.2\,\mu\mathrm{eV}$ on 7-layer while literal 6-layer overproduces $10.5\text{--}105\times$, #32).</p></details>
+
+<p class="no-indent"><strong>Reading the technical record.</strong> The following results belong to a candidate framework. Lean checks deductions under the stated assumptions. Simulation results and comparisons with data remain separate, including when a formula and an experiment appear together.</p>
 <div class="ledger">
   <div class="ledger-cell">
-    <span class="status-pill measured">Post-Inf. Axion &middot; 075 &middot; #32</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Post-Inf. Axion &middot; 075 &middot; #32</span>
     <div class="ledger-val">152.2 &mu;eV (7-Layer)</div>
     <div class="ledger-label">Literal $N_5^{\mathrm{self}}=6$ ($f_a=M_{\mathrm{PQ}}$) overproduces $10.5\text{--}105\times$ (#32); 7-layer hits $152.2\,\mu\mathrm{eV}$ ($R_{\mathrm{top}}=3.03, d_{\min}=12$; 6-vs-7 wall tension open)</div>
   </div>
@@ -43,26 +58,27 @@
     <div class="ledger-label">Living-vacuum $m_K=3.132\times 10^{13}\,\mathrm{GeV}$ JP-A / JP-B ($r=0.0038\text{--}0.0039$) sit <strong>$3.12\text{--}3.29\sigma$ below ACT+Planck+DESI</strong> ($0.9743\pm 0.0034$); low-$\xi_K=1.7$ contrast $0.9707$</div>
   </div>
   <div class="ledger-cell">
-    <span class="status-pill proven">Coexistence &Delta;<sub>dil</sub> &amp; LISA &middot; 075B</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Coexistence &Delta;<sub>dil</sub> &amp; LISA &middot; 075B</span>
     <div class="ledger-val">&Delta;<sub>dil</sub> = 2.754 &middot; SNR &le; 1,120</div>
     <div class="ledger-label">Stage-2 Branch B ($N=15$): exact FRW $\Delta_{\mathrm{dil}}^{\mathrm{coex}}=2.7543$ (#30) &amp; deflagration LISA $\mathrm{SNR}\le 1{,}120.5$ ($v_w\le 0.10$, retiring $2.7\times 10^6$, #31; absent in Branch A)</div>
   </div>
   <div class="ledger-cell">
-    <span class="status-pill measured">Tier B &middot; JUNO + DESI + F(K<sub>DE</sub>)R</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Tier B &middot; JUNO + DESI + F(K<sub>DE</sub>)R</span>
     <div class="ledger-val">59.65 meV &middot; &Sigma;&minus;1 = &minus;1.283%</div>
     <div class="ledger-label">Zero-SUSY <code>NH-1a</code> hits JUNO $-0.07\sigma$ ($\sum m_\nu=59.65\,\text{meV}$, $\delta_{\mathrm{CP}}^\ell=254.1^\circ$; holo C2 $59.52\,\text{meV}$, $239.2^\circ$); Stage-IV weak lensing $2.6\text{--}5.1\sigma$</div>
   </div>
 </div>
 
 <section aria-labelledby="cosmo-genesis">
-  <h2 id="cosmo-genesis">1. No-Boundary $S^4$ Genesis, $F_{\text{Bessel}}(K)$ Inflation &amp; 2-Loop Radiative RG Corridor</h2>
+  <h2 id="cosmo-genesis">1. What could set off the early expansion?</h2>
+  <p>The first part proposes an initial shape. The second asks what kind of expansion could leave the small variations seen in the oldest light. Matching those variations would still leave several possible beginnings.</p>
   <p>
     Replacing the classical FRW initial singularity with a smooth Euclidean $4$-hemisphere $S^4_+$ ($a_E(\tau) = R\sin(\tau/R)$, $a_E(0) = 0, a_E'(0) = 1, a_E''(0) = 0$) glues with exact $C^1$ continuity at the equator onto Lorentzian de Sitter expansion $a_L(t) = R\cosh(t/R)$ (Module <code>57</code>, <code>EXP-LP-055</code>). Combining Gibbons&ndash;Hawking horizon entropy $S_{\text{dS}} = 8\pi^2 \bar{M}_{\text{Pl}}^2/H^2$ with the tensor spectrum yields the exact universal law $S_{\text{dS}} \cdot A_s \cdot r = 16$ ($S_{\text{dS}} = 2.175\times 10^{12}$ on the plateau). Note that the late-time dark-energy scalar $K_{\mathrm{DE}}$ is kept explicitly distinct from the early-universe inflaton $K$, with their UV relation left open.
   </p>
 
   <div class="equation-block" id="eq-cosmo-inflation">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 57, 61 &amp; 64</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Modules 57, 61 &amp; 64</span>
     </div>
     $$
     \begin{aligned}
@@ -90,7 +106,7 @@
     </figcaption>
   </figure>
 
-  <h3 id="cosmo-rg-r5">2-Loop Inflaton RG Ceiling, Heavy WIMP-Inflaton Kill &amp; Radiative Portal&ndash;Seesaw Corridor (Module <code>69</code>, <code>EXP-LP-066</code>)</h3>
+  <h3 id="cosmo-rg-r5">Could the same field drive expansion and supply dark matter?</h3>
 
   <div class="flag-callout">
     <span class="flag-label">TIER-D RETIREMENTS #16 &amp; #17 (MODULE 69, EXP-LP-066) &middot; PERTURBATIVE RG &xi;<sub>K</sub> = 213 &amp; SINGLE-FIELD WIMP INFLATON</span>
@@ -111,7 +127,7 @@
 
   <div class="equation-block" id="eq-cosmo-rg-corridor">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 69 (Conditional EFT Interface)</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 69 (Conditional EFT Interface)</span>
     </div>
     $$
     \begin{aligned}
@@ -138,7 +154,8 @@
 </section>
 
 <section aria-labelledby="cosmo-gw">
-  <h2 id="cosmo-gw">2. ACT DR6 Kill of Bare QCD Percolation &amp; Weakly Coupled $N = 15$ ($k/M_5 = 0.889 \lt 1$) Custodial Trigger</h2>
+  <h2 id="cosmo-gw">2. Could a transition leave a gravitational hum?</h2>
+  <p>Imagine bubbles of a new phase meeting and stirring their surroundings. How fast the boundaries travel affects the gravitational waves they could produce. Check which speed assumptions survived the revised calculation.</p>
 
   <div class="flag-callout">
     <span class="flag-label">TIER-D RETIREMENT #14 (MODULE 64, EXP-LP-061) &middot; BARE QCD-TRIGGERED PERCOLATION KILLED BY ACT DR6</span>
@@ -164,7 +181,8 @@
 </section>
 
 <section aria-labelledby="cosmo-dm">
-  <h2 id="cosmo-dm">3. Official HEPData LZ 2024 Kill of Heavy Singlet Dark Matter (Tier-D #19) &amp; Surviving $m_h/2$ Funnel / FIMP</h2>
+  <h2 id="cosmo-dm">3. Which dark matter candidates remain?</h2>
+  <p>The opening comparison concerns a particle once in thermal contact with its surroundings. A rarely produced particle, or one that contributes only a fraction of dark matter, faces a different test.</p>
 
   <div class="flag-callout">
     <span class="flag-label">TIER-D RETIREMENT #19 (R6, EXP-LP-067 PART 2) &middot; OFFICIAL HEPDATA LZ 2024 RETIRES HEAVY 3.45&ndash;19.96 TeV SINGLET DM</span>
@@ -180,7 +198,7 @@
   <div class="equation-block" id="eq-cosmo-dm-lepto">
     <div class="eq-status-row">
       <span class="status-pill falsified">Heavy Plateau Retired (LZ 2024 #19)</span>
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 58&ndash;60</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Modules 58&ndash;60</span>
     </div>
     $$
     \begin{aligned}
@@ -211,7 +229,8 @@
 </section>
 
 <section aria-labelledby="cosmo-neutrinos">
-  <h2 id="cosmo-neutrinos">4. JUNO 2025 &amp; DESI DR2 Neutrino Clearance + Joint CMB&ndash;Leptogenesis Points (Mods <code>70, 78&ndash;80</code>, <code>EXP-LP-068/074/075B/076</code>)</h2>
+  <h2 id="cosmo-neutrinos">4. Can neutrinos account for the excess of matter?</h2>
+  <p>One proposal starts with an imbalance among particles related to neutrinos. Check whether the same parameters can leave enough ordinary matter and remain consistent with measurements of neutrino masses and mixing.</p>
   <p>
     In Module <code>67</code> / <code>EXP-LP-064</code> Part 3 (<a href="{{ROOT}}/physics/standard-model/#sm-modular-r5">Fig.&nbsp;72</a>), our calibrated DESI DR2 + Planck 2018 + CMB Lensing surrogate disfavors minimal weight-2 $A_4$ ($\sum m_\nu = 151.4\,\text{meV}$) at $4.0\text{--}5.1\sigma$ in $F(K_{\mathrm{DE}})R$ ($5.2\sigma$ in flat $\Lambda\text{CDM}$; Tier-D #15). Both active R10 flavor branches match <strong>JUNO&rsquo;s first $\sin^2\theta_{12}$ measurement</strong> within $0.07\sigma$ and cleanly clear published DESI DR2 flat-$\Lambda\text{CDM}$ ($64.2\,\text{meV}$): zero-SUSY Maa&szlig; <strong><code>NH-1a</code></strong> gives <strong>$\sum m_\nu = 59.65\,\text{meV}$</strong>, JUNO $-0.07\sigma$ standalone / $-0.03\sigma$ NuFIT 6.1, $m_{\beta\beta} = 3.07\,\text{meV}$, $\delta_{\mathrm{CP}}^\ell = 254.1^\circ$; holomorphic <strong>C1/C2</strong> gives <strong>$59.52\,\text{meV}$</strong>, JUNO $+0.01\sigma/+0.07\sigma$, $m_{\beta\beta} = 1.47\,\text{meV}$, $\delta_{\mathrm{CP}}^\ell = 239.2^\circ$. Full Einstein&ndash;Boltzmann evaluation remains open.
   </p>
@@ -228,14 +247,16 @@
 </section>
 
 <section aria-labelledby="cosmo-dark-energy">
-  <h2 id="cosmo-dark-energy">5. Exact Kaloper&ndash;Padilla Sign No-Go vs. Ghost-Free $F(K_{\mathrm{DE}})R$ Dark Energy &amp; Stage-IV Weak Lensing</h2>
+  <h2 id="cosmo-dark-energy">5. Could bending light reveal why expansion accelerates?</h2>
+  <p>Two models can agree about the expansion of space and disagree about the way matter gathers. Light passing those concentrations of matter bends slightly. That makes a map of distorted galaxy images a second check.</p>
   <p>
     Bare Kaloper&ndash;Padilla vacuum sequestering fails on an exact general-relativistic sign obstruction: the Einstein trace for pressureless dust plus $\Lambda$ is $R = \kappa(\rho_m + 4\rho_\Lambda)$, so imposing $\langle R \rangle_{4V} = 0$ forces a <strong>strictly negative residual vacuum energy $\rho_\Lambda^{\text{res}} = -\frac{1}{4}\langle \rho_m \rangle_{4V} \lt 0$</strong>! Even under a sign-flipped turnaround ansatz $\rho_\Lambda = +\frac{1}{4}\langle\rho_m\rangle_{4V}$, Module <code>61</code> proves $\sinh(2u_*) = 3 u_*$ ($u_* = 0.811066$), capping $\Omega_\Lambda \le \Omega_\Lambda^{\max} = 0.44914$ (excluded at $32.3\sigma$ Planck 2018 / $47.2\sigma$ Planck+DESI). Bare Kaloper&ndash;Padilla sequestering is permanently retired (Tier-D #5), leaving the <strong>full $\Lambda_{\text{obs}}$ magnitude ($V_0$) explicitly open</strong>. Allowing a separate infrared coherence scalar $K_{\mathrm{DE}}(z) \ne K$ to roll in ghost-free Jordan-frame $F(K_{\mathrm{DE}})R$ gravity ($F(K_{\mathrm{DE}}) = 1 + \alpha_F F_{\text{Bessel}}(K_{\mathrm{DE}})$, $Q_s \ge F \ge 1$, $c_s^2 = c_T^2 \equiv 1$, landing at $K_{\mathrm{DE}}(0) = 0 \implies \omega_{\text{BD}}(0) = \infty$ via a why-now shooting condition; one-loop Oklo clock protection against the $1.3\%$ $F$-shift remains open) yields an apparent phantom crossing $w_{\text{eff}} \lt -1$ at $z \gt 1.072$ and is statistically <strong>competitive with CPL at equal $k = 5$</strong> (<code>EXP-LP-023e</code>: $|\Delta\text{AIC}| \le 1.51$), pairing with QCD-anomaly-free $E=12, N=0$ birefringence (LiteBIRD $\beta_{\text{reio}}/\beta_{\text{rec}} = 0.61\text{--}0.63$) and a realistic <strong>$2.6\text{--}5.1\sigma$ Stage-IV weak-lensing test</strong> ($\Sigma - 1 = -1.283\%$ at $z = 1$, $0.5\%\text{--}0.25\%$ precision, degenerate with $\sigma_8$ unless broken via RSD/multi-probe tomography):
   </p>
 
   <div class="equation-block" id="eq-cosmo-void">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 61 &amp; EXP-LP-023e/059</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 61</span>
+      <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · EXP-LP-023e/059</span>
     </div>
     $$
     \begin{aligned}

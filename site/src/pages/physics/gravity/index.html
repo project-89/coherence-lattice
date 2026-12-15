@@ -1,17 +1,17 @@
 <!-- @meta
 {
-  "title": "4D Simplicial Gravity, Emergent Causal Anisotropy & Black Holes",
+  "title": "When noise looks like gravity",
   "track": "physics",
   "trackLabel": "Track 5 · Ch 01 · Gravity & Black Holes",
-  "subtitle": "AGJL 2008 controls (a/ℓ_Pl = 1.30–1.94, d_S^max = 3.17 / 2.92), 210k 4D CDT droplets (EXP-LP-070, Mod 72: 4.8–7.2σ short-range directional-QRC anisotropy; no spin-2 tail, N_4 ≳ 10^11 measured scaling), global w_2=0 Spin(4) lifts across 456,958/461,230 hinges (EXP-LP-071, Mod 73), 16k Riem^2 stiffness & Voronoi blocking b_clear=64 (EXP-LP-072/072B, Mod 75: 3.59× sharper DWF m_res=3.21e-5, Route #2 sweeps), and O1–O4 LIGO",
-  "description": "Ch 01 (Modules 36–52, 63, 65–66, 68, 71–73, 75; EXP-LP-022–050, 060, 062–063, 065, 067, 069–072B): 210k 4D CDT droplets & directional-QRC anisotropy; global w_2=0 Spin(4) lifts & live curved 5D DWF; 16k Riem^2 Regge stiffness, single-config dislocation unpinning, Voronoi blocking b_clear=64 & zero-mode-free Route #2 a/ℓ_Pl sweeps; unitary black holes & LIGO O1–O4.",
+  "subtitle": "Read a falling curve, scramble the field, then decide what the fall can tell us.",
+  "description": "Compare the fitted slopes of simulated fields and controls, trace the limits of a gravity model and inspect a search for black hole echoes.",
   "wide": true,
   "prerequisites": [
     { "label": "Track 5 · Physics & Cosmology Hub", "href": "/physics/" },
     { "label": "02. Frames & Frame Sector", "href": "/learn/02-frames-and-frame-sector.html" }
   ],
   "layerTags": ["intuition", "formalism", "evidence", "boundary"],
-  "scripts": []
+  "scripts": ["/js/physics/evidence.js"]
 }
 @endmeta -->
 
@@ -23,33 +23,45 @@
   <span class="section-num">chapter 01 &middot; 4d gravity &amp; black holes</span>
 </nav>
 
-<h1>4D Simplicial Gravity, 210k Directional QRC, $\mathrm{Riem}^2$ Chiral Unpinning &amp; Black Holes<span class="subtitle">Quenched/hand-steered $(5,7)$ 4D CDT up to $210\mathrm{k}$ (<code>EXP-LP-069&ndash;072B</code>, Mods <code>71&ndash;73, 75</code>): AGJL controls ($a/\ell_{\mathrm{Pl}}=1.30\text{--}1.94$, $25\text{--}35\%$ spread; $d_S^{\max}=3.17/2.92$, $D_S(\infty)$ untested), $4.8\text{--}7.2\sigma$ short-range directional-QRC anisotropy (no spin-2 tail), exact $w_2=0$ $\mathrm{Spin}(4)$ lifts, $16\mathrm{k}$ $\mathrm{Riem}^2$ stiffness ($3.59\times$ sharper DWF), Voronoi $b_{\mathrm{clear}}=64$, and Route #2 sweeps (continuum open)</span></h1>
+<h1>When noise looks like gravity<span class="subtitle">Read a falling curve, scramble the field, then decide what the fall can tell us.</span></h1>
 
-<p class="lead">
-  Any discrete candidate for four-dimensional quantum gravity faces four ruthless filters before particle physics can even begin: Osterwalder&ndash;Schrader (OS) reflection positivity, suppression of dimension-4 Lorentz violation and gravitational-wave birefringence by more than $10^{13}\times$, survival of an extended 4D de Sitter phase with massless spin-2 propagation at large volume, and chiral fermions on dynamical curved triangulations. Modules <code>36&ndash;52, 63, 65&ndash;66, 68, 71&ndash;73, 75</code> and <code>EXP-LP-022&ndash;050, 060, 062&ndash;063, 065, 067, 069&ndash;072B</code> audit every gate adversarially (noting explicitly that 4D CDT currently operates as standard CDT at hand-steered quenched $(5,7)$ fixed-point couplings with re-tuned $\kappa_4$)&mdash;reconciling AGJL 2008 controls ($a/\ell_{\mathrm{Pl}} = 1.30\text{--}1.94$ across its $25\text{--}35\%$ estimator spread, core-sourced $d_S^{\max} = 3.17$ [$2.92$ at $(5,7)$, $D_S(\infty)$ untested]), scaling to $210\mathrm{k}$ droplets, verifying global $w_2 = 0$ $\mathrm{Spin}(4)$ lifts across $456{,}958$ ($(5,7)$) and $461{,}230$ (AJL) hinges, sharpening curved 5D DWF with $\mathrm{Riem}^2$-type Regge stiffness and Voronoi blocking ($b_{\mathrm{clear}} = 64$), and retiring six failed gravity shortcuts (#10, #11, #12, #18, #21, and raw $k_1\lt 0$ #24).
-</p>
+<p class="lead">Imagine measuring a ripple twice as far from its source and finding only a quarter of the signal. That fall is called an inverse square. In one calculation on a model of spacetime we saw almost exactly that shape. Before we gave the ripple a name, we tried to make it disappear.</p>
+
+<figure class="interactive-panel" id="compare-gravity" data-evidence="gravity">
+  <h2>Can scrambling the field erase the slope?</h2>
+  <p>Each strip shows a fitted exponent and its reported uncertainty. The upright line marks 2, the inverse-square value. A point without an uncertainty is drawn as a tick. The common scale runs from −0.2 to 2.3.</p>
+  <div style="margin-block:1.25rem">
+    <label><input type="checkbox" id="gravity-controls" aria-label="Reveal the three control fits"> Reveal the three control fits</label>
+  </div>
+  <div data-chart></div>
+  <p class="learn-status-line" role="status"></p>
+  <figcaption><strong>FALSIFIED / RETIRED · The spin-2 interpretation.</strong> These numbers come from the same graph analysis in EXP-LP-067, part 1. The comparison tests whether the shape is distinctive. It does not test exact equality of slopes. <a href="#grav-edt-cdt">Check the frame choice and the control fits &darr;</a></figcaption>
+</figure>
+
+<p>In simulations of spacetime built from small geometric pieces, a local frame is the collection of axes used to describe a measurement. Comparing distant frames requires a rule for carrying axes from place to place. That rule can introduce a pattern of its own. Follow the controls in section 2 before reading the separate black hole tests in section 3.</p>
 
 {{PEDAGOGY_BOX}}
 
+<details class="study-shelf"><summary>Technical scope and experiment references</summary><p>The gravity program tests reflection positivity, the symmetry of wave propagation, evidence for a large-scale spin-2 signal and the behavior of chiral fermions. Modules <code>36&ndash;52, 63, 65&ndash;66, 68, 71&ndash;73, 75</code> and <code>EXP-LP-022&ndash;050, 060, 062&ndash;063, 065, 067, 069&ndash;072B</code> record tests of these requirements (noting explicitly that 4D CDT currently operates as standard CDT at hand-steered quenched $(5,7)$ fixed-point couplings with re-tuned $\kappa_4$)&mdash;reconciling AGJL 2008 controls ($a/\ell_{\mathrm{Pl}} = 1.30\text{--}1.94$ across its $25\text{--}35\%$ estimator spread, core-sourced $d_S^{\max} = 3.17$ [$2.92$ at $(5,7)$, $D_S(\infty)$ untested]), scaling to $210\mathrm{k}$ droplets, verifying global $w_2 = 0$ $\mathrm{Spin}(4)$ lifts across $456{,}958$ ($(5,7)$) and $461{,}230$ (AJL) hinges, sharpening curved 5D DWF with $\mathrm{Riem}^2$-type Regge stiffness and Voronoi blocking ($b_{\mathrm{clear}} = 64$), and retiring six failed gravity shortcuts (#10, #11, #12, #18, #21, and raw $k_1\lt 0$ #24).</p></details>
+
 <div class="pedagogy-card">
-  <p class="no-indent" style="margin-bottom:0;">
-    <strong>Plain-English Picture &mdash; A Validated de Sitter Droplet &amp; Ruthless Null Tests:</strong> A rigid crystal like diamond splits polarized gravitational waves into two speeds, ruled out immediately by GW170817. Melting rigid shear turns space into a flowing simplicial network. After our own null tests exposed both tree-gauge $L_G^{-1}$ slopes (#18) and bare covariant Bochner $\Delta_{\mathrm{cov}}^{-1}$ TT slopes (#21, reproduced by pure white noise), our ground-up 7-move 4D CDT engine (<code>EXP-LP-069</code>, Mod 71) now reproduces classic Ambj&oslash;rn&ndash;Jurkiewicz&ndash;Loll de Sitter droplets from hot starts, confirms our $(5,7)$ coherence-lattice couplings inside genuine <code>PHASE_C_DS</code> with converged $G_N/a^2 = 0.690$, and detects $\gt 60\text{--}70\sigma$ positive de Sitter Quantum Ricci Curvature&mdash;while honestly flagging that separating continuum spin-2 gravitons from $1\text{--}2\,R_{\mathrm{dS}}$ shape fluctuations requires $N_4 \ge 10^5$.
-  </p>
+  <p class="no-indent"><strong>Two different comparisons.</strong> The event GW170817 let astronomers compare the arrival of gravitational waves and light. Splitting the speeds of two gravitational wave polarizations is a different effect. The calculations below test that split in particular rigid grids. Inferring it from the travel time of light alone would require additional assumptions.</p>
 </div>
 
+<p class="no-indent"><strong>Reading the technical record.</strong> The following results belong to a candidate framework. Lean checks deductions under the stated assumptions. Simulation results and comparisons with data remain separate, including when a formula and an experiment appear together.</p>
 <div class="ledger">
   <div class="ledger-cell">
-    <span class="status-pill measured">210k CDT &middot; Mod 72 &middot; EXP-LP-070</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · 210k CDT &middot; Mod 72 &middot; EXP-LP-070</span>
     <div class="ledger-val">4.8&ndash;7.2&sigma; Dir-QRC</div>
     <div class="ledger-label">AGJL controls $a/\ell_{\mathrm{Pl}}=1.30\text{--}1.94$ ($25\text{--}35\%$ spread), $d_S^{\max}=3.17/2.92$ ($D_S(\infty)$ untested); $210\mathrm{k}$ short-range Ricci anisotropy (no spin-2 tail; $N_4\gtrsim 10^{11}$)</div>
   </div>
   <div class="ledger-cell">
-    <span class="status-pill proven">w<sub>2</sub>=0 Spin(4) &middot; Mod 73 &middot; EXP-LP-071</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · w<sub>2</sub>=0 Spin(4) &middot; Mod 73 &middot; EXP-LP-071</span>
     <div class="ledger-val">456,958 / 461,230 Hinges</div>
     <div class="ledger-label">Exact global $w_2=0$ $\mathrm{Spin}(4)$ lift across $(5,7)$ &amp; AJL droplets (0 defects); tuned $M_5^*=1.1$ yields $3.54\text{--}3.94$ decades operational $m_{\mathrm{res}}$ decay</div>
   </div>
   <div class="ledger-cell">
-    <span class="status-pill measured">Riem&sup2; &amp; Route #2 &middot; Mod 75 &middot; 072/072B</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Riem&sup2; &amp; Route #2 &middot; Mod 75 &middot; 072/072B</span>
     <div class="ledger-val">3.59&times; DWF &middot; b<sub>clear</sub> = 64</div>
     <div class="ledger-label">$16\mathrm{k}$ $\alpha_{R^2}^*=0.12$: $m_{\mathrm{res}}=3.21\times 10^{-5}$, single-config $7\to 0$ $SU(3)$ / $29\to 1$ $SU(2)$ neg.\ plaquettes; zero-mode-free $a/\ell_{\mathrm{Pl}}$ $1.10\to 0.30$ ($8\mathrm{k}$), $1.3\sigma$ $0.94\to 0.71$ ($16\mathrm{k}$, continuum open)</div>
   </div>
@@ -61,14 +73,15 @@
 </div>
 
 <section aria-labelledby="grav-r45">
-  <h2 id="grav-r45">1. Unique $r = 4/5$ 4-Diamond Simplex-Projector Fermion &amp; Rigid-Crystal Spin-2 No-Go</h2>
+  <h2 id="grav-r45">1. Which rigid grids split the two wave patterns?</h2>
+  <p>The two stretches of a gravitational wave are related by a turn. If space has preferred axes, that turn could change the travel time. Compare the rows in the table, then check which symmetries each grid actually has.</p>
   <p>
     A spatial 3D crystal paired with a separate time axis ($\text{3D Diamond} \times \text{1D Time}$) suffers an unsuppressed one-loop dimension-4 Lorentz violation $\kappa_{\text{LIV}} = +4.12$ (<code>EXP-LP-041</code>), ruled out by $10^{13}\times$ against Crab-nebula synchrotron bounds. Upgrading to the spacetime-symmetric <strong>bipartite <code>4-Diamond</code> lattice</strong> ($A_4 = SU(5)$ dual network, coordination $z = 5$, Weyl point group $W(A_4) = S_5$ of order $120$) restores exact rank-2 $SO(4)$ irreducibility&mdash;and imposing Osterwalder&ndash;Schrader reflection positivity with zero backtracking selects a <strong>unique</strong> positive Wilson parameter $r = 4/5$ (Modules <code>44, 45, 47</code>; <code>EXP-LP-042/043</code>).
   </p>
 
   <div class="equation-block" id="eq-grav-r45">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 47</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 47</span>
     </div>
     $$
     \begin{aligned}
@@ -91,7 +104,7 @@
   </div>
 
   <p>
-    Yet Module <code>47</code> also proves an unforgiving <strong>rank-6 rigid-crystal spin-2 birefringence no-go theorem</strong>: a quadratic transverse-traceless graviton kinetic term contracts six spacetime indices, demanding a <em>spherical 6-design</em> on $S^3$. <strong>No fixed periodic 4D crystallographic group is a spherical 6-design</strong>&mdash;even the 1,152-element 24-cell ($F_4$) suffers $15.6\text{--}33.9\%$ graviton birefringence. The geometric cure is <strong>dynamical Regge&ndash;coherence remeshing</strong>: topological Pachner rewiring melts flat static shear ($\mu_+ = 3.94\times 10^{-28}, \mu_\times = 2.17\times 10^{-28}$) and averages $SO(4)$ orientation birefringence to $8.88\times 10^{-16}$, while strictly preserving curved 4D Regge stiffness ($\kappa_R = 45.71 \gt 0$) and ballistic $r = 4/5$ fermions ($\mathrm{IPR}\cdot V = 1.04$, vs. Anderson-localized $89.88$ in unregulated disorder). Note that dimension-4 Lorentz invariance ($\kappa_{\mathrm{LIV}}$) has not yet been measured on live anisotropic 4D CDT ($K_{\mathrm{TL}}/K_{\mathrm{SL}} = 1.879$).
+    Yet Module <code>47</code> also proves an unforgiving <strong>rank-6 rigid-crystal spin-2 birefringence no-go theorem</strong>: a quadratic transverse-traceless graviton kinetic term contracts six spacetime indices, demanding a <em>spherical 6-design</em> on $S^3$. <strong>No fixed periodic 4D crystallographic group is a spherical 6-design</strong>&mdash;even the 1,152-element 24-cell ($F_4$) suffers $15.6\text{--}33.9\%$ graviton birefringence. One proposed way to reduce the split is <strong>dynamical Regge&ndash;coherence remeshing</strong>: topological Pachner rewiring melts flat static shear ($\mu_+ = 3.94\times 10^{-28}, \mu_\times = 2.17\times 10^{-28}$) and averages $SO(4)$ orientation birefringence to $8.88\times 10^{-16}$, while strictly preserving curved 4D Regge stiffness ($\kappa_R = 45.71 \gt 0$) and ballistic $r = 4/5$ fermions ($\mathrm{IPR}\cdot V = 1.04$, vs. Anderson-localized $89.88$ in unregulated disorder). Note that dimension-4 Lorentz invariance ($\kappa_{\mathrm{LIV}}$) has not yet been measured on live anisotropic 4D CDT ($K_{\mathrm{TL}}/K_{\mathrm{SL}} = 1.879$).
   </p>
 
   <div class="table-scroll">
@@ -121,7 +134,7 @@
           <td>No</td>
           <td>6</td>
           <td><code>5.2%&ndash;13.8%</code></td>
-          <td><span class="status-pill falsified">Excluded</span> by GW170817 ($\sim 10^{13}\times$)</td>
+          <td><span class="status-pill falsified">Retired</span> · large polarization split in this model</td>
         </tr>
         <tr>
           <td>Rigid 4D Hypercubic ($B_4$)</td>
@@ -129,7 +142,7 @@
           <td>No</td>
           <td>4</td>
           <td><code>5.22%</code></td>
-          <td><span class="status-pill falsified">Excluded</span> by GW170817 ($\sim 10^{13}\times$)</td>
+          <td><span class="status-pill falsified">Retired</span> · large polarization split in this model</td>
         </tr>
         <tr>
           <td>Rigid 24-Cell ($F_4$)</td>
@@ -153,7 +166,7 @@
           <td><strong>Yes (dyn.)</strong></td>
           <td><strong>1 (avg.)</strong></td>
           <td><strong><code>8.88e-16</code></strong></td>
-          <td><span class="status-pill proven">PASS</span> $\mu_{\text{flat}}\to 0$, $\kappa_R = 45.71 \gt 0$ (live CDT LIV open)</td>
+          <td><span class="status-pill preliminary">Simulation</span> $\mu_{\text{flat}}\to 0$, $\kappa_R = 45.71 \gt 0$ (live CDT LIV open)</td>
         </tr>
       </tbody>
     </table>
@@ -168,7 +181,8 @@
 </section>
 
 <section aria-labelledby="grav-edt-cdt">
-  <h2 id="grav-edt-cdt">2. Large-Volume Retirements, Foliated 4D CDT Mapping &amp; <code>EXP-LP-067</code> BFS Null-Test Kill</h2>
+  <h2 id="grav-edt-cdt">2. How do we tell geometry from a measurement effect?</h2>
+  <p>A simulated universe can have the right overall shape while its ripples behave incorrectly. Look for three separate tests here. Does a large region form? Do its distances scale consistently? Does a candidate ripple survive changes in how we measure it?</p>
 
   <div class="flag-callout">
     <span class="flag-label">LARGE-VOLUME &amp; REFEREE AUDITS &middot; FOUR GRAVITY TIER-D RETIREMENTS (MODULES 63, 65&ndash;66; EXP-LP-060, 062&ndash;063, 067)</span>
@@ -177,7 +191,7 @@
       (1) <strong>Global-$\ln\mathrm{PR}$ 4D EDT &amp; $\Delta = 0$ CDT anti-collapse (Tier-D #10, <code>EXP-LP-060</code>):</strong> Module <code>63</code>&rsquo;s Dehn&ndash;Sommerville identity $\bar{o}_0 = 5/\rho_0$, equilibrated scaling up to $12.8\mathrm{k}$ ($N_0 \propto N_4^{0.73}$), and $\Delta = 0$ CDT to $83.6\mathrm{k}$ ($\rho_0 \to 0.0157$) establish thermodynamic crumpling despite high vertex uniformity $\mathrm{PR}_{\mathrm{vert}} \approx 0.95$ (while <code>060</code>&rsquo;s larger $68\mathrm{k}\text{--}121.9\mathrm{k}$ EDT runs froze at $N_0 \approx 155$ from stuck $(1,5)/(5,1)$ moves).
       (2) <strong>Tested strictly-local 4D EDT ($\kappa_2 = 0.4$) &amp; $\Delta = 0$ local-CLR CDT (Tier-D #11, <code>EXP-LP-062</code>):</strong> The tested 4-point local EDT scan ($N_4 \le 32\mathrm{k}$) remains crumpled ($d_H = 7.10 \pm 0.12$, $\rho_0: 0.071 \to 0.051$, gapped $\alpha_\Phi = 2.89$); local soft-cap drives branched polymers ($d_H = 1.84\text{--}2.12$); and local-CLR at $\Delta = 0$ worsens Phase-B collapse ($\mathrm{PR}_t: 0.26 \to 0.035\text{--}0.145$).
       (3) <strong>Passive Euclidean harmonic-winding stalk-pinch clock (Tier-D #12, <code>EXP-LP-063</code>):</strong> Module <code>66</code>&rsquo;s exact Dirichlet-energy no-go ($S_{\mathrm{harm}}^{\min} \le g_C W^2 / (2 R_{\mathrm{series}})$) is confirmed live ($N_4^{(4,1)} = 12.8\mathrm{k}$): every $g_C W^2 \in \{0, 1, 5, 20\}$ pinches to Phase B ($\mathrm{PR}_t = 0.035\text{--}0.055, V_{\min} = 5$, cutting action $2.6\times\text{--}3.7\times$).
-      (4) <strong>BFS-gauge $L_G^{-1}$ Poisson-inverted spin-2 $1/r^2$ graviton claim (Tier-D #18 &mdash; R6 RETIREMENT, <code>EXP-LP-067</code> Part 1):</strong> On identical live quenched-$(5, 7)$ 4D CDT graphs ($\bar{N}_4 = 14{,}113$, $r \in [2, 11]$, <a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75A</a>), vertex-shuffled $Q_{\mathrm{tree}}$ ($\alpha = 1.938 \pm 0.059$) and i.i.d. white noise ($\alpha = 1.817 \pm 0.020$) reproduce the live BFS $L_G^{-1}$ slope ($\alpha = 2.012 \pm 0.112$), while the global no-holonomy frame gives a flat $L_G^{-2}$ response ($\alpha = -0.011$)&mdash;proving $SO(4)$ holonomy decorrelation manufactured the apparent $1/r^2$ slope.
+      (4) <strong>BFS-gauge $L_G^{-1}$ Poisson-inverted spin-2 $1/r^2$ graviton claim (Tier-D #18 &mdash; R6 RETIREMENT, <code>EXP-LP-067</code> Part 1):</strong> On identical live quenched-$(5, 7)$ 4D CDT graphs ($\bar{N}_4 = 14{,}113$, $r \in [2, 11]$, <a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75A</a>), vertex-shuffled $Q_{\mathrm{tree}}$ ($\alpha = 1.938 \pm 0.059$) and i.i.d. white noise ($\alpha = 1.817 \pm 0.020$) also fall steeply compared with the original BFS $L_G^{-1}$ slope ($\alpha = 2.012 \pm 0.112$), while the global no-holonomy frame gives a flat $L_G^{-2}$ response ($\alpha = -0.011$). These controls implicate the way frames were transported and undermine the spin-2 interpretation.
     </p>
   </div>
 
@@ -216,7 +230,7 @@
 
   <div class="equation-block" id="eq-grav-emergent-delta">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 66 (Conditional Algebraic Identity)</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 66 (Conditional Algebraic Identity)</span>
     </div>
     $$
     \begin{aligned}
@@ -245,7 +259,7 @@
     </figcaption>
   </figure>
 
-  <h3 id="grav-gap2-r5">Open Covariant Bochner Gap, Manifold $k$-Dipole MC &amp; Finite-Lattice 5D Shamir Prototype (Module <code>68</code>, <code>EXP-LP-065</code> &amp; <code>EXP-LP-067</code>)</h3>
+  <h3 id="grav-gap2-r5">What survives a change of frame?</h3>
   <p>
     Evaluating the remaining gravity and fermion diagnostics under R6&rsquo;s referee-panel criteria (Module <code>68</code>, <code>EXP-LP-065</code> Fig.&nbsp;73, and <code>EXP-LP-067</code> Part 1 <a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75A</a>) separates what works on finite lattices from what remains explicitly open:
   </p>
@@ -283,7 +297,7 @@
     </figcaption>
   </figure>
 
-  <h3 id="grav-validated-cdt-r8">Validated 4D CDT de Sitter Droplet, Zero-Knob $(5,7)$ <code>PHASE_C_DS</code>, Klitgaard&ndash;Loll QRC &amp; Panel 1 M5 Bochner Retirement (Module <code>71</code>, <code>EXP-LP-069</code>)</h3>
+  <h3 id="grav-validated-cdt-r8">Can a collection of small pieces grow into an extended shape?</h3>
   <p>
     Module <code>71</code> (<code>Validated4DCDTDeSitterDropletQRCAndCovarianceRank.lean</code>, <code>30/30</code> genuine $S$-rooted <code>eft_interface_bridged</code> theorem) and <code>EXP-LP-069</code> (12/12 assert gates, Fig.&nbsp;77) resolve the uniform-cylinder sampler discrepancy via the exact AJL&ndash;G&ouml;rlich mapping ($K_4 = \kappa_4 + \Delta$), quadratic volume-fixing drift identity ($\mu = 2\varepsilon_{\mathrm{vol}}\Delta N_{41}$, held $|\mu_{\mathrm{vol}}| \le 0.0091$), G&ouml;rlich&rsquo;s $O(1)$ <code>sl_t4_list</code> (<code>num42s</code>) bookkeeping, and $10^8$-step nucleation thermalization:
   </p>
@@ -297,7 +311,7 @@
 
   <div class="equation-block" id="eq-grav-validated-cdt">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Module 71 (30/30 Genuine S-Rooted Coverage)</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 71 (30/30 Genuine S-Rooted Coverage)</span>
     </div>
     $$
     \begin{aligned}
@@ -322,7 +336,7 @@
     </figcaption>
   </figure>
 
-  <h3 id="grav-r9-210k-r2">R10-R2 AGJL Controls, Large-Volume ($210\mathrm{k}$) Directional QRC, Global $w_2=0$ $\mathrm{Spin}(4)$ Lifts, $\mathrm{Riem}^2$ Unpinning &amp; Route #2 (Modules <code>72, 73, 75</code>; <code>EXP-LP-070&ndash;072B</code>)</h3>
+  <h3 id="grav-r9-210k-r2">What did the larger simulations resolve?</h3>
   <p>
     Scaling the validated 7-move C 4D CDT engine to $N_4 \approx 210\mathrm{k}$, auditing AGJL 2008 positive-control lattice spacing and spectral dimension, and adding higher-curvature $\mathrm{Riem}^2$-type Regge stiffness ($\alpha_{R^2}^* = 0.12$) clarify both what sharpens curved chiral matter and what remains genuinely open for continuum 4D quantum gravity:
   </p>
@@ -334,7 +348,7 @@
 
   <div class="equation-block" id="eq-grav-r9-r2">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 72, 73 &amp; 75 (10/10, 35/35 &amp; 27/27 Bridged Conjuncts)</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Modules 72, 73 &amp; 75 (10/10, 35/35 &amp; 27/27 Bridged Conjuncts)</span>
     </div>
     $$
     \begin{aligned}
@@ -381,14 +395,15 @@
 </section>
 
 <section aria-labelledby="grav-bh-ligo">
-  <h2 id="grav-bh-ligo">3. Peschel&ndash;Sakharov Area Law, Unitary Page Curves, Hayden&ndash;Preskill &amp; LIGO O1&ndash;O4</h2>
+  <h2 id="grav-bh-ligo">3. What can a black hole echo test?</h2>
+  <p>A mathematical model can preserve information while leaving no detectable echo in a telescope. Follow the assumptions from the interior model to the reflected wave, then compare the search limits for different wave shapes.</p>
   <p>
     Compact $SU(2)$ site density and gravitational redshift self-quenching halt collapse without an infinite singularity (<code>EXP-LP-022</code>: head-on $B=2$ Skyrmion collapse slows local light to $c_{\min} = 0.0024\,c_\diamond$ at $|\Delta E/H_0| = 8.01\times 10^{-13}$). Modules <code>51&ndash;52</code> and <code>EXP-LP-049/050</code> establish the black-hole thermodynamics and unitary information-recovery consistency checks:
   </p>
 
   <div class="equation-block" id="eq-grav-bh">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 51&ndash;52</span>
+      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Modules 51&ndash;52</span>
     </div>
     $$
     \begin{aligned}

@@ -3,8 +3,8 @@
   "title": "04 · Living Mind Organ Flow, Witness & Wave 4–6 Ledger",
   "track": "mind",
   "trackLabel": "Living Mind",
-  "subtitle": "Interactive 4-tier Living Mind organ flow (dK/dt = 0 vs dK/dt ≠ 0), witness fixed point, d404–d410 wins, and d411 falsification",
-  "description": "Interactive 4-tier Living Mind organ flow diagram hydrated from lean_foundation.json#organs with dK/dt=0 vs dK/dt!=0 toggle, direct Lean ?node= theorem links, witness fixed point cobweb, and Wave 4-6 empirical ledger (d404-d411).",
+  "subtitle": "Follow a signal and ask what remains when the reward arrives late.",
+  "description": "Follow a signal through the Living Mind architecture. Test a fixed point, vary the lifetime of a trace, and compare formal identities with measured delayed-credit failures.",
   "wide": true,
   "prev": { "label": "03 · Criteria C1–C4 & GoC", "href": "/mind/sections/03-criteria-c1-c4.html" },
   "next": { "label": "Track 5: Physics α = 1/137", "href": "/physics/alpha/" },
@@ -25,20 +25,20 @@
   <span class="section-num">Section 04 &middot; Living Mind Organ Flow &amp; Wave 4&ndash;6</span>
 </nav>
 
-<h1>Living Mind Organ Flow &amp; Witness<span class="subtitle">How 18 coupled organs connect perception, local plasticity, routing, and thought—and where frozen weights stall</span></h1>
+<h1>From a sensation to a later choice<span class="subtitle">What must survive between an action and its consequence?</span></h1>
 
-<p class="lead">
-  A static architecture ($dK/dt = 0$) flickers awake only during a single pass and forgets between prompts. A living oscillator architecture ($dK/dt \neq 0$) links four causal tiers—from body grounding to local equilibrium plasticity, non-Abelian routing, and continual thought—with every verified theorem and empirical boundary visible in one map.
+<p class="lead">You turn left at a fork and find water much later. Which turn deserves the credit? A system that learns from the discovery needs to keep something of the journey. Follow that problem from a signal entering the body to a trace that may fade too soon.
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="organ-flow-heading">
-  <h2 id="organ-flow-heading">1. See &amp; Touch First: 4-Tier Living Mind Organ Flow (18 Organs)</h2>
+  <h2 id="organ-flow-heading">1. Trace a signal through the organism</h2>
   <div class="pedagogy-card">
     <p class="no-indent" style="margin-bottom:0;">
-      <strong>How to Read the Map:</strong> Signals flow upward across four tiers: <strong>Tier 1 (Grounding &amp; Body)</strong> &rarr; <strong>Tier 2 (Local Plasticity &amp; Binding)</strong> &rarr; <strong>Tier 3 (Routing, Credit &amp; Homeostasis)</strong> &rarr; <strong>Tier 4 (Thought, Language &amp; Deployment)</strong>. Toggle between <strong>Living Plasticity ($dK/dt \neq 0$)</strong> and <strong>Frozen Coupling ($dK/dt = 0$)</strong> below to see where static weights stall (<code>RETENTION</code>, <code>TEMPORAL</code>, <code>N2</code>), or click any organ card to inspect its upstream/downstream flow and proven Lean 4 theorems.
-    </p>
+      Each “organ” is a proposed function in the architecture. Select <strong>BODY</strong>, then follow its outgoing links. Find <strong>RETENTION</strong> and <strong>TEMPORAL</strong>. Which part has to hold a cue, and which part connects a later outcome to a previous event?</p>
+    <p>Use <strong>Frozen Coupling</strong> to mark three places where we want to test whether changing the links matters. This switch annotates the map. A real comparison must run both systems with matched inputs, initial states and resources.
+</p>
   </div>
 
   <figure class="interactive-panel" id="fig-organ-flow">
@@ -56,7 +56,7 @@
     </div>
 
     <div class="organ-flow-wrap">
-      <svg class="organ-flow-svg" id="organ-flow-svg" viewBox="0 0 880 240" role="img" aria-label="4-tier causal dependency flow across the 18 Living Mind organs"></svg>
+      <svg class="organ-flow-svg" id="organ-flow-svg" viewBox="0 0 880 240" role="img" aria-label="Four tiers of proposed dependencies. The buttons below provide the same organ selections."></svg>
       <div class="organ-flow-tiers" id="lm-organs-tiers"></div>
       <div class="organ-flow-detail" id="lm-organ-detail">
         Click any organ card or node above to inspect its plain-English role, upstream/downstream flow, thesis boundaries, and proven Lean 4 theorems.
@@ -64,36 +64,54 @@
     </div>
 
     <figcaption>
-      Hydrated directly from <code>lean_foundation.json#organs</code> and <code>#claims</code>. Dots mark epistemic standing: green = formal/empirical positive, amber = frontier/open, red = falsified boundary (<code>d411</code>).
+      The <a href="{{ROOT}}/data/lean_foundation.json">registry</a> supplies the organs, dependencies and claims. Green marks a positive result for a particular claim, amber an open question and red a recorded failure. Read the claim before interpreting the color.
       <span class="readout" id="organ-flow-readout">Mode: Living Plasticity (dK/dt ≠ 0) · 18 organs loaded</span>
     </figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="witness-heading">
-  <h2 id="witness-heading">2. Play &amp; Explore: Flicker vs. Persistent Flame &amp; Witness Cobweb <span class="status-pill preliminary">Architectural Hypothesis (Unformalized)</span></h2>
+  <h2 id="witness-heading">2. What keeps running between inputs?</h2>
   <figure class="interactive-panel">
-    <canvas id="canvas-flicker" width="680" height="220" aria-label="Static forward-pass flicker vs persistent living substrate"></canvas>
-    <figcaption>Top: static $dK/dt = 0$ topology lights C1&ndash;C4 transiently and goes dark. Bottom: persistent living substrate holds continuous dynamics.</figcaption>
+    <canvas id="canvas-flicker" width="680" height="220" aria-label="Programmed lamps illustrating a single pass and a continuously running schedule"></canvas>
+    <figcaption>These lamps are scripted. One schedule stops after a pass and the other keeps running. Either schedule could use fixed or changing links. Continuous operation and learning are separate design choices.</figcaption>
   </figure>
 
   <figure class="interactive-panel">
+    <p>Can an internal estimate settle back to the same value after a disturbance? Follow the gold staircase. Move vertically to the curve to make an update. Move horizontally to the diagonal to use the answer as the next input.</p>
     <canvas id="canvas-witness" width="680" height="310" aria-label="Witness fixed point cobweb converging to Psi_W"></canvas>
     <div class="controls">
       <button type="button" id="witness-perturb" class="primary">Perturb self-model</button>
       <button type="button" id="witness-reset">Reset</button>
+      <button type="button" id="witness-pause">Pause</button>
+      <button type="button" id="witness-step">One step</button>
     </div>
-    <figcaption>Cobweb iteration of $\Psi_{t+1} = \mathrm{Settle}(\mathrm{Project}(\Psi_t))$ converging to fixed point $\Psi_W$ (linked to <code>LM-ARCH-V3</code> <code>SELF-WITNESS</code> architectural boundary; unformalized in Lean 4).</figcaption>
+    <figcaption>This toy update has a fixed point at $0.62$. Writing $u=x-0.62$, it returns $0.62+0.45u+0.08\sin(3u)$. Its slope lies between 0.21 and 0.69, so each step reduces the distance to the fixed point. Returning to one value also erases the difference between starting states. The proposed <code>SELF-WITNESS</code> mechanism still needs an independent test.<span class="readout" id="witness-value"></span></figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="wave-formal-heading">
-  <h2 id="wave-formal-heading">3. Formal Math &amp; Lean 4 Obstruction Spine</h2>
+  <h2 id="wave-formal-heading">3. How much of the turn survives?</h2>
+  <p>Give the left turn a trace of size one. On each step keep a fraction $\gamma$ of what remains. After $\Delta$ steps, the trace is $\gamma^\Delta$. Predict what happens over a long delay if you change the fraction by just a few percentage points.</p>
+  <figure class="interactive-panel" id="fig-delay">
+    <div class="controls">
+      <div class="control">
+        <label for="trace-retain">Fraction kept per step <span id="trace-retain-val" class="val">0.90</span></label>
+        <input type="range" id="trace-retain" min="0" max="1" step="0.01" value="0.90">
+      </div>
+      <div class="control">
+        <label for="trace-delay">Delay in steps <span id="trace-delay-val" class="val">32</span></label>
+        <input type="range" id="trace-delay" min="1" max="64" step="1" value="32">
+      </div>
+    </div>
+    <meter id="trace-meter" aria-label="Fraction of the original event remaining" min="0" max="1" value="0.03434" style="width:100%;height:1.5rem"></meter>
+    <figcaption><output class="readout" id="trace-out" for="trace-retain trace-delay">3.43% of the initial trace remains.</output> This is one event with no interference. Compare it with the task accuracies below. A trace of 10% does not imply an accuracy of 10%.</figcaption>
+  </figure>
   <details class="math-expander">
-    <summary>Witness Contraction, Non-Abelian Obstruction &amp; Delayed-Credit Identity (Lean 4)</summary>
+    <summary>What Lean proves about credit and what remains a proposal</summary>
     <div class="math-block" id="eq-living-mind-arch">
       <div class="eq-status-row">
-        <span class="status-pill proven">PROVEN (Lean 4 · +57 Frontier)</span>
+        <span class="status-pill proven">PROVEN (Lean 4) · Credit identity</span>
         <span class="status-pill preliminary">Witness Map Unformalized</span>
       </div>
       $$
@@ -102,6 +120,7 @@
   \htmlData{symbol=credit_eq}{\htmlClass{eq-symbol struct}{\text{reverse credit sum}}} &= \htmlData{symbol=eligibility}{\htmlClass{eq-symbol param}{\text{forward eligibility at terminal horizon}}}
   \end{aligned}
   $$
+      <p>The first line sketches an architectural proposal. The second gives two ways to compute a specified weighted sum. Updating a trace as events arrive can agree exactly with adding their contributions in reverse order, even if an old contribution is too small to guide the next choice.</p>
       <div class="eq-provenance">
         <span>Lean 4:</span>
         <a href="{{ROOT}}/lean/?node=Foundation.Rung0.FrobeniusSchurObstruction.rhoMinusSp2_injective"><code>rhoMinusSp2_injective</code> (d404)</a>
@@ -114,14 +133,15 @@
 </section>
 
 <section aria-labelledby="wave-ledger-heading">
-  <h2 id="wave-ledger-heading">4. Wave 4&ndash;6 Empirical Ledger (<code>d404&ndash;d411</code>)</h2>
+  <h2 id="wave-ledger-heading">4. What happened when the reward arrived late?</h2>
+  <p>These are selected early tests from Waves 4–6. Compare holding a cue through distraction in <code>d410</code> with assigning credit to an earlier event in <code>d411</code>.</p>
   <div class="table-scroll">
     <table class="evidence-table">
       <thead>
         <tr>
           <th>Experiment</th>
           <th>Verdict</th>
-          <th>Verified Measurements (<code>living_mind_alpha.json</code>)</th>
+          <th><a href="{{ROOT}}/data/living_mind_alpha.json">Recorded measurements</a></th>
         </tr>
       </thead>
       <tbody id="wave-ledger-tbody"></tbody>
@@ -131,6 +151,7 @@
   <div class="flag-callout">
     <span class="flag-label">EXPLICIT FALSIFICATION · d411</span>
     <span class="status-pill falsified">FALSIFIED</span>
-    <strong><code>d411</code> (<code>LM-TEMPORAL-CREDIT</code>) is formally FALSIFIED:</strong> exponential local eligibility traces work cleanly at short horizons ($\Delta = 4$: $84.6\%$), degrade at $\Delta = 16$ ($67.6\%$), and <strong>decay to statistical chance by $\Delta = 32$</strong> ($24.5\%$ vs. no-eligibility $22.6\%$, compared against non-local <code>BPTT_Ref</code> $96.25\%$). Long-horizon temporal credit requires archive replay / non-decaying eligibility ($\gamma = 1.00$ holds $85.95\%$), not naive exponential traces.
+    <p><strong>The default trace lost its advantage over long delays.</strong> In <code>d411</code> accuracy fell from 84.6% at four steps to 67.6% at sixteen and 24.5% at thirty-two. The no-trace control at thirty-two reached 22.6%. The often-quoted 96.25% reference result was measured at <em>four</em> steps.</p>
+    <p>At thirty-two steps, a slower decay ($\gamma=0.90$) reached 81.6%, and no decay ($\gamma=1$) reached 85.95%. The failure belongs to the tested default. Slower decay also raises a new question. If an old turn keeps its influence, how does the system learn when the route changes?</p>
   </div>
 </section>

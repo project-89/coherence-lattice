@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Causal Steering (E1–E5) & Causal Prefix Anti-Collapse",
+  "title": "Steering predictions across models",
   "track": "manifold",
   "trackLabel": "Zero-NN Manifold",
-  "subtitle": "How a shared Platonic centroid steers frozen recipient LLMs—and how causal prefix moments C_{<t} prevent rank-1 collapse",
-  "description": "Verified E1-E5 confirmatory ledger (H1-H8, incl. honest H5 tie and H7 retirement) plus live Causal Prefix C_{<t} recurrent anti-collapse simulator (MQAR 6.9% -> 90.8%, 0.0e+00 leak).",
+  "subtitle": "What happens when one model takes another’s advice?",
+  "description": "Inspect E1–E5, the unresolved H5 comparison and retired H7 detector. Test a causal prefix in a separate illustration.",
   "wide": false,
   "prev": { "label": "Ch 2: Nematic Lohe Equivalence", "href": "/manifold/02-nematic-lohe-equivalence.html" },
   "next": { "label": "Ch 4: Zero-NN Frontier (E6–E7)", "href": "/manifold/04-zero-nn-frontier-e6-e7.html" },
@@ -26,30 +26,30 @@
   <span class="section-num">chapter 03 &middot; causal steering (e1–e5) &amp; causal prefix</span>
 </nav>
 
-<h1>Causal Steering &amp; Causal Prefix<span class="subtitle">Testing whether the Platonic centroid causally steers frozen recipient LLMs—and preserving rank along causal sequences</span></h1>
+<h1>Moving a prediction<span class="subtitle">What happens when one model takes another’s advice?</span></h1>
 
 <p class="lead">
-  Rotation alignment in Chapter 1 could still be passive geometry unless intervening in the shared hub causally steers a frozen recipient LLM&rsquo;s next-token prediction. In <code>E1–E5</code> (<code>platonic_centroid_causal_v1.1.1</code>), the <dfn class="glossary-term" data-term="platonic_centroid">Platonic centroid $C^*$</dfn> clears <code>H1–H4</code>, <code>H6</code>, and <code>H8</code>—while honestly reporting a tie on <code>H5</code> and retiring <code>H7</code>. Along sequences, a strict <dfn class="glossary-term" data-term="causal_prefix">causal prefix $C_{&lt;t}$</dfn> stops rank-1 collapse with <strong>$0.0\text{e+00}$ future leak</strong>, lifting MQAR retrieval from $6.9\%$ to $90.8\%$.
+  Two maps can agree without either one ever influencing the other. To test influence, change the signal sent to a frozen recipient model and measure what it predicts next. A second test asks whether the signal can tell us when the advice is unreliable. The results go in different directions.
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch3-intuition">
-  <h2 id="ch3-intuition">1. One Hub Compass Steering Five Frozen Readers</h2>
+  <h2 id="ch3-intuition">1. What does the average of five maps tell us?</h2>
   <div class="pedagogy-card">
     <p class="no-indent">
-      If five independent witnesses each saw the same scene from different angles, averaging their rotated testimony inside one shared room suppresses each witness&rsquo;s private blind spots and sharpens the true signal ($C^*$). Instead of translating $K(K-1)$ pairwise bridges between every pair of frozen LLMs, an $O(M)$ star-hub translates each frozen LLM into $C^*$ once and injects the steered vector back into a recipient&rsquo;s residual stream.
+      Imagine five witnesses marking the same spot on separate maps. Align the maps and average the marks. This <dfn class="glossary-term" data-term="platonic_centroid">centroid</dfn> can cancel independent errors. If the witnesses all make the same mistake, averaging can preserve it. Here the averaged vector is mapped into the recipient’s coordinates and added to its running state.
     </p>
     <p class="no-indent" style="margin-bottom:0;">
-      Across time, a causal sequence faces the opposite danger: if step $t$ only attracts to the past average $\bar{z}_{&lt;t}$, later tokens collapse onto a single direction. Tracking a running <dfn class="glossary-term" data-term="causal_prefix">causal prefix tensor $C_{&lt;t} = \sum_{s=1}^{t-1} w_s z_s z_s^\top$</dfn> repels new tokens away from already-saturated axes without ever peeking at $s \ge t$ (strictly past $s &lt; t$, compared with the inclusive prefix $C_{\le t}$ convention in Track 3 Ch. 5).
+      A related problem arises over time. If every new word is pulled towards the average of all previous words, the directions can become hard to tell apart. The second lab remembers which axes were crowded in the past and discourages new points from piling up there.
     </p>
   </div>
 </section>
 
 <section aria-labelledby="ch3-interactive">
-  <h2 id="ch3-interactive">2. Lab 3A &amp; 3B: Verified <code>E1–E5</code> Ledger &amp; Causal Prefix $C_{&lt;t}$</h2>
+  <h2 id="ch3-interactive">2. When does a guide help?</h2>
   <p class="no-indent">
-    Inspect the pre-registered confirmatory battery across five core frozen recipient LLMs (<code>llama3_8b</code>, <code>gemma2_9b</code>, <code>mistral_7b</code>, <code>qwen25_7b</code>, <code>falcon3_7b</code>; $n_{\text{test}}=358$ deranged pairs). Filter between passed claims and honest ties/retirements, or switch recipients.
+    Five frozen language models received interventions on 358 test pairs. Filter the results to H5 and H7. The first asks which way of steering works better. The second asks whether a proposed warning signal detects a mismatch between donor and recipient.
   </p>
 
   <figure class="interactive-panel" id="fig-e1-e5-ledger">
@@ -71,17 +71,17 @@
       <button type="button" data-e15-filter="honest">H5 Tie &amp; H7 Retired</button>
     </div>
     <figcaption>
-      Green bars show verified passes; amber marks the honest <code>H5</code> tie ($p_{\text{holm}} = 0.2192$); burgundy marks <strong><code>H7</code> RETIRED</strong> (macro AUC $0.4624$ vs. $0.8192$).
+      Green marks a passed test. Amber marks an inconclusive comparison. H5 left the ranking unresolved. H7, shown in burgundy, failed its test and the proposed detector was retired. Check those two rows in the scorecard below.
       <span class="readout" id="e15-readout">Loading E1–E5 confirmatory stats…</span>
     </figcaption>
   </figure>
 
-  <h3>Lab 3B: Causal Prefix $C_{&lt;t}$ Anti-Collapse &amp; MQAR Binding</h3>
+  <h3>Can a sequence keep its earlier clues separate?</h3>
   <p class="no-indent">
-    Sweep $\gamma_{\text{nem}}$ from $0$ (rank-1 collapse onto past average $\bar{z}_{&lt;t}$) to $8$ (rank preservation) and adjust sequence depth $S$, comparing live prefix participation ratio $\text{PR}(Z_{&lt;t})$ against the verified MQAR retrieval benchmark.
+    Increase the crowding penalty $\gamma$ from 0 to 8 and change the sequence length. Follow the blue curve. Does the set of points keep using several directions? Then compare the two ends of the separate retrieval benchmark.
   </p>
   <figure class="interactive-panel" id="fig-causal-prefix">
-    <canvas id="canvas-causal-prefix" width="680" height="330" aria-label="Interactive Causal Prefix C_{<t} anti-collapse simulator and MQAR binding curve"></canvas>
+    <canvas id="canvas-causal-prefix" width="680" height="330" aria-label="Illustrative causal prefix and recorded MQAR retrieval scores"></canvas>
     <div class="controls">
       <div class="control">
         <label for="cp-gamma-slider"><span>Nematic repulsion $\gamma_{\text{nem}}$</span> <span class="val" id="cp-gamma-val">4.0</span></label>
@@ -95,17 +95,17 @@
       <button type="button" id="cp-high-btn" class="primary">$\gamma = 8$ (Anti-Collapse)</button>
     </div>
     <figcaption>
-      <strong>Left:</strong> Live causal prefix participation ratio $\text{PR}(Z_{&lt;t})$ integrating strictly over $s &lt; t$ ($0.0\text{e+00}$ future leak). <strong>Right:</strong> Verified Zero-NN MQAR binding accuracy climbing from $6.9\%$ ($\gamma=0$, $\text{PR}=2.44$) to $90.8\%$ ($\gamma=8$, $\text{PR}=22.65$).
+      <strong>Left</strong> · A live eight-dimensional illustration. Each update uses the previous points and the incoming key. The curve includes the newly settled key. <strong>Right</strong> · A separate recorded test of retrieving several key-value pairs (MQAR). Accuracy rose from 6.9% to 90.8% across the measured settings. Moving the slider does not rerun that test.
       <span class="readout" id="cp-readout">γ_nem = 4.0 · PR = —</span>
     </figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="ch3-formalism">
-  <h2 id="ch3-formalism">3. Interactive Equation: Strictly Causal Prefix Moment $C_{&lt;t}$</h2>
+  <h2 id="ch3-formalism">3. Build a <dfn class="glossary-term" data-term="causal_prefix">causal prefix</dfn> from earlier keys</h2>
   <div class="equation-block" id="eq-causal-prefix">
     <div class="eq-status-row">
-      <span class="status-pill identity">Prefix C<sub>&lt;t</sub>: 0 Lean Nodes</span>
+      <span class="status-pill identity">Prefix causality tested separately</span>
       <span class="status-pill proven">Sphere &amp; Hub: PROVEN (Lean 4)</span>
     </div>
     <div style="margin-bottom:6px;">
@@ -120,20 +120,20 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">In words</span>
-      Because $C_{&lt;t}$ accumulates outer products strictly over past indices $s &lt; t$, perturbing any future token $s \ge t$ changes earlier steps by exactly $0.0\text{e+00}$ in Float64 and Float32 (<code>gate0_strict_causality</code>; an empirical/algorithmic prefix check with 0 Lean nodes for prefix causality, distinct from inclusive $C_{\le t}$ notation in Track 3 Ch. 5). The spherical retraction step stays unconditionally on $S^{D-1}$ (<code>retraction_on_sphere</code>, Lean 4). Subtracting $\gamma_{\text{nem}} C_{&lt;t} z_t$ pushes each incoming token orthogonal to crowded past directions, preserving associative key-value slots up to $90.8\%$ MQAR accuracy.
+      At position $t$ only earlier positions contribute to the mean and the second moment. The first token initializes the history. The browser illustration also keeps a small contribution from the incoming key and rescales the penalty. The recorded prefix control measured zero change to earlier outputs after future inputs were perturbed. The Lean theorem below concerns normalization on the sphere. The causality check and retrieval score each require separate evidence.
     </div>
     <div class="eq-provenance">
       <span>Lean 4:</span>
       <a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.retraction_on_sphere"><code>retraction_on_sphere</code></a>
       <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.centroid_strictly_beats_single_donor"><code>centroid_strictly_beats_single_donor</code></a>
       <a href="{{ROOT}}/lean/?node=Foundation.Rung0.OrthogonalHub.exactIsometryHub_unique_up_to_gauge"><code>exactIsometryHub_unique_up_to_gauge</code></a>
-      <span class="prov-note">(0 Lean nodes for prefix causality itself)</span>
+      <span class="prov-note">These results concern components. The prefix test is empirical.</span>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="ch3-evidence">
-  <h2 id="ch3-evidence">4. Confirmatory Scorecard (<code>H1–H8</code>) &amp; Retired <code>H7</code></h2>
+  <h2 id="ch3-evidence">4. Which predictions survived the tests?</h2>
 
   <div class="table-scroll">
     <table class="evidence-table">
@@ -206,34 +206,5 @@
 
 <script type="module">
 import { wireEquation } from '../js/common.js';
-wireEquation('eq-causal-prefix', {
-  Clt: {
-    name: 'C<sub>&lt;t</sub> — Causal Prefix Second-Moment Matrix',
-    pronounce: '"C less than t"',
-    description: 'Running sum of outer products over strictly past tokens s < t, updated in O(D^2) per step with zero recomputation.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-  sumlt: {
-    name: 'Σ_{s < t} — Strict Causal Prefix Sum',
-    pronounce: '"sum over s less than t"',
-    description: 'Excludes s ≥ t so future perturbations cannot propagate backward.',
-    link: '/curriculum/sections/svd-procrustes.html',
-    linkLabel: 'Built in SVD & Procrustes →',
-  },
-  zs: {
-    name: 'z_s z_sᵀ — Rank-1 Nematic Projector',
-    pronounce: '"z_s outer z_s"',
-    description: 'Sign-invariant outer product marking the axis already occupied by token s.',
-    link: '/manifold/02-nematic-lohe-equivalence.html',
-    linkLabel: 'Built in Ch 2: Nematic Lohe →',
-  },
-  leak: {
-    name: '0.0e+00 Future Leak (Gate 0)',
-    pronounce: '"zero future leak"',
-    description: 'Verified numerically in both Float64 and Float32: changing any token at s > t produces exactly 0.0 difference at step t.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-});
+wireEquation('eq-causal-prefix');
 </script>

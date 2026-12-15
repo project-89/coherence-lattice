@@ -1,0 +1,66 @@
+<!-- @meta
+{
+  "title": "The square root of a turn",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Represent a complex number as a point and multiply by a quarter turn twice.",
+  "prerequisites": [
+    {
+      "label": "Sine and cosine",
+      "href": "/curriculum/maths/04-unit-circle.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>The square root of a turn</h1>
+<figure class="instrument" id="notebook" data-instrument="complex-numbers">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="The input is always 2 + i. The dotted arc shows the turn before scaling. The gold point is the product." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Turn in degrees <output id="value0" for="param0">45</output>
+      <input type="range" id="param0" min="-180" max="180" step="1" value="45">
+    </label>
+    <label for="param1">Scale factor <output id="value1" for="param1">1</output>
+      <input type="range" id="param1" min="0" max="1.5" step="0.1" value="1">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" id="play-scene" data-index="0">Play the turn</button>
+    <button type="button" data-example="90,1">Multiply by i</button><button type="button" data-example="180,1">Twice</button><button type="button" data-example="90,0.5">Turn and shrink</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>The input is always 2 + i. The dotted arc shows the turn before scaling. The gold point is the product.</figcaption>
+</figure>
+
+<h2 id="explanation">One number, two directions.</h2>
+<p>Make a horizontal number line and add a vertical one. Name a step to the right $1$ and a step up $i$. The address $2+i$ now means two steps right and one up. Every complex number $a+bi$ has a real coordinate $a$ and an imaginary coordinate $b$.</p>
+<p>Define multiplication by $i$ as a quarter turn anticlockwise. Right becomes up. Up becomes left. Two turns take $1$ to $-1$, so $i^2=-1$. A number with a negative square has a simple geometric job.</p>
+
+<div class="math-block" id="eq-complex-numbers">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_05_0}{\htmlClass{eq-symbol state}{i}}(\htmlData{symbol=maths_05_1}{\htmlClass{eq-symbol param}{a}}+\htmlData{symbol=maths_05_2}{\htmlClass{eq-symbol op}{b}}\,\htmlData{symbol=maths_05_0}{\htmlClass{eq-symbol state}{i}})= -\htmlData{symbol=maths_05_2}{\htmlClass{eq-symbol op}{b}}+\htmlData{symbol=maths_05_1}{\htmlClass{eq-symbol param}{a}}\,\htmlData{symbol=maths_05_0}{\htmlClass{eq-symbol state}{i}}
+  $$
+</div>
+
+<p>Distribute $i$ across the sum. The first term becomes $ai$ and the second becomes $bi^2=-b$. In coordinates, $(a,b)$ becomes $(-b,a)$. More generally, multiplying by a nonzero complex number adds its angle and scales by its length. Zero takes every arrow to the origin.</p>
+
+<details class="worked-example">
+  <summary>What happens to 2 + i after two turns?</summary>
+  <p>One turn gives $-1+2i$. Another gives $-2-i$. The length remains $\sqrt{5}$ because multiplication by $i$ has scale one. Change the scale to one half to see why a general complex product need not preserve length.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">There is a compact way to write a turn of any size. <a href="{{ROOT}}/curriculum/maths/06-phasors.html">See Euler’s formula in motion →</a></p>

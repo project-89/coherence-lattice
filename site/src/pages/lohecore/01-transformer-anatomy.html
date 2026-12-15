@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Transformer Anatomy: Sphere Shell, M1 Write Norm & RoPE U(1)",
+  "title": "Transformer anatomy",
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
-  "subtitle": "Reading a Frozen Transformer (dK/dt = 0) as a Coupled-Oscillator System on S^{D-1}",
-  "description": "Pre-LN residual sphere shell, M1 relative write norm (0.850-0.919 AUC) replacing the demoted tau = 0.96/sqrt(d) rule, RoPE U(1)^{d_h/2} gauge connection, Opus P0-1 index-35 exclusion, and the open XFER non-reciprocal boundary.",
+  "subtitle": "How far does a head turn a word?",
+  "description": "Compare the angle of a residual update with the M1 estimate. Use a clock to investigate rotary positions and learn where the oscillator analogy stops.",
   "wide": false,
   "prev": { "label": "Track 3 Overview", "href": "/lohecore/" },
   "next": { "label": "Ch 02: Spectral Collapse & Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" },
@@ -26,22 +26,22 @@
   <span class="section-num">chapter 01 &middot; transformer anatomy</span>
 </nav>
 
-<h1>Transformer Anatomy<span class="subtitle">Pre-LN Sphere Shell, M1 Relative Write Norm ($\|w\|/\|x\|$), RoPE $U(1)^{d_h/2}$, and the Open <code>XFER</code> Boundary</span></h1>
+<h1>Transformer anatomy<span class="subtitle">How far does one head turn a word?</span></h1>
 
 <p class="lead">
-  A frozen transformer ($dK/dt = 0$) is a discrete-time <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LN hypersphere</dfn> system whose residual norm $\|x_l\|$ grows $10\times\text{–}100\times$ with depth, whose attention heads write tangential deflections $\Delta\theta \approx \|w_h\|/\|x_l\|$, and whose <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> frequencies supply a $U(1)^{d_h/2}$ gauge connection—while non-reciprocal attention ($Q \neq K$) leaves <code>XFER-OSCILLATOR-IDENTIFICATION</code> explicitly open.
+  Think of the word “sat” in “the cat sat on the mat”. A head can add something about the cat to the word’s current state. Draw that state as an arrow. How much can the same addition turn a short arrow and a long one?
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch1-intuition">
-  <h2 id="ch1-intuition">1. Intuition &middot; A Static Coupling Topology ($dK/dt = 0$)</h2>
+  <h2 id="ch1-intuition">1. A word has a direction and a length</h2>
   <div class="pedagogy-card">
     <p>
-      Imagine a spiral staircase where every step adds a small sideways nudge $w_h$ onto an outward-pointing arrow $x_l$. Because the staircase gets wider at each floor—residual norm $\|x_l\|$ grows $10\times\text{–}100\times$ with depth—the exact same sideways nudge turns the compass needle less and less at higher floors. Before each attention block reads the compass, <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LayerNorm (RMSNorm)</dfn> slides the arrow back onto the unit sphere $\hat{x}_l = \text{Norm}(x_l)$.
+      A transformer keeps a running vector at each position. The vector is called the residual stream. A head reads other positions and adds a vector of its own, a <em>write</em>. A push along the original arrow can make it longer without turning it at all. A sideways push changes its direction.
     </p>
     <p>
-      In coherence physics, a frozen pretrained transformer is a static coupling topology ($dK/dt = 0$) sampling a pre-existing geometric manifold rather than a trained neural network running adaptation. Attention heads act as inter-position couplings that transport value vectors across sequence positions; MLP layers act as intra-position internal modes; and <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> spins a stack of 2D clock hands ($U(1)^{d_h/2}$) so relative distance becomes a gauge rotation.
+      The weights stored in a frozen checkpoint are fixed ($dK/dt = 0$). The attention paid to a particular word still depends on the sentence. We can study the turns with geometry even when the model itself is frozen.
     </p>
   </div>
 
@@ -55,12 +55,12 @@
       </thead>
       <tbody>
         <tr>
-          <td><code>RMSNorm / Pre-LN</code></td>
-          <td>Projection onto the unit hypersphere shell $\hat{x}_l = x_l / \|x_l\| \in S^{D-1}$</td>
+          <td><code>Pre-LN</code> or pre-RMSNorm</td>
+          <td>Normalization before a sublayer. We track $\hat{x}_l = x_l / \|x_l\|$ separately. LayerNorm also centers the coordinates and learned gains can change direction.</td>
         </tr>
         <tr>
           <td><code>Residual stream x_l</code></td>
-          <td>Shared coupling medium with radial growth $\|x_l\| \sim 10\times\text{–}100\times$</td>
+          <td>The arrow that accumulates contributions from layer to layer</td>
         </tr>
         <tr>
           <td><code>Q, K, softmax(QK^T)</code></td>
@@ -72,7 +72,7 @@
         </tr>
         <tr>
           <td><code>Frozen weights (dK/dt = 0)</code></td>
-          <td>Quenched coupling topology sampling a pre-existing geometric manifold</td>
+          <td>A fixed baseline for studying how the input changes attention</td>
         </tr>
       </tbody>
     </table>
@@ -80,10 +80,10 @@
 </section>
 
 <section aria-labelledby="ch1-interactive">
-  <h2 id="ch1-interactive">2. Interactive &middot; Oscillators, Pre-LN Shell &amp; RoPE Clock Hands</h2>
+  <h2 id="ch1-interactive">2. Listen, add a push, then move the word</h2>
 
   <p class="no-indent">
-    First, watch and optionally hear 9 token oscillators interacting under softmax coupling weights recomputed live from their current phase agreements. Raising the inverse temperature $\beta$ sharpens the coupling topology so clusters lock tightly without collapsing into one global blob.
+    These nine clocks have invented starting angles. Each listens to all the others except itself, including later words. Turn up the sharpness and watch the thickest links. Apply one layer to pull each hand toward those neighbours, or let the clocks drift and hear their speeds as pitches.
   </p>
 
   <figure class="interactive-panel" id="fig-osc-net">
@@ -94,16 +94,17 @@
         <input id="beta-slider" type="range" min="0.0" max="8.0" step="0.1" value="3.0">
       </div>
       <button type="button" id="step-layer" class="primary">Apply Attention Layer</button>
+      <button type="button" id="drift-net">Let clocks drift</button>
       <button type="button" id="reset-net">Reset Phases</button>
     </div>
     <figcaption>
-      Chord thickness shows live softmax coupling $a_{ij}$. Each press of <em>Apply Attention Layer</em> executes one tangential coupling update.
-      <span class="readout" id="oscnet-readout">layer = 0 · β = 3.0 · R = 0.000 · clusters = 1</span>
+      A layer takes one step and pauses. Drift adds each clock’s own pace. The sound plays during drift. The order parameter $R$ approaches one as the hands line up. Gaps larger than 0.7 radians separate the groups counted here.
+      <span class="readout" id="oscnet-readout">Choose a step or let the clocks drift.</span>
     </figcaption>
   </figure>
 
   <p class="no-indent">
-    Below, inspect the exact same 9-token coupling matrix simultaneously as sequence attention arcs and as a circular oscillator ring.
+    Set the listener to “sat”. Can you find its strongest connection twice? The top view follows sentence order. The lower one bends the sequence into a circle.
   </p>
 
   <figure class="interactive-panel" id="fig-two-ways">
@@ -125,14 +126,14 @@
       </div>
     </div>
     <figcaption>
-      Same 9 tokens, same weights—drawn above as sequence attention arcs and below as the oscillator ring. Click any token or switch the listener selector.
+      Select a word in the menu or tap it in either drawing. Both show the same weights as the clocks above. The circle changes the layout only.
       <span class="readout" id="twoways-readout">listener = "sat" (pos 2)</span>
     </figcaption>
   </figure>
 
-  <h3>Pre-LN Residual Radius &amp; <code>M1</code> Relative Write Norm</h3>
+  <h3>Give a short and a long arrow the same push</h3>
   <p>
-    Adjust the Pre-LN residual norm $\|x_l\|$ and head write magnitude $\|w_h\|$ below to see why raw norm $\|w_h\|$ misses the sphere geometry while <dfn class="glossary-term" data-term="relative_write_norm">relative write norm</dfn> $\Delta\theta \approx \|w_h\|/\|x_l\|$ predicts ablation damage. Switch the right-hand panel to inspect real measured curves from frozen pretrained <code>Qwen3-8B</code> ($dK/dt = 0$).
+    Hold the write norm at 8. Compare residual radii 10 and 50. Which angle changes more? Then try the largest write at the smallest radius. The ratio called <dfn class="glossary-term" data-term="relative_write_norm">M1</dfn> can grow well beyond the angle it aims to estimate.
   </p>
 
   <figure class="interactive-panel" id="fig-preln-shell">
@@ -156,14 +157,14 @@
       </div>
     </div>
     <figcaption>
-      <strong>Left:</strong> Exact geodesic step $\Delta\theta = \arctan(\|w_\perp\|/(\|x_l\| + w_\parallel))$. <strong>Right:</strong> Real measurements from <code>lohecore_compression.json</code>.
-      <span class="readout" id="preln-readout">||x_l|| = 25.0 · ||w_h|| = 8.0 · exact Δθ = 0.233 rad</span>
+      The orange write points partly outward, with 45% of its length in the radial component. Green gives the new direction. Both arrows use the same scale, which adjusts to fit. The chart on the right shows separate checkpoint measurements.
+      <span class="readout" id="preln-readout">Compare the exact turn with M1.</span>
     </figcaption>
   </figure>
 
-  <h3>RoPE $U(1)^{d_h/2}$ Clock-Hand Gauge Connection</h3>
+  <h3>How <dfn class="glossary-term" data-term="rope_u1">rotary position embeddings</dfn> encode distance</h3>
   <p>
-    RoPE rotates each 2D head pair $m$ by $n \theta_m$. Slide the relative offset $\Delta = n - m$ and plane index $m$ to observe exact $U(1)$ gauge invariance: $q_m \cdot k_n = q \cdot R(\Delta \theta_m) k$.
+    A clock hand can count positions by turning a fixed amount for each new token. RoPE gives different pairs of coordinates different speeds. Set the offset to zero, then increase it slowly. Compare plane 0 with plane 63.
   </p>
 
   <figure class="interactive-panel" id="fig-rope-clock">
@@ -179,7 +180,7 @@
       </div>
     </div>
     <figcaption>
-      Fast UV planes ($m \approx 0$) spin rapidly with $\Delta$; slow IR planes ($m \to 63$) barely turn over long distances.
+      The first two clocks show the query and key at their own positions. On the third we subtract the query’s turn. Their dot product depends only on the relative turn, so both calculations below the clocks agree.
       <span class="readout" id="rope-readout">plane m = 20 · Δ = 12 · exact gauge invariance</span>
     </figcaption>
   </figure>
@@ -188,14 +189,14 @@
 <section aria-labelledby="ch1-formalism">
   <h2 id="ch1-formalism">3. Formalism &middot; Geodesic Step &amp; Directed Lohe Field</h2>
   <p class="no-indent">
-    Projecting a head's write vector onto the tangent space $T_{\hat{x}_i} S^{D-1}$ gives the machine-checked identity <code>Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField</code> (while the empirical <code>M1</code> deflection rule $\Delta\theta_h \approx \|w_h\|/\|x_l\|$ and non-reciprocal <code>XFER</code> transfer remain distinct epistemic tiers). Click any colored symbol below to inspect its definition:
+    Split a write into an outward component $w_\parallel$ and a sideways component $w_\perp$. The angle formula below applies when $\|x_l\|+w_\parallel$ is positive, as in this example. The second line identifies the tangent part of an attention write with a directed oscillator field under the stated definitions.
   </p>
 
   <div class="equation-block" id="eq-anatomy-writeback">
     <div class="eq-status-row">
       <span class="status-pill preliminary">M1: Empirical</span>
       <span class="status-pill proven">Tangential Identity: PROVEN (Lean 4)</span>
-      <span class="status-pill falsified">XFER (Q &ne; K): Open (0 Lean Nodes)</span>
+      <span class="status-pill falsified">XFER (Q &ne; K): Open</span>
     </div>
     <div style="margin-bottom:6px;">
       $$
@@ -209,7 +210,7 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">In words</span>
-      Because Pre-LN residual norm $\|x_l\|$ grows $10\times\text{–}100\times$ with depth, the empirical angular deflection $\Delta\theta_h \approx \|w_h\|/\|x_l\|$ (<code>M1</code>) measures how far a head rotates the state on $S^{D-1}$, while Lean 4 proves the tangential write identity and normalized residual retraction step (leaving non-reciprocal $Q \neq K$ <code>XFER</code> open with $0$ Lean nodes).
+      A small, nearly sideways write turns the vector by about $\|w_h\|/\|x_l\|$ radians. This estimate, M1, is a useful predictor in the tests below. The Lean identity concerns the tangent field. It gives no guarantee about M1’s accuracy on a particular model.
     </div>
     <div class="eq-provenance">
       <span>Lean 4:</span>
@@ -221,7 +222,7 @@
 </section>
 
 <section aria-labelledby="ch1-evidence">
-  <h2 id="ch1-evidence">4. Verified Ledger &amp; Honest Boundaries</h2>
+  <h2 id="ch1-evidence">4. When does the estimate work?</h2>
   <div class="table-scroll">
     <table class="evidence-table">
       <thead>
@@ -263,6 +264,6 @@
 
   <div class="flag-callout">
     <span class="flag-label">Open Boundary · XFER-OSCILLATOR-IDENTIFICATION</span>
-    While the tangential attention write equals <code>generalizedDirectedLoheField</code> algebraically, real transformer attention is <strong>non-reciprocal ($Q \neq K$, $a_{ij} \neq a_{ji}$)</strong>, causally masked, and state-dependent. Consequently, symmetric Kuramoto and equilibrium entropy-production theorems <strong>do not transfer automatically</strong>—<code>XFER-OSCILLATOR-IDENTIFICATION</code> remains explicitly <strong>open</strong> with <code>0 Lean nodes</code>.
+    While the tangential attention write equals <code>generalizedDirectedLoheField</code> algebraically, real transformer attention is <strong>non-reciprocal ($Q \neq K$, $a_{ij} \neq a_{ji}$)</strong>, causally masked, and state-dependent. Consequently, symmetric Kuramoto and equilibrium entropy-production theorems <strong>do not transfer automatically</strong>—<code>XFER-OSCILLATOR-IDENTIFICATION</code> remains explicitly <strong>open</strong>.
   </div>
 </section>

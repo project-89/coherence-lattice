@@ -4,7 +4,7 @@
   "track": "mind",
   "trackLabel": "Living Mind",
   "subtitle": "Criticality, holonomy, C1–C4 geometry, Living Mind organ flow, and honest empirical falsifications",
-  "description": "Living Mind and Geometry of Consciousness: genuine Kuramoto/CLR critical-edge dynamics, dK/dt != 0 vs frozen dK/dt = 0 topologies, 3D Levi-Civita holonomy, live C1-C4 diagnostics, GoC honest negatives, and 18-organ flow (d404-d411).",
+  "description": "Compare adaptive and fixed connections, carry an arrow around a globe, challenge four proposed tests and follow an event into memory.",
   "wide": true,
   "prev": { "label": "Track 3: Transformer & LoheCore", "href": "/lohecore/" },
   "next": { "label": "01 · The Edge & Open-Graph Flux", "href": "/mind/sections/01-the-edge.html" },
@@ -24,89 +24,85 @@
   <span class="section-num">Track 4 &middot; Living Mind &amp; Geometry of Consciousness</span>
 </nav>
 
-<h1>Living Mind &amp; Geometry of Consciousness<span class="subtitle">Why persistent dynamics live on the edge between noise and crystal—and how frozen echoes differ</span></h1>
+<header class="track-entry">
+  <h1>What can a river <em>remember?</em></h1>
+  <p class="lead">Water wears a channel through stone. The channel guides the next flood. Could a rhythm change the paths that future rhythms take?</p>
+  <a class="story-link" href="{{ROOT}}/learn/05-native-in-the-living-mind.html">Take a first look at memory →</a>
+</header>
 
-<div class="track-bridge-bar">
-  Want the plain-English intuition first? Take the 7-minute visual guide: <a href="{{ROOT}}/learn/05-native-in-the-living-mind.html">Lesson 05 &mdash; Native in the Living Mind &rarr;</a>
-</div>
-
-<p class="lead">
-  A frozen substrate has $dK/dt = 0$: its connections never adapt between inputs, so it flickers for one pass and falls silent. A living oscillator substrate has $dK/dt \neq 0$: its couplings continuously adapt around the <dfn class="glossary-term" data-term="bkt">BKT critical band</dfn>, preserving loops and curvature memory across time.
-</p>
-
-{{PEDAGOGY_BOX}}
-
-<section aria-labelledby="mind-hero-heading">
-  <h2 id="mind-hero-heading">1. See &amp; Touch First: Living ($dK/dt \neq 0$) vs. Frozen ($dK/dt = 0$) Coupling</h2>
-  <div class="pedagogy-card">
-    <p class="no-indent" style="margin-bottom:0;">
-      <strong>The Intuition:</strong> Think of a river carving its own riverbed as water flows through it ($dK/dt \neq 0$), versus water forced through concrete pipes ($dK/dt = 0$). Toggle the mode below and sweep the coupling strength $K$ across the critical edge $K_{\text{BKT}} = 2/\pi \approx 0.637$ to watch how <dfn class="glossary-term" data-term="coherence_capital">coherence</dfn> $C = I_\phi \cdot \rho$ responds.
-    </p>
-  </div>
+<section class="track-trial" aria-labelledby="mind-hero-heading">
+  <h2 id="mind-hero-heading">Let the connections change</h2>
+  <p class="no-indent">Each light feels a tug from nearby lights. Switch to the fixed comparison and choose how strong that tug is. Switch back to let neighbouring lights adjust their own connections. Which patterns last?</p>
   <figure class="interactive-panel">
     <canvas id="canvas-mind-hero" width="680" height="310" aria-label="Interactive comparison of Living dK/dt != 0 vs Frozen dK/dt = 0 oscillator lattice"></canvas>
     <div class="controls">
       <div class="control">
-        <label for="mind-hero-k"><span>Drive coupling $K$</span> <span class="val" id="mind-hero-k-val">0.64</span></label>
+        <label for="mind-hero-k"><span>Connection strength</span> <span class="val" id="mind-hero-k-val">0.64</span></label>
         <input type="range" id="mind-hero-k" min="0.15" max="2.40" step="0.01" value="0.64">
       </div>
       <div class="control-actions">
-        <button type="button" id="mind-hero-mode" class="primary">Mode: Living (dK/dt &ne; 0)</button>
-        <button type="button" id="mind-hero-reset">Reseed</button>
+        <button type="button" id="mind-hero-mode" class="primary">Try fixed connections</button>
+        <button type="button" id="mind-hero-reset">Restart</button>
+        <button type="button" id="mind-hero-pause">Pause</button>
       </div>
     </div>
-    <figcaption>
-      Live $12 \times 12$ oscillator field with real-time coherence capital $C = I_\phi \cdot \rho$.
-      <span class="readout" id="mind-hero-readout">I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
-    </figcaption>
+    <figcaption>A brighter connection means a stronger tug. Restart replays the same phases, speeds and sequence of disturbances with your chosen link strength.</figcaption>
   </figure>
+  <details class="study-note">
+    <summary>What the two settings mean</summary>
+    <p>In the adaptive model, each connection can change as the clocks run. The slider sets the starting strength for a restart. Local alignment averages the length of the mean arrow in each neighborhood, including its center. In the fixed control, moving the slider changes all the connections together. Between adjustments they stay constant. Both fields can carry a pattern for a while. To demonstrate useful memory we would also have to show how a trace improves a later choice.</p>
+      <span class="readout" id="mind-hero-readout">I_φ = 0.000 · ρ = 0.000 · C = 0.000</span>
+  </details>
 </section>
 
+{{PEDAGOGY_BOX}}
+
 <section aria-labelledby="mind-chapters-heading">
-  <h2 id="mind-chapters-heading">2. Play &amp; Explore: Four Interactive Exhibits</h2>
+  <h2 id="mind-chapters-heading">Four experiments in memory and perception</h2>
   <div class="card-grid">
     <a class="pillar-card" href="{{ROOT}}/mind/sections/01-the-edge.html">
       <div class="pillar-card-head">
         <h3>01 &middot; The Edge &amp; Flux</h3>
-        <span class="layer-badge interactive">Real Sweep</span>
+        <span class="layer-badge interactive">Experiment</span>
       </div>
-      <p>Genuine numerical Kuramoto/CLR ensemble sweep ($I_\phi, \rho, C, \chi$), pokeable critical lattice, Fiedler repair toggle, and open-graph flux $I = dC/dt$.</p>
+      <p>Nudge a patch of clocks. What changes when the links themselves can respond?</p>
     </a>
     <a class="pillar-card" href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">
       <div class="pillar-card-head">
         <h3>02 &middot; Holonomy &amp; Loops</h3>
         <span class="layer-badge formalism">3D Globe</span>
       </div>
-      <p>Orbitable 3D Levi-Civita geodesic triangle globe, $S^1 / S^2 / T^2$ fundamental group $\pi_1$, latitude loops, and curved-space holonomy.</p>
+      <p>Travel around a globe and come home with a different direction. Can this happen on a flat floor?</p>
     </a>
     <a class="pillar-card" href="{{ROOT}}/mind/sections/03-criteria-c1-c4.html">
       <div class="pillar-card-head">
-        <h3>03 &middot; Criteria C1&ndash;C4 &amp; GoC</h3>
+        <h3>03 &middot; Testing the criteria</h3>
         <span class="layer-badge boundary">Negatives</span>
       </div>
-      <p>Live operationalized <code>C1–C4</code> &amp; $\mathcal{I}(\gamma)$ diagnostic, CRT tangent-vs-radial dynamics, and full GPT-2 / Pythia-410M / Qwen2.5 honest negatives.</p>
+      <p>Try to fool a set of geometric tests. Then read what happened when the real tests met human recordings.</p>
     </a>
     <a class="pillar-card" href="{{ROOT}}/mind/sections/04-living-mind-arch.html">
       <div class="pillar-card-head">
-        <h3>04 &middot; Organ Flow &amp; Wave 4&ndash;6</h3>
+        <h3>04 &middot; From sensation to choice</h3>
         <span class="layer-badge evidence">d404&ndash;d411</span>
       </div>
-      <p>Interactive 4-tier 18-organ Living Mind flow ($dK/dt = 0$ vs $dK/dt \neq 0$), witness fixed-point cobweb, <code>d404–d410</code> PASS receipts, and <code>d411</code> falsification.</p>
+      <p>Find the place where a delayed reward could influence an earlier choice. How much of the event is still there?</p>
     </a>
   </div>
 </section>
 
 <section aria-labelledby="mind-formal-heading">
-  <h2 id="mind-formal-heading">3. Expandable Formal Law &amp; Lean 4 Spine</h2>
+  <h2 id="mind-formal-heading">How does a link change?</h2>
   <details class="math-expander">
-    <summary>Coherent Learning Rule (CLR) Drift &amp; Critical Edge Theorems (Lean 4)</summary>
+    <summary>Read the local update and its Lean results</summary>
     <div class="math-block" id="eq-mind-index">
       <div class="eq-status-row">
         <span class="status-pill proven">PROVEN (Lean 4)</span>
       </div>
       $$
-  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}_{ij}}} = \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\theta_j - \theta_i)}} - 2\htmlData{symbol=lam_decay}{\htmlClass{eq-symbol param}{\lambda}} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}\right), \qquad \htmlData{symbol=KBKT}{\htmlClass{eq-symbol param}{K_{\text{BKT}}}} = \frac{2}{\pi} \approx 0.6366
+  \htmlData{symbol=Kdot}{\htmlClass{eq-symbol state}{\dot{K}_{ij}}} = \htmlData{symbol=eta}{\htmlClass{eq-symbol param}{\eta}}\!\left(\htmlData{symbol=R0}{\htmlClass{eq-symbol struct}{R_0(K_{ij})}}\htmlData{symbol=cos_dth}{\htmlClass{eq-symbol op}{\cos(\theta_j - \theta_i)}} - 2\htmlData{symbol=lam_decay}{\htmlClass{eq-symbol param}{\lambda}} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}\right)
   $$
+      <p>Nearby clocks can strengthen their link when they agree. Stronger links cost more to maintain. The demo uses $\eta=0.6$ and $\lambda=1/5.9$ with noisy phases. The linked results cover the local formula, the unit-circle energy and the positive equilibrium condition at fixed alignment.</p>
       <div class="eq-provenance">
         <span>Lean 4:</span>
         <a href="{{ROOT}}/lean/?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Spine.clr_eq_clrDrift</code></a>
@@ -118,7 +114,7 @@
 </section>
 
 <section aria-labelledby="mind-ledger-heading">
-  <h2 id="mind-ledger-heading">4. Verified Results &amp; Honest Frontier Ledger</h2>
+  <h2 id="mind-ledger-heading">Which ideas survived their tests?</h2>
   <div class="ledger">
     <div class="ledger-cell">
       <span class="status-pill preliminary">OPEN HYPOTHESIS</span>
@@ -126,9 +122,9 @@
       <div class="ledger-label"><a href="{{ROOT}}/lean/?node=Foundation.Bessel.R0_two_div_pi_bound">$R_0(2/\pi)$ anchor</a> (<a href="{{ROOT}}/lean/?node=Foundation.Rung1.K_BKT">$K_{\text{BKT}}$ assumed</a>); $\text{PAS} \approx 0.766$ band $[0.60, 0.90]$</div>
     </div>
     <div class="ledger-cell">
-      <span class="status-pill proven">d410 PASS</span>
+      <span class="status-pill measured">d410 PASS</span>
       <div class="ledger-val" id="mind-stat-d410">87.08% vs 48.33%</div>
-      <div class="ledger-label">Working-Context Latch (20/20 seeds) &amp; 99/100 free-roll $\ge 60\text{ tu}$ (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.WorkingContextDelayedCredit.gated_ctx_invariant_of_gate_false">+57 Lean</a>)</div>
+      <div class="ledger-label">Working-Context Latch (20/20 seeds) &amp; 99/100 free-roll $\ge 60\text{ tu}$ (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.WorkingContextDelayedCredit.gated_ctx_invariant_of_gate_false">related Lean invariant</a>)</div>
     </div>
     <div class="ledger-cell">
       <span class="status-pill falsified">d411 FALSIFIED</span>
@@ -137,13 +133,14 @@
     </div>
     <div class="ledger-cell">
       <span class="status-pill falsified">GoC HONEST LEDGER</span>
-      <div class="ledger-val" id="mind-stat-goc">F3 Fired · 27 Lean</div>
+      <div class="ledger-val" id="mind-stat-goc">F3-passive-static</div>
       <div class="ledger-label">GPT-2 <code>C1'/C5</code> FAIL, Pythia Arm B <code>0/7</code> Holm, blind human EEG/ECoG fired <code>F3-passive-static</code></div>
     </div>
   </div>
 
   <div class="flag-callout">
-    <span class="flag-label">Honest Frontier &amp; Falsification Discipline</span>
-    Track 4 preserves every empirical negative and falsification alongside December 2026 progress (<code>living-mind v0.34.0-dev</code> Rust/Python organism &amp; <code>d463 LANGUAGE-3: PASS</code>): <code>GPT-2</code> fails <code>C1'</code> and <code>C5</code>; <code>Pythia-410M</code> Arm B ($dK/dt = 0$) saturates with <code>0/7</code> own-twin Holm axes and an early <code>C3''</code> pass was struck for a sentinel bug; cured <code>C3''</code> subsequently passed calibration and ran on blind clinical EEG (<code>ds005620</code>), <code>ANPHY-Sleep</code>, direct-cortex ECoG (<code>PRIOS</code>, <code>0/14</code> passive curvature NULL), and <code>NHD-REM</code> (<code>0/16</code> passive survivors), formally firing <strong><code>F3-passive-static</code></strong> and motivating <strong>27 GoC Lean 4 invariance theorems</strong> and perturbational <code>protocols-v0.9</code> (remaining blind passive cohorts remain locked). Likewise, <code>d411</code> (<code>LM-TEMPORAL-CREDIT</code>) remains formally <code>FALSIFIED</code> at $\Delta = 32$ ($24.5\%$).
+    <span class="flag-label">What changed our minds</span>
+    <p>An early curvature result on Pythia-410M was withdrawn after a software error. With the corrected test, blind cortical recordings yielded 0/14 passive curvature detections. In NHD-REM, 0/16 passive tests survived. The next experiments ask how a system responds to a disturbance. The remaining blind cohorts stay locked.</p>
+    <p>For the failures, controls and scope of the proposed criteria, read <a href="{{ROOT}}/mind/sections/03-criteria-c1-c4.html">the recorded evidence</a>. For the contrast between short and long delays, try <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html#fig-delay">fading a memory trace</a>.</p>
   </div>
 </section>

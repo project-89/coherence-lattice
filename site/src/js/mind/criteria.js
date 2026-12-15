@@ -1,6 +1,6 @@
 /**
  * Track 4 §03: Criteria C1–C4, CRT Tangent/Radial Dynamics & GoC Honest Negative Ledger
- * 1) Genuine live operationalized C1–C4 & I(gamma) diagnostic simulator
+ * 1) Synthetic proxy measurements alongside an independent oscillator control
  * 2) CRT tangent vs radial correlation interactive
  * 3) Hydrated GoC Honest Negative Ledger (GPT-2 v3, Pythia-410M Arm B, Qwen2.5 Arm C)
  */
@@ -37,51 +37,39 @@ import {
 
   const REGIMES = {
     critical_torus: {
-      label: 'Critical Torus (T², Living)',
-      verdict: 'Passes C1–C4 & I(γ) > I_crit (pending persistent witness L2 for full continuity).',
+      label: 'Torus path',
       Rm: 1.35,
       rm: 0.62,
       w1: 1,
       w2: 4,
       zScale: 1.0,
-      K: 0.72,
-      D: 0.68,
       noise: 0.03,
     },
     sleep_grid: {
-      label: 'Sleep Grid Module (Control)',
-      verdict: 'Negative Control Exclusion: passes C1 & C2 (toroidal grid loops), fails C3 holonomy & C4 band.',
+      label: 'Flattened torus path',
       Rm: 1.40,
       rm: 0.55,
       w1: 1,
       w2: 2,
       zScale: 0.05,
-      K: 1.60,
-      D: 0.12,
       noise: 0.02,
     },
     shuffled_control: {
-      label: 'Shuffled-Weight Control',
-      verdict: 'Rejected: incoherent cloud destroys persistent H₁ loop ratio, windings, and holonomy structure.',
+      label: 'Random cloud',
       Rm: 1.0,
       rm: 0.0,
       w1: 0,
       w2: 0,
       zScale: 1.0,
-      K: 0.15,
-      D: 1.40,
       noise: 0.55,
     },
     limit_cycle: {
-      label: 'Driven Limit Cycle (Thermostat)',
-      verdict: 'Rejected: 1D cycle on S¹ lacks toroidal H₁ rank ≥ 2, curvature memory, and BKT criticality.',
+      label: 'Circle',
       Rm: 1.0,
       rm: 0.0,
       w1: 1,
       w2: 0,
       zScale: 0.0,
-      K: 2.40,
-      D: 0.04,
       noise: 0.01,
     },
   };
@@ -148,6 +136,9 @@ import {
   let pasEma = 0.76;
   let kRng = mulberry32(4207);
 
+  const coupling = document.getElementById('crit-k');
+  const fixedGrid = { K: Number(coupling.value), D: 0.68 };
+  let paused = false;
   function initLattice(cfg) {
     kRng = mulberry32(4207);
     for (let i = 0; i < KN; i++) {
@@ -156,7 +147,7 @@ import {
     }
     stepLattice(cfg, 160);
     const m = coherenceMetrics(kTh, KL);
-    pasEma = m.Iphat;
+    pasEma = 1 - m.rho;
   }
 
   function stepLattice(cfg, steps = 1) {
@@ -181,7 +172,7 @@ import {
   let activeKey = 'critical_torus';
   let tStep = 0;
 
-  function computeMetrics(key) {
+  function computeMetrics(key, updateGrid) {
     const cfg = REGIMES[key];
     const pts3 = [];
     const M = 140;
@@ -287,10 +278,9 @@ import {
     const w1Meas = Math.abs(sumPhi) / (2 * Math.PI);
     const w2Meas = Math.abs(sumPsi) / (2 * Math.PI);
 
-    const torusFactor = Math.min(1, tubeSpread / (0.22 * Math.max(0.5, rRing)));
-    const h1Score = Math.max(0.5, contRatio * (0.25 + 0.75 * torusFactor) * 0.22);
+    const h1Score = contRatio;
     const c1 = h1Score > 2.0;
-    const c2 = contRatio > 2.5 && w1Meas > 0.7 && w2Meas > 0.7 && tubeSpread > 0.08;
+    const c2 = c1 && w1Meas > 0.7 && w2Meas > 0.7 && tubeSpread > 0.08;
 
     // 4. Discrete Rodrigues Bishop parallel transport along pts3 (C3 & I(gamma))
     const tangents = [];
@@ -312,16 +302,15 @@ import {
     }
     u = transportStep(u, tangents[M - 1], t0);
     const holAngleRaw = Math.abs(Math.atan2(dot(u, w0), dot(u, u0)));
-    const loopCoherence = Math.max(0, Math.min(1, (contRatio - 1.5) / 4.0));
-    const holAngle = holAngleRaw * loopCoherence;
+    const holAngle = holAngleRaw;
     const holDefect = Math.sqrt(2 * (1 - Math.cos(holAngle)));
-    const Igamma = (1 - Math.cos(holAngle)) * (pathLen / (Math.PI * diam));
+    const Igamma = (1 - Math.cos(holAngle)) * (pathLen / diam);
     const c3 = holDefect > 0.25;
 
     // 5. Live 8x8 Kuramoto lattice PAS (C4)
     const latMetrics = coherenceMetrics(kTh, KL);
-    pasEma = 0.9 * pasEma + 0.1 * latMetrics.Iphat;
-    const pas = Math.max(0.05, Math.min(0.995, pasEma));
+    if (updateGrid) pasEma = 0.9 * pasEma + 0.1 * (1 - latMetrics.rho);
+    const pas = pasEma;
     const c4 = pas >= 0.60 && pas <= 0.90;
 
     return {
@@ -329,6 +318,7 @@ import {
       h1Score,
       w1Meas,
       w2Meas,
+      tubeSpread,
       holAngle,
       holDefect,
       pas,
@@ -343,12 +333,11 @@ import {
   }
 
   function updatePanel(m) {
-    const cfg = REGIMES[activeKey];
     const rows = [
-      ['C1 · Toroidal H₁', m.c1, `Persistence ratio = ${m.h1Score.toFixed(2)} (threshold > 2.0 vs shuffled)`],
-      ['C2 · Looping Windings', m.c2, `Unwrapped (w₁, w₂) = (${m.w1Meas.toFixed(2)}, ${m.w2Meas.toFixed(2)})`],
-      ['C3 · Holonomy Defect', m.c3, `‖Hol(γ) − I‖ = ${m.holDefect.toFixed(3)} (Δ = ${m.holAngle.toFixed(3)} rad)`],
-      ['C4 · Critical BKT Band', m.c4, `Live 8×8 PAS = ${m.pas.toFixed(3)} (band [0.60, 0.90])`],
+      ['C1 proxy · Order', m.c1, `Shuffled / original length = ${m.h1Score.toFixed(2)} (cutoff > 2)`],
+      ['C2 proxy · Turns', m.c2, `Around hole ${m.w1Meas.toFixed(1)}, around tube ${m.w2Meas.toFixed(1)} · spread ${m.tubeSpread.toFixed(2)}`],
+      ['C3 proxy · Twist', m.c3, `Defect ${m.holDefect.toFixed(3)} (turn ${m.holAngle.toFixed(3)} rad)`],
+      ['C4 · Separate grid', m.c4, `Smoothed PAS = ${m.pas.toFixed(3)} (range 0.60 to 0.90)`],
     ];
     if (critBody) {
       critBody.innerHTML = rows.map(([name, ok, note]) => `
@@ -359,30 +348,36 @@ import {
         </tr>
       `).join('');
     }
-    if (verdictAnswer) verdictAnswer.textContent = cfg.verdict;
+    if (verdictAnswer) {
+      const count = [m.c1, m.c2, m.c3].filter(Boolean).length;
+      verdictAnswer.textContent = `${count} of 3 path checks above cutoff. The independent grid is ${m.c4 ? 'inside' : 'outside'} its chosen range.`;
+    }
     if (iotaFill) iotaFill.style.width = `${Math.min(100, m.Igamma * 100).toFixed(1)}%`;
     if (iotaVal) iotaVal.textContent = `𝓘(γ) = ${m.Igamma.toFixed(3)} (threshold 𝓘_crit = ${IOTA_CRIT} · L = ${m.pathLen.toFixed(1)} · diam = ${m.diam.toFixed(2)})`;
   }
 
   function selectRegime(key) {
     activeKey = key;
-    initLattice(REGIMES[key]);
-    document.querySelectorAll('#sys-row button').forEach((b) => {
+    tStep = 0;
+    document.querySelectorAll('#sys-row button[data-sys]').forEach((b) => {
       b.classList.toggle('primary', b.dataset.sys === key);
+      b.setAttribute('aria-pressed', String(b.dataset.sys === key));
     });
-    updatePanel(computeMetrics(key));
-    draw();
+    draw(false);
   }
 
-  document.querySelectorAll('#sys-row button').forEach((b) => {
+  document.querySelectorAll('#sys-row button[data-sys]').forEach((b) => {
     b.addEventListener('click', () => selectRegime(b.dataset.sys));
   });
 
-  function draw() {
-    tStep += 1;
-    stepLattice(REGIMES[activeKey], 2);
-    const m = computeMetrics(activeKey);
-    if (tStep % 12 === 0) updatePanel(m);
+  function draw(advance = true) {
+    if (advance && paused) return;
+    if (advance) {
+      tStep += 1;
+      stepLattice(fixedGrid, 2);
+    }
+    const m = computeMetrics(activeKey, advance);
+    if (!advance || tStep % 12 === 0) updatePanel(m);
 
     const obs = obsColors();
     drawObservatoryBackdrop(ctx, W, H, { cx: 195, cy: 160 });
@@ -422,13 +417,13 @@ import {
     drawGlassPanel(ctx, rx, 18, rw, 274, { radius: 10 });
     ctx.fillStyle = obs.textSoft;
     ctx.font = '600 11.5px "SF Mono", monospace';
-    ctx.fillText('LIVE C1–C4 DIAGNOSTIC', rx + 14, 42);
+    ctx.fillText('ILLUSTRATIVE CHECKS', rx + 14, 42);
 
     const bars = [
-      ['C1 H₁ ratio', Math.min(1, m.h1Score / 4.0), m.c1],
-      ['C2 Windings', m.c2 ? 0.92 : 0.25, m.c2],
+      ['C1 Order', Math.min(1, m.h1Score / 4.0), m.c1],
+      ['C2 Windings', Math.min(1, m.w1Meas, m.w2Meas), m.c2],
       ['C3 ‖Hol−I‖', Math.min(1, m.holDefect), m.c3],
-      ['C4 PAS band', m.pas, m.c4],
+      ['C4 Grid PAS', m.pas, m.c4],
       ['𝓘(γ) index', Math.min(1, m.Igamma), m.Igamma > IOTA_CRIT],
     ];
     bars.forEach(([lbl, val, ok], idx) => {
@@ -443,8 +438,20 @@ import {
     });
   }
 
+  coupling.addEventListener('input', () => {
+    fixedGrid.K = Number(coupling.value);
+    document.getElementById('crit-k-val').textContent = fixedGrid.K.toFixed(2);
+    initLattice(fixedGrid);
+    draw(false);
+  });
+  document.getElementById('crit-pause').addEventListener('click', e => {
+    paused = !paused;
+    e.currentTarget.textContent = paused ? 'Resume' : 'Pause';
+    draw(false);
+  });
+  initLattice(fixedGrid);
   selectRegime('critical_torus');
-  runWhenVisible(canvas, draw);
+  runWhenVisible(canvas, () => draw());
 })();
 
 // =========================================================================
@@ -469,7 +476,7 @@ import {
     ]);
   }
   const dir = base.map((p) => {
-    const r = Math.hypot(p[0], p[1]) + 1e-6;
+    const r = Math.hypot(p[0], p[1]) || 1;
     return [p[0] / r, p[1] / r];
   });
   const rotV = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
@@ -501,7 +508,7 @@ import {
   const tgl = document.getElementById('bl-toggle');
   tgl?.addEventListener('click', () => {
     mode = mode === 'tangent' ? 'radial' : 'tangent';
-    tgl.textContent = `Compare: ${mode}`;
+    tgl.textContent = mode === 'radial' ? 'Compare tangents' : 'Compare radii';
     draw();
   });
 
@@ -509,11 +516,17 @@ import {
     let dot = 0;
     let na = 0;
     let nb = 0;
+    // Project each step onto the local tangent of the unit circle.
+    const tangent = (points, i) => {
+      const [x, y] = points[i - 1];
+      const r = Math.hypot(x, y) || 1;
+      const [tx, ty] = [-y / r, x / r];
+      const speed = (points[i][0] * tx + points[i][1] * ty) / r;
+      return [tx * speed, ty * speed];
+    };
     for (let i = 1; i < Math.min(a.length, b.length); i++) {
-      const vax = a[i][0] - a[i - 1][0];
-      const vay = a[i][1] - a[i - 1][1];
-      const vbx = b[i][0] - b[i - 1][0];
-      const vby = b[i][1] - b[i - 1][1];
+      const [vax, vay] = tangent(a, i);
+      const [vbx, vby] = tangent(b, i);
       dot += vax * vbx + vay * vby;
       na += vax * vax + vay * vay;
       nb += vbx * vbx + vby * vby;
@@ -572,7 +585,7 @@ import {
     ctx.fillStyle = obs.textFaint;
     ctx.font = 'italic 12px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText('coherence-space trajectories (cyan = text, gold = EEG)', 22, 26);
+    ctx.fillText('Two synthetic paths · gold starts rotated', 22, 26);
 
     const c = mode === 'tangent'
       ? tangentCorr(text, eeg)
@@ -599,10 +612,12 @@ import {
     ctx.fillText(c.toFixed(2), mx + mw / 2, my + mh / 2 - 8);
     ctx.fillStyle = obs.textFaint;
     ctx.font = 'italic 11px Georgia, serif';
-    ctx.fillText(`${mode} correlation`, mx + mw / 2, my + mh / 2 + 16);
+    ctx.fillText(mode === 'tangent' ? 'Tangent cosine' : 'Radial correlation', mx + mw / 2, my + mh / 2 + 16);
 
     if (readout) {
-      readout.textContent = `${mode} correlation = ${c.toFixed(2)}` + (mode === 'radial' ? ' (radial misses shared rotational dynamics)' : '');
+      readout.textContent = mode === 'radial'
+        ? `Radial correlation = ${c.toFixed(2)} · rotation preserves distance from the center`
+        : `Tangent cosine = ${c.toFixed(2)} · a perfect match scores 1`;
     }
   }
 
@@ -628,7 +643,7 @@ import {
       const rows = [
         ['C1′ (GPT-2 small, static dK/dt = 0)', `${g.c1_prime.gpt2.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.gpt2.ratio_mean}`, 'falsified', g.c1_prime.gpt2.verdict],
         ['C1′ (GPT-2 scrambled twin control)', `${g.c1_prime.gpt2_shuffled.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.gpt2_shuffled.ratio_mean}`, 'preliminary', g.c1_prime.gpt2_shuffled.verdict],
-        ['C1′ (Sleep Torus positive control)', `${g.c1_prime.torus_sleep.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.torus_sleep.ratio_mean}`, 'proven', g.c1_prime.torus_sleep.verdict],
+        ['C1′ (Sleep Torus positive control)', `${g.c1_prime.torus_sleep.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.torus_sleep.ratio_mean}`, 'measured', g.c1_prime.torus_sleep.verdict],
         ['C3′ (Curvature / Holonomy)', g.c3_prime.reason, 'preliminary', g.c3_prime.status],
         ['C5a Self-Model (GPT-2 small)', `ΔR² = ${g.c5_self_model.c5a_gpt2_delta_r2} vs scrambled ${g.c5_self_model.c5a_gpt2_shuffled_delta_r2}`, 'falsified', g.c5_self_model.c5a_verdict],
         ['C5b Steering (GPT-2 small & medium)', `Medium secondary ΔR² = ${g.c5_self_model.c5a_gpt2_medium_secondary_delta_r2}; steering null`, 'falsified', g.c5_self_model.c5b_verdict],
@@ -651,7 +666,7 @@ import {
           <td><code>${axis}</code></td>
           <td><code>${stats.raw_p.toExponential(2)}</code></td>
           <td><code>${stats.p_holm.toFixed(4)}</code></td>
-          <td><span class="status-pill ${stats.survives_holm_05 ? 'proven' : 'falsified'}">${stats.survives_holm_05 ? 'SURVIVES' : '0/7 HOLM FAIL'}</span></td>
+          <td><span class="status-pill ${stats.survives_holm_05 ? 'measured' : 'falsified'}">${stats.survives_holm_05 ? 'SURVIVES' : '0/7 HOLM FAIL'}</span></td>
         </tr>
       `).join('');
       const bugNote = document.getElementById('goc-c3pp-bug');

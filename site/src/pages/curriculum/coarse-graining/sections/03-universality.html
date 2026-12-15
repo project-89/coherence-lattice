@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Universality: Different Machines, One Physics",
+  "title": "Two rules, one distant view?",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Two distinct micro-rules collapse to statistical twins under coarse-graining — the foundation of substrate independence",
-  "description": "Run a thermal equilibrium Metropolis engine alongside a nonequilibrium majority-voting automaton, watch coarse-graining erase their microscopic fingerprints, and test recognition.",
+  "subtitle": "Try to identify the process that made a pattern.",
+  "description": "Compare a thermal Ising update with noisy majority voting at different resolutions. Test what a visual match can tell us.",
   "prev": { "label": "02 · Flows & Fixed Points", "href": "/curriculum/coarse-graining/sections/02-flows.html" },
   "next": { "label": "Formal Proof & Lean 4", "href": "/curriculum/sections/formal-proof-lean.html" },
   "prerequisites": [
@@ -23,59 +23,54 @@
   <span class="section-num">coarse-graining 03 / 03 &middot; advanced</span>
 </nav>
 
-<h1>Universality: different machines, one physics<span class="subtitle">Microscopic rules wash out under coarse-graining; shared fixed points unite different substrates</span></h1>
+<h1>Two rules, one distant view?<span class="subtitle">Try to identify the process that made a pattern.</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Section 02 showed that renormalization flows converge onto only a tiny handful of fixed points. Consequently, two systems constructed from completely different microscopic laws can flow to the exact same coarse-scale fixed point, becoming statistically indistinguishable once you step back. Physics calls this <dfn class="glossary-term" data-term="universality">universality</dfn>.</p>
+<p class="lead">A beach and a snowfield can look much alike in an aerial photograph. A close look at one grain can settle the question. In physics there is a stronger possibility called <strong>universality</strong>. Very different systems can share the way measurable quantities change with scale near a critical point.</p>
 
-<h2>1. Two different micro-engines, one shared start</h2>
+<h2>Give two machines the same sketch</h2>
+<p>The thermal rule tries one spin at a time. A change that raises the energy can still happen by chance. The voting rule updates all squares at once. Each takes the majority of itself and its four neighbours, then reverses that vote with probability 2%.</p>
+<p>Run both rules. Watch the gap between their agreement scores as you step back. Can a similar score hide a different coastline?</p>
 
-<p>Hand the exact same initial domain sketch to a thermal equilibrium Ising Metropolis engine ($T=1.8$) and a nonequilibrium noisy majority-voting cellular automaton. At level 0 their magnifier boxes show obvious microscopic differences; press <strong>Squint both</strong> twice and watch their agreement gap $|a_A - a_B|$ vanish toward zero:</p>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<div class="layer-badge interactive">Try it</div>
 <figure class="interactive-panel" id="fig-twins">
-  <canvas id="canvas-twins" width="680" height="460"></canvas>
+  <canvas id="canvas-twins" width="680" height="460" aria-label="Thermal and voting rules evolve copies of the same landscape. Insets preserve the fine textures."></canvas>
   <div class="controls" id="tw-controls">
     <button id="tw-run" class="primary">Run the engines</button>
     <button id="tw-squint">Squint both</button>
     <button id="tw-reset">New start</button>
   </div>
-  <figcaption>Equilibrium thermal Metropolis (left) vs. nonequilibrium majority automaton (right). Microscopic fingerprints vanish under $\mathcal{R}_2$ blocking while large-scale domain physics converges ($|a_A - a_B| \le 0.02$). <span id="tw-readout" class="readout">level 0 &middot; |a_A &minus; a_B| = &mdash;</span></figcaption>
+  <figcaption>Both start from a shared pattern. The thermal side runs 80 Metropolis sweeps at $T=1.8$, the voting side 150 rounds. The small windows keep the original fine detail after these updates. <span id="tw-readout" class="readout" role="status">level 0 &middot; |a_A &minus; a_B| = &mdash;</span></figcaption>
 </figure>
 
-<h2>2. Guess the engine</h2>
-
-<p>Test the claim directly: identify whether a mystery lattice came from the thermal engine or the voting automaton. Up close (level 0), microscopic textures give the engine away immediately; after two squints, classification drops toward random chance because coarse-graining erased the micro-rule:</p>
+<h2>Which machine made the mystery image?</h2>
+<p>The machine and resolution are chosen separately each round. Use the examples on the right as clues. Decide before revealing the answer. After several rounds, compare your record at the two resolutions.</p>
 
 <figure class="interactive-panel" id="fig-guess">
-  <canvas id="canvas-guess" width="680" height="360"></canvas>
+  <canvas id="canvas-guess" width="680" height="360" aria-label="Mystery image on the left, with close views of thermal and voting samples on the right."></canvas>
   <div class="controls" id="gs-controls">
     <button id="gs-thermal" class="primary">Thermal engine</button>
     <button id="gs-voting">Voting machine</button>
     <button id="gs-next">New round</button>
   </div>
-  <figcaption>Compare your accuracy at microscope scale vs. after two coarse-graining squints against the labeled texture references on the right. <span id="gs-readout" class="readout">microscope: 0/0 &middot; squinted: 0/0</span></figcaption>
+  <figcaption>The two scores count correct answers out of attempts. A few guesses at either resolution leave a lot of room for chance. <span id="gs-readout" class="readout" role="status">microscope: 0/0 &middot; squinted: 0/0</span></figcaption>
 </figure>
 
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="layer-badge formalism">Read the mathematics</div>
 <div class="math-block" id="eq-universality">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill preliminary">Open / Unformalized</span>
+    <span class="status-pill preliminary">HYPOTHESIS</span>
   </div>
   $$
   \htmlData{symbol=lim_n}{\htmlClass{eq-symbol op}{\lim_{n \to \infty}\mathcal{R}_b^n}}(\htmlData{symbol=Htherm}{\htmlClass{eq-symbol state}{H_{\text{thermal}}}}) = \htmlData{symbol=Hstar}{\htmlClass{eq-symbol struct}{\mathcal{H}^*}} = \htmlData{symbol=lim_n}{\htmlClass{eq-symbol op}{\lim_{n \to \infty}\mathcal{R}_b^n}}(\htmlData{symbol=Hvote}{\htmlClass{eq-symbol state}{H_{\text{voting}}}}) \implies \htmlData{symbol=diff_a}{\htmlClass{eq-symbol struct}{|a_A^{(n)} - a_B^{(n)}| \to 0}}
   $$
-  <p class="math-note">Irrelevant microscopic operators decay under repeated coarse-graining $\mathcal{R}_b^n$, leaving macroscopic observables governed solely by symmetry, dimension, and the basin's shared fixed point.</p>
+  <p class="math-note">Read the equality as a proposed condition. If two descriptions converge to the same rescaled probability law, the expected value of the same bounded local measurement must agree in that limit. Here $a$ represents mean neighbour agreement. The converse can fail.</p>
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — phenomenological RG universality hypothesis</span>
+    <span class="prov-note">A conditional statement about limits. The game cannot establish its premise.</span>
   </div>
 </div>
 
-<div class="layer-badge evidence">Layer 4 &middot; Scope &amp; Bridge</div>
-<div class="pedagogy-card">
-  <strong>From entry universality to cross-scale tests in Tracks 3&ndash;5</strong>
-  <p>Here both engines begin from the same mesoscale sketch so you see irrelevant operators wash out cleanly. For expert-grade RG flows in vacuum coupling derivations see <a href="{{ROOT}}/physics/alpha/sections/11-bkt-wall.html">Physics / &alpha; &sect;11</a>; for empirical IR/UV geometric invariance on frozen transformer manifolds see <a href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">Track 3 &sect;04</a>; and for the multi-scale ladder see <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html">Track 4 &sect;04</a>.</p>
-</div>
-
+<h2>What would a stronger test need?</h2>
+<p>The rules share a starting sketch and we have not tuned each to its own critical point. Either fact limits what this game can show. A stronger comparison would vary grid size, estimate each critical point and compare how correlations decay there. For another case of information passing between systems, explore <a href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">a test of portable memory</a>.</p>

@@ -84,23 +84,26 @@
 <div class="equation-block" id="eq-sod">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill identity">Algebraic Identity</span>
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.UnifiedManifold.imQuatToR3_lie_isomorphism"><code>imQuatToR3_lie_isomorphism</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="so2">$R_1 R_2 = R_2 R_1 \in SO(2)$</span>,
     &nbsp;&nbsp;
-    <span class="eq-symbol op" data-symbol="so3">$A B \ne B A \in SO(3)$</span>,
+    <span class="eq-symbol op" data-symbol="so3">$\exists\, A,B\in SO(3): AB \ne BA$</span>,
     &nbsp;&nbsp;
-    <span class="eq-symbol param" data-symbol="sod">$Q \operatorname{diag}\!\big(R(\theta_1),\dots,R(\theta_{\lfloor D/2\rfloor})\big) Q^\top \in SO(D)$</span>
+    <span class="eq-symbol param" data-symbol="sod">$Q \operatorname{diag}\!\big(R(\theta_1),\dots,R(\theta_{\lfloor D/2\rfloor}),I_{D\bmod 2}\big) Q^\top \in SO(D)$</span>
   </div>
   <p class="eq-prompt">Click each colored expression to inspect the group structure.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    In some orthogonal basis $Q$, any single rotation in $SO(D)$ splits cleanly into independent $2\times 2$ plane turntables $R(\theta_m) \in SO(2) \cong U(1)$. That is literally how Rotary Position Embeddings (RoPE) transport representations along sequences.
+    In some orthogonal basis $Q$, any single rotation in $SO(D)$ splits cleanly into independent $2\times 2$ plane turntables $R(\theta_m) \in SO(2) \cong U(1)$. In odd dimensions one extra axis stays fixed. In even dimensions omit the last identity block. Two turns that share an axis can commute even in three dimensions.
   </div>
 </div>
+<details class="worked-example">
+  <summary>What does Lean prove here?</summary>
+  <p>The theorem relates the commutator of imaginary quaternions to the cross product in three dimensions. It concerns the algebra behind the turns.</p>
+  <p><span class="status-pill proven">PROVEN (Lean 4)</span> <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.UnifiedManifold.imQuatToR3_lie_isomorphism"><code>imQuatToR3_lie_isomorphism</code> &rarr;</a></p>
+</details>
 
 <figure class="interactive-panel" id="fig-planes">
   <canvas id="canvas-planes" width="680" height="340"></canvas>
@@ -122,5 +125,7 @@
 <div class="flag-callout">
   <span class="flag-label">Layer 4 &middot; Where $SO(D)$ Appears</span>
   <span class="status-pill identity">GEOMETRY</span>
-  Independent semantic representations&mdash;whether from language embedders or zero-NN analytical manifolds&mdash;differ by one single element of $O(D)/SO(D)$ (<a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01</a>: 99.3% alignment), while 3D molecular electron densities require strict $E(3) = \mathbb{R}^3 \rtimes O(3)$ invariance (<a href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">Track 2 &sect;05</a>), and RoPE $U(1)^{D/2}$ / $SU(2)^{D/8}$ fibers govern <a href="{{ROOT}}/lohecore/">Track 3 (LoheCore)</a>. Next: <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">SVD &amp; Orthogonal Procrustes</a>.
+  <p>In four dimensions we can turn one pair of axes while the other pair stays still. The same trick lets <a href="{{ROOT}}/lohecore/">rotary position encoding</a> give different pairs of coordinates different rates of turn.</p>
+  <p>Here is a harder question. Can <em>one</em> change of frame align two independently made maps of language? A rigid alignment might include a reflection, so the first search is often over $O(D)$. Its rotation subgroup $SO(D)$ preserves handedness. The quotient $O(D)/SO(D)$ records just those two possibilities for handedness.</p>
+  <p>Fit a map on a set of anchors, then <a href="{{ROOT}}/manifold/01-platonic-rotation.html">test it on unseen words</a>. A good fit on its own anchors is only the beginning.</p>
 </div>

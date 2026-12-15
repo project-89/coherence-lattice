@@ -1,91 +1,96 @@
 <!-- @meta
 {
-  "title": "The Core Law (Foundations)",
+  "title": "Foundations of coherence",
   "track": "foundations",
-  "trackLabel": "Track 1 · Core Law",
-  "subtitle": "The one geometric law, built once — coupled oscillators, coherence capital, CLR, and memory basins",
-  "description": "The shared physics built once: coupled oscillators on a graph, coherence capital C = I_φ · ρ, the Coherent Learning Rule with unpacked legality conditions, the arrow of coherence dC/dt ≥ 0, and attractor memory basins.",
+  "trackLabel": "Foundations",
+  "subtitle": "How can a group keep time together and still hold many different rhythms?",
+  "description": "Shape a travelling wave of light. Learn how coupled oscillators interact, how experience can change a connection and what we can prove about coherence and memory.",
+  "wide": true,
+  "noSidebar": true,
+  "noAmbient": true,
   "prev": { "label": "Core Journey (5 Lessons)", "href": "/learn/" },
   "next": { "label": "§01 Oscillators on a Graph", "href": "/foundations/sections/01-oscillators.html" },
-  "prerequisites": [
-    { "label": "Core Journey", "href": "/learn/" },
-    { "label": "Graphs & Spectra", "href": "/curriculum/graphs-spectra/" }
-  ],
+  "prerequisites": [],
   "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": []
+  "scripts": ["/js/course-journey.js"]
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <a href="{{ROOT}}/learn/">Core Journey</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Track 1 &middot; The Core Law</span>
-</nav>
-
-<h1>The Core Law<span class="subtitle">The one geometric law, built once &mdash; the shared physics every downstream track assumes</span></h1>
-
-<div class="track-bridge-bar">
-  Want the plain-English intuition first? Start with the 6-minute visual guide: <a href="{{ROOT}}/learn/01-coherence-theorem.html">Lesson 01 &mdash; The Coherence Theorem &rarr;</a>
-</div>
-
-<p class="lead">
-  Everything in this unified paradigm rests on a single physical principle: a coherent system is a network of coupled oscillators whose couplings are <em>alive</em>, and left to evolve under local legality they climb <dfn class="glossary-term" data-term="coherence_capital">coherence capital</dfn> $C = I_\phi \cdot \rho$. Here that law is derived from scratch, interactively, so downstream tracks&mdash;the <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html">Frame Sector</a>, zero-NN representation manifolds, frozen transformer anatomy, Living Mind organisms, and active 3D/4D <a href="{{ROOT}}/physics/">Lattice Physics</a>&mdash;rest on one verified mathematical substrate.
-</p>
-
-{{PEDAGOGY_BOX}}
-
-<p>
-  Five short, self-contained chapters. By the end you will have dragged oscillators into sync, watched a lattice discover that pure unison collapses structure, met the local rule that updates couplings by what coheres, seen why coherence has an arrow ($I = dC/dt \ge 0$) running beside thermodynamic entropy, and watched a substrate carve patterns as valleys in an energy landscape and recall them by settling.
-</p>
-
-<section aria-labelledby="core-law-chapters">
-  <h2 id="core-law-chapters">Five Chapters of the Core Law</h2>
-  <div class="card-grid">
-    <a class="pillar-card" href="{{ROOT}}/foundations/sections/01-oscillators.html">
-      <div class="pillar-card-head">
-        <h3>01. Oscillators on a Graph</h3>
-        <span class="card-meta">Section 01</span>
+<div class="course-journey">
+  <header class="course-intro">
+    <div>
+      <div class="chapter-label">Foundations of coherence</div>
+      <h1>What makes a <em>wave?</em></h1>
+      <p>Think of a wave crossing a stadium. If everyone stands at once, the wave disappears. If everyone stands at random, it never gets going.</p>
+      <p>Somewhere in between, each person rises just after a neighbour. A shape travels the length of the stadium while everyone stays in place.</p>
+      <a class="course-start" href="#course-measure">Find the idea in the maths <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="course-stage" id="wave-experiment">
+      <canvas id="wave-drawing" width="620" height="450" aria-label="A grid of rising and falling lights, where each one responds to its neighbours. Shift the slider to compare patterns."></canvas>
+      <label for="wave-pattern">Change how the lights start</label>
+      <input id="wave-pattern" type="range" min="0" max="100" step="1" value="50" aria-describedby="wave-hint">
+      <div class="wave-ends" aria-hidden="true"><span>Scattered</span><span>Wave</span><span>In step</span></div>
+      <figcaption id="wave-hint">Try both ends, then return to the middle. Follow a single light as the wave moves through it.</figcaption>
+      <div class="course-stage-foot">
+        <button type="button" id="wave-reset">Restart wave</button>
+        <button type="button" class="course-pause" hidden>Pause motion</button>
       </div>
-      <p>Kuramoto dynamics, phase agreement $\cos(\Delta\theta)$, restoring force $\sin(\Delta\theta)$, 8-voice WebAudio chorus, and 2D islands of coherence.</p>
-    </a>
+    </figure>
+  </header>
 
-    <a class="pillar-card" href="{{ROOT}}/foundations/sections/02-capital.html">
-      <div class="pillar-card-head">
-        <h3>02. Coherence Capital</h3>
-        <span class="card-meta">Section 02</span>
+  <section class="course-measure" aria-labelledby="course-measure">
+    <div>
+      <div class="chapter-label">From a picture to a quantity</div>
+      <h2 id="course-measure">Can we measure <em>both?</em></h2>
+      <p>Every light repeats a cycle. We call it an <strong>oscillator</strong>. Its place in that cycle is its <strong>phase</strong>.</p>
+      <p>Look close. Do neighbouring lights reach the crest together? Now step back. Does the whole field contain many different phases?</p>
+      <p>We multiply these two measures and call the result <strong>coherence capital</strong>. If either one falls to zero, so does their product.</p>
+    </div>
+    <div class="equation-block" id="eq-course-product">
+      <div class="eq-display">
+        <span class="eq-symbol state" data-symbol="C">$C$</span> =
+        <span class="eq-symbol state" data-symbol="Iphi">$I_\phi$</span> ⋅
+        <span class="eq-symbol struct" data-symbol="rho">$\rho$</span>
       </div>
-      <p>$C = I_\phi \cdot \rho$ &mdash; why structured synchrony peaks in the middle between chaotic noise and frozen unison.</p>
-    </a>
-
-    <a class="pillar-card" href="{{ROOT}}/foundations/sections/03-clr.html">
-      <div class="pillar-card-head">
-        <h3>03. The Coherent Learning Rule</h3>
-        <span class="card-meta">Section 03</span>
+      <dl class="wave-scales" aria-label="Live measurements of the field">
+        <div><dt>Neighbour agreement</dt><dd><meter id="wave-agreement" aria-label="Neighbour agreement" min="0" max="1"></meter><span></span></dd></div>
+        <div><dt>Phase diversity</dt><dd><meter id="wave-diversity" aria-label="Phase diversity" min="0" max="1"></meter><span></span></dd></div>
+        <div><dt>Their product</dt><dd><meter id="wave-product" aria-label="Coherence capital" min="0" max="1"></meter><span></span></dd></div>
+      </dl>
+      <p class="eq-prompt">Choose a coloured symbol to see what it measures.</p>
+      <div class="eq-detail"></div>
+      <div class="eq-provenance">
+        <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required">See why both factors matter in Lean →</a>
       </div>
-      <p>What emerges when each bond updates locally to climb $C$: potential $V(K)$, Fiedler bottlenecks, unpacked legality (L1&ndash;L4), and $r \cdot c > 4$.</p>
-    </a>
+    </div>
+  </section>
+  <details class="course-note" id="wave-method">
+    <summary>What does this demonstration establish?</summary>
+    <p>The lights sit on a square grid. Each responds to its closest neighbours. Their connections change as they move, following the <a href="{{ROOT}}/foundations/sections/03-clr.html">Coherent Learning Rule</a>. Moving the slider starts a fresh run with different initial phases and the same initial connections.</p>
+    <p>Agreement is the average cosine of the phase gaps across the bonds, with negative averages counted as zero. Diversity is one minus the length of the average unit direction. It is a simple proxy for the variety in the system. A perfectly synchronised grid has just one phase, so this diversity is zero.</p>
+    <p><strong>Proven in Lean 4.</strong> The <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.capital_both_required">product vanishes if either factor vanishes</a>. Whether this measure can tell us when a physical system is learning remains an open question.</p>
+  </details>
 
-    <a class="pillar-card" href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">
-      <div class="pillar-card-head">
-        <h3>04. The Arrow of Coherence</h3>
-        <span class="card-meta">Section 04</span>
-      </div>
-      <p>Under legality, $I(t) = dC/dt \ge 0$ &mdash; the constructive twin of the second law, paired with Lean 4 scope disclosures.</p>
-    </a>
+  <section aria-labelledby="core-law-chapters" class="course-syllabus">
+    <div class="chapter-label">Your path through the foundations</div>
+    <h2 id="core-law-chapters">From a single beat <em>to memory.</em></h2>
+    <p>Start by listening. You can try the first experiment with no background in maths. For the derivations, keep the short courses on <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">phase</a> and <a href="{{ROOT}}/curriculum/graphs-spectra/">networks</a> nearby.</p>
+    <ol class="course-chapters">
+      <li><a href="{{ROOT}}/foundations/sections/01-oscillators.html">How does one rhythm influence another?</a>Follow two oscillators, then a whole choir. Use a graph to keep track of who listens to whom.</li>
+      <li><a href="{{ROOT}}/foundations/sections/02-capital.html">How much order leaves room for variety?</a>Calculate the two factors in the wave above. Try changing each one separately.</li>
+      <li><a href="{{ROOT}}/foundations/sections/03-clr.html">Can the connections themselves change?</a>Study how a bond strengthens or fades. Work through the local rule that makes the system adaptive.</li>
+      <li><a href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">When does coherence grow?</a>Follow a rate of change through a calculation. Find the assumptions a proof needs and where the general question stays open.</li>
+      <li><a href="{{ROOT}}/foundations/sections/05-memory-basins.html">How might a memory return?</a>Watch a system settle into a familiar pattern. Explore what it would take to distinguish recall from coincidence.</li>
+    </ol>
+    <a class="story-link" href="{{ROOT}}/learn/01-coherence-theorem.html">Prefer a shorter introduction? Try the first guided lesson →</a>
+  </section>
 
-    <a class="pillar-card" href="{{ROOT}}/foundations/sections/05-memory-basins.html">
-      <div class="pillar-card-head">
-        <h3>05. Memory and Basins</h3>
-        <span class="card-meta">Section 05</span>
-      </div>
-      <p>Phase-locked modes ($\tau = R_0(K_{\text{BKT}}) \approx 0.303$) as Chladni figures; memory as carved landscape; recall as settling.</p>
-    </a>
-  </div>
-</section>
-
-<div class="aside">
-  <span class="label">Where This Law Travels</span>
-  Once the Core Law is in hand, lift from 1D phases into 3D orientation frames in <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html">Frames &amp; the Frame Sector</a>, follow pre-existing representation geometry in <a href="{{ROOT}}/manifold/">Track 2: Zero-NN Manifolds</a>, frozen transformer transport in <a href="{{ROOT}}/lohecore/">Track 3: Reversible Memory &amp; Anatomy</a>, living oscillator dynamics in <a href="{{ROOT}}/mind/">Track 4: Living Mind</a>, active 3D/4D spacetime lattices in <a href="{{ROOT}}/physics/">Track 5: Lattice Physics (Tiers A&ndash;D)</a>, and machine-checked proofs in <a href="{{ROOT}}/lean/">Track 6: Lean 4</a>.
+  <footer class="course-continue">
+    <h2>Where could the idea <em>travel?</em></h2>
+    <p>Carry it into <a href="{{ROOT}}/learn/02-frames-and-frame-sector.html">three-dimensional rotations</a>, the <a href="{{ROOT}}/manifold/">geometry of language</a> or <a href="{{ROOT}}/lohecore/">reversible memory</a>. Then ask what changes when we study a <a href="{{ROOT}}/mind/">learning system</a> or a <a href="{{ROOT}}/physics/">model of the cosmos</a>.</p>
+    <a class="story-link" href="{{ROOT}}/lean/">Explore a proof →</a>
+    <a class="story-link" href="{{ROOT}}/curriculum/">All courses →</a>
+    <a class="story-link" href="{{ROOT}}/learn/">Introductory journey →</a>
+    <a class="story-link" href="{{ROOT}}/index.html">Home →</a>
+  </footer>
 </div>

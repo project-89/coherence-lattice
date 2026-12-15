@@ -3,8 +3,8 @@
   "title": "The Coherent Learning Rule",
   "track": "foundations",
   "trackLabel": "Track 1 · Core Law",
-  "subtitle": "What emerges when each bond updates locally to climb coherence capital C",
-  "description": "Derivation of the Coherent Learning Rule (CLR): Shannon and Fiedler channels, potential V(K), supercritical bifurcation r·c > 4, and the four unpacked legality conditions L1–L4.",
+  "subtitle": "How much agreement can sustain one changing connection?",
+  "description": "Compare a moving pair with a fixed alignment. Explore the Coherent Learning Rule (CLR) and the limits of the threshold r·c > 4.",
   "prev": { "label": "§02 Coherence Capital", "href": "/foundations/sections/02-capital.html" },
   "next": { "label": "§04 The Arrow of Coherence", "href": "/foundations/sections/04-coherence-theorem.html" },
   "prerequisites": [
@@ -25,10 +25,10 @@
   <span class="section-num">section 03 / 05</span>
 </nav>
 
-<h1>The Coherent Learning Rule<span class="subtitle">What emerges when each bond updates locally to maximize $C$</span></h1>
+<h1>The Coherent Learning Rule<span class="subtitle">A bond changes the motion that changes the bond</span></h1>
 
 <p class="lead">
-  Section 02 ended with a provocation: imagine the network itself had to choose its couplings $K_{ij}(t)$, and the only rule was to climb $C$. What local law falls out?
+  A duet begins a little out of time. One player adjusts, the other responds, and soon each can hear where the other is going. Could the connection itself change during the performance?
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -36,15 +36,16 @@
 <div class="pedagogy-card">
   <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
   <p class="no-indent" style="margin-top:0.6em;">
-    You do not have to invent an ad-hoc update rule. Differentiating $C = I_\phi \cdot \rho$ yields two natural jobs for every bond: strengthen pairs whose phases agree more than their coupling predicts (the <strong>Shannon channel</strong>), while protecting structural bridges where phases are forced apart by topology (the <strong>Fiedler channel</strong>).
-  </p>
+    Nearby rhythms can reinforce a bond. Maintaining strength takes effort. We can also ask whether a fragile bond carries the only route between two groups. Each of these ideas contributes a different term to the model.
+</p>
 </div>
 
-<h2>Sketch of the Derivation</h2>
+<h2>What can the product tell us?</h2>
 
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 
-<p>Differentiate the product $C = I_\phi \cdot \rho$ in time:</p>
+<p>When agreement and diversity are differentiable, a small change in either can move the product. Apply the <a href="{{ROOT}}/curriculum/maths/09-gradients.html">product rule</a> at that instant.
+</p>
 
 <div class="math-block" id="eq-clr-product-rule">
   <div class="eq-status-row">
@@ -60,13 +61,11 @@
 </div>
 
 <p>
-  Asking how each coupling $K_{ij}$ should evolve locally to increase $dC/dt$&mdash;subject to a quadratic regularization cost $2K_{ij}/r$ preventing runaway growth&mdash;produces the <strong>Coherent Learning Rule (CLR)</strong>:
+  This identity accounts for change. Choosing an update for $K_{ij}$ takes another modelling decision. In one version of the <strong>Coherent Learning Rule</strong> (CLR) a local term reinforces agreement against the cost of a strong bond. An optional structural term uses information from across the graph.
 </p>
 
 <div class="equation-block" id="eq-clr">
-  <div class="eq-status-row">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-  </div>
+  <div class="eq-status-row"><span class="status-pill preliminary">Model with optional structural channel</span></div>
   <div class="eq-display">
     <span class="eq-symbol state" data-symbol="Kdot">$\dot{K}_{ij}$</span>
     &nbsp;=&nbsp;
@@ -88,28 +87,28 @@
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    The bracketed <em>Shannon channel</em> compares observed phase alignment $\cos(\Delta\theta_{ij})$ (weighted by expected thermal order $R_0(K_{ij})$) against the coupling maintenance cost $2K_{ij}/r$. The second term is the <em>Fiedler channel</em>, redirecting coupling toward structural bottlenecks detected by $S_{ij}$.
+    The bracketed <em>Shannon channel</em> compares observed phase alignment $\cos(\Delta\theta_{ij})$ (weighted by expected thermal order $R_0(K_{ij})$) against the slope $2K_{ij}/r$ of the maintenance cost. The second term is the <em>Fiedler channel</em>, redirecting coupling toward structural bottlenecks detected by $S_{ij}$.
   </div>
   <div class="eq-provenance">
     <span>Lean 4:</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Foundation.Rung0.Spine.clr_eq_clrDrift</code></a>
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Foundation.Rung0.Spine.clr_eq_clrDrift</code> · identity for the bracketed channel</a>
   </div>
 </div>
 
 <h2>Two Channels, One Rule</h2>
 
 <p>
-  <strong>The Shannon channel</strong> is Hebbian in phase space: bonds whose endpoints cohere grow stronger; bonds whose endpoints fight decay toward zero.
+  <strong>The local or Shannon channel.</strong> Multiply observed agreement by a response factor $R_0(K)$ from the <a href="{{ROOT}}/curriculum/sections/06-von-mises.html">von Mises circle</a>. Compare that with $2K/r$, the slope of the cost $K^2/r$. Even an aligned pair can lose strength if the cost is high.
 </p>
 
 <p>
-  <strong>The Fiedler channel</strong> is topological. Without it, the Shannon channel would prune bridges that sit at geometric bottlenecks where neighbors are forced out of phase by the global shape of the graph. The structural gradient $S_{ij}$ comes from the <dfn class="glossary-term" data-term="fiedler">Fiedler eigenvector</dfn> $v_2$ of the graph Laplacian $L = D - K$. If those words sound abstract, <a href="{{ROOT}}/curriculum/graphs-spectra/">the Graphs &amp; Spectra primer</a> builds $v_2$ and $\lambda_2$ directly from plucked spring modes.
+  <strong>The Fiedler channel.</strong> Which link would be hardest to lose? This term uses the graph’s <dfn class="glossary-term" data-term="fiedler">Fiedler eigenvector</dfn> to favour narrow bridges. It needs information beyond the two endpoints. Try <a href="{{ROOT}}/curriculum/living-k/sections/03-repair.html#fig-bridge">cutting a bridge</a> after you study the pair below.
 </p>
 
 <h2>The Potential Landscape</h2>
 
 <p>
-  Along a single bond with alignment $c = \cos(\Delta\theta)$, the Shannon channel is exact dissipative relaxation (gradient flow) down a scalar potential $V(K)$:
+  Set the structural term to zero and hold agreement $c=\cos(\Delta\theta)$ fixed. Now the bond slides down a single curve, like a bead on a wire. A positive learning rate $\eta$ controls its speed. As soon as the clocks move relative to one another, the shape of the wire changes too.
 </p>
 
 <div class="math-block" id="eq-clr-potential">
@@ -129,39 +128,39 @@
 </div>
 
 <ul>
-  <li><strong>Horizontal axis ($K$):</strong> coupling strength of the bond.</li>
-  <li><strong>Vertical axis ($V(K)$):</strong> effective cost sculpted continuously by the live alignment $c = \cos(\Delta\theta)$.</li>
-  <li><strong>The marble:</strong> the bond&rsquo;s current $K(t)$ sliding down the instantaneous potential $V(K)$.</li>
+  <li><strong>The horizontal axis</strong> gives the strength $K$ of the bond.</li>
+  <li><strong>The vertical axis</strong> gives the cost $V(K)$ for the current alignment $c=\cos(\Delta\theta)$.</li>
+  <li><strong>The marble</strong> marks the current strength. It moves downhill as the curve changes beneath it.</li>
 </ul>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-live-bond">
-  <canvas id="canvas-live-bond" width="680" height="480"></canvas>
+  <canvas id="canvas-live-bond" aria-label="Two oscillator hands, a coupling potential and the history of bond strength. Compare the two starts below." width="680" height="480"></canvas>
   <div class="controls">
     <div class="control">
-      <label for="bond-gap-slider"><span>Frequency gap $|\omega_A - \omega_B|$</span> <span class="val" id="bond-gap-val">0.30</span></label>
-      <input type="range" id="bond-gap-slider" min="0" max="3" step="0.01" value="0.3">
+      <label for="bond-gap-slider"><span>Frequency gap $|\omega_A - \omega_B|$</span> <span class="val" id="bond-gap-val">1.20</span></label>
+      <input type="range" id="bond-gap-slider" min="0" max="3" step="0.01" value="1.2">
     </div>
     <div class="control">
-      <label for="bond-r-slider"><span>$r$ (signal-to-noise)</span> <span class="val" id="bond-r-val">5.9</span></label>
+      <label for="bond-r-slider"><span>$r$ (larger means cheaper bonds)</span> <span class="val" id="bond-r-val">5.9</span></label>
       <input type="range" id="bond-r-slider" min="2" max="10" step="0.05" value="5.9">
     </div>
     <div class="control-actions">
-      <button type="button" id="bond-cold" class="primary">Cold start (K &asymp; 0)</button>
+      <button type="button" id="bond-cold" class="primary">Cold start (K = 0.06)</button>
       <button type="button" id="bond-warm">Warm start (K = 1.5)</button>
     </div>
   </div>
   <figcaption>
-    <strong>Left:</strong> two oscillators $A, B$ coupled by a living bond $K(t)$. <strong>Right:</strong> potential $V(K)$ reshaped continuously by $\cos(\Delta\theta)$, with the marble sitting at $K(t)$. <strong>Bottom:</strong> $K(t)$ history vs. equilibrium $K^*$. Try gap $= 1.2$: cold start decays to zero, whereas warm start locks and survives (bistability).
-    <span id="bond-readout" class="readout">K = 0.000 · cos(Δθ) = 0.00</span>
+    Try each start at a gap of 1.20 and $r=5.9$. Both begin with the same phases. Watch the bead and the history below. The dashed line shows the equilibrium for the <em>current</em> alignment. Can the pair stay close enough for the bond to grow?
+    <span id="bond-readout" class="readout">Press a start button to compare.</span>
   </figcaption>
 </figure>
 
 <h2>The Supercritical Threshold ($r \cdot c > 4$)</h2>
 
 <p>
-  Linearizing $\dot{K} = 0$ near $K = 0^+$ using $\lim_{K \to 0^+} R_0(K)/K = R_0'(0) = \frac{1}{2}$ yields an exact pitchfork-like bifurcation: a unique positive equilibrium $K^* > 0$ exists <strong>if and only if</strong>
+  Now stop the clock faces and choose an alignment. Near zero, $R_0(K)$ behaves like $K/2$. The two contributions to the slope there balance when $rc=4$. For fixed $c&gt;0$, $r&gt;0$ and $\eta&gt;0$, the full fixed-point theorem gives a unique positive equilibrium precisely when the following inequality holds.
 </p>
 
 <div class="math-block" id="eq-clr-threshold">
@@ -182,14 +181,14 @@
 </div>
 
 <p>
-  For $r = 5.9$, a bond needs $\cos(\Delta\theta) &gt; 4/5.9 \approx 0.678$ (within $47.3^\circ$) to sustain a living well $K^* &gt; 0$ with positive curvature $V''(K^*) &gt; 0$. Below that wall, the only minimum sits at $K = 0$.
+  At $r=5.9$ the threshold is $4/5.9 \approx 0.678$. A bond starting at exactly zero stays there, even above the threshold, because $R_0(0)=0$. A small positive seed makes a different prediction. Try $r=4$ and $c=1$ to see why the inequality is strict.
 </p>
 
 <figure class="interactive-panel" id="fig-threshold">
-  <canvas id="canvas-threshold" width="680" height="340"></canvas>
+  <canvas id="canvas-threshold" aria-label="The equilibrium bond strength as alignment increases. Adjust the probe to read individual values." width="680" height="340"></canvas>
   <div class="controls">
     <div class="control">
-      <label for="thresh-r-slider"><span>$r$ (regularization)</span> <span class="val" id="thresh-r-val">5.9</span></label>
+      <label for="thresh-r-slider"><span>$r$ (cost scale)</span> <span class="val" id="thresh-r-val">5.9</span></label>
       <input type="range" id="thresh-r-slider" min="2" max="10" step="0.05" value="5.9">
     </div>
     <div class="control">
@@ -199,44 +198,34 @@
   </div>
   <figcaption>
     Equilibrium coupling $K^*$ vs. alignment $c = \cos(\Delta\theta)$. Watch the live supercritical product $r \cdot c$ cross $4$ and inspect the equilibrium Hessian curvature $V''(K^*)$ at the positive well.
-    <span id="thresh-readout" class="readout">r·c = 5.310 &gt; 4 · K* = 0.000 · V''(K*) = 0.000</span>
+    <span id="thresh-readout" class="readout">Adjust the alignment to inspect the equilibrium.</span>
   </figcaption>
 </figure>
 
-<h2 id="legality-conditions">The Four Conditions of Legality (L1&ndash;L4)</h2>
-
-<div class="pedagogy-card">
-  <span class="layer-badge formalism">Unpacked Legality &middot; L1&ndash;L4</span>
-  <p class="no-indent" style="margin-top:0.6em;">
-    The Coherence Theorem $I(t) = dC/dt \ge 0$ does not hold for arbitrary chaotic forcing; it holds on a local, symmetric ($K_{ij} = K_{ji}$), $r$-regularized connected graph ($\lambda_2 &gt; 0$) inside the explicit dynamical corridor called <dfn class="glossary-term" data-term="legality">legality</dfn> (matching the canonical four conditions in the <a href="{{ROOT}}/glossary.html#legality">unified glossary</a>):
-  </p>
-  <ul>
-    <li><strong>L1 &mdash; Coherence floor ($I_\phi(t) \ge \varepsilon_I &gt; 0$):</strong> keeps global phase order strictly positive so the Fiedler channel and structural gradient remain non-degenerate.</li>
-    <li><strong>L2 &mdash; Drift ceiling ($\|\dot{\phi} - \Omega\mathbf{1}\| \le \delta_\phi$):</strong> bounds intrinsic frequency spread around the collective frame $\Omega$, preventing runaway desynchronization.</li>
-    <li><strong>L3 &mdash; Energy descent ($dH/dt \le 0$, with $K_{ij} = K_{ji}$ and budget $r$):</strong> requires reciprocal, capacity-bounded local couplings to dissipate the Kuramoto energy landscape toward phase-locked modes.</li>
-    <li><strong>L4 &mdash; Noise &amp; connectivity bound ($\|\xi(t)\| \le \sigma_{\max},\;\lambda_2 &gt; 0$):</strong> keeps stochastic jitter below the disruption threshold while preserving positive Fiedler connectivity (toggled interactively in Section 04).</li>
-  </ul>
-</div>
-
-<h2>The Intelligence Flux Inequality</h2>
-
+<h2 id="legality-conditions">What would it take to guarantee growth?</h2>
+<p>A network has many moving bonds. Four proposed checks, called <a href="{{ROOT}}/glossary.html#legality">legality</a> in this programme, help us describe which networks to study.</p>
+<ul>
+  <li><strong>L1 · Agreement.</strong> Keep neighbour alignment above a positive floor.</li>
+  <li><strong>L2 · Drift.</strong> Bound the spread of angular speeds around a common pace.</li>
+  <li><strong>L3 · Energy.</strong> Check reciprocal couplings, their cost and descent of the specified energy.</li>
+  <li><strong>L4 · Disturbance.</strong> Limit noise and keep the graph connected.</li>
+</ul>
+<p>These checks alone give no general guarantee for the circular product. Imagine two identical clocks with a small gap closing. Their agreement tends to one, yet their diversity and its product with agreement both tend to zero. Which quantity do we actually expect to climb?</p>
+<h2>A proposed measure of change</h2>
 <div class="math-block" id="eq-clr-flux">
-  <div class="eq-status-row">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <span class="status-pill preliminary">Open / Unformalized</span>
-  </div>
+  <div class="eq-status-row"><span class="status-pill preliminary">HYPOTHESIS · when is this rate nonnegative?</span></div>
   $$
-  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} \;:=\; \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}} \;=\; \frac{d}{dt}\big(\htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \cdot \htmlData{symbol=rho}{\htmlClass{eq-symbol struct}{\rho}}\big) \;\ge\; 0
+  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} \;:=\; \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}} \;=\; \frac{d}{dt}\big(\htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \cdot \htmlData{symbol=rho}{\htmlClass{eq-symbol struct}{\rho}}\big)
   $$
   <div class="eq-provenance">
     <span>Lean 4:</span>
     <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a>
-    <span class="prov-note">Dynamic composite-$\rho$ generalization remains open</span>
+    <span class="prov-note">Related theorem for amplitude free capital</span>
   </div>
 </div>
 
 <p>
-  Under CLR and legality conditions L1&ndash;L4, Stuart&ndash;Landau/Kuramoto joint coherence ascent is machine-verified, while the full unrestricted composite-$\rho$ dynamic-graph extension remains an open frontier bounded by L1&ndash;L4.
+  The rate is sometimes called <em>intelligence flux</em> in this programme. A rate by itself cannot tell us what a system understands. The linked Lean theorem proves a nonnegative rate for a particular free capital under undriven gradient dynamics. The next lesson asks why that distinction matters.
 </p>
 
 <div class="pedagogy-card">
@@ -244,6 +233,6 @@
   <p class="no-indent" style="margin-top:0.6em;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
     <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code> &rarr;</a> and
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrPotential_hessian_pos_at_fixedPoint"><code>clrPotential_hessian_pos_at_fixedPoint</code> &rarr;</a> prove $K^* &gt; 0 \iff r \cdot c &gt; 4$ and $V''(K^*) &gt; 0$ with $0$ <code>sorry</code>.
+    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrPotential_hessian_pos_at_fixedPoint"><code>clrPotential_hessian_pos_at_fixedPoint</code> &rarr;</a> prove $K^* &gt; 0 \iff r \cdot c &gt; 4$ and $V''(K^*) &gt; 0$ at fixed alignment.
   </p>
 </div>

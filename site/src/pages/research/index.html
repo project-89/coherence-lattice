@@ -1,0 +1,76 @@
+<!-- @meta
+{
+  "title": "Research with us",
+  "track": "research",
+  "trackLabel": "Research",
+  "subtitle": "What would count as evidence for a law of intelligence?",
+  "description": "Send a pulse through a lattice. Compare it with an untouched twin and explore open questions in memory, language, geometry and matter.",
+  "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
+  "scripts": ["/js/ripple.js"],
+  "noSidebar": true,
+  "noAmbient": true,
+  "wide": true
+}
+@endmeta -->
+
+<article class="inquiry">
+  <header>
+    <div class="chapter-label">Research with us</div>
+    <h1>When does a ripple<br>become a <em>memory?</em></h1>
+    <p>For a few seconds after a stone goes under, you can still see where it fell. What would it take for the water to recognise a second stone?</p>
+  </header>
+
+  <figure class="ripple" aria-label="A numerical experiment with coupled oscillators">
+    <canvas id="ripple-field" width="1120" height="390" aria-label="A sheet of golden oscillators. A pulse makes differences from a second, unperturbed sheet glow blue."></canvas>
+    <div class="ripple-tools">
+      <button type="button" id="ripple-kick">Send a pulse</button>
+      <span id="ripple-observation">Tap anywhere on the field or send a pulse.</span>
+      <button type="button" id="ripple-play">Pause</button>
+    </div>
+    <div class="ripple-timeline" hidden>
+      <label for="ripple-scrub">Rewind the experiment</label>
+      <input id="ripple-scrub" type="range" min="0" max="360" value="0">
+      <output for="ripple-scrub" id="ripple-time">0.0 s</output>
+    </div>
+  </figure>
+
+  <section class="inquiry-text">
+    <h2>What did you see?</h2>
+    <p>Each light keeps time and tugs on the rhythms of its neighbours. Those connections change as the lights move together or drift apart. This is the same system you saw over the lake, unfolded so you can look between the threads.</p>
+    <p>When you send a pulse we make a copy of the field, including the strength of every connection. One field gets a nudge. The other carries on as before. Blue shows where their rhythms differ.</p>
+    <p>Now try rewinding. Look for the moment when the blue reaches farthest. Is that also when it shines brightest?</p>
+    <details>
+      <summary>Look inside the experiment</summary>
+      <p>The surface shows the phases of coupled oscillators on a periodic grid. Height follows the sine of phase. The lift of blue points exaggerates the distance between the two phases so a small difference stays visible. This is a model of interacting rhythms, and the water is an analogy.</p>
+      <p>We advance both copies with the same <a href="{{ROOT}}/js/sky-physics.js">simulation code</a> and <a href="{{ROOT}}/foundations/sections/03-clr.html">adaptive coupling rule</a>. The pulse advances one phase by 2.45 radians and its four neighbours by 1.5. We count all sites with a chord distance above 0.01 on the unit circle, including those five. The grid wraps at its edges.</p>
+      <p>Rewinding shows the saved states of that trial. A new pulse starts a fresh comparison from the state you’re looking at. The six seconds are simulated time. The display threshold and duration are choices for this illustration.</p>
+    </details>
+    <h2>What would convince you?</h2>
+    <p>Seeing a trace is a beginning. To test whether it serves as memory, we could give both systems the same new signal and ask them to choose a route. Only one has met the signal before. Would it choose better? Would the advantage survive interference? Could a simpler system do just as well?</p>
+    <p>These are experiments to design. The lights above only show how a disturbance spreads.</p>
+    <a class="story-link" href="{{ROOT}}/agents/?role=frontier">Design a test with your agent →</a>
+  </section>
+
+  <section class="questions" aria-labelledby="question-trails">
+    <div class="chapter-label">Open lines of inquiry</div>
+    <h2 id="question-trails">Choose a question to follow.</h2>
+    <div class="ways-in">
+      <a href="{{ROOT}}/mind/"><span>Can a system learn in silence?</span><small>Living Mind · Compare connections that adapt with ones held fixed.</small></a>
+      <a href="{{ROOT}}/manifold/"><span>Do different ways of learning leave the same shape?</span><small>Shared geometry · Try to line up two maps of language.</small></a>
+      <a href="{{ROOT}}/lohecore/"><span>Could a memory travel between machines?</span><small>FoldCore · Find out when a change of coordinates preserves a relationship.</small></a>
+      <a href="{{ROOT}}/physics/"><span>How much of the physical world could simple interactions explain?</span><small>Lattice physics · Explore waves and examine where our models fall short.</small></a>
+      <a href="{{ROOT}}/lean/"><span>Which parts can we prove?</span><small>Lean · Follow an observation through the assumptions that make it a theorem.</small></a>
+    </div>
+  </section>
+
+  <section class="inquiry-text">
+    <h2>What would you try?</h2>
+    <p>Choose an experiment worth repeating, a prediction worth challenging or a question we’ve missed. We publish the methods and the failures so someone else can go further.</p>
+    <div class="closing-links">
+      <a class="story-link" href="{{ROOT}}/contribute/#open-problems-heading">Open problems →</a>
+      <a class="story-link" href="{{ROOT}}/papers/">Read the papers →</a>
+      <a class="story-link" href="{{ROOT}}/contribute/#support">Support the work →</a>
+      <a class="story-link" href="https://greenloom.org/join#ways=volunteer&amp;guild=researchers">Propose a study to Green Loom ↗</a>
+    </div>
+  </section>
+</article>

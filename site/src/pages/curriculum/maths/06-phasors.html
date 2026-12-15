@@ -1,0 +1,70 @@
+<!-- @meta
+{
+  "title": "A clock in one number",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Use Euler’s formula to add rotating directions and interpret the magnitude of their mean.",
+  "prerequisites": [
+    {
+      "label": "Complex numbers",
+      "href": "/curriculum/maths/05-complex-numbers.html"
+    },
+    {
+      "label": "Rates",
+      "href": "/curriculum/maths/02-functions.html"
+    }
+  ],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>A clock in one number</h1>
+<figure class="instrument" id="notebook" data-instrument="phasors">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="The two coloured tips have unit radius. The white point is their vector average and the thin line through it joins the two tips." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Gap in degrees <output id="value0" for="param0">105</output>
+      <input type="range" id="param0" min="0" max="360" step="1" value="105">
+    </label>
+    <label for="param1">Turn both hands <output id="value1" for="param1">20</output>
+      <input type="range" id="param1" min="0" max="360" step="1" value="20">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" id="play-scene" data-index="1">Rotate together</button>
+    <button type="button" data-example="0,20">Together</button><button type="button" data-example="180,20">Opposite</button><button type="button" data-example="60,20">60° gap</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>The two coloured tips have unit radius. The white point is their vector average and the thin line through it joins the two tips.</figcaption>
+</figure>
+
+<h2 id="explanation">Write a rotating arrow as an exponential.</h2>
+<p>Euler’s formula gives the same point two names. On the right are the coordinates of the arrow. On the left is a complex exponential, a compact way to write the turn. Read $\theta$ in radians. A unit arrow used to represent a phase is called a <em>phasor</em>.</p>
+
+<div class="math-block" id="eq-phasors">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_06_0}{\htmlClass{eq-symbol state}{e^{i\theta}}} = \htmlData{symbol=maths_06_1}{\htmlClass{eq-symbol param}{\cos\theta}} + \htmlData{symbol=maths_06_2}{\htmlClass{eq-symbol op}{i}}\,\htmlData{symbol=maths_06_3}{\htmlClass{eq-symbol struct}{\sin\theta}}
+  $$
+</div>
+
+<p>Why an exponential? A unit arrow turning at one radian per second has a velocity perpendicular to itself, of length one. Multiplying by $i$ gives exactly that velocity. The function $e^{it}$ solves this rate equation starting at $1$. Multiplying two such exponentials adds their angles.</p>
+<p>Add the arrows component by component and divide by two. The length of this mean measures how closely the hands point together. At opposition it vanishes. If two equal sinusoidal signals at the same frequency are opposite in phase at a microphone, their sum there also vanishes.</p>
+
+<details class="worked-example">
+  <summary>What length should the mean have at 60°?</summary>
+  <p>Rotate the scene so the hands lie at $+30°$ and $-30°$. Their vertical components cancel. Their common horizontal component is $\cos 30°=\sqrt{3}/2$, about $0.866$. The direction of a zero mean is undefined.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">Try the same idea with hands that can pull on one another. <a href="{{ROOT}}/curriculum/sections/00-phase-and-sound.html">Listen to phase locking →</a></p>

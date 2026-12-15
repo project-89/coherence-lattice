@@ -4,7 +4,7 @@ wireEquation('eq-plm', {
   tau: {
     name: '$\\tau$ — Phase-Locked Mode (PLM) threshold',
     pronounce: '"tau"',
-    description: 'Minimum local alignment required for a cluster of oscillators to qualify as an engaged phase-locked mode.',
+    description: 'A historical reference value. The pattern recall score below does not use a cutoff.',
   },
   R0: {
     name: '$R_0(K)$ — von Mises order parameter $I_1(K)/I_0(K)$',
@@ -16,14 +16,14 @@ wireEquation('eq-plm', {
   Kbkt: {
     name: '$K_{\\mathrm{BKT}} = 2/\\pi$ — Kosterlitz–Thouless critical coupling',
     pronounce: '"K B-K-T"',
-    description: 'Universal 2D vortex-unbinding wall $2/\\pi \\approx 0.63661977$.',
+    description: 'Imported reference of the two-dimensional model. Its use in other physical systems needs independent evidence.',
     link: '/curriculum/bkt-transition/',
     linkLabel: 'Built in BKT Primer →',
   },
   val: {
     name: '$0.30320246$ — canonical numerical value',
     pronounce: '"zero point three zero three two zero two four six"',
-    description: 'Exact value of $I_1(2/\\pi)/I_0(2/\\pi)$, verified in Lean 4 (<code>Foundation.Bessel.band_edge_is_KBKT</code>).',
+    description: 'Numerical approximation. The Lean proof gives an interval from 0.3031 to 0.3033.',
     link: '/physics/alpha/sections/06-plm-npd.html',
     linkLabel: 'Historical Archive (Tier D) →',
   },
@@ -40,7 +40,7 @@ wireEquation('eq-plm', {
 
   const L = 20, N = L * L;
   // Symmetric multi-scale lattice neighborhood (20 bonds per site) carved strictly by Hebbian/CLR phase agreement:
-  // K_ij = (d_basin / |N|) * cos(theta*_i - theta*_j) — zero external target clamping!
+  // K_ij = 0.28 d_basin * cos(theta*_i - theta*_j) — zero external target clamping!
   const OFFSETS = [
     [1, 0], [-1, 0], [0, 1], [0, -1],
     [1, 1], [-1, -1], [1, -1], [-1, 1],
@@ -65,6 +65,24 @@ wireEquation('eq-plm', {
   let nt = new Float32Array(N);
   let target = new Float32Array(N);
   const Kcarved = new Float32Array(N * M);
+  let seed = 1, ticks = 0, after100 = null;
+  const random = () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0) / 4294967296;
+  const pause = document.getElementById('basin-pause');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function restart(state) {
+    paused = state;
+    pause.textContent = paused ? 'Play' : 'Pause';
+    ticks = 0;
+    after100 = null;
+    seed = 7391;
+  }
+  pause.addEventListener('click',()=>{
+    paused=!paused;
+    pause.textContent = paused ? 'Play' : 'Pause';
+  });
+  document.getElementById('basin-turn').addEventListener('click',()=>{
+    for (let i=0; i<N; i++) th[i] += Math.PI/2;
+  });
   let depth = parseFloat(depthSlider.value);
 
   function patternCross() {
@@ -89,6 +107,7 @@ wireEquation('eq-plm', {
   }
 
   function carve(pat) {
+    restart(paused);
     target = pat;
     // Carve associative coupling weights K_ij = cos(theta*_j - theta*_i) into the bond graph
     for (let i = 0; i < N; i++) {
@@ -97,14 +116,21 @@ wireEquation('eq-plm', {
         const j = nbrIdx[base + k];
         Kcarved[base + k] = Math.cos(target[j] - target[i]);
       }
-      th[i] = target[i] + (Math.random() - 0.5) * 0.65;
+      th[i] = target[i] + (random() - 0.5) * 0.65;
     }
   }
   function scramble() {
-    for (let i = 0; i < N; i++) th[i] = Math.random() * Math.PI * 2;
+    restart(false);
+    for (let i = 0; i < N; i++) th[i] = random() * Math.PI * 2;
   }
   function partialCue() {
-    for (let i = 0; i < N; i++) th[i] = (Math.random() < 0.5) ? target[i] : Math.random() * Math.PI * 2;
+    restart(false);
+    const order=Array.from({length:N},(_,i)=>i);
+    for (let i=N-1;i>0;i--) {
+      const j=Math.floor(random()*(i+1));
+      [order[i], order[j]]=[order[j], order[i]];
+    }
+    order.forEach((i,j)=>{th[i]=j<N/2 ? target[i] : random()*Math.PI*2;});
   }
 
   carve(patternCross());
@@ -142,7 +168,7 @@ wireEquation('eq-plm', {
       for (let k = 0; k < M; k++) {
         pull += Kcarved[base + k] * Math.sin(th[nbrIdx[base + k]] - thi);
       }
-      nt[i] = thi + (scale * pull) * dt + (Math.random() - 0.5) * 2 * sq;
+      nt[i] = thi + (scale * pull) * dt + (random() - 0.5) * 2 * sq;
     }
     const swap = th;
     th = nt;
@@ -184,7 +210,7 @@ wireEquation('eq-plm', {
     ctx.font = 'italic 13px serif';
     ctx.textAlign = 'center';
     ctx.fillText('stored pattern (carved K_ij bonds)', stoX + gw / 2, top - 10);
-    ctx.fillText('live network settling via bonds', liveX + gw / 2, top - 10);
+    ctx.fillText('current phases', liveX + gw / 2, top - 10);
 
     drawGrid(stoX, top, target, cell, true, isLight);
     drawGrid(liveX, top, th, cell, false, isLight);
@@ -201,12 +227,14 @@ wireEquation('eq-plm', {
     ctx.fillStyle = palette.textFaint;
     ctx.font = 'italic 11px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('bond recall |m| →', bx + bw / 2, by - 6);
+    ctx.fillText('match', bx + bw / 2, by - 6);
 
     if (readout) {
-      readout.textContent = `bond overlap |m| = ${m.toFixed(3)} · K_ij ∝ cos(φ*_i − φ*_j)`;
+      if (ticks===100 && after100===null) after100=m;
+      readout.textContent = `Step ${ticks} · match ${m.toFixed(3)}` +
+        (after100===null ? '' : ` · at step 100  ${after100.toFixed(3)}`);
     }
-    step();
+    if (!paused) { step(); ticks++; }
   }
 
   runWhenVisible(canvas, draw);

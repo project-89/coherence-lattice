@@ -4,22 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The Platonic Manifold — Project 89 · Coherence Lattice</title>
-<meta name="description" content="Watch 400 scientific sentences settle into a map. Test how well the map matches a language model and see where the comparison breaks down." />
+<meta name="description" content="We used coupled oscillators to recover part of the geometry a language model learns. Watch a map form from English, then compare it with a neural model." />
 <link rel="canonical" href="{{SITE_ORIGIN}}/labs/the-platonic-manifold/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Coherence Lattice" />
 <meta property="og:url" content="{{SITE_ORIGIN}}/labs/the-platonic-manifold/" />
-<meta property="og:title" content="The Platonic Manifold — An interactive essay" />
-<meta property="og:description" content="Watch 400 scientific sentences settle into a map. Test how well the map matches a language model and see where the comparison breaks down." />
-<meta property="og:image" content="{{SITE_ORIGIN}}/og-card.png" />
+<meta property="og:title" content="What does Plato’s Key open? The Platonic Manifold" />
+<meta property="og:description" content="We used coupled oscillators to recover part of the geometry a language model learns. Watch a map form from English, then compare it with a neural model." />
+<meta property="og:image" content="{{SITE_ORIGIN}}/press/platonic-manifold/cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Coherence Lattice, home of The Platonic Manifold interactive essay" />
+<meta property="og:image:alt" content="What does Plato’s Key open? Two maps of the same sentences, one from oscillators and one from a neural model." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="The Platonic Manifold — An interactive essay" />
-<meta name="twitter:description" content="Watch 400 scientific sentences settle into a map. Test how well the map matches a language model and see where the comparison breaks down." />
-<meta name="twitter:image" content="{{SITE_ORIGIN}}/og-card.png" />
-<meta name="twitter:image:alt" content="Coherence Lattice, home of The Platonic Manifold interactive essay" />
+<meta name="twitter:title" content="What does Plato’s Key open? The Platonic Manifold" />
+<meta name="twitter:description" content="We used coupled oscillators to recover part of the geometry a language model learns. Watch a map form from English, then compare it with a neural model." />
+<meta name="twitter:image" content="{{SITE_ORIGIN}}/press/platonic-manifold/cover.png" />
+<meta name="twitter:image:alt" content="What does Plato’s Key open? Two maps of the same sentences, one from oscillators and one from a neural model." />
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
 <style>
 @font-face {
@@ -236,42 +236,6 @@ figure.stage {
 .stage-canvas-box.live-box {
   height: 410px;
 }
-
-.hero-live-num {
-  position: absolute;
-  top: 8px;
-  right: 4px;
-  text-align: right;
-  pointer-events: none;
-}
-.hero-live-num .big {
-  font-family: var(--font-mono);
-  font-size: 26px;
-  font-weight: 500;
-  color: var(--accent);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-.hero-live-num .lbl {
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.hover-tip {
-  position: absolute;
-  left: 0;
-  bottom: 4px;
-  max-width: 78%;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--ink-strong);
-  background: rgba(255, 255, 255, 0.92);
-  padding: 3px 6px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-.hover-tip.show { opacity: 1; }
 
 .drag-whisper {
   position: absolute;
@@ -581,173 +545,162 @@ figcaption {
   .play-btn { margin-left: 0; }
 }
 </style>
+<link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="math-interlude.css">
+<link rel="stylesheet" href="word-experiments.css">
+<link rel="describedby" type="application/json" href="../../data/platonic-manifold.json" title="Agent guide to the paper and evidence">
+<link rel="alternate" type="application/pdf" href="../../papers/the-platonic-manifold.pdf" title="Full paper">
 </head>
 <body>
 
-<nav class="top-strip" aria-label="Coherence Lattice navigation">
-  <a href="../../">&larr; Coherence Lattice</a>
-  <div class="top-links">
-    <a href="../../papers/the-platonic-manifold.pdf">Paper</a>
-    <a href="../../papers/the-platonic-manifold/">Receipts</a>
-    <a href="../../lean/explorer.html">Lean proofs</a>
-    <a href="https://colab.research.google.com/github/project-89/platonic-manifolds/blob/main/notebooks/the_platonic_manifold_quickstart.ipynb" target="_blank" rel="noopener">Notebook</a>
-  </div>
-</nav>
-
+  <nav class="top-strip" aria-label="Coherence Lattice navigation">
+    <a class="imprint" href="../../"><img width="30" height="30" src="../../favicon.svg" alt="">Coherence Lattice</a>
+    <div class="top-links">
+      <a href="../../papers/the-platonic-manifold.pdf">Paper PDF ↗</a>
+      <a href="#results">Results</a>
+      <a href="#investigate">For agents</a>
+    </div>
+  </nav>
 <article>
-  <p class="post-meta">Dec 10, 2026 &middot; 7 min read</p>
-  <h1>The Platonic Manifold</h1>
-  <p class="subhead">What can word counts tell us about the geometry of a language model? Watch a map emerge from plain English using coupled oscillators on one CPU.</p>
-  <p class="byline"><strong>Michael Sharpe</strong> &middot; Project 89</p>
+  <header class="headline">
+    <p class="pretitle">What does <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a> open?</p>
+    <h1>The Platonic <em>Manifold</em></h1>
+    <p class="byline">Michael Sharpe &nbsp; · &nbsp; Project 89 &nbsp; · &nbsp; December 2026</p>
+    <p><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a> showed that one language model can use another’s map of meaning. <strong>Did the models invent that shape, or discover it in language?</strong></p>
+    <p>With English text and coupled oscillators on a CPU, we recovered part of that geometry without training a neural network or using backpropagation.</p>
+  </header>
 
-  <p class="dek">
-    <em>Plato’s Key</em> showed that a single rotation can align representations in different language models. Is the match a consequence of the models’ design? To test how much comes from language itself, we built a map from text without training a neural network.
-  </p>
+  <figure id="fig1" class="formation">
+    <div class="map-labels"><div>Coupled oscillators</div><div>OpenAI model</div></div>
+    <canvas id="heroCanvas" width="1440" height="624" tabindex="0" aria-label="Two maps of 400 science sentences. The oscillators on the left settle into groups that resemble the groups on the right. Drag or use arrow keys to turn both maps. Select a dot or press Enter to follow a sentence." aria-describedby="heroStepCap"></canvas>
+    <div id="map-topics" role="group" aria-label="Isolate a topic on both maps">
+      <button type="button" data-topic="0" aria-pressed="false">Astronomy</button>
+      <button type="button" data-topic="1" aria-pressed="false">Cells</button>
+      <button type="button" data-topic="7" aria-pressed="false">Code</button>
+    </div>
+    <div id="heroBar" role="group" aria-label="Stages of the recorded experiment">
+      <button type="button" data-step="0">1 &nbsp; Start</button>
+      <button type="button" data-step="1">2 &nbsp; Settle</button>
+      <button type="button" data-step="2">3 &nbsp; Align</button>
+      <button type="button" id="heroPlayBtn">Play</button>
+    </div>
+    <p id="heroStepCap">Each dot is a sentence. Shared words connect dots on the left. Look for the same groups in the OpenAI model on the right.</p>
+    <div id="map-sentence" aria-live="polite" hidden><span id="picked-text"></span> <button type="button" id="clear-sentence">Clear</button></div>
+    <figcaption><strong>Figure 1.</strong> The same 400 sentences, mapped two ways. Drag to rotate. Choose a colour to isolate a topic or <button type="button" id="map-example">follow a sentence</button> on both maps.</figcaption>
+    <details class="method-note">
+      <summary>What is recorded, and what is drawn?</summary>
+      <p>On the left, each sentence starts in a random direction. We connect sentences using shared words weighted by how distinctive they are. Topic colours help you follow three of the ten subjects. The simulation never receives the topic labels. On the right are the representations from OpenAI’s text-embedding-3-large.</p>
+      <p>Both maps use all 400 sentences. We interpolate saved positions, slowing the first few steps. The display projects through the final fitted alignment into three dimensions. We deliberately turn the left globe away and back so you can see what a rotation preserves. Linking a dot to its counterpart uses the sentence ID.</p>
+      <p>The actual test runs in 128 dimensions. At each saved step we fit an alignment on 280 pairs. For the other 120, we ask whether the correct sentence in the model’s map is among the ten nearest of those 120 candidates. The count rises from 13 to 117, with small reversals along the way. <a href="data/manifold_demo_data.json">Inspect the recorded frames</a>.</p>
+    </details>
+  </figure>
 
-  <p class="dek">
-    <strong>MEASURED (Audited).</strong> A coupled-oscillator system, settled on one CPU over 200 million tokens of books and web text with no Wikipedia in them, puts the true match in its top ten for <strong>600 of 600</strong> held-out sentences in OpenAI’s embedding model and for <strong>more than 98%</strong> of 2,000 held-out words in GPT-2’s vocabulary. Rotated into five frozen open models, maps built this way steer what those models answer—and sharpen along smooth, front-loaded data and width curves with zero neural networks.
-  </p>
+  <p>Look at the red dots. One sentence describes a star dimming when a planet crosses it. Another describes a telescope searching for that dip. Nobody told the oscillators that either sentence was about astronomy. The words linked them.</p>
+  <p>The groups look alike. But we chose the angle and flattened many dimensions onto a screen. Could the map actually <em>find</em> the right word inside a language model?</p>
 
-  <p class="dek">
-    What does <em>Plato’s Key</em> open? <strong>The Platonic Manifold.</strong>
-  </p>
-
-  <!-- FIGURE 1: HERO SURFACE GLOBE WITH THREADS, LIVE SCORE & REAL RIGID ROTATION -->
-  <figure class="stage" id="fig1">
-    <div class="stage-canvas-box" id="heroCanvasWrap">
-      <canvas id="heroCanvas" aria-label="400 real sentences on the surface of a 3D sphere settling from a tangled hairball into ten topic knots, then rigidly rotating onto OpenAI embeddings"></canvas>
-      <div class="hero-live-num" id="heroLiveNum">
-        <div class="big" id="heroScoreVal">10.8%</div>
-        <div class="lbl" id="heroScoreLbl">top-10 match to OpenAI</div>
+  <section id="results" aria-labelledby="result-title">
+    <h2 id="result-title">Cover up the names on the map.</h2>
+    <p>Imagine two atlases of the same coastline. You’re given the names of a few ports on each. Once you’ve lined those up, can you identify the unnamed ports by their positions alone?</p>
+    <p>We tried this with GPT-2. It learned a position for each <em>token</em>, a word or piece of a word. We built a second map by counting which pieces appeared near one another across 300 million tokens of English. We used 8,000 known pairs to line up the maps, then set the system a test with 2,000 other tokens.</p>
+    <p class="finding"><strong>1,791 of 2,000</strong> found their GPT-2 match on the first try.</p>
+    <figure class="rank-test">
+      <div class="rank-controls" role="group" aria-label="Change the retrieval test">
+        <button type="button" data-rank="top1" aria-pressed="true">First choice</button>
+        <button type="button" data-rank="top10" aria-pressed="false">Among ten</button>
       </div>
-      <div class="hover-tip" id="heroHoverTip"></div>
-      <span class="drag-whisper" id="heroDragHint">Drag to rotate</span>
-    </div>
-    <div class="anim-bar" id="heroBar">
-      <button type="button" class="anim-step active" data-step="0"><span class="step-num">1</span>Tangled text</button>
-      <button type="button" class="anim-step" data-step="1"><span class="step-num">2</span>Physics settles</button>
-      <button type="button" class="anim-step" data-step="2"><span class="step-num">3</span>Rotate onto OpenAI</button>
-      <button type="button" class="play-btn" id="heroPlayBtn" aria-label="Play or pause animation">&#10074;&#10074;</button>
-    </div>
-    <p class="anim-cap" id="heroStepCap"><strong>Tangled text.</strong> 400 real science sentences, scattered across a sphere. Thin lines join sentences that share meaningful words.</p>
-    <figcaption>
-      <strong>Figure 1.</strong> 400 sentences from ten topics, shown as a 3-D shadow of their real 128-dimensional positions. Scores are measured in all 128 dimensions, on sentences the rotation never saw. Hover a dot to read its sentence.
-    </figcaption>
-  </figure>
+      <canvas width="1600" height="320" id="rank-grid" aria-label="Sorted counts of successful matches out of 2,000, with misses in grey"></canvas>
+      <p aria-live="polite" id="rank-note">1,791 matched first. 209 missed.</p>
+      <figcaption><strong>Figure 2.</strong> One mark per test token, grouped by outcome. The positions in this tally carry no meaning. <a href="../../papers/the-platonic-manifold.pdf#page=23">Table 5</a> · <a href="../../data/platonic-manifold-oscillators.json">Recorded results</a></figcaption>
+    </figure>
+    <p>The oscillator system had never seen GPT-2’s coordinates when it made its map. Yet after we lined up the landmarks, we could find the missing names. The relationships in the text carried enough information to recover much of this structure.</p>
+    <h3>How far inside a model does the resemblance go?</h3>
+    <p>GPT-2’s word map sits at the entrance to the network. We also looked deeper, comparing points from our map with signals inside five language models. Could we recognise the same person or place on both sides?</p>
+    <p>We used 900 known subjects to align each model, then tested 388 others. With short Wikipedia profiles to locate them on our map, the correct subject appeared among the ten nearest matches <strong>78.5% of the time</strong>, averaged across the models. Masking identifying clues in the profiles brought that to <strong>66.4%</strong>. The resemblance reaches inside these models, and it has limits.</p>
+    <details class="method-note">
+      <summary>What exactly did the oscillators recover?</summary>
+      <p><strong>MEASURED (Audited).</strong> We used GPT-2’s vocabulary and a window of five tokens. Directed word associations became links between two sets of oscillators. The 512-dimensional solver took about 932 seconds to settle. Model vectors entered at the comparison stage. We chose the token pairs from the 10,000 most frequent active tokens in the first million tokens of text.</p>
+      <p>We centred, reduced and normalised the two sets of vectors, then fitted an orthogonal alignment in 256 dimensions. The test tokens participated in the map but were withheld from the fit. The 89.55% first-choice and 98.25% top-ten rates measure retrieval among 2,000 candidates. They tell us neither the fraction of a network recovered nor how well the map can generate text.</p>
+      <p>In the <a href="../../data/platonic-manifold-oscillators.json">results file</a>, follow <code>by_scale → 300M → cc_dirjw_zero_svd → 512</code>. A separate comparison pooled token positions to represent sentences. After calibration on 1,400 sentence pairs, 554 of 600 test sentences found their OpenAI match first, and all 600 found it in the top ten. The opening animation shows a different experiment.</p>
+      <p>For the hidden-state comparison, we sampled one internal layer in each of five model families (Llama, Falcon, Gemma, Mistral and Qwen). We used profile text to locate subjects on the oscillator map. The full and redacted results are under <code>llm5_unred_mean</code> and <code>llm5_redacted_mean</code>.</p>
+    </details>
+  </section>
+  <details class="method-note">
+    <summary>How much agreement comes from shared vocabulary?</summary>
+    <p>Matching whole sentences is easier than it sounds. In a control experiment, averaging random word vectors already put 71% of OpenAI sentence matches first. Two texts with the same words can look alike even before any relationships are learned.</p>
+    <p>One sharper test is to keep the words and scramble their neighbours. With a separate spectral map built from 50 million tokens, first-choice matches to GPT-2 words fell from <strong>91.6%</strong> with intact text to <strong>28.9%</strong> after shuffling inside documents and <strong>0.25%</strong> after shuffling globally. In the 256-dimensional oscillator run on that same text, first choices fell from 1,619 to 436 to 3 out of 2,000. See the <a href="../../papers/the-platonic-manifold.pdf#page=26">text controls</a>, <a href="../../press/platonic-manifold/scramble.png">comparison chart</a> and <a href="../../data/platonic-manifold-shuffle.json">word results</a>.</p>
+  </details>
 
-  <!-- SECTION 1 -->
-  <h2><span class="num">1</span>The same shape, from plain English</h2>
 
-  <p>
-    Start from raw text. Treat each word or sentence as a compass needle on a high-dimensional sphere. Needles that share words pull toward each other; crowding pushes them apart so they spread out. There are no layers, no attention heads, and zero backpropagation—just coupled oscillators relaxing to rest.
-  </p>
+  <section id="scaling" aria-labelledby="scaling-title">
+    <h2 id="scaling-title">What happens as the map grows?</h2>
+    <p>A star can be bright. So can a colour, or a child. More text gives the oscillators more examples of how people use <em>bright</em>. More dimensions give them more directions in which to keep those relationships apart.</p>
+    <p>We kept the same 2,000 test tokens and changed one thing at a time. With 256 dimensions, going from one million to 300 million tokens of English took us from <strong>584 to 1,736</strong> correct first choices. Keeping that text and doubling the width to 512 dimensions brought us to <strong>1,791</strong>.</p>
+    <figure class="growth" aria-label="How the oscillator map scales" hidden>
+      <div class="growth-tools">
+        <div role="group" aria-label="What to increase">
+          <button type="button" data-growth="text" aria-pressed="true">More text</button>
+          <button type="button" data-growth="width" aria-pressed="false">More dimensions</button>
+        </div>
+        <select id="growth-target" aria-label="Which map to compare with">
+          <option value="gpt2_wte">GPT-2 · tokens</option>
+          <option value="openai_3_large">OpenAI · sentences</option>
+        </select>
+      </div>
+      <p id="growth-fixed"></p>
+      <div id="growth-plot" role="slider" tabindex="0" aria-label="Explore recorded results" aria-orientation="horizontal" aria-describedby="growth-tip">
+        <svg aria-hidden="true"></svg>
+      </div>
+      <div class="growth-readout">
+        <button type="button" id="growth-prev" aria-label="Previous measurement">←</button>
+        <output id="growth-value" aria-live="polite"></output>
+        <button type="button" id="growth-next" aria-label="Next measurement">→</button>
+      </div>
+      <figcaption id="growth-tip"><strong>Figure 3.</strong> Tap a point or use the arrows. Each dot is a recorded run. Equal distances along the bottom mean equal multiples. Switch from GPT-2 to OpenAI to try the separate test with 600 sentences.</figcaption>
+    </figure>
+    <p id="growth-finding">By 20 million tokens we’d already gained 896 of those 1,152 extra GPT-2 matches. More text still helped, but the biggest gains came early.</p>
+    <details class="method-note">
+      <summary>How we measured scaling · See every oscillator run</summary>
+      <p><strong>MEASURED (Audited).</strong> The scaling study used progressively longer portions of the same English corpus. For each run we built a fresh oscillator map, then fitted an alignment using the same 8,000 token pairs for GPT-2 or 1,400 sentence pairs for OpenAI’s text-embedding-3-large. We tested the remaining 2,000 tokens or 600 sentences. The two tasks have different candidate sets.</p>
+      <p>We compared the maps in up to 256 dimensions. Even when we doubled the map from 256 to 512 dimensions, the comparison stayed at 256. The curves show the range we measured. How far the trend continues is an open question.</p>
+      <div id="growth-data"></div>
+      <p>In the <a href="../../data/platonic-manifold-oscillators.json">recorded results</a>, open <code>by_scale</code>, choose a text size, then <code>cc_dirjw_zero_svd</code> and a width. We plot <code>top1</code> in percent. The paper also studies a separate spectral method. <a href="../../papers/the-platonic-manifold.pdf#page=23">See the scaling study</a>.</p>
+    </details>
+  </section>
 
-  <p>
-    Then fit one rigid rotation from a set of paired examples, and ask a simple question about examples the rotation never saw: is the true match among the ten nearest neighbors in the real model’s space?
-  </p>
-
-  <p>
-    Built from about 50 million tokens of Wikipedia, the settled map already says yes almost every time: for <strong>97–98 of every 100</strong> unseen sentences in OpenAI’s <code>text-embedding-3-large</code>, and 95–98 for Google’s Gemini, E5 and BGE, against about 2 for a random rotation. Hold out an entire subject while fitting the rotation and it still scores 86–93. Newer embedders sit closer to this physics map than older ones like MPNet.
-  </p>
-
-  <p>
-    Then we fed it more English. Across a 300-fold sweep, from 1 million to 300 million tokens of books, web and math text mixed with Wikipedia articles, the match climbs steadily, reaching <strong>99.7%</strong> of held-out GPT-2 words and <strong>600 of 600</strong> held-out OpenAI sentences. Remove Wikipedia entirely, leaving 200 million tokens with none in them, and almost nothing changes: <strong>99.6%</strong> and <strong>600 of 600</strong>. Those top-line numbers come from the oscillator system’s one-shot mathematical twin; the oscillator solver itself, with no shortcut, scores 98.5% and 600 of 600.
-  </p>
-
-  <p>
-    We also compared the 300M-token map with five frozen language models. At 768 dimensions, the correct entity appeared first in 39.0% of tests and in the top ten in 83.2% of tests across 388 held-out entities.
-  </p>
-
-  <p>
-    <strong>How far does the match go?</strong> <a href="../../papers/the-platonic-manifold.pdf#page=33">Section 6.6</a> fixes the rotation width at 192 and uses one layer a quarter of the way through each model. Across Pythia sizes, a global measure of alignment (calibrated CKA) rose from 0.267 to 0.478. How we read the model matters. Averaging over tokens made sentence retrieval decline with size. Reading the last token reversed that trend. These tests use known pairs within language. They leave alignment across vision and language open.
-  </p>
-
-  <!-- SECTION 2 -->
-  <h2><span class="num">2</span>It steers running models</h2>
-
-  <p>
-    Matching a frozen table is one thing. Changing what a running model says is another. <em>Plato’s Key</em> tested this with a swap: ask a model about one entity, splice in a different “donor” entity’s internal representation partway up the network, and check whether the answer flips to the donor’s. We ran the same kind of test, except the donor comes from our physics map, rotated once into each model and injected about a quarter of the way up five frozen open models: Falcon, Gemma, Llama, Mistral and Qwen.
-  </p>
-
-  <p>
-    We started with a hard case: a small hand-built map of 1,775 entities from a fact graph, blindfolded so that no answer words, nationalities, or place and language names remain. Across 2,190 live swaps it flipped answers <strong>24.6%</strong> of the time, against 2.9% for a same-subject control, and the result is significant on each of the five models on its own. Lift the blindfold and it doubles, to 49.3%.
-  </p>
-
-  <p>
-    There is a catch. Replacing each entity with the average of its answer class scores 24.8%, the same as the map. The blindfolded small map was steering models to the right <em>kind</em> of answer, not yet the specific one. It also can’t orient itself unaided: with zero labelled example pairs it knows every angle between its regions but not which region is which, and steering sits at chance. Sixteen pairs are enough to lock it in.
-  </p>
-
-  <!-- FIGURE 2 (old #fig4): STEERING + PINS -->
-  <figure class="stage" id="fig4">
-    <div class="stage-svg-box" id="fig4Svg"></div>
-    <div class="pin-row" id="pinRow">
-      <span>Labelled pairs (“pins”):</span>
-      <button type="button" class="pin-btn zero" data-pidx="0">0 pins</button>
-      <button type="button" class="pin-btn active" data-pidx="1">16 pins</button>
-      <button type="button" class="pin-btn" data-pidx="4">128 pins</button>
-      <button type="button" class="pin-btn" data-pidx="5">900 pins</button>
-    </div>
-    <div class="anim-bar" id="fig4Bar">
-      <button type="button" class="anim-step active" data-chart="steering"><span class="step-num">1</span>Steer five live models</button>
-      <button type="button" class="anim-step" data-chart="anchors"><span class="step-num">2</span>How many labelled pairs?</button>
-      <button type="button" class="play-btn" id="fig4PlayBtn" aria-label="Toggle steering and pin views">&#9654;</button>
-    </div>
-    <p class="anim-cap" id="fig4Cap"><strong>Steer five live models.</strong> Blindfolded physics coordinates flip answers in all five models far more often than a same-subject control (24.6% vs. 2.9%), and about as often as their answer-class average (24.8%): the right kind of answer, not yet the specific one.</p>
-    <figcaption>
-      <strong>Figure 2.</strong> The top is a schematic. Bars are measured across 2,190 live swaps on five frozen 7–9B models, using a 1,775-entity fact graph with answers, nationalities, places and languages removed. Control: a random donor from the same subject area. Class average: each entity replaced by its answer class’s mean position. Pins: the same map oriented with 0 to 900 labelled pairs.
-    </figcaption>
-  </figure>
-
-  <p>
-    Then the question that matters: can plain running English, with no curated facts at all, get there by volume? <strong>Our hypothesis is that a pre-existing relational geometry may help drive neural scaling itself:</strong> language carries a multi-scale spectrum of word relationships; adding text contracts statistical sampling noise so finer axes resolve into view, and widening the map gives those directions room to sit cleanly instead of crowding together. If so, scaling plain English with zero neural networks should visibly sharpen both alignment and steering inside running models.
-  </p>
-
-  <p>
-    It does, with a clear shape. We built the map from the 300M-token stream in Section 1 and placed each entity by reading its Wikipedia article through the map. Across 437 matched swaps per model, steering rose from <strong>20.7%</strong> at 32 dimensions to <strong>45.8%</strong> at 768. At the same width it reached <strong>28.3%</strong> with the answer hidden. The model’s own state provided a <strong>57.4%</strong> reference. More text adds a real but shallower, front-loaded lift—from 32.2% to 38.2% between 1M and 300M tokens (most of the gain arriving by 20M, rather than a single-slope power law). The oscillator solver itself stays within a fraction of a point of its one-shot twin (43.5% at 512 dimensions).
-  </p>
-
-  <p>
-    <strong>MEASURED (Audited).</strong> An article can name the answer, which helps explain the gap between full and blindfolded steering. In the self-swap reference, the model supplies the donor’s hidden state. The full English map achieves about 80% of that reference.
-  </p>
-  <p>
-    <strong>PRELIMINARY / EXPLORATORY.</strong> Combining the English map with a small curated graph reached 51.6% steering. The graph alone reached 48.6%.
-  </p>
-
-  <p>
-    Scale also bought two things the small map couldn’t do. Reading off an entity’s <em>name alone</em>, with no article at all, steers <strong>26.6%</strong> (vs. 1.9% for the control). Every test fact is one all five models already know, so this mostly shows the map identifying the entity while the model supplies the fact from its own weights. And the English map now beats its own answer-class average: 38.2% vs. 31.1% with article text, 24.9% vs. 19.0% blindfolded. Whether it reaches the exact entity, not just a finer slice of its class, is still open (Boundary 1).
-  </p>
-
-  <!-- FIGURE 3 (old #fig5): ZERO-NN SCALING LAWS -->
-  <figure class="stage" id="fig5">
-    <div class="stage-svg-box" id="fig5Svg"></div>
-    <div class="anim-bar" id="fig5Bar">
-      <button type="button" class="anim-step active" data-sview="dim"><span class="step-num">1</span>Wider map</button>
-      <button type="button" class="anim-step" data-sview="tokens"><span class="step-num">2</span>More text</button>
-      <button type="button" class="anim-step" data-sview="models"><span class="step-num">3</span>Bigger AI</button>
-      <button type="button" class="anim-step" data-sview="oracle"><span class="step-num">4</span>Against self-swap</button>
-      <button type="button" class="play-btn" id="fig5PlayBtn" aria-label="Cycle scaling views">&#9654;</button>
-    </div>
-    <p class="anim-cap" id="fig5Cap"><strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). At 768 dimensions the blindfolded result is <strong>28.3%</strong> and self-swap reaches 57.4%.</p>
-    <figcaption>
-      <strong>Figure 3.</strong> Tabs 1, 2, and 4 scale our pure-physics map across a nested English stream (books, web and math text mixed 2:1 with WikiText-103) with zero neural networks and no knowledge base (2,185 live swaps per point across five frozen 7–9B models; 2,000 held-out GPT-2 words and 600 held-out sentences). Tab 3 (<strong>Bigger AI</strong>) flips the experiment: holding our zero-Wikipedia physics maps fixed and scaling frozen model families across size at a locked 192-dimensional rotation width (Pythia 70M–6.9B on identical data, 388 held-out entities; Qwen2.5 0.5B–7B live steering, 274 unanimous swaps). Solid lines show the one-shot twin; diamonds show the oscillator solver. Hover or tap any point for exact numbers.
-    </figcaption>
-  </figure>
-
-  <!-- SECTION 3 -->
-  <h2><span class="num">3</span>One balance, no knob</h2>
-
-  <p>
-    Why doesn’t the map collapse? Any method that spreads concepts over a sphere faces a tug-of-war. If pull wins, every concept crowds into a handful of directions and everything looks alike. Force every direction to carry equal weight instead (the assumption behind standard uniqueness proofs) and quiet noise gets amplified until the structure washes out.
-  </p>
-
-  <p>
-    Most methods settle the fight with a hand-set push strength. That knob breaks whenever the graph grows or its connections strengthen, which is exactly what happens as you feed in more text. We replace it with a single self-tuning quantity, <strong>Coherence Capital</strong>, which balances alignment against the number of independent directions the map uses. Multiply every connection by a million and the resting map doesn’t move, to machine precision.
-  </p>
-
-  <p>
-    <strong>ALGEBRAIC IDENTITY.</strong> The second-order contrastive expression splits into a mean term and a nematic term. <strong>PROVEN (Lean 4).</strong> The <a href="../../papers/the-platonic-manifold/">linked declarations</a> include this identity and scale invariance under their stated hypotheses. Retrieval rates are separate experiments.
-  </p>
-
+  <section id="why-oscillators" aria-labelledby="oscillator-title">
+    <h2 id="oscillator-title">Why oscillators?</h2>
+    <p>Put two pendulums on the same movable support. Each swing gives the support a tiny push. That push reaches the other pendulum and changes its timing.</p>
+    <p>Give each word a clock. Follow the tip of its hand as it rises and falls. That motion draws a sine wave. What happens if words in the same sentence can tug on each other’s hands?</p>
+    <figure class="word-lab" hidden>
+      <p class="word-prompt">Choose a sentence, then add the other.</p>
+      <div id="word-lines" role="group" aria-label="Connect words that appear together">
+        <button type="button" aria-pressed="false">A <b>star</b> shines beside the <b>moon</b>.</button>
+        <button type="button" aria-pressed="false">The <b>moon</b> pulls the <b>tide</b>.</button>
+      </div>
+      <svg id="word-clocks" role="img" aria-label="Each rotating hand draws a wave from its height. Curved arrows show the pull on each clock. Peaks line up as the words synchronise."></svg>
+      <div class="word-controls">
+        <button type="button" class="motion-play" id="word-play">Play</button>
+        <input id="word-time" type="range" min="0" value="0" aria-label="Follow the three clocks through time">
+        <button type="button" id="word-sound" aria-pressed="false" aria-describedby="word-hearing">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="ring" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          </svg><span>Sound off</span>
+        </button>
+        <button type="button" id="word-reset" aria-label="Reset clocks and remove both links" title="Reset clocks">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <p id="word-observation" role="status"></p>
+      <figcaption id="word-hearing"><strong>Figure 4.</strong> Each wave records its hand’s height. The newest point is on the left. The clocks turn too slowly to hear, so Sound on brings their sine waves into hearing range.</figcaption>
+    </figure>
+    <noscript><p>A star shines beside the moon. The moon pulls the tide.</p></noscript>
+    <p><em>Star</em> and <em>tide</em> never appear together in these sentences. Through <em>moon</em>, each can change how the other moves. That’s the appeal of oscillators. A local relationship can travel through a whole network.</p>
+    <p>That creates a puzzle. Once all three hands agree, you can’t tell a star from a tide by looking at their directions. What good is a map where everything ends up in the same place?</p>
+  </section>
+  <section id="oscillator-math"></section>
+  <details class="method-note">
+    <summary>Try multiplying every connection by a million</summary>
+    <p>Making all the links stronger changes the value of Coherence Capital. For positive coherence, the direction of its logarithmic ascent stays the same. Try the scale test and compare it with a fixed repulsion strength.</p>
   <!-- FIGURE 4 (old #fig2): SENTENCE SIMILARITY TILES -->
   <figure class="stage" id="fig2">
     <div id="tilesStage"></div>
@@ -765,25 +718,31 @@ figcaption {
     </div>
     <p class="anim-cap" id="tileCap"><strong>Three regimes.</strong> Similarity among 100 real sentences, sorted by topic. Too much pull: one smeared block (3.8 effective directions). Coherence Capital: ten clean topic tiles (85.7). Every direction forced equal: the tiles fade into static.</p>
     <figcaption>
-      <strong>Figure 4.</strong> Real similarity grids, 10 sentences per topic, sorted by subject (darker = more similar). Under a million-fold rescaling, Coherence Capital drifts by at most 1.2&times;10<sup>&minus;15</sup> while a hand-set push collapses. On our five-model benchmark, forcing every direction equal drops the match from 59.3% to 50.3% (see Boundary 4).
+      <strong>Scale test.</strong> Real similarity grids, 10 sentences per topic, sorted by subject (darker = more similar). Under a million-fold rescaling, the similarity grid for Coherence Capital drifts by at most 1.2&times;10<sup>&minus;15</sup> while a hand-set push collapses. On our five-model benchmark, forcing every direction equal drops the match from 59.3% to 50.3% (see Boundary 4).
     </figcaption>
   </figure>
 
-  <!-- SECTION 4 -->
-  <h2><span class="num">4</span>A map that grows one idea at a time</h2>
-
+  </details>
+  <nav class="word-lessons" aria-label="Learn more about oscillators in the curriculum">
+    <strong>Learn more in the curriculum</strong>
+    <a href="../../curriculum/sections/00-phase-and-sound.html#fig-lock">Make two rhythms lock together <span aria-hidden="true">→</span></a>
+    <a href="../../curriculum/lohe-hypersphere/sections/01-sphere-dynamics.html#fig-ladder">Follow a direction from a circle to a sphere <span aria-hidden="true">→</span></a>
+  </nav>
+  <h2 id="live">How fast can a new sentence find its place?</h2>
   <p>
-    A map is only useful if it can take in new ideas. The standard way to build one is a single big calculation over everything at once. Add one sentence and you redo it all (2.6 seconds here). Worse, the redrawn map comes back turned and flipped, so yesterday’s rotation into the language model no longer fits: matches fall from <strong>98% to 7%</strong>.
+    A map has to make room for new ideas. Imagine adding one city to an atlas and discovering that every old map reference has moved. A fresh calculation of the whole map can change the orientation of its axes. The old alignment may stop working even though the underlying relationships survive.
   </p>
 
   <p>
-    Physics offers a better way. Hold the existing map still, and a new sentence feels only the pull of sentences that share its words and the push of everything already there. In the 600-sentence benchmark, settling took <strong>0.171 ms per sentence</strong> with zero drift of the existing points. The 50,000-word map took 1.523 ms per word. Browser timing varies by device. Try it below. Your browser runs the same settling dynamics, with no server and no neural network.
+    In a separate experiment, we held 1,400 sentences fixed and let 600 new ones settle. On a CPU the settling step averaged <strong>0.171 milliseconds per sentence</strong> across that batch. The original points moved by exactly zero. With the old alignment still in place, 77.5% of the new sentences found their OpenAI match first.
   </p>
+  <p>That speed is the part that makes real-time use interesting. The initial map still took time to build. The timing covers insertion only, averaged across a batch. <a href="../../papers/the-platonic-manifold.pdf#page=17">Read the setup</a> or <a href="../../data/platonic-manifold-insertion.json">check the timing</a>.</p>
+  <p>Try adding a sentence of your own. Where would you expect “a telescope detects a tiny change in light” to land?</p>
 
   <!-- FIGURE 5 (old #fig3): DROP IN VS REDRAW THE WHOLE MAP -->
   <figure class="stage" id="fig3">
     <div class="stage-canvas-box live-box" id="liveCanvasWrap">
-      <canvas id="liveCanvas" aria-label="Live in-browser settling of a new sentence onto the fixed 3D globe versus redrawing the whole map and shattering alignment"></canvas>
+      <canvas id="liveCanvas" aria-label="Place a sentence among neighbours that share words. The second view illustrates a separate map rebuilding benchmark."></canvas>
       <span class="drag-whisper">Drag to rotate</span>
     </div>
 
@@ -801,49 +760,173 @@ figcaption {
     <ul class="live-neighbors" id="liveNeighbors"></ul>
 
     <figcaption>
-      <strong>Figure 5.</strong> Your sentence settles live in your browser onto 400 fixed sentences: no server, no GPU, no neural network. Amber threads show the pull from sentences that share its words. No existing dot moves, and the new point lands close to where a full rebuild would put it. Step 2 shows what a full rebuild does to the rotation.
+    <strong>Figure 5.</strong> This live exercise uses 400 fixed sentences. Amber threads indicate shared words. The comparison with rebuilding the map uses a recorded benchmark. This demonstration places a sentence on a map. It does not query a language model.
     </figcaption>
   </figure>
 
-  <!-- SECTION 5: WHAT THIS MEANS -->
-  <h2><span class="num">5</span>What this means</h2>
 
-  <p>
-    Until now, the only way to see this shared geometry—and the way it sharpens with data and width—was to optimize billions of parameters inside frozen models and peer in. That made both the shape and its resolution curves look like artifacts of deep architectures rather than a pre-existing natural geometry.
-  </p>
+  <section id="steering">
+    <h2>Can a language model use this map?</h2>
+    <p>Now return to Plato’s Key. What if we replace the signal from the first language model with a point built from English?</p>
+    <p>Keep this question on the screen. As the model reads <em>Kyoto</em>, slip it the internal signal for <em>Venice</em>. Which answer would you expect?</p>
+    <figure class="cue" aria-labelledby="cue-note">
+      <canvas id="cue-scene" width="1200" height="840" aria-label="Illustration. The question stays ‘Which country is Kyoto in?’ The answer starts as Japan. Replace the internal cue for Kyoto with the map point for Venice and the answer switches to Italy."></canvas>
+      <div class="cue-controls" role="group" aria-label="Illustrated example, step through the intervention">
+        <button data-cue-stage="0" type="button">Ask</button>
+        <button data-cue-stage="1" type="button">Find</button>
+        <button data-cue-stage="2" type="button">Swap</button>
+        <button data-cue-stage="3" type="button">Answer</button>
+        <button id="cue-play" type="button">Pause</button>
+      </div>
+      <figcaption id="cue-note">The prompt stays fixed. Swap the internal cue for Kyoto with one for Venice and the answer can change from Japan to Italy.</figcaption>
+    </figure>
 
-  <p>
-    These results point to a concrete hypothesis: <strong>part of what scaling accomplishes may be less about networks inventing geometry from scratch, and more about larger models resolving a natural structure already sitting in the data.</strong> Adding text shrinks statistical noise (most steeply in the first 20 million tokens, then tapering); widening the representation gives the resolved directions room to sit cleanly. On one CPU, with zero backpropagation, a substantial core of that geometry can be computed directly, checked line by line in <strong>209 machine-verified Lean 4 nodes</strong>, sharpened from 1 million to 300 million tokens (and verified on a 1-billion-token multi-domain atlas), and extended one idea at a time in under a millisecond.
-  </p>
+    <p>The cities are an illustration. The real test used 437 pairs of facts that five models already knew. We changed a single internal state, leaving the question and weights fixed. A hit required the target answer to appear and the original to disappear.</p>
+    <p><strong>PRELIMINARY / EXPLORATORY.</strong> When the oscillator map used short profiles with answer clues masked, the target replaced the original in <strong>25.0%</strong> of swaps. Substituting a wrong subject gave 1.8%. Masking can miss clues, so we also tried using just the name.</p>
+    <p>The name-only test below used the paper’s spectral method, which computes coordinates by factoring a matrix of word associations. Both methods start from relationships in text. They solve for positions differently.</p>
+    <figure class="compare" id="name-test">
+      <h3>How often did the target answer appear instead?</h3>
+      <label>Show results for
+        <select id="model-choice">
+          <option value="all">All five models</option>
+          <option value="llama3_8b">Llama 3.1 8B</option>
+          <option value="qwen25_7b">Qwen 2.5 7B</option>
+          <option value="gemma2_9b">Gemma 2 9B</option>
+          <option value="mistral_7b">Mistral 7B</option>
+          <option value="falcon3_7b">Falcon 3 7B</option>
+        </select>
+      </label>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="test-row"><span>Target name</span><strong id="target-rate">26.6%</strong></div>
+        <div class="test-rail"><span id="target-bar" style="width:26.64%"></span></div>
+        <div class="test-row"><span>Wrong name</span><strong id="control-rate">1.9%</strong></div>
+        <div class="test-rail"><span id="control-bar" style="width:1.92%"></span></div>
+        <p id="trial-count">437 pairs × 5 models. Each condition includes 2,185 swaps.</p>
+      </div>
+      <figcaption>Each bar runs from 0 to 100%. The map used 300 million tokens of English text. We looked up the subject by name alone, without adding an article about it. <a href="../../papers/the-platonic-manifold.pdf#page=26">Paper §6.4</a> · <a href="../../data/platonic-manifold-steering.json">Recorded results</a></figcaption>
+    </figure>
+    <details class="method-note">
+      <summary>How did the map get inside the model?</summary>
+      <p>The name lookup uses a 256-dimensional spectral map of word associations. We fit a separate alignment to each recipient using 900 examples and the model’s own internal states. We transformed the new point into that model’s coordinates, adjusted its length and replaced the state at the final token of the original subject. No model weights changed.</p>
+      <p>For the control we drew a different subject, preferring the same relation and then the same domain, excluding the original and target answers where possible. The estimated gain was 24.71 percentage points. A 95% bootstrap interval resampling pairs across these five fixed models ran from 21.28 to 28.10 points. Both conditions used the same pairs.</p>
+      <p>The paper also studies coupled oscillators. The name-only comparison uses the spectral method. Later figures distinguish the two. See <code>CTRL_SubjOnly_300M_D256</code> in <a href="../../data/platonic-manifold-steering.json">Table 7’s data</a> and <a href="../../data/platonic-manifold.json">source and licence details</a>.</p>
+    </details>
+  <details class="method-note"><summary>Do we recover a city, or just its country?</summary>
+  <p>We also tried another route, starting from a smaller graph that linked 1,775 subjects to information about them.</p>
+  <p><strong>MEASURED (Audited).</strong> We masked answer clues in that graph. Across a separate set of 438 pairs tested on five models, the target answer appeared instead of the original in 24.6% of swaps. A wrong subject from the same domain scored 2.9%.</p>
+  <p>Here’s the surprise. Grouping similar points into clusters and using one point per cluster did just as well. Imagine two different Italian cities. If the answer to both questions is Italy, which city did the model actually recognise?</p>
 
-  <p>
-    We also ran the flip test: hold our pure-physics maps completely fixed and scale the <em>language model</em> instead, at a locked comparison width so bigger models get no extra projection capacity. Across the Pythia family from 70 million to 6.9 billion parameters—all built on the exact same text—entity alignment climbs smoothly toward our fixed 0%-Wikipedia map from <strong>43.8% to 70.6%</strong> (+26.8 points, and +25.8 points blindfolded), moving in step with cross-model alignment to Qwen2.5-7B (+21.1 points). Across the Qwen2.5 family (0.5B to 7B), which already starts saturated on static entity lookup, live blindfolded steering climbs monotonically from <strong>18.3% to 27.4%</strong>, and our strictly 0%-Wikipedia map steers all four sizes live at 38–45% (against under 2% for a same-subject control). Still, frozen models agree with one another more tightly than they agree with count-only maps so far, and pooling choices matter on sentence benchmarks.
-  </p>
+  <!-- FIGURE 2 (old #fig4): STEERING + PINS -->
+  <figure class="stage" id="fig4">
+    <div class="stage-svg-box" id="fig4Svg"></div>
+    <div class="pin-row" id="pinRow">
+      <span>Labelled pairs (“pins”):</span>
+      <button type="button" class="pin-btn zero" data-pidx="0">0 pins</button>
+      <button type="button" class="pin-btn active" data-pidx="1">16 pins</button>
+      <button type="button" class="pin-btn" data-pidx="4">128 pins</button>
+      <button type="button" class="pin-btn" data-pidx="5">900 pins</button>
+    </div>
+    <div class="anim-bar" id="fig4Bar">
+      <button type="button" class="anim-step active" data-chart="steering"><span class="step-num">1</span>Steer five live models</button>
+      <button type="button" class="anim-step" data-chart="anchors"><span class="step-num">2</span>How many labelled pairs?</button>
+      <button type="button" class="play-btn" id="fig4PlayBtn" aria-label="Toggle steering and pin views">&#9654;</button>
+    </div>
+    <p class="anim-cap" id="fig4Cap"><strong>Five models.</strong> Compare the masked map with the wrong-subject control and with the clustered map.</p>
+    <figcaption>
+    <strong>Smaller graph.</strong> The diagram illustrates a swap. The chart shows the separate small-graph study, with 2,190 swaps per condition. The clustered control uses k-means within each domain. The second view varies how many known pairs anchor the alignment. <a href="../../data/platonic-manifold-files/FINDINGS_E6_v4.md">Read the study record</a>.
+    </figcaption>
+  </figure>
 
-  <h3>Five boundaries we keep in plain view</h3>
+  </details>
+  <details class="method-note"><summary>What changes if we give the map more clues?</summary>
+  <p><strong>PRELIMINARY / EXPLORATORY.</strong> We tried a wider spectral map on the same 437 pairs of facts. To locate a subject we now used a short Wikipedia profile. The answer could be in that profile. At 768 dimensions, the target replaced the original in <strong>45.8%</strong> of swaps. Redacting the profile brought it down to <strong>28.3%</strong>.</p>
+  <p>The name-only experiment used 256 dimensions. Changing both the input and the width makes a direct comparison misleading. At that same 256-dimensional width the redacted profile scored 24.9% and the unredacted one 38.2%.</p>
+  <details class="method-note">
+    <summary>What if the model supplies its own signal?</summary>
+    <p>Using each model’s own internal state for the other subject scored 57.4%. A reference using the known answer class reached 60.4%. The first number is a comparison point. A model’s own state needn’t be the best possible cue.</p>
+    <p>At 768 dimensions we did not run a matching wrong-subject control or a different-subject, same-answer control. Across the eleven comparisons that did test for more than answer-class steering, none survived the correction for multiple comparisons. <a href="../../papers/the-platonic-manifold.pdf#page=29">Inspect Table 7</a>.</p>
+  </details>
+
+  <!-- FIGURE 3 (old #fig5): ZERO-NN SCALING LAWS -->
+  <figure class="stage" id="fig5">
+    <div class="stage-svg-box" id="fig5Svg"></div>
+    <div class="anim-bar" id="fig5Bar">
+      <button type="button" class="anim-step active" data-sview="dim"><span class="step-num">1</span>Wider map</button>
+      <button type="button" class="anim-step" data-sview="tokens"><span class="step-num">2</span>More text</button>
+      <button type="button" class="anim-step" data-sview="models"><span class="step-num">3</span>Bigger AI</button>
+      <button type="button" class="anim-step" data-sview="oracle"><span class="step-num">4</span>Against self-swap</button>
+      <button type="button" class="play-btn" id="fig5PlayBtn" aria-label="Cycle scaling views">&#9654;</button>
+    </div>
+    <p class="anim-cap" id="fig5Cap"><strong>Wider map.</strong> Steering across five live models rises from 20.7% at 32 dimensions to <strong>45.8%</strong> at 768. The oscillator solver (hollow diamonds) stays within a fraction of a point of its one-shot twin (43.5% at 512). The gain from more text grows with width (+1.5 points at 32, +7.8 at 512). At 768 dimensions the redacted result is <strong>28.3%</strong> and self-swap reaches 57.4%.</p>
+    <figcaption>
+      <strong>Scaling study.</strong> Tabs 1, 2 and 4 use a map made from books, web and math text mixed with WikiText-103. The steering comparison uses 2,185 swaps at each point. The word and sentence retrieval tests use 2,000 words and 600 sentences respectively. Lines show the spectral solver and diamonds the oscillator solver. The third tab holds the maps fixed while varying the size of the models. Hover or tap a point to inspect it.
+    </figcaption>
+  </figure>
+
+
+  </details>
+  </section>
+  <h2>Who drew the map?</h2>
+  <p>A telescope helps us see the relation between a star and a planet. A sentence preserves a little of that relation. And those words become part of the context for the next sentence, and the next.</p>
+  <p>The same relationship can play two very different roles. It can be an example a transformer learns from. Or it can be a coupling between oscillators, a physical influence that turns one direction towards another.</p>
+  <p><strong>What if part of the geometry a transformer learns is already present in the language we give it?</strong> For the relationships tested here, we have a constructive reason to think so. We can recover them by letting a simulated physical system settle.</p>
+  <p>We have built a map. A mind would have to do far more. It would have to remember, revise what it believes, act and learn from what happens next. Could the same dynamics support those abilities, on a machine someone could run at home?</p>
+  <p>That is the invitation behind Coherence Lattice. And further out is a question this paper leaves open. How much of the geometry of language was there in the world before anyone put it into words?</p>
+  <details class="method-note">
+  <summary>Where the evidence stops</summary>
+  <p>We also tried holding our map fixed while comparing larger and smaller models. Global agreement rose across Pythia sizes, while sentence retrieval depended on where and how we read out the model. <a href="../../papers/the-platonic-manifold.pdf#page=33">Section 6.6</a> explains why those two measurements can tell different stories.</p>
 
   <ul class="dash-list">
-    <li><strong>Answer class, out-of-domain drop, and entity granularity.</strong> The small blindfolded map steered as well as its answer-class average (24.6% vs. 24.8%), and holding an entire subject domain out of the rotation fit drops live steering sharply to 6.2% (0% on cities; 3.2% holding out entity types). On the 300M English map, continuous coordinates beat their own class average (+5.8 points blindfolded, +7.1 with article text), while the sharper test against a different entity with the <em>same</em> answer doesn’t hold after multiplicity correction (+3.8 points, raw <em>p</em> = 0.026, adjusted <em>p</em> = 0.28). Entity-level steering is suggested, not shown.</li>
-    <li><strong>The readout can see the answer—and word-bag overlap creates a non-zero pooled floor.</strong> “No Wikipedia” describes the text the map is built from. To place an entity we read its Wikipedia article, which can name the answer, so every steering headline sits next to its blindfolded result (45.8% vs. 28.3%). A leak test predicting answers from coordinates alone scores identically with and without Wikipedia in the source text (30.7% both). Self-swap is a reference, not a ceiling: an answer-class oracle scores 60.4%. In addition, a 50M-token two-level corpus-scramble check confirms that single-word alignment collapses to pure chance when words are scrambled globally (GPT-2: 91.6% &rarr; 0.25% top-1, and 28.9% when scrambled inside each document), whereas on <em>pooled</em> sentences and articles, zero-corpus random unit vectors already create a substantial word-bag projection floor (71.0% / 92.7% OpenAI; 28.2% / 72.4% five-model unredacted). Global scrambling falls at or below that random floor, while intact relational structure adds +24.3 points on OpenAI top-1, +10.6 / +10.2 points on five-model entity match, and +13.9 / +36.9 points on entity-name-only lookup (split across document topics and local word order).</li>
-    <li><strong>Language statistics, not physical reality.</strong> English text shows that a substantial core of the shared shape—and its data-and-width scaling curve—lives in how words relate. It does not prove that models converge on physical reality, and it doesn’t rule out a role for architecture in how fast or how completely a neural model approaches that shape. We test physical grounding separately, in 3-D molecular fields and brain recordings. Similarity also depends on context (color vs. size), which points past any single fixed geometry.</li>
+    <li><strong>Generalisation.</strong> The small graph tied its clustered control. Steering fell to 6.2% when a whole domain was left out of alignment, and to zero for cities in that test. Holding out entity types gave 3.2%. The most interesting next test may be the one where it fails.</li>
+    <li><strong>Answer clues.</strong> A map built without Wikipedia can still use Wikipedia profiles to locate subjects. Redaction removed many clues but missed some literal answer words. Sentence retrieval can also benefit from vocabulary shared by both systems.</li>
+    <li><strong>The limits of text.</strong> English text shows that a substantial core of the shared shape—and its data-and-width scaling curve—lives in how words relate. It does not prove that models converge on physical reality, and it doesn’t rule out a role for architecture in how fast or how completely a neural model approaches that shape. We test physical grounding separately, in 3-D molecular fields and brain recordings. Similarity also depends on context (color vs. size), which points past any single fixed geometry.</li>
     <li><strong>Flattening helps or hurts, depending on noise.</strong> Forcing every direction equal cut our small-graph five-model score from 59.3% to 50.3%, because it amplifies noisy trailing directions. At 300M tokens, where the kept directions are mostly signal, a plain unweighted version ties or slightly leads (38.9% vs. 38.2% steering at 256 dimensions; 44.6% vs. 43.7% at 512), as classic word-vector studies found.</li>
     <li><strong>Transformers aren’t literally oscillators.</strong> We prove in Lean 4 that layer-normalization blocks cannot be slices of a reversible continuous flow. Reading attention as coupled oscillators is a guiding hypothesis, not a theorem.</li>
   </ul>
+
+  </details>
+  <section id="investigate" class="opendoor">
+    <div class="kicker">An open invitation</div>
+    <h2>What would convince you?</h2>
+    <p>Try to separate a city from its country. Could a map distinguish two places that share an answer? Bring a harder comparison, a simpler explanation or a result that changes our minds.</p>
+    <nav aria-label="Next steps">
+      <a href="../../study/?interest=language&amp;level=new&amp;length=short">Learn the geometry →</a>
+      <a href="../../agents/#verify-flagship">Check it with your agent →</a>
+      <a href="../../data/platonic-manifold.json">Agent guide (JSON)</a>
+      <a href="../../research/">Join the research →</a>
+      <a href="../../contribute/#support">Support open science →</a>
+    </nav>
+    <details class="method-note">
+      <summary>Share the experiment</summary>
+      <p>Start with <a href="../../press/platonic-manifold/the-manifold.mp4" download>the two maps (15s)</a>. The <a href="../../press/platonic-manifold/the-swap.mp4" download>illustrated swap (15s)</a> ends with the recorded comparison. The <a href="../../press/platonic-manifold/two-sentences.mp4" download>sentence replay (11s)</a> follows two points in the simulation. The <a href="../../press/platonic-manifold/every-word.mp4" download>word shuffle (12s)</a> shows the number of correct matches after rearranging the text.</p>
+      <p><a href="../../press/platonic-manifold/growth.png" download>Download the two scaling curves (PNG)</a> or <a href="#scaling">explore the measurements</a>.</p>
+      <p>Credit Michael Sharpe, <em>The Platonic Manifold</em>, Project 89. <a href="../../data/platonic-manifold.json">Sources for each visual</a>.</p>
+    </details>
+  </section>
 
   <footer class="post-footer">
     <div class="footer-links">
       <a href="../../papers/the-platonic-manifold.pdf">Read the paper (PDF)</a>
       <a href="../../papers/the-platonic-manifold/">Equations, receipts &amp; BibTeX</a>
       <a href="../../lean/explorer.html">Explore the Lean 4 proofs</a>
-      <a href="https://colab.research.google.com/github/project-89/platonic-manifolds/blob/main/notebooks/the_platonic_manifold_quickstart.ipynb" target="_blank" rel="noopener">Run it yourself: 60-second CPU notebook</a>
+      <a href="../../data/platonic-manifold-files/cpu-notebook.zip" download>CPU notebook &amp; library (ZIP)</a>
       <a href="../../manifold/">Manifold Track</a>
     </div>
     <div>
-      Every plotted number on this page comes from audited CPU and multi-model experiments, each traceable to one of 16 SHA-256-checked receipts. No mockups, no external CDNs.
+    <p>To try the notebook, unzip the folder and open the file in <code>notebooks</code> with Jupyter. Keep <code>zero_nn</code> alongside that folder. Python dependencies and the optional GPT-2 comparison may require internet access. <a href="../../data/platonic-manifold-files/LICENSE.txt">Source licence</a></p>
+    Michael Sharpe · Project 89 · December 2026 · v1.1.0. The source guide distinguishes the paper’s measurements from the browser demonstration. <a href="../../data/platonic-manifold-files/export_platonic_manifold_essay_data.py.txt">Globe data exporter</a> · <a href="../../">Coherence Lattice</a>
     </div>
   </footer>
 </article>
 
+<script src="formation.js"></script>
+<script src="word-sound.js"></script>
+<script src="word-motion.js"></script>
+<script src="word-clocks.js"></script>
+<script src="scaling.js"></script>
+<script src="math-interlude.js"></script>
+<script src="cue.js"></script>
+<script src="name-test.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

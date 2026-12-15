@@ -1,125 +1,116 @@
 <!-- @meta
 {
-  "title": "Core Journey — From One Rhythm to a Living Universe",
+  "title": "Core Journey — How a meadow finds a rhythm",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "Five calm, interactive lessons building from a single coupled rhythm to 3D frames, language manifolds, curved lattices, and living minds — no prerequisites",
-  "description": "The 5-lesson Core Journey of Coherence Lattice: The Coherence Theorem, Frames & the Frame Sector, Transformers & Meaning, Native in the Universe, and Native in the Living Mind, followed by the 13-module Deep Math Class.",
+  "subtitle": "What could a field of fireflies teach us about intelligence?",
+  "description": "Begin with a meadow at dusk. In five hands-on lessons, explore rhythm, geometry, language, waves and memory, then follow the ideas into the mathematics and Lean proofs.",
   "wide": true,
+  "noSidebar": true,
+  "noAmbient": true,
   "prev": null,
-  "next": { "label": "01. The Coherence Theorem", "href": "/learn/01-coherence-theorem.html" },
+  "next": { "label": "01. Finding a rhythm", "href": "/learn/01-coherence-theorem.html" },
   "prerequisites": [],
   "layerTags": ["intuition", "interactive", "formalism"],
-  "scripts": ["/js/home_visuals.js"]
+  "scripts": ["/js/learn/meadow.js","/js/home_visuals.js"]
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Core Journey &middot; 5 Guided Lessons</span>
-</nav>
+<div class="learn-path">
+  <section class="meadow" aria-labelledby="meadow-title">
+    <canvas id="meadow-sky" width="1140" height="560" aria-label="A simulated meadow of independent flashing lights. Connect them to let nearby lights adjust each other’s timing."></canvas>
+    <div class="meadow-copy">
+      <div class="chapter-label">The core journey</div>
+      <h1 id="meadow-title">Can a meadow<br>find a <em>rhythm?</em></h1>
+      <p>Each little light keeps its own time. What would happen if it could sense the flashes of its neighbours?</p>
+      <div class="meadow-controls" hidden>
+        <button type="button" id="meadow-join">Connect the lights</button>
+        <button type="button" id="meadow-pause">Pause</button>
+      </div>
+    </div>
+    <p id="meadow-description" aria-live="polite">Watch for lights that blink together by chance.</p>
+  </section>
 
-<h1>The Core Journey<span class="subtitle">From one coupled rhythm to 3D frames, language geometry, curved lattices, and a living mind &mdash; in five interactive stops</span></h1>
+  <section class="trail-intro" aria-labelledby="core-journey-heading">
+    <div>
+      <div class="chapter-label">An invitation to notice</div>
+      <h2 id="core-journey-heading">What makes many things act as <em>one?</em></h2>
+    </div>
+    <div>
+      <p>In this model, a flash can bring a neighbour’s next flash a little closer in time. A rhythm can spread across a field without a conductor.</p>
+      <p>Our biggest question starts here. Could small changes in how things influence each other also explain how a mind remembers?</p>
+      <a class="story-link" href="{{ROOT}}/learn/01-coherence-theorem.html">Start the first lesson <span aria-hidden="true">→</span></a>
+      <a class="story-link build-path-link" href="{{ROOT}}/curriculum/#courses">Browse the full syllabus →</a>
+      <a class="story-link build-path-link" href="{{ROOT}}/study/">Build a personal study plan →</a>
+    </div>
+  </section>
 
-<p class="lead">
-  You do not need advanced mathematics to see why one geometric idea keeps reappearing across physics, language, and cognition. Each lesson takes about seven minutes: make a quick prediction, turn a live dial, click any colored symbol in the equation to see it move, and check your intuition in thirty seconds.
-</p>
+  <details class="meadow-note">
+    <summary>How the meadow works</summary>
+    <p>Every point has a repeating cycle. We call this an <strong>oscillator</strong>. At first the lights run independently. Connect them and nearby pairs pull their timing closer together. Their connection strengths also change according to how closely they keep time.</p>
+    <p>This is a mathematical model inspired by fireflies. The scenery and drifting positions are illustrations. What you see flash comes from the oscillators. You can <a href="{{ROOT}}/curriculum/living-k/sections/02-the-rule.html">learn the rule for a single connection</a> or <a href="{{ROOT}}/js/learn/meadow.js">read the simulation code</a>.</p>
+  </details>
 
-<p class="learn-status-line" id="journey-progress-summary" aria-live="polite">
-  0 of 5 lessons explored &middot; ~35 minutes total &middot; no prerequisites
-</p>
-
-<section aria-labelledby="core-journey-heading">
-  <h2 id="core-journey-heading">Five Lessons, One Unbroken Arc</h2>
-  <div class="journey-grid">
-    <a class="journey-card" href="{{ROOT}}/learn/01-coherence-theorem.html" data-journey-lesson="learn-01">
+  <section class="trail-list" aria-labelledby="trail-heading">
+    <div class="chapter-label">No prerequisites</div>
+    <h2 id="trail-heading">Five questions to live with</h2>
+    <p>Try each experiment, say what you notice, then check your intuition. You can open the equations whenever you’re ready.</p>
+    <div id="journey-progress-summary" aria-live="polite">About 35 minutes in all. Explore at your own pace.</div>
+    <a class="trail-stop" href="{{ROOT}}/learn/01-coherence-theorem.html" data-journey-lesson="learn-01">
       <div class="journey-visual"><canvas data-act-preview="01" width="380" height="172" aria-hidden="true"></canvas></div>
-      <div class="journey-card-head">
-        <span class="journey-num">01</span>
-        <span class="journey-badge">6 min</span>
+      <div>
+        <div class="journey-meta"><span>Lesson 01</span><span class="journey-badge">6 min</span></div>
+        <h3>Can we keep time and still be different?</h3>
+        <p>Listen to a ring of clocks slide from scattered beats into a shared rhythm.</p>
       </div>
-      <h3>The Coherence Theorem</h3>
-      <p>Between chaotic static and frozen unison sits a narrow living edge where local cooperation and global diversity peak together.</p>
-      <span class="journey-cta">Begin Lesson 01 &rarr;</span>
+      <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
-
-    <a class="journey-card" href="{{ROOT}}/learn/02-frames-and-frame-sector.html" data-journey-lesson="learn-02">
+    <a class="trail-stop" href="{{ROOT}}/learn/02-frames-and-frame-sector.html" data-journey-lesson="learn-02">
       <div class="journey-visual"><canvas data-act-preview="02" width="380" height="172" aria-hidden="true"></canvas></div>
-      <div class="journey-card-head">
-        <span class="journey-num">02</span>
-        <span class="journey-badge">8 min</span>
+      <div>
+        <div class="journey-meta"><span>Lesson 02</span><span class="journey-badge">8 min</span></div>
+        <h3>Can a turn leave a memory?</h3>
+        <p>Give two objects the same turns in a different order. See where they end up.</p>
       </div>
-      <h3>Frames &amp; the Frame Sector</h3>
-      <p>Lift a 1D clock hand into a full 3D orientation frame: feel why rotation order matters, why spin needs 720&deg; to untwist, and what frames truly unlock.</p>
-      <span class="journey-cta">Open Lesson 02 &rarr;</span>
+      <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
-
-    <a class="journey-card" href="{{ROOT}}/learn/03-transformers-and-meaning.html" data-journey-lesson="learn-03">
+    <a class="trail-stop" href="{{ROOT}}/learn/03-transformers-and-meaning.html" data-journey-lesson="learn-03">
       <div class="journey-visual"><canvas data-act-preview="03" width="380" height="172" aria-hidden="true"></canvas></div>
-      <div class="journey-card-head">
-        <span class="journey-num">03</span>
-        <span class="journey-badge">7 min</span>
+      <div>
+        <div class="journey-meta"><span>Lesson 03</span><span class="journey-badge">7 min</span></div>
+        <h3>What shape does a sentence make?</h3>
+        <p>Align two maps of words, then try exchanging the first and last words of a sentence.</p>
       </div>
-      <h3>Transformers &amp; Meaning</h3>
-      <p>Snap two independently oriented word maps into alignment with one rigid rotation, see how non-commuting frames keep word order intact, and meet reversible memory.</p>
-      <span class="journey-cta">Open Lesson 03 &rarr;</span>
+      <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
-
-    <a class="journey-card" href="{{ROOT}}/learn/04-native-in-the-universe.html" data-journey-lesson="learn-04">
+    <a class="trail-stop" href="{{ROOT}}/learn/04-native-in-the-universe.html" data-journey-lesson="learn-04">
       <div class="journey-visual"><canvas data-act-preview="04" width="380" height="172" aria-hidden="true"></canvas></div>
-      <div class="journey-card-head">
-        <span class="journey-num">04</span>
-        <span class="journey-badge">7 min</span>
+      <div>
+        <div class="journey-meta"><span>Lesson 04</span><span class="journey-badge">7 min</span></div>
+        <h3>What can a wave tell us about space?</h3>
+        <p>Send a pulse across a hidden change in its surroundings. Watch its path for clues.</p>
       </div>
-      <h3>Native in the Universe</h3>
-      <p>Watch waves bend around a dense well of coupled frames, launch live cosmic-lattice microscopes, and read our strict Tier A&ndash;D scientific boundaries.</p>
-      <span class="journey-cta">Open Lesson 04 &rarr;</span>
+      <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
-
-    <a class="journey-card" href="{{ROOT}}/learn/05-native-in-the-living-mind.html" data-journey-lesson="learn-05">
+    <a class="trail-stop" href="{{ROOT}}/learn/05-native-in-the-living-mind.html" data-journey-lesson="learn-05">
       <div class="journey-visual"><canvas data-act-preview="05" width="380" height="172" aria-hidden="true"></canvas></div>
-      <div class="journey-card-head">
-        <span class="journey-num">05</span>
-        <span class="journey-badge">7 min</span>
+      <div>
+        <div class="journey-meta"><span>Lesson 05</span><span class="journey-badge">7 min</span></div>
+        <h3>What stays after a signal fades?</h3>
+        <p>Change how the connections respond to a signal. Consider what it would take to call the result a memory.</p>
       </div>
-      <h3>Native in the Living Mind</h3>
-      <p>Unfreeze the bonds so organs self-organize, sustain an inner monologue, stay silent on ungrounded noise, and consolidate memories during sleep.</p>
-      <span class="journey-cta">Open Lesson 05 &rarr;</span>
+      <span class="trail-arrow" aria-hidden="true">→</span>
     </a>
-  </div>
-</section>
+  </section>
 
-<section aria-labelledby="deep-math-class-heading" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule);">
-  <div class="beat-kicker">Ready to Go Deeper?</div>
-  <h2 id="deep-math-class-heading">Deep Math &amp; Formal Proofs Class</h2>
-  <p class="no-indent">
-    Once you have felt the geometry across the five lessons above, step directly into the full formal apparatus&mdash;from Chladni wave PDEs and graph Laplacians to all {{LEAN_PROVEN}} machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_SHORT}}, <span class="nowrap">0 sorry</span>).
-  </p>
-
-  <div class="card-grid">
-    <a class="pillar-card" href="{{ROOT}}/curriculum/">
-      <div class="pillar-card-head">
-        <h3>Advanced Math &amp; Physics Class</h3>
-        <span class="card-meta">13 Modules</span>
-      </div>
-      <p>Build rotations, topology, gauge holonomy, Fiedler spectra, von Mises circles, SVD/Procrustes, BKT vortices, and renormalization group flows from scratch.</p>
-    </a>
-
-    <a class="pillar-card" href="{{ROOT}}/foundations/">
-      <div class="pillar-card-head">
-        <h3>The Core Law (Deep Dive)</h3>
-        <span class="card-meta">5 Chapters</span>
-      </div>
-      <p>Full derivations of Coherence Capital $C = I_\phi \cdot \rho$, the Coherent Learning Rule, legality conditions L1&ndash;L4, and attractor memory basins.</p>
-    </a>
-
-    <a class="pillar-card" href="{{ROOT}}/lean/">
-      <div class="pillar-card-head">
-        <h3>Lean 4 Proof Observatory</h3>
-        <span class="status-pill proven">{{LEAN_PROVEN}} Theorems</span>
-      </div>
-      <p>Inspect {{LEAN_PROVEN}} machine-checked Lean 4 theorems ({{LEAN_ASSUMPTION_SHORT}}, <code class="nowrap">0 sorry</code>) across {{LEAN_FILES}} files and {{LEAN_EDGES}} module import edges with standard mathematical axioms only.</p>
-    </a>
-  </div>
-</section>
+  <section class="trail-library" aria-labelledby="deep-math-class-heading">
+    <div class="chapter-label">Further study</div>
+    <h2 id="deep-math-class-heading">Follow the question deeper</h2>
+    <a href="{{ROOT}}/curriculum/#courses"><strong>Explore the complete curriculum</strong><span>Browse every lesson, from your first number line to the limits of the theory.</span></a>
+    <a href="{{ROOT}}/curriculum/#maths"><strong>Build the mathematics</strong><span>Draw a vector, multiply by a turn and find the slope of a curve.</span></a>
+    <a href="{{ROOT}}/curriculum/#language-path"><strong>Look inside a transformer</strong><span>Follow a word through attention, movement and a change of context.</span></a>
+    <a href="{{ROOT}}/foundations/"><strong>Derive the core law</strong><span>Examine the assumptions behind coherence and its limits.</span></a>
+    <a href="{{ROOT}}/lean/"><strong>Explore a proof in Lean</strong><span>See exactly what follows from a set of assumptions.</span></a>
+    <a href="{{ROOT}}/agents/?role=explain"><strong>Learn with your agent</strong><span>Bring a question and make a lesson of your own.</span></a>
+  </section>
+</div>

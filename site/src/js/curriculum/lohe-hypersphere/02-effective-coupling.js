@@ -124,11 +124,29 @@ function memoryOf(X, pre) {
   const N = 18;
   let K = parseFloat(kSlider.value);
   let X = [], axes = [], speeds = [];
-  let sets = [], prevFlat = new Set();
+  let sets = [];
   const churnWin = [];
   let picked = null;
 
   const CELL = 13, GX = 415, GY = 96;
+
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown ArrowLeft ArrowRight');
+  canvas.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const di = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp');
+    const dj = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft');
+    if (!di && !dj) return;
+    event.preventDefault();
+    const { i, j } = picked ?? { i: 0, j: 0 };
+    let row = (i + N + di) % N;
+    let col = (j + N + dj) % N;
+    if (row === col) {
+      row = (row + N + di) % N;
+      col = (col + N + dj) % N;
+    }
+    picked = { i: row, j: col };
+  });
 
   function reseed() {
     X = []; axes = []; speeds = [];
@@ -137,7 +155,6 @@ function memoryOf(X, pre) {
       axes.push(randUnit());
       speeds.push(0.1 + Math.random() * 0.3);
     }
-    prevFlat = new Set();
     churnWin.length = 0;
     picked = null;
   }
@@ -159,16 +176,17 @@ function memoryOf(X, pre) {
     proj.tick(0.003);
     sets = chooseTopK(X);
     stepWithSets(X, axes, speeds, sets, K, 0.05);
+    sets = chooseTopK(X);
 
     const flat = new Set();
     for (let i = 0; i < N; i++) for (const j of sets[i]) flat.add(i * N + j);
+    // Compare two equal-size sets. Count each changed link once and
+    // keep the time window independent of the device refresh rate.
+    churnWin.push(flat);
+    if (churnWin.length > 31) churnWin.shift();
     let changed = 0;
-    for (const k of flat) if (!prevFlat.has(k)) changed++;
-    for (const k of prevFlat) if (!flat.has(k)) changed++;
-    churnWin.push(changed);
-    if (churnWin.length > 30) churnWin.shift();
-    const churnSec = Math.min(1, churnWin.reduce((a, b) => a + b, 0) / (2 * N * TOPK));
-    prevFlat = flat;
+    for (const k of flat) if (!churnWin[0].has(k)) changed++;
+    const churn = changed / flat.size;
 
     ctx.clearRect(0, 0, 680, 440);
 
@@ -212,11 +230,11 @@ function memoryOf(X, pre) {
     ctx.fillText('row i listens to column j · click a lit cell', GX, GY - 11);
 
     const mby = GY + N * CELL + 22;
-    ctx.fillText('wiring churn (share re-chosen, last second)', GX, mby - 6);
+    ctx.fillText('links changed over recent steps', GX, mby - 6);
     ctx.fillStyle = palette.bgSoft; ctx.strokeStyle = palette.axis;
     ctx.fillRect(GX, mby, 180, 10); ctx.strokeRect(GX, mby, 180, 10);
     ctx.fillStyle = palette.burgundy;
-    ctx.fillRect(GX, mby, churnSec * 180, 10);
+    ctx.fillRect(GX, mby, churn * 180, 10);
 
     if (picked) {
       const agree = dot(X[picked.i], X[picked.j]);
@@ -227,7 +245,8 @@ function memoryOf(X, pre) {
       ctx.fillText(listening ? `K = ${(K / TOPK).toFixed(2)} — among ${picked.i}'s chosen five` : `K = 0 right now — not among ${picked.i}'s chosen five`, GX, mby + 50);
     }
 
-    readout.textContent = `churn = ${(churnSec * 100).toFixed(0)}% of wiring re-chosen per second`;
+    readout.textContent = `churn = ${(churn * 100).toFixed(0)}% of links changed over ${churnWin.length - 1} steps` +
+      (picked ? ` · row ${picked.i}, column ${picked.j}, coupling ${(sets[picked.i].includes(picked.j) ? K / TOPK : 0).toFixed(2)}` : '');
   }
   runWhenVisible(canvas, draw);
 })();

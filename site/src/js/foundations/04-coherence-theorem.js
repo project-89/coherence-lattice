@@ -1,4 +1,5 @@
 import {
+  R0,
   setupHiDPICanvas,
   wireEquation,
   runWhenVisible,
@@ -11,55 +12,56 @@ import {
 
 wireEquation('eq-arrow', {
   I: {
-    name: '$I(t)$ — intelligence flux',
-    pronounce: '"eye of t"',
-    description: 'The instantaneous rate of coherence ascent $dC/dt$ inside the legal corridor L1–L4.',
+    name: 'Rate of change of amplitude free capital',
+    pronounce: 'I free of t',
+    description: 'A short label for the slope in this theorem. Whether that slope predicts learning is a separate question.',
   },
   dCdt: {
-    name: '$dC/dt$ — time derivative of coherence capital',
-    pronounce: '"dee-see dee-tee"',
-    description: 'Positive during active self-organization, zero at frozen phase-locked equilibria ($K = \\text{const}$), and negative only when pushed outside L1–L4.',
-    link: '/foundations/sections/02-capital.html',
-    linkLabel: 'Built in Core Law §02 →',
+    name: 'Derivative of amplitude free capital',
+    pronounce: 'd C free by d t',
+    description: 'The slope of weighted oscillator agreement minus site potentials and bond costs. The experiment above uses a different score.',
   },
   zero: {
-    name: '$\\ge 0$ — the constructive arrow',
-    pronounce: '"greater than or equal to zero"',
-    description: 'Under L1–L4 legality and budgeted restructuring intervals, coherence capital is non-decreasing in expectation.',
-    link: '/foundations/sections/03-clr.html',
-    linkLabel: 'Legality L1–L4 in §03 →',
+    name: 'Nonnegative',
+    pronounce: 'Greater than or equal to zero',
+    description: 'Under the hypotheses the derivative is a sum of squared terms with nonnegative weights. A flat instant is allowed.',
   },
 });
 
 (() => {
-  const W = 680, H = 360;
+  const W = 680, H = 410;
   const canvas = document.getElementById('canvas-arrows');
   if (!canvas) return;
   const ctx = setupHiDPICanvas(canvas, W, H);
   const resetBtn = document.getElementById('arrows-reset');
-  const legalToggle = document.getElementById('legal-toggle');
+  const gentle = document.getElementById('legal-toggle');
   const readout = document.getElementById('arrows-readout');
 
   const controlsEl = resetBtn.closest('.controls');
-  const sound = makeSoundToggle(controlsEl, { label: 'hear legality' });
+  const sound = makeSoundToggle(controlsEl, { label: 'hear the score' });
   const voices = makeVoices(sound, 4, { freq: 220 });
 
   const panelW = 280, panelH = 220, top = 40;
   const leftX = 30, rightX = W - 30 - panelW;
 
+  const pause = document.getElementById('arrows-pause');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 1, tick = 0;
+  const history = [];
+  const random = () => (seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 4294967296;
   const NP = 240;
   const px = new Float32Array(NP), py = new Float32Array(NP);
   function seedGas() {
     for (let i = 0; i < NP; i++) {
-      px[i] = 0.04 + Math.random() * 0.16;
-      py[i] = 0.80 + Math.random() * 0.16;
+      px[i] = 0.04 + random() * 0.16;
+      py[i] = 0.80 + random() * 0.16;
     }
   }
   function stepGas() {
-    const s = 0.012;
+    const s = 0.085;
     for (let i = 0; i < NP; i++) {
-      px[i] = Math.min(1, Math.max(0, px[i] + (Math.random() - 0.5) * s));
-      py[i] = Math.min(1, Math.max(0, py[i] + (Math.random() - 0.5) * s));
+      px[i] = Math.min(1, Math.max(0, px[i] + (random() - 0.5) * s));
+      py[i] = Math.min(1, Math.max(0, py[i] + (random() - 0.5) * s));
     }
   }
   function gasEntropy() {
@@ -80,52 +82,32 @@ wireEquation('eq-arrow', {
   let th = new Float32Array(N);
   let nt = new Float32Array(N);
   const om = new Float32Array(N);
-  let K = 0.02;
-
+  const edges = [];
+  const pull = new Float64Array(N);
+  for (let i=0; i<N; i++) {
+    edges.push({i, j:i%L===L-1 ? i-L+1 : i+1}, {i, j:(i+L)%N});
+  }
   function seedLattice() {
-    let meanOm = 0;
-    for (let y = 0; y < L; y++) {
-      for (let x = 0; x < L; x++) {
-        const i = y * L + x;
-        th[i] = Math.random() * Math.PI * 2;
-        // Structured smooth frequency domains so legal coupling climbs C = I_phi * rho
-        // inside the living corridor rather than collapsing into trivial unison
-        const fx = Math.cos((2 * Math.PI * x) / L);
-        const fy = Math.sin((2 * Math.PI * y) / L);
-        om[i] = 0.58 * fx + 0.46 * fy + (Math.random() - 0.5) * 0.42;
-        meanOm += om[i];
-      }
+    for (let i=0; i<N; i++) {
+      th[i] = random()*2*Math.PI;
+      om[i] = .4*Math.cos(2*Math.PI*(i%L)/L)+.3*Math.sin(2*Math.PI*Math.floor(i/L)/L);
     }
-    meanOm /= N;
-    for (let i = 0; i < N; i++) om[i] -= meanOm;
-    K = 0.02;
+    for (const edge of edges) edge.K = .8;
   }
-
   function stepLattice() {
-    const legal = legalToggle.checked;
-    if (legal) K += (0.64 - K) * 0.010;
-    else K += (0.12 - K) * 0.025;
-    const D = legal ? 0.05 : 2.1;
-    const dt = 0.05;
-    const sq = Math.sqrt(2 * D * dt);
-    for (let y = 0; y < L; y++) {
-      for (let x = 0; x < L; x++) {
-        const i = y * L + x;
-        const xm = (x - 1 + L) % L, xp = (x + 1) % L, ym = (y - 1 + L) % L, yp = (y + 1) % L;
-        const coupling =
-          Math.sin(th[y * L + xm] - th[i]) + Math.sin(th[y * L + xp] - th[i]) +
-          Math.sin(th[ym * L + x] - th[i]) + Math.sin(th[yp * L + x] - th[i]);
-        const noise = (Math.random() - 0.5) * 2 * sq;
-        nt[i] = th[i] + (om[i] + K * coupling) * dt + noise;
-      }
+    const dt=.05, eta=.5, r=5.9, push=gentle.checked ? .02 : .45;
+    pull.fill(0);
+    for (const edge of edges) {
+      const {i,j,K}=edge;
+      const delta=th[j]-th[i], torque=K*Math.sin(delta);
+      pull[i]+=torque;
+      pull[j]-=torque;
+      edge.K = Math.max(0,K+dt*eta*(R0(K)*Math.cos(delta)-2*K/r));
     }
-    const swap = th;
-    th = nt;
-    nt = swap;
+    for (let i=0; i<N; i++) nt[i]=th[i]+dt*(om[i]+pull[i])+push*(2*random()-1);
+    [th,nt]=[nt,th];
   }
 
-  // TRUE Coherence Capital C = I_phi * rho (matching §02 and common.js):
-  // vanishes in thermal chaos (I_phi -> 0) AND vanishes in rigid unison (rho -> 0)!
   function latticeCapital() {
     let ssum = 0, nb = 0;
     let cs = 0, sn = 0;
@@ -146,7 +128,19 @@ wireEquation('eq-arrow', {
     return { Ipos, rho, C };
   }
 
-  function reset() { seedGas(); seedLattice(); }
+  function reset() {
+    seed = 1789;
+    tick = 0;
+    history.length = 0;
+    seedGas();
+    seedLattice();
+    pause.textContent = paused ? 'Play' : 'Pause';
+  }
+  pause.addEventListener('click',()=>{
+    paused=!paused;
+    pause.textContent = paused ? 'Play' : 'Pause';
+  });
+  gentle.addEventListener('change',reset);
   reset();
   resetBtn.addEventListener('click', reset);
 
@@ -175,8 +169,8 @@ wireEquation('eq-arrow', {
     ctx.fillStyle = palette.textSoft;
     ctx.font = 'italic 14px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('dissipation · entropy ↑', leftX + panelW / 2, top - 14);
-    ctx.fillText('building · coherence C = I_φ·ρ ↑', rightX + panelW / 2, top - 14);
+    ctx.fillText('How far have the dots spread?', leftX + panelW / 2, top - 14);
+    ctx.fillText('What rhythm do neighbours share?', rightX + panelW / 2, top - 14);
 
     ctx.save();
     ctx.beginPath();
@@ -226,19 +220,28 @@ wireEquation('eq-arrow', {
     const S = gasEntropy();
     const { Ipos, rho, C } = latticeCapital();
     const by = top + panelH + 30;
-    bar(leftX, by, panelW, 12, S, palette.burgundy, 'S (entropy)', S.toFixed(3));
-    bar(rightX, by, panelW, 12, C / 0.60, palette.seriesA, 'C = I_φ·ρ (coherence capital)', C.toFixed(3));
-    readout.textContent = `C = ${C.toFixed(3)} (I_φ = ${Ipos.toFixed(2)} · ρ = ${rho.toFixed(2)}) · S = ${S.toFixed(3)}`;
-
-    const chord = [220, 277.18, 329.63, 440];
-    const legal = legalToggle.checked;
-    for (let i = 0; i < 4; i++) {
-      const f = legal ? chord[i] * (0.98 + 0.04 * Math.sin(th[i * 53])) : 180 + Math.random() * 240;
-      voices.set(i, f, legal ? 0.35 + 0.8 * C : 0.4);
+    bar(leftX, by, panelW, 12, S, palette.burgundy, 'Occupancy entropy', S.toFixed(3));
+    bar(rightX, by, panelW, 12, C, palette.seriesA, 'Coherence capital', C.toFixed(3));
+    if (history.at(-1)?.tick!==tick) {
+      history.push({S,C,tick});
+      if (history.length>360) history.shift();
     }
-
-    stepGas();
-    stepLattice();
+    for (const [x,key,colour] of [[leftX,'S',palette.burgundy],[rightX,'C',palette.seriesA]]) {
+      ctx.strokeStyle=palette.grid;
+      ctx.strokeRect(x,320,panelW,70);
+      ctx.lineWidth=2;
+      ctx.strokeStyle=colour;
+      ctx.beginPath();
+      history.forEach((row,i)=>ctx.lineTo(x+panelW*i/359,390-70*row[key]));
+      ctx.stroke();
+    }
+    readout.textContent = `Step ${tick} · spread ${S.toFixed(3)} · score ${C.toFixed(3)} = ${Ipos.toFixed(2)} × ${rho.toFixed(2)} (rounded)`;
+    [220,277.18,329.63,440].forEach((f,i)=>voices.set(i,f,paused ? 0 : .75*C));
+    if (!paused) {
+      stepGas();
+      stepLattice();
+      tick++;
+    }
   }
 
   runWhenVisible(canvas, draw);

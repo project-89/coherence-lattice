@@ -16,7 +16,12 @@ function randUnit() {
   do { v = [gauss(), gauss(), gauss()]; } while (Math.sqrt(dot(v, v)) < 1e-6);
   return norm3(v);
 }
-function arc(a, b) { return Math.acos(Math.max(-1, Math.min(1, dot(a, b)))); }
+// Half-angle form stays accurate for tiny steps near a fixed point.
+function arc(a, b) {
+  return 2 * Math.atan2(
+    Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]),
+    Math.hypot(a[0]+b[0], a[1]+b[1], a[2]+b[2]));
+}
 function makeProjector(tilt) {
   let yaw = 0;
   return {
@@ -103,7 +108,7 @@ function drawTrail(ctx, proj, trail, cx, cy, scale, color) {
 
   const NC = 24;
   let context = [];
-  let token = randUnit();
+  let token = randUnit(), start = token.slice();
   let trail = [];
   let pathLen = 0;
 
@@ -127,14 +132,16 @@ function drawTrail(ctx, proj, trail, cx, cy, scale, color) {
     seedContext();
     trail = [token.slice()];
     pathLen = 0;
+    start = token.slice();
   });
 
   function stepToken() {
     const next = contextStep(token, context, 3.0, 1.4, 0.03);
     const last = trail[trail.length - 1];
+    pathLen += arc(token, next);
     const moved = Math.abs(next[0] - last[0]) + Math.abs(next[1] - last[1]) + Math.abs(next[2] - last[2]);
     if (moved > 0.004) {
-      pathLen += arc(last, next);
+
       trail.push(next.slice());
       if (trail.length > 2000) trail.shift();
     }
@@ -168,15 +175,15 @@ function drawTrail(ctx, proj, trail, cx, cy, scale, color) {
     ctx.fillText('faint dots = the context (held still)', 16, 396);
     ctx.fillText('orange = one token, leaving its path', 16, 412);
 
-    const net = trail.length > 1 ? arc(trail[0], token) : 0;
-    const ratio = net > 0.02 ? pathLen / net : 1;
+    const net = arc(start, token);
+    const ratio = net > 0.005 ? '×' + (pathLen / net).toFixed(2) : '—';
     ctx.textAlign = 'right';
     ctx.font = '12px "SF Mono", monospace'; ctx.fillStyle = palette.textSoft;
     ctx.fillText(`traveled ${pathLen.toFixed(2)} rad`, 664, 380);
     ctx.fillText(`net      ${net.toFixed(2)} rad`, 664, 396);
-    ctx.fillText(`wander   ×${ratio.toFixed(1)}`, 664, 412);
+    ctx.fillText(`wander   ${ratio}`, 664, 412);
 
-    readout.textContent = `traveled ${pathLen.toFixed(2)} rad · net ${net.toFixed(2)} rad · wander ×${ratio.toFixed(1)}`;
+    readout.textContent = `traveled ${pathLen.toFixed(2)} rad · net ${net.toFixed(2)} rad · wander ${ratio}`;
   }
   runWhenVisible(canvas, draw);
 })();
@@ -217,7 +224,7 @@ function drawTrail(ctx, proj, trail, cx, cy, scale, color) {
     const d12 = [m1[0] - m2[0], m1[1] - m2[1], m1[2] - m2[2]];
     const proj12 = dot(d12, mid);
     const tang = norm3([d12[0] - proj12 * mid[0], d12[1] - proj12 * mid[1], d12[2] - proj12 * mid[2]]);
-    const DELTA = 0.035;
+    const DELTA = Math.tan(Math.PI / 180); // one degree on each side
     tokA = norm3([mid[0] + DELTA * tang[0], mid[1] + DELTA * tang[1], mid[2] + DELTA * tang[2]]);
     tokB = norm3([mid[0] - DELTA * tang[0], mid[1] - DELTA * tang[1], mid[2] - DELTA * tang[2]]);
   }
@@ -273,7 +280,7 @@ function drawTrail(ctx, proj, trail, cx, cy, scale, color) {
     ctx.fillText(`separation: start ${(sepStart * 180 / Math.PI).toFixed(1)}°`, 664, 400);
     ctx.fillText(`now ${(sep * 180 / Math.PI).toFixed(1)}°`, 664, 416);
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11px serif'; ctx.textAlign = 'left';
-    ctx.fillText('same rule, same context — different sides of the divide', 16, 416);
+    ctx.fillText('same rule, same context, two starting points', 16, 416);
 
     readout.textContent = `separation: start ${(sepStart * 180 / Math.PI).toFixed(1)}° · now ${(sep * 180 / Math.PI).toFixed(1)}°`;
   }

@@ -1,0 +1,104 @@
+<!-- @meta
+{
+  "title": "Make a study plan",
+  "track": "learn",
+  "trackLabel": "Your study plan",
+  "description": "Start with music, memory, life, language, geometry, the universe or proof. Choose a single encounter or a full course and learn on your own or with your agent.",
+  "noSidebar": true,
+  "noAmbient": true,
+  "wide": true,
+  "layerTags": ["intuition", "interactive"],
+  "scripts": ["/js/study.js"]
+}
+@endmeta -->
+
+<article class="study">
+  <header class="study-intro">
+    <div>
+      <div class="chapter-label">Your study plan</div>
+      <h1>What draws <em>you in?</em></h1>
+      <p>Start with something you love. Follow it from a question you can try today to one we’re still working on.</p>
+      <div id="study-choices" hidden>
+        <fieldset id="study-interest"><legend>I’m curious about</legend></fieldset>
+        <fieldset id="study-level"><legend>Where I’m starting</legend></fieldset>
+        <fieldset id="study-length"><legend>How far I’d like to go</legend></fieldset>
+        <a class="story-link" href="#my-path" id="study-jump">See your plan ↓</a>
+      </div>
+    </div>
+    <figure class="study-figure" hidden>
+      <canvas id="study-art" width="580" height="410" aria-hidden="true"></canvas>
+      <figcaption id="study-question" aria-live="polite"></figcaption>
+      <button type="button" id="study-motion">Pause</button>
+    </figure>
+  </header>
+
+  <noscript><p>Browse the lessons below or begin with <a href="{{ROOT}}/learn/">the firefly meadow</a>. Turn on JavaScript for the interactive planner.</p></noscript>
+  <div id="study-result" hidden>
+    <section id="my-path" aria-labelledby="path-title">
+      <div class="study-heading">
+        <div>
+          <div class="chapter-label" id="study-count" role="status"></div>
+          <h2 id="path-title"></h2>
+        </div>
+        <div class="study-links">
+          <a id="study-start" class="course-start" href="#steps"></a>
+          <a href="#study-brief">Bring an agent ↓</a>
+        </div>
+      </div>
+      <p class="study-caption" id="path-note"></p>
+      <div class="study-walk">
+        <ol id="steps"></ol>
+        <aside id="study-preview">
+          <div class="chapter-label">Before you begin</div>
+          <h3 id="preview-question"></h3>
+          <p id="preview-try"></p>
+          <a class="story-link" id="preview-link" href="#steps">Open the lesson →</a>
+        </aside>
+      </div>
+      <div class="study-links">
+        <button id="study-save" type="button">Save this plan</button>
+        <button id="study-share" type="button">Copy a link to this plan</button>
+        <button id="study-restore" type="button" hidden>Return to saved plan</button>
+        <button id="study-clear" type="button" hidden>Clear saved plan</button>
+      </div>
+      <p class="study-caption" id="study-storage" role="status"></p>
+      <input id="study-url" readonly aria-label="Plan link" hidden>
+    </section>
+
+    <section class="study-lab" id="study-brief" aria-labelledby="brief-heading">
+      <div>
+        <div class="chapter-label">Learn together</div>
+        <h2 id="brief-heading">Bring your own <em>question.</em></h2>
+        <p>Give this plan to a friend or an agent. It includes your next lesson, the experiments and a guide to checking the evidence.</p>
+        <label for="study-note">What else would you like to explore? <span>Optional</span></label>
+        <textarea rows="2" maxlength="550" id="study-note" autocomplete="off" placeholder="I play the cello. Can we try this with a string?"></textarea>
+        <p class="study-caption">Your question stays on this page. It appears in the brief you choose to copy or download, never in the plan link.</p>
+      </div>
+      <div class="study-paper">
+        <div class="chapter-label">Your brief</div>
+        <textarea rows="9" id="study-prompt" readonly aria-label="Study brief"></textarea>
+        <div class="study-links">
+          <button type="button" id="copy-study">Copy brief</button>
+          <button type="button" id="download-study">Download Markdown ↓</button>
+        </div>
+        <span id="brief-status" role="status"></span>
+      </div>
+    </section>
+    <section id="study-research" aria-labelledby="open-inquiry">
+      <div class="chapter-label">From learner to researcher</div>
+      <h2 id="open-inquiry"></h2>
+      <p>Write down what you expect and what would change your mind. Invite someone else to repeat the test. Keep the result even if your prediction fails.</p>
+      <div class="study-links">
+        <a href="{{ROOT}}/research/">Design a comparison →</a>
+        <a href="{{ROOT}}/contribute/#open-problems-heading">Find an open problem →</a>
+        <a href="https://greenloom.org/join#ways=volunteer&amp;guild=researchers">Find collaborators at Green Loom ↗</a>
+      </div>
+    </section>
+  </div>
+  {{STUDY_LIBRARY}}
+  <div class="study-links">
+    <a href="{{ROOT}}/curriculum/">Course catalogue →</a>
+    <a href="{{ROOT}}/data/curriculum.json">Curriculum JSON</a>
+    <a href="{{ROOT}}/agents/">For agents →</a>
+  </div>
+</article>

@@ -28,7 +28,9 @@
 <h1>Why the Pattern: Watching Vibration Flow<span class="subtitle">Genuine $96 \times 96$ 2D wave dynamics &mdash; propagation, reflection, and standing phase lock</span></h1>
 
 <p class="lead">
-  A standing mode is not static: waves constantly radiate from the driver, reflect off boundaries, and interfere. Every figure below runs the genuine 2D wave PDE $\partial_{tt} u = c^2 \nabla^2 u - \gamma \partial_t u$ on a $96 \times 96$ grid.
+  A line in the sand can look perfectly still while the surface on either side is moving. First follow a single disturbance to the boundary. Then send another one back at just the right time.
+</p>
+<p>The simulation uses a damped wave equation on a $96 \times 96$ grid. It models a membrane with fixed edges. A stiff metal plate bends differently, so its resonant frequencies can differ. The sand is a separate visual model of grains that move more in active regions.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -44,12 +46,12 @@
     <button type="button" id="arrive-drive">Start the driver</button>
     <button type="button" id="arrive-stop">Still the plate</button>
     <div class="control">
-      <label for="arrive-speed-slider">Slow motion <span class="val" id="arrive-speed-val">4&times;</span></label>
+      <label for="arrive-speed-slider">Steps per frame <span class="val" id="arrive-speed-val">4&times;</span></label>
       <input type="range" id="arrive-speed-slider" min="1" max="24" step="1" value="4">
     </div>
   </div>
   <figcaption>
-    Slow-motion clamped plate simulation. Tap once to watch a single ring reflect, or start the continuous driver.
+    Tap once to watch a single ring reflect, or start the continuous driver.
     <span id="arrive-readout" class="readout">still</span>
   </figcaption>
 </figure>
@@ -61,9 +63,10 @@
   <div class="controls" id="res-controls">
     <button type="button" id="res-on" class="primary">Drive at a resonance</button>
     <button type="button" id="res-off">Drive between resonances</button>
+    <button type="button" id="res-reset">Restart both</button>
   </div>
   <figcaption>
-    Same drive amplitude, two frequencies: resonant timing reinforces round-trips ($\sim 12.3\times$ stronger response) while off-resonance reflections cancel.
+    Both membranes start at rest and receive equal driving force amplitudes at the same point. The buttons switch the view. The curves show the running root mean square (RMS) displacement, sampled across the grid every 20 steps. Which drive builds up more motion by the end?
     <span id="res-readout" class="readout">&mdash;</span>
   </figcaption>
 </figure>
@@ -95,7 +98,7 @@
 <div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
 <div class="math-block" id="eq-wave-pde">
   <div class="eq-status-row">
-    <span class="status-pill identity">Algebraic Identity</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · Teaching model</span>
   </div>
   $$
   \htmlData{symbol=wave_accel}{\htmlClass{eq-symbol state}{\frac{\partial^2 u}{\partial t^2}}} \;=\; \htmlData{symbol=c2}{\htmlClass{eq-symbol param}{c^2}} \htmlData{symbol=lap_u}{\htmlClass{eq-symbol op}{\nabla^2 u}} - \htmlData{symbol=gamma_damp}{\htmlClass{eq-symbol param}{\gamma}} \htmlData{symbol=wave_vel}{\htmlClass{eq-symbol state}{\frac{\partial u}{\partial t}}} + \htmlData{symbol=f_drive}{\htmlClass{eq-symbol struct}{f_{\text{drive}}(x,y,t)}}

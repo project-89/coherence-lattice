@@ -83,6 +83,14 @@ export const STORY_STAGES = [
 const h = (sym, role, tex) => `\\htmlData{symbol=${sym}}{\\htmlClass{eq-symbol ${role}}{${tex}}}`;
 
 export const THEOREM_META = {
+  'Foundation.Rung0.SpineGauge.gauge_invariance': {
+    plain: 'Choose a different north at each site and adjust the links to match. The energy, local rates of turning and net turn around every closed path stay the same. The last part follows because each local change appears once with each sign.',
+    katex: `${h('dth_hol','state','\\Delta\\theta_{\\mathrm{hol}}')}^{\\prime}=${h('dth_hol','state','\\Delta\\theta_{\\mathrm{hol}}')}+ ${h('chi_gauge','param','\\chi')}_{0}-${h('chi_gauge','param','\\chi')}_{0}`,
+    exhibits: [
+      { label: 'Turn the compasses', href: '/lean/#compass-heading' },
+      { label: 'Explore parallel transport', href: '/curriculum/gauge-holonomy/sections/01-parallel-transport.html' },
+    ],
+  },
   'Foundation.Bessel.I1_pos': {
     plain: 'For any positive coupling K > 0, the first modified Bessel function I₁(K) is strictly positive, establishing that aligned neighbors always pull harder than anti-aligned neighbors.',
     katex: `${h('K','param','K')} > 0 \\implies ${h('I1_bessel','state','I_1(K)')} = \\frac{1}{\\pi}\\int_0^{\\pi/2} (e^{${h('K','param','K')}\\cos u} - e^{-${h('K','param','K')}\\cos u})\\cos u\\,du > 0`,

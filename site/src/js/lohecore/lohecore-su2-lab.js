@@ -12,32 +12,7 @@ import {
 
 registerTrack3Glossary();
 
-wireEquation('eq-lohecore-manifold', {
-  manifold: {
-    name: 'M_LC = S^{D/2−1} × SU(2)^{D/8} — LoheCore Product Manifold',
-    pronounce: 'M sub L C',
-    description: 'Factors representation geometry into a static semantic sphere S^{D/2−1} (atlas) and isometric spinor transport fibers SU(2)^{D/8}.',
-    link: '/curriculum/sections/07-rotation-groups.html',
-    linkLabel: 'Rotation Groups & SU(2) →',
-  },
-  clet: {
-    name: 'C_{≤t}^{(s)} = (1/t) Σ_{τ≤t} z_τ^{(s)} (z_τ^{(s)})^T — Causal Prefix Tensor',
-    pronounce: 'C less-or-equal t',
-    description: 'Running rank-one outer product across tokens τ ≤ t only. Computes nematic repulsion strictly causally with verified 0.0e+00 future leak.',
-    link: '/manifold/03-causal-steering-e1-e5.html',
-    linkLabel: 'Causal Prefix in Track 2 →',
-  },
-  gammanem: {
-    name: 'γ_nem — Nematic Anti-Collapse Repulsion Strength',
-    pronounce: 'gamma nematic',
-    description: 'Prevents purely attractive spherical Lohe updates from collapsing representations to rank-1 unison as depth S grows.',
-  },
-  zt: {
-    name: 'z_t^{(s)} ∈ S^{D/2−1} — Depth-s Token State on Base Sphere',
-    pronounce: 'z sub t at depth s',
-    description: 'Normalized state vector updated by tangential projection onto T_{z_t} S^{D/2−1} and retracted back onto the sphere.',
-  },
-});
+wireEquation('eq-lohecore-manifold');
 
 // ============================================================
 // FIG 1: Live Causal Prefix C_{<=t} Anti-Collapse & Zero-Leak Lab
@@ -71,7 +46,8 @@ wireEquation('eq-lohecore-manifold', {
         v[k] = Math.sin((t + 1) * (k + 1.3) * 0.71) + 0.4 * Math.cos(t * 1.9 - k);
       }
       if (perturbFuture && t === 11) {
-        for (let k = 0; k < D; k++) v[k] = -v[(k + 3) % D] * 2.5;
+        const original = v.slice();
+        for (let k = 0; k < D; k++) v[k] = -original[(k + 3) % D];
       }
       toks.push(normalize(v));
     }
@@ -184,7 +160,7 @@ wireEquation('eq-lohecore-manifold', {
     // Draw reference collapsed curve (gamma = 0)
     const savedGamma = gammaNem;
     gammaNem = 0;
-    const collapsed = integrateTrajectory(false).prCurve;
+    const collapsed = integrateTrajectory(futurePerturbed).prCurve;
     gammaNem = savedGamma;
 
     ctx.strokeStyle = palette.burgundy;
@@ -228,7 +204,7 @@ wireEquation('eq-lohecore-manifold', {
     ctx.font = '11px "SF Mono", monospace';
     ctx.fillText(`Active γ_nem = ${gammaNem.toFixed(1)} → PR(S=${maxDepth}) = ${finalPR.toFixed(2)}`, padL + 14, padT + 20);
     ctx.fillStyle = palette.burgundy;
-    ctx.fillText(`Unrepelled γ_nem = 0 → PR(S=${maxDepth}) = ${colPR.toFixed(2)} (collapse)`, padL + 14, padT + 38);
+    ctx.fillText(`Unrepelled γ_nem = 0 → PR(S=${maxDepth}) = ${colPR.toFixed(2)}`, padL + 14, padT + 38);
     ctx.fillStyle = palette.blue;
     ctx.fillText(
       `Perturb t=11 (||Δz_11||=${futureDelta.toFixed(2)}): max ||Δz_{≤${PROBE_T}}|| = ${maxPrefixLeak.toExponential(1)}`,
@@ -241,7 +217,7 @@ wireEquation('eq-lohecore-manifold', {
     ctx.fillText(`Depth step s = 0 → ${maxDepth}`, padL + pw / 2, padT + ph + 24);
 
     if (readout) {
-      readout.textContent = `γ_nem = ${gammaNem.toFixed(1)} · S = ${maxDepth} · PR = ${finalPR.toFixed(2)} (vs γ=0: ${colPR.toFixed(2)}) · future perturbed = ${futurePerturbed ? 'YES (t=11)' : 'no'} · prefix leak = ${maxPrefixLeak.toExponential(1)}`;
+      readout.textContent = `γ_nem = ${gammaNem.toFixed(1)} · S = ${maxDepth} · PR = ${finalPR.toFixed(2)} (vs γ=0: ${colPR.toFixed(2)}) · change at t=11 across runs = ${futureDelta.toFixed(3)} · future perturbed = ${futurePerturbed ? 'YES (t=11)' : 'no'} · prefix leak = ${maxPrefixLeak.toExponential(1)}`;
     }
   }
 
@@ -272,7 +248,7 @@ wireEquation('eq-lohecore-manifold', {
 })();
 
 // ============================================================
-// FIG 2: SU(2) Spinor Fiber vs Abelian T² Composition Lab
+// FIG 2: SU(2) Spinor Fiber vs Single axis Composition Lab
 // ============================================================
 (() => {
   const canvas = document.getElementById('canvas-su2-fiber');
@@ -337,16 +313,13 @@ wireEquation('eq-lohecore-manifold', {
 
     let v12, v21, commDist;
     if (showAbelian) {
-      // Abelian T^2: two rotations around same Z-axis commute identically
-      const q1 = quatFromAxisAngle([0, 0, 1], alphaDeg * DEG);
-      const q2 = quatFromAxisAngle([0, 0, 1], betaDeg * DEG);
+      // Two rotations about the same axis form an Abelian subgroup.
       // Apply planar rotation in x-z plane so motion is visible
       const qx1 = quatFromAxisAngle([0, 1, 0], alphaDeg * DEG);
       const qx2 = quatFromAxisAngle([0, 1, 0], betaDeg * DEG);
       v12 = quatRotateVec(quatMul(qx1, qx2), v0);
       v21 = quatRotateVec(quatMul(qx2, qx1), v0);
       commDist = Math.hypot(v12[0] - v21[0], v12[1] - v21[1], v12[2] - v21[2]);
-      void q1; void q2;
     } else {
       // Non-Abelian SU(2): g1 around X, g2 around Y
       const g1 = quatFromAxisAngle([1, 0, 0], alphaDeg * DEG);
@@ -364,7 +337,7 @@ wireEquation('eq-lohecore-manifold', {
       145,
       76,
       v12,
-      showAbelian ? 'Abelian T²: R_1 · R_2 v₀' : 'SU(2): g₁ · g₂ v₀',
+      showAbelian ? 'Single axis: R_1 · R_2 v₀' : 'SU(2): g₁ · g₂ v₀',
       palette.blue,
       `[${v12.map((x) => x.toFixed(2)).join(', ')}]`
     );
@@ -373,7 +346,7 @@ wireEquation('eq-lohecore-manifold', {
       145,
       76,
       v21,
-      showAbelian ? 'Abelian T²: R_2 · R_1 v₀' : 'SU(2): g₂ · g₁ v₀',
+      showAbelian ? 'Single axis: R_2 · R_1 v₀' : 'SU(2): g₂ · g₁ v₀',
       palette.orange,
       `[${v21.map((x) => x.toFixed(2)).join(', ')}]`
     );
@@ -382,13 +355,13 @@ wireEquation('eq-lohecore-manifold', {
     ctx.font = '600 12px "SF Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(
-      `||g₁g₂v₀ − g₂g₁v₀|| = ${commDist.toFixed(4)} (${showAbelian ? 'Abelian commute = 0' : 'non-Abelian SU(2) holonomy'})`,
+      `||g₁g₂v₀ − g₂g₁v₀|| = ${commDist.toFixed(4)} (${showAbelian ? 'Abelian commute = 0' : 'two-axis order effect'})`,
       W / 2,
       284
     );
 
     if (readout) {
-      readout.textContent = `fiber = ${showAbelian ? 'Abelian T²' : 'Non-Abelian SU(2)'} · α = ${alphaDeg.toFixed(0)}° · β = ${betaDeg.toFixed(0)}° · ||(g₁g₂ − g₂g₁)v₀|| = ${commDist.toFixed(4)}`;
+      readout.textContent = `fiber = ${showAbelian ? 'Single axis' : 'Non-Abelian SU(2)'} · α = ${alphaDeg.toFixed(0)}° · β = ${betaDeg.toFixed(0)}° · ||(g₁g₂ − g₂g₁)v₀|| = ${commDist.toFixed(4)}`;
     }
   }
 
@@ -409,7 +382,7 @@ wireEquation('eq-lohecore-manifold', {
   if (modeBtn) {
     modeBtn.addEventListener('click', () => {
       showAbelian = !showAbelian;
-      modeBtn.textContent = showAbelian ? 'Switch to Non-Abelian SU(2)' : 'Compare Abelian T²';
+      modeBtn.textContent = showAbelian ? 'Switch to Non-Abelian SU(2)' : 'Compare one axis';
       draw();
     });
   }
@@ -485,7 +458,7 @@ wireEquation('eq-lohecore-manifold', {
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19E: E1 PASS (p_holm=0.0080), E4 Z_math PASS (113.86 vs 123.30, p_holm=0.0013), E5 12L PASS (45.62 vs 46.29, p_holm=0.0349) · E2 & E3 (R_s dropped) FAIL · spinout HELD_PENDING_GATE19F';
+        readout.textContent = 'Gate 19E: E1 PASS (p_holm=0.0080), E4 Z_math PASS (113.86 vs 123.30, p_holm=0.0013), E5 12L PASS (45.62 vs 46.29, p_holm=0.0349) · E2 & E3 (R_s dropped) FAIL · historical hold · still on hold';
       }
     } else if (gateKey === 'gate19d') {
       const fam = g19.gate19d.prereg_family;
@@ -509,7 +482,7 @@ wireEquation('eq-lohecore-manifold', {
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19D: D5′ PASS (8/8 = 100% A₅ OOD128, p_holm=0 / exact 0.0039, 7/8 faithful SO(3) copies) · D1–D4 & D6′ FAIL · spinout HELD_PENDING_GATE19F';
+        readout.textContent = 'Gate 19D: D5′ PASS (8/8 = 100% A₅ OOD128, p_holm=0 / exact 0.0039, 7/8 faithful SO(3) copies) · D1–D4 & D6′ FAIL · historical hold · still on hold';
       }
     } else {
       // Gate 19C Opus Pass 4 Fail Breakdown

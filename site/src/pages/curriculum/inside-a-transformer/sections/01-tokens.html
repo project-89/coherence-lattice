@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Tokens and Embeddings",
+  "title": "Tokens and embeddings",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Every word as a direction on the sphere, encoding relational co-occurrence geography",
-  "description": "Section 1 of Inside a Transformer: drag token arrows, rank relational neighborhoods by cosine dot product, and watch context resolve ambiguity.",
+  "subtitle": "When does “cool” change direction?",
+  "description": "Move a token arrow and compare its nearest neighbours. Try two meanings of one word in a constructed example.",
   "prev": { "label": "Inside a Transformer", "href": "/curriculum/inside-a-transformer/" },
   "next": { "label": "02. Attention: Who Listens to Whom", "href": "/curriculum/inside-a-transformer/sections/02-attention.html" },
   "prerequisites": [
@@ -25,36 +25,36 @@
   <span class="section-num">section 01 / 04</span>
 </nav>
 
-<h1>Tokens and Embeddings<span class="subtitle">Every word becomes a unit direction, and direction encodes relational geometry</span></h1>
+<h1>Tokens and embeddings<span class="subtitle">What a word brings to a sentence, and what the sentence adds</span></h1>
 
 <p class="lead">
-  A transformer breaks text into pieces called <strong>tokens</strong> and looks up a vector (list of numbers) for each one. Direction is meaning: related concepts point along similar angles, scored by the dot product from <a href="{{ROOT}}/curriculum/sections/01-rotations.html">Primer 01</a>.
+  A <strong>token</strong> is one item in a model’s vocabulary. It can be a word, part of a word or even punctuation. The model looks it up in a table called an <strong>embedding</strong>. Each row is a list of numbers. With just two numbers, we can draw the list as an arrow.
 </p>
 
 {{PEDAGOGY_BOX}}
 
-<h2>1. A Token Is an Arrow in Meaning Space</h2>
+<h2>1. Give a word a direction</h2>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-token">
-  <canvas id="canvas-token" width="680" height="340"></canvas>
-  <figcaption>
-    Drag the arrowhead anywhere. The readout shows its coordinates and nearest direction. Real spaces use hundreds or thousands of coordinates instead of two.
+  <canvas id="canvas-token" aria-label="A movable direction and its nearest example word. Use left and right to turn the arrow, up and down to change its length." width="680" height="340"></canvas>
+  <figcaption>Use left and right to turn the arrow, up and down to change its length.
+    Move the arrowhead along one ray, then turn it. Which move changes its nearest neighbour? The score compares directions and ignores length. The zero vector has no direction.
     <span id="token-readout" class="readout">arrow = &mdash;</span>
   </figcaption>
 </figure>
 
-<h2>2. Neighborhoods: Meaning Comes in Clusters</h2>
+<h2>2. Who is close to whom?</h2>
 
 <p>
-  The lookup table assigning each word its direction is the <strong>embedding</strong>. Rather than being arbitrary, it encodes relational co-occurrence geography&mdash;the same equilibrium geometry that analytical spectral and Nematic Lohe methods construct directly via coherence geometry (<a href="{{ROOT}}/manifold/">Track 2</a>). Words with shared relational roles cluster into neighborhoods.
+  This little map places related words together by hand. Move the orange probe from the warm group towards the cold group. There is a boundary where the closest word changes abruptly, even though your hand moved smoothly. In a learned embedding the neighbourhoods are an empirical question. You can <a href="{{ROOT}}/manifold/01-platonic-rotation.html">test whether different maps share them</a>.
 </p>
 
 <figure class="interactive-panel" id="fig-hood">
-  <canvas id="canvas-hood" width="680" height="380"></canvas>
-  <figcaption>
-    Twelve words across three districts with one draggable orange probe. Ranking by cosine agreement moves whole semantic districts together.
+  <canvas id="canvas-hood" aria-label="A probe among hand-placed groups of related words. Use left and right to turn the arrow, up and down to change its length." width="680" height="380"></canvas>
+  <figcaption>Use left and right to turn the arrow, up and down to change its length.
+    The list ranks twelve words by cosine similarity to the probe. The words stay fixed. Try to get two of them to tie.
     <span id="hood-readout" class="readout">top = &mdash;</span>
   </figcaption>
 </figure>
@@ -62,18 +62,18 @@
 <h2>3. One Word, Many Contexts</h2>
 
 <p>
-  An isolated word like <em>cool</em> sits between its temperature and praise senses. Surrounding context pulls its working vector toward the matching district.
+  In “a cool evening in January”, <em>cool</em> describes temperature. In “that trick was so cool”, it expresses admiration. A model can begin with the same lookup in both cases and build a different working state from nearby tokens.
 </p>
 
 <figure class="interactive-panel" id="fig-context">
-  <canvas id="canvas-context" width="680" height="360"></canvas>
+  <canvas id="canvas-context" aria-label="The direction of cool in two sentences" width="680" height="360"></canvas>
   <div class="controls" id="context-controls">
     <button type="button" id="ctx-a" class="primary">&ldquo;a cool evening in January&rdquo;</button>
     <button type="button" id="ctx-b">&ldquo;that trick was so cool&rdquo;</button>
     <button type="button" id="ctx-reset">Reset</button>
   </div>
   <figcaption>
-    The static embedding for <code>cool</code> (dashed) sits between senses; context pulls the working vector (orange) into alignment.
+    The dashed arrow shows the lookup. The orange arrow moves towards a preset target for each sentence. The next lesson explores one way a model can combine clues for itself.
     <span id="ctx-readout" class="readout">context = none</span>
   </figcaption>
 </figure>
@@ -87,6 +87,11 @@
   \htmlData{symbol=cos_sim}{\htmlClass{eq-symbol struct}{\text{sim}(u, v)}} \;=\; \frac{\htmlData{symbol=dot_uv}{\htmlClass{eq-symbol op}{u \cdot v}}}{\htmlData{symbol=norm_uv}{\htmlClass{eq-symbol param}{\|u\|_2 \|v\|_2}}} \;=\; \htmlData{symbol=cos_sim}{\htmlClass{eq-symbol state}{\cos\theta_{uv}}}
   $$
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+    <span class="prov-note">Cosine similarity requires two nonzero vectors. Identical directions score 1, perpendicular directions 0 and opposite directions −1.</span>
   </div>
 </div>
+
+<details class="study-note">
+  <summary>What if I turn every arrow?</summary>
+  <p>Check <a href="{{ROOT}}/curriculum/sections/01-rotations.html">what rotations preserve</a>. Then try <a href="{{ROOT}}/manifold/">comparing two maps</a> that use different axes.</p>
+</details>

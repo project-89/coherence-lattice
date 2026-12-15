@@ -3,12 +3,13 @@
   "title": "The Arrow of Coherence",
   "track": "foundations",
   "trackLabel": "Track 1 · Core Law",
-  "subtitle": "Why a coherent system climbs in time — the constructive twin of the second law",
-  "description": "Comparing thermodynamic entropy increase dS/dt ≥ 0 against lawful coherence ascent dC/dt ≥ 0, with interactive legality toggling and Lean 4 scope boundaries.",
+  "subtitle": "Which quantity can we prove will grow?",
+  "description": "Compare diffusion with adaptive phase dynamics. Replay a disturbance and distinguish a noisy score from a theorem about free capital.",
   "prev": { "label": "§03 The Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" },
   "next": { "label": "§05 Memory and Basins", "href": "/foundations/sections/05-memory-basins.html" },
   "prerequisites": [
-    { "label": "§03 Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" }
+    { "label": "§03 Coherent Learning Rule", "href": "/foundations/sections/03-clr.html" },
+    { "label": "Gradients", "href": "/curriculum/maths/09-gradients.html" }
   ],
   "layerTags": ["intuition", "interactive", "formalism", "evidence", "boundary"],
   "scripts": ["/js/foundations/04-coherence-theorem.js"]
@@ -23,83 +24,57 @@
   <span class="section-num">section 04 / 05</span>
 </nav>
 
-<h1>The Arrow of Coherence<span class="subtitle">Why a lawful coherent system points opposite to thermodynamic dissipation</span></h1>
+<h1>The arrow of coherence<span class="subtitle">When can a quantity only climb?</span></h1>
 
-<p class="lead">
-  Everyone knows one arrow of time: leave an isolated gas alone and its disorder climbs&mdash;ink disperses in water, heat evens out, $dS/dt \ge 0$. That is the second law of thermodynamics.
-</p>
+<p class="lead">Drop ink into water. The cloud spreads. A few feet away, a crowd settles into a rhythm. How can one world make room for both kinds of change?</p>
 
 {{PEDAGOGY_BOX}}
 
-<div class="pedagogy-card">
-  <span class="layer-badge intuition">Layer 1 &middot; Intuition</span>
-  <p class="no-indent" style="margin-top:0.6em;">
-    There is a second arrow pointing the opposite way. Leave a <em>lawful, coupled, driven</em> lattice alone under the Coherent Learning Rule (<a href="{{ROOT}}/foundations/sections/03-clr.html#legality-conditions">L1&ndash;L4</a>) and its coherence capital $C = I_\phi \cdot \rho$ climbs. Bonds that cohere strengthen, phase-locked domains deepen, and structure organizes itself.
-  </p>
-</div>
+<p>We have to name what we measure. Count particles in one corner and you measure concentration. Compare small groups of clocks and you measure coordination. Both quantities can change while the second law of thermodynamics holds.</p>
 
-<h2>Two Arrows, Side by Side</h2>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
-
-<p>
-  On the left, 240 free particles diffuse from one corner as spatial occupancy entropy $S(t)$ rises. On the right, a $16 \times 16$ coupled oscillator lattice runs CLR dynamics as coherence capital $C(t)$ climbs. Uncheck <strong>legality on</strong> to inject noise past the L4 bound and watch the constructive arrow break.
-</p>
-
+<h2>Follow two histories</h2>
+<p>On the left, 240 dots take random steps. We divide the square into 64 boxes and ask how evenly they fill. On the right, 256 clocks influence their neighbours. Each bond follows the local part of the <a href="{{ROOT}}/foundations/sections/03-clr.html">Coherent Learning Rule</a>. Each clock also receives a small random push.</p>
 <figure class="interactive-panel" id="fig-two-arrows">
-  <canvas id="canvas-arrows" width="680" height="360"></canvas>
+  <canvas id="canvas-arrows" width="680" height="410" aria-label="Dots diffuse at left. Adaptive clock phases move at right. Two history lines track spread and coherence on a scale from zero to one."></canvas>
   <div class="controls">
     <button type="button" id="arrows-reset">Restart both</button>
-    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.92em;color:var(--text-soft);">
-      <input type="checkbox" id="legal-toggle" checked>
-      <span>legality on (L1&ndash;L4 respected)</span>
-    </label>
+    <button type="button" id="arrows-pause">Pause</button>
+    <label for="legal-toggle"><input type="checkbox" id="legal-toggle" checked> Gentle pushes</label>
   </div>
   <figcaption>
-    <strong>Left &mdash; dissipation:</strong> $dS/dt \ge 0$.
-    <strong>Right &mdash; building:</strong> $dC/dt \ge 0$ (measuring $I_\phi$ times the fraction of sites clearing the canonical PLM gate $\tau = R_0(K_{\text{BKT}}) \approx 0.303$). Uncheck legality to push noise past L4 and watch $C$ collapse.
-    <span id="arrows-readout" class="readout">C = 0.000 · S = 0.000</span>
+    Change the push strength to replay the same starting state and the same sequence of random draws. Only the clocks receive a different push. Pause and look for a dip in either trace. Sound maps the score to chord volume.
+    <span id="arrows-readout" class="readout"></span>
   </figcaption>
 </figure>
+<details>
+  <summary>How the two traces are computed</summary>
+  <p>At left $p_b$ is the fraction of dots in box $b$. The occupancy entropy $S=-\sum_{b:p_b&gt;0} p_b\log p_b/\log 64$ reaches one for a uniform distribution. This finite sample can fluctuate. It tells us how the dots occupy space, without measuring heat or the thermodynamic entropy of an isolated gas.</p>
+  <p>At right we multiply the positive part of neighbour agreement by circular diversity, as in <a href="{{ROOT}}/foundations/sections/02-capital.html">the previous experiment</a>. Every bond starts at 0.8 and updates once per step with $r=5.9$ and $\eta=0.5$. We add independent uniform phase pushes bounded by 0.02 radians or 0.45 radians. Changing that bound leaves the motion rule and all starting values alone.</p>
+</details>
 
-<h2>The Inequality</h2>
-
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
-
-<p>
-  Under <a href="{{ROOT}}/foundations/sections/03-clr.html#legality-conditions">legality L1&ndash;L4</a>, the intelligence flux $I(t) := dC/dt$ satisfies:
-</p>
-
+<h2>Where a proof begins</h2>
+<p>For a ball rolling downhill with strong friction, every small move can lower its potential energy. Reverse the sign of that energy and you have a score that climbs. Can we construct such a quantity even when a network changes its own bonds?</p>
 <div class="equation-block" id="eq-arrow">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code> &rarr;</a>
-    <span class="status-pill preliminary">Open / Unformalized</span>
+  <div class="eq-status-row"><span class="status-pill proven">PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code> →</a>
   </div>
   <div class="eq-display">
-    <span class="eq-symbol state" data-symbol="I">$I(t)$</span>
-    &nbsp;$:=$&nbsp;
-    <span class="eq-symbol state" data-symbol="dCdt">$\frac{dC}{dt}$</span>
-    &nbsp;$\ge$&nbsp;
-    <span class="eq-symbol op" data-symbol="zero">$0$</span>
+    <span class="eq-symbol state" data-symbol="I">$I_{\rm free}(t)$</span>
+    $:=$
+    <span class="eq-symbol state" data-symbol="dCdt">$\frac{d\mathcal{C}_{\rm free}}{dt}$</span>
+    <span class="eq-symbol op" data-symbol="zero">$\ge 0$</span>
   </div>
-  <p class="eq-prompt">Click each colored symbol to inspect its meaning.</p>
+  <p class="eq-prompt">Select the middle term to see what the proof counts.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
-    <span class="label">In words</span>
-    Coherence capital never decreases on average inside the legal corridor. Fixed points ($I = 0$) correspond to stable resting matter; climbing transients ($I &gt; 0$) correspond to self-organizing structure.
+    <span class="label">Why the sign is safe</span>
+    Under the theorem’s assumptions the derivative is a sum of squares with nonnegative weights. Every contribution is zero or positive.
   </div>
 </div>
+<p>The theorem studies <strong>amplitude free capital</strong>. It rewards alignment weighted by the amplitudes of the oscillators and their couplings, then subtracts the site potentials and bond costs. The graph is fixed, the couplings are positive and can change, the learning rate is nonnegative and the cost parameter is nonzero. The undriven Stuart–Landau units must follow the specified gradient dynamics with differentiable site potentials and the bonds must follow the amplitude-weighted local rule.</p>
+<p>Look back at the noisy clocks. Their phases receive external pushes, and the displayed score is the product of alignment and circular diversity. A dip there is compatible with the proof. Even two clocks moving into perfect unison lose all their circular diversity.</p>
 
-<div class="flag-callout">
-  <span class="flag-label">Honest Scope &amp; Lean 4 Boundary</span>
-  <span class="status-pill proven">PROVEN (Lean 4)</span>
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.capitalStorage_requires_freeEnergy"><code>capitalStorage_requires_freeEnergy</code> &rarr;</a> and
-  <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code> &rarr;</a> machine-verify thermodynamic capital bounds and Stuart&ndash;Landau/Kuramoto LaSalle energy descent with $0$ <code>sorry</code>. Meanwhile, the unrestricted composite-$\rho$ capital ascent theorem across dynamically restructuring graphs remains <span class="status-pill preliminary">Open / Unformalized</span>, conditioned explicitly on legality (L1&ndash;L4).
-</div>
-
-<h2>Why This Matters Downstream</h2>
-
-<p>
-  <strong>Stable matter</strong> is a fixed point ($I = 0$) holding a frozen phase-locked mode. <strong>Adaptive coherence</strong> is the lawful transient ($I &gt; 0$) navigating between modes. Section 05 shows how a frozen coupling field carves associative memory basins directly into the phase landscape.
-</p>
+<h2>What does structure cost?</h2>
+<p><span class="status-pill proven">PROVEN (Lean 4)</span>
+The <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CoherenceCapitalThermodynamics.capitalStorage_requires_freeEnergy">free energy bound</a> relates a calibrated increase in capital to stored nonequilibrium free energy. The calibration must be supplied separately. No conversion from the two bars above into joules follows from this experiment.</p>
+<p><span class="status-pill preliminary">HYPOTHESIS</span> Could a useful measure of organisation predict what a system can later remember? We need a test of recall to find out. Next, try giving a network only half a picture.</p>

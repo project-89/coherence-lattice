@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "LoheCore Architecture: S^{D/2-1} × SU(2)^{D/8}, Causal C_{≤t} & Gate 19",
+  "title": "LoheCore and causal routing",
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
-  "subtitle": "Product-Manifold Separation, Strictly Causal Anti-Collapse (0.0e+00 Leak), SU(2) Spinor Fibers, and Audited Gate 19C/D/E + 19F Hold",
-  "description": "LoheCore S^{D/2-1} x SU(2)^{D/8} Base x Fiber architecture, live causal prefix C_{<=t} anti-collapse and zero-leak simulator, SU(2) quaternion vs Abelian T^2 visualizer, Gate 19D/E wins (8/8 A_5, 45.62 vs 46.29 PPL), and honest Gate 19C FAIL (3/11, sep/dth retired, spinout HELD_PENDING_GATE19F).",
+  "subtitle": "Can a reader keep words distinct without seeing the future?",
+  "description": "Change a future token, test whether rotation order matters and inspect why the architecture stayed on hold after Gate 19C failed.",
   "wide": false,
   "prev": { "label": "Ch 04: Gate 18 Portable Memory", "href": "/lohecore/04-gate18-portable-memory.html" },
   "next": { "label": "Track 4: Living Mind", "href": "/mind/" },
@@ -26,32 +26,32 @@
   <span class="section-num">chapter 05 &middot; lohecore architecture</span>
 </nav>
 
-<h1>LoheCore Architecture<span class="subtitle">$S^{D/2-1} \times SU(2)^{D/8}$ Product Manifold, Causal Prefix $C_{\le t}$, and Audited Gate 19C–E Results</span></h1>
+<h1>LoheCore<span class="subtitle">Can a reader keep words distinct without seeing the future?</span></h1>
 
 <p class="lead">
-  <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> separates a static semantic atlas on $S^{D/2-1}$ (seeded analytically via <code>Z_math</code> spectral coordinates) from isometric $SU(2)^{D/8}$ spinor routing fibers, using a strictly causal <dfn class="glossary-term" data-term="causal_prefix_c">prefix nematic tensor</dfn> $C_{\le t}$ ($0.0\text{e+}00$ future leak) to prevent rank collapse across depth—presented alongside the full audited <code>Gate 19C–E</code> record, including <code>Gate 19C FAIL (3/11)</code> and the <code>HELD_PENDING_GATE19F</code> spin-out hold.
+  “She sat on the bank.” Add “of the river” and the picture changes. A reader predicting one word at a time must make its earlier predictions without that clue. How could we tell if a later word had quietly influenced an earlier state?
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch5-intuition">
-  <h2 id="ch5-intuition">1. Intuition &middot; Separating the Atlas from the Spinor Fiber</h2>
+  <h2 id="ch5-intuition">1. Keep an address and a way to move</h2>
   <div class="pedagogy-card">
     <p>
-      If you let purely attractive coupled oscillators update on one big hypersphere $S^{D-1}$, depth pulls every token toward the same cluster—collapsing active dimension (participation ratio <code>PR</code>) toward rank $1$. <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> separates two distinct geometric jobs onto a product manifold $\mathcal{M}_{\text{LC}} = S^{D/2-1} \times SU(2)^{D/8}$: a base sphere $S^{D/2-1}$ holds the static semantic atlas (anchored analytically via <code>Z_math</code> spectral coordinates without neural network retraining), while isometric spinor fibers $SU(2)^{D/8}$ carry position- and context-dependent routing.
+      <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> explored a split between a map of where concepts sit and a set of rotations that route information. The first experiment below isolates a problem for the map. Attraction can pull many distinct arrows into much the same direction.
     </p>
     <p>
-      To prevent collapse across depth without ever peeking at future tokens, a <dfn class="glossary-term" data-term="causal_prefix_c">causal prefix nematic tensor</dfn> $C_{\le t}$ accumulates only past directions $\tau \le t$ and gently repels redundant alignment—preserving full-rank expressivity with verified $0.0\text{e+}00$ future leakage.
+      A <dfn class="glossary-term" data-term="causal_prefix_c">prefix tensor</dfn> $C_{\le t}$ records which directions are already crowded, using only tokens through the current position. A push away from those directions can preserve variety. Could that help a reader remember what matters? A spread of arrows is only a first check.
     </p>
   </div>
 </section>
 
 <section aria-labelledby="ch5-interactive">
-  <h2 id="ch5-interactive">2. Interactive &middot; Causal Prefix $C_{\le t}$, $SU(2)$ Fibers &amp; Gate 19 Ledger</h2>
+  <h2 id="ch5-interactive">2. Look for two kinds of change</h2>
 
-  <h3>1. Live Causal Prefix $C_{\le t}$ Anti-Collapse &amp; Zero-Leak Simulator</h3>
+  <h3>Does information travel backwards?</h3>
   <p class="no-indent">
-    At $\gamma_{\text{nem}} = 0$, attractive spherical updates collapse <code>PR</code> toward $1$. Increase $\gamma_{\text{nem}}$ to watch $C_{\le t}$ preserve dimensionality across depth $S$, and press <strong>Perturb Future Token</strong> to verify that prefix states $\tau \le 7$ remain invariant to $0.0\text{e+}00$.
+    Set the repulsion to zero, then to 6. Compare the number of effective directions (PR) after several updates. Now perturb token 11. The full set of arrows can change. What about positions 0 through 7?
   </p>
 
   <figure class="interactive-panel" id="fig-causal-prefix">
@@ -68,18 +68,18 @@
       <button type="button" id="lc-perturb-btn" class="primary">Perturb Future Token $t=11$</button>
     </div>
     <figcaption>
-      Green: active causal prefix dynamics. Dashed pink: $\gamma_{\text{nem}} = 0$ rank collapse. Strictly causal $C_{\le t}$ enforces $0.0\text{e+}00$ future leakage.
+      The green curve measures the whole sequence. The dashed curve runs the same input with repulsion off. The leak check compares two runs of this small example, changing token 11 and measuring the largest change through position 7. The button chooses which run is plotted.
       <span class="readout" id="lc-prefix-readout">γ_nem = 6.0 · S = 12 · PR = 6.78 (vs γ=0: 1.00) · future perturbed = no · prefix leak = 0.0e+0</span>
     </figcaption>
   </figure>
 
-  <h3>2. Non-Abelian $SU(2)$ Spinor Fiber vs. Abelian $T^2$</h3>
+  <h3>Does the order of two turns matter?</h3>
   <p>
-    Unlike planar $U(1)$ / $T^2$ clocks that commute ($R_1 R_2 = R_2 R_1$), unit quaternions in $SU(2) \cong S^3$ compose non-commutatively ($g_1 g_2 \neq g_2 g_1$), allowing a single fiber coordinate to encode group-order structure such as $A_5 \hookrightarrow SO(3)$.
+    Hold a book flat. Turn it a quarter turn about its long edge, then a quarter turn about a fixed upright axis. Put it back and reverse the order. The drawing uses unit quaternions to try the same idea on a single arrow.
   </p>
 
   <figure class="interactive-panel" id="fig-su2-fiber">
-    <canvas id="canvas-su2-fiber" width="720" height="310" aria-label="Interactive SU(2) quaternion fiber composition vs Abelian T^2"></canvas>
+    <canvas id="canvas-su2-fiber" width="720" height="310" aria-label="Interactive SU(2) quaternion fiber composition compared with two turns about one axis"></canvas>
     <div class="controls">
       <div class="control">
         <label for="su2-alpha-slider"><span>Step angle $\alpha$</span> <span class="val" id="su2-alpha-val">75&deg;</span></label>
@@ -89,17 +89,17 @@
         <label for="su2-beta-slider"><span>Step angle $\beta$</span> <span class="val" id="su2-beta-val">65&deg;</span></label>
         <input id="su2-beta-slider" type="range" min="0" max="180" step="5" value="65">
       </div>
-      <button type="button" id="su2-mode-btn" class="primary">Compare Abelian $T^2$</button>
+      <button type="button" id="su2-mode-btn" class="primary">Compare one axis</button>
     </div>
     <figcaption>
-      Compares $g_1 g_2 v_0$ vs $g_2 g_1 v_0$ on $S^2$. Under $SU(2)$, orthogonal axes yield non-zero holonomy commutator; under Abelian $T^2$, the commutator vanishes.
+      Try 90° for both angles. The two orders put the arrow in different places when the axes differ. Use a common axis and they coincide. A zero gap for a particular arrow alone need not mean two rotations agree everywhere.
       <span class="readout" id="su2-readout">fiber = Non-Abelian SU(2) · α = 75° · β = 65°</span>
     </figcaption>
   </figure>
 
-  <h3>3. Audited Gate 19C / 19D / 19E Explorer</h3>
+  <h3>Did those properties lead to a better reader?</h3>
   <p class="no-indent">
-    Inspect the pre-registered arm comparisons hydrated from <code>lohecore_gate19</code> in <code>lohecore_compression.json</code>, separating Gate 19D/19E narrow wins from the Gate 19C failure and spin-out hold.
+    The demonstrations above test two properties in isolation. The Gate 19 experiments compared systems on actual tasks. Start with Gate 19C, then inspect what changed in 19D and 19E.
   </p>
   <figure class="interactive-panel" id="fig-gate19-ledger">
     <canvas id="canvas-gate19-ledger" width="720" height="330" aria-label="Audited Gate 19C, Gate 19D, and Gate 19E results from lohecore_compression.json"></canvas>
@@ -114,8 +114,8 @@
       </div>
     </div>
     <figcaption>
-      Directly hydrated from <code>lohecore_gate19</code> in <code>lohecore_compression.json</code>. Note that <code>Gate 19C</code> failed pre-registration (<code>3/11</code>) and spin-out remains <code>HELD_PENDING_GATE19F</code>.
-      <span class="readout" id="g19-readout">Gate 19E: 3/5 Holm PASS · spinout HELD_PENDING_GATE19F</span>
+      These records stop at Gate 19E. Gate 19C failed its registered program. Later comparisons include narrow successes, while the overall project remains on hold.
+      <span class="readout" id="g19-readout">Historical Gate 19E results. Three of five tests passed after Holm correction.</span>
     </figcaption>
   </figure>
 </section>
@@ -139,7 +139,7 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">In words</span>
-      <code>Z_math</code> seeds the base atlas directly from symmetric + skew spectral geometry ($S = (M + M^\top)/2$, $A = (M - M^\top)/2$) with zero gradient descent, while $C_{\le t}$ stabilizes recursive depth loops causally. Lean 4 proves the individual $SU(2)$ Riemannian flow, retraction invariance, and Hamiltonian equivalence; the composite <code>LoheCore</code> architecture and causal $C_{\le t}$ remain empirical/open (<code>HELD_PENDING_GATE19F</code>), and the attention-coupled term $G_{t,\text{att}}^{(s)}$ remains subject to the open <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html"><code>XFER-OSCILLATOR-IDENTIFICATION</code></a> boundary ($Q \neq K$, <code>0 Lean nodes</code>).
+      The formula counts tokens from 1. The demonstration labels them from 0. The first factor describes a direction on a sphere. The other factors encode rotations with unit quaternions. The Lean results linked below concern components of this construction. Whether they help on a task requires separate evidence. Extending equilibrium results to directed attention remains an <a href="{{ROOT}}/lohecore/01-transformer-anatomy.html">open XFER question</a>.
     </div>
     <div class="eq-provenance">
       <span>Lean 4:</span>
@@ -152,7 +152,7 @@
 </section>
 
 <section aria-labelledby="ch5-evidence">
-  <h2 id="ch5-evidence">4. Verified Ledger, Gate 19C Fail &amp; Spin-Out Hold</h2>
+  <h2 id="ch5-evidence">4. Why the project remains on hold</h2>
 
   <div class="flag-callout">
     <span class="flag-label">Mandatory Opus Pass 4 Disclosure · Gate 19C FAIL &amp; Spin-Out Hold</span>
@@ -200,8 +200,8 @@
         <tr>
           <td><strong>Spin-Out Status (<code>EXP-NEXT-07</code>)</strong></td>
           <td><span class="status-pill preliminary">HELD_PENDING_GATE19F</span></td>
-          <td>Awaiting <code>Gate 19F</code> ($2 \times 2$ + <code>Z_perm</code> + wall-clock parity)</td>
-          <td><code>1.29–1.34×</code> step-time overhead in <code>E5</code> still requires wall-clock parity closure before spin-out release.</td>
+          <td>The label at left records the decision through Gate 19E. Subsequent Gates 19F, 20B and 23A left the project on hold.</td>
+          <td>The E5 implementation took 1.29–1.34 times as long per step. Matching parameter count alone does not match elapsed time.</td>
         </tr>
       </tbody>
     </table>

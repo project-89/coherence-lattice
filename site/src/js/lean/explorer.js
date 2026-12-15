@@ -431,10 +431,102 @@ function injectScopedStyles() {
   document.head?.appendChild(st);
 }
 
-/**
- * Render the 5-part rich theorem inspector into a target container.
- */
-function renderRichInspector(container, n, { outEdges, inEdges, onOpenRegistry, onCopyLink, onClear }) {
+function sourceUrl(n, meta) {
+  const sha = n?.frontier_only ? meta.frontier_sha : meta.sha;
+  if (!n?.source_file || !/^[a-f0-9]{40}$/.test(sha)) return '';
+  return `https://github.com/project-89/Foundation/blob/${sha}/${n.source_file}${n.source_line ? '#L' + n.source_line : ''}`;
+}
+
+let sourceIndex;
+
+function wireSourceReader(reader, n, meta) {
+  if (!reader) return;
+  const revision = n.frontier_only ? meta.frontier_sha : meta.sha;
+  const raw = `https://raw.githubusercontent.com/project-89/Foundation/${revision}/${n.source_file}`;
+  const textLink = reader.querySelector('[data-module-text]');
+  const status = reader.querySelector('[data-source-status]');
+  const copyStatus = reader.querySelector('[data-brief-status]');
+  const brief = reader.querySelector('textarea');
+  const line = n.source_line;
+  const proof = n.kind === 'proven' && n.decl_kind === 'theorem';
+  textLink.href = raw;
+
+  reader.querySelector('[data-copy-brief]').addEventListener('click', async () => {
+    brief.value = [
+      `Help me read ${n.decl} in Foundation. The registry lists it as ${n.kind} (${n.decl_kind}).`,
+      `Open ${textLink.href} at line ${line}. ${textLink.href !== raw ? 'Alternate text at ' + raw + '. ' : ''}Cite ${sourceUrl(n, meta)}.`,
+      `First check the name and read the surrounding definitions. ${proof
+        ? 'Explain the hypotheses, conclusion and key proof step with a concrete example.'
+        : 'Explain the definition, where it enters as a premise and what still needs justification.'}`,
+      'Cite the lines you use. Separate module imports from dependencies of the declaration. Say what would require an experiment or a separate check of the implementation. If you cannot access the source, say so.',
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(brief.value);
+      copyStatus.textContent = 'Brief copied';
+    } catch {
+      brief.hidden = false;
+      brief.select();
+      copyStatus.textContent = 'Select and copy the brief below.';
+    }
+  });
+
+  // Wait for an explicit request. A registry-only build keeps the two pinned
+  // links and never initiates a cross-origin request on the reader's behalf.
+  reader.addEventListener('toggle', async () => {
+    if (!reader.open || reader.dataset.loaded) return;
+    reader.dataset.loaded = 'true';
+    try {
+      sourceIndex ??= fetch(resolveUrl('/data/lean_sources.json')).then(r => r.json())
+        .catch(error => { sourceIndex = null; throw error; });
+      const index = await sourceIndex;
+      const entry = index.declarations[n.decl];
+      const m = index.modules[entry?.module];
+      if (!m?.local_url || m.revision !== revision || m.file !== n.source_file || entry.line !== line) {
+        status.textContent = 'This edition links directly to Foundation. Open the pinned file below to read the source.';
+        return;
+      }
+      const url = resolveUrl(m.local_url);
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Source unavailable');
+      const lines = (await response.text()).split(/\r?\n/);
+      const start = line - 1;
+      if (!lines[start]?.includes(n.decl.split('.').at(-1))) throw new Error('Source line mismatch');
+      const license = index.licenses[revision];
+      const credit = reader.querySelector('[data-source-credit]');
+      credit.textContent = license.attribution + ' ';
+      const link = document.createElement('a');
+      link.href = resolveUrl(license.url);
+      link.textContent = license.spdx;
+      credit.append(link);
+      textLink.href = url;
+
+      // A window into the actual file, without guessing where a proof ends.
+      const pre = reader.querySelector('pre');
+      const more = reader.querySelector('[data-more-lines]');
+      const nextParagraph = lines.slice(start + 1, start + 32).findIndex(s => !s.trim());
+      let end = nextParagraph < 0 ? Math.min(start + 32, lines.length) : line + nextParagraph;
+      const hint = reader.querySelector('[data-reading-hint]');
+      hint.hidden = !proof || !lines.slice(start, end).join('\n').includes(':= by');
+      const show = () => {
+        status.textContent = `Lines ${line}–${end} of the module. Nearby declarations may appear here.`;
+        pre.querySelector('code').innerHTML = highlightLeanCode(lines.slice(start, end).join('\n'));
+        pre.hidden = false;
+        more.hidden = end >= lines.length;
+      };
+      more.addEventListener('click', () => {
+        end = Math.min(end + 48, lines.length);
+        show();
+        pre.focus({ preventScroll: true });
+      });
+      show();
+    } catch {
+      status.textContent = 'The local source could not be loaded. Follow the pinned links below or reopen to retry.';
+      delete reader.dataset.loaded;
+    }
+  });
+}
+
+function renderRichInspector(container, n, { meta, outEdges, inEdges, onOpenRegistry, onCopyLink, onClear }) {
   if (!container || !n) return;
   const isAssumed = n.kind === 'assumed';
   const enrich = getTheoremEnrichment(n);
@@ -451,6 +543,7 @@ function renderRichInspector(container, n, { outEdges, inEdges, onOpenRegistry, 
     ? `${escapeHtml(n.source_file)}${n.source_line ? `:${n.source_line}` : ''}`
     : escapeHtml(n.module || '');
 
+  const source = sourceUrl(n, meta);
   const formatModList = (modIds) => {
     if (!modIds || modIds.length === 0) return '<em>none</em>';
     const preview = modIds.slice(0, 8).map((id) => `<code>${escapeHtml(id)}</code>`).join(', ');
@@ -464,34 +557,52 @@ function renderRichInspector(container, n, { outEdges, inEdges, onOpenRegistry, 
         <span class="status-pill ${isAssumed ? 'preliminary' : 'proven'}">${escapeHtml(n.kind)}</span>
         <span class="status-pill identity">Rung ${n.rung}</span>
         <span class="status-pill identity">${escapeHtml(n.decl_kind || 'theorem')}</span>
-        ${n.frontier_only ? '<span class="status-pill measured">feat/living-mind-frontier (+57)</span>' : '<span class="status-pill identity">canonical spine</span>'}
+        ${n.frontier_only ? '<span class="status-pill measured">frontier</span>' : '<span class="status-pill identity">canonical spine</span>'}
       </div>
       <div class="lean-axiom-badge ${isAssumed ? 'assumed' : ''}">
         ${isAssumed
-          ? 'ASSUMED PREMISE &middot; K_BKT = 2/&pi; &middot; sorry: false'
+          ? `ASSUMED PREMISE &middot; sorry: ${String(n.sorry)}`
           : `${axioms} &middot; 0 sorry &middot; 0 custom axioms`}
       </div>
     </div>
 
     <div class="lean-inspector-grid">
       <div class="lean-inspector-section">
-        <div class="lean-inspector-label">1 &middot; Plain-English Meaning</div>
+        <div class="lean-inspector-label">In words</div>
         <div>${proseHtml || escapeHtml(n.title)}</div>
       </div>
 
       ${enrich.katexFormula ? `
       <div class="lean-inspector-section">
-        <div class="lean-inspector-label">2 &middot; Mathematical Formulation</div>
+        <div class="lean-inspector-label">In symbols</div>
         <div class="lean-katex-box" style="overflow-x:auto;padding:4px 0;">$$${enrich.katexFormula}$$</div>
       </div>` : ''}
 
       <div class="lean-inspector-section">
-        <div class="lean-inspector-label">3 &middot; Verified Lean 4 Statement &nbsp;&middot;&nbsp; <code>${sourceLoc}</code></div>
+        <div class="lean-inspector-label">Lean 4 statement &nbsp;&middot;&nbsp; ${source ? `<a href="${escapeHtml(source)}"><code>${sourceLoc}</code> ↗</a>` : `<code>${sourceLoc}</code>`}</div>
+        ${source && n.source_line ? `
+        <details class="lean-source-reader">
+          <summary>Read the ${!isAssumed && n.decl_kind === 'theorem' ? 'proof' : 'definition'} in context</summary>
+          <div data-reading-hint hidden>Look for <code>:= by</code>. What comes before it is the claim. What follows gives Lean the steps to check it.</div>
+          <div data-source-status role="status">Opening the pinned source…</div>
+          <pre class="lean-code" tabindex="0" aria-label="Lean source excerpt" hidden><code></code></pre>
+          <div class="lean-insp-actions">
+            <button type="button" data-more-lines hidden>Show more lines</button>
+            <a data-module-text>Full module as text</a>
+            <a href="${escapeHtml(source)}">Line ${n.source_line} on GitHub ↗</a>
+          </div>
+          <small data-source-credit></small>
+          <div class="lean-insp-actions">
+            <button type="button" data-copy-brief>Copy brief for my agent</button>
+            <span role="status" data-brief-status></span>
+          </div>
+          <textarea rows="6" aria-label="Brief for your agent" readonly hidden></textarea>
+        </details>` : ''}
         <pre class="lean-code"><code>${highlightLeanCode(n.signature)}</code></pre>
       </div>
 
       <div class="lean-inspector-section">
-        <div class="lean-inspector-label">4 &middot; Axiom Certificate &amp; Module Provenance</div>
+        <div class="lean-inspector-label">Axioms and module imports</div>
         <div style="font-size:0.86em;color:var(--text-soft);">
           Module: <code>${escapeHtml(n.module)}</code> &middot;
           Root role: <code>${escapeHtml(n.root)}</code> &middot;
@@ -499,13 +610,14 @@ function renderRichInspector(container, n, { outEdges, inEdges, onOpenRegistry, 
           <code>sorry: ${String(n.sorry)}</code>
         </div>
         <div class="lean-dep-list">
+          <div>These links show which files import one another. An individual proof may use only a few of their results.</div>
           <div><strong>Module imports (${outs.length}):</strong> ${formatModList(outs)}</div>
           <div><strong>Imported by (${ins.length}):</strong> ${formatModList(ins)}</div>
         </div>
       </div>
 
       <div class="lean-inspector-section">
-        <div class="lean-inspector-label">5 &middot; Interactive Exhibits Underpinned</div>
+        <div class="lean-inspector-label">Explore the idea</div>
         <div class="lean-exhibit-links">
           ${enrich.exhibits
             .map((ex) => `<a class="lean-exhibit-link" href="${resolveUrl(ex.href)}">${escapeHtml(ex.label)} &rarr;</a>`)
@@ -523,6 +635,7 @@ function renderRichInspector(container, n, { outEdges, inEdges, onOpenRegistry, 
   `;
 
   renderMath(container);
+  wireSourceReader(container.querySelector('.lean-source-reader'), n, meta);
   const katexBox = container.querySelector('.lean-katex-box');
   if (katexBox) wireEquation(katexBox, {});
 
@@ -570,13 +683,14 @@ function attachSvgPanZoom(svg, { baseW, getBaseH, getState, setState, onApply })
     if (!rect.width || !rect.height) return;
     const st = getState();
     const baseH = getBaseH();
-    const viewW = baseW / st.zoom;
+    const w = baseW();
+    const viewW = w / st.zoom;
     const viewH = baseH / st.zoom;
     const dx = ((e.clientX - startClientX) / rect.width) * viewW;
     const dy = ((e.clientY - startClientY) / rect.height) * viewH;
     setState({
       zoom: st.zoom,
-      panX: Math.max(-baseW * 0.45, Math.min(baseW * 0.45, startPanX - dx)),
+      panX: Math.max(-w * 0.45, Math.min(w * 0.45, startPanX - dx)),
       panY: Math.max(-baseH * 0.45, Math.min(baseH * 0.45, startPanY - dy)),
     });
     onApply();
@@ -609,6 +723,7 @@ export async function mountLeanExplorer(rootEl) {
 
   rootEl.innerHTML = `
     <div class="lean-shell" data-lean-explorer>
+      <details class="proof-notes"><summary>What has Lean checked?</summary>
       <div class="axiom-banner" aria-label="Verified Axiom Certificate">
         <div class="axiom-banner-main">
           <div class="axiom-banner-title" id="lean-banner-title">
@@ -620,11 +735,12 @@ export async function mountLeanExplorer(rootEl) {
         </div>
         <div class="axiom-banner-pills">
           <span class="status-pill proven">propext &middot; choice &middot; Quot.sound</span>
-          <span class="status-pill identity">0 sorry</span>
-          <span class="status-pill preliminary">1 assumed: K_BKT</span>
+          <span id="lean-assumptions" class="status-pill preliminary"></span>
         </div>
       </div>
 
+      </details>
+      <details class="proof-notes"><summary>Choose a starting point by subject</summary>
       <div class="story-spine" id="lean-story-spine" role="region" aria-label="6-Stage Proof Story Spine">
         ${STORY_STAGES.map(
           (st) => `
@@ -640,20 +756,21 @@ export async function mountLeanExplorer(rootEl) {
         ).join('')}
       </div>
 
+      </details>
       <div class="lean-tabs" role="tablist" aria-label="Lean 4 Explorer Views">
-        <button type="button" class="filter-chip active" role="tab" aria-selected="true" data-lean-view="dag" id="lean-tab-dag">View A · Module Constellation</button>
-        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-lean-view="keystone" id="lean-tab-keystone">View B · Keystone Subgraph</button>
-        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-lean-view="registry" id="lean-tab-registry">View C · Verified Registry</button>
+        <button type="button" class="filter-chip active" role="tab" aria-selected="true" data-lean-view="dag" id="lean-tab-dag">File map</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-lean-view="keystone" id="lean-tab-keystone">Key theorems</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-lean-view="registry" id="lean-tab-registry">Search the registry</button>
       </div>
       <div class="lean-status-bar" id="lean-status-bar">Loading verified Foundation Lean 4 registry…</div>
 
       <section class="lean-panel" data-lean-panel="dag">
         <div class="lean-dag-toolbar">
           <div class="control" style="flex:1 1 310px;max-width:360px;">
-            <label for="dag-group-filter"><span>Mathematical Tier / Group</span></label>
+            <label for="dag-group-filter"><span>Which files?</span></label>
             <select id="dag-group-filter">
               <option value="all">Full Mathematical Spine (Spine → Rung 2)</option>
-              <option value="SpinePrimitives">Spine Primitives (MotherPrimitive, Kuramoto, Bessel, CLR)</option>
+              <option value="SpinePrimitives" selected>First principles</option>
               <option value="Rung0_Substrate">Rung 0 · Substrate, Manifold, Acoustic &amp; GoC Modules</option>
               <option value="Rung1_EM_2D">Rung 1 · 2D EM / K_BKT Wall</option>
               <option value="Rung2_Matter_3D">Rung 2 · 3D/4D Matter &amp; Emergent Gravity</option>
@@ -662,7 +779,7 @@ export async function mountLeanExplorer(rootEl) {
           </div>
           <label class="lean-check">
             <input type="checkbox" id="dag-show-infra">
-            <span>Show Lean tooling &amp; 0-node files (<code>Meta</code>, <code>FrozenRootFlags</code>)</span>
+            <span>Show supporting files</span>
           </label>
           <div class="lean-zoom-group">
             <button type="button" id="dag-zoom-in" aria-label="Zoom in DAG">+</button>
@@ -672,22 +789,22 @@ export async function mountLeanExplorer(rootEl) {
           </div>
         </div>
         <div style="font-size:0.84em;color:var(--text-soft);margin-bottom:6px;">
-          Hover or click any module pill to highlight its import dependencies and inspect its verified theorems.
-          Looking for the 18-organ Living Mind architecture? <a href="${resolveUrl('/mind/sections/04-living-mind-arch.html')}">Explore the interactive Living Mind Organ Flow &rarr;</a>
+          Select a file to see what it depends on and what it proves.
+          <a href="${resolveUrl('/mind/sections/04-living-mind-arch.html')}">See the organs of Living Mind &rarr;</a>
         </div>
         <div class="lean-dag-stage" id="dag-stage">
-          <svg id="lean-dag-svg" viewBox="0 0 1120 620" role="img" aria-label="Interactive Foundation Lean 4 Module Dependency Constellation"></svg>
-          <div class="lean-stage-hint">Drag to pan &middot; +/- or Shift+Scroll to zoom &middot; Gold/Cyan arc = Mother Spine</div>
+          <svg id="lean-dag-svg" viewBox="0 0 1120 620" role="group" aria-label="Interactive Foundation Lean 4 Module Dependency Constellation"></svg>
+          <div class="lean-stage-hint">Lines show imports. Drag to pan and use + or − to zoom.</div>
         </div>
         <div class="lean-inspector" id="dag-inspector">
-          Click any module pill above to inspect its source file, theorem count, import neighborhood, and sample Lean 4 statements.
+          Try SpineGauge. It contains the theorem about the three compasses.
         </div>
       </section>
 
       <section class="lean-panel" data-lean-panel="keystone" hidden>
         <div class="lean-dag-toolbar">
           <div class="control" style="max-width:300px;">
-            <label for="ks-pillar-filter"><span>Paradigm Pillar Filter</span></label>
+            <label for="ks-pillar-filter"><span>Choose a subject</span></label>
             <select id="ks-pillar-filter">
               <option value="all">All Keystone Theorems</option>
               <option value="bessel">Rung 1–2 · Bessel, BKT &amp; Diamond z=4</option>
@@ -704,18 +821,18 @@ export async function mountLeanExplorer(rootEl) {
           </div>
         </div>
         <div class="lean-dag-stage" id="ks-stage">
-          <svg id="lean-keystone-svg" viewBox="0 0 1120 680" role="img" aria-label="Keystone Paradigm Spine Subgraph"></svg>
+          <svg id="lean-keystone-svg" viewBox="0 0 1120 680" role="group" aria-label="Keystone Paradigm Spine Subgraph"></svg>
           <div class="lean-stage-hint">Drag to pan &middot; Click any keystone star for math + Lean 4 code</div>
         </div>
         <div class="lean-inspector" id="keystone-inspector">
-          Click any node in the Keystone Spine to inspect its Plain-English meaning, rendered KaTeX math, syntax-highlighted Lean 4 statement, axiom certificate, and exhibit links.
+          Choose a star to read its theorem in plain English and in Lean.
         </div>
       </section>
 
       <section class="lean-panel" data-lean-panel="registry" hidden>
         <div class="search-bar">
           <label for="lean-search-input" class="sr-only" style="position:absolute;left:-9999px;">Search Lean declarations</label>
-          <input id="lean-search-input" data-lean-search class="search-input" type="search" placeholder="Search decls, docstrings, signatures, or modules…" autocomplete="off">
+          <input id="lean-search-input" data-lean-search class="search-input" type="search" placeholder="Search by name, idea or file…" autocomplete="off">
           <span class="readout" id="lean-reg-count" data-lean-count>0 matching</span>
           <button type="button" id="lean-reset-filters">Reset Filters</button>
         </div>
@@ -734,7 +851,7 @@ export async function mountLeanExplorer(rootEl) {
             <select id="lean-filter-kind" data-lean-filter="kind">
               <option value="all">All Kinds (proven + assumed)</option>
               <option value="proven">proven</option>
-              <option value="assumed">assumed (1 explicit premise)</option>
+              <option value="assumed">assumed</option>
             </select>
           </div>
           <div class="control">
@@ -806,6 +923,17 @@ export async function mountLeanExplorer(rootEl) {
   const allEdges = [...edges, ...frontierEdges];
 
   const nodeByDecl = new Map(nodes.map((n) => [n.decl, n]));
+  const signature = document.getElementById('compass-signature');
+  if (signature) {
+    const theorem = nodeByDecl.get('Foundation.Rung0.SpineGauge.gauge_invariance');
+    const record = document.getElementById('compass-record');
+    const names = (meta.assumed_decls || []).map(name => name.split('.').pop());
+    record.textContent = `Rung 0 contains ${meta.rung0_count.toLocaleString()} declarations, including the compass theorem. `
+      + (names.length ? `The registry labels ${names.join(', ')} as assumed. ` : '');
+    if (theorem?.signature) signature.textContent = theorem.signature;
+    const url = sourceUrl(theorem, meta);
+    if (url) document.getElementById('compass-source').href = url;
+  }
   const nodesByModule = new Map();
   for (const n of nodes) {
     if (!nodesByModule.has(n.module)) nodesByModule.set(n.module, []);
@@ -835,7 +963,7 @@ export async function mountLeanExplorer(rootEl) {
 
   const bannerTitle = rootEl.querySelector('#lean-banner-title');
   if (bannerTitle) {
-    bannerTitle.innerHTML = `${totalProven.toLocaleString()} proven theorems + ${totalAssumed} explicitly assumed constant (<code>K_BKT = 2/π</code>), <code>${meta.sorry ?? 0} sorry</code>, 0 custom Lean axioms`;
+    bannerTitle.innerHTML = `${totalProven.toLocaleString()} proven declarations, ${totalAssumed} assumed, <code>${meta.sorry ?? 0} sorry</code>, 0 custom Lean axioms`;
   }
   const bannerSub = rootEl.querySelector('#lean-banner-sub');
   if (bannerSub) {
@@ -845,12 +973,9 @@ export async function mountLeanExplorer(rootEl) {
       : `100% standard Lean 4 / Mathlib axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) &middot; <strong>${totalNodes.toLocaleString()}</strong> unified nodes across <code>${fileCount}</code> <code>.lean</code> files &amp; <code>${edgeCount.toLocaleString()}</code> import edges synced from ${branchBadge}.`;
   }
 
-  const tabDag = rootEl.querySelector('#lean-tab-dag');
-  if (tabDag) tabDag.textContent = `View A · Module Constellation (${fileCount} files / ${edgeCount.toLocaleString()} edges)`;
-  const tabKs = rootEl.querySelector('#lean-tab-keystone');
-  if (tabKs) tabKs.textContent = `View B · Keystone Subgraph (${keystoneIds.length})`;
-  const tabReg = rootEl.querySelector('#lean-tab-registry');
-  if (tabReg) tabReg.textContent = `View C · Verified Registry (${totalNodes.toLocaleString()})`;
+  const assumptions = rootEl.querySelector('#lean-assumptions');
+  if (totalAssumed) assumptions.textContent = (meta.assumed_decls || []).join(', ') || `${totalAssumed} assumed`;
+  else assumptions.remove();
 
   // Dynamically hydrate Keystone filter, DAG group counts, Story Spine stats & Registry counts
   const ksAllOpt = rootEl.querySelector('#ks-pillar-filter option[value="all"]');
@@ -868,6 +993,8 @@ export async function mountLeanExplorer(rootEl) {
 
   const kindProvenOpt = rootEl.querySelector('#lean-filter-kind option[value="proven"]');
   if (kindProvenOpt) kindProvenOpt.textContent = `proven (${totalProven.toLocaleString()})`;
+  const kindAssumedOpt = rootEl.querySelector('#lean-filter-kind option[value="assumed"]');
+  if (kindAssumedOpt) kindAssumedOpt.textContent = `assumed (${totalAssumed})`;
   const rootCounts = new Map();
   for (const n of nodes) rootCounts.set(n.root, (rootCounts.get(n.root) || 0) + 1);
   rootEl.querySelectorAll('#lean-filter-root option').forEach((opt) => {
@@ -899,11 +1026,7 @@ export async function mountLeanExplorer(rootEl) {
   }
 
   const bar = rootEl.querySelector('#lean-status-bar');
-  if (bar) {
-    bar.innerHTML = frontierCount > 0
-      ? `<strong>${totalNodes.toLocaleString()}</strong> total nodes: <strong>${totalProven.toLocaleString()}</strong> proven + <strong>${totalAssumed}</strong> assumed <code>K_BKT</code> (<strong>${meta.sorry ?? 0}</strong> <code>sorry</code>) &middot; Canonical: <strong>${(meta.node_count ?? nodes.length).toLocaleString()}</strong> across <strong>${fileCount}</strong> files &amp; <strong>${edgeCount.toLocaleString()}</strong> edges + <strong>+${frontierCount}</strong> frontier`
-      : `<strong>${totalNodes.toLocaleString()}</strong> unified nodes: <strong>${totalProven.toLocaleString()}</strong> proven + <strong>${totalAssumed}</strong> assumed <code>K_BKT</code> (<strong>${meta.sorry ?? 0}</strong> <code>sorry</code>) &middot; <strong>${fileCount}</strong> <code>.lean</code> files &amp; <strong>${edgeCount.toLocaleString()}</strong> module import edges &middot; <code>project-89/Foundation ${escapeHtml(meta.branch || 'main')}${shaShort ? ' @ ' + escapeHtml(shaShort) : ''}</code>`;
-  }
+  if (bar) bar.textContent = '';
 
   const tabs = rootEl.querySelectorAll('[data-lean-view]');
   const panels = rootEl.querySelectorAll('[data-lean-panel]');
@@ -915,6 +1038,7 @@ export async function mountLeanExplorer(rootEl) {
       const on = t.dataset.leanView === view;
       t.classList.toggle('active', on);
       t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
     });
     panels.forEach((p) => {
       p.hidden = p.dataset.leanPanel !== view;
@@ -924,22 +1048,49 @@ export async function mountLeanExplorer(rootEl) {
     else if (view === 'registry') renderRegistry();
   }
 
-  tabs.forEach((t) => t.addEventListener('click', () => setView(t.dataset.leanView)));
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    panel.id = tab.id + '-panel';
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    tab.setAttribute('aria-controls', panel.id);
+    tab.addEventListener('click', () => setView(tab.dataset.leanView));
+    tab.addEventListener('keydown', event => {
+      const dest = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (dest == null) return;
+      event.preventDefault();
+      const next = tabs[(dest + tabs.length) % tabs.length];
+      setView(next.dataset.leanView);
+      next.focus();
+    });
+  });
 
   const copyNodeLink = async (n) => {
     const deepUrl = `${window.location.origin}${window.location.pathname}?node=${encodeURIComponent(n.decl)}`;
     try {
-      await navigator.clipboard?.writeText(deepUrl);
+      await navigator.clipboard.writeText(deepUrl);
       return true;
     } catch {
       return false;
     }
   };
 
+  function wireGraphButton(g, label) {
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', label);
+    g.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      }
+    });
+  }
+
   // =========================================================================
   // VIEW A: Architectural Blueprint Module Constellation (Zero-Flicker Class Highlight)
   // =========================================================================
-  const DAG_W = 1120;
+  let DAG_W = 1120;
   let dagContentH = 620;
   const dagSvg = rootEl.querySelector('#lean-dag-svg');
   const dagGroupSel = rootEl.querySelector('#dag-group-filter');
@@ -955,7 +1106,7 @@ export async function mountLeanExplorer(rootEl) {
   let dagObsCache = leanObsPalette();
 
   const isSpineMod = (m) =>
-    /\.MotherPrimitive$|\.MotherSpine$|\.MotherSpineSU2SL$|\.Spine$|\.Kuramoto$|\.Bessel$|\.BesselFamily$|\.R0Monotone$|\.R0Interval$|\.CLR$/.test(
+    /\.SpineGauge$|\.MotherPrimitive$|\.MotherSpine$|\.MotherSpineSU2SL$|\.Spine$|\.Kuramoto$|\.Bessel$|\.BesselFamily$|\.R0Monotone$|\.R0Interval$|\.CLR$/.test(
       m.id
     );
 
@@ -1008,7 +1159,7 @@ export async function mountLeanExplorer(rootEl) {
   }
 
   attachSvgPanZoom(dagSvg, {
-    baseW: DAG_W,
+    baseW: () => DAG_W,
     getBaseH: () => dagContentH,
     getState: () => dagView,
     setState: (s) => {
@@ -1031,7 +1182,10 @@ export async function mountLeanExplorer(rootEl) {
   });
 
   function inspectDagModule(m) {
-    const modNodes = nodesByModule.get(m.id) || [];
+    const modNodes = [...(nodesByModule.get(m.id) || [])];
+    // Surface the introductory example even if a module has many entries.
+    const example = modNodes.findIndex(n => n.decl.endsWith('.SpineGauge.gauge_invariance'));
+    if (example > 0) modNodes.unshift(...modNodes.splice(example, 1));
     const ins = inEdges.get(m.id) || [];
     const outs = outEdges.get(m.id) || [];
     const isInfra = Boolean(m.is_infra || m.is_zero_node);
@@ -1039,14 +1193,14 @@ export async function mountLeanExplorer(rootEl) {
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
         <div>
           <strong>Module:</strong> <code>${escapeHtml(m.id)}</code>
-          <span class="status-pill ${m.frontier_only ? 'measured' : isInfra ? 'preliminary' : 'proven'}">${escapeHtml(m.frontier_only ? 'frontier +57' : m.rung_group)}</span>
+          <span class="status-pill ${m.frontier_only ? 'measured' : isInfra ? 'preliminary' : 'proven'}">${escapeHtml(m.frontier_only ? 'frontier' : m.rung_group)}</span>
         </div>
         <div style="font-family:var(--font-mono);font-size:0.78em;color:var(--text-faint);">
           <code>${escapeHtml(m.path)}</code>
         </div>
       </div>
       <div style="margin-top:6px;font-size:0.88em;color:var(--text-soft)">
-        Verified declarations: <strong>${modNodes.length}</strong> &middot;
+        Declarations: <strong>${modNodes.length}</strong> &middot;
         Imports: <strong>${outs.length}</strong> &middot;
         Imported by: <strong>${ins.length}</strong>
         ${isInfra ? ' &middot; <em>Lean internal metadata/infrastructure module</em>' : ''}
@@ -1078,22 +1232,44 @@ export async function mountLeanExplorer(rootEl) {
         const slot = dagInsp.querySelector('#dag-inline-decl');
         if (n && slot) {
           slot.style.marginTop = '10px';
-          renderRichInspector(slot, n, {
+          renderRichInspector(slot, n, { meta,
             outEdges,
             inEdges,
             onOpenRegistry: (node) => focusNodeByDecl(node.decl),
             onCopyLink: copyNodeLink,
           });
+          slot.scrollIntoView({ block: 'start' });
         }
       });
     });
   }
+
+  // Positions for the introductory map only. The links always come from
+  // the pinned import graph. Fold to two columns on narrower screens.
+  const firstMap = {
+    Bessel: [209, 204, 170, 117],
+    BesselFamily: [173, 65, 82, 40],
+    R0Interval: [96, 338, 254, 196],
+    R0Monotone: [312, 349, 254, 40],
+    CLR: [416, 207, 82, 196],
+    Spine: [626, 207, 82, 278],
+    SpineGauge: [610, 352, 82, 360],
+    Kuramoto: [568, 65, 254, 278],
+    MotherPrimitive: [858, 65, 254, 360],
+    MotherSpine: [868, 207, 82, 448],
+    MotherSpineSU2SL: [979, 352, 254, 448],
+  };
+  const narrowMap = matchMedia('(max-width: 870px)');
 
   function renderDag() {
     while (dagSvg.firstChild) dagSvg.removeChild(dagSvg.firstChild);
     const obs = leanObsPalette();
     const groupFilter = dagGroupSel?.value || 'all';
     const showInfra = Boolean(dagInfraChk?.checked);
+    const first = groupFilter === 'SpinePrimitives';
+    const compact = first && narrowMap.matches;
+    DAG_W = compact ? 336 : 1120;
+    dagSvg.classList.toggle('first-map', first);
 
     const pool = groupFilter === 'Frontier' ? frontierModules : allModules;
     const filteredMods = pool
@@ -1114,7 +1290,8 @@ export async function mountLeanExplorer(rootEl) {
           score: m.node_count * 2 + (inDeg.get(m.id) || 0) * 3 + (outDeg.get(m.id) || 0) + spineBoost + manifoldBoost,
         };
       })
-      .sort((a, b) => b.score - a.score);
+      // Keep the requested file visible even when a tier only shows its top hubs.
+      .sort((a, b) => Number(b.id === selectedDagMod) - Number(a.id === selectedDagMod) || b.score - a.score);
 
     const tiers = [];
     if (showInfra && (groupFilter === 'all' || groupFilter === 'Rung0_Substrate')) {
@@ -1138,7 +1315,7 @@ export async function mountLeanExplorer(rootEl) {
       tiers.push(
         { key: 'Spine', label: 'Tier 1 · Mother Spine Primitives (MotherPrimitive, Spine, Kuramoto, Bessel, CLR)', color: obs.gold, mods: spineMods },
         { key: 'Rung0', label: 'Tier 2 · Rung 0 · Manifold, Lohe & Living Mind Hubs', color: obs.cyan, mods: rung0Mods },
-        { key: 'Rung1', label: 'Tier 3 · Rung 1 · 2D EM / K_BKT Wall (1 assumed premise)', color: obs.amber, mods: rung1Mods },
+        { key: 'Rung1', label: 'Tier 3 · Rung 1 · 2D EM / K_BKT Wall', color: obs.amber, mods: rung1Mods },
         { key: 'Rung2', label: 'Tier 4 · Rung 2 · 3D Diamond & Matter (z = 4)', color: obs.emerald, mods: rung2Mods }
       );
     } else {
@@ -1189,14 +1366,25 @@ export async function mountLeanExplorer(rootEl) {
       curY += 36 + rows * rowStep + 22;
     }
 
-    dagContentH = Math.max(240, curY + 28);
+    if (first) {
+      for (const [id, point] of pos) {
+        const name = id.split('.').pop();
+        const [x, y, mx, my] = firstMap[name];
+        point.x = compact ? mx : x;
+        point.y = compact ? my : y;
+        point.w = compact ? 150 : Math.max(112, name.length * 9.6 + 38);
+        point.h = compact ? 42 : 48;
+        point.label = name;
+      }
+    }
+    dagContentH = first ? (compact ? 494 : 414) : Math.max(240, curY + 28);
     dagObsCache = obs;
     dagNodeRefs = new Map();
     dagEdgeRefs = [];
     dagSpineEl = null;
     appendBlueprintSvgDefs(dagSvg, DAG_W, dagContentH, 'dag', obs);
 
-    for (const { tier, headerY } of tierLayoutMeta) {
+    for (const { tier, headerY } of first ? [] : tierLayoutMeta) {
       dagSvg.appendChild(
         svgEl(
           'text',
@@ -1233,9 +1421,15 @@ export async function mountLeanExplorer(rootEl) {
       const ctrlOffset = Math.max(26, Math.abs(dy) * 0.45);
       const c1y = p1.y + (dy >= 0 ? ctrlOffset : -ctrlOffset);
       const c2y = p2.y - (dy >= 0 ? ctrlOffset : -ctrlOffset);
+      // Bow the two long links just outside intervening labels.
+      const bend = compact ? 'Q -73 358' : 'Q 1120 178';
+      const bypass = compact ? (p1.x === 82 && p2.x === 82)
+        : p1.label === 'MotherSpineSU2SL' && p2.label === 'MotherPrimitive';
       const pathEl = svgEl('path', {
         class: 'lean-svg-edge',
-        d: `M ${p1.x} ${p1.y} C ${p1.x} ${c1y}, ${p2.x} ${c2y}, ${p2.x} ${p2.y}`,
+        d: first
+          ? `M ${p1.x} ${p1.y} ${bypass && Math.abs(dy) > 145 ? bend : 'L'} ${p2.x} ${p2.y}`
+          : `M ${p1.x} ${p1.y} C ${p1.x} ${c1y}, ${p2.x} ${c2y}, ${p2.x} ${p2.y}`,
         fill: 'none',
         stroke: obs.edgeBase,
         'stroke-width': 1.15,
@@ -1258,7 +1452,7 @@ export async function mountLeanExplorer(rootEl) {
       .filter(Boolean)
       .map((m) => pos.get(m.id));
 
-    if (spineWaypoints.length >= 2) {
+    if (!first && spineWaypoints.length >= 2) {
       const spineGroup = svgEl('g', { 'pointer-events': 'none' });
       let dPath = `M ${spineWaypoints[0].x} ${spineWaypoints[0].y}`;
       for (let i = 0; i < spineWaypoints.length - 1; i++) {
@@ -1294,7 +1488,7 @@ export async function mountLeanExplorer(rootEl) {
           : isSpineNode
             ? obs.gold
             : p.tier.color;
-      const baseWidth = isSpineNode ? 1.8 : 1.25;
+      const baseWidth = first ? 1.3 : isSpineNode ? 1.8 : 1.25;
 
       const g = svgEl('g', {
         class: 'lean-svg-node',
@@ -1306,7 +1500,7 @@ export async function mountLeanExplorer(rootEl) {
         y: p.y - p.h / 2,
         width: p.w,
         height: p.h,
-        rx: 4,
+        rx: first ? p.h / 2 : 4,
         fill: obs.pillBg,
         stroke: baseStroke,
         'stroke-width': baseWidth,
@@ -1320,7 +1514,7 @@ export async function mountLeanExplorer(rootEl) {
           'text-anchor': 'middle',
           fill: obs.text,
           'font-family': 'IBM Plex Mono, SF Mono, Menlo, monospace',
-          'font-size': 10.2,
+          'font-size': first ? (compact ? 12.4 : 16.5) : 10.2,
           'font-weight': isSpineNode ? 700 : 500,
         },
         p.label
@@ -1328,6 +1522,7 @@ export async function mountLeanExplorer(rootEl) {
       g.appendChild(rect);
       g.appendChild(text);
 
+      wireGraphButton(g, m.id);
       dagNodeRefs.set(m.id, { g, rect, text, baseStroke, baseWidth, isSpineNode });
 
       g.addEventListener('mouseenter', () => {
@@ -1347,12 +1542,13 @@ export async function mountLeanExplorer(rootEl) {
         selectedDagMod = m.id;
         updateDagHighlight();
         inspectDagModule(m);
+        dagInsp.scrollIntoView({block: 'nearest'});
       });
       nodeLayer.appendChild(g);
     }
     dagSvg.appendChild(nodeLayer);
 
-    dagSvg.appendChild(
+    if (!first) dagSvg.appendChild(
       svgEl(
         'text',
         {
@@ -1369,11 +1565,23 @@ export async function mountLeanExplorer(rootEl) {
     applyDagViewBox();
   }
 
+  narrowMap.addEventListener('change', () => {
+    if (dagGroupSel.value === 'SpinePrimitives') renderDag();
+  });
   dagGroupSel?.addEventListener('change', () => {
+    if (!['Rung0_Substrate', 'all'].includes(dagGroupSel.value)) dagInfraChk.checked = false;
+    selectedDagMod = null;
     hoveredDagMod = null;
+    dagView = { zoom: 1, panX: 0, panY: 0 };
+    dagInsp.textContent = 'Choose a file above to read its declarations.';
     renderDag();
   });
   dagInfraChk?.addEventListener('change', () => {
+    if (dagInfraChk.checked && !['Rung0_Substrate', 'all'].includes(dagGroupSel.value)) {
+      dagGroupSel.value = 'all';
+      dagGroupSel.dispatchEvent(new Event('change'));
+      return;
+    }
     hoveredDagMod = null;
     renderDag();
   });
@@ -1431,7 +1639,7 @@ export async function mountLeanExplorer(rootEl) {
   }
 
   attachSvgPanZoom(ksSvg, {
-    baseW: KS_W,
+    baseW: () => KS_W,
     getBaseH: () => ksContentH,
     getState: () => ksView,
     setState: (s) => {
@@ -1461,7 +1669,7 @@ export async function mountLeanExplorer(rootEl) {
   }
 
   function inspectKeystoneNode(n) {
-    renderRichInspector(ksInsp, n, {
+    renderRichInspector(ksInsp, n, { meta,
       outEdges,
       inEdges,
       onOpenRegistry: (node) => focusNodeByDecl(node.decl),
@@ -1643,6 +1851,7 @@ export async function mountLeanExplorer(rootEl) {
       g.appendChild(rect);
       g.appendChild(text);
 
+      wireGraphButton(g, n.decl);
       ksNodeRefs.set(n.decl, { g, rect, text, baseStroke, baseWidth, isSpineKey });
 
       g.addEventListener('mouseenter', () => {
@@ -1662,6 +1871,7 @@ export async function mountLeanExplorer(rootEl) {
         selectedKsDecl = n.decl;
         updateKsHighlight();
         inspectKeystoneNode(n);
+        ksInsp.scrollIntoView({block: 'start'});
       });
       ksSvg.appendChild(g);
     }
@@ -1675,7 +1885,7 @@ export async function mountLeanExplorer(rootEl) {
   });
 
   // =========================================================================
-  // VIEW C: Searchable 2,092 + 57 Node Registry
+  // VIEW C: Searchable registry
   // =========================================================================
   const searchIn = rootEl.querySelector('#lean-search-input');
   const rungSel = rootEl.querySelector('#lean-filter-rung');
@@ -1703,7 +1913,7 @@ export async function mountLeanExplorer(rootEl) {
   function openRegistryInspector(n) {
     if (!regInsp || !n) return;
     regInsp.hidden = false;
-    renderRichInspector(regInsp, n, {
+    renderRichInspector(regInsp, n, { meta,
       outEdges,
       inEdges,
       onCopyLink: copyNodeLink,
@@ -1763,7 +1973,7 @@ export async function mountLeanExplorer(rootEl) {
         const shortMod = String(n.module || '').replace(/^Foundation\./, '');
         return `
           <tr data-reg-idx="${start + idx}" data-decl="${escapeHtml(n.decl)}"${rowCls} style="cursor:pointer;">
-            <td><code>${breakLeanIdent(n.decl)}</code>${frontierBadge}<div style="font-size:0.83em;color:var(--text-soft);margin-top:2px;">${escapeHtml(n.title)}</div></td>
+            <td><button type="button" class="lean-select-result"><code>${breakLeanIdent(n.decl)}</code></button>${frontierBadge}<div style="font-size:0.83em;color:var(--text-soft);margin-top:2px;">${escapeHtml(n.title)}</div></td>
             <td>Rung ${n.rung}</td>
             <td><span class="status-pill ${kindCls}">${escapeHtml(n.kind)}</span></td>
             <td><code>${escapeHtml(n.root)}</code></td>
@@ -1820,9 +2030,7 @@ export async function mountLeanExplorer(rootEl) {
 
     setView('registry');
     openRegistryInspector(n);
-    const row = tbody?.querySelector('tr.lean-row-selected');
-    regInsp?.scrollIntoView?.({ block: 'nearest' });
-    row?.scrollIntoView?.({ block: 'nearest' });
+    regInsp?.scrollIntoView?.({ block: 'start' });
   }
 
   // Wire Story Spine cards
@@ -1860,14 +2068,17 @@ export async function mountLeanExplorer(rootEl) {
     selectedDecl = n.decl;
     renderRegistry();
     openRegistryInspector(n);
+    regInsp.tabIndex = -1;
+    regInsp.focus({preventScroll: true});
+    regInsp.scrollIntoView({block: 'start'});
   });
 
   [searchIn, rungSel, kindSel, rootSel, frontierChk].forEach((el) => {
-    el?.addEventListener('input', () => {
-      page = 0;
-      renderRegistry();
-    });
-    el?.addEventListener('change', () => {
+    // Listening for change on the search field replaces the pressed row
+    // on blur, between pointerdown and click, swallowing the first click.
+    el?.addEventListener(el === searchIn ? 'input' : 'change', () => {
+      selectedDecl = null;
+      regInsp.hidden = true;
       page = 0;
       renderRegistry();
     });
@@ -1901,14 +2112,35 @@ export async function mountLeanExplorer(rootEl) {
     });
   }
 
-  renderDag();
+  // Search links address files with ?q=, including files with no declarations.
+  const reqDecl = getRequestedDecl();
+  const query = !reqDecl && typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('q')?.trim()
+    : '';
+  const requestedModule = query && allModules.find(m => m.id === query);
+  if (requestedModule) {
+    selectedDagMod = requestedModule.id;
+    dagInfraChk.checked = Boolean(requestedModule.is_infra || requestedModule.is_zero_node);
+    const group = requestedModule.frontier_only ? 'Frontier' : requestedModule.rung_group;
+    dagGroupSel.value = !dagInfraChk.checked && [...dagGroupSel.options].some(o => o.value === group)
+      ? group : 'all';
+  } else if (query) {
+    searchIn.value = query;
+    frontierChk.checked = true;
+  }
+  setView('dag');
   renderKeystone();
   renderRegistry();
   renderMath(rootEl);
 
-  const reqDecl = getRequestedDecl();
   if (reqDecl) {
     focusNodeByDecl(reqDecl);
+  } else if (requestedModule) {
+    inspectDagModule(requestedModule);
+    dagInsp.scrollIntoView({ block: 'center' });
+  } else if (query) {
+    setView('registry');
+    searchIn.scrollIntoView({ block: 'center' });
   }
 
   if (typeof window !== 'undefined') {

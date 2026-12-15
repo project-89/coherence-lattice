@@ -1,0 +1,60 @@
+<!-- @meta
+{
+  "title": "A step on a line",
+  "track": "curriculum",
+  "trackLabel": "Mathematics",
+  "description": "Use position, direction and scale to distinguish displacement from distance.",
+  "prerequisites": [],
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/maths.js"
+  ]
+}
+@endmeta -->
+<h1>A step on a line</h1>
+<figure class="instrument" id="notebook" data-instrument="number-line">
+  <div class="instrument-stage">
+    <svg viewBox="0 0 600 305" role="img" aria-label="The blue point marks the start. Each gold interval is one stride. Zero marks home." aria-describedby="reading"></svg>
+    <output id="reading" aria-live="off"></output>
+  </div>
+  <div class="instrument-controls">
+    <label for="param0">Signed steps <output id="value0" for="param0">3</output>
+      <input type="range" id="param0" min="-5" max="5" step="1" value="3">
+    </label>
+    <label for="param1">Metres per step <output id="value1" for="param1">1</output>
+      <input type="range" id="param1" min="0.5" max="1.5" step="0.25" value="1">
+    </label>
+  </div>
+  <div class="scenes">
+    <button type="button" data-example="-4,1">Cross home</button><button type="button" data-example="-4,0.5">Half stride</button>
+    <button type="button" id="reset-scene">Reset</button>
+  </div>
+  <figcaption>The blue point marks the start. Each gold interval is one stride. Zero marks home.</figcaption>
+</figure>
+
+<h2 id="explanation">Give a number a place to stand.</h2>
+<p>A number line needs two decisions. Pick a starting mark for zero, then decide what one interval measures. Here one interval on the ruler always means a metre. Right is east, left is west.</p>
+<p>Walking west from $+2$ takes you to $+1$, then $0$, then $-1$. Passing zero changes the sign of your position. Your feet feel no special change at the doorstep.</p>
+
+<div class="math-block" id="eq-number-line">
+  <div class="eq-status-row"><span class="status-pill identity">ALGEBRAIC IDENTITY</span></div>
+  $$
+    \htmlData{symbol=maths_01_0}{\htmlClass{eq-symbol state}{x}} = \htmlData{symbol=maths_01_1}{\htmlClass{eq-symbol param}{2}} + \htmlData{symbol=maths_01_2}{\htmlClass{eq-symbol op}{n}} \htmlData{symbol=maths_01_3}{\htmlClass{eq-symbol struct}{s}}
+  $$
+</div>
+
+<p>The stride is a <em>ratio</em>, a comparison between two amounts. Two metres in four steps gives $2/4=0.5$ metres per step. Multiplying the step count by this ratio converts one kind of measurement to another.</p>
+
+<details class="worked-example">
+  <summary>Why does a half stride end at zero?</summary>
+  <p>Four steps west give $n=-4$. With $s=0.5$ the change is $-2$ metres. Add it to the initial $+2$ to get home. You walked two metres. If you retrace those steps, the whole trip covers four metres and changes your position by zero.</p>
+</details>
+
+{{PEDAGOGY_BOX}}
+
+<p class="crossing">If a stride changes as you go, a single ratio no longer tells the whole story. <a href="{{ROOT}}/curriculum/maths/02-functions.html">Watch a speed change →</a></p>

@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "The Argument: Energy Versus Entropy",
+  "title": "Energy and entropy",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Free energy F(R) = (πK - 2T) ln(R/a) — where two logarithms cross at K = 2/π",
-  "description": "Measure bond-summed vortex energy E(R) ~ πK ln(R/a) against positional entropy TS = 2T ln(R/a), and run a live 28x28 thermal XY lattice across K_BKT = 2/π.",
+  "subtitle": "How much does a whirl cost, and how many places could it go?",
+  "description": "Compare the slopes of vortex energy and positional entropy. Examine winding on a second, noisy lattice.",
   "prev": { "label": "01 · Vortices", "href": "/curriculum/bkt-transition/sections/01-vortices.html" },
   "next": { "label": "03 · The Wall", "href": "/curriculum/bkt-transition/sections/03-the-wall.html" },
   "prerequisites": [
@@ -24,60 +24,57 @@
   <span class="section-num">section 02 / 03 &middot; advanced</span>
 </nav>
 
-<h1>The argument<span class="subtitle">Energy versus entropy &mdash; two logarithms fight, and $K_{\text{BKT}} = 2/\pi$ is where their slopes tie</span></h1>
+<h1>Energy and entropy<span class="subtitle">How much does a whirl cost, and how many places could it go?</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Will a finite-temperature lattice spontaneously unbind free vortices? Using <a href="{{ROOT}}/curriculum/sections/free-energy-entropy.html">free energy</a> $F = E - T S$ (energy cost minus entropic freedom at $T = 1$), a single vortex turns out to carry <em>both</em> an energy cost growing as $\ln R$ and an entropy payoff growing as $\ln R$. Whichever coefficient is larger dominates at every large radius simultaneously.</p>
+<p class="lead">A vortex makes neighbouring arrows disagree. Moving further from its core, each disagreement gets smaller, yet there are more neighbours on every ring. There are also more places to put the core in a larger sheet. Which effect grows faster?</p>
 
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<h2>Compare the slopes</h2>
+<p>Double the radius. The number of possible positions grows roughly fourfold. Entropy, which measures the logarithm of that count, gains the same amount at every doubling. A continuum estimate gives a similar rule for the energy. The two lines can be parallel even when they never meet.</p>
+<p>Move the stiffness $K$. At what value do the two slopes look equal?</p>
+
+<div class="layer-badge interactive">Try it</div>
+<figure class="interactive-panel" id="fig-ledger">
+  <canvas id="canvas-ledger" width="680" height="420" aria-label="Lattice energy points and their fitted slope compared with the entropy slope on a logarithmic radius axis."></canvas>
+  <div class="controls" id="ledger-controls"><!-- slider via JS --></div>
+  <figcaption>Orange dots sum bond energies on a $141\times141$ grid around one vortex. The dashed line fits the seven largest radii. Blue gives the positional entropy term at $T=1$. A core energy can shift one line vertically. <span id="ledger-readout" class="readout" role="status">measuring&hellip;</span></figcaption>
+</figure>
+
+<h2>Let the whirls appear by themselves</h2>
+<p>Now every arrow receives a random kick as well as a pull from its neighbours. Try a weaker and a stronger pull. Let the grid run, then pause. Can you spot an orange mark without a purple one next door?</p>
+
+<figure class="interactive-panel" id="fig-sim">
+  <canvas id="canvas-sim" width="680" height="440" aria-label="Arrows on a periodic thermal grid. Orange and purple dots mark opposite winding signs."></canvas>
+  <div class="controls" id="sim-controls">
+    <button id="sim-below">Weaker pull (K = 0.5)</button>
+    <button id="sim-above">Stronger pull (K = 1.2)</button>
+    <button id="sim-pause">Pause</button>
+    <button id="sim-step">Advance 120 steps</button>
+    <button id="sim-rescatter">Re-scatter</button>
+  </div>
+  <figcaption>The edges wrap around. Each mark records a full turn around a small square. The last count includes marks with no opposite sign across any of their four edges. A single frame cannot tell us whether a pair will stay together. <span id="sim-readout" class="readout">running&hellip;</span></figcaption>
+</figure>
+
+<div class="layer-badge formalism">Read the mathematics</div>
 <div class="math-block" id="eq-bkt-ledger">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.vortex_energy_coefficient"><code>vortex_energy_coefficient</code> &rarr;</a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.vortex_entropy_coefficient"><code>vortex_entropy_coefficient</code> &rarr;</a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.vortex_marginality"><code>vortex_marginality</code> &rarr;</a>
+    <span class="status-pill proven">Continuum coefficients · PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.vortex_energy_coefficient"><code>vortex_energy_coefficient</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.vortex_entropy_coefficient"><code>vortex_entropy_coefficient</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.vortex_marginality"><code>vortex_marginality</code> &rarr;</a>
     <span class="status-pill preliminary">Assumed in Lean</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung1.K_BKT"><code>Foundation.Rung1.K_BKT</code> &rarr;</a>
   </div>
   $$
   \begin{aligned}
   \htmlData{symbol=Evortex}{\htmlClass{eq-symbol struct}{E_{\text{vortex}}(R)}} &\approx \pi \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}} \htmlData{symbol=lnRa}{\htmlClass{eq-symbol op}{\ln\!\left(\frac{R}{a}\right)}}, \qquad \htmlData{symbol=SR}{\htmlClass{eq-symbol struct}{S(R)}} = \ln\!\left(\frac{R^2}{a^2}\right) = 2\htmlData{symbol=lnRa}{\htmlClass{eq-symbol op}{\ln\!\left(\frac{R}{a}\right)}}, \\
-  \htmlData{symbol=FR}{\htmlClass{eq-symbol struct}{F(R)}} &= \bigl(\pi \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}} - 2\htmlData{symbol=T_temp}{\htmlClass{eq-symbol param}{T}}\bigr)\htmlData{symbol=lnRa}{\htmlClass{eq-symbol op}{\ln\!\left(\frac{R}{a}\right)}}
+  \htmlData{symbol=FR}{\htmlClass{eq-symbol struct}{F(R)}} &\approx \bigl(\pi \htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}} - 2\htmlData{symbol=T_temp}{\htmlClass{eq-symbol param}{T}}\bigr)\htmlData{symbol=lnRa}{\htmlClass{eq-symbol op}{\ln\!\left(\frac{R}{a}\right)}}
   \end{aligned}
   $$
-  <p class="math-note">In normalized units ($T = 1$), $F(R) &lt; 0$ whenever $\pi K &lt; 2 \iff K &lt; K_{\text{BKT}} = 2/\pi \approx 0.63662$. Below $2/\pi$ free vortices proliferate; above $2/\pi$ isolated vortices cost infinite energy and only bound dipoles survive.</p>
+  <p class="math-note">In the continuum estimate, the energy of a ring grows with its circumference but falls with the square of its radius. Adding the rings gives a logarithm. The <a href="{{ROOT}}/curriculum/sections/free-energy-entropy.html">free energy</a> subtracts the entropy term. The linked Lean results check these coefficients and the sign of this leading expression at $T=1$. Finite cores and boundaries affect the fitted line.</p>
 </div>
 
-<h2>1. Both sides of the ledger grow as $\ln R$ &mdash; measure them</h2>
-
-<p>The figure below sums actual bond-by-bond misalignment energy $1 - \cos(\Delta\theta)$ inside circles of radius $R$ around a vortex on a $141 \times 141$ grid and plots it against $\ln R$ alongside the entropy payoff $2\ln R$. Slide $K$ through $2/\pi \approx 0.637$ to watch the energy slope cross the entropy slope:</p>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
-<figure class="interactive-panel" id="fig-ledger">
-  <canvas id="canvas-ledger" width="680" height="420"></canvas>
-  <div class="controls" id="ledger-controls"><!-- slider via JS --></div>
-  <figcaption>Orange points: measured discrete lattice vortex energy vs. $\ln R$ with slope $\approx \pi K$. Blue line: positional entropy payoff $2\ln R$. Crossing occurs at $K_{\text{BKT}} = 2/\pi$. <span id="ledger-readout" class="readout">measuring&hellip;</span></figcaption>
-</figure>
-
-<h2>2. Watch a live thermal XY lattice make the decision</h2>
-
-<p>Run a $28 \times 28$ Langevin XY lattice at $T = 1$, detecting every plaquette vortex live ($+1$ orange, $-1$ purple). Below the transition ($K = 0.5$), free vortices fill the lattice; above ($K = 1.2$), only sparse short-lived bound pairs flicker:</p>
-
-<figure class="interactive-panel" id="fig-sim">
-  <canvas id="canvas-sim" width="680" height="440"></canvas>
-  <div class="controls" id="sim-controls">
-    <button id="sim-below">below the wall (K = 0.5)</button>
-    <button id="sim-above">above (K = 1.2)</button>
-    <button id="sim-rescatter">Re-scatter</button>
-  </div>
-  <figcaption>Live $28\times 28$ thermal XY dynamics. Markers track plaquette winding $\pm 1$ instantaneously. <span id="sim-readout" class="readout">running&hellip;</span></figcaption>
-</figure>
-
-<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
-<div class="pedagogy-card">
-  <strong>Bare bond coupling $K$ vs. renormalized stiffness $K_{\text{eff}} = 2/\pi$</strong>
-  <p>In Fig. 2, vortex thinning accelerates around dial $K \approx 0.9\text{--}1.1$ rather than $0.637$: bound pairs screen the bare stiffness so the long-wavelength effective stiffness hits $K_{\text{eff}} = 2/\pi$ at a higher microscopic coupling ($K_{\text{bulk}} = 16/\pi^2$ in the lattice $\alpha$ formulation). <a href="{{ROOT}}/curriculum/coarse-graining/">Coarse-Graining &amp; RG</a> develops that distinction directly.</p>
-</div>
-
+<h2>Two different meanings of stiffness</h2>
+<p>The first slider controls a calculation for one isolated vortex. The second sets the bond coupling in a $28\times 28$ thermal grid. Bound pairs can screen the large-scale response. The BKT criterion $2/\pi$ concerns the effective stiffness divided by temperature at long distances. This small grid cannot locate that transition precisely. <a href="{{ROOT}}/curriculum/bkt-transition/sections/03-the-wall.html">Measure how far agreement travels.</a></p>

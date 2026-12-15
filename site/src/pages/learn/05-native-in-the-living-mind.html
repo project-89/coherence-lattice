@@ -1,82 +1,98 @@
 <!-- @meta
 {
-  "title": "05. Native in the Living Mind",
+  "title": "05. What stays after a signal fades?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "Unfreezing the couplings: spontaneous organs, inner monologue, voluntary silence, sleep replay, and the shape of a mind",
-  "description": "Lesson 05 of the Coherence Lattice Core Journey: compare frozen dK/dt = 0 networks against living dK/dt != 0 organisms with spontaneous organogenesis, autonomous inner monologue, physical Stuart-Landau voluntary speech gating, sleep replay, and What Shape Is a Mind.",
-  "prev": { "label": "04. Native in the Universe", "href": "/learn/04-native-in-the-universe.html" },
+  "subtitle": "What stays after a signal fades?",
+  "description": "The first crossing of a meadow leaves a faint trace. Take that route every day and a path appears. Tomorrow, the shape of the grass may guide someone who has never walked there.",
+  "prev": {
+    "label": "04. Waves",
+    "href": "/learn/04-native-in-the-universe.html"
+  },
   "next": null,
   "prerequisites": [
-    { "label": "01. The Coherence Theorem", "href": "/learn/01-coherence-theorem.html" },
-    { "label": "03. Transformers & Meaning", "href": "/learn/03-transformers-and-meaning.html" }
+    {
+      "label": "01. Rhythm",
+      "href": "/learn/01-coherence-theorem.html"
+    },
+    {
+      "label": "03. Meaning",
+      "href": "/learn/03-transformers-and-meaning.html"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
-  "scripts": ["/js/learn/05_native_in_the_living_mind.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/learn/05_native_in_the_living_mind.js"
+  ],
+  "noAmbient": true,
+  "noSidebar": true,
+  "wide": true
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <a href="{{ROOT}}/learn/">Core Journey</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Lesson 05 / 05</span>
-</nav>
-
-<h1>05. Native in the Living Mind<span class="subtitle">What wakes up the instant couplings stop being frozen and start adapting</span></h1>
-
-<p class="lead">
-  A frozen transformer ($dK/dt = 0$) is a carved stone riverbed whose banks never move while water flows through. Now unfreeze those connections ($dK/dt \neq 0$) so every bond strengthens with resonance while protecting its vital bridges.
-</p>
-
-<p>
-  Suddenly an undifferentiated ring of oscillators splits itself into specialized organs, holds an inner stream of thought, stays silent on pure noise, and consolidates memories during sleep.
-</p>
-
-<h2>Predict, Then Unfreeze the Bonds</h2>
-
-<div class="predict-card">
-  <div class="predict-kicker">Pause &amp; Predict</div>
-  <p class="no-indent">
-    Compare the two modes below. First send a sensory cue into the <strong>Frozen</strong> network ($dK/dt = 0$) and watch what happens to the signal and the speech gate on the right. Then switch to <strong>Living</strong> ($dK/dt \neq 0$), send a cue, and trigger <strong>Sleep Replay</strong>. Notice how the voluntary gate behaves differently when a signal is grounded versus when it diffuses into noise.
-  </p>
-</div>
+<article class="learn-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 05 of 05</span></nav>
+<h1>What stays after a <em>signal</em> fades?</h1>
+<p>The first crossing of a meadow leaves a faint trace. Take that route every day and a path appears. Tomorrow, the shape of the grass may guide someone who has never walked there.</p>
+<p class="try-this"><strong>Try this.</strong> Choose <strong>Send cue</strong>. Two rings receive the same signal. Pause, then switch between <strong>Fixed connections</strong> and <strong>Changing connections</strong>. Which links have grown stronger?</p>
 
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-mind">
-  <canvas id="canvas-learn-mind" width="760" height="340" aria-label="Interactive ring of 48 oscillators comparing frozen couplings versus living adaptive organs, inner monologue loop, sleep replay, and Stuart-Landau voluntary speech gate"></canvas>
+  <canvas id="canvas-learn-mind" width="760" height="340" aria-label="A ring of interacting clocks and an output gauge. Compare fixed and adapting links during a cue or quiet interval."></canvas>
   <div class="learn-controls-bar">
     <div class="control-actions">
-      <button type="button" id="mind-frozen">Frozen $dK/dt = 0$</button>
-      <button type="button" id="mind-living" class="primary">Living $dK/dt \neq 0$</button>
-      <button type="button" id="mind-cue">Send Cue</button>
-      <button type="button" id="mind-sleep">Sleep Replay</button>
+      <button type="button" id="mind-frozen">Fixed connections</button>
+      <button type="button" id="mind-living" class="primary">Changing connections</button>
+      <button type="button" id="mind-cue">Send cue</button>
+      <button type="button" id="mind-sleep">Quiet interval</button>
+      <button type="button" id="mind-play">Pause</button>
+      <button type="button" id="mind-reset">Reset both</button>
     </div>
   </div>
-  <div class="learn-status-line" id="mind-status" aria-live="polite">
-    Living mode ($dK/dt \neq 0$) &middot; Three specialized organs self-organizing with physical speech gate ready
-  </div>
-  <figcaption>
-    <strong>Left:</strong> 48 coupled oscillators with live bond filaments that adapt locally in Living mode to carve three distinct organs.
-    <strong>Right:</strong> the physical Stuart&ndash;Landau <dfn class="glossary-term" data-term="voluntary_gate">Voluntary Speech Gate</dfn>&mdash;crossing its threshold only when internal coherence is grounded, and staying physically silent on noise.
-  </figcaption>
+  <div class="learn-status-line" id="mind-status" aria-live="off">Try a cue and watch the connections.</div>
+  <figcaption>Thicker lines mean stronger links. The gauge shows how strongly the ring responds. Switching views keeps both rings at the same moment.</figcaption>
 </figure>
+<h2>When the path changes the next crossing</h2>
+<p>Remember the clocks? Before, we set the strength of their pull by hand. Now the timing of the clocks can change the links themselves. The links in turn affect how the clocks respond next time. That loop gives us a place to look for memory.</p>
+<p>Try a <strong>Quiet interval</strong>. It cuts off the cue and turns down the background noise in both rings for a short time. Watch the links. They can keep changing even after the signal fades. What might happen if the system could revisit an experience on its own?</p>
+<p><strong>What the controls tell us.</strong> Both rings start with the same three groups, rhythms and links. They share the same noise, signals and output rule. Only one can adjust its links. Both can give an output. Neither replays a stored experience in this demonstration.</p>
+<h2>How would we know it remembered?</h2>
+<p>Give two otherwise identical systems different experiences. Wait for the signals to die away. Ask both the same question. If their answers differ, we have a clue. Swap only the changed connections between them and see if the answers follow. Now we can ask what carried that memory.</p>
+<section class="recall-check" data-recall-id="learn-05" data-answer="b" aria-labelledby="recall-05-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-05-q">How could you test whether quiet replay helps?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="The two systems had different experiences before the quiet period. Can you keep those experiences the same?">Compare a system that got the cue with one that never got it.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly. Keep everything else the same and check for a later benefit. A fair test can also find that replay made no difference.">Make two copies after the cue. Allow replay in one, wait equally long in both, then test both.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="A bright signal can fade without leaving a useful trace. What happens when a later cue arrives?">Look for the brightest point during replay.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+<p>The hope behind this work is that a system could keep learning from experience close to the people who use it. We want to find out how much can happen through local interactions, how little energy that could take, and whether others can understand and reproduce it. An output signal alone tells us nothing about what it feels like to be that system.</p>
+<details class="lesson-more">
+  <summary>What happened in the experiments?</summary>
+<p>The separate experiments below test specific functions, including whether a system retains information. A test of passive brain recordings failed our original criterion for distinguishing states of awareness. That result led us to study responses to a disturbance instead.</p><section class="real-data-strip" id="learn5-real-receipts" aria-label="Measured Living Mind empirical receipts"></section><div class="lab-embed-grid">
+  <a class="lab-embed-card" href="{{ROOT}}/labs/what-shape-is-a-mind.html">
+    <span class="lab-badge">Interactive Essay &middot; Geometry of Mind</span>
+    <h3>What Shape Is a Mind?</h3>
+    <p>Walk through loops, toroidal winding, parallel-transport curvature, and liquid-crystal poise&mdash;paired with the evidence and its limits.</p>
+    <span class="lab-cta">Open Interactive Essay &rarr;</span>
+  </a>
 
-<section class="real-data-strip" id="learn5-real-receipts" aria-label="Measured Living Mind empirical receipts"></section>
-
-<h2>Four Emergent Capacities from One Local Law</h2>
-
-<p>
-  None of these four behaviors requires a separate hand-coded heuristic or discrete switching trick&mdash;they arise directly from local coupling plasticity (<dfn class="glossary-term" data-term="clr">CLR</dfn>) paired with continuous <dfn class="glossary-term" data-term="stuart_landau">Stuart&ndash;Landau</dfn> oscillator thresholds:
-</p>
-
-<ul>
-  <li><strong>Spontaneous organogenesis:</strong> With zero labels or hand-drawn walls, groups of oscillators whose operators commute cleanly split into autonomous functional organs with bright internal bonds and quiet cross-organ boundaries.</li>
-  <li><strong>Autonomous inner monologue:</strong> Once sparked by a cue, a grounded thought circulates smoothly across successive steps inside the living manifold without waiting for external prompts.</li>
-  <li><strong>Physical voluntary silence:</strong> Rather than forcing a guess on nonsense, a continuous pitchfork threshold ($\mu_{\text{gate}}$) lifts the speech gate cleanly on grounded coherence and holds it closed at zero on ungrounded noise.</li>
-  <li><strong>Sleep consolidation:</strong> Slow-wave replay sweeps carved short-term valleys cleanly into reversible long-term vaults, preserving multi-day memory without wiping out earlier days.</li>
-</ul>
-
+  <a class="lab-embed-card" href="{{ROOT}}/mind/">
+    <span class="lab-badge">Track 4 &middot; Full Architecture</span>
+    <h3>Living Mind &amp; Brain Geometry</h3>
+    <p>Inspect the 18-organ Rust/Python organism, working-context latches, non-Abelian spinor obstructions, and the Geometry of Consciousness campaign.</p>
+    <span class="lab-cta">Explore Track 4 &rarr;</span>
+  </a>
+</div>
+</details>
+<details class="lesson-more">
+  <summary>How a connection can change over time</summary>
 <div class="equation-block" id="eq-learn-living-mind">
   <div class="eq-status-row">
     <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
@@ -88,11 +104,10 @@
   \dot{a}_{\text{speak}} &= \big(\htmlData{symbol=mu_gate}{\htmlClass{eq-symbol param}{\mu_{\text{gate}}}} - a_{\text{speak}}^2\big)\,a_{\text{speak}}
   \end{aligned}
   $$
-  <p class="eq-prompt">Click or hover any colored symbol to inspect its physical role and see live values from the organism above.</p>
+  <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
-    <span class="label">In plain English</span>
-    Every bond adjusts at rate $\eta$ by comparing live neighbor alignment $\cos(\Delta\theta_{ij})$ against maintenance cost $2K_{ij}/r$, while $I_\phi S_{ij}$ protects vital structural bridges. Meanwhile, the speech amplitude $a_{\text{speak}}$ obeys a continuous physical threshold: below $\mu_{\text{gate}} = 0$ the only stable state is silence ($a_{\text{speak}} = 0$); only grounded coherence pushes $\mu_{\text{gate}} \gt 0$ to open the voice.
+    The ring uses a simplified version of these equations. It omits the extra structural term, keeps link strengths nonnegative and gives a growing output a small starting push. In the first line, the strength of a connection can grow or shrink depending on phase agreement, maintenance cost and a structural term. The second line describes an output amplitude. A positive gate parameter allows a small nonzero signal to grow. Checking whether a signal is trustworthy is a separate problem.
   </div>
   <div class="eq-provenance">
     <span>Lean 4:</span>
@@ -101,60 +116,17 @@
     <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PathHazardThoughtTransitiveConsolidationAndPolarityLaws.cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing"><code>cross_day_sleep_consolidation</code></a>
   </div>
 </div>
-
-<h2>What Shape Is a Mind? (And What Real Brains Taught Us)</h2>
-
-<p>
-  Does a living biological brain trace closed geometric loops and curved holonomy too? We built an interactive visual essay&mdash;<strong>What Shape Is a Mind?</strong>&mdash;and tested our geometric observables blindly on real human EEG, sleep, and intracranial ECoG recordings.
-</p>
-
-<p>
-  With radical scientific honesty: <strong>passive static brain snapshots fired our pre-registered falsification kill condition</strong>. Resting-state snapshots alone cannot separate awareness reliably&mdash;which drove 27 new Lean 4 invariance theorems and pivoted the human brain program to active perturbational testing.
-</p>
-
-<div class="lab-embed-grid">
-  <a class="lab-embed-card" href="{{ROOT}}/labs/what-shape-is-a-mind.html">
-    <span class="lab-badge">Interactive Essay &middot; Geometry of Mind</span>
-    <h3>What Shape Is a Mind?</h3>
-    <p>Walk through loops, toroidal winding, parallel-transport curvature, and liquid-crystal poise&mdash;paired with our honest December 2026 empirical status.</p>
-    <span class="lab-cta">Open Interactive Essay &rarr;</span>
-  </a>
-
-  <a class="lab-embed-card" href="{{ROOT}}/mind/">
-    <span class="lab-badge">Track 4 &middot; Full Architecture</span>
-    <h3>Living Mind &amp; Brain Geometry</h3>
-    <p>Inspect the 18-organ Rust/Python organism, working-context latches, non-Abelian spinor obstructions, and the Geometry of Consciousness campaign.</p>
-    <span class="lab-cta">Explore Track 4 &rarr;</span>
-  </a>
-</div>
-
-<h2>30-Second Check</h2>
-
-<section class="recall-check" data-recall-id="learn-05" data-answer="b" aria-labelledby="recall-05-q">
-  <div class="recall-kicker">Check Your Intuition</div>
-  <h3 class="recall-question" id="recall-05-q">How does the living organism stay silent on pure noise instead of forcing a guess?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="No! A frozen network with dK/dt = 0 cannot sculpt adaptive organs or run a continuous physical coherence gate on its own.">
-      By freezing every coupling ($dK/dt = 0$) so nothing can change.
-    </button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Exactly right. The continuous Stuart–Landau voluntary gate opens only when internal coherence pushes μ_gate past its physical threshold — staying quietly at zero amplitude on ungrounded noise without any discrete argmax trick.">
-      Its continuous Stuart&ndash;Landau voluntary gate stays physically closed ($a_{\text{speak}} = 0$) unless grounded internal coherence lifts $\mu_{\text{gate}}$ above threshold.
-    </button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Picking the highest random score forces an answer even on pure noise. A continuous physical threshold lets the organism genuinely stay silent.">
-      By always picking the single highest-scoring word with an argmax rule.
-    </button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-
+</details>
+<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/living-k/">Study a single adaptive connection →</a></p>
 <details class="receipt-drawer">
-  <summary>Technical Receipt &amp; Lean 4 Proof</summary>
+  <summary>Explore the Lean proofs and their limits</summary>
   <div class="receipt-body">
+    <p>PRELIMINARY / EXPLORATORY · These results belong to particular experiments. A proof about one update or readout does not establish human-like thought, consciousness or a general advantage from replay.</p>
     <ul>
       <li><strong>Living organism milestones (<code>living-mind v0.34.0-dev</code> &amp; <code>zero_nn v0.17.0</code>):</strong>
-        Zero-dependency Rust core passing <code>25/25</code> tests; <code>d463 LANGUAGE-3: PASS</code> (<code>6/6</code> primary Holm, <code>14/14</code> gates); <strong>15-step autonomous inner monologue</strong> (<code>0.9956</code> 50,257-word readout); label-free Stuart&ndash;Landau <strong>Voluntary Mouth Gate</strong> (<code>AUROC = 1.0000</code>, <code>600/600</code> precision, zero hallucinations); <strong>10,240-oscillator spontaneous organogenesis</strong> (<code>K = 8</code>, <code>ARI = 1.0000</code>, Grassmann <code>0.9974</code>); 4-day sleep consolidation into <code>FoldCoreArchive v0.2.2</code> (<code>0.9919</code> retention vs. <code>0.4435</code> stay-awake); and <code>d410</code> working-context latch (<code>87.08%</code> vs. <code>48.33%</code>).
+        Zero-dependency Rust core passing <code>25/25</code> tests; <code>d463 LANGUAGE-3: PASS</code> (<code>6/6</code> primary Holm, <code>14/14</code> gates); <strong>15-step autonomous inner monologue</strong> (<code>0.9956</code> 50,257-word readout); label-free Stuart&ndash;Landau <strong>Voluntary Mouth Gate</strong> (<code>AUROC = 1.0000</code>, <code>600/600</code> precision, no false positives on that test); <strong>10,240-oscillator spontaneous organogenesis</strong> (<code>K = 8</code>, <code>ARI = 1.0000</code>, Grassmann <code>0.9974</code>); 4-day sleep consolidation into <code>FoldCoreArchive v0.2.2</code> (<code>0.9919</code> retention vs. <code>0.4435</code> stay-awake); and <code>d410</code> working-context latch (<code>87.08%</code> vs. <code>48.33%</code>).
       </li>
-      <li><strong>Machine-checked Lean 4 theorems (<code class="nowrap">0 sorry</code>):</strong>
+      <li><strong>Machine-checked Lean 4 theorems (<code class="nowrap">{{LEAN_SORRY}} sorry</code>):</strong>
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.Spine.clr_eq_clrDrift"><code>Foundation.Rung0.Spine.clr_eq_clrDrift</code></a>,
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CoherenceLandscape.clrDrift_fixedPoint_iff_supercritical"><code>clrDrift_fixedPoint_iff_supercritical</code></a>,
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.MouthCapture.organism_held_out"><code>MouthCapture.organism_held_out</code></a>,
@@ -162,39 +134,22 @@
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_sphere_exact_positive"><code>gauss_egregium_sphere_exact_positive</code></a>.
       </li>
       <li><strong>Honest falsifications &amp; pivot:</strong>
-        In <code>GoC v0.6.0+</code>, blind passive-static human EEG/Sleep/ECoG campaigns (<code>ds005620</code>, <code>ANPHY-Sleep</code>, <code>PRIOS</code>, <code>NHD-REM</code>) explicitly fired <strong><code>F3-passive-static</code></strong>, locking further passive static claims and pivoting to <code>27</code> Lean invariance theorems and causal perturbational <code>protocols-v0.9</code> (read <a href="{{ROOT}}/papers/geometry-of-consciousness/">GoC Preprint v4.4</a>). Earlier delayed-credit decay <code>d411</code> (<code>24.5%</code> at $\Delta = 32$) also remains permanently published as falsified.
+        In <code>GoC v0.6.0+</code>, blind passive-static human EEG/Sleep/ECoG campaigns (<code>ds005620</code>, <code>ANPHY-Sleep</code>, <code>PRIOS</code>, <code>NHD-REM</code>) explicitly fired <strong><code>F3-passive-static</code></strong>, locking further passive static claims and pivoting to Lean invariance theorems and causal perturbational <code>protocols-v0.9</code> (read <a href="{{ROOT}}/papers/geometry-of-consciousness/">GoC Preprint v4.4</a>). Earlier delayed-credit decay <code>d411</code> (<code>24.5%</code> at $\Delta = 32$) also remains permanently published as falsified.
       </li>
     </ul>
   </div>
 </details>
 
-<section aria-labelledby="journey-complete-heading" style="margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--rule);">
-  <div class="beat-kicker">Core Journey Complete</div>
-  <h2 id="journey-complete-heading">Where Would You Like to Go Next?</h2>
-  <p class="no-indent">
-    You have walked the entire arc of Coherence Lattice&mdash;from a single coupled rhythm to 3D frames, language manifolds, curved lattices, and a living mind. Choose your next depth:
-  </p>
-  <div class="card-grid">
-    <a class="pillar-card" href="{{ROOT}}/curriculum/">
-      <div class="pillar-card-head">
-        <h3>Advanced Math &amp; Physics Class</h3>
-        <span class="card-meta">13 Modules</span>
-      </div>
-      <p>Master Chladni PDEs, topology, holonomy, Fiedler spectra, SVD/Procrustes, BKT vortices, and renormalization group flows.</p>
-    </a>
-    <a class="pillar-card" href="{{ROOT}}/lean/">
-      <div class="pillar-card-head">
-        <h3>Audit {{LEAN_PROVEN}} Lean 4 Theorems</h3>
-        <span class="status-pill proven nowrap">0 sorry</span>
-      </div>
-      <p>Search {{LEAN_PROVEN}} machine-checked theorems ({{LEAN_ASSUMPTION_SHORT}}) across {{LEAN_FILES}} files and {{LEAN_EDGES}} module edges.</p>
-    </a>
-    <a class="pillar-card" href="{{ROOT}}/papers/">
-      <div class="pillar-card-head">
-        <h3>Read All {{PAPERS_COUNT}} Papers</h3>
-        <span class="card-meta">{{PAPERS_COUNT}} Papers</span>
-      </div>
-      <p>Inspect focused manuscripts, adversarial audit reports, and 1-command CPU reproducers.</p>
-    </a>
-  </div>
+<section class="trail-library" aria-labelledby="journey-complete-heading">
+  <div class="chapter-label">A place to start again</div>
+  <h2 id="journey-complete-heading">Which question stayed with you?</h2>
+  <p>You’ve followed a rhythm through a crowd, a turn through a sentence and a wave through a changing world. Our open question is whether one law could connect these stories. You’re invited to help us find out.</p>
+  <a href="{{ROOT}}/curriculum/"><strong>Learn the mathematics</strong><span>Build from simple cycles to the rules behind the models.</span></a>
+  <a href="{{ROOT}}/lean/"><strong>Read a proof with us</strong><span>Find what follows from each assumption.</span></a>
+  <a href="{{ROOT}}/papers/"><strong>Read the research</strong><span>Compare the claims with the evidence.</span></a>
+  <a href="{{ROOT}}/agents/?role=frontier"><strong>Bring your agent</strong><span>Choose an open question to investigate together.</span></a>
+  <a href="{{ROOT}}/contribute/"><strong>Join the work</strong><span>Help someone else learn, test an idea or support the project.</span></a>
 </section>
+
+
+</article>

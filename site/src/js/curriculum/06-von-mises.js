@@ -14,9 +14,9 @@ wireEquation('eq-von-mises', {
     linkLabel: 'Drives CLR potential in Core Law §03 →',
   },
   kbkt: {
-    name: 'R₀(2/π) ≈ 0.30320246 — edge-of-order constant',
+    name: 'R₀(2/π) ≈ 0.30320246 — circular reference value',
     pronounce: '"R-naught of two over pi"',
-    description: 'Evaluation of $R_0$ at $K_{\\text{BKT}} = 2/\\pi$, anchoring both PLM detection and the $\\alpha = 1/137$ skeleton ($V = R_0^4$).',
+    description: 'A reference value of the circular mean at a chosen concentration. A smooth Bessel ratio alone does not locate a phase transition.',
     link: '/curriculum/bkt-transition/',
     linkLabel: 'Built in BKT Primer →',
   },
@@ -290,7 +290,7 @@ function arrowHead(ctx, x, y, ang, size) {
     ctx.fillText('R₀(K) — agreement →', 0, 0);
     ctx.restore();
 
-    readout.textContent = `R₀(${K.toFixed(2)}) = ${rK.toFixed(4)} · at wall: R₀(2/π) = ${R0(K_BKT).toFixed(8)}`;
+    readout.textContent = `R₀(${K.toFixed(2)}) = ${rK.toFixed(4)} · reference: R₀(2/π) = ${R0(K_BKT).toFixed(8)}`;
   }
   runWhenVisible(canvas, draw);
 })();

@@ -4,7 +4,7 @@ wireEquation('eq-clr', {
   Kdot: {
     name: 'K̇ᵢⱼ — rate of change of bond coupling (i, j)',
     pronounce: '"kay dot sub i j"',
-    description: 'Time derivative $dK_{ij}/dt$. Standard Kuramoto freezes $K$ ($\dot{K}=0$); CLR makes every bond a dynamical variable.',
+    description: 'Time derivative $dK_{ij}/dt$. The fixed baseline holds $K$ still. CLR lets the bond adapt.',
     link: '/curriculum/living-k/',
     linkLabel: 'Built in Living K Primer →',
   },
@@ -28,14 +28,14 @@ wireEquation('eq-clr', {
     linkLabel: 'Built in Core Law §01 →',
   },
   regularization: {
-    name: '2Kᵢⱼ / r — quadratic coupling cost',
+    name: '2Kᵢⱼ / r — slope of the quadratic cost',
     pronounce: '"two K over r"',
-    description: 'Regularization penalty parameterized by signal-to-noise $r = \\eta/\\lambda$ (canonically $r \\approx 5.9$), preventing unbounded coupling blowup.',
+    description: 'Slope of the maintenance cost $K_{ij}^2/r$. Raising $r$ makes an existing bond cheaper to sustain.',
   },
   Iphase: {
-    name: 'I_φ — global phase alignment gate',
+    name: 'I_φ — phase alignment gate',
     pronounce: '"eye phi"',
-    description: 'Multiplies the Fiedler channel so structural bottleneck rescue activates only when the lattice holds global coherence.',
+    description: 'The structural term is scaled by the positive part of mean agreement between neighbors. Opposite groups can each be locally well aligned.',
     link: '/foundations/sections/02-capital.html',
     linkLabel: 'Built in Core Law §02 →',
   },
@@ -70,7 +70,7 @@ function potentialV(K, cosdth, r) {
 
 function findKstar(cosdth, r) {
   if (cosdth <= 4 / r) return 0;
-  let lo = 1e-4, hi = 8.0;
+  let lo = 0, hi = r / 2;
   for (let i = 0; i < 64; i++) {
     const mid = (lo + hi) / 2;
     const d = (2 * mid) / r - cosdth * R0(mid);
@@ -106,18 +106,14 @@ function potentialHessian(K, cosdth, r) {
   let r = parseFloat(rSlider.value);
   const kHist = new Array(400).fill(null);
 
-  function resetCold() {
-    thetaA = Math.random() * Math.PI * 2;
-    thetaB = Math.random() * Math.PI * 2;
-    K = 0.02 + Math.random() * 0.1;
+  function reset(k) {
+    thetaA = 0.4;
+    thetaB = 0;
+    K = k;
     kHist.fill(null);
   }
-  function resetWarm() {
-    thetaA = Math.random() * Math.PI * 2;
-    thetaB = Math.random() * Math.PI * 2;
-    K = 1.5;
-    kHist.fill(null);
-  }
+  const resetCold = () => reset(0.06);
+  const resetWarm = () => reset(1.5);
   resetCold();
 
   gapSlider.addEventListener('input', () => {
@@ -126,7 +122,7 @@ function potentialHessian(K, cosdth, r) {
   });
   rSlider.addEventListener('input', () => {
     r = parseFloat(rSlider.value);
-    rVal.textContent = r.toFixed(1);
+    rVal.textContent = r.toFixed(2);
   });
   coldBtn.addEventListener('click', resetCold);
   warmBtn.addEventListener('click', resetWarm);
@@ -209,9 +205,9 @@ function potentialHessian(K, cosdth, r) {
     ctx.fillText(`cos(Δθ) = ${cosdth.toFixed(2)}`, cxA, 280);
     ctx.fillStyle = alive ? palette.orange : palette.burgundy;
     ctx.font = 'italic 11px serif';
-    ctx.fillText(alive ? 'r·c > 4 · alive well' : 'r·c ≤ 4 · decaying', cxA, 298);
+    ctx.fillText(alive ? 'r·c > 4 · positive well' : 'r·c ≤ 4 · decaying', cxA, 298);
 
-    const px0 = 300, py0 = 44, pw = 350, ph = 216, Kmax = 3.5;
+    const px0 = 300, py0 = 44, pw = 350, ph = 216, Kmax = 5;
     const Vs = [];
     let vMin = Infinity, vMax = -Infinity;
     for (let i = 0; i <= 200; i++) {
@@ -230,7 +226,7 @@ function potentialHessian(K, cosdth, r) {
     ctx.lineWidth = 1;
     ctx.strokeRect(px0, py0, pw, ph);
 
-    [0, 1, 2, 3].forEach((kk) => {
+    [0, 1, 2, 3, 4, 5].forEach((kk) => {
       const x = mapX(kk);
       ctx.strokeStyle = palette.grid;
       ctx.beginPath();
@@ -290,7 +286,7 @@ function potentialHessian(K, cosdth, r) {
     ctx.fillText('V(K) (cost) →', 0, 0);
     ctx.restore();
 
-    const sx0 = 80, sy0 = 340, sw = 530, sh = 90, Khmax = 2.5;
+    const sx0 = 80, sy0 = 340, sw = 530, sh = 90, Khmax = 5;
     ctx.fillStyle = palette.bgSoft;
     ctx.strokeStyle = palette.axis;
     ctx.lineWidth = 1;
@@ -375,7 +371,7 @@ function potentialHessian(K, cosdth, r) {
     ctx.strokeRect(px0, py0, pw, ph);
 
     const mapX = (c) => px0 + ((c + 1) / 2) * pw;
-    const Kmax = 3.5;
+    const Kmax = 5;
     const mapY = (K) => py0 + ph - Math.min(1, K / Kmax) * ph;
 
     [-1, -0.5, 0, 0.5, 1].forEach((c) => {
@@ -390,7 +386,7 @@ function potentialHessian(K, cosdth, r) {
       ctx.textAlign = 'center';
       ctx.fillText(c.toFixed(1), x, py0 + ph + 16);
     });
-    [0, 1, 2, 3].forEach((K) => {
+    [0, 1, 2, 3, 4, 5].forEach((K) => {
       const y = mapY(K);
       ctx.strokeStyle = palette.grid;
       ctx.beginPath();
@@ -465,8 +461,8 @@ function potentialHessian(K, cosdth, r) {
     ctx.fillStyle = palette.burgundy;
     ctx.font = 'italic 12px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('dead zone (r·c ≤ 4)', px0 + (deadRight - px0) / 2, py0 + 20);
-    if (threshold <= 1) {
+    ctx.fillText('zero well (r·c ≤ 4)', px0 + (deadRight - px0) / 2, py0 + 20);
+    if (threshold <= .55) {
       ctx.fillStyle = palette.orange;
       ctx.fillText('supercritical (r·c > 4)', deadRight + ((px0 + pw) - deadRight) / 2, py0 + 20);
     }
@@ -483,7 +479,7 @@ function potentialHessian(K, cosdth, r) {
 
     const cmp = rc > 4 ? '>' : '≤';
     const hessLabel = probeAlive ? `V''(K*) = ${hess.toFixed(4)} > 0` : `V''(0) = ${hess.toFixed(4)}`;
-    readout.textContent = `r·c = ${rc.toFixed(3)} ${cmp} 4 · K* = ${probeK.toFixed(3)} (${probeAlive ? 'alive' : 'dead'}) · ${hessLabel}`;
+    readout.textContent = `r·c = ${rc.toFixed(3)} ${cmp} 4 · K* = ${probeK.toFixed(3)} (${probeAlive ? 'positive well' : 'zero well'}) · ${hessLabel}`;
     readout.style.color = probeAlive ? palette.orange : palette.burgundy;
   }
 

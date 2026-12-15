@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Transformer Anatomy, Compression & LoheCore",
+  "title": "Transformer geometry and memory",
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
-  "subtitle": "Frozen Transformers as dK/dt = 0 Coupling Topologies, Real Spectral Collapse, M7+M8 IR-Radar, Gate 18 & SU(2) LoheCore",
-  "description": "Track 3 of the Coherence Lattice curriculum: reading frozen transformers (dK/dt = 0) as coupled-oscillator fiber bundles sampling pre-existing natural geometry, with real ASVD spectra, M7+M8 Fold-KV IR-Radar, Gate 18 cross-tokenizer transfer (198/200 = 99.0%), and Gate 19 LoheCore results.",
+  "subtitle": "Can a memory travel?",
+  "description": "Compare maps, follow attention, inspect compression and ask whether an index built with one model can serve another.",
   "wide": true,
   "prev": { "label": "Track 2: Zero-NN Manifold", "href": "/manifold/" },
   "next": { "label": "Ch 01: Transformer Anatomy", "href": "/lohecore/01-transformer-anatomy.html" },
@@ -25,46 +25,41 @@
   <span class="section-num">track 3 &middot; transformer anatomy &amp; lohecore</span>
 </nav>
 
-<h1>Transformer Anatomy, Compression &amp; LoheCore<span class="subtitle">Why frozen attention weights ($dK/dt = 0$) form a fiber bundle on a sphere—and how analytical geometry compresses and transports memory without neural network retraining</span></h1>
+<header class="track-entry">
+  <h1>Can a memory <em>travel?</em></h1>
+  <p class="lead">You and a friend draw the same town. Your map has north at the top. Theirs follows the river. How many familiar landmarks do you need to find your way from one map to the other?</p>
+  <a class="story-link" href="{{ROOT}}/learn/03-transformers-and-meaning.html">Start with two maps of words →</a>
+</header>
 
-<div class="track-bridge-bar">
-  Want the plain-English intuition first? Take the 7-minute visual guide: <a href="{{ROOT}}/learn/03-transformers-and-meaning.html">Lesson 03 &mdash; Transformers &amp; Meaning &rarr;</a>
-</div>
-
-<p class="lead">
-  Inside a frozen pretrained transformer ($dK/dt = 0$), every connection weight stays fixed in stone during reading. Look beneath the surface and it behaves like a spherical globe of coupled rhythms: each layer nudges word directions across a shared unit sphere while position rotations act like tiny clock hands keeping track of order. Below, we unpack that <dfn class="glossary-term" data-term="manifold">spherical manifold</dfn> quantitatively&mdash;connecting the <dfn class="glossary-term" data-term="pre_ln_shell">Pre-LN shell</dfn> on $S^{D-1}$, <dfn class="glossary-term" data-term="rope_u1">RoPE</dfn> $U(1)^{d_h/2}$ gauge transport, measured spectra, analytical $U(1)$ <dfn class="glossary-term" data-term="ir_radar">IR-Radar</dfn> compression, <dfn class="glossary-term" data-term="sqrt_whitening">Gate 18</dfn> cross-tokenizer memory transport, and the audited <dfn class="glossary-term" data-term="lohecore_su2">LoheCore</dfn> architecture&mdash;alongside every falsification and structural boundary.
-</p>
-
-{{PEDAGOGY_BOX}}
-
-<section aria-labelledby="t3-overview-lab">
-  <h2 id="t3-overview-lab">1. Interactive Preview &middot; Static Coupling Topology &amp; Portable Compass ($dK/dt = 0$)</h2>
-  <p class="no-indent">
-    Each frozen model ($dK/dt = 0$) encodes semantic relationships on the unit sphere up to an arbitrary orthogonal basis rotation $R \in O(D)$ (plus per-axis eigenvalue anisotropy). Adjust the attention coupling sharpness $\beta$ to watch softmax chords focus, and toggle <strong>Apply Orthogonal Alignment</strong> to see how one closed-form Procrustes rotation—computed from paired text anchors ($N = 500$ in Gate 18; note that $N = 0$ hits the $K!$ domain-swap barrier)—aligns two independent models' coupling geometries with zero gradient descent.
-  </p>
-
+<section class="track-trial" aria-labelledby="t3-overview-lab">
+  <h2 id="t3-overview-lab">Use the words as landmarks</h2>
+  <p class="no-indent">Find “star” and “orbit” on both circles. How much does the gap between them change when you align the maps?</p>
   <figure class="interactive-panel" id="fig-lohecore-overview">
-    <canvas id="canvas-lohecore-overview" width="720" height="320" aria-label="Comparison of Model A static coupling topology and Model B native vs Gate 18 Procrustes-aligned frame"></canvas>
+    <canvas id="canvas-lohecore-overview" width="720" height="320" aria-label="Eight invented word pairs shown before and after an orthogonal alignment"></canvas>
     <div class="controls" id="ov-controls">
       <div class="control">
-        <label for="ov-beta-slider"><span>Coupling sharpness $\beta$</span> <span class="val" id="ov-beta-val">3.2</span></label>
+        <label for="ov-beta-slider"><span>Focus</span> <span class="val" id="ov-beta-val">3.2</span></label>
         <input id="ov-beta-slider" type="range" min="0.5" max="8.0" step="0.1" value="3.2">
       </div>
       <div class="control-actions">
-        <button type="button" id="ov-frame-btn" class="primary">Apply Orthogonal Alignment $R \in O(D)$</button>
+        <button type="button" id="ov-frame-btn" class="primary">Align the maps</button>
       </div>
     </div>
-    <figcaption>
-      <strong>Left:</strong> Frozen Model A ($dK/dt = 0$) coupling chords on $S^1$. <strong>Right:</strong> Model B in its native coordinate frame ($+62^\circ$ offset) versus Gate 18 Procrustes alignment ($R \in O(D)$).
-      <span class="readout" id="ov-readout">frame = Native (+62° offset) · β = 3.2 · mean cos = 0.469</span>
-    </figcaption>
+    <figcaption>The maps stay fixed while you vary how much a close neighbour counts. Compare the directions and the pattern of links.</figcaption>
   </figure>
+  <details class="study-note">
+    <summary>From a drawing to a transfer test</summary>
+    <p>We built the second circle by rotating the first through 62° and adding a little scatter. All eight pairs help fit the turn. A stronger test saves some landmarks for later. Chapter 4 asks whether a passage that played no part in the fit still lands in the right place.</p>
+      <span class="readout" id="ov-readout">frame = Native (+62° offset) · β = 3.2 · mean cos = 0.469</span>
+  </details>
 </section>
 
+{{PEDAGOGY_BOX}}
+
 <section aria-labelledby="t3-ledger">
-  <h2 id="t3-ledger">2. Track 3 Ledger &middot; Measured Results &amp; Honest Boundaries</h2>
+  <h2 id="t3-ledger">What survived the transfer?</h2>
   <p class="no-indent">
-    All cards and tables across Track 3 hydrate directly from <code>data/lohecore_compression.json</code>. Where Opus audits withheld, retired, or falsified a claim, that status is displayed beside the verified wins.
+    The examples above use invented coordinates. These results come from individual frozen-model tests collected in <a href="{{ROOT}}/data/lohecore_compression.json">the measurement file</a>. Each asks a different question.
   </p>
 
   <div class="ledger">
@@ -92,14 +87,14 @@
 </section>
 
 <section aria-labelledby="t3-chapters">
-  <h2 id="t3-chapters">3. Track 3 Chapters &amp; Verified Spine</h2>
+  <h2 id="t3-chapters">Follow the changing shape of a word</h2>
   <div class="card-grid">
     <a class="pillar-card" href="{{ROOT}}/lohecore/01-transformer-anatomy.html">
       <div class="pillar-card-head">
         <h3>01. Transformer Anatomy</h3>
         <span class="layer-badge intuition">Shell &amp; RoPE</span>
       </div>
-      <p>Pre-LN residual radius ($10\times\text{–}100\times$), <code>M1</code> relative write norm $\Delta\theta \approx \|w\|/\|x\|$ ($0.850\text{–}0.919$ AUC), RoPE $U(1)^{d_h/2}$ clock hands, and the open <code>XFER</code> boundary ($Q \neq K$).</p>
+      <p>How far does a head turn a word’s direction? Keep the push the same and change the length of the arrow.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lohecore/02-spectral-collapse-and-bundle.html">
@@ -107,7 +102,7 @@
         <h3>02. Spectral Collapse &amp; Bundle</h3>
         <span class="layer-badge formalism">Real Spectra</span>
       </div>
-      <p>Real GPT-2 / SmolLM2-360M ASVD spectra ($87.8\times$ coupling compression), Gate 13 $30\%$ UV knee, $E = B \oplus B^\perp$ &amp; $GL(d_h)$ gauge invariance, and withdrawal of rank-2 zero-loss claims.</p>
+      <p>Two words can look different just because they sit in different positions. Give them a common frame and measure the gap that remains.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">
@@ -115,7 +110,7 @@
         <h3>03. Fold-KV &amp; IR-Radar</h3>
         <span class="layer-badge interactive">M7+M8 Live</span>
       </div>
-      <p>Analytical $\theta_m B \ge \pi/2$ Dirichlet cutoff, RG Semantic IVF ($4.74\times$), 64K streaming at $0.39\%$ history ($12/12$), Gate 16A/B &amp; 17A MLA, plus Gate 17C <code>WITHHELD</code> &amp; Anderson-IPR falsification.</p>
+      <p>Average a handful of spinning arrows. Which of them leave a useful trace in the index to a long passage?</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">
@@ -123,7 +118,7 @@
         <h3>04. Gate 18 Portable Memory</h3>
         <span class="layer-badge evidence">198/200 = 99.0%</span>
       </div>
-      <p>Live sqrt-whitening + Procrustes SVD lab, DeepSeek-V2-Lite Base&rarr;Chat ($20/20$, raw $R^2=0.8736$), cross-tokenizer $D=128$ ($198/200 = 99.0\%$), and confirmed Test-2 negative ($0\text{–}5/30$).</p>
+      <p>Match the same passage across two tokenizers. Then ask the harder question of finding it from a clue.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lohecore/05-lohecore-architecture.html">
@@ -131,7 +126,7 @@
         <h3>05. LoheCore Architecture</h3>
         <span class="layer-badge boundary">Gate 19C–E</span>
       </div>
-      <p>$S^{D/2-1} \times SU(2)^{D/8}$ product manifold, live causal prefix $C_{\le t}$ ($0.0\text{e+}00$ leak), Gate 19D/E wins ($8/8$ $A_5$, $45.62$ vs $46.29$ PPL) alongside Gate 19C FAIL ($3/11$) and spin-out hold.</p>
+      <p>Rewrite a later word. Can you detect a change earlier in the sentence? Try two ways of routing information and read why the project is on hold.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lean/">
@@ -139,15 +134,15 @@
         <h3>06. Lean 4 Spine &amp; Honest Boundaries</h3>
         <span class="layer-badge boundary">Lean &amp; Open</span>
       </div>
-      <p>Machine-checked Rung 0 theorems (tangential attention, $E = B \oplus B^\perp$, Procrustes $Q^\star$, $SU(2)$ flow) alongside unformalized empirical rules and the $N=0$ anchor barrier.</p>
+      <p>Find the assumptions behind the equations. Which results follow from geometry alone, and which need an experiment?</p>
     </a>
   </div>
 </section>
 
 <div class="flag-callout">
-  <span class="flag-label">Standing Principle, Lean 4 Spine &amp; Honest Boundaries</span>
-  All Track 3 explanations treat frozen pretrained checkpoints as static coupling topologies ($dK/dt = 0$) sampling pre-existing geometric manifolds rather than training neural networks. Core mathematical identities in Track 3 link directly to the Lean 4 spine—including
+  <span class="flag-label">What the proofs cover</span>
+  Frozen checkpoints are fixed baselines ($dK/dt = 0$). Their attention weights still change with the input. Two examples of the mathematics you can check are
   <a href="{{ROOT}}/lean/?node=Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"><code>tangentialAttention_eq_generalizedDirectedLoheField</code> &rarr;</a>
   and
-  <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>su2Flow_eq_neg_constrainedGradient</code> &rarr;</a>—while cross-model Procrustes alignment requires paired text anchors ($N=0$ hits the $K!$ domain-swap barrier). Three critical boundaries remain open or negative: <code>XFER-OSCILLATOR-IDENTIFICATION</code> ($Q \neq K$, $0$ Lean nodes), <code>Gate 17 Part C</code> spectroscopy (<code>WITHHELD_OPUS_P0_2</code>), and <code>Gate 19C</code> (<code>FAIL 3/11</code>; spin-out <code>HELD_PENDING_GATE19F</code>).
+  <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>su2Flow_eq_neg_constrainedGradient</code> &rarr;</a>. The transfer experiment uses paired text anchors. Extending symmetric oscillator results to directed attention remains open (<code>XFER-OSCILLATOR-IDENTIFICATION</code>). Gate 17 Part C spectroscopy was withheld (<code>WITHHELD_OPUS_P0_2</code>). Gate 19C failed with 3/11 narrow passes and the project remains on hold.
 </div>

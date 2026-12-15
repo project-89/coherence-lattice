@@ -18,7 +18,7 @@ wireEquation('eq-kuramoto', {
   K: {
     name: 'K — coupling strength',
     pronounce: '"kay"',
-    description: 'Controls how strongly neighboring oscillators pull on each other. When $K = 0$ oscillators drift independently; above a critical threshold they lock.',
+    description: 'Controls how strongly neighboring oscillators pull on each other. When $K = 0$ oscillators drift independently; stronger positive coupling can bring their frequencies together.',
   },
   sum: {
     name: '∑_{j ~ i} — sum over graph neighbors of i',
@@ -67,7 +67,23 @@ wireEquation('eq-iphase', {
   const voice = makeVoices(sound, 1, { freq: 220 });
 
   const cx = 180, cy = 170, r = 120;
-  let thetaA = 0.4, thetaB = 1.8;
+  const gap = document.getElementById('circle-gap');
+  const degrees = document.getElementById('circle-degrees');
+  const score = document.getElementById('circle-score');
+  let thetaA = 0, thetaB = Math.PI / 2;
+  function showGap() {
+    const d = thetaB - thetaA;
+    const angle = Math.round(Math.atan2(Math.sin(d), Math.cos(d)) * 180 / Math.PI);
+    gap.value = angle;
+    degrees.value = angle + '°';
+    const format = n => Number(n.toFixed(3)).toString();
+    score.textContent = `Agreement ${format(Math.cos(d))} · pull on A ${format(Math.sin(d))} · chord ${format(2*Math.abs(Math.sin(d/2)))}`;
+  }
+  gap.addEventListener('input', () => {
+    thetaB = thetaA + Number(gap.value) * Math.PI / 180;
+    showGap();
+  });
+  showGap();
   let dragging = null;
 
   function getMousePos(e) {
@@ -95,6 +111,7 @@ wireEquation('eq-iphase', {
     const t = Math.atan2(y - cy, x - cx);
     if (dragging === 'A') thetaA = t;
     else thetaB = t;
+    showGap();
     e.preventDefault();
   }
   function up() { dragging = null; }
@@ -177,7 +194,7 @@ wireEquation('eq-iphase', {
       ['cos(Δθ)', Math.cos(dphi).toFixed(3), palette.blue],
       ['sin(Δθ)', Math.sin(dphi).toFixed(3), palette.orange],
       ['', '', ''],
-      ['chord length', Math.hypot(pA.x - pB.x, pA.y - pB.y).toFixed(1) + ' px', palette.burgundy],
+      ['chord length', (2 * Math.abs(Math.sin(dphi / 2))).toFixed(3), palette.burgundy],
     ];
     lines.forEach(([label, val, color], i) => {
       ctx.fillStyle = palette.textFaint;

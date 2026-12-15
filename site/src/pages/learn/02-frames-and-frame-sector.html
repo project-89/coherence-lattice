@@ -1,49 +1,44 @@
 <!-- @meta
 {
-  "title": "02. Frames & the Frame Sector",
+  "title": "02. Can a turn leave a memory?",
   "track": "learn",
   "trackLabel": "Core Journey",
-  "subtitle": "Lifting 1D clock hands to 3D orientation frames: non-commutativity, 720° double cover, the Mother Primitive, and honest boundaries",
-  "description": "Lesson 02 of the Coherence Lattice Core Journey: compare the U(1) Phase Sector against the SU(2)/SO(3) Frame Sector via three hands-on interactives, the Mother Primitive equation, Hopf Skyrmions, and the Lean-proven FrameGaugeNegative capacity boundary.",
-  "prev": { "label": "01. The Coherence Theorem", "href": "/learn/01-coherence-theorem.html" },
-  "next": { "label": "03. Transformers & Meaning", "href": "/learn/03-transformers-and-meaning.html" },
+  "subtitle": "Can a turn leave a memory?",
+  "description": "Hold a book with its cover facing you. Tip the top away from you, then turn the book sideways. If you began again and swapped those two moves, where would the cover face?",
+  "prev": {
+    "label": "01. Rhythm",
+    "href": "/learn/01-coherence-theorem.html"
+  },
+  "next": {
+    "label": "03. Meaning",
+    "href": "/learn/03-transformers-and-meaning.html"
+  },
   "prerequisites": [
-    { "label": "01. The Coherence Theorem", "href": "/learn/01-coherence-theorem.html" }
+    {
+      "label": "01. Rhythm",
+      "href": "/learn/01-coherence-theorem.html"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
-  "scripts": ["/js/learn/02_frames_and_frame_sector.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/learn/02_frames_and_frame_sector.js"
+  ],
+  "noAmbient": true,
+  "noSidebar": true,
+  "wide": true
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <a href="{{ROOT}}/learn/">Core Journey</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Lesson 02 / 05</span>
-</nav>
-
-<h1>02. Frames &amp; the Frame Sector<span class="subtitle">Why lifting a 1D clock hand into a 3D orientation frame changes order, spin, and space itself</span></h1>
-
-<p class="lead">
-  A clock hand knows only <em>when</em> it points&mdash;one angle on a flat circle. A <strong><dfn class="glossary-term" data-term="frame">frame</dfn></strong> knows <em>how it is oriented in three-dimensional space</em>, like a satellite or a dancer&rsquo;s compass that can pitch, roll, and yaw together.
-</p>
-
-<p>
-  That single lift from flat circular angles ($U(1)$) to 3D orientation frames ($\hat{x}, \hat{y}, \hat{z}$) opens the <strong><dfn class="glossary-term" data-term="frame_sector">Frame Sector</dfn></strong>.
-</p>
-
-<h2>1. Why Order Suddenly Matters</h2>
-
-<div class="predict-card">
-  <div class="predict-kicker">Pause &amp; Predict</div>
-  <p class="no-indent">
-    On a flat circle, turning $+30^\circ$ then $+60^\circ$ gives the exact same result as $+60^\circ$ then $+30^\circ$.
-  </p>
-  <p style="margin-bottom:0;">
-    Now picture a 3D book in front of you: tilt its front edge down $90^\circ$ (Pitch), then spin it $90^\circ$ sideways (Yaw). Will doing <strong>Yaw first, then Pitch</strong> leave the top arrow pointing the same way? Predict, then test both buttons below.
-  </p>
-</div>
+<article class="learn-chapter">
+<nav class="chapter-label" aria-label="Lesson path"><a href="{{ROOT}}/learn/">← Core journey</a><span>Lesson 02 of 05</span></nav>
+<h1>Can a turn leave a <em>memory?</em></h1>
+<p>Hold a book with its cover facing you. Tip the top away from you, then turn the book sideways. If you began again and swapped those two moves, where would the cover face?</p>
+<p class="try-this"><strong>Try this.</strong> Choose <strong>Pitch → Yaw</strong> to move the first set of arrows. Predict the second pose before pressing <strong>Yaw → Pitch</strong>.</p>
 
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-frame-order">
   <canvas id="canvas-learn-frame-order" width="760" height="300" aria-label="Side-by-side 3D orientation frames demonstrating non-commutativity of Pitch then Yaw versus Yaw then Pitch"></canvas>
@@ -54,24 +49,26 @@
       <button type="button" id="frame-order-reset">Reset Both</button>
     </div>
   </div>
-  <div class="learn-status-line" id="frame-order-status" aria-live="polite">
-    Both frames aligned at identity &middot; Trigger both sequences to compare final orientations
-  </div>
-  <figcaption>
-    Two identical 3D frames receiving the exact same two $90^\circ$ turns in opposite order. Because 3D frame rotations do not commute ($R_A R_B \neq R_B R_A$), the final orientation remembers <em>which action came first</em>.
-  </figcaption>
+  <div class="learn-status-line" id="frame-order-status" aria-live="off">Both frames start facing the same way.</div>
+  <figcaption>Follow the tip of one coloured arrow. Pitch tilts the frame around one axis. Yaw turns it around another.</figcaption>
 </figure>
-
-<h2>2. The 720&deg; Secret: Why Frames Carry a Double Cover</h2>
-
-<p>
-  Something even more astonishing hides inside every 3D frame. Hold a coffee cup flat on your palm and twist it one full $360^\circ$ turn: the cup looks right back where it started, yet your arm is painfully twisted.
-</p>
-
-<p>
-  Keep turning in the <em>same</em> direction for one more full turn&mdash;$720^\circ$ in total&mdash;and your arm untwists cleanly without ever lifting the cup. Mathematicians call this two-sheeted geometry the <strong><dfn class="glossary-term" data-term="double_cover_su2">$SU(2)$ double cover</dfn></strong> of 3D rotations.
-</p>
-
+<h2>The order is still there</h2>
+<p>A set of arrows that tells you which way an object faces is a <strong>frame</strong>. Each frame got the same two quarter turns around the same fixed axes. You can tell which turn came first just by looking at the final pose.</p>
+<p>Try that with a clock hand. Move it forward one hour, then three. Swap those steps and the hand still ends up four hours ahead. The turns on a clock can trade places. The two turns of our book can’t. Mathematicians call this <strong>noncommutativity</strong>.</p>
+<p>That gives us a clue about memory. In this example the present shape carries a trace of the past. Many other routes could still end at that same shape. To read the entire past back, we’d need more clues.</p>
+<section class="recall-check" data-recall-id="learn-02" data-answer="c" aria-labelledby="recall-02-q">
+  <div class="recall-kicker">Try your intuition</div>
+  <h3 class="recall-question" id="recall-02-q">Which pair of moves could you distinguish from their final poses here?</h3>
+  <div class="recall-options">
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Both moves add up to four hours on the clock face.">One hour then three hours, or three then one.</button>
+    <button type="button" class="recall-option" data-choice="b" data-feedback="The hand comes back to its starting position. Its final pose alone cannot distinguish those moves.">One full turn of a clock hand, or no turn at all.</button>
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Yes. These two turns around different axes leave different final poses when you swap them.">Pitch then yaw, or yaw then pitch.</button>
+  </div>
+  <div class="recall-feedback" aria-live="polite"></div>
+</section>
+<h2>One more twist</h2>
+<p>Imagine a ribbon tied to the back of the book. Even when the cover comes back to face you, the ribbon can keep a trace of the journey.</p>
+<p class="try-this"><strong>Try this.</strong> Slide to 360°. Compare the cube with the moving marker. Now keep going to 720°. When do both come home?</p>
 <figure class="interactive-panel learn-toy-stage" id="fig-learn-spinor">
   <canvas id="canvas-learn-spinor" width="760" height="290" aria-label="Interactive Dirac belt and SU(2) spinor hemisphere showing a sign flip at 360 degrees and untwisting at 720 degrees"></canvas>
   <div class="learn-controls-bar">
@@ -80,25 +77,12 @@
       <input id="spinor-angle-slider" type="range" min="0" max="720" step="1" value="0">
     </div>
   </div>
-  <div class="learn-status-line" id="spinor-sign-status" aria-live="polite">
-    0&deg; &middot; Frame untwisted &middot; Spinor sign $U = +I$
-  </div>
-  <figcaption>
-    Drag slowly to <strong>360&deg;</strong>: the physical cube matches its starting pose, yet the tether holds a full $2\pi$ twist and the unit quaternion sits at the opposite pole $U = -I$. Keep dragging to <strong>720&deg;</strong> and watch the ribbon untwist smoothly back to $U = +I$.
-  </figcaption>
+  <div class="learn-status-line" id="spinor-sign-status" aria-live="off">Slide through one turn, then another.</div>
+  <figcaption>The ribbon is an illustration. The marker represents a spinor, a way of tracking turns where two opposite points correspond to the same visible pose.</figcaption>
 </figure>
-
-<h2>3. One Mother Primitive: Phase Sector vs. Frame Sector</h2>
-
-<p>
-  You might expect flat clock hands and tumbling 3D frames to require two completely different physical laws. They do not: one unified energy&mdash;the <strong><dfn class="glossary-term" data-term="mother_primitive">Mother Primitive</dfn></strong>&mdash;governs both.
-</p>
-
-<p>
-  Keep each site as a 1D angle on a circle and you get the <strong><dfn class="glossary-term" data-term="phase_sector">Phase Sector</dfn></strong> ($U(1)$), where defects swirl into flat 2D vortices. Lift each site into a 3D orientation frame ($SU(2)$) and the exact same formula unlocks the <strong>Frame Sector</strong>, twisting the frames smoothly into <strong>a knotted 3D twist of arrows (a Skyrmion)</strong> via the <dfn class="glossary-term" data-term="hopf_map">Hopf map</dfn>.
-</p>
-
-<figure class="interactive-panel learn-toy-stage" id="fig-learn-sector">
+<details class="lesson-more">
+  <summary>See what happens when a whole field can turn</summary>
+<p>Switch between flat arrows that turn in a plane and arrows that can tip out of it. Compare the centres and the edges of the patterns. These are illustrations of geometry.</p><figure class="interactive-panel learn-toy-stage" id="fig-learn-sector">
   <canvas id="canvas-learn-sector" width="760" height="320" aria-label="Interactive comparison between a 2D U(1) Phase Sector vortex and a 3D SU(2) Frame Sector Hopf Skyrmion texture"></canvas>
   <div class="learn-controls-bar">
     <div class="control-actions">
@@ -106,15 +90,12 @@
       <button type="button" id="sector-frame" class="primary">Frame Sector $SU(2)$</button>
     </div>
   </div>
-  <figcaption>
-    Toggle between the flat <strong>Phase Sector</strong> (a swirling 2D $U(1)$ vortex) and the lifted <strong>Frame Sector</strong> (a knotted 3D twist of arrows&mdash;a Skyrmion&mdash;where arrows point straight up at the core, tilt smoothly through the equator, and point straight down at the rim).
-  </figcaption>
+  <figcaption>The flat vortex turns around its centre. The second texture can point up at its centre and down at the rim.</figcaption>
 </figure>
-
-<details class="math-expander">
-  <summary>For the mathematically curious: the one law behind both sectors</summary>
-  <div class="math-expander-body">
-    <div class="equation-block" id="eq-learn-mother-frame">
+</details>
+<details class="lesson-more">
+  <summary>One equation for clocks and frames</summary>
+<div class="equation-block" id="eq-learn-mother-frame">
       <div class="eq-status-row">
         <span class="status-pill proven">Machine-Checked Math (Lean 4)</span>
         <span class="status-pill identity">One Law for Phase &amp; Frame</span>
@@ -125,12 +106,11 @@
       \htmlData{symbol=n_hopf}{\htmlClass{eq-symbol state}{\mathbf{n}(U_i)}} &= \htmlData{symbol=U_i}{\htmlClass{eq-symbol state}{U_i}}\,\sigma_3\,\htmlData{symbol=U_i}{\htmlClass{eq-symbol state}{U_i^\dagger}} \in S^2
       \end{aligned}
       $$
-      <p class="eq-prompt">Click or hover any colored symbol to highlight site frames, neighbor links, or the Skyrmion core right on the field above.</p>
+      <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
       <div class="eq-detail"></div>
       <div class="eq-howitworks">
-        <span class="label">In plain English</span>
-        Neighbor $j$'s frame $U_j$ is carried across the link by the gauge rotation $R_{ij}$ and compared against site $i$'s frame $U_i$ via the real trace. When $U_i = e^{i\theta_i}$ is a 1D phase, $\operatorname{Re}\operatorname{Tr}(U_i^\dagger U_j)$ collapses literally to $\cos(\theta_j - \theta_i)$&mdash;Lesson 01's exact Kuramoto energy! When $U_i \in SU(2)$ is a 3D frame, the same equation governs non-commuting order, spinor double cover, and 3D Skyrmions.
-      </div>
+    Carry one frame along a connection, then compare it with its neighbour. For clocks with no extra turn along the link, that comparison becomes the cosine of a phase difference. For frames the same mathematical form can handle rotations whose order matters.
+  </div>
       <div class="eq-provenance">
         <span>Lean 4:</span>
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto"><code>motherEnergy_u1_eq_kuramoto</code></a>
@@ -138,54 +118,20 @@
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"><code>bridge8_skyrme_hopf</code></a>
       </div>
     </div>
-  </div>
 </details>
-
-<h2>An Honest Boundary: What Frames Do <em>Not</em> Give You for Free</h2>
-
-<div class="flag-callout">
-  <span class="flag-label">Honest Boundary &middot; What Frames Do Not Buy for Free</span>
-  <p>
-    It is tempting to assume that upgrading every oscillator from a 1D angle to a 3D frame automatically multiplies raw memory capacity. We proved in Lean 4 that <strong>it does not</strong>.
-  </p>
-  <p>
-    Lifting cues into $SU(2)$ frames keeps every pairwise overlap identical (a near-copy stays a near-copy), a single stored pattern carries zero loop curvature, and unit normalization actually passes slightly more crosstalk ($3/4$ vs. $1/2$).
-  </p>
-  <p style="margin:0;">
-    Frames are not a magic memory multiplier&mdash;they are the geometric engine of <strong>order-sensitivity, 3D orientation, spinor topology, and curved transport</strong>.
-  </p>
-</div>
-
-<h2>30-Second Check</h2>
-
-<section class="recall-check" data-recall-id="learn-02" data-answer="c" aria-labelledby="recall-02-q">
-  <div class="recall-kicker">Check Your Intuition</div>
-  <h3 class="recall-question" id="recall-02-q">What is the genuine physical power unlocked when we lift the Phase Sector $U(1)$ to the Frame Sector $SU(2)$?</h3>
-  <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="Watch out for the honest boundary we just proved! Isometric frame lifts preserve every cue overlap verbatim, so they do not magically multiply raw Hebbian memory capacity.">
-      Unlimited extra Hebbian memory capacity by erasing cue overlaps.
-    </button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Actually the opposite! 1D phases on a circle commute, whereas 3D orientation frames do not commute (Pitch then Yaw differs from Yaw then Pitch).">
-      Making 3D rotations commute so action order no longer matters.
-    </button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Spot on. Lifting 1D phases to SU(2) frames under the same Mother Primitive unlocks non-commuting order, the 720° spinor double cover, and 3D Hopf Skyrmions — while honestly respecting the FrameGaugeNegative capacity boundary.">
-      Non-commuting order, $720^\circ$ spinor double cover, and 3D Hopf Skyrmion topology&mdash;under the same Mother Primitive.
-    </button>
-  </div>
-  <div class="recall-feedback" aria-live="polite"></div>
-</section>
-
+<p class="lesson-deeper"><a href="{{ROOT}}/curriculum/gauge-holonomy/">Follow a frame around a loop →</a></p>
 <details class="receipt-drawer">
-  <summary>Technical Receipt &amp; Lean 4 Proof</summary>
+  <summary>Explore the Lean proofs and their limits</summary>
   <div class="receipt-body">
+    <p>Changing the representation alone does not guarantee more storage. The results in <code>FrameGaugeNegative</code> show a particular way to lift clock hands into frames while preserving every pairwise overlap.</p>
     <ul>
-      <li><strong>Mother Primitive unification (<code>project-89/Foundation</code>, <code class="nowrap">0 sorry</code>):</strong>
+      <li><strong>Mother Primitive unification (<code>project-89/Foundation</code>, <code class="nowrap">{{LEAN_SORRY}} sorry</code>):</strong>
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto"><code>Foundation.Rung0.motherEnergy_u1_eq_kuramoto</code></a> ($d = 1$ specializes identically to Kuramoto),
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.SpineSU2.su2Energy_eq_motherEnergy"><code>Foundation.Rung0.SpineSU2.su2Energy_eq_motherEnergy</code></a> ($SU(2)$ frame energy equals Mother Primitive),
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge7_spin_double_cover_lorentz_and_center_symmetry_on_spine_su2"><code>bridge7_spin_double_cover_lorentz_and_center_symmetry_on_spine_su2</code></a>, and
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection"><code>bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection</code></a>.
       </li>
-      <li><strong>Honest negative boundary (<code>FrameGaugeNegative.lean</code>, <code>0 sorry</code>):</strong>
+      <li><strong>Honest negative boundary (<code>FrameGaugeNegative.lean</code>, <code>{{LEAN_SORRY}} sorry</code>):</strong>
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.lift_preserves_overlap"><code>lift_preserves_overlap</code></a> (unit-quaternion frame lifts preserve every real cosine overlap $\cos(a - b)$),
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.lift_preserves_gram"><code>lift_preserves_gram</code></a> (real Gram matrix unchanged),
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.FrameGaugeNegative.crosstalk_gain_complex"><code>crosstalk_gain_complex</code></a> &amp;
@@ -197,6 +143,9 @@
   </div>
 </details>
 
-<p class="no-indent" style="margin-top:2rem;">
-  Now take those exact two gifts&mdash;rigid coordinate frames and non-commuting rotations&mdash;and look inside modern language transformers. You are about to see something extraordinary in <a href="{{ROOT}}/learn/03-transformers-and-meaning.html"><strong>Lesson 03: Transformers &amp; Meaning &rarr;</strong></a>
-</p>
+<aside class="lesson-next">
+  <div class="chapter-label">Up next</div>
+  <p>If a sequence of turns can carry order, what might that let us do with words?</p>
+  <a href="{{ROOT}}/learn/03-transformers-and-meaning.html">What shape does a sentence make? <span aria-hidden="true">→</span></a>
+</aside>
+</article>

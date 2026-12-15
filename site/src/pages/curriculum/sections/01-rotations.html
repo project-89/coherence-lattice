@@ -5,13 +5,37 @@
   "trackLabel": "Track 0 · Toolkit",
   "subtitle": "Rotation preserves internal distances; the dot product measures agreement; two star maps one rotation apart",
   "description": "Zero-prerequisites primer on orthogonal rotations R ∈ SO(D), dot products as geometric projection, and aligning independent semantic clouds.",
-  "prev": { "label": "Sound Workshop", "href": "/curriculum/sound-workshop/" },
-  "next": { "label": "Topology & Manifolds", "href": "/curriculum/topology-manifolds/" },
+  "prev": {
+    "label": "Sound Workshop",
+    "href": "/curriculum/sound-workshop/"
+  },
+  "next": {
+    "label": "Topology & Manifolds",
+    "href": "/curriculum/topology-manifolds/"
+  },
   "prerequisites": [
-    { "label": "Phase & Sound", "href": "/curriculum/sections/00-phase-and-sound.html" }
+    {
+      "label": "Phase & Sound",
+      "href": "/curriculum/sections/00-phase-and-sound.html"
+    },
+    {
+      "href": "/curriculum/maths/03-vectors.html",
+      "label": "Vectors"
+    },
+    {
+      "href": "/curriculum/maths/04-unit-circle.html",
+      "label": "Sine and cosine"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "evidence"],
-  "scripts": ["/js/curriculum/01-rotations.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "evidence"
+  ],
+  "scripts": [
+    "/js/curriculum/01-rotations.js"
+  ]
 }
 @endmeta -->
 
@@ -26,7 +50,7 @@
 <h1>Rotations: Same Shape, Another Angle<span class="subtitle">Why two independent systems can hold the same geometry — and how you check</span></h1>
 
 <p class="lead">
-  One of the central empirical discoveries of the unified paradigm sounds startling at first: <em>two independent high-dimensional text embedders (and even pure analytical co-occurrence manifolds built purely from coherence physics) place their concepts in the same relational shape, separated only by a single rigid rotation.</em> To see why, you only need two geometric ideas: what a rotation preserves, and how the dot product measures agreement.
+  Two observers trace the same seven stars. One turns the paper before handing it to you. Can you recognise the constellation without knowing which way is north? First find a measurement that survives the turn. Then ask whether it still works when a star is slightly misplaced.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -90,7 +114,7 @@
     <button type="button" id="align-new">New hidden angle</button>
   </div>
   <figcaption>
-    Map $A$ (blue) and map $B$ (orange) hold the same seven concepts one hidden rotation apart. Slide until the maps snap together.
+The orange copy starts with a hidden rotation and a small error in each point. Match one star, then inspect the rest. The meter averages the cosine between corresponding directions. A value near one means close directional agreement. Points at different distances can still point the same way.
     <span id="align-readout" class="readout">match = &mdash;</span>
   </figcaption>
 </figure>
@@ -100,8 +124,8 @@
 <div class="equation-block" id="eq-rotations">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.PlatonicProcrustes.dist_invariant_of_linearIsometryEquiv"><code>dist_invariant_of_linearIsometryEquiv</code> &rarr;</a>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound"><code>cross_modal_procrustes_transfer_bound</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.PlatonicProcrustes.dist_invariant_of_linearIsometryEquiv"><code>dist_invariant_of_linearIsometryEquiv</code> &rarr;</a>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound"><code>cross_modal_procrustes_transfer_bound</code> &rarr;</a>
   </div>
   <div class="eq-display">
     <span class="eq-symbol struct" data-symbol="iso">$\|R u - R v\|_2 = \|u - v\|_2$</span>,
@@ -121,5 +145,5 @@
 <div class="flag-callout">
   <span class="flag-label">Layer 4 &middot; Empirical Reality</span>
   <span class="status-pill measured">MEASURED</span>
-  The 7-star game above is a 2D miniature of the real measurement in <a href="{{ROOT}}/manifold/01-platonic-rotation.html">Track 2 &sect;01 (Platonic Rotation)</a>: two independent embedders across hundreds of dimensions aligned by a single closed-form orthogonal map $Q^\star \in O(D)$ at <strong>99.3%</strong> held-out top-1 retrieval across 7 encoders on a tight $D^* = 109/134$ subspace. Next steps: <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">SVD &amp; Procrustes</a>, <a href="{{ROOT}}/curriculum/sections/07-rotation-groups.html">Rotation Groups $SO(D)$</a>, and <a href="{{ROOT}}/mind/sections/02-holonomy-strange-loop.html">Holonomy</a>.
+A <a href="{{ROOT}}/manifold/01-platonic-rotation.html">language alignment experiment</a> asks a harder question. Estimate the turn on a set of paired examples, then test it on different examples. Unlike our constructed constellation, those maps may disagree in ways no rotation can fix.
 </div>

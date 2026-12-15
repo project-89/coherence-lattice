@@ -10,27 +10,7 @@ import {
 
 registerTrack3Glossary();
 
-wireEquation('eq-gate18-procrustes', {
-  Awhite: {
-    name: 'A_white = (X_A − μ_A) Σ_A^{−1/2} — Square-Root Whitened Cloud A',
-    pronounce: 'A whitened',
-    description: 'Centers and equalizes anisotropic variance across principal directions via Σ^{−1/2} (square-root ZCA/PCA whitening), preserving geometry while removing stretched scale distortion.',
-    link: '/curriculum/sections/svd-procrustes.html',
-    linkLabel: 'SVD & Whitening Primer →',
-  },
-  Qstar: {
-    name: 'Q* = U V^T ∈ O(D) — Closed-Form Orthogonal Procrustes Map',
-    pronounce: 'Q star',
-    description: 'Exact rigid rotation/reflection found from the SVD of B_white^T A_white = U Σ V^T in milliseconds—no neural network retraining or gradient descent.',
-    link: '/curriculum/sections/01-rotations.html',
-    linkLabel: 'Rotations & Procrustes →',
-  },
-  Bwhite: {
-    name: 'B_white — Target Model Normalized Semantic Frame',
-    pronounce: 'B whitened',
-    description: 'Even across completely different tokenizers (Qwen3 151,643 vocab vs R1-Distill-Llama-8B 128,000 vocab), anchor chunks share the same relative angles after whitening.',
-  },
-});
+wireEquation('eq-gate18-procrustes');
 
 // ============================================================
 // FIG 1: Live Orthogonal Procrustes + Sqrt-Whitening Lab
@@ -265,6 +245,8 @@ wireEquation('eq-gate18-procrustes', {
   function draw() {
     ctx.clearRect(0, 0, W, H);
     const g18 = data?.gate_18;
+    if (repSelect) repSelect.disabled = view !== 'part_a_test1';
+    if (normSelect) normSelect.disabled = view !== 'part_a_test1';
     if (!g18) return;
 
     const padL = 62, padR = 26, padT = 44, padB = 54;
@@ -309,7 +291,7 @@ wireEquation('eq-gate18-procrustes', {
       const d128 = sweep['128'];
       const hits128 = Math.round(d128.procrustes.top1 * 200);
       if (readout) {
-        readout.textContent = `Pre-specified D=128 (${rep}, ${normKind}): Procrustes Top-1 = ${hits128}/200 (${(d128.procrustes.top1 * 100).toFixed(1)}%), Top-4 = ${(d128.procrustes.top4 * 100).toFixed(0)}%, MRR@10 = ${d128.procrustes.mrr10.toFixed(4)} vs unaligned ${(d128.identity_unaligned.top1 * 100).toFixed(1)}%`;
+        readout.textContent = `D=128 (${rep}, ${normKind}): Procrustes Top-1 = ${hits128}/200 (${(d128.procrustes.top1 * 100).toFixed(1)}%), Top-4 = ${(d128.procrustes.top4 * 100).toFixed(0)}%, MRR@10 = ${d128.procrustes.mrr10.toFixed(4)} vs unaligned ${(d128.identity_unaligned.top1 * 100).toFixed(1)}%`;
       }
     } else if (view === 'part_b_base_chat') {
       const pb = g18.part_b_mla_base_to_chat;

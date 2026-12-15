@@ -6,7 +6,7 @@
  *   1. #canvas-cosmos-lc       — Rigid Solid Crystal vs. Living Liquid Crystal (GW polarization)
  *   2. #canvas-cosmos-bh       — Cosmic Hard Drive & Unitary Page Curve / Hayden–Preskill Mirror
  *   3. #canvas-cosmos-sudoku   — Cosmic Sudoku (N_g = 2, 3, 4, 5) & Warped 5D Hallway Mass Dial
- *   4. #canvas-cosmos-timeline — Logarithmic Cosmic History Scrubber (t = 0 -> 13.8 Gyr)
+ *   4. #canvas-cosmos-timeline — Six overlapping questions in a cosmic timeline (t = 0 -> 13.8 Gyr)
  *   5. #canvas-cosmos-falsify  — 2026–2040 Experiment Scorecard & Kill-Zone Sensitivity Gauge
  */
 
@@ -19,6 +19,7 @@ import {
   getTheme,
 } from '../common.js';
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
 const FONT_MONO = '"IBM Plex Mono", "SF Mono", Menlo, monospace';
 
@@ -51,8 +52,8 @@ function initLiquidCrystalToy() {
   const wellVal = document.getElementById('lc-well-val');
   const statusEl = document.getElementById('lc-status');
 
-  let mode = 'rigid'; // start in rigid mode so learner immediately sees birefringence fail, or switch to liquid
-  let wellPct = wellSlider ? parseFloat(wellSlider.value) || 55 : 55;
+  let mode = 'rigid';
+  let wellPct = wellSlider ? Number(wellSlider.value) : 55;
   let focusedSym = null;
 
   // Wave packet state for + (plus) and x (cross) polarizations
@@ -71,7 +72,9 @@ function initLiquidCrystalToy() {
   let crossArrivedAt = null;
   let plusTrail = [];
   let crossTrail = [];
-  let idleTicks = 0;
+  const btnPause = document.getElementById('lc-pause');
+  let running = !reducedMotion.matches;
+  const speeds = { rigid: [3.55, 2.78], liquid: [3.25, 3.25] };
 
   // Pre-build fluid nodes for visual liquid-crystal rewiring
   const COLS = 13;
@@ -100,7 +103,6 @@ function initLiquidCrystalToy() {
     crossArrivedAt = null;
     plusTrail = [[plusX, plusY]];
     crossTrail = [[crossX, crossY]];
-    idleTicks = 0;
   }
 
   function syncUI() {
@@ -110,20 +112,27 @@ function initLiquidCrystalToy() {
     btnLiquid?.classList.toggle('active', mode === 'liquid');
     if (wellVal) wellVal.textContent = `${Math.round(wellPct)}%`;
 
-    if (!statusEl) return;
-    if (mode === 'rigid') {
-      const splitPct = 21.4;
-      statusEl.textContent =
-        plusArrivedAt !== null && crossArrivedAt === null
-          ? `RIGID SOLID CRYSTAL: "+" arrived first while "×" lags by ${splitPct.toFixed(1)}% — birefringence split ruled out by LIGO GW170817!`
-          : `RIGID SOLID CRYSTAL: locked crystal axes pull "+" and "×" polarizations apart (speed split ~${splitPct.toFixed(1)}%).`;
-    } else {
-      const bendText = wellPct > 10 ? `bending smoothly by ${(wellPct * 0.24).toFixed(1)}° around the mass well` : 'gliding straight across flat space';
-      statusEl.textContent =
-        `LIVING LIQUID CRYSTAL: static shear melted (μ → 0) — "+" and "×" travel in exact lockstep (Δc = 0.00%), ${bendText}!`;
+    btnRigid?.setAttribute('aria-pressed', String(mode === 'rigid'));
+    btnLiquid?.setAttribute('aria-pressed', String(mode === 'liquid'));
+    const finished = plusArrivedAt !== null && crossArrivedAt !== null;
+    if (btnPause) {
+      btnPause.disabled = finished;
+      btnPause.textContent = running ? 'Pause' : 'Resume';
     }
+    if (!statusEl) return;
+    const [a, b] = speeds[mode];
+    const message = finished
+      ? `Blue arrived at step ${plusArrivedAt} and amber at step ${crossArrivedAt}. ${crossArrivedAt === plusArrivedAt ? 'They arrived together.' : `The gap was ${crossArrivedAt - plusArrivedAt} steps.`}`
+      : plusArrivedAt !== null ? `Blue arrived at step ${plusArrivedAt}. Amber is still travelling.`
+      : a === b ? 'Both start at the same speed. Will a stronger well separate them?'
+      : `Amber starts ${(100 * (1 - b / a)).toFixed(1)}% slower than blue. Watch the detector on the right.`;
+    if (message !== statusEl.textContent) statusEl.textContent = message;
   }
 
+  btnPause?.addEventListener('click', () => {
+    running = !running;
+    syncUI();
+  });
   btnRigid?.addEventListener('click', () => {
     mode = 'rigid';
     resetWave();
@@ -135,6 +144,7 @@ function initLiquidCrystalToy() {
     syncUI();
   });
   btnLaunch?.addEventListener('click', () => {
+    running = true;
     resetWave();
     syncUI();
   });
@@ -157,7 +167,7 @@ function initLiquidCrystalToy() {
     // Deflect y gently toward well proportional to well depth and gradient
     const pullY = (WELL_Y - y) * 0.0115 * m * g * (baseSpeed / 3.2);
     const ny = Math.min(H - 60, Math.max(60, y + pullY));
-    return [nx, ny];
+    return [Math.min(DET_X, nx), ny];
   }
 
   function drawQuadrupoleRing(cx, cy, radius, phase, kind, color) {
@@ -199,10 +209,9 @@ function initLiquidCrystalToy() {
   }
 
   function draw(advance = true) {
-    if (advance) {
+    if (advance && running && (plusX < DET_X || crossX < DET_X)) {
       waveTime += 1;
-      const vPlus = mode === 'rigid' ? 3.55 : 3.25;
-      const vCross = mode === 'rigid' ? 2.78 : 3.25;
+      const [vPlus, vCross] = speeds[mode];
 
       if (plusX < DET_X) {
         [plusX, plusY] = stepPacket(plusX, plusY, vPlus);
@@ -214,11 +223,7 @@ function initLiquidCrystalToy() {
         if (waveTime % 2 === 0) crossTrail.push([crossX, crossY]);
         if (crossX >= DET_X && crossArrivedAt === null) crossArrivedAt = waveTime;
       }
-      if (plusX >= DET_X && crossX >= DET_X) {
-        idleTicks++;
-        if (idleTicks > 75) resetWave();
-      }
-      if (waveTime % 8 === 0) syncUI();
+      if (waveTime === plusArrivedAt || waveTime === crossArrivedAt) syncUI();
     }
 
     const isLight = getTheme() === 'light';
@@ -233,8 +238,8 @@ function initLiquidCrystalToy() {
     ctx.textAlign = 'left';
     ctx.fillText(
       mode === 'rigid'
-        ? 'Mode A · Rigid Solid Crystal (Static Shear ≠ 0 → Wave Splitting!)'
-        : 'Mode B · Living Liquid Crystal (Fluidized Shear μ → 0 → Lockstep Waves!)',
+        ? 'Rigid example · Different speeds'
+        : 'Liquid example · Equal speeds',
       22,
       24
     );
@@ -243,7 +248,7 @@ function initLiquidCrystalToy() {
     ctx.font = `600 11px ${FONT_MONO}`;
     ctx.textAlign = 'right';
     ctx.fillText(
-      mode === 'rigid' ? 'LIGO GW170817: RULED OUT (Split ~21%)' : 'LIGO GW170817: PASS (Δc = 0.00%)',
+      mode === 'rigid' ? 'Illustration · Separated arrivals' : 'Illustration · Shared arrival',
       W - 22,
       24
     );
@@ -352,10 +357,10 @@ function initLiquidCrystalToy() {
     ctx.fillStyle = palette.textSoft;
     ctx.font = `600 10px ${FONT_MONO}`;
     ctx.textAlign = 'right';
-    ctx.fillText('LIGO Detector', DET_X - 6, padT + 18);
+    ctx.fillText('Detector', DET_X - 6, padT + 18);
 
     // 4. Trails for + and x polarizations
-    const drawTrail = (tr, col, dashed) => {
+    const drawTrail = (tr, col, dashed, offset) => {
       if (tr.length < 2) return;
       ctx.save();
       if (dashed) ctx.setLineDash([5, 4]);
@@ -363,24 +368,24 @@ function initLiquidCrystalToy() {
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       tr.forEach((p, idx) => {
-        if (idx === 0) ctx.moveTo(p[0], p[1]);
-        else ctx.lineTo(p[0], p[1]);
+        if (idx === 0) ctx.moveTo(p[0], p[1] + offset);
+        else ctx.lineTo(p[0], p[1] + offset);
       });
       ctx.stroke();
       ctx.restore();
     };
-    drawTrail(plusTrail, palette.blue, false);
-    drawTrail(crossTrail, palette.orange, mode === 'liquid');
+    drawTrail(plusTrail, palette.blue, false, -20);
+    drawTrail(crossTrail, palette.orange, true, 20);
 
     // 5. Animated + and x Quadrupole Wave Rings
     const phase = waveTime * 0.22;
-    drawQuadrupoleRing(plusX, plusY - (mode === 'liquid' ? 14 : 0), 15, phase, 'plus', palette.blue);
-    drawQuadrupoleRing(crossX, crossY + (mode === 'liquid' ? 14 : 0), 15, phase + 0.4, 'cross', palette.orange);
+    drawQuadrupoleRing(plusX, plusY - 20, 15, phase, 'plus', palette.blue);
+    drawQuadrupoleRing(crossX, crossY + 20, 15, phase + 0.4, 'cross', palette.orange);
 
     // Distance gap bracket in rigid mode
     const gapPx = Math.abs(plusX - crossX);
     if (mode === 'rigid' && gapPx > 14) {
-      const yBr = Math.min(plusY, crossY) - 28;
+      const yBr = Math.min(plusY, crossY) - 45;
       ctx.strokeStyle = palette.burgundy;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -395,22 +400,22 @@ function initLiquidCrystalToy() {
       ctx.fillStyle = palette.burgundy;
       ctx.font = `700 10.5px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Splitting! (+ outruns ×)', (plusX + crossX) / 2, yBr - 7);
+      ctx.fillText('Blue pulls ahead', (plusX + crossX) / 2, yBr - 7);
     } else if (mode === 'liquid' && plusX > START_X + 40) {
       ctx.fillStyle = palette.green;
       ctx.font = `700 10.5px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Locked together (Δc = 0%)', plusX, plusY - 34);
+      ctx.fillText(plusArrivedAt === null ? 'Travelling together' : 'Arrived together', Math.min(plusX, DET_X - 30), plusY - 47);
     }
 
     // Bottom legend bar
     ctx.fillStyle = palette.textFaint;
     ctx.font = `10.5px ${FONT_MONO}`;
     ctx.textAlign = 'left';
-    ctx.fillText('Blue (+): vertical/horizontal stretch · Amber (×): diagonal stretch', padL, H - 12);
+    ctx.fillText('Blue stretches upright · Amber stretches diagonally', padL, H - 12);
     ctx.textAlign = 'right';
     ctx.fillText(
-      mode === 'rigid' ? 'Rigid shear ≠ 0 · 6-design: NO' : 'Fluid shear μ ≈ 0 · Regge stiffness κ_R = 45.7',
+      mode === 'rigid' ? 'Fixed grid' : 'Changing neighbours',
       W - padL,
       H - 12
     );
@@ -422,9 +427,9 @@ function initLiquidCrystalToy() {
       draw(false);
     },
     getLiveValue(sym) {
-      if (sym === 'g_mu_nu') return `Live: Mass well = ${Math.round(wellPct)}% (mode: ${mode})`;
-      if (sym === 'H_simplex' || sym === 'P_minus') return `Live: Local coordination preserved (z = 5, r = 4/5)`;
-      if (sym === 'Kij') return mode === 'rigid' ? 'Live: Rigid static shear (splits + and ×)' : 'Live: Fluidized bonds (μ → 0, zero splitting)';
+      if (sym === 'g_mu_nu') return `Mass well at ${Math.round(wellPct)}% in the ${mode} example`;
+      if (sym === 'H_simplex' || sym === 'P_minus') return `The local geometry assumes five neighbours at each point.`;
+      if (sym === 'Kij') return mode === 'rigid' ? 'A fixed grid with different speeds' : 'A changing network with equal speeds';
       return null;
     },
   });
@@ -462,6 +467,7 @@ function initBlackHoleToy() {
   let diaryDropped = false;
   let diaryDropEvap = 0;
   let diaryAnim = 0; // 0 -> 1 spiral in
+  const diaryVisible = () => diaryDropped && Math.round(evap * 100) / 100 >= diaryDropEvap;
 
   // Ambient Hawking photons
   const photons = Array.from({ length: 18 }, (_, i) => ({
@@ -470,11 +476,9 @@ function initBlackHoleToy() {
     speed: 0.008 + (i % 4) * 0.0025,
   }));
 
+  // Entropy as a fraction of the chosen peak. Both sketches share their early slope.
   function pageEntropy(f) {
-    // Smooth unitary Page curve peaking at f = 0.50 (rounded slightly at apex like finite-N Page curve)
-    const tri = f <= 0.5 ? 2 * f : 2 * (1 - f);
-    const smooth = tri - 0.04 * Math.exp(-Math.pow((f - 0.5) / 0.08, 2));
-    return Math.max(0, Math.min(1, smooth));
+    return 2 * Math.min(f, 1 - f);
   }
 
   function syncUI() {
@@ -483,23 +487,14 @@ function initBlackHoleToy() {
     if (valEl) valEl.textContent = `${pct}%`;
     if (btnPlay) btnPlay.textContent = playing ? 'Pause Evaporation' : 'Auto-Evaporate';
 
+    if (btnDiary) btnDiary.disabled = pct === 100;
     if (!statusEl) return;
-    if (!diaryDropped) {
-      statusEl.textContent =
-        pct < 50
-          ? `Evaporation ${pct}% (Before Page Time): Radiation entanglement climbs. Click "Drop a Secret Diary Bit" to test recovery!`
-          : `Evaporation ${pct}% (Past Page Time!): Black hole is now an information mirror — drop a secret diary bit to see instant decoding!`;
-    } else if (evap < 0.5) {
-      statusEl.textContent =
-        `Secret diary scrambled on the finite Coherence Core (${pct}% evaporated). Slide past 50% (Page Time) to decode it from Hawking photons!`;
-    } else if (evap < 0.99) {
-      const fidelity = Math.min(97.4, 72 + (evap - 0.5) * 60);
-      statusEl.textContent =
-        `DIARY DECODABLE! (Hayden–Preskill Mirror · ${fidelity.toFixed(1)}% fidelity): Every bit escapes back in correlated Hawking radiation!`;
-    } else {
-      statusEl.textContent =
-        `100% Evaporated: Radiation entropy returns cleanly to 0 — ZERO information lost, no infinite singularity ever formed.`;
-    }
+    const mark = Math.round(diaryDropEvap * 100);
+    const message = !diaryDropped
+      ? pct < 50 ? 'Both curves rise together. Drop a diary bit to mark this moment.' : 'Compare the dashed line with the solid line after the peak.'
+      : pct < mark ? `Your marker is at ${mark}%. Move forward to see the diary fall in.`
+      : `Diary added at ${mark}%. ${pct - mark} percentage points have passed. ${pct < 50 ? 'The lines still agree.' : 'The solid line falls. Decoding the diary would take a separate method.'}`;
+    if (message !== statusEl.textContent) statusEl.textContent = message;
   }
 
   slider?.addEventListener('input', () => {
@@ -510,17 +505,20 @@ function initBlackHoleToy() {
   });
   btnDiary?.addEventListener('click', () => {
     diaryDropped = true;
-    diaryDropEvap = evap;
+    diaryDropEvap = Math.round(evap * 100) / 100;
     diaryAnim = 0;
     syncUI();
   });
   btnPlay?.addEventListener('click', () => {
     playing = !playing;
-    if (playing && evap >= 0.99) evap = 0;
+    if (playing && evap >= 1) {
+      evap = 0;
+      diaryDropped = false;
+    }
     syncUI();
   });
   btnReset?.addEventListener('click', () => {
-    evap = 0.2;
+    evap = 0.25;
     playing = false;
     diaryDropped = false;
     diaryAnim = 0;
@@ -539,11 +537,12 @@ function initBlackHoleToy() {
         }
         syncUI();
       }
-      if (diaryDropped && diaryAnim < 1) {
+      if (!diaryVisible()) diaryAnim = 0;
+      if (diaryVisible() && diaryAnim < 1) {
         diaryAnim = Math.min(1, diaryAnim + 0.035);
       }
-      for (const p of photons) {
-        p.rFrac = (p.rFrac + p.speed * (0.5 + evap)) % 1;
+      if (playing || !reducedMotion.matches) {
+        for (const p of photons) p.rFrac = (p.rFrac + p.speed * (0.5 + evap)) % 1;
       }
     }
 
@@ -563,8 +562,8 @@ function initBlackHoleToy() {
     ctx.fillStyle = palette.textSoft;
     ctx.font = `600 12px ${FONT_SANS}`;
     ctx.textAlign = 'left';
-    ctx.fillText('Left: Finite Coherence Core ("Cosmic Hard Drive")', leftX, 24);
-    ctx.fillText('Right: Classic Paradox vs. Unitary Page Curve', rightX, 24);
+    ctx.fillText('An imagined black-hole interior', leftX, 24);
+    ctx.fillText('Two accounts of escaping radiation', rightX, 24);
 
     // Panel boxes
     [
@@ -595,11 +594,11 @@ function initBlackHoleToy() {
       const py = cy + Math.sin(p.angle + tick * 0.005) * rad;
       if (px < leftX + 8 || px > leftX + leftW - 8 || py < panelY + 12 || py > panelY + panelH - 12) continue;
 
-      const isDecoded = diaryDropped && evap >= 0.5 && i % 4 === 0;
-      ctx.fillStyle = isDecoded ? palette.green : palette.purple;
+      const isHighlighted = diaryVisible() && evap >= 0.5 && i % 4 === 0;
+      ctx.fillStyle = isHighlighted ? palette.green : palette.purple;
       ctx.globalAlpha = (1 - p.rFrac * 0.75) * 0.9;
       ctx.beginPath();
-      ctx.arc(px, py, isDecoded ? 4.2 : 2.6, 0, Math.PI * 2);
+      ctx.arc(px, py, isHighlighted ? 4.2 : 2.6, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
@@ -626,7 +625,7 @@ function initBlackHoleToy() {
         const y0 = cy + Math.sin(a) * (horizonR - 4);
         const x1 = cx + Math.cos(a) * (horizonR + 4);
         const y1 = cy + Math.sin(a) * (horizonR + 4);
-        ctx.strokeStyle = diaryDropped && evap >= 0.5 ? palette.green : palette.brass;
+        ctx.strokeStyle = diaryVisible() && evap >= 0.5 ? palette.green : palette.brass;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(x0, y0);
@@ -651,20 +650,20 @@ function initBlackHoleToy() {
         ctx.fillText('Finite Core', cx, cy - 2);
         ctx.fillStyle = palette.brass;
         ctx.font = `9px ${FONT_MONO}`;
-        ctx.fillText('(No Singularity)', cx, cy + 10);
+        ctx.fillText('(assumed)', cx, cy + 10);
       }
     } else {
       ctx.fillStyle = palette.green;
       ctx.font = `600 11px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Evaporated Cleanly', cx, cy - 4);
+      ctx.fillText('End of the sketch', cx, cy - 4);
       ctx.fillStyle = palette.textSoft;
       ctx.font = `10px ${FONT_SANS}`;
-      ctx.fillText('All bits returned in radiation cloud', cx, cy + 12);
+      ctx.fillText('What would it take to read the message?', cx, cy + 12);
     }
 
     // Secret diary bit animation
-    if (diaryDropped) {
+    if (diaryVisible()) {
       if (diaryAnim < 1 && horizonR > 0) {
         const startR = 128;
         const curR = startR * (1 - diaryAnim) + horizonR * diaryAnim;
@@ -682,26 +681,26 @@ function initBlackHoleToy() {
       }
 
       // Status pill inside left panel top
-      const decodable = evap >= 0.5;
+      const afterPeak = evap >= 0.5;
       const badgeW = leftW - 24;
       const badgeX = leftX + 12;
       const badgeY = panelY + 10;
       roundRect(ctx, badgeX, badgeY, badgeW, 24, 6);
-      ctx.fillStyle = decodable
+      ctx.fillStyle = afterPeak
         ? (isLight ? 'rgba(31, 107, 67, 0.16)' : 'rgba(114, 185, 134, 0.20)')
         : (isLight ? 'rgba(180, 83, 9, 0.14)' : 'rgba(224, 159, 75, 0.18)');
       ctx.fill();
-      ctx.strokeStyle = decodable ? palette.green : palette.orange;
+      ctx.strokeStyle = afterPeak ? palette.green : palette.orange;
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.fillStyle = decodable ? palette.green : palette.orange;
+      ctx.fillStyle = afterPeak ? palette.green : palette.orange;
       ctx.font = `700 10px ${FONT_MONO}`;
       ctx.textAlign = 'center';
       ctx.fillText(
-        decodable
-          ? '✓ Diary Decodable! (Hayden–Preskill Mirror)'
-          : 'Diary Scrambled · Slide past 50% Page Time',
+        afterPeak
+          ? 'After the peak · Entropy falls'
+          : 'Before the peak · Entropy rises',
         cx,
         badgeY + 15
       );
@@ -711,7 +710,7 @@ function initBlackHoleToy() {
     ctx.font = `10px ${FONT_MONO}`;
     ctx.textAlign = 'center';
     const areaPct = Math.round((1 - evap) * 100);
-    ctx.fillText(`Surface Storage Area A/4G: ${areaPct}% remaining`, cx, panelY + panelH - 10);
+    ctx.fillText(`Illustrated area remaining · ${areaPct}%`, cx, panelY + panelH - 10);
 
     // --- RIGHT PANEL: Entropy Plot (Hawking vs. Page Curve) ---
     const gx0 = rightX + 46;
@@ -745,7 +744,7 @@ function initBlackHoleToy() {
     ctx.fillStyle = palette.brass;
     ctx.font = `600 9.5px ${FONT_MONO}`;
     ctx.textAlign = 'center';
-    ctx.fillText('Page Time (50%)', pageX, gy0 - 6);
+    ctx.fillText('Page time in this sketch', pageX, gy0 - 6);
 
     // Axes lines
     ctx.strokeStyle = palette.axisBold;
@@ -763,14 +762,14 @@ function initBlackHoleToy() {
     ctx.lineWidth = 2.0;
     ctx.beginPath();
     ctx.moveTo(gx0, gy0 + gh);
-    ctx.lineTo(gx0 + gw, gy0 + 4);
+    ctx.lineTo(gx0 + gw, gy0 + 0.02 * gh);
     ctx.stroke();
     ctx.restore();
 
     ctx.fillStyle = palette.burgundy;
     ctx.font = `600 9.5px ${FONT_MONO}`;
     ctx.textAlign = 'right';
-    ctx.fillText('Classic Hawking (Paradox!)', gx0 + gw - 4, gy0 + 18);
+    ctx.fillText('Rising entropy', gx0 + gw - 4, gy0 + 18);
 
     // 2. Unitary Page Curve (rises to 50%, drops back to 0!)
     ctx.strokeStyle = palette.blue;
@@ -779,7 +778,7 @@ function initBlackHoleToy() {
     for (let i = 0; i <= 100; i++) {
       const f = i / 100;
       const sx = gx0 + f * gw;
-      const sy = gy0 + gh * (1 - pageEntropy(f) * 0.92);
+      const sy = gy0 + gh * (1 - pageEntropy(f) * 0.49);
       if (i === 0) ctx.moveTo(sx, sy);
       else ctx.lineTo(sx, sy);
     }
@@ -788,11 +787,17 @@ function initBlackHoleToy() {
     ctx.fillStyle = palette.blue;
     ctx.font = `600 9.5px ${FONT_MONO}`;
     ctx.textAlign = 'right';
-    ctx.fillText('Unitary Page Curve (Returns to 0)', gx0 + gw - 4, gy0 + gh - 12);
+    ctx.fillText('Page curve', gx0 + gw - 4, gy0 + gh - 12);
 
     // Current position marker
     const curX = gx0 + evap * gw;
-    const curPageY = gy0 + gh * (1 - pageEntropy(evap) * 0.92);
+    if (diaryDropped) {
+      ctx.fillStyle = palette.orange;
+      ctx.beginPath();
+      ctx.arc(gx0 + diaryDropEvap * gw, gy0 + gh * (1 - pageEntropy(diaryDropEvap) * 0.49), 6, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    const curPageY = gy0 + gh * (1 - pageEntropy(evap) * 0.49);
     const curHawkY = gy0 + gh * (1 - evap * 0.98);
 
     ctx.fillStyle = palette.burgundy;
@@ -824,7 +829,7 @@ function initBlackHoleToy() {
     ctx.fillStyle = palette.textFaint;
     ctx.font = `10.5px ${FONT_MONO}`;
     ctx.textAlign = 'left';
-    ctx.fillText('Peschel–Sakharov area match: 1.000000 · Page curve match: 0.11%', leftX, H - 12);
+    ctx.fillText('The blue curve assumes information is preserved.', leftX, H - 12);
     ctx.textAlign = 'right';
     ctx.fillText('Modules 51–52 · EXP-LP-049/050', W - 20, H - 12);
   }
@@ -835,9 +840,9 @@ function initBlackHoleToy() {
       draw(false);
     },
     getLiveValue(sym) {
-      if (sym === 'S_EE_area') return `Live: Surface storage area = ${Math.round((1 - evap) * 100)}% remaining`;
-      if (sym === 'K') return `Live: Core coherence coupling stays finite (no blow-up)`;
-      if (sym === 'R0') return `Live: Unitary entropy = ${(pageEntropy(evap) * 100).toFixed(1)}% of peak`;
+      if (sym === 'S_EE_area') return `Illustrated area remaining · ${Math.round((1 - evap) * 100)}%`;
+      if (sym === 'K') return `A finite core is one hypothesis about the interior.`;
+      if (sym === 'R0') return `The blue curve is at ${(pageEntropy(evap) * 100).toFixed(1)}% of its peak.`;
       return null;
     },
   });
@@ -865,71 +870,71 @@ function initCosmicSudokuToy() {
   const statusEl = document.getElementById('sudoku-status');
 
   let ng = 3;
-  let hallwayQ = hallSlider ? parseFloat(hallSlider.value) || 1.5 : 1.5;
+  let hallwayQ = hallSlider ? Number(hallSlider.value) : 1.5;
   let focusedSym = null;
 
   const NG_DATA = {
     2: {
-      title: 'N_g = 2 Families',
-      verdict: 'FAILS (0/14 survive)',
+      title: '2 families',
+      verdict: 'Below the starting count',
       pass: false,
       colorKey: 'burgundy',
       logMU: 14.8,
       b1Slope: -0.95,
       b2Slope: 0.72,
       b3Slope: 1.55,
-      summary: 'Matter cannot beat antimatter (zero CP tilt) AND the three forces meet too low—inside the Super-K proton-decay wall (M_U ≤ 9.5×10¹⁴ GeV).',
-      spectrum: '14 candidates → ALL killed by Super-K & zero matter tilt',
+      summary: 'We use the observed minimum of three families as a starting clue. In the wider search the two-family examples also fail the proton check.',
+      spectrum: 'Two families fall short of the empirical input.',
     },
     3: {
-      title: 'N_g = 3 Families · Witness B (7, 5, 1)',
-      verdict: 'UNIQUE SURVIVOR IN ℕ⁴',
+      title: '3 families',
+      verdict: 'One list under the stated rules',
       pass: true,
       colorKey: 'green',
       logMU: 17.62, // 4.18e17 GeV
       b1Slope: -1.04,
       b2Slope: 0.34,
       b3Slope: 1.12,
-      summary: 'Threads every single lock at (3, 7, 5, 1): forces meet safely at 4.18×10¹⁷ GeV (83.5× above the Super-K wall), matter beats antimatter, and collider checks pass!',
-      spectrum: '3 families · 7 triplets · 5 octets · 1 dark-matter singlet',
+      summary: 'The limit on neutral companions picks out the list ending in one. In a wider search three lists survived the proton check.',
+      spectrum: '3 families · 7 triplets · 5 octets · 1 neutral companion',
     },
     4: {
-      title: 'N_g = 4 Families',
-      verdict: 'FAILS (0/6 survive)',
+      title: '4 families',
+      verdict: 'Too many neutral companions',
       pass: false,
       colorKey: 'burgundy',
       logMU: 15.1,
       b1Slope: -1.32,
       b2Slope: -0.22,
       b3Slope: 0.65,
-      summary: 'Triggers 61+ extra invisible particles AND crashes into both the Super-K proton-decay wall (M_U ≤ 1.5×10¹⁵ GeV) and classic collider bounds.',
-      spectrum: '6 candidates → ALL killed by Super-K & 61+ singlets',
+      summary: 'Within the puzzle, four families would require at least 61 neutral companions. This version allows at most two.',
+      spectrum: 'The wider proton check also excluded these examples.',
     },
     5: {
-      title: 'N_g = 5 Families',
-      verdict: 'IMPOSSIBLE (Blows Up)',
+      title: '5 families',
+      verdict: 'Outside the allowed range',
       pass: false,
       colorKey: 'burgundy',
       logMU: 19.2,
       b1Slope: -1.72,
       b2Slope: -0.82,
       b3Slope: 0.12,
-      summary: 'Weak & electromagnetic forces lose balance (B ≤ 0.601 < 0.717) and blow up before the three lines can ever meet.',
-      spectrum: '0 algebraic solutions exist for any singlet count',
+      summary: 'For five families the force calculation falls short of the required threshold, even if we allow more neutral companions.',
+      spectrum: 'This family count fails the force comparison.',
     },
   };
 
   function fermionNameForQ(q) {
-    if (q <= 0.4) return 'Top Quark (~173,000 MeV)';
-    if (q <= 1.2) return 'Bottom / Tau (~1,800–4,200 MeV)';
-    if (q <= 2.3) return 'Charm / Strange / Muon (~105 MeV)';
-    if (q <= 3.3) return 'Up / Down Quarks (~2–5 MeV)';
-    return 'Electron (~0.51 MeV)';
+    if (q <= 0.4) return 'Top quark region';
+    if (q <= 1.2) return 'Bottom quark and tau region';
+    if (q <= 2.3) return 'Charm, strange and muon region';
+    if (q <= 3.3) return 'Up and down quark region';
+    return 'Electron region';
   }
 
   function massMeVForQ(q) {
     // Exponential warped overlap spanning 173,000 MeV (q=0) -> 0.51 MeV (q=4.0)
-    return 173000 * Math.pow(1.8789, -4.9 * q);
+    return 173000 * Math.pow(0.511 / 173000, q / 4);
   }
 
   function syncUI() {
@@ -937,15 +942,17 @@ function initCosmicSudokuToy() {
       const v = parseInt(btn.dataset.sudokuNg, 10);
       btn.classList.toggle('primary', v === ng);
       btn.classList.toggle('active', v === ng);
+      btn.setAttribute('aria-pressed', String(v === ng));
     });
     fermionBtns.forEach((btn) => {
       const q = parseFloat(btn.dataset.fermionQ);
       btn.classList.toggle('active', Math.abs(q - hallwayQ) < 0.15);
+      btn.setAttribute('aria-pressed', String(Math.abs(q - hallwayQ) < 0.15));
     });
-    if (hallVal) hallVal.textContent = `q = ${hallwayQ.toFixed(1)} (${fermionNameForQ(hallwayQ).split(' ')[0]})`;
+    if (hallVal) hallVal.textContent = `q = ${hallwayQ.toFixed(1)} · ${massMeVForQ(hallwayQ).toLocaleString('en', {maximumSignificantDigits: 4})} MeV`;
     if (statusEl) {
       const d = NG_DATA[ng];
-      statusEl.textContent = `${d.title} — ${d.verdict}: ${d.summary}`;
+      statusEl.textContent = `${d.title} · ${d.verdict}. ${d.summary}`;
     }
   }
 
@@ -990,8 +997,8 @@ function initCosmicSudokuToy() {
     ctx.fillStyle = palette.textSoft;
     ctx.font = `600 12px ${FONT_SANS}`;
     ctx.textAlign = 'left';
-    ctx.fillText('1. Cosmic Sudoku: Three Forces Running vs. Energy', leftX, 24);
-    ctx.fillText('2. Warped 5D Hallway (Mass Dial)', rightX, 24);
+    ctx.fillText('1. Sketch of changing force strengths', leftX, 24);
+    ctx.fillText('2. A hallway in a hidden dimension', rightX, 24);
 
     [
       [leftX, leftW],
@@ -1032,7 +1039,7 @@ function initCosmicSudokuToy() {
     ctx.fillStyle = palette.burgundy;
     ctx.font = `600 9px ${FONT_MONO}`;
     ctx.textAlign = 'right';
-    ctx.fillText('Super-K Proton-Decay Wall', skWallX - 5, gy0 + 13);
+    ctx.fillText('Proton stability check', skWallX - 5, gy0 + 13);
 
     // Safe Unification Zone (10^15.8 -> 10^18.5)
     ctx.fillStyle = isLight ? 'rgba(31, 107, 67, 0.08)' : 'rgba(114, 185, 134, 0.09)';
@@ -1060,7 +1067,7 @@ function initCosmicSudokuToy() {
 
     // 3 Force Lines (starting at real PDG values at M_Z = 10^2 GeV: 1/α1=59, 1/α2=29.6, 1/α3=8.5)
     const forces = [
-      { name: 'EM (1/α₁)', y0: 59.0, col: palette.blue },
+      { name: 'Hypercharge (1/α₁)', y0: 59.0, col: palette.blue },
       { name: 'Weak (1/α₂)', y0: 29.6, col: palette.orange },
       { name: 'Strong (1/α₃)', y0: 8.5, col: palette.purple },
     ];
@@ -1115,7 +1122,7 @@ function initCosmicSudokuToy() {
       ctx.font = `700 9.5px ${FONT_MONO}`;
       ctx.textAlign = ng === 3 ? 'right' : 'left';
       ctx.fillText(
-        ng === 3 ? 'M_U = 4.18×10¹⁷ GeV ✓' : 'Hits Proton Wall ✗',
+        ng === 3 ? 'Example meeting point' : 'Fails proton check',
         ng === 3 ? mx - 10 : mx + 10,
         my - 10
       );
@@ -1228,7 +1235,7 @@ function initCosmicSudokuToy() {
 
     ctx.fillStyle = palette.orange;
     ctx.font = `700 17px ${FONT_MONO}`;
-    ctx.fillText(`Mass feel: ${massStr}`, rightX + rightW / 2, cardY + 46);
+    ctx.fillText(`Illustrative mass · ${massStr}`, rightX + rightW / 2, cardY + 46);
 
     ctx.fillStyle = palette.textFaint;
     ctx.font = `10px ${FONT_SANS}`;
@@ -1249,9 +1256,9 @@ function initCosmicSudokuToy() {
       draw();
     },
     getLiveValue(sym) {
-      if (sym === 'Witness_B' || sym === 'Str_1') return `Live: Testing N_g = ${ng} (${NG_DATA[ng].verdict})`;
-      if (sym === 'B_unif') return ng === 3 ? 'Live: B = 55/74 = 0.7432 > 0.7172 (PASS)' : `Live: N_g = ${ng} misses unification lock`;
-      if (sym === 'F_FN_q') return `Live: Hallway step q = ${hallwayQ.toFixed(1)} → ${massMeVForQ(hallwayQ).toFixed(1)} MeV`;
+      if (sym === 'Witness_B' || sym === 'Str_1') return `Testing ${ng} families · ${NG_DATA[ng].verdict}`;
+      if (sym === 'B_unif') return ng === 3 ? 'The example score clears the threshold.' : `${ng} families fail at least one of the counting rules.`;
+      if (sym === 'F_FN_q') return `Illustrated mass at step ${hallwayQ.toFixed(1)} · ${massMeVForQ(hallwayQ).toFixed(1)} MeV`;
       return null;
     },
   });
@@ -1286,23 +1293,23 @@ function initCosmicTimelineToy() {
       name: '1. The First Tick (Smooth Start)',
       time: 't = 0 (Smooth 4D Cap)',
       temp: 'Quantum Horizon · Size ~ 10⁻²⁷ cm',
-      what: 'Instead of a jagged, impossible infinite point, spacetime starts as a smooth, rounded 4D dome that glues seamlessly onto our expanding universe.',
-      scope: 'Upcoming cosmic-microwave space & ground telescopes (LiteBIRD & CMB-S4)',
+      what: 'Could a rounded beginning join smoothly to an expanding universe? We can look for consequences in the early light.',
+      scope: 'Maps of the cosmic microwave background',
       sliderPos: 4,
     },
     {
       name: '2. Cosmic Stretching (Inflation)',
       time: 't ≈ 10⁻³⁶ seconds',
       temp: 'Ultra-High Energy · Stretched > 10²⁶×',
-      what: 'The coherence field unrolls spacetime flat and stretches microscopic quantum ripples across the sky—planting the exact seeds of every galaxy cluster we see today.',
-      scope: 'Planck, ACT, LiteBIRD & CMB-S4 sky maps (predicts ripple ratio r = 0.00350)',
+      what: 'Could rapid expansion stretch tiny ripples into the seeds of galaxies? Here we try one possible field that might drive it.',
+      scope: 'Look for signs of early ripples in the orientation of the oldest light.',
       sliderPos: 22,
     },
     {
       name: '3. Big Warm-Up & Matter vs. Antimatter',
-      time: 't ≈ 10⁻¹¹ seconds',
-      temp: 'T ≈ 5×10¹⁶ K · Cosmic Crystallization',
-      what: 'The warped 5th dimension freezes into place in giant expanding bubbles (ringing space with gentle gravitational waves!). Tiny natural asymmetries let matter beat antimatter by 6 parts in 10 billion.',
+      time: 'Early universe · model transition',
+      temp: 'Illustrative high-temperature transition',
+      what: 'Could a transition in the young universe leave a gravitational hum? A separate question is how ordinary matter came to outnumber antimatter.',
       scope: 'LISA space gravitational-wave observatory + Planck matter-density map',
       sliderPos: 42,
     },
@@ -1310,15 +1317,15 @@ function initCosmicTimelineToy() {
       name: '4. Invisible Scaffolding (Dark Matter)',
       time: 't ≈ 10⁻⁹ seconds → 380,000 years',
       temp: 'Higgs Funnel (62.6 GeV) or FIMP Freeze-In',
-      what: 'Official LZ 2024 xenon data retired the heavy 3.45–19.96 TeV singlet window (Tier-D #19), leaving the narrow m_h/2 ≈ 62.6 GeV Higgs-resonance funnel or ultra-feeble FIMP freeze-in to weave the invisible galaxy web.',
-      scope: 'Official HEPData LZ 2024 (4.2 t·yr) & next-gen XLZD/DARWIN xenon tanks',
+      what: 'What gives the cosmic web its extra pull? The LZ search set aside our heavy thermal examples. Lighter neutral particles and axions are still possibilities.',
+      scope: 'LZ xenon measurements and searches for axions',
       sliderPos: 62,
     },
     {
       name: '5. Ghostly Messengers (Neutrinos)',
       time: 't ≈ 1 second → Today',
       temp: 'Cosmic Neutrino Background (1.95 K)',
-      what: 'Ultra-light neutrinos slip free and stream straight through stars and planets untouched, arranged in Normal Ordering (two light rungs below one heavier rung).',
+      what: 'The drawing places two lighter neutrino states below a heavier one. How could we distinguish that order from its alternative?',
       scope: 'JUNO, DUNE, LEGEND-1000 & nEXO underground neutrino detectors',
       sliderPos: 80,
     },
@@ -1326,8 +1333,8 @@ function initCosmicTimelineToy() {
       name: '6. Today’s Gentle Push (Dark Energy)',
       time: 't = 13.8 Billion Years (Today)',
       temp: 'Space Temp 2.725 K · 93 Billion Light-Years',
-      what: 'The late-time coherence field settles gently into its valley, driving cosmic expansion with zero instabilities and making giant empty cosmic voids bend starlight 1.28% less strongly.',
-      scope: 'DESI, Euclid & Vera Rubin sky telescopes (cosmic-void lensing −1.28%)',
+      what: 'Could a changing field help explain the accelerating expansion? Look for a small change in how light bends through large gaps between galaxies.',
+      scope: 'Compare galaxy maps from DESI, Euclid and Rubin.',
       sliderPos: 97,
     },
   ];
@@ -1363,6 +1370,7 @@ function initCosmicTimelineToy() {
       const bi = parseInt(b.dataset.eraIdx, 10);
       b.classList.toggle('primary', bi === idx);
       b.classList.toggle('active', bi === idx);
+      b.setAttribute('aria-pressed', String(bi === idx));
     });
     if (btnAuto) btnAuto.textContent = autoPlay ? 'Pause Tour' : 'Play Cosmic Tour';
 
@@ -1395,14 +1403,14 @@ function initCosmicTimelineToy() {
 
   function draw(advance = true) {
     if (advance) {
-      tick++;
+      if (autoPlay || !reducedMotion.matches) tick++;
       if (autoPlay) {
-        progress += 0.22;
+        progress += 0.045;
         if (progress >= 100) {
           progress = 100;
           autoPlay = false;
         }
-        if (tick % 4 === 0) syncUI();
+        if (tick % 4 === 0 || !autoPlay) syncUI();
       }
     }
 
@@ -1417,7 +1425,7 @@ function initCosmicTimelineToy() {
     ctx.fillStyle = palette.textSoft;
     ctx.font = `600 12px ${FONT_SANS}`;
     ctx.textAlign = 'left';
-    ctx.fillText(`Era ${idx + 1} / 6 · ${era.name}`, 22, 24);
+    ctx.fillText(`Scene ${idx + 1} / 6 · ${era.name}`, 22, 24);
 
     ctx.fillStyle = palette.blue;
     ctx.font = `600 11px ${FONT_MONO}`;
@@ -1483,9 +1491,9 @@ function initCosmicTimelineToy() {
       ctx.fillStyle = palette.green;
       ctx.font = `700 10.5px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Smooth South Pole (No Jagged Singularity!)', joinX - domeR + 10, cy + domeR + 24);
+      ctx.fillText('A smooth start, imagined', joinX - domeR + 10, cy + domeR + 24);
       ctx.fillStyle = palette.brass;
-      ctx.fillText('Seamless expansion →', joinX + 125, cy + 4);
+      ctx.fillText('Expansion →', joinX + 125, cy + 4);
     } else if (idx === 1) {
       // Era 2: Cosmic Stretching (Inflationary grid + primordial ripple modes)
       const pulse = (tick * 0.014) % 1;
@@ -1516,7 +1524,7 @@ function initCosmicTimelineToy() {
       ctx.fillStyle = palette.text;
       ctx.font = `700 11px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Tiny quantum ripples stretched into galaxy seeds (r = 0.00350)', cx, padT + 26);
+      ctx.fillText('Could stretched ripples seed galaxies?', cx, padT + 26);
     } else if (idx === 2) {
       // Era 3: Reheating + Crystallization Bubbles + Matter beating Antimatter (6 in 10^10)
       for (let b = 0; b < 4; b++) {
@@ -1557,7 +1565,7 @@ function initCosmicTimelineToy() {
       ctx.fillStyle = palette.orange;
       ctx.font = `700 10.5px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Expanding GW crystallization bubbles + surviving golden matter sparks (η_B = 6.12×10⁻¹⁰)', cx, padT + 24);
+      ctx.fillText('A possible early transition and a trace of surviving matter', cx, padT + 24);
     } else if (idx === 3) {
       // Era 4: Invisible Dark Matter Web scaffolding glowing galaxies
       const webNodes = seeds.slice(0, 22).map((s, i) => [
@@ -1598,7 +1606,7 @@ function initCosmicTimelineToy() {
       ctx.fillStyle = palette.purple;
       ctx.font = `700 10.5px ${FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Singlet Dark-Matter Web (62.6 GeV funnel / FIMP; heavy window retired by LZ24)', cx, padT + 24);
+      ctx.fillText('A web shaped by unseen matter · One particle hypothesis', cx, padT + 24);
     } else if (idx === 4) {
       // Era 5: Ghostly Neutrino Waves zipping straight through matter + Normal Ordering rungs
       // Draw a translucent planet/matter obstacle
@@ -1634,7 +1642,7 @@ function initCosmicTimelineToy() {
       ctx.fillStyle = palette.textSoft;
       ctx.font = `700 10px ${FONT_MONO}`;
       ctx.textAlign = 'left';
-      ctx.fillText('Normal Ordering (96.6%)', lx, padT + 48);
+      ctx.fillText('One possible order', lx, padT + 48);
 
       const rungs = [
         { label: 'm₃ (heaviest)', y: cy - 38, col: palette.orange },
@@ -1696,9 +1704,9 @@ function initCosmicTimelineToy() {
       ctx.fillText('Unscreened Cosmic Void', voidX, voidY - 2);
       ctx.fillStyle = palette.orange;
       ctx.font = `600 10px ${FONT_MONO}`;
-      ctx.fillText('Weak lensing Σ − 1 = −1.283%', voidX, voidY + 14);
+      ctx.fillText('Model shift at z = 1', voidX, voidY + 14);
       ctx.fillStyle = palette.textSoft;
-      ctx.fillText('Ghost-free evolving dark energy F(K)R · Testable by Euclid, Rubin & DESI', cx, padT + 24);
+      ctx.fillText('A proposed change in light bending to test with galaxy surveys', cx, padT + 24);
     }
 
     ctx.restore();
@@ -1737,9 +1745,9 @@ function initCosmicTimelineToy() {
     },
     getLiveValue(sym) {
       const era = ERAS[currentEraIdx()];
-      if (sym === 'S_dS' || sym === 'A_s_prim' || sym === 'r_tensor') return `Live: Era = ${era.name} (r = 0.00350)`;
-      if (sym === 'eta_B') return `Live: Matter survival = 6.12 × 10⁻¹⁰ (Era 3)`;
-      if (sym === 'Sigma_void') return `Live: Void lensing = −1.283% at z = 1 (Era 6)`;
+      if (sym === 'S_dS' || sym === 'A_s_prim' || sym === 'r_tensor') return `${era.name} · The ripple ratio in the inflation example is 0.00350.`;
+      if (sym === 'eta_B') return `Matter particles per photon in this example · 6.12 × 10⁻¹⁰`;
+      if (sym === 'Sigma_void') return `Proposed change in lensing · −1.283% at redshift one`;
       return null;
     },
   });
@@ -1773,37 +1781,37 @@ function initFalsificationToy() {
       minVal: 0,
       maxVal: 25,
       currentLimit: 18.3,
-      currentLabel: 'O4 90% Ceiling (18.3%)',
+      currentLabel: 'Earlier search limit · 18.3%',
       predLow: 10.5,
       predHigh: 13.0,
-      predLabel: 'Prediction: 11.8%',
+      predLabel: 'Model amplitude · 11.8%',
       killThreshold: 8.0,
       killDir: 'below', // null below 8% kills
-      killLabel: 'O5 Null < 8% KILLS Core',
+      killLabel: 'Test below 8%',
       startYear: 2027,
       endYear: 2030,
-      predText: 'Faint, thermally damped echoes at 11.8% from our finite Coherence Core—still alive after our honest null result below 18.3% across 16 real LIGO O1–O4 mergers (which already ruled out naive flat mirrors above 5.9%).',
-      killText: 'If upgraded LIGO O5 sees zero echoes down to 8%, our 3D Coherence Core reflection model is ruled out immediately.',
+      predText: 'One proposed core gives a reflected amplitude near 11.8%. Our earlier search found no convincing echo. Its upper limit for this fading echo shape was about 18.3%.',
+      killText: 'An upper limit below 8% for that same echo shape would challenge this version of the core. A different echo shape needs a new comparison.',
       whenText: '2027–2030 (LIGO–Virgo–KAGRA O5 observing run)',
     },
     lisa: {
-      name: 'LISA · Space Gravitational-Wave Observatory',
-      observable: 'Early-Universe Crystallization Signal (log₁₀ SNR)',
+      name: 'LISA · Retired scenario',
+      observable: 'Old signal relative to noise (log scale)',
       unit: '',
       minVal: 0,
       maxVal: 7,
       currentLimit: 1.0,
-      currentLabel: 'Noise Floor (SNR = 10)',
+      currentLabel: 'Example reference',
       predLow: 3.8,
       predHigh: 6.1,
-      predLabel: 'Predicted SNR: 10⁴–10⁶',
+      predLabel: 'Retired high estimate',
       killThreshold: 1.2,
       killDir: 'below',
-      killLabel: 'Null LISA Band KILLS Deep Supercooling',
+      killLabel: 'Previous test region',
       startYear: 2035,
       endYear: 2040,
-      predText: 'A strong, low-pitched gravitational-wave hum (1.5–100 mHz) left over from the warped 5th dimension freezing into place in the early universe.',
-      killText: 'If LISA hears silence in that frequency band, our deeply supercooled early-universe crystallization story is ruled out.',
+      predText: 'We retired the loud prediction shown in blue. Our earlier calculation let bubbles expand too quickly during a proposed early transition.',
+      killText: 'In the revised model heating can slow the bubbles. A quiet search could exclude some fast examples while allowing slower ones.',
       whenText: '2035–2040 (ESA/NASA LISA space mission)',
     },
     xlzd: {
@@ -1813,41 +1821,41 @@ function initFalsificationToy() {
       minVal: 58.0,
       maxVal: 64.0,
       currentLimit: 59.15,
-      currentLabel: 'LZ 2024 (4.2 t·yr) Edge (59.15 GeV; heavy TeV RETIRED)',
+      currentLabel: 'Earlier LZ comparison · 59.15 GeV',
       predLow: 59.15,
       predHigh: 62.63,
-      predLabel: 'm_h/2 Funnel: 59.15–62.63 GeV',
+      predLabel: 'Example mass range',
       killThreshold: 62.0,
       killDir: 'below',
-      killLabel: 'XLZD Narrows Funnel to 62.0–62.5 GeV',
+      killLabel: 'Possible narrower range',
       startYear: 2031,
       endYear: 2038,
-      predText: 'Official HEPData LZ 2024 (4.2 t·yr) retired the heavy 3.45–19.96 TeV window (Tier-D #19, m_S ≥ 30.22 TeV), leaving only the m_h/2 ≈ 62.6 GeV Higgs-resonance funnel ([59.15, 62.63] GeV) and FIMP freeze-in (λ_HS = 2.38 × 10⁻¹¹).',
-      killText: 'DARWIN/XLZD narrows the surviving Higgs-resonance funnel to [62.0, 62.5] GeV (below the xenon neutrino fog right at m_h/2); FIMP freeze-in is unobservable in direct detection.',
+      predText: 'The LZ search disfavoured our heavy thermal particles. This example asks whether a lighter neutral companion could still supply some dark matter.',
+      killText: 'A more sensitive search could narrow this range. Very weakly interacting alternatives could go undetected in the same experiment.',
       whenText: '2031–2038 (XLZD / DARWIN multi-ton underground xenon tanks)',
     },
     legend: {
-      name: 'LEGEND-1000 / nEXO · Underground Neutrino Tanks',
+      name: 'LEGEND-1000 / nEXO · Rare nuclear decay',
       observable: 'Effective Majorana Mass |m_ββ| (meV)',
       unit: ' meV',
       minVal: 0,
       maxVal: 28,
       currentLimit: 24.0,
-      currentLabel: 'Current Bounds (~24–40 meV)',
+      currentLabel: 'Example limit',
       predLow: 1.0,
       predHigh: 5.0,
-      predLabel: 'Normal Ordering: < 5 meV',
+      predLabel: 'Small signal example',
       killThreshold: 14.3,
       killDir: 'above',
-      killLabel: 'IO Band > 14.3 meV Tests Ordering',
-      startYear: 2030,
+      killLabel: 'Larger signal to investigate',
+      startYear: 2026,
       endYear: 2038,
-      predText: 'Strong 96.6% preference for Normal Ordering (two lighter neutrino rungs below one heavier rung), keeping the rare nuclear-decay signal tiny (< 5 meV).',
-      killText: 'If neutrino detectors (JUNO/DUNE) prove Inverted Ordering, or LEGEND-1000 sees a large signal (> 15 meV) with Normal Ordering, our neutrino skeleton fails.',
+      predText: 'The example places two lighter neutrino states below a heavier one and predicts a very small signal in a rare kind of nuclear decay.',
+      killText: 'A much stronger signal would challenge this example. Interpreting it requires assumptions about what causes the decay and how the nucleus behaves.',
       whenText: '2026–2038 (JUNO, DUNE, LEGEND-1000 & nEXO)',
     },
     hyperk: {
-      name: 'Hyper-Kamiokande · Giant Underground Water Tank',
+      name: 'Hyper-Kamiokande · Proton decay',
       observable: 'Proton Lifetime log₁₀(τ_p / years)',
       unit: '',
       minVal: 33.5,
@@ -1856,34 +1864,34 @@ function initFalsificationToy() {
       currentLabel: 'Super-K Bound (2.4×10³⁴ yr)',
       predLow: 38.0,
       predHigh: 39.2,
-      predLabel: 'Our Model: >> 10³⁵ yr (Safe)',
+      predLabel: 'Long lifetime example',
       killThreshold: 35.5,
       killDir: 'below',
-      killLabel: 'Seeing Proton Decay ≤ 10³⁵ yr KILLS Model',
+      killLabel: 'Search for faster decay',
       startYear: 2027,
       endYear: 2037,
-      predText: 'Because our three-family (3, 7, 5, 1) solution pushes force unification very high (4.18 × 10¹⁷ GeV), protons stay rock-solid well beyond 10³⁵ years.',
-      killText: 'If Japan’s giant Hyper-Kamiokande water tank catches protons decaying around 10³⁵ years, our high unification scale is falsified on the spot!',
+      predText: 'In one calculation the forces meet at a very high energy. That version predicts an exceptionally long proton lifetime for the decay channel under study.',
+      killText: 'Finding a much faster decay in that channel would challenge the calculation. We would need to check the rate and its uncertainty.',
       whenText: '2027–2037 (Hyper-Kamiokande giant water detector, Japan)',
     },
     euclid: {
-      name: 'Euclid + Vera Rubin + DESI · Galaxy Sky Surveys',
+      name: 'Euclid, Rubin and DESI · Sky surveys',
       observable: 'Cosmic-Void Light-Bending Shift (%)',
       unit: '%',
       minVal: -2.5,
       maxVal: 0.8,
       currentLimit: 0.0,
-      currentLabel: 'Standard Textbook Cosmos (0.00%)',
+      currentLabel: 'Reference model',
       predLow: -1.42,
       predHigh: -1.15,
-      predLabel: 'F(K)R Prediction: −1.283%',
+      predLabel: 'Example shift of −1.283%',
       killThreshold: -0.25,
       killDir: 'above',
-      killLabel: 'Measuring 0.00 ± 0.25% KILLS F(K)R',
+      killLabel: 'Test for agreement with zero',
       startYear: 2027,
       endYear: 2034,
-      predText: 'Giant empty cosmic voids bend background starlight 1.283% less strongly than the standard textbook cosmos (ΛCDM)—a crisp sky-survey signal.',
-      killText: 'If Euclid, Vera Rubin, and DESI measure 0.00 ± 0.25% inside cosmic voids, our evolving F(K)R dark-energy law is cleanly falsified.',
+      predText: 'In this model, light crossing a cosmic void bends about 1.28% less at redshift one than the reference calculation predicts.',
+      killText: 'A result close to zero could challenge this version if the uncertainty, including errors in how we identify voids, were small enough.',
       whenText: '2027–2034 (Euclid, DESI DR4, Rubin LSST & Simons Observatory)',
     },
   };
@@ -1897,6 +1905,7 @@ function initFalsificationToy() {
       const match = b.dataset.falsifyId === activeId;
       b.classList.toggle('primary', match);
       b.classList.toggle('active', match);
+      b.setAttribute('aria-pressed', String(match));
     });
     if (outPred) outPred.textContent = d.predText;
     if (outKill) outKill.textContent = d.killText;
@@ -1930,7 +1939,7 @@ function initFalsificationToy() {
     ctx.fillStyle = palette.blue;
     ctx.font = `600 11px ${FONT_MONO}`;
     ctx.textAlign = 'right';
-    ctx.fillText(`Active Data Window: ${d.startYear}–${d.endYear}`, W - 22, 24);
+    ctx.fillText(`Scenario · ${d.startYear}–${d.endYear}`, W - 22, 24);
 
     const padL = 22;
     const padT = 38;
@@ -1954,7 +1963,7 @@ function initFalsificationToy() {
     ctx.fillStyle = palette.textSoft;
     ctx.font = `600 11px ${FONT_MONO}`;
     ctx.textAlign = 'left';
-    ctx.fillText(`Observable Gauge: ${d.observable}`, gx, gy - 44);
+    ctx.fillText(`${d.observable}`, gx, gy - 44);
 
     // Base track
     roundRect(ctx, gx, gy, gw, gh, 8);
@@ -2038,7 +2047,7 @@ function initFalsificationToy() {
     ctx.fillStyle = palette.textSoft;
     ctx.font = `600 10px ${FONT_MONO}`;
     ctx.textAlign = 'left';
-    ctx.fillText('Real-World Data Arrival Timeline (2026–2040)', gx, ty - 14);
+    ctx.fillText('Illustrative observing windows', gx, ty - 14);
 
     ctx.strokeStyle = palette.ruleStrong;
     ctx.lineWidth = 3;
@@ -2070,9 +2079,9 @@ function initFalsificationToy() {
     ctx.fillStyle = palette.textFaint;
     ctx.font = `10.5px ${FONT_MONO}`;
     ctx.textAlign = 'left';
-    ctx.fillText('Blue band: Framework prediction · Red zone: Clean kill trigger', padL, H - 12);
+    ctx.fillText('Blue · Scenario     Amber · Reference     Red · Test region', padL, H - 12);
     ctx.textAlign = 'right';
-    ctx.fillText('Zero Hype · Strict Falsifiability', W - padL, H - 12);
+    ctx.fillText('Illustration', W - padL, H - 12);
   }
 
   wireEquationBridge('eq-cosmos-falsify', {
@@ -2082,9 +2091,9 @@ function initFalsificationToy() {
     },
     getLiveValue(sym) {
       const d = DETECTORS[activeId];
-      if (sym === 'Witness_B') return `Live: Inspecting ${d.name}`;
-      if (sym === 'sigma_SI_plat') return `Live: Heavy TeV window RETIRED by LZ 2024 → m_h/2 ≈ 62.6 GeV funnel & FIMP survive`;
-      if (sym === 'Sigma_void') return `Live: Euclid/DESI void lensing = −1.283% at z = 1`;
+      if (sym === 'Witness_B') return `Selected example · ${d.name}`;
+      if (sym === 'sigma_SI_plat') return `The LZ comparison set aside our heavy thermal examples. A lighter neutral particle is still a hypothesis.`;
+      if (sym === 'Sigma_void') return `One proposed shift in lensing at redshift one is −1.283%.`;
       return null;
     },
   });

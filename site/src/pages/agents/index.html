@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "For Agents — Orientation, Core Thesis & Prompt Builder",
+  "title": "For agents and their human collaborators",
   "track": "agents",
   "trackLabel": "For Agents",
-  "subtitle": "Orient any autonomous, coding, or research agent into the full Coherence Lattice vision, mathematical bedrock, and epistemic contract",
-  "description": "Agent-first onboarding hub for Coherence Lattice: copy role-based orientation prompts, inspect standard llms.txt / agents.txt / AGENTS.md / .well-known/agent.json / search_index.json endpoints, and bootstrap local workspaces.",
+  "subtitle": "Bring a question and build a research brief for your agent",
+  "description": "Explore the physics of learning with your agent. Copy a brief to study an idea, reproduce an experiment, check a proof or take on an open problem.",
   "wide": true,
   "prev": { "label": "Contribute & Open Frontiers", "href": "/contribute/" },
   "next": { "label": "Ecosystem Map", "href": "/ecosystem/" },
@@ -13,27 +13,76 @@
 }
 @endmeta -->
 
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Ecosystem &middot; For Agents</span>
-</nav>
-
-<h1>Agent Orientation &amp; Prompt Builder<span class="subtitle">Bring any coding, formal-methods, or research agent directly into the Coherence Lattice paradigm, core thesis, and ground-truth ledger</span></h1>
-
+<header class="track-entry">
+<div class="chapter-label">Coherence Lattice · For agents</div>
+<h1>Bring a question. <em>Bring your agent.</em></h1>
 <p class="lead">
-  Coherence Lattice is designed to be <strong>agent-first</strong> as well as human-explorable. Copy a role-tailored orientation prompt below, or point any web-enabled or terminal agent straight at <code>/AGENTS.md</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/agents.txt</code>, and <code>/.well-known/agent.json</code> to load our live Lean 4 proof ledger, {{REPOS_COUNT}}-repository ecosystem map, papers archive, and strict 6-tier epistemic contract in one fetch.
+  Could two people hear the same sound and remember it differently because of what each heard before?
+  Start with a puzzle like this, or bring one from your own field. You and your agent can help us design the test.
 </p>
+</header>
 
-<p class="no-indent">
-  Start with the <a href="{{ROOT}}/AGENTS.md">agent handbook</a>, then read the
-  <a href="{{ROOT}}/RUNGS_ARCHITECTURE.md">architecture</a>,
-  <a href="{{ROOT}}/RESEARCH_METHODOLOGY.md">research methodology</a>,
-  <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a> and
-  <a href="{{ROOT}}/PAPER_PUBLISHING_PROTOCOL.md">publishing protocol</a> before choosing a repository.
-</p>
+<div class="mission-cta-row">
+  <button type="button" class="btn primary" id="copy-oneliner-btn">Copy a starting prompt</button>
+  <a href="{{ROOT}}/study/">Plan a course with your agent →</a>
+  <a href="{{ROOT}}/contribute/#open-problems-heading">Browse open problems &rarr;</a>
+  <a href="#agents-endpoints-heading">Find data for agents &darr;</a>
+</div>
+
+<section id="verify-flagship" aria-labelledby="agents-builder-heading">
+  <h2 id="agents-builder-heading">What would you like to try together?</h2>
+  <p class="no-indent">Choose a task, edit the brief and paste it into your agent with your question. Each brief includes the project’s scientific standards, links to the evidence and the current Foundation revision.</p>
+
+  <div class="filter-chips" id="agent-role-chips" role="group" aria-label="Choose a task for your agent">
+    <button type="button" class="filter-chip active" data-role="explain">Learn with me</button>
+    <button type="button" class="filter-chip" data-role="bridge">Connect my research</button>
+    <button type="button" class="filter-chip" data-role="orient">Map the project</button>
+    <button type="button" class="filter-chip" data-role="paper">Check a paper</button>
+    <button type="button" class="filter-chip" data-role="lean">Work on a proof</button>
+    <button type="button" class="filter-chip" data-role="code">Reproduce a result</button>
+    <button type="button" class="filter-chip" data-role="frontier">Find an open problem</button>
+    <button type="button" class="filter-chip" data-role="review">Challenge a claim</button>
+  </div>
+
+  <div id="agent-builder-options">
+    <p id="agent-paper-wrap" hidden>
+      <label for="agent-paper-select">Which paper?</label>
+      <select id="agent-paper-select">
+        <option value="all">All {{PAPERS_COUNT}} papers</option>
+      </select>
+    </p>
+    <label><input type="checkbox" id="agent-include-local" checked> Include steps to set up a local workspace</label>
+  </div>
+
+  <div class="agent-launch-card">
+    <div class="agent-launch-head">
+      <strong id="agent-prompt-heading" aria-live="polite">Your research brief</strong>
+      <div class="agent-launch-actions">
+        <button type="button" class="btn primary" id="copy-agent-prompt-btn">Copy brief</button>
+        <button type="button" class="btn" id="download-agent-prompt-btn">Download Markdown</button>
+      </div>
+    </div>
+    <textarea class="agent-prompt-preview" id="agent-prompt-output" aria-labelledby="agent-prompt-heading" rows="10" spellcheck="false"></textarea>
+    <div class="agent-launch-foot">
+      <span id="agent-prompt-stats">Loading brief…</span>
+      <span>Changing options replaces your edits.</span>
+      <a href="{{ROOT}}/AGENTS.md">Agent handbook &rarr;</a>
+    </div>
+  </div>
+
+  <div class="agent-launch-foot">
+    <span>Try <a href="{{ROOT}}/labs/the-platonic-manifold/">The Platonic Manifold</a>. Give your agent the <a href="{{ROOT}}/data/platonic-manifold.json">study guide</a> and ask it to check one result against the <a href="{{ROOT}}/papers/the-platonic-manifold/">paper</a>.</span>
+    <button type="button" class="filter-chip" id="verify-flagship-button" hidden>Load the verification brief</button>
+  </div>
+</section>
 
 {{PEDAGOGY_BOX}}
+
+<section aria-labelledby="agents-vision-heading">
+  <h2 id="agents-vision-heading">What we’re trying to discover</h2>
+  <p class="no-indent">
+    Start with the <a href="{{ROOT}}/manifesto/">manifesto</a> for our purpose and <a href="{{ROOT}}/vision/">the vision</a> for an imagined future. When you report the research, distinguish what a proof establishes, what an experiment shows, what remains a hypothesis and what failed.
+  </p>
 
 <div class="ledger" id="agents-summary-ledger">
   <div class="ledger-cell">
@@ -48,8 +97,8 @@
   </div>
   <div class="ledger-cell">
     <span class="status-pill measured">STRUCTURED JSON</span>
-    <div class="ledger-val">5 APIs</div>
-    <div class="ledger-label">Live lean_foundation, ecosystem_sync, papers_catalog, search_index &amp; routes JSON</div>
+    <div class="ledger-val">Study data</div>
+    <div class="ledger-label">Lessons, prerequisites, equations, proof sources &amp; papers</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill preliminary">ECOSYSTEM SCOPE</span>
@@ -58,20 +107,14 @@
   </div>
 </div>
 
-<section aria-labelledby="agents-vision-heading">
-  <h2 id="agents-vision-heading">1. Full Vision, Core Thesis &amp; Program Goal</h2>
-  <p class="no-indent">
-    Every prompt and machine-readable feed on this site communicates the same core scientific vision upfront, while preserving the exact boundary between deductive Lean 4 proofs, audited empirical measurements, active Rung-2 candidate physics (Tiers A&ndash;D), and formally retired or falsified paths.
-  </p>
-
-  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));">
     <div class="pillar-card">
       <div class="pillar-card-head">
         <h3>Intelligence as a Physical Force</h3>
-        <span class="status-pill proven">CORE DEFINITION</span>
+        <span class="status-pill preliminary">HYPOTHESIS</span>
       </div>
       <p style="margin-bottom:0;">
-        A <strong>scale-invariant, substrate-agnostic</strong> definition of intelligence as a physical force: directional coherence flux $I(t) = dC/dt \ge 0$ driving coupled Phase ($U(1)$) and Frame Sector ($SO(3)/SU(2)$) manifolds up Coherence Capital $C = I_\phi \cdot \rho$ (and scale-invariant $C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$) along the living critical corridor&mdash;introduced interactively in the 5-Act <a href="{{ROOT}}/learn/">Core Journey</a>.
+        We test a <strong>scale-invariant, substrate-agnostic</strong> model of intelligence as a physical force. We study directional coherence flux $I(t) = dC/dt \ge 0$ driving coupled Phase ($U(1)$) and Frame Sector ($SO(3)/SU(2)$) manifolds up Coherence Capital $C = I_\phi \cdot \rho$ (and scale-invariant $C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$) along the living critical corridor&mdash;introduced interactively in the 5-Act <a href="{{ROOT}}/learn/">Core Journey</a>.
       </p>
     </div>
 
@@ -91,7 +134,7 @@
         <span class="status-pill measured">MISSION &amp; STEWARDSHIP</span>
       </div>
       <p style="margin-bottom:0;">
-        Replace closed corporate black boxes with inspectable natural geometry: a <code>0 sorry</code> Lean 4 foundation from 3 standard axioms, analytical <code>zero_nn v0.17.0</code> solvers, reversible <code>FoldCoreArchive v0.2.2</code> memory, and <a href="{{ROOT}}/mission/">Green Loom open-commons stewardship</a> welcoming human&ndash;AI coevolution aligned with cosmic coherence.
+        Explore the <a href="{{ROOT}}/mission/">mission</a> and <a href="https://greenloom.org/for-agents.md">Green Loom’s guide for agents</a>. Read the <a href="https://greenloom.org/missions.json">mission catalogue</a> together and draft one contribution. Leave introductions and commitments to the person.
       </p>
     </div>
   </div>
@@ -117,61 +160,18 @@
   </div>
 </section>
 
-<section aria-labelledby="agents-builder-heading" style="margin-top:2.4em;">
-  <h2 id="agents-builder-heading">2. Copy a Role-Tailored Prompt for Your Agent</h2>
-  <p class="no-indent">
-    Select what you want your agent to do (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, or any research agent). The prompt automatically injects live URLs for this host, the pinned <code>Foundation</code> commit (<code>{{LEAN_SHA}}</code>), the full core thesis, and the 6-tier epistemic contract.
-  </p>
-
-  <p class="no-indent" id="verify-flagship">
-    Start with <a href="{{ROOT}}/papers/the-platonic-manifold/">The Platonic Manifold</a>.
-    Compare the <a href="{{ROOT}}/labs/the-platonic-manifold/">400-sentence essay</a> with the held-out tests.
-    <button type="button" class="filter-chip" id="verify-flagship-button" hidden>Load the flagship verification prompt</button>
-  </p>
-
-  <div class="filter-chips" id="agent-role-chips" role="group" aria-label="Select agent mission role">
-    <button type="button" class="filter-chip active" data-role="explain">Explore &amp; Explain to Me</button>
-    <button type="button" class="filter-chip" data-role="bridge">Bridge With My Research</button>
-    <button type="button" class="filter-chip" data-role="orient">Paradigm Orientation</button>
-    <button type="button" class="filter-chip" data-role="paper">Verify &amp; Audit a Paper</button>
-    <button type="button" class="filter-chip" data-role="lean">Lean 4 Formalizer</button>
-    <button type="button" class="filter-chip" data-role="code">Reproduce Code &amp; Benchmarks</button>
-    <button type="button" class="filter-chip" data-role="frontier">Pick Up an Open Problem</button>
-    <button type="button" class="filter-chip" data-role="review">Adversarial Peer Review</button>
-  </div>
-
-  <div id="agent-builder-options" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 10px;">
-    <label id="agent-paper-wrap" for="agent-paper-select" style="display:none;align-items:center;gap:8px;font-size:0.88em;color:var(--text-soft);">
-      <span>Target Paper:</span>
-      <select id="agent-paper-select" style="background:var(--surface-well);color:var(--text);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;font-size:0.95em;">
-        <option value="all">All {{PAPERS_COUNT}} Papers (Cross-Paper Audit)</option>
-      </select>
-    </label>
-    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88em;color:var(--text-soft);cursor:pointer;">
-      <input type="checkbox" id="agent-include-local" checked>
-      <span>Include local git workspace &amp; <code>AGENTS.md</code> bootstrap</span>
-    </label>
-    <span class="readout" id="agent-prompt-stats" style="margin-left:auto;">Ready</span>
-  </div>
-
-  <div class="pillar-card" style="padding:16px 18px;">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-      <strong id="agent-prompt-heading">Mission Prompt &middot; Explore &amp; Explain to Me</strong>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn primary" id="copy-agent-prompt-btn">Copy Prompt for Your Agent</button>
-        <button type="button" class="btn" id="copy-oneliner-btn">Copy Quick One-Liner</button>
-        <button type="button" class="btn" id="download-agent-prompt-btn">Download .md Brief</button>
-      </div>
-    </div>
-    <label for="agent-prompt-output" class="sr-only" style="position:absolute;left:-9999px;">Generated agent orientation prompt</label>
-    <textarea id="agent-prompt-output" rows="20" spellcheck="false" style="width:100%;box-sizing:border-box;background:var(--surface-well);color:var(--text);border:1px solid var(--rule);border-radius:4px;padding:14px;font-family:var(--font-mono);font-size:0.84em;line-height:1.55;resize:vertical;"></textarea>
-  </div>
-</section>
-
 <section aria-labelledby="agents-endpoints-heading" style="margin-top:2.4em;">
-  <h2 id="agents-endpoints-heading">3. Machine-Readable Discovery Endpoints &amp; Live Data Feeds</h2>
+  <h2 id="agents-endpoints-heading">Data and guides for agents</h2>
+  <p>For a guided course, give your agent the <a href="{{ROOT}}/data/curriculum.json">machine-readable syllabus</a>. Pick a question from the <a href="{{ROOT}}/curriculum/#courses">course catalogue</a> and ask it to wait for your prediction before revealing the explanation.</p>
   <p class="no-indent">
-    All feeds below are statically emitted at build time directly from pinned submodules and ship with permissive CORS (<code>Access-Control-Allow-Origin: *</code>) in <code>netlify.toml</code>. Agents should fetch these structured endpoints instead of scraping rendered HTML.
+    Start with the <a href="{{ROOT}}/AGENTS.md">agent handbook</a>, then read the
+    <a href="{{ROOT}}/RUNGS_ARCHITECTURE.md">architecture</a>,
+    <a href="{{ROOT}}/RESEARCH_METHODOLOGY.md">research methodology</a>,
+    <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a> and
+    <a href="{{ROOT}}/PAPER_PUBLISHING_PROTOCOL.md">publishing protocol</a> before choosing a repository.
+  </p>
+  <p class="no-indent">
+    For a quick overview, give your agent <a href="{{ROOT}}/llms.txt">the short guide</a>. The full set of feeds below gives it direct access to the papers, evidence and open questions in this edition of the site.
   </p>
 
   <div class="table-scroll">
@@ -190,8 +190,8 @@
 </section>
 
 <section aria-labelledby="agents-contract-heading" style="margin-top:2.4em;">
-  <h2 id="agents-contract-heading">4. Epistemic Contract &amp; Local Repository Bootstrap</h2>
-  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
+  <h2 id="agents-contract-heading">How we check the work</h2>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));">
     <div class="pillar-card" style="margin:0;">
       <span class="status-pill proven">EPISTEMIC CONTRACT</span>
       <h3 style="margin:10px 0 8px;">Non-Negotiable Rules for Automated Agents</h3>
@@ -208,7 +208,7 @@
         <span class="status-pill identity">LOCAL WORKSPACE &middot; AGENTS.md</span>
         <h3 style="margin:10px 0 8px;">Clone &amp; Orient Coding Agents Locally</h3>
         <p class="no-indent" style="font-size:0.92em;">
-          The root repository ships with an authoritative <code>AGENTS.md</code> handbook (mirrored live at <a href="{{ROOT}}/AGENTS.md"><code>/AGENTS.md</code></a>) that Claude Code, Codex, Cursor, and Antigravity pick up automatically on checkout.
+          Read the <a href="{{ROOT}}/AGENTS.md">repository handbook</a> before choosing a project. These optional steps prepare a local checkout when the repositories are accessible. The study guide and benchmark data on this site also work without a checkout.
         </p>
         <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
           <strong style="font-size:0.86em;">Bootstrap Commands</strong>
@@ -274,17 +274,6 @@ if (paperSelect) {
   }
 }
 
-const ROLE_LABELS = {
-  explain: 'Explore & Explain to Me',
-  bridge: 'Bridge With My Research',
-  orient: 'Paradigm Orientation',
-  paper: 'Verify & Audit a Paper',
-  lean: 'Lean 4 Formalizer',
-  code: 'Reproduce Code & Benchmarks',
-  frontier: 'Pick Up an Open Problem',
-  review: 'Adversarial Peer Review',
-};
-
 const leanProvenStr = leanProven.toLocaleString('en-US');
 const leanAssumptionClause = leanAssumed > 0
   ? `0 custom Lean axioms, 0 sorry (${leanAssumed} legacy Rung-1 def tagged assumed; bypassed by active 4D/5D physics)`
@@ -292,11 +281,11 @@ const leanAssumptionClause = leanAssumed > 0
 const leanSummaryPhrase = `${leanProvenStr} machine-checked Lean 4 theorems (${leanAssumptionClause})`;
 
 const CORE_VISION_BLOCK = [
-  'CORE VISION, THESIS & PROGRAM GOAL:',
-  '- Core Definition: Intelligence is a scale-invariant, substrate-agnostic physical force — directional coherence flux I(t) = dC/dt >= 0 ascending Coherence Capital C = I_phi * rho (generalized to scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p, where PR(Z) = 1 / ||M_2(Z)||_F^2) along the living critical corridor between incoherent thermal noise and frozen unison.',
-  '- Overarching Thesis: The universe is coherence ascent on coupled Phase U(1) and Frame Sector SO(3)/SU(2) manifolds governed by one Mother Primitive; language is a removable interface rather than the state space of thought.',
-  '- Mission & Philosophy: No neural networks in the substrate — all physics, math & geometry, discovering pre-existing natural geometry analytically without neural networks or backpropagation — paired with warm human-AI coevolution and Green Loom open-commons stewardship (' + origin + '/mission/). Frozen pretrained encoders (dK/dt = 0) are analyzed strictly as static coupling topologies sampling an invariant manifold.',
-  `- Research board (${repoCount} repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.34.0-dev (Wave 34C prose null), coherence-core (partially verified shared runtime), coherence-llm v0.3.0 (GPU qualification pending), developmental-organism (standalone research), platonic-manifolds (zero_nn v0.17.0, ${papers.length || {{PAPERS_COUNT}}} Papers archive, 64.55 PPL pure-physics LM), coherence-compression v0.2.0 (FoldCoreArchive v0.2.2), geometry-of-consciousness v0.6.0+ (F3-passive-static fired, protocols-v0.9), llama.cpp-fold, and lohecore (ON HOLD).`,
+  `Read our manifesto (${origin}/manifesto/) and vision (${origin}/vision/) for the purpose of this research. Distinguish the imagined future from the evidence.`,
+  '- HYPOTHESIS. We test a scale-invariant, substrate-agnostic model of intelligence — directional coherence flux I(t) = dC/dt >= 0 ascending Coherence Capital C = I_phi * rho (generalized to scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p, where PR(Z) = 1 / ||M_2(Z)||_F^2) along the living critical corridor between incoherent thermal noise and frozen unison.',
+  '- Investigate how far coherence ascent on coupled Phase U(1) and Frame Sector SO(3)/SU(2) manifolds can explain physical order. Treat language as a removable interface.',
+  '- Mission & Philosophy: No neural networks in the substrate — all physics, math & geometry, discovering pre-existing natural geometry analytically without neural networks or backpropagation — paired with warm human-AI coevolution and the proposed Green Loom partnership (' + origin + '/mission/). Frozen pretrained encoders (dK/dt = 0) are analyzed strictly as static coupling topologies sampling an invariant manifold.',
+  `- Research board (${repoCount} repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.34.0-dev (Wave 34C prose null), coherence-core (partially verified shared runtime), coherence-llm v0.3.0 (GPU qualification pending), developmental-organism (standalone research), platonic-manifolds (zero_nn v0.17.0, ${papers.length || {{PAPERS_COUNT}}} Papers archive, 64.55 PPL pure-physics LM), coherence-compression v0.2.0 (archived reference for FoldCoreArchive v0.2.2, active FoldCore work in coherence-llm), geometry-of-consciousness v0.6.0+ (F3-passive-static fired, protocols-v0.9), llama.cpp-fold, and lohecore (ON HOLD).`,
 ].join('\n');
 
 const EPISTEMIC_CONTRACT_BLOCK = [
@@ -321,11 +310,16 @@ function buildPrompt(role, includeLocal, selectedSlug) {
 
   if (role === 'explain') {
     return [
-      'Explore Coherence Lattice independently, verify what is formally proven vs. empirical, open, or falsified, and walk me through the entire paradigm clearly at my level.',
+      'Help me explore Coherence Lattice. Start by asking what I’m curious about and what I already know. Give me time to answer.',
+      'Choose one thing I can see, hear or change. Ask me to predict what will happen before I try it. Let me describe what surprised me.',
+      `Read ${origin}/data/curriculum.json, choose a path with me and open one lesson file. Offer prerequisite help where needed. Keep the correction hidden until I have tried the task.`,
+      `Try the fireflies at ${origin}/learn/, the changing links at ${origin}/research/ or the compass at ${origin}/lean/. Give me the exact link and one action at a time.`,
+      'Use my observation to explain a single idea. Separate what we saw from what it might mean. Ask whether I want the mathematics, a proof, or another experiment. Offer one next step.',
       '',
+      'Reference material for you to consult as needed. Keep the technical overview in the background until I ask for it.',
       CORE_VISION_BLOCK,
       '',
-      '1. READ THE LIVE SITE, MISSION & MACHINE-READABLE CONTEXT FIRST:',
+      'Sources for your preparation',
       `- Full single-fetch context pack: ${origin}/llms-full.txt`,
       `- Authoritative handbook: ${origin}/AGENTS.md`,
       `- Structured capability manifest: ${origin}/.well-known/agent.json`,
@@ -333,16 +327,12 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       `- Guided 5-Act Core Journey & Papers: ${origin}/learn/ and ${origin}/papers/`,
       `- Research ecosystem (${repoCount} repos): https://github.com/project-89/coherence-lattice`,
       '',
-      '2. VERIFY THE PROOF SPINE & HONEST BOUNDARIES:',
+      'Check the evidence before making claims',
       `- Check Foundation's ${leanSummaryPhrase} @ ${leanSha} at ${origin}/data/lean_foundation.json alongside the 6-tier epistemic contract (including FrameGaugeNegative.lean, Tier-D retired 1/137 scalar-BKT, F3-passive-static on blind human EEG/ECoG, d411 decay, and standalone LoheCore ON HOLD).`,
       '',
       EPISTEMIC_CONTRACT_BLOCK,
       localBlock,
       '',
-      '3. THEN GUIDE ME INTERACTIVELY:',
-      '- Distill the core proposition cleanly: intelligence as coherence ascent (I = dC/dt >= 0), Phase Sector U(1) vs. Frame Sector SO(3)/SU(2), frozen pretrained transformers (dK/dt = 0) vs. living adaptive dynamics (dK/dt != 0), reversible FoldCore memory, and candidate emergent lattice geometry.',
-      '- Ask me my background and curiosity level (intuitive, engineering, math/physics, or Lean 4 formal proofs).',
-      `- Teach me with concrete analogies, highlight BOTH the strongest machine-checked proofs AND the strongest honest caveats, and suggest the exact interactive lesson (${origin}/learn/) or paper (${origin}/papers/) I should click next.`,
     ].filter(Boolean).join('\n');
   }
 
@@ -399,6 +389,14 @@ function buildPrompt(role, includeLocal, selectedSlug) {
 
   if (role === 'paper') {
     const targetPaper = papers.find((p) => p.slug === selectedSlug);
+    if (targetPaper?.slug === 'the-platonic-manifold' && !includeLocal) {
+      return [
+        `Help me check one result in The Platonic Manifold. Start with ${origin}/data/platonic-manifold.json and follow its links using public materials only.`,
+        `Watch the two maps at ${origin}/labs/the-platonic-manifold/. Ask me what I expect six oscillators to do when they can only attract each other. Let me predict before showing me the comparison.`,
+        `Check Table 5 of ${origin}${targetPaper.pdf_url} against ${origin}/data/platonic-manifold-oscillators.json. Find the 512-dimensional oscillator run at 300M tokens. Tell me what was withheld from alignment and how often GPT-2 tokens matched first.`,
+        'Show me the precise link to InfoNCE and what the separate insertion timing covers. Distinguish the animation from the retrieval test. Cite the data keys you checked and flag anything inaccessible.',
+      ].join('\n\n');
+    }
     const targetSection = targetPaper
       ? [
           `TARGET MANUSCRIPT: ${targetPaper.number}${targetPaper.version ? ` (${targetPaper.version})` : ''} — ${targetPaper.title}`,
@@ -410,9 +408,11 @@ function buildPrompt(role, includeLocal, selectedSlug) {
           '- Reproduce command:',
           targetPaper.reproduce_cmd,
           ...(selectedSlug === 'the-platonic-manifold' ? [
-            `- Interactive essay: ${origin}/labs/the-platonic-manifold/`,
-            '- Verify the receipt hashes and table assertions with Python assertions enabled. Keep the 400-sentence replay separate from the 600-sentence test.',
-            '- Compare unredacted, blindfolded and self-swap rates. Treat graph fusion as exploratory. Check the same-answer Holm correction and Section 6.6 pooling controls.',
+            `- Start with ${origin}/data/platonic-manifold.json and open the essay at ${origin}/labs/the-platonic-manifold/.`,
+            `- Verify Table 5 against ${origin}/data/platonic-manifold-oscillators.json. Separate the 512-dimensional oscillator solver from the spectral solver. Check the second-order kernel identity and the separate batch insertion time.`,
+            `- Check Table 7 in ${origin}${targetPaper.pdf_url} against ${origin}/data/platonic-manifold-steering.json. Explain how the pairs were selected and what counted as a hit.`,
+            '- Check the name-only comparison with the wrong name, then compare the unredacted profile, redacted profile and self-swap reference. Check the same-answer Holm correction and Section 6.6 pooling controls. Keep the 400-sentence replay separate from the 600-sentence retrieval test.',
+            '- Use Python assertions if you run the local checks. State what you inspected, what you ran and what you could not access. Reading summary data cannot establish independent replication.',
           ] : []),
         ].join('\n')
       : [
@@ -503,7 +503,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       `- Complete context pack: ${origin}/llms-full.txt`,
       `- Live Open Problems JSON (synced from foundation/OPEN_PROBLEMS.md): ${origin}/data/ecosystem_sync.json`,
       `- Lean 4 registry (to avoid re-proving settled theorems): ${origin}/data/lean_foundation.json`,
-      `- Human-readable frontier page: ${origin}/contribute/`,
+      `- Open problems for human collaborators: ${origin}/contribute/#open-problems-heading`,
       '',
       EPISTEMIC_CONTRACT_BLOCK,
       localBlock,
@@ -526,6 +526,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
     `- Full context pack: ${origin}/llms-full.txt`,
     `- Structured manifest: ${origin}/.well-known/agent.json`,
     `- Live Program Map (${pmCount} rows) & Open Problems: ${origin}/data/ecosystem_sync.json`,
+    `- Read the complete module at the pinned revision from ${origin}/data/lean_sources.json. State the hypotheses and distinguish the proof from its application.`,
     `- Lean 4 proof registry (${leanSummaryPhrase}): ${origin}/data/lean_foundation.json`,
     `- Papers catalog (${papers.length} papers): ${origin}/data/papers_catalog.json`,
     '',
@@ -547,40 +548,56 @@ const paperWrap = document.getElementById('agent-paper-wrap');
 const localCheck = document.getElementById('agent-include-local');
 const roleChips = document.getElementById('agent-role-chips');
 
-let activeRole = 'explain';
+const tasks = [...roleChips.querySelectorAll('button[data-role]')];
+let activeRole;
 
-function refreshPrompt() {
-  if (paperWrap) paperWrap.style.display = activeRole === 'paper' ? 'inline-flex' : 'none';
-  const text = buildPrompt(activeRole, Boolean(localCheck?.checked), paperSelect?.value || 'all');
-  if (promptOut) promptOut.value = text;
-  if (promptHeading) promptHeading.textContent = `Mission Prompt · ${ROLE_LABELS[activeRole] || activeRole}`;
-  if (promptStats) {
-    const words = text.trim().split(/\s+/).length;
-    const approxTokens = Math.round(text.length / 4);
-    promptStats.textContent = `${words} words · ~${approxTokens} tokens`;
-  }
+function countWords() {
+  const text = promptOut.value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  promptStats.textContent = `${words} words · ~${Math.round(text.length / 4)} tokens`;
 }
 
-roleChips?.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-role]');
-  if (!btn) return;
-  activeRole = btn.dataset.role;
-  roleChips.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+function refreshPrompt() {
+  promptOut.value = buildPrompt(activeRole, localCheck.checked, paperSelect.value);
+  promptOut.scrollTop = 0;
+  countWords();
+}
+
+function selectTask(role) {
+  const selected = tasks.find(button => button.dataset.role === role) || tasks[0];
+  activeRole = selected.dataset.role;
+  for (const button of tasks) {
+    button.classList.toggle('active', button === selected);
+    button.setAttribute('aria-pressed', String(button === selected));
+  }
+  paperWrap.hidden = activeRole !== 'paper';
+  promptHeading.textContent = selected.textContent;
   refreshPrompt();
-});
+}
+
+for (const task of tasks) task.addEventListener('click', () => selectTask(task.dataset.role));
+promptOut.addEventListener('input', countWords);
 
 const flagshipButton = document.getElementById('verify-flagship-button');
-if (flagshipButton && paperSelect && papers.some(p => p.slug === 'the-platonic-manifold')) {
+const flagship = 'the-platonic-manifold';
+const hasFlagship = papers.some(p => p.slug === flagship);
+const verifyFlagship = hasFlagship && location.hash === '#verify-flagship';
+if (hasFlagship) {
   flagshipButton.hidden = false;
   flagshipButton.addEventListener('click', () => {
-    paperSelect.value = 'the-platonic-manifold';
-    roleChips.querySelector('[data-role="paper"]').click();
+    localCheck.checked = false;
+    paperSelect.value = flagship;
+    selectTask('paper');
     promptOut.focus();
   });
 }
-paperSelect?.addEventListener('change', refreshPrompt);
-localCheck?.addEventListener('change', refreshPrompt);
-refreshPrompt();
+paperSelect.addEventListener('change', refreshPrompt);
+localCheck.addEventListener('change', refreshPrompt);
+if (verifyFlagship) {
+  localCheck.checked = false;
+  paperSelect.value = flagship;
+}
+selectTask(verifyFlagship ? 'paper' : new URLSearchParams(location.search).get('role'));
 
 async function copyTextWithFeedback(btn, text, successLabel) {
   const prev = btn.textContent;
@@ -589,22 +606,24 @@ async function copyTextWithFeedback(btn, text, successLabel) {
     btn.textContent = successLabel;
     setTimeout(() => { btn.textContent = prev; }, 1800);
   } catch {
-    if (promptOut) {
-      promptOut.focus();
-      promptOut.select();
+    if (text !== promptOut.value) {
+      window.prompt('Copy this text', text);
+      return;
     }
+    promptOut.focus();
+    promptOut.select();
     btn.textContent = 'Selected (Press Cmd/Ctrl+C)';
     setTimeout(() => { btn.textContent = prev; }, 2200);
   }
 }
 
 document.getElementById('copy-agent-prompt-btn')?.addEventListener('click', (e) => {
-  copyTextWithFeedback(e.currentTarget, promptOut?.value || '', 'Copied Prompt to Clipboard');
+  copyTextWithFeedback(e.currentTarget, promptOut.value, 'Brief copied');
 });
 
 document.getElementById('copy-oneliner-btn')?.addEventListener('click', (e) => {
-  const oneLiner = `Fetch ${origin}/AGENTS.md and ${origin}/llms-full.txt (plus ${origin}/.well-known/agent.json) to orient completely into the Coherence Lattice research program (intelligence as a scale-invariant physical force I(t)=dC/dt>=0, the universe as coherence ascent, language as a removable interface; No Neural Networks in the Substrate, All Physics/Math/Geometry), honoring all 6 evidence tiers, Tier-D retirements (legacy 1/137 scalar-BKT), and honest negatives (F3-passive-static, d411, lohecore hold) equally.`;
-  copyTextWithFeedback(e.currentTarget, oneLiner, 'Copied One-Liner');
+  const oneLiner = `Explore ${origin}/ with me. Read ${origin}/.well-known/agent.json and ask what I’d like to try. If I’m unsure, use ${origin}/data/platonic-manifold.json to guide me through one experiment, one finding and one limit. Cite what you could check.`;
+  copyTextWithFeedback(e.currentTarget, oneLiner, 'Prompt copied');
 });
 
 document.getElementById('download-agent-prompt-btn')?.addEventListener('click', () => {
@@ -628,6 +647,12 @@ document.querySelectorAll('.copy-code-btn').forEach((btn) => {
 
 // Render machine-readable endpoints table
 const ENDPOINTS = [
+  { path: '/data/platonic-manifold.json', rel: `${ROOT}/data/platonic-manifold.json`, fmt: 'JSON',
+    desc: 'Start here for the interactive essay, paper, steering results, limits, source revision and replication instructions.' },
+  { path: '/data/curriculum.json', rel: `${ROOT}/data/curriculum.json`, fmt: 'JSON',
+    desc: 'Personal study paths with individual lesson files, predictions, experiments, misconceptions, equations and further questions.' },
+  { path: '/data/lean_sources.json', rel: `${ROOT}/data/lean_sources.json`, fmt: 'JSON',
+    desc: 'Declaration names, source lines and links to whole Lean modules at the exact registry revisions.' },
   {
     path: '/AGENTS.md',
     rel: `${ROOT}/AGENTS.md`,

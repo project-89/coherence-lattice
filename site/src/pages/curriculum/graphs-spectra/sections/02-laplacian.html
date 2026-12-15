@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "The Laplacian: The Disagreement Machine",
+  "title": "How differences spread",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "How far is each node from its neighbors' average — the operator L = D - K behind both waves and synchronization",
-  "description": "Drag node values on a 3x3 grid to visualize local Laplacian forces, then watch diffusion drain high-eigenvalue modes rapidly while the Fiedler mode lingers last.",
+  "subtitle": "Trace the pull on one point, then watch a whole network settle.",
+  "description": "Imagine nine tiles. One is warm, the rest cool. The warm tile loses heat to each of its neighbours. What happens if it has four neighbours instead of two?",
   "prev": { "label": "01 · Modes", "href": "/curriculum/graphs-spectra/sections/01-modes.html" },
   "next": { "label": "03 · The Fiedler Mode", "href": "/curriculum/graphs-spectra/sections/03-fiedler.html" },
   "prerequisites": [
@@ -23,48 +23,49 @@
   <span class="section-num">section 02 / 03 &middot; intermediate</span>
 </nav>
 
-<h1>The Laplacian: the disagreement machine<span class="subtitle">One local question asked everywhere at once &mdash; generating modes, heat diffusion, and phase sync</span></h1>
+<h1>How differences spread<span class="subtitle">Trace the pull on one point, then watch a whole network settle.</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Section 01 showed that a network has natural wobble-patterns, each with a stiffness. This section opens the operator that produces them. Visit every node and ask one question: <em>&ldquo;how far does your value sit from the average of your neighbors?&rdquo;</em> That question, asked across all nodes simultaneously, is the <dfn class="glossary-term" data-term="laplacian">graph Laplacian</dfn>.</p>
+<p class="lead">Imagine nine tiles. One is warm, the rest cool. The warm tile loses heat to each of its neighbours. What happens if it has four neighbours instead of two?</p>
 
-<h2>1. Paint values and inspect local disagreement forces</h2>
-
-<p>Drag any node up or down in the $3 \times 3$ grid below. Each burgundy arrow shows the restoring pull toward its neighbors' average. Nodes already equal to their neighbor average wear a green ring and feel zero net pull:</p>
+<h2>Where does the pull come from?</h2>
+<p>Drag a point or choose its location and adjust the slider. Each red arrow adds up the differences between that point and its neighbours. A green ring means the pulls balance. Try Smooth tilt. What keeps the middle row still?</p>
 
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 <figure class="interactive-panel" id="fig-paint">
-  <canvas id="canvas-paint" width="680" height="400"></canvas>
+  <canvas id="canvas-paint" width="680" height="400" aria-label="A three by three grid showing values and the sum of neighbour pulls"></canvas>
+  <div class="controls"><label for="pt-node">Location</label> <select id="pt-node"><option value="0">Top left</option><option value="1">Top centre</option><option value="2">Top right</option><option value="3">Middle left</option><option value="4" selected>Centre</option><option value="5">Middle right</option><option value="6">Bottom left</option><option value="7">Bottom centre</option><option value="8">Bottom right</option></select> <label for="pt-level">Value</label> <input type="range" min="-1" max="1" step="0.01" value="1" id="pt-level"></div>
   <div class="controls" id="paint-controls">
     <button id="pt-equal">All equal</button>
     <button id="pt-rebel" class="primary">One rebel</button>
     <button id="pt-tilt">Smooth tilt</button>
     <button id="pt-checker">Checkerboard</button>
   </div>
-  <figcaption>Drag nodes vertically to alter their state values. Smooth tilts generate tiny disagreement energy; checkerboard alternations generate intense restoring arrows at every node. <span id="paint-readout" class="readout">total disagreement = &mdash;</span></figcaption>
+  <figcaption>Each edge contributes half its squared difference to the total. Compare a single raised centre with a checkerboard. The drawing holds your choices in place. <span id="paint-readout" role="status" class="readout">total disagreement = &mdash;</span></figcaption>
 </figure>
 
-<h2>2. Now let go: diffusion</h2>
-
-<p>Under steepest relaxation down the disagreement energy $\dot x = -L x$, every mode amplitude $c_k(t)$ decays exponentially at rate $\lambda_k$: $c_k(t) = c_k(0)e^{-\lambda_k t}$. Wiggly high-$\lambda$ patterns collapse almost immediately, leaving the gentlest non-uniform mode &mdash; cluster vs. cluster &mdash; standing alone as the slowest survivor:</p>
+<h2>What if the slow pattern is missing?</h2>
+<p>The next graph has a narrow crossing. A hot spot on one side can leave the two groups at different temperatures long after each group has nearly evened out. Try Random, then Mode 4 alone. Will mode 1 ever appear if it was absent at the start?</p>
 
 <figure class="interactive-panel" id="fig-diffuse">
-  <canvas id="canvas-diffuse" width="680" height="420"></canvas>
+  <canvas id="canvas-diffuse" width="680" height="420" aria-label="A field diffusing through a bridge beside four amplitude bars"></canvas>
   <div class="controls" id="diffuse-controls">
+    <button id="diffuse-motion">Pause motion</button>
     <button id="df-hot" class="primary">Hot spot</button>
-    <button id="df-checker">Checkerboard</button>
+    <button id="df-checker">Alternating signs</button>
+    <button id="df-pure">Mode 4 alone</button>
     <button id="df-random">Random</button>
   </div>
-  <figcaption>Two-cluster network relaxing under $\dot x = -L x$. Watch the high-eigenvalue bars drain first while mode 1 ($\lambda_2$) lingers across the single bridge. <em>Sound on: high overtones fade out first, leaving only the lowest bridge voice.</em> <span id="diffuse-readout" class="readout">&mdash;</span></figcaption>
+  <figcaption>The bars show absolute amplitudes for the four slowest nonuniform modes. Larger eigenvalues mean faster decay. The optional notes turn decay into sound. Diffusion itself does not oscillate. <span id="diffuse-readout" class="readout">&mdash;</span></figcaption>
 </figure>
 
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="layer-badge formalism">Read the mathematics</div>
 <div class="math-block" id="eq-laplacian">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
-    <span class="status-pill proven">PROVEN (Lean 4)</span>
-    <a href="{{ROOT}}/lean/sections/02-registry-explorer.html?node=Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"><code>couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian</code> &rarr;</a>
+    <span class="status-pill proven">Related identities · PROVEN (Lean 4)</span>
+    <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CouplingLaplacianPlatonic.couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian"><code>couplingDirichletEnergy_eq_degreeSum_sub_loheHamiltonian</code> &rarr;</a>
   </div>
   $$
   \begin{aligned}
@@ -72,12 +73,8 @@
   \htmlData{symbol=Ex_dir}{\htmlClass{eq-symbol struct}{E(x)}} &= \frac{1}{2} x^\top \htmlData{symbol=Lap}{\htmlClass{eq-symbol op}{L}} x = \frac{1}{2}\sum_{(i,j)} \htmlData{symbol=Kij}{\htmlClass{eq-symbol param}{K_{ij}}}(x_i - x_j)^2
   \end{aligned}
   $$
-  <p class="math-note">In <a href="{{ROOT}}/foundations/sections/01-oscillators.html">Foundations &sect;01</a>, Kuramoto coupling drives each phase by $\sum_j K_{ij}\sin(\theta_j - \theta_i)$. Near synchronization where $|\theta_j - \theta_i| \ll 1$, $\sin(\theta_j - \theta_i) \approx \theta_j - \theta_i$, reducing phase alignment exactly to $\dot\theta = -L\theta$: synchronization is diffusion of phase on the coupling graph.</p>
+  <p class="math-note">Each diagonal entry of $D$ sums the weights incident to that node. Subtract the matrix of link weights $K$ to obtain the Laplacian $L$. The pull is $-Lx$. Count each undirected edge once in the energy sum. Under diffusion a mode amplitude decays as $c_k(0)e^{-\lambda_k t}$.</p>
 </div>
 
-<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
-<div class="pedagogy-card">
-  <strong>Force normalization vs. matrix convention</strong>
-  <p>In Fig. 1, the drawn arrows display $(x_i - \bar x_{\mathcal{N}(i)}) = (Lx)_i / d_i$ (deviation from neighbor average, i.e., normalized random-walk Laplacian $D^{-1}L$), whereas in Fig. 2 diffusion runs the standard symmetric combinatorial Laplacian $\dot x = -Lx$ so all eigenvalues match Section 01 directly.</p>
-</div>
-
+<h2>What carries over?</h2>
+<p>Both pictures use the sum of the neighbour differences. The second uses small time steps and subtracts the initial mean. With identical natural frequencies in a rotating frame, the <a href="{{ROOT}}/foundations/sections/01-oscillators.html">oscillator equations</a> approximate this diffusion when neighbouring phases differ only slightly. Large differences bring the sine back into play.</p>

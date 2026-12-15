@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Zero-NN Frontier (E6–E7) & Online Retraction",
+  "title": "Landmarks and online retraction",
   "track": "manifold",
   "trackLabel": "Zero-NN Manifold",
-  "subtitle": "Constructing Z with zero neural networks, inserting fresh entities in 0.60 ms (1,626.6× faster), and hitting the E7b K! symmetry barrier",
-  "description": "E6 v4 answer-class geometry (24.61% vs 2.92%, Z_quant 24.84% scope), live online frozen-bath retraction simulator (eta > 1/a, 0.0215/0.6019 ms, 1,626.6x speedup), E7b K! swap barrier (3.84% vs 4.11%), and E7a inconclusive.",
+  "subtitle": "When can a new point find its place?",
+  "description": "Watch a tangent step overshoot its target. Compare the E6 answer-class result with controls and inspect E7 without shared anchors.",
   "wide": false,
   "prev": { "label": "Ch 3: Causal Steering (E1–E5)", "href": "/manifold/03-causal-steering-e1-e5.html" },
   "next": { "label": "Ch 5: Chemistry & R3D v0", "href": "/manifold/05-molecular-electron-density-r3d.html" },
@@ -26,55 +26,55 @@
   <span class="section-num">chapter 04 &middot; zero-nn frontier (e6–e7)</span>
 </nav>
 
-<h1>Zero-NN Frontier (E6–E7)<span class="subtitle">Pure analytical representation Z, sub-millisecond online insertion, and the K! symmetry barrier</span></h1>
+<h1>Learning from landmarks<span class="subtitle">When can a new point find its place?</span></h1>
 
 <p class="lead">
-  In <code>E6 v4</code>, the representation matrix $Z$ is built purely from redacted Wikidata co-occurrence graphs using Nematic Lohe or Nyström spectral physics—with zero neural networks and zero gradient descent—steering five frozen recipient LLMs at <strong>$24.61\%$ vs. $2.92\%$ Null (b)</strong> (at answer-class scope, matching <code>Z_quant</code> at $24.84\%$). Fresh unseen entities insert online against the frozen anchor bath in <strong>$0.0215\text{ ms}$</strong> (Nyström) or <strong>$0.6019\text{ ms}$</strong> (Lohe $T=20$, a <strong>$1,626.6\times$ speedup</strong> with $0$ anchor drift). Yet pushing to zero anchors ($N=0$) in <code>E7b</code> hits an exact $K!$ permutation symmetry barrier ($3.84\%$ vs. $4.11\%$), and <code>E7a</code> reports an honest inconclusive negative.
+  A coastline can tell you which islands are close together. It cannot tell you what the inhabitants call them. Here we build a map from a redacted graph of relationships. We then use paired examples to align this map to frozen language models. The distinction matters when we ask what a new point can learn from the old ones.
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch4-intuition">
-  <h2 id="ch4-intuition">1. Pinning a New Buoy to a Frozen Harbor—and Why Unlabeled Islands Can Swap</h2>
+  <h2 id="ch4-intuition">1. How much can the landmarks tell us?</h2>
   <div class="pedagogy-card">
     <p class="no-indent">
-      Suppose 900 anchor buoys are already moored in a harbor ($0$ anchor drift). When a new ship arrives, you do not drain and re-survey the entire harbor—you drop the newcomer onto the sphere and take $T=20$ gentle tangent steps toward its anchor neighbors, keeping step size $\eta$ below the overshoot threshold $1/a$ so it converges cleanly in $0.60\text{ ms}$.
+      Start with 900 fixed anchors. To add one point, let it respond to nearby directions while the others stay still. A tangent step takes the point a little outside the sphere. Normalizing brings it back. What if the step carries the new point past its target?
     </p>
     <p class="no-indent" style="margin-bottom:0;">
-      Now consider <code>E7b</code>: what if you have $K=5$ isolated islands (domains) with <strong>zero</strong> cross-domain bridges ($N=0$ anchors)? Any relabeling of the 5 islands ($5! = 120$ swaps) has identical internal distances. No unsupervised Gromov–Wasserstein solver can tell which island is which until at least a handful of anchors break the <dfn class="glossary-term" data-term="symmetry_barrier">$K!$ symmetry barrier</dfn>.
+      Now imagine five interchangeable islands with no labels and no links between islands. If exchanging the islands preserves every observation, all $5! = 120$ assignments are indistinguishable. Disconnected islands with distinct shapes need not share that ambiguity. What evidence could break the symmetry?
     </p>
   </div>
 </section>
 
 <section aria-labelledby="ch4-interactive">
-  <h2 id="ch4-interactive">2. Lab 4A &amp; 4B: Online Frozen-Bath Retraction &amp; Frontier Ladder</h2>
+  <h2 id="ch4-interactive">2. How far should the new point move?</h2>
   <p class="no-indent">
-    Adjust the step size $\eta$ and initial anchor overlap $a = \langle g, z^{(0)}\rangle$. When $\eta \le 1/a$, spherical retraction moves monotonically toward $g$; once $\eta &gt; 1/a$, the projection overshoots past $g$ and loses alignment.
+    Set the initial overlap $a$ to 0.50. Follow the first orange point as you move the step size through 2. The curve on the right measures the <strong>first step</strong>. At $1/a$ it reaches the target. Beyond that value it passes the target, though it can still finish closer than where it started. Later steps have their own starting overlaps.
   </p>
 
   <figure class="interactive-panel" id="fig-online-retraction">
-    <canvas id="canvas-online-retraction" width="680" height="340" aria-label="Interactive Online Frozen-Bath Sphere Retraction simulator demonstrating eta > 1/a non-monotonicity"></canvas>
+    <canvas id="canvas-online-retraction" width="680" height="340" aria-label="Interactive Online Frozen-Bath Sphere Retraction simulator showing first-step overshoot for eta greater than 1/a"></canvas>
     <div class="controls">
       <div class="control">
         <label for="ret-eta-slider"><span>Step size $\eta$</span> <span class="val" id="ret-eta-val">0.60</span></label>
-        <input id="ret-eta-slider" type="range" min="0.10" max="3.50" step="0.05" value="0.60">
+        <input id="ret-eta-slider" type="range" min="0.10" max="6.00" step="0.05" value="0.60">
       </div>
       <div class="control">
         <label for="ret-a-slider"><span>Initial overlap $a = \langle g, z^{(0)}\rangle$</span> <span class="val" id="ret-a-val">0.50</span></label>
         <input id="ret-a-slider" type="range" min="0.20" max="0.90" step="0.05" value="0.50">
       </div>
-      <button type="button" id="ret-monotone-btn" class="primary">Monotone ($\eta &lt; 1/a$)</button>
+      <button type="button" id="ret-monotone-btn" class="primary">Before the target ($\eta &lt; 1/a$)</button>
       <button type="button" id="ret-overshoot-btn">Overshoot ($\eta &gt; 1/a$)</button>
     </div>
     <figcaption>
-      Exact sphere retraction identity: $\|z + \eta v_\perp\|_2^2 = 1 + \eta^2\|v_\perp\|_2^2 \ge 1$. In <code>online_insertion</code> ($900$ anchors, $1,775$ fresh entities), frozen-bath Lohe runs at $0.6019\text{ ms}$ ($1,626.6\times$ faster than full recompute) with $\cos = 0.9977$ and $0$ anchor drift.
+      The six steps on the circle illustrate a fixed target. In a separate timing test with 1,775 new entities, the 20-step Lohe method took 0.6019 ms per entity, with zero anchor drift. That timing depends on the setup.
       <span class="readout" id="ret-readout">a = 0.50 · η = 0.60</span>
     </figcaption>
   </figure>
 
-  <h3>Lab 4B: <code>E6 v4</code> Leakage Ladder, <code>E7b</code> $K!$ Barrier &amp; <code>E7a</code> Inconclusive</h3>
+  <h3>How much can the map reveal without names?</h3>
   <p class="no-indent">
-    Switch between the redacted <code>E6 v4</code> leakage controls (showing answer-class scope), the <code>E7b</code> anchor sweep across $N = 0\text{..}900$ bridges, and the underpowered <code>E7a</code> conjunctive negative.
+    Select <strong>E7b Barrier</strong> and follow the curves as paired examples become available. Then try the other tests. E6 asks how specific the transferred clue is. E7a asks whether two linked clues can steer both answers. Keep the failed comparisons in view.
   </p>
   <figure class="interactive-panel" id="fig-e6-e7-explorer">
     <canvas id="canvas-e6-e7" width="680" height="340" aria-label="Interactive explorer for E6 v4 leakage ladder, E7b K! swap barrier, and E7a conjunctive failure"></canvas>
@@ -99,7 +99,7 @@
 </section>
 
 <section aria-labelledby="ch4-formalism">
-  <h2 id="ch4-formalism">3. Interactive Equation: Frozen-Bath Retraction &amp; Non-Monotonicity Threshold</h2>
+  <h2 id="ch4-formalism">3. Where does the turn start to overshoot?</h2>
   <div class="equation-block" id="eq-online-retraction">
     <div class="eq-status-row">
       <span class="status-pill proven">PROVEN (Lean 4)</span>
@@ -116,7 +116,7 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">In words</span>
-      Because $v_\perp = g - \langle g, z\rangle z$ is orthogonal to $z$, the Pythagorean theorem guarantees $\|z + \eta v_\perp\|_2^2 = 1 + \eta^2\|v_\perp\|_2^2 \ge 1$—so normalization never divides by zero. Exact calculus shows single-step target overlap peaks at $\eta = 1/a$: stepping larger than $1/a$ swings past the target on the sphere.
+      Because $v_\perp = g - \langle g, z\rangle z$ is orthogonal to $z$, the Pythagorean theorem guarantees $\|z + \eta v_\perp\|_2^2 = 1 + \eta^2\|v_\perp\|_2^2 \ge 1$—so normalization never divides by zero. For $0 \lt a \lt 1$, single-step target overlap peaks at $\eta = 1/a$: stepping larger than $1/a$ swings past the target on the sphere.
     </div>
     <div class="eq-provenance">
       <span>Lean 4:</span>
@@ -129,7 +129,7 @@
 </section>
 
 <section aria-labelledby="ch4-evidence">
-  <h2 id="ch4-evidence">4. Verified Frontier Ledger &amp; Three Critical Honest Disclosures</h2>
+  <h2 id="ch4-evidence">4. What the controls tell us</h2>
 
   <div class="table-scroll">
     <table class="evidence-table">
@@ -152,7 +152,7 @@
           <td><strong>E6 v4 Answer-Class Scope (<code>D06</code>)</strong></td>
           <td><span class="status-pill preliminary">SCOPE BOUNDARY</span></td>
           <td>Ties <code>Z_quant_g20</code> ($24.84\%$, $p_{\text{holm}}=0.828$) &amp; Null (c) ($24.64\%$ vs. $27.76\%$)</td>
-          <td>Establishes <strong>answer-class-level</strong> steering, not fine-grained entity identity beyond answer class</td>
+          <td>These controls support an answer-class effect. They leave finer entity identification unresolved.</td>
         </tr>
         <tr>
           <td><strong>Online Frozen-Bath Retraction</strong></td>
@@ -184,48 +184,5 @@
 
 <script type="module">
 import { wireEquation } from '../js/common.js';
-wireEquation('eq-online-retraction', {
-  znext: {
-    name: 'z^{(t+1)} ∈ S^{D-1} — Retracted Unit State',
-    pronounce: '"z at t plus 1"',
-    description: 'Updated embedding on the unit hypersphere computed in < 1 ms against frozen anchors with zero anchor drift.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-  retract: {
-    name: 'normalize(x) = x / ||x||₂ — Sphere Retraction',
-    pronounce: '"normalize"',
-    description: 'Projects the tangent step back onto S^{D-1}; guaranteed non-singular because ||z + η v_⊥||² = 1 + η²||v_⊥||² ≥ 1.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-  zt: {
-    name: 'z^{(t)} — Current Sphere Coordinate',
-    pronounce: '"z at t"',
-    description: 'Current unit-sphere estimate for a freshly inserted entity.',
-    link: '/curriculum/sections/01-rotations.html',
-    linkLabel: 'Built in Rotations Primer →',
-  },
-  eta: {
-    name: 'η — Retraction Step Size',
-    pronounce: '"eta"',
-    description: 'Controls tangent displacement per iteration; monotone convergence on a single target requires η ≤ 1/a.',
-    link: '/curriculum/sections/free-energy-entropy.html',
-    linkLabel: 'Built in Free Energy & Entropy →',
-  },
-  vperp: {
-    name: 'v_⊥ = P_{T_z}(g) = g − ⟨g, z⟩ z',
-    pronounce: '"v perp"',
-    description: 'Component of the anchor bath force g tangent to the hypersphere at z.',
-    link: '/curriculum/sections/svd-procrustes.html',
-    linkLabel: 'Built in SVD & Procrustes →',
-  },
-  thresh: {
-    name: 'η_crit = 1 / a — Exact Non-Monotonicity Threshold',
-    pronounce: '"eta critical equals 1 over a"',
-    description: 'Where a = ⟨g, z⟩ > 0; crossing η > 1/a causes one-step retraction to overshoot past g.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Built in Lohe Hypersphere →',
-  },
-});
+wireEquation('eq-online-retraction');
 </script>

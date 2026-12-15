@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Attention: Who Listens to Whom",
+  "title": "Attention and context",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Attention heads as static coupling matrices K_ij = softmax(β q_i · k_j) with causal masking",
-  "description": "Section 2 of Inside a Transformer: interactive Q·K softmax competition with WebAudio, dual-head position vs. semantic specialization, and causal masking.",
+  "subtitle": "Who listens to whom?",
+  "description": "Hear how softmax divides attention, compare two simple heads and see how causal masking protects earlier positions.",
   "prev": { "label": "01. Tokens & Embeddings", "href": "/curriculum/inside-a-transformer/sections/01-tokens.html" },
   "next": { "label": "03. The Residual Stream", "href": "/curriculum/inside-a-transformer/sections/03-residual-stream.html" },
   "prerequisites": [
@@ -25,10 +25,10 @@
   <span class="section-num">section 02 / 04</span>
 </nav>
 
-<h1>Attention: Who Listens to Whom<span class="subtitle">Coupling topology chosen dynamically by $Q \cdot K$ agreement under frozen projection matrices</span></h1>
+<h1>Attention<span class="subtitle">How a token chooses which information to read</span></h1>
 
 <p class="lead">
-  An <strong>attention head</strong> computes how strongly each token $i$ couples to every earlier token $j$: each token emits a query direction $q_i$ and a key broadcast $k_j$, softmax normalizes their dot products into weights summing to $1$, and the value vector $v_j$ flows across the winning links.
+  Try asking “who sat?” In an <strong>attention head</strong> the listener supplies a <em>query</em>. Each possible speaker supplies a <em>key</em> to compare with that query and a <em>value</em> carrying its message. A dot product scores each match. A rule called softmax turns the scores into shares that add up to one.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -36,47 +36,47 @@
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-attn">
-  <canvas id="canvas-attn" width="680" height="400"></canvas>
+  <canvas id="canvas-attn" aria-label="Attention from sat to four other words around a circle. Use up and down to select a movable word, left and right to move it." width="680" height="400"></canvas>
   <div class="controls" id="attn-controls">
     <div class="control">
       <label for="attn-b-slider"><span>Softmax sharpness $\beta$</span> <span class="val" id="attn-b-val">3.0</span></label>
       <input type="range" id="attn-b-slider" min="0" max="10" step="0.1" value="3">
     </div>
   </div>
-  <figcaption>
-    Drag any token dot on the circle. Blue is the listener ($q_i$); orange arrows show normalized coupling weights $\alpha_{ij}$. <em>Sound on: one voice per speaker whose loudness equals its coupling share.</em>
+  <figcaption>Use up and down to select a movable word, left and right to move it.
+    Move the blue listener or any orange speaker. At zero sharpness each speaker gets a quarter. Turn up sharpness without moving the dots. The line widths and optional audio gains follow the four shares. This first sketch lets every other word speak.
     <span id="attn-readout" class="readout">weights = &mdash;</span>
   </figcaption>
 </figure>
 
-<h2>Heads Specialize by Projection Geometry</h2>
+<h2>Can two heads disagree?</h2>
 
 <p>
-  Each head carries its own $Q, K$ projection geometry ($dK/dt = 0$ at inference). One head couples by sequence proximity (RoPE UV modes), while another couples by semantic alignment across arbitrary distance (IR modes). Drag the tokens horizontally below to watch both heads respond simultaneously.
+  Move <em>mat</em> closer to <em>sat</em>. The top head rewards proximity along the line. The bottom one compares the angles of the little arrows. Sliding a word changes only its position. Predict which set of weights will change before you move it.
 </p>
 
 <figure class="interactive-panel" id="fig-heads">
-  <canvas id="canvas-heads" width="680" height="380"></canvas>
-  <figcaption>
-    Same sentence, two heads listening from <code>sat</code>. <strong>Head A</strong> (orange, top) couples by sequence closeness; <strong>Head B</strong> (blue, bottom) couples by semantic direction alignment.
+  <canvas id="canvas-heads" aria-label="Two heads compare nearby positions and similar directions. Use up and down to select a movable word, left and right to move it." width="680" height="380"></canvas>
+  <figcaption>Use up and down to select a movable word, left and right to move it.
+    Two rules chosen for illustration. Real heads use learned projections, so they need not divide their work this neatly. Neither example has hidden the future yet.
     <span id="heads-readout" class="readout">head A top = &mdash; &middot; head B top = &mdash;</span>
   </figcaption>
 </figure>
 
-<h2>The Causal Mask: Directed Flow</h2>
+<h2>Which words have arrived?</h2>
 
 <p>
-  A causal sequence transformer enforces a strict directional discipline: a token may only couple to earlier positions ($j \le i$); future tokens are causally masked out, making attention a directed Lohe transport along the sequence.
+  A model predicting the next token must avoid peeking at the rest of the sentence. A <strong>causal mask</strong> lets position $i$ attend to itself and earlier positions. The first two scenes left this restriction out so you could compare the scores directly.
 </p>
 
 <figure class="interactive-panel" id="fig-causal">
-  <canvas id="canvas-causal" width="680" height="360"></canvas>
+  <canvas id="canvas-causal" aria-label="A sequence in which each position sees only its prefix" width="680" height="360"></canvas>
   <div class="controls" id="causal-controls">
     <button type="button" id="causal-next" class="primary">Next token arrives</button>
     <button type="button" id="causal-reset">Reset</button>
   </div>
   <figcaption>
-    Step tokens in one at a time. New tokens send coupling arcs only backward; the lower-triangular matrix fills in while the upper triangle stays masked.
+    Stop at <em>sat</em>. Its row can see “the cat sat”. Add <em>on</em> and look back at the same row. Does that row gain a new speaker?
     <span id="causal-readout" class="readout">tokens = 0</span>
   </figcaption>
 </figure>
@@ -94,13 +94,13 @@
     &nbsp;&nbsp;&nbsp;
     <span class="eq-symbol param" data-symbol="out">$\Delta x_i = \sum_{j \le i} \alpha_{ij} v_j$</span>
   </div>
-  <p class="eq-prompt">Click each colored clause to inspect its role in Lohe coupling.</p>
+  <p class="eq-prompt">Select a term to follow the journey from a score to a message.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
     <span class="label">In words</span>
-    Normalized Boltzmann weights $\alpha_{ij}$ act as instantaneous, position-dependent couplings $K_{ij}$ pulling each token toward its aligned predecessors.
+    The weights decide how much of each value to mix. The vectors decide where the mixture points. Here we omit the final output projection. Even a large weight can accompany a small effect if its value contributes little.
   </div>
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — standard causal softmax attention &amp; tangential update definition</span>
+    <span class="prov-note">This expression uses the causal mask. For the first scene, sum over the four orange speakers instead.</span>
   </div>
 </div>

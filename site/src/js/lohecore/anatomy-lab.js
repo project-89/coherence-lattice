@@ -15,34 +15,7 @@ import {
 registerTrack3Glossary();
 
 // Interactive equation inspector for Chapter 1
-wireEquation('eq-anatomy-writeback', {
-  dtheta: {
-    name: 'Δθ_h — Geodesic angular step on S^{D−1}',
-    pronounce: 'delta theta sub h',
-    description: 'The exact angular rotation induced by attention head h when adding write vector w_h = w_∥ x̂ + w_⊥ onto the Pre-LN residual state x_l. In the small-step regime, Δθ_h ≈ ||w_h|| / ||x_l|| (M1).',
-    link: '/curriculum/inside-a-transformer/',
-    linkLabel: 'Transformer Sphere Shell →',
-  },
-  wperp: {
-    name: 'w_⊥ — Tangential projection onto T_{x̂} S^{D−1}',
-    pronounce: 'w perp',
-    description: 'Component of the head write vector orthogonal to the current residual direction x̂_l. Only w_⊥ turns the direction on the sphere; w_∥ changes only radial amplitude ||x_l||.',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Lohe Hypersphere Flow →',
-  },
-  xnorm: {
-    name: '||x_l|| — Pre-LN residual stream radius',
-    pronounce: 'norm of x sub l',
-    description: 'In frozen Pre-LN transformers (dK/dt = 0), ||x_l|| grows 10×–100× across depth, shrinking the angular impact ||w_h|| / ||x_l|| of later heads unless their write norm scales proportionally.',
-  },
-  aij: {
-    name: 'a_{ij}(x) — State-dependent softmax coupling weight',
-    pronounce: 'a sub i j of x',
-    description: 'Non-reciprocal (Q ≠ K), causally masked coupling topology recomputed from current states. Because a_{ij} ≠ a_{ji}, symmetric Kuramoto/EP theorems do not transfer automatically (XFER boundary).',
-    link: '/curriculum/lohe-hypersphere/',
-    linkLabel: 'Effective Coupling →',
-  },
-});
+wireEquation('eq-anatomy-writeback');
 
 // ============================================================
 // FIG 1: Coupled-oscillator attention ring + dual arc/ring view
@@ -141,6 +114,13 @@ wireEquation('eq-anatomy-writeback', {
   const betaVal = document.getElementById('beta-val');
   const readoutNet = document.getElementById('oscnet-readout');
   const stepBtn = document.getElementById('step-layer');
+  const driftBtn = document.getElementById('drift-net');
+  let isDrifting = false;
+  let syncListener = () => {};
+  function setDrift(enabled) {
+    isDrifting = enabled;
+    if (driftBtn) driftBtn.textContent = enabled ? 'Pause drift' : 'Let clocks drift';
+  }
   const resetBtn = document.getElementById('reset-net');
   const netCtrls = document.getElementById('oscnet-controls');
 
@@ -151,7 +131,7 @@ wireEquation('eq-anatomy-writeback', {
     const vel = new Float32Array(N).fill(0.9);
 
     function drawNet() {
-      const v = drift(0.03);
+      const v = drift(0);
       for (let i = 0; i < N; i++) vel[i] = 0.88 * vel[i] + 0.12 * v[i];
 
       ctx.clearRect(0, 0, 680, 410);
@@ -212,7 +192,8 @@ wireEquation('eq-anatomy-writeback', {
       if (readoutNet) {
         readoutNet.textContent = `layer = ${layerCount} · β = ${beta.toFixed(1)} · R = ${Rp.toFixed(3)} · clusters = ${C}`;
       }
-      for (let i = 0; i < N; i++) voices.set(i, 170 + 90 * vel[i], 1);
+      for (let i = 0; i < N; i++) voices.set(i, 170 + 90 * vel[i], isDrifting ? 1 : 0);
+      syncListener();
     }
 
     betaSlider.addEventListener('input', () => {
@@ -220,10 +201,16 @@ wireEquation('eq-anatomy-writeback', {
       if (betaVal) betaVal.textContent = beta.toFixed(1);
       drawNet();
     });
-    if (stepBtn) stepBtn.addEventListener('click', () => { stepLayer(); drawNet(); });
-    if (resetBtn) resetBtn.addEventListener('click', () => { resetPhases(); drawNet(); });
+    driftBtn?.addEventListener('click', () => { setDrift(!isDrifting); drawNet(); });
+    if (stepBtn) stepBtn.addEventListener('click', () => { setDrift(false); stepLayer(); drawNet(); });
+    if (resetBtn) resetBtn.addEventListener('click', () => { setDrift(false); resetPhases(); drawNet(); });
     onThemeRedraw(drawNet);
-    runWhenVisible(canvasNet, drawNet);
+    drawNet();
+    runWhenVisible(canvasNet, () => {
+      if (!isDrifting) return;
+      drift(0.03);
+      drawNet();
+    });
   }
 
   // Fig B: Dual attention-arc / oscillator ring view
@@ -322,7 +309,7 @@ wireEquation('eq-anatomy-writeback', {
       }
     }
 
-    canvasTwo.addEventListener('mousedown', (e) => {
+    canvasTwo.addEventListener('pointerdown', (e) => {
       const rect = canvasTwo.getBoundingClientRect();
       const mx = (e.clientX - rect.left) * (680 / rect.width);
       const my = (e.clientY - rect.top) * (340 / rect.height);
@@ -346,8 +333,9 @@ wireEquation('eq-anatomy-writeback', {
         drawTwo();
       });
     }
+    syncListener = drawTwo;
     onThemeRedraw(drawTwo);
-    runWhenVisible(canvasTwo, drawTwo);
+    drawTwo();
   }
 })();
 
@@ -385,7 +373,9 @@ wireEquation('eq-anatomy-writeback', {
     // Left panel: Geometric sphere shell diagram (Pre-LN residual radius vs Δθ)
     const cx = 195, cy = 195;
     const maxR = 135;
-    const visR = Math.max(24, Math.min(maxR, 18 + (xNorm / 100) * (maxR - 22)));
+    // A single scale for both arrows. Keep the whole sum in the panel.
+    const scale = Math.min(5, maxR / (xNorm + wMag));
+    const visR = scale * xNorm;
 
     // Unit shell reference (post-RMSNorm)
     ctx.strokeStyle = palette.grid;
@@ -407,9 +397,9 @@ wireEquation('eq-anatomy-writeback', {
     const baseAng = -0.45;
     const xEnd = [cx + Math.cos(baseAng) * visR, cy + Math.sin(baseAng) * visR];
 
-    // Split w into tangential (75%) and radial (25%) for clean intuition
-    const wPerp = wMag * 0.85;
+    // Orthogonal components must reconstruct the displayed write norm.
     const wPar = wMag * 0.45;
+    const wPerp = wMag * Math.sqrt(1 - 0.45 ** 2);
     const dtheta = Math.atan2(wPerp, Math.max(0.5, xNorm + wPar));
     const approxM1 = wMag / Math.max(0.5, xNorm);
 
@@ -421,8 +411,7 @@ wireEquation('eq-anatomy-writeback', {
     ctx.lineTo(xEnd[0], xEnd[1]);
     ctx.stroke();
 
-    // Scale w visually proportional to visR
-    const scale = visR / Math.max(1, xNorm);
+    // Use the same scale as the original residual.
     const wEnd = [
       cx + Math.cos(baseAng) * (visR + wPar * scale) + Math.sin(baseAng) * (wPerp * scale),
       cy + Math.sin(baseAng) * (visR + wPar * scale) - Math.cos(baseAng) * (wPerp * scale),

@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Squinting: What Survives the Blur",
+  "title": "What survives the blur?",
   "track": "curriculum",
   "trackLabel": "Track 0 · Toolkit",
-  "subtitle": "Block-spin renormalization R₂ — fine speckle dies while domain geometry persists",
-  "description": "Apply 2x2 majority coarse-graining to an equilibrated 128x128 Ising lattice, and contrast genuine multi-scale structure against pure random noise.",
+  "subtitle": "A majority vote turns four small squares into one larger square.",
+  "description": "Apply a block vote to an Ising grid, then compare broad patches with independent coin flips.",
   "prev": { "label": "Coarse-Graining", "href": "/curriculum/coarse-graining/" },
   "next": { "label": "02 · Flows & Fixed Points", "href": "/curriculum/coarse-graining/sections/02-flows.html" },
   "prerequisites": [
@@ -23,42 +23,40 @@
   <span class="section-num">coarse-graining 01 / 03 &middot; advanced</span>
 </nav>
 
-<h1>Squinting: what survives the blur<span class="subtitle">Replace each $2\times 2$ block by its majority vote &mdash; and watch structure separate from noise</span></h1>
+<h1>What survives the blur?<span class="subtitle">A majority vote turns four small squares into one larger square.</span></h1>
 
 {{PEDAGOGY_BOX}}
 
 <div class="layer-badge intuition">Layer 1 &middot; Intuition</div>
-<p class="lead">Step back from a pointillist canvas and dots vanish while faces remain. Physics formalizes that step-back as <dfn class="glossary-term" data-term="coarse-graining">coarse-graining</dfn>: partition an $L \times L$ lattice into $2 \times 2$ blocks and replace each block with a single super-site carrying its majority state, reducing the grid to $(L/2) \times (L/2)$. Each blocking step discards three quarters of the microscopic degrees of freedom.</p>
+<p class="lead">Imagine shrinking a mosaic to half its width and height. Each new tile must stand for four old ones. Our rule keeps the most common colour. In a tie, the upper left tile decides. Physicists call this kind of simplification <dfn class="glossary-term" data-term="coarse-graining">coarse-graining</dfn>.</p>
 
-<h2>1. The blocking move $\mathcal{R}_2$</h2>
+<h2>Can you undo a vote?</h2>
+<p>Each square represents a spin with two possible states. Neighbours tend to match, while thermal fluctuations can break up a patch. Choose one small island and see whether the vote keeps it. Try to draw a different group of four tiles that gives the same result.</p>
 
-<p>Press <strong>Squint</strong> to apply one $2\times 2$ blocking step to a $128\times 128$ Wolff-equilibrated thermal lattice at $T=2.0$. Notice how isolated speckle vanishes in one step while large domain islands persist cleanly, raising nearest-neighbor agreement $a$:</p>
-
-<div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
+<div class="layer-badge interactive">Try it</div>
 <figure class="interactive-panel" id="fig-squint">
-  <canvas id="canvas-squint" width="680" height="430"></canvas>
+  <canvas id="canvas-squint" width="680" height="430" aria-label="A two-colour grid loses detail whenever four tiles vote on a single replacement."></canvas>
   <div class="controls" id="squint-controls">
     <button id="sq-squint" class="primary">Squint (one blocking step)</button>
     <button id="sq-reset">Back to the microscope</button>
     <button id="sq-new">New sample</button>
   </div>
-  <figcaption>A $128\times 128$ thermal Ising lattice equilibrated via Wolff clusters at $T=2.0$. Readout tracks neighbor pair agreement $a \in [0.5, 1]$. <span id="sq-readout" class="readout">level 0 &middot; 128&times;128 &middot; a = &mdash;</span></figcaption>
+  <figcaption>A square Ising grid starts at $128\times128$ and temperature $T=2$. The fraction $a$ counts neighbouring pairs with matching colours. Going back retrieves the saved image. <span id="sq-readout" class="readout" role="status">level 0 &middot; 128&times;128 &middot; a = &mdash;</span></figcaption>
 </figure>
 
-<h2>2. Structure is what survives</h2>
-
-<p>Contrast genuine macro-scale blobs (left) against pure coin-flip noise (right) under identical repeated $\mathcal{R}_2$ blocking steps. The majority vote of four independent coin flips is another coin flip ($a = 0.5$ forever), whereas genuine long-wavelength structure endures across scales:</p>
+<h2>Could a field of coin flips fool you?</h2>
+<p>On the left, overlapping waves create broad patches. On the right, every square begins with an independent coin flip. Make a prediction for each. Will agreement rise every time the image shrinks?</p>
 
 <figure class="interactive-panel" id="fig-svn">
-  <canvas id="canvas-svn" width="680" height="400"></canvas>
+  <canvas id="canvas-svn" width="680" height="400" aria-label="Two grids follow the same voting rule, starting from broad waves on the left and random spins on the right."></canvas>
   <div class="controls" id="svn-controls">
     <button id="svn-squint" class="primary">Squint both</button>
     <button id="svn-reset">Reset</button>
   </div>
-  <figcaption>Left: smooth blobs stay ordered across squints. Right: pure noise remains uncorrelated ($a \approx 0.5$) at every resolution &mdash; coarse-graining separates invariant structure from microscopic noise. <span id="svn-readout" class="readout">level 0 &middot; a<sub>structure</sub> = &mdash; &middot; a<sub>noise</sub> = &mdash;</span></figcaption>
+  <figcaption>A fair coin field stays fair in expectation. Turn every tile over and the vote reverses, even for a tie. On a small grid the observed fraction can wander above or below one half. <span id="svn-readout" class="readout" role="status">level 0 &middot; a<sub>structure</sub> = &mdash; &middot; a<sub>noise</sub> = &mdash;</span></figcaption>
 </figure>
 
-<div class="layer-badge formalism">Layer 3 &middot; Formalism</div>
+<div class="layer-badge formalism">Read the mathematics</div>
 <div class="math-block" id="eq-rg-block">
   <div class="eq-status-row">
     <span class="status-pill identity">Algebraic Identity</span>
@@ -69,15 +67,11 @@
   \htmlData{symbol=a_sigma}{\htmlClass{eq-symbol struct}{a(\sigma)}} &= \frac{1}{2L^2}\sum_{\langle i,j\rangle}\mathbf{1}[\sigma_i = \sigma_j]
   \end{aligned}
   $$
-  <p class="math-note">Each $2\times 2$ block $B_I$ maps four binary states $\sigma_i \in \{-1, +1\}$ to one block state $\sigma'_I$ (breaking exact $2\text{--}2$ ties deterministically by top-left spin so zero external noise is injected).</p>
+  <p class="math-note">The first line is the voting rule, with $\sigma_i$ equal to $+1$ or $-1$. In the second line each matching pair scores one. Count once to the right and once down from each square, wrapping round the edges. That gives $2L^2$ pairs on a grid of side $L$.</p>
   <div class="eq-provenance">
-    <span class="prov-note">0 Lean nodes — standard mathematical definition</span>
+    <span class="prov-note">Definition for a square grid with periodic edges.</span>
   </div>
 </div>
 
-<div class="layer-badge boundary">Layer 4 &middot; Scope &amp; Bridge</div>
-<div class="pedagogy-card">
-  <strong>Genuine Kadanoff block-spin RG</strong>
-  <p>The lattice is equilibrated with a real Wolff cluster + Metropolis engine (not a fake blur filter). Notice that each blocking step changes the effective agreement $a$, meaning coarse-graining generates a dynamical flow in model space &mdash; explored in <a href="{{ROOT}}/curriculum/coarse-graining/sections/02-flows.html">Section 02</a>.</p>
-</div>
-
+<h2>What changes when the room gets warmer?</h2>
+<p>The first picture comes from a finite sequence of local spin updates and cluster flips. Once the picture is drawn, each vote changes only the resolution. Next, <a href="{{ROOT}}/curriculum/coarse-graining/sections/02-flows.html">compare three temperatures</a> using exactly the same vote.</p>

@@ -27,9 +27,8 @@
 
 <h1>The Chladni Laboratory<span class="subtitle">Full frequency spectrum, clamped vs. free edges, finger pins, coupled drivers, and 3D bouncing sand</span></h1>
 
-<p class="lead">
-  Explore the full $96 \times 96$ plate across $1.2\text{&ndash;}24\text{ kHz}$ (including ultrasonic modes beyond human hearing), toggle clamped Dirichlet vs. free Neumann edges, click the plate to place up to 4 finger-pin nodal constraints, couple two detuned drivers via Kuramoto synchronization, and watch grains bounce in 3D.
-</p>
+<p class="lead">Put a finger where the surface already stands still. Then try the middle of a moving patch. Each touch adds local damping, sapping energy where the surface moves. In one place you barely change the pattern. In the other you change which waves can fit.</p>
+<p>These are idealised wave models. The frequency dial uses a chosen conversion to kilohertz. Predicting the pitch of a real plate would also require its dimensions, thickness and material properties.</p>
 
 {{PEDAGOGY_BOX}}
 
@@ -38,7 +37,7 @@
 <div class="layer-badge interactive">Layer 2 &middot; Interactive</div>
 
 <figure class="interactive-panel" id="fig-explorer">
-  <canvas id="canvas-explorer" width="680" height="620"></canvas>
+  <canvas id="canvas-explorer" tabindex="0" aria-label="Vibrating square. Move the cursor with arrow keys. Press Enter or Space to add or remove a damping spot." width="680" height="620"></canvas>
   <div class="controls" id="exp-controls">
     <div class="control" style="flex:1 1 240px;">
       <label for="exp-f-slider">Drive frequency <span class="val" id="exp-f-val">2.70 kHz</span></label>
@@ -53,12 +52,12 @@
     <button type="button" id="exp-pins">lift fingers</button>
   </div>
   <figcaption>
-    Click the plate to press up to 4 fingers (forced quiet spots). Response curve comes from the plate&rsquo;s exact mode ledger.
+    Click to add or remove up to four fingers, or focus the square and use the arrow keys and Enter. The strip below estimates where the untouched membrane resonates. It stays fixed while you damp the surface. For listening, the tone fades from 14 to 16 kHz.
     <span id="exp-readout" class="readout">&mdash;</span>
   </figcaption>
 </figure>
 
-<h2>2. Two Coupled Drivers: Crystallizing Interference</h2>
+<h2>2. Do the drivers find one pitch?</h2>
 
 <figure class="interactive-panel" id="fig-duet">
   <canvas id="canvas-duet" width="680" height="560"></canvas>
@@ -79,7 +78,7 @@
     <button type="button" id="duet-sprinkle">re-sprinkle</button>
   </div>
   <figcaption>
-    Detuned drivers churn the interference pattern; raise $K$ past lock and the Chladni figure freezes in place.
+    Begin with a small detuning. Increase the pull above the marked threshold. Each pitch follows the changing rate of its driver. Does the sand settle as soon as the pitches meet? Churn measures changes in the vibration pattern over successive samples.
     <span id="duet-readout" class="readout">&mdash;</span>
   </figcaption>
 </figure>

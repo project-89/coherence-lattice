@@ -17,10 +17,14 @@ import '../glossary-terms.js';
     return { K, th, acc: RS.map(() => 0), n: 0 };
   }
   let simLo = makeSim(0.5), simHi = makeSim(1.2);
-  let warm = 0;
+  const pause = document.getElementById('corr-pause');
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => { pause.textContent = paused ? 'Play' : 'Pause'; };
+  label();
+  pause.addEventListener('click', () => { paused = !paused; label(); });
   function warmBoth() {
-    for (let s = 0; s < 42; s++) { step(simLo); step(simHi); }
-    warm = 42;
+    simHi.th.set(simLo.th);
+    for (let s = 0; s < 120; s++) stepBoth();
     accumulate(simLo);
     accumulate(simHi);
   }
@@ -35,7 +39,12 @@ import '../glossary-terms.js';
     const u = Math.max(Math.random(), 1e-12), v = Math.random();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-  function step(sim) {
+  function stepBoth() {
+    const kicks = Float64Array.from(simLo.th, gauss);
+    step(simLo, kicks);
+    step(simHi, kicks);
+  }
+  function step(sim, kicks) {
     const dt = 0.04, noise = Math.sqrt(2 * dt);
     const { th, K } = sim;
     const nt = new Float64Array(L * L);
@@ -43,7 +52,7 @@ import '../glossary-terms.js';
       const i = y * L + x;
       const xp = (x + 1) % L, xm = (x + L - 1) % L, yp = (y + 1) % L, ym = (y + L - 1) % L;
       const d = K * (Math.sin(th[y * L + xp] - th[i]) + Math.sin(th[y * L + xm] - th[i]) + Math.sin(th[yp * L + x] - th[i]) + Math.sin(th[ym * L + x] - th[i]));
-      nt[i] = th[i] + d * dt + noise * gauss();
+      nt[i] = th[i] + d * dt + noise * kicks[i];
     }
     sim.th = nt;
   }
@@ -52,7 +61,8 @@ import '../glossary-terms.js';
     RS.forEach((r, k) => {
       let c = 0;
       for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
-        c += Math.cos(th[y * L + (x + r) % L] - th[y * L + x]);
+        const a = th[y*L+x];
+        c += (Math.cos(th[y*L+(x+r)%L] - a) + Math.cos(th[((y+r)%L)*L+x] - a))/2;
       }
       sim.acc[k] += c / (L * L);
     });
@@ -60,14 +70,16 @@ import '../glossary-terms.js';
   }
 
   function draw() {
-    for (let s = 0; s < 5; s++) { step(simLo); step(simHi); }
-    warm++;
-    if (warm > 40) { accumulate(simLo); accumulate(simHi); }
+    if (!paused) {
+      for (let s = 0; s < 5; s++) stepBoth();
+      accumulate(simLo); accumulate(simHi);
+    }
 
     ctx.clearRect(0, 0, 680, 440);
     const x0 = 80, y0 = 40, w = 540, h = 320;
     const X = r => x0 + (r - 1) / (RS[RS.length - 1] - 1) * w;
-    const Y = c => y0 + h - (Math.max(-0.1, c) + 0.1) / 1.1 * h;
+    const lower = Math.min(-0.1, ...[simLo,simHi].flatMap(s=>s.acc.map(v=>v/s.n-0.02)));
+    const Y = c => y0 + h - (c-lower)/(1-lower)*h;
 
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1;
     ctx.strokeRect(x0, y0, w, h);
@@ -75,6 +87,7 @@ import '../glossary-terms.js';
     ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x0 + w, Y(0)); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
+    for (const r of RS) ctx.fillText(String(r),X(r),y0+h+15);
     ctx.fillText('distance r (lattice steps) →', x0 + w / 2, y0 + h + 30);
     ctx.save(); ctx.translate(x0 - 48, y0 + h / 2); ctx.rotate(-Math.PI / 2);
     ctx.fillText('mean agreement cos(Δθ)', 0, 0); ctx.restore();
@@ -84,8 +97,8 @@ import '../glossary-terms.js';
     });
 
     const curves = [
-      { sim: simLo, color: palette.purple, label: 'K = 0.5 — vortex gas' },
-      { sim: simHi, color: palette.green, label: 'K = 1.2 — bound pairs' },
+      { sim: simLo, color: palette.purple, label: 'K = 0.5 — weaker' },
+      { sim: simHi, color: palette.green, label: 'K = 1.2 — stronger' },
     ];
     const readouts = [];
     curves.forEach(({ sim, color, label }, ci) => {
@@ -128,7 +141,7 @@ import '../glossary-terms.js';
     ctx.strokeStyle = palette.axis; ctx.lineWidth = 1;
     ctx.strokeRect(x0, y0, w, h);
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 12px serif'; ctx.textAlign = 'center';
-    ctx.fillText('K (coupling) — zoomed near the wall', x0 + w / 2, y0 + h + 28);
+    ctx.fillText('K · concentration in a circular distribution', x0 + w / 2, y0 + h + 28);
 
     ctx.strokeStyle = palette.blue; ctx.lineWidth = 2.2;
     ctx.beginPath();
@@ -154,7 +167,8 @@ import '../glossary-terms.js';
     ctx.fillStyle = palette.textFaint; ctx.font = 'italic 11.5px serif';
     ctx.fillText('computed live — I₁(2/π)/I₀(2/π)', 500, 175);
 
-    readout.textContent = `R₀(2/π) = ${val.toFixed(8)} — the agreement a bond has at the edge of order`;
+    readout.textContent = `R₀(2/π) = ${val.toFixed(8)} — mean length for this circular distribution`;
   }
-  runWhenVisible(canvas, draw);
+  draw();
+  document.addEventListener('themechange', draw);
 })();

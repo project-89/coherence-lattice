@@ -1,20 +1,13 @@
-/**
- * 05_native_in_the_living_mind.js — Lesson 05: Native in the Living Mind
- * 48 oscillators with live Coherent Learning Rule (CLR) bond plasticity (dK/dt != 0),
- * spontaneous 3-organ self-organization, autonomous inner-monologue resonance loop,
- * slow-wave sleep consolidation sweep, and physical Stuart-Landau Voluntary Speech Gate.
- * Wired via EquationBridge to #eq-learn-living-mind.
- */
-
+// A paired classroom demonstration. The measured results below come from
+// separate experiments and are never derived from this animation.
+import { createRingPair, size as N, group as organOf } from './ring-pair.js';
+import { lessonSurface } from './lesson-surface.js';
 import {
-  setupHiDPICanvas,
   runWhenVisible,
   redrawOnTheme,
   wireEquationBridge,
-  phaseColor,
   palette,
   getTheme,
-  R0,
 } from '../common.js';
 
 (() => {
@@ -23,7 +16,8 @@ import {
 
   const W = 740;
   const H = 375;
-  const ctx = setupHiDPICanvas(canvas, W, H);
+  const surface = lessonSurface(canvas, H, 476, draw);
+  const { ctx } = surface;
 
   const btnFrozen = document.getElementById('mind-frozen');
   const btnLiving = document.getElementById('mind-living');
@@ -32,13 +26,12 @@ import {
   const statusEl = document.getElementById('mind-status');
 
   // --- 48 Oscillators across 3 potential organs (16 per sector) ---
-  const N = 48;
+
   const cx = 236;
   const cy = 186;
   const baseR = 118;
 
-  const organOf = (i) => Math.floor(i / 16); // 0: Sensory, 1: Memory, 2: Inner Speech
-  const ORGAN_NAMES = ['Sensory Organ', 'Memory Basin', 'Speech Loop'];
+  const ORGAN_NAMES = ['Cue enters here', 'Group B', 'Group C'];
 
   // Organic ring placement (slightly grouped into 3 gentle lobes while staying one continuous field)
   const pos = Array.from({ length: N }, (_, i) => {
@@ -48,234 +41,14 @@ import {
     return [cx + Math.cos(a) * rMod, cy + Math.sin(a) * rMod, a];
   });
 
-  // Natural frequencies: 3 softly distinct harmonic bands so living CLR spontaneously carves 3 organs!
-  const omega = new Float32Array(N);
-  const bandCenters = [-0.95, 0.05, 0.90];
-  for (let i = 0; i < N; i++) {
-    const o = organOf(i);
-    omega[i] = bandCenters[o] + Math.sin(i * 9.73) * 0.14;
-  }
-
-  // Candidate edges: dense intra-organ bonds + sparser cross-organ bridges
-  const edges = [];
-  const adj = Array.from({ length: N }, () => []);
-  const edgeSet = new Set();
-
-  function addEdge(a, b) {
-    const u = Math.min(a, b);
-    const v = Math.max(a, b);
-    const key = `${u}:${v}`;
-    if (u === v || edgeSet.has(key)) return;
-    edgeSet.add(key);
-    const sameOrgan = organOf(u) === organOf(v);
-    const idx = edges.length;
-    edges.push({ a: u, b: v, sameOrgan, K: 0.42, dK: 0 });
-    adj[u].push({ nb: v, edgeIdx: idx });
-    adj[v].push({ nb: u, edgeIdx: idx });
-  }
-
-  for (let i = 0; i < N; i++) {
-    addEdge(i, (i + 1) % N);
-    addEdge(i, (i + 2) % N);
-    // Intra-organ chords
-    const oStart = organOf(i) * 16;
-    const local = i - oStart;
-    addEdge(i, oStart + ((local + 4) % 16));
-    addEdge(i, oStart + ((local + 7) % 16));
-  }
-  // Sparse cross-organ bridges (so cue cascades across organs when grounded!)
-  const crossPairs = [
-    [14, 17], [15, 16], [12, 19],
-    [30, 33], [31, 32], [28, 35],
-    [46, 1],  [47, 0],  [44, 3],
-  ];
-  for (const [u, v] of crossPairs) addEdge(u, v);
-
-  let theta = new Float32Array(N);
-  let thetaNext = new Float32Array(N);
-  const excitation = new Float32Array(N);
-
-  // Living state variables
-  let livingMode = true; // true: Living dK/dt != 0, false: Frozen dK/dt = 0
-  let cueTimer = 0;
-  let sleepTimer = 0;
-  let sleepSweepAngle = -Math.PI / 2;
-  let innerLoopEnergy = 0.0;
-  let gateAmp = 0.0;
-  let gatePhase = 0.0;
-  let muEff = -0.35;
-  const gateWave = new Float32Array(64);
+  let rings = createRingPair();
+  let livingMode = true;
   let focusedSym = null;
-
-  const liveMetrics = {
-    meanAbsDK: 0,
-    eta: 0.24,
-    meanR0: 0.35,
-    kIn: 0.42,
-    kCross: 0.42,
-    meanCos: 0.5,
-    Iphi: 0.5,
-  };
-
-  function resetNetwork(isLiving) {
-    livingMode = isLiving;
-    cueTimer = 0;
-    sleepTimer = 0;
-    innerLoopEnergy = 0;
-    gateAmp = 0;
-    muEff = -0.35;
-    excitation.fill(0);
-    for (let i = 0; i < N; i++) {
-      theta[i] = (organOf(i) * 2.1 + Math.sin(i * 3.7) * 1.1 + Math.PI * 4) % (Math.PI * 2);
-    }
-    for (let e = 0; e < edges.length; e++) {
-      edges[e].K = 0.40;
-      edges[e].dK = 0;
-    }
-    if (isLiving) {
-      // Warm up 85 steps so spontaneous 3-organ carving is immediately visible!
-      for (let t = 0; t < 85; t++) stepSim(false);
-    }
-    syncButtons();
-    updateStatus();
-  }
-
-  function stepSim(updateAudioWave = true) {
-    const dt = 0.042;
-    const isSleeping = sleepTimer > 0;
-    const eta = livingMode ? (isSleeping ? 0.36 : 0.24) : 0.0;
-    const rBudget = isSleeping ? 6.2 : 5.4;
-    const noiseAmp = isSleeping ? 0.035 : 0.11;
-
-    if (cueTimer > 0) cueTimer = Math.max(0, cueTimer - dt);
-    if (sleepTimer > 0) {
-      sleepTimer = Math.max(0, sleepTimer - dt);
-      sleepSweepAngle += 0.065;
-    }
-
-    // Inject grounded sensory cue pulse into Organ 0, cascading along carved bridges
-    if (cueTimer > 0.05) {
-      const targetPhase = 0.4 + (2.6 - cueTimer) * 0.8;
-      for (let i = 0; i < 16; i++) {
-        excitation[i] = Math.min(1, excitation[i] + 0.16);
-        theta[i] += 0.24 * Math.sin(targetPhase - theta[i]);
-      }
-    }
-
-    // 1. Phase dynamics on the living coupling graph
-    for (let i = 0; i < N; i++) {
-      const nbs = adj[i];
-      let coup = 0;
-      let excPull = 0;
-      const ti = theta[i];
-      for (let m = 0; m < nbs.length; m++) {
-        const { nb, edgeIdx } = nbs[m];
-        const Kij = edges[edgeIdx].K;
-        coup += Kij * Math.sin(theta[nb] - ti);
-        if (excitation[nb] > excitation[i]) {
-          excPull += Kij * (excitation[nb] - excitation[i]);
-        }
-      }
-      const norm = Math.max(1, nbs.length);
-      thetaNext[i] =
-        ti + (omega[i] + (1.75 / norm) * coup) * dt + (Math.random() - 0.5) * 2 * noiseAmp * Math.sqrt(dt);
-
-      // Excitation propagates preferentially along carved high-K living organs and sustains inner loop
-      const decay = livingMode ? 0.986 : 0.945;
-      const gain = livingMode ? 0.085 : 0.025;
-      excitation[i] = Math.max(0, Math.min(1, excitation[i] * decay + gain * (excPull / norm)));
-    }
-    const swap = theta;
-    theta = thetaNext;
-    thetaNext = swap;
-
-    // 2. Exact Coherent Learning Rule (CLR): dK_ij/dt = eta * [R0(K_ij)*cos(dtheta) - 2*K_ij/r]
-    let sumAbsDK = 0;
-    let sumR0 = 0;
-    let sumCos = 0;
-    let kInSum = 0;
-    let kInCount = 0;
-    let kCrossSum = 0;
-    let kCrossCount = 0;
-
-    for (let e = 0; e < edges.length; e++) {
-      const ed = edges[e];
-      const c = Math.cos(theta[ed.b] - theta[ed.a]);
-      sumCos += c;
-      const r0k = R0(ed.K);
-      sumR0 += r0k;
-
-      if (eta > 0) {
-        // Gentle bridge protection for active cue cascade bridges
-        const bridgeBoost =
-          !ed.sameOrgan && excitation[ed.a] > 0.25 && excitation[ed.b] > 0.25 ? 0.16 : 0;
-        const dK = eta * (r0k * Math.max(-0.2, c) - (2 * ed.K) / rBudget + bridgeBoost);
-        ed.dK = dK;
-        ed.K = Math.max(0.04, Math.min(1.85, ed.K + dK * dt * 2.2));
-        sumAbsDK += Math.abs(dK);
-      } else {
-        ed.dK = 0;
-      }
-
-      if (ed.sameOrgan) {
-        kInSum += ed.K;
-        kInCount++;
-      } else {
-        kCrossSum += ed.K;
-        kCrossCount++;
-      }
-    }
-
-    // 3. Measure organ specialization + inner monologue + Stuart-Landau Voluntary Speech Gate
-    const kIn = kInCount ? kInSum / kInCount : 0;
-    const kCross = kCrossCount ? kCrossSum / kCrossCount : 0;
-
-    // Organ-internal coherence (high when the 3 organs are crisp and grounded)
-    let organCohSum = 0;
-    let excMean = 0;
-    for (let o = 0; o < 3; o++) {
-      let cs = 0;
-      let sn = 0;
-      for (let i = o * 16; i < (o + 1) * 16; i++) {
-        cs += Math.cos(theta[i]);
-        sn += Math.sin(theta[i]);
-        excMean += excitation[i];
-      }
-      organCohSum += Math.hypot(cs, sn) / 16;
-    }
-    const organCoh = organCohSum / 3;
-    excMean /= N;
-
-    // Autonomous inner-monologue loop sustains when living organs are carved and cued
-    const targetLoop = livingMode && !isSleeping ? Math.min(1, excMean * 1.9 * organCoh) : excMean * 0.3;
-    innerLoopEnergy = innerLoopEnergy * 0.93 + targetLoop * 0.07;
-
-    // Physical Stuart-Landau Hopf Gate: dz/dt = (mu_eff - |z|^2) z
-    // Threshold crossed ONLY when both organ coherence AND grounded cue loop exceed floor!
-    const muBase = -0.34;
-    const groundedDrive = livingMode && !isSleeping ? organCoh * innerLoopEnergy * 1.55 : excMean * 0.18;
-    muEff = muBase + groundedDrive;
-    const dAmp = (muEff * gateAmp - gateAmp * gateAmp * gateAmp) * 0.16;
-    const seedKick = muEff > 0.02 && gateAmp < 0.05 ? 0.03 : 0;
-    gateAmp = Math.max(0, Math.min(1.0, gateAmp + dAmp + seedKick));
-    if (muEff < -0.02) gateAmp *= 0.90;
-    gatePhase += 0.24 + gateAmp * 0.12;
-
-    if (updateAudioWave) {
-      for (let k = 0; k < gateWave.length - 1; k++) {
-        gateWave[k] = gateWave[k + 1];
-      }
-      gateWave[gateWave.length - 1] = gateAmp * Math.sin(gatePhase);
-    }
-
-    liveMetrics.meanAbsDK = edges.length ? sumAbsDK / edges.length : 0;
-    liveMetrics.eta = eta;
-    liveMetrics.meanR0 = edges.length ? sumR0 / edges.length : 0;
-    liveMetrics.kIn = kIn;
-    liveMetrics.kCross = kCross;
-    liveMetrics.meanCos = edges.length ? sumCos / edges.length : 0;
-    liveMetrics.Iphi = organCoh;
-  }
+  const current = () => livingMode ? rings.adaptive : rings.fixed;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const play = document.getElementById('mind-play');
+  let running = !motion.matches;
+  let lastFrame = 0;
 
   function normalizeSym(sym) {
     if (!sym) return null;
@@ -289,61 +62,50 @@ import {
     return null;
   }
 
-  function syncButtons() {
-    btnFrozen?.classList.toggle('primary', !livingMode);
-    btnLiving?.classList.toggle('primary', livingMode);
-  }
-
   function updateStatus() {
-    if (!statusEl) return;
-    const ratio = liveMetrics.kIn / Math.max(0.05, liveMetrics.kCross);
-    if (sleepTimer > 0.05) {
-      statusEl.textContent =
-        `Slow-Wave Sleep Replay: consolidating carved organ valleys (K_in / K_cross = ${ratio.toFixed(1)}\u00d7) while voluntary gate rests.`;
-    } else if (!livingMode) {
-      statusEl.textContent =
-        `Frozen (dK/dt = 0): static uniform bonds diffuse cues away \u2014 no organ specialization, Voluntary Gate stays SILENT.`;
-    } else if (gateAmp > 0.22) {
-      statusEl.textContent =
-        `Living Mind (dK/dt \u2260 0): 3 self-organized organs (${ratio.toFixed(1)}\u00d7 contrast) sustain inner monologue \u2192 Voluntary Speech Gate OPEN!`;
-    } else {
-      statusEl.textContent =
-        `Living Mind (dK/dt \u2260 0): 3 organs carved spontaneously (${ratio.toFixed(1)}\u00d7 bond contrast). Click "Send Cue" to test the Voluntary Speech Gate!`;
-    }
+    const label = rings.quietSteps ? 'Less noise in both rings. No new signal enters.'
+      : rings.receivingCue ? 'The cue is entering the first group in both rings.'
+      : current().gateAmp > .2 ? 'The output is open. Watch how long the signal lasts.'
+      : 'The output is quiet. Try a cue or compare the links.';
+    if (statusEl.textContent !== label) statusEl.textContent = label;
   }
 
-  btnFrozen?.addEventListener('click', () => resetNetwork(false));
-  btnLiving?.addEventListener('click', () => resetNetwork(true));
-  btnCue?.addEventListener('click', () => {
-    sleepTimer = 0;
-    cueTimer = 2.6;
-    for (let i = 0; i < 16; i++) excitation[i] = 0.92;
-    if (livingMode) {
-      // Gently prime Organ 1 bridge readiness so cue cascades crisply into inner monologue
-      for (let i = 16; i < 32; i++) excitation[i] = Math.max(excitation[i], 0.45);
-    }
+  function refresh() {
+    btnFrozen.classList.toggle('primary', !livingMode);
+    btnLiving.classList.toggle('primary', livingMode);
+    btnFrozen.setAttribute('aria-pressed', String(!livingMode));
+    btnLiving.setAttribute('aria-pressed', String(livingMode));
+    play.textContent = running ? 'Pause' : 'Play';
     updateStatus();
-  });
-  btnSleep?.addEventListener('click', () => {
-    if (!livingMode) resetNetwork(true);
-    cueTimer = 0;
-    sleepTimer = 3.6;
-    sleepSweepAngle = -Math.PI / 2;
-    updateStatus();
-  });
+    draw(false);
+  }
 
-  resetNetwork(true);
+  btnFrozen.addEventListener('click', () => { livingMode = false; refresh(); });
+  btnLiving.addEventListener('click', () => { livingMode = true; refresh(); });
+  btnCue.addEventListener('click', () => { rings.sendCue(); running = true; refresh(); });
+  btnSleep.addEventListener('click', () => { rings.quietInterval(); running = true; refresh(); });
+  play.addEventListener('click', () => { running = !running; refresh(); });
+  document.getElementById('mind-reset').addEventListener('click', () => {
+    rings = createRingPair();
+    running = false;
+    refresh();
+  });
+  motion.addEventListener('change', () => { running = !motion.matches; refresh(); });
 
   function draw(advance = true) {
     if (advance) {
-      stepSim(true);
+      const now = performance.now();
+      if (!running || now - lastFrame < 1000 / 30 - 1) return;
+      lastFrame = now;
+      rings.step();
       updateStatus();
     }
-
+    const { theta, excitation, edges, liveMetrics, gateWave, gateAmp, innerLoopEnergy, muEff } = current();
     const isLight = getTheme() === 'light';
     const organCols = [palette.blue, palette.orange, palette.purple];
 
     ctx.fillStyle = palette.bg;
+    surface.begin();
     ctx.fillRect(0, 0, W, H);
 
     // Divider between Living Oscillator Field and Stuart-Landau Gate panel
@@ -360,23 +122,11 @@ import {
     ctx.textAlign = 'left';
     ctx.fillText(
       livingMode
-        ? 'Living Lattice (dK/dt \u2260 0): Spontaneous 3-Organ Self-Organization'
-        : 'Frozen Lattice (dK/dt = 0): Uniform Static Couplings',
+        ? 'Three groups with changing connections'
+        : 'Three groups with fixed connections',
       20,
       26
     );
-
-    // Slow-wave sleep consolidation sweep beam
-    if (sleepTimer > 0.05) {
-      ctx.save();
-      ctx.fillStyle = isLight ? 'rgba(87, 69, 163, 0.12)' : 'rgba(169, 156, 224, 0.15)';
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, baseR + 34, sleepSweepAngle - 0.55, sleepSweepAngle, false);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
 
     // Draw dynamic CLR bonds K_ij
     const hlKij = focusedSym === 'Kij' || focusedSym === 'dK_dt' || focusedSym === 'cos_dth';
@@ -387,24 +137,14 @@ import {
       const pb = pos[ed.b];
       const strength = Math.max(0, Math.min(1, (ed.K - 0.06) / 1.35));
 
-      let col;
-      if (!livingMode) {
-        col = palette.bondDefault;
-      } else if (ed.sameOrgan) {
-        col = organCols[organOf(ed.a)];
-      } else {
-        col = palette.green;
-      }
-
+      let col = ed.sameOrgan ? organCols[organOf(ed.a)] : palette.green;
       if (focusedSym === 'dK_dt' && Math.abs(ed.dK) > 0.015) {
         col = palette.orange;
       }
 
       ctx.strokeStyle = col;
-      ctx.lineWidth = livingMode ? 0.65 + strength * (hlKij ? 3.2 : 2.3) : 1.05;
-      ctx.globalAlpha = livingMode
-        ? Math.min(0.95, 0.10 + strength * (hlKij ? 0.88 : 0.72))
-        : 0.36;
+      ctx.lineWidth = 0.65 + strength * (hlKij ? 3.2 : 2.3);
+      ctx.globalAlpha = Math.min(0.95, 0.10 + strength * (hlKij ? 0.88 : 0.72));
 
       ctx.beginPath();
       if (ed.sameOrgan) {
@@ -423,7 +163,7 @@ import {
     ctx.globalAlpha = 1;
 
     // Organ region subtle labels placed cleanly outside each oscillator lobe (zero overlap!)
-    if (livingMode) {
+    {
       const labelPos = [
         [410, 78],
         [cx, 356],
@@ -438,7 +178,7 @@ import {
       }
     }
 
-    // Center inner-monologue resonance core
+    // Smoothed activity level
     const coreR = 26 + innerLoopEnergy * 18;
     ctx.fillStyle = isLight
       ? `rgba(13, 97, 104, ${(0.08 + innerLoopEnergy * 0.22).toFixed(3)})`
@@ -454,13 +194,7 @@ import {
     ctx.font = '10px "SF Mono", "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(
-      sleepTimer > 0.05
-        ? 'Sleep Replay'
-        : innerLoopEnergy > 0.25
-        ? 'Inner Loop'
-        : livingMode
-        ? 'Poised'
-        : 'Diffusive',
+      rings.quietSteps ? 'Quiet' : rings.receivingCue ? 'Cue' : '',
       cx,
       cy + 3.5
     );
@@ -469,7 +203,7 @@ import {
     for (let i = 0; i < N; i++) {
       const [nx, ny] = pos[i];
       const exc = excitation[i];
-      const col = livingMode ? organCols[organOf(i)] : phaseColor(theta[i], isLight, 1);
+      const col = organCols[organOf(i)];
 
       if (exc > 0.12) {
         ctx.fillStyle = col;
@@ -494,7 +228,8 @@ import {
       ctx.stroke();
     }
 
-    // --- RIGHT PANEL: Voluntary Speech Gate (Stuart-Landau Hopf Energy Meter) ---
+    surface.legend();
+    // --- RIGHT PANEL: Output gate (Stuart-Landau Hopf Energy Meter) ---
     const gx = 496;
     const gy = 44;
     const gw = 224;
@@ -511,10 +246,10 @@ import {
     ctx.textAlign = 'left';
     ctx.fillStyle = palette.text;
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    ctx.fillText('Voluntary Speech Gate', gx + 14, gy + 24);
+    ctx.fillText('Output gate', gx + 14, gy + 24);
     ctx.fillStyle = palette.textFaint;
     ctx.font = '10px "SF Mono", "IBM Plex Mono", monospace';
-    ctx.fillText('Stuart\u2013Landau Hopf Threshold', gx + 14, gy + 40);
+    ctx.fillText('Signal over time', gx + 14, gy + 40);
 
     // Vertical energy bar with bifurcation threshold line
     const barX = gx + 22;
@@ -556,7 +291,7 @@ import {
 
     ctx.fillStyle = palette.textFaint;
     ctx.font = '10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
-    ctx.fillText(gateOpen ? 'Grounded loop active' : 'Below \u03bc = 0 threshold', rx, barY + 38);
+    ctx.fillText(muEff > 0 ? 'Growth possible' : 'Signal decaying', rx, barY + 38);
 
     // Live Stuart-Landau waveform box
     const wfX = rx;
@@ -590,19 +325,23 @@ import {
 
     ctx.fillStyle = palette.textFaint;
     ctx.font = '9.5px "SF Mono", "IBM Plex Mono", monospace';
-    ctx.fillText(`|z| = ${gateAmp.toFixed(2)}`, wfX + 6, wfY + 13);
+
 
     // Bottom metrics summary inside right panel
-    const statY = barY + barH + 26;
-    const ratio = liveMetrics.kIn / Math.max(0.05, liveMetrics.kCross);
+    const statY = barY + barH + 28;
     ctx.fillStyle = palette.textSoft;
-    ctx.font = '10.5px "SF Mono", "IBM Plex Mono", monospace';
-    ctx.fillText(`K_in  = ${liveMetrics.kIn.toFixed(2)}  (intra-organ)`, gx + 14, statY);
-    ctx.fillText(`K_out = ${liveMetrics.kCross.toFixed(2)}  (cross-organ)`, gx + 14, statY + 19);
-    ctx.fillStyle = livingMode ? palette.orange : palette.textFaint;
-    ctx.fillText(`Organ contrast: ${ratio.toFixed(1)}\u00d7`, gx + 14, statY + 40);
-    ctx.fillStyle = palette.blue;
-    ctx.fillText(`Organ coherence I_\u03c6: ${liveMetrics.Iphi.toFixed(2)}`, gx + 14, statY + 59);
+    ctx.font = '11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+    ctx.fillText('Mean link strength', gx + 14, statY);
+    for (const [i, label, k] of [[0, 'Within groups', liveMetrics.kIn], [1, 'Across groups', liveMetrics.kCross]]) {
+      const y = statY + 20 + i * 22;
+      ctx.fillStyle = palette.textSoft;
+      ctx.fillText(label, gx + 14, y);
+      ctx.fillStyle = palette.grid;
+      ctx.fillRect(gx + 104, y - 7, 100, 7);
+      ctx.fillStyle = i ? palette.green : palette.orange;
+      ctx.fillRect(gx + 104, y - 7, 100 * Math.min(1, k / 2), 7);
+    }
+    surface.end();
   }
 
   wireEquationBridge('eq-learn-living-mind', {
@@ -611,6 +350,7 @@ import {
       draw(false);
     },
     getLiveValue(sym) {
+      const { liveMetrics, muEff, gateAmp } = current();
       const k = normalizeSym(sym);
       if (k === 'dK_dt') {
         return livingMode
@@ -618,10 +358,10 @@ import {
           : 'Live: dK/dt = 0.000 (Frozen weights)';
       }
       if (k === 'eta') return `Live: \u03b7 = ${liveMetrics.eta.toFixed(2)} (${livingMode ? 'Living' : 'Frozen'})`;
-      if (k === 'R0') return `Live: R\u2080(K\u0304) = ${liveMetrics.meanR0.toFixed(3)}`;
+      if (k === 'R0') return `Live: average R\u2080(K) = ${liveMetrics.meanR0.toFixed(3)}`;
       if (k === 'Kij') return `Live: K_in = ${liveMetrics.kIn.toFixed(2)} \u00b7 K_cross = ${liveMetrics.kCross.toFixed(2)}`;
       if (k === 'cos_dth') return `Live: \u27e8cos \u0394\u03b8\u27e9 = ${liveMetrics.meanCos.toFixed(3)}`;
-      if (k === 'Iphi') return `Live: I_\u03c6 = ${liveMetrics.Iphi.toFixed(3)}`;
+      if (k === 'Iphi') return `Live: within-group agreement = ${liveMetrics.Iphi.toFixed(3)}`;
       if (k === 'mu_gate') {
         const s = muEff >= 0 ? '+' : '';
         return `Live: \u03bc_eff = ${s}${muEff.toFixed(2)} (${gateAmp > 0.2 ? 'Gate OPEN' : 'Silent'})`;
@@ -630,6 +370,7 @@ import {
     },
   });
 
+  refresh();
   redrawOnTheme(() => draw(false));
   runWhenVisible(canvas, () => draw(true));
 })();

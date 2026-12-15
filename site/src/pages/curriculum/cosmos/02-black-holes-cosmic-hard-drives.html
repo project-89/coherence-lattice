@@ -1,15 +1,25 @@
 <!-- @meta
 {
-  "title": "13. Black Holes as Cosmic Hard Drives",
+  "title": "13. A diary in a black hole",
   "track": "curriculum",
   "trackLabel": "Part IV · Universe in Plain Geometry",
-  "subtitle": "No infinite singularity, storage painted on the horizon surface, and why Hawking radiation returns every bit of a dropped secret diary past the Page time",
-  "description": "Zero-jargon interactive lesson: simulate a finite-density Coherence Core black hole evaporating while tracking the classic Hawking paradox curve against the unitary Page curve and Hayden–Preskill mirror decoding.",
+  "subtitle": "Imagine a message so thoroughly scrambled that even finding the pieces is a puzzle.",
+  "description": "Compare two sketches of black-hole evaporation, see why a falling entropy curve leaves a decoding problem and examine a search for echoes that found no signal.",
   "prerequisites": [
-    { "label": "12. Liquid-Crystal Spacetime", "href": "/curriculum/cosmos/01-liquid-crystal-spacetime.html" }
+    {
+      "label": "12. Could space have a grain?",
+      "href": "/curriculum/cosmos/01-liquid-crystal-spacetime.html"
+    }
   ],
-  "layerTags": ["intuition", "interactive", "formalism", "boundary"],
-  "scripts": ["/js/curriculum/cosmos_toys.js"]
+  "layerTags": [
+    "intuition",
+    "interactive",
+    "formalism",
+    "boundary"
+  ],
+  "scripts": [
+    "/js/curriculum/cosmos_toys.js"
+  ]
 }
 @endmeta -->
 
@@ -23,31 +33,16 @@
   <span class="section-num">Lesson 13 / 16</span>
 </nav>
 
-<h1>13. Black Holes as Cosmic Hard Drives<span class="subtitle">Why a living fabric never collapses to an impossible infinite point&mdash;and how a black hole returns every secret you drop inside</span></h1>
+<h1>13. A diary in a black hole<span class="subtitle">Imagine a message so thoroughly scrambled that even finding the pieces is a puzzle.</span></h1>
 
-<p class="lead">
-  Standard textbooks describe the center of a black hole as a <strong>singularity</strong>&mdash;a point of zero size and infinite density where the laws of physics simply snap. Worse, when Stephen Hawking discovered that black holes slowly evaporate into faint radiation, classic math implied that every piece of information that fell in was erased forever, breaking quantum mechanics.
-</p>
+<p class="lead">Tear a diary into enough scraps and each scrap might tell you almost nothing. Yet someone who saved every piece might put the story back together. Now imagine that the scraps arrive a particle at a time from a black hole.</p>
 
-<h2>A Hard Drive Made of Space, Not an Infinite Hole</h2>
-
-<p>
-  Picture squeezing a sponge, or packing people into a stadium. You can pack them remarkably tightly, but once every seat is full, the density hits a natural ceiling. In our living liquid-crystal lattice, each local orientation frame carries a finite maximum coherence capacity. When a massive star collapses, gravity squeezes the fabric all the way down to that maximum packing density&mdash;and then <strong>stops</strong>. Instead of an impossible infinite point, the star forms an ultra-dense, finite <strong>Coherence Core</strong>.
-</p>
-
-<p>
-  Even stranger: how much information can a black hole store? If you fill a room with hard drives, storage grows with the <em>volume</em> of the room. Inside a black hole, every tiny quantum link at the boundary is paired (entangled) with the outside world across the point of no return (the <strong>event horizon</strong>)&mdash;so its storage capacity scales with its <strong>surface area</strong> (like pixels painted across a giant spherical screen), matching the famous Bekenstein&ndash;Hawking area law $S = A/(4G)$ to six decimal places.
-</p>
-
-<div class="predict-card">
-  <div class="predict-kicker">Pause &amp; Predict</div>
-  <p class="no-indent">
-    Imagine dropping a secret diary into a black hole and watching it slowly evaporate into faint light particles (<strong>Hawking photons</strong>). If no information is truly destroyed, what must happen to the scrambled-information curve (radiation entropy) after the black hole passes the halfway point (50%, called the <strong>Page time</strong>)? Does it keep climbing forever, flatten out, or bend back down to zero? Click <strong>Drop a Secret Diary Bit</strong> and drag the evaporation slider past 50% to watch!
-  </p>
-</div>
+<h2>Can the pieces tell a story together?</h2>
+<p>Hawking’s calculation suggests that black holes slowly lose energy by emitting radiation. If each new piece carries no useful connection to earlier pieces, what happens to a message that fell in? In another account the pieces can look random on their own while sharing a pattern that preserves the message.</p>
+<p>Watch the two curves on the right. They track a quantity called <strong>entropy</strong>. Here it tells us how mixed the collected radiation looks when we can only see one part of the full system.</p>
 
 <figure class="interactive-panel learn-toy-stage" id="fig-cosmos-bh">
-  <canvas id="canvas-cosmos-bh" width="740" height="370" aria-label="Interactive Cosmic Hard Drive black hole simulator showing a finite Coherence Core shrinking beside live Hawking paradox versus unitary Page entropy curves"></canvas>
+  <canvas id="canvas-cosmos-bh" width="740" height="370" aria-label="An imagined shrinking black hole beside two possible curves for the entropy of its radiation."></canvas>
   <div class="learn-controls-bar">
     <div class="control">
       <label for="bh-evap-slider"><span>Evaporation Progress</span> <span class="val" id="bh-evap-val">25%</span></label>
@@ -60,42 +55,39 @@
     </div>
   </div>
   <div class="learn-status-line" id="bh-status" aria-live="polite">
-    Drag Evaporation Progress past 50% (Page Time) and drop a secret diary bit to watch Hayden–Preskill decoding turn on.
+    Follow the two radiation curves as the illustrated black hole shrinks.
   </div>
   <figcaption>
-    <strong>Interactive Toy #2:</strong> Left: a finite-density Coherence Core stores information on its horizon surface area while streaming paired Hawking photons. Right: classic Hawking radiation (dashed red) climbs forever into a paradox; the information-preserving <strong>Page curve</strong> (solid blue) bends over at 50% and drops cleanly back to zero, turning an old black hole into a fast information mirror.
+    Drop a diary bit at 25%. Scrub back to 10%, then forward to 75%. The orange dot marks the drop. The curves share a path until halfway, when the solid line turns. We chose that midpoint, called the Page time in this sketch. Which curve could leave the radiation in a pure state?
   </figcaption>
 </figure>
 
-<h2>The Hayden&ndash;Preskill Mirror: Getting Your Diary Back</h2>
+<h2>The difference between keeping a secret and reading it</h2>
+<p>The blue curve assumes that the whole process preserves information. If the initial state is pure and all that remains is the radiation, the complete collection is pure again. The downturn is a clue to the role of connections among the pieces.</p>
 
-<p>
-  Before a black hole is half evaporated, the photons coming out look scrambled and unreadable&mdash;your diary is thoroughly mixed across the core. The instant the black hole crosses the 50% <strong>Page time</strong>, however, it is already completely paired up (entangled) with all the earlier radiation it has emitted. From that moment onward, the black hole acts like a quantum mirror (the <strong>Hayden&ndash;Preskill mirror</strong>): toss in a brand-new secret bit, wait just a short mixing beat, and catching only a handful of newly emitted photons lets you reconstruct your secret with up to <strong>97.4% fidelity</strong>!
-</p>
+<p>In a thought experiment by Hayden and Preskill, an observer already holding enough earlier radiation could sometimes recover a newly dropped message from a few more pieces. That takes a particular kind of mixing and a way to decode the result. The diary button marks the idea on the curve. No message is decoded here.</p>
 
-<h2>What Do Real Gravitational-Wave Telescopes Say So Far?</h2>
-
-<p>
-  If a black hole holds a finite-density Coherence Core instead of an empty void, could gravitational waves from colliding black holes bounce off that core and create faint trailing &ldquo;echoes&rdquo;? In our 3D simulations, the core traps and absorbs <strong>98.6%</strong> of incoming wave energy, leaving only a faint, thermally softened echo of about <strong>11.8%</strong>. When we checked 16 real black-hole mergers recorded by LIGO (Observing Runs O1&ndash;O4), we found <strong>no echoes yet</strong>&mdash;an honest null result placing a ceiling at <strong>18.3%</strong> (while decisively ruling out naive mirror-like walls above <strong>5.9%</strong>). That keeps the predicted 11.8% echo alive for now, and puts it directly on trial in LIGO&rsquo;s upcoming O5 upgrade.
-</p>
+<h2>Listening for an echo</h2>
+<p><strong>Hypothesis.</strong> Could a collapse leave a small core of finite density? This is a separate proposal. One version suggests a faint echo after two black holes merge. We looked for it in public gravitational-wave recordings.</p>
+<p><strong>Preliminary / exploratory.</strong> Our search across 16 mergers found no such signal. The result disfavoured a simple mirror at the proposed strength. A version in which some frequencies fade more than others was harder to test and remains open. Silence gives us a reason to improve a search, never evidence that a core is there.</p>
 
 <div class="equation-block" id="eq-cosmos-bh">
   <div class="eq-status-row">
-    <span class="status-pill proven">PROVEN (Lean 4) &middot; Modules 51&ndash;52</span>
+    <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · A model of the horizon</span>
   </div>
   $$
   \begin{aligned}
   \frac{\htmlData{symbol=S_EE_area}{\htmlClass{eq-symbol struct}{S_{\mathrm{EE}}}}}{A / (4 G_{\mathrm{ind}})} &= 1.000000, \qquad s_{\mathrm{BH}}^{\mathrm{CL}}(\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}) = 2\pi\,\htmlData{symbol=K}{\htmlClass{eq-symbol param}{K}}\,\htmlData{symbol=R0}{\htmlClass{eq-symbol state}{R_0(K)}}
   \end{aligned}
   $$
-  <p class="eq-prompt">Click or hover any colored symbol to see how horizon storage connects to local coherence.</p>
+  <p class="eq-prompt">Select a coloured symbol to explore its meaning.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
-    <span class="label">In plain English</span>
-    Counting paired quantum links sliced across the black-hole boundary gives the exact Bekenstein&ndash;Hawking area formula ($S_{\text{EE}} = A / 4G_{\text{ind}}$) with no infinite blow-up, and ties the horizon&rsquo;s storage directly to the lattice bond strength $K$ and average alignment $R_0(K)$.
+    <span class="label">How to read this</span>
+    A familiar result links a black hole’s entropy to the area of its boundary. This calculation compares that relationship with a count of connections across a boundary in our model. Agreement under the model’s assumptions still leaves the interior and the decoding problem open.
   </div>
   <div class="eq-provenance">
-    <span>Technical Deep Dive:</span>
+    <span>Follow the evidence</span>
     <a href="{{ROOT}}/physics/gravity/">Ch 01 &middot; Peschel&ndash;Sakharov Area Law, Page Curves &amp; LIGO O1&ndash;O4 &rarr;</a>
   </div>
 </div>
@@ -104,21 +96,19 @@
 
 <section class="recall-check" data-recall-id="cosmos-02" data-answer="c" aria-labelledby="recall-cosmos-02-q">
   <div class="recall-kicker">Check Your Intuition</div>
-  <h3 class="recall-question" id="recall-cosmos-02-q">In a finite-density Coherence Core black hole, what happens to the radiation entropy curve after 50% evaporation (the Page time)?</h3>
+  <h3 class="recall-question" id="recall-cosmos-02-q">What does the falling part of the blue curve suggest?</h3>
   <div class="recall-options">
-    <button type="button" class="recall-option" data-choice="a" data-feedback="That’s the classic Hawking paradox! If entropy kept climbing all the way to 100%, information would be permanently destroyed.">
-      It keeps climbing straight upward until the black hole vanishes, erasing everything inside.
+    <button type="button" class="recall-option" data-choice="a" data-feedback="Individual pieces can look random even if the whole collection carries a message.">
+      Each new piece of radiation is a readable diary entry.
     </button>
-    <button type="button" class="recall-option" data-choice="b" data-feedback="Not quite — it rises steadily during the first half of evaporation as outgoing photons entangle with the shrinking core, then turns back down.">
-      It stays flat at zero from start to finish because nothing ever leaves a black hole.
+    <button type="button" class="recall-option" data-choice="b" data-feedback="This curve sketches a possible information history. The echo search is a separate test.">
+      A telescope has found a solid surface inside a black hole.
     </button>
-    <button type="button" class="recall-option" data-choice="c" data-feedback="Exactly right! Past the 50% Page time, new photons purify the earlier radiation, bringing entropy cleanly back to zero and acting as a Hayden–Preskill mirror for newly dropped secrets.">
-      It bends downward and returns cleanly to zero, returning every bit of encoded information in the outgoing radiation.
+    <button type="button" class="recall-option" data-choice="c" data-feedback="Yes. Connections among the pieces can matter even when each new piece looks random by itself.">
+      Later radiation can make the combined collection less mixed.
     </button>
   </div>
   <div class="recall-feedback" aria-live="polite"></div>
 </section>
 
-<p class="no-indent" style="margin-top:2rem;">
-  We have seen how living geometry builds smooth gravity and information-preserving black holes. Next, we zoom down to the smallest pieces of matter: why did nature build <em>three</em> carbon copies of every particle, and why are their weights so wildly different? Step into <a href="{{ROOT}}/curriculum/cosmos/03-cosmic-sudoku-three-families.html"><strong>Lesson 14: Why Three Families of Matter? &rarr;</strong></a>
-</p>
+<p class="no-indent" style="margin-top:2rem;">Can a pattern of connections help explain why particles have such different masses? <a href="{{ROOT}}/curriculum/cosmos/03-cosmic-sudoku-three-families.html"><strong>Explore a hidden hallway &rarr;</strong></a></p>

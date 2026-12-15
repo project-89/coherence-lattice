@@ -1,10 +1,10 @@
 <!-- @meta
 {
-  "title": "Gate 18: Platonic Portable Memory Across Models & Tokenizers",
+  "title": "Gate 18 and portable memory",
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
-  "subtitle": "Square-Root Whitening + Closed-Form Orthogonal Procrustes (198/200 = 99.0% Cross-Tokenizer, 20/20 Base→Chat) & Honest Test-2 Negative",
-  "description": "Gate 18 Platonic Portable Memory: live JS SVD Procrustes + sqrt-whitening simulator, Qwen3-8B <-> R1-Distill-Llama-8B D=128 198/200 = 99.0% cross-tokenizer transfer, DeepSeek-V2-Lite Base->Chat 20/20 (raw R^2 = 0.8736), and confirmed Test-2 0-5/30 negative.",
+  "subtitle": "Matching a passage and finding it from a clue",
+  "description": "Whiten and align two constructed maps. Compare the successful cross-tokenizer test with the failed query-to-passage test.",
   "wide": false,
   "prev": { "label": "Ch 03: Fold-KV & IR-Radar", "href": "/lohecore/03-fold-kv-and-ir-radar.html" },
   "next": { "label": "Ch 05: LoheCore Architecture", "href": "/lohecore/05-lohecore-architecture.html" },
@@ -26,32 +26,32 @@
   <span class="section-num">chapter 04 &middot; gate 18 portable memory</span>
 </nav>
 
-<h1>Gate 18: Platonic Portable Memory<span class="subtitle">Cross-Tokenizer &amp; Base&rarr;Chat Memory Alignment via Square-Root Whitening and Orthogonal Procrustes ($198/200 = 99.0\%$)</span></h1>
+<h1>Can a memory travel?<span class="subtitle">Matching a passage and finding it from a clue</span></h1>
 
 <p class="lead">
-  Frozen models ($dK/dt = 0$) with completely incompatible tokenizers still sample the same pre-existing semantic manifold up to axis anisotropy and an orthogonal rotation $Q^\star \in O(D)$. Combining <dfn class="glossary-term" data-term="sqrt_whitening">square-root whitening</dfn> ($\Sigma^{-1/2}$) with closed-form Procrustes aligns <code>Qwen3-8B</code> and <code>R1-Distill-Llama-8B</code> to <code>198/200</code> (<code>99.0%</code>) Top-1 held-out chunk-ID retrieval (Test 1)—while Test 2 confirms a negative ($0\text{–}5/30$) when using mean-pooled 16K Q&rarr;Chunk scoring.
+  Give two readers the same page and ask them to recognize it in each other’s notes. Then give one reader a question and ask where the answer is hidden. These sound like similar tasks. In the Gate 18 tests they had very different outcomes.
 </p>
 
 {{PEDAGOGY_BOX}}
 
 <section aria-labelledby="ch4-intuition">
-  <h2 id="ch4-intuition">1. Intuition &middot; Same Compass Geometry, Different Coordinate Axes</h2>
+  <h2 id="ch4-intuition">1. Give the maps shared landmarks</h2>
   <div class="pedagogy-card">
     <p>
-      If two independent frozen models ($dK/dt = 0$)—even with incompatible tokenizers such as <code>Qwen3-8B</code> ($151,643$ tokens) and <code>DeepSeek-R1-Distill-Llama-8B</code> ($128,000$ tokens)—both sample the same pre-existing semantic manifold, can a memory archive built from one model be read directly by the other without retraining any neural network?
+      Two frozen models ($dK/dt = 0$) can split the same words into different tokens. Whole passages still give us pairs we know belong together. Could we use one set of pairs as landmarks and then match unseen passages?
     </p>
     <p>
-      Raw coordinates fail ($1.0\%$ Top-1) for two purely geometric reasons: each model rotates its compass frame orthogonally, and each stretches principal semantic axes by different eigenvalues (anisotropy). <dfn class="glossary-term" data-term="sqrt_whitening">Square-root whitening</dfn> ($\Sigma^{-1/2}$) removes the stretch without scrambling axes, and one closed-form <dfn class="glossary-term" data-term="procrustes">orthogonal Procrustes</dfn> rotation $Q^\star \in O(D)$ aligns the two frames to <strong>198/200 (99.0%)</strong> Top-1 held-out chunk-ID retrieval (Test 1) at $D = 128$.
+      One map might be tilted. It might also stretch one axis more than another. <dfn class="glossary-term" data-term="sqrt_whitening">Whitening</dfn> rescales the spread along the principal axes. <dfn class="glossary-term" data-term="procrustes">Orthogonal Procrustes</dfn> then finds a best fit using a rotation or reflection. The match is a test of shared structure at this resolution.
     </p>
   </div>
 </section>
 
 <section aria-labelledby="ch4-interactive">
-  <h2 id="ch4-interactive">2. Interactive &middot; Live Whitening + Procrustes SVD &amp; Real Gate 18 Data</h2>
+  <h2 id="ch4-interactive">2. Fit two maps, then try a harder question</h2>
 
-  <h3>1. Live Square-Root Whitening &amp; Orthogonal Procrustes Simulator</h3>
+  <h3>When does a turn need help?</h3>
   <p class="no-indent">
-    Increase the axis anisotropy ratio between Model A and Model B, then switch alignment modes to watch why plain Procrustes degrades under anisotropic stretching while real JS Jacobi whitening ($\Sigma^{-1/2}$) + $Q^\star = UV^\top$ recovers diagonal matching to $14/16$ ($87.5\%$) at default noise $0.08$ (and $100\%$ at zero noise).
+    Start with stretch 1 and noise 0. Compare the unaligned dots with the fitted ones. Increase the stretch and try whitening. Add noise last. Look for a row whose brightest square moves away from the diagonal.
   </p>
 
   <figure class="interactive-panel" id="fig-procrustes-lab">
@@ -75,14 +75,14 @@
       </div>
     </div>
     <figcaption>
-      <strong>Left:</strong> 16 paired concepts on $S^1$. <strong>Right:</strong> Cross-model cosine similarity matrix computed via real JS eigendecomposition &amp; 2D SVD.
+      All 16 pairs help fit these two constructed maps. The matrix scores those same pairs by cosine. A diagonal hit means the intended partner was closest.
       <span class="readout" id="g18-lab-readout">mode = sqrt_whitened · anisotropy = 3.2× · noise = 0.08 · Top-1 = 14/16 (87.5%) · mean diag cos = 0.994</span>
     </figcaption>
   </figure>
 
-  <h3>2. Real <code>Gate 18</code> Empirical Results Explorer</h3>
+  <h3>How do unseen passages fare?</h3>
   <p class="no-indent">
-    Switch between the cross-tokenizer $D^*$ sweep (Test 1), the 27-layer DeepSeek-V2-Lite Base&rarr;Chat geometry check (Part B), and the confirmed 16K lazy JIT Q&rarr;Chunk negative (Test 2).
+    First compare the two representations in Test 1. Then switch to Test 2. How well does even the native index find a passage from a question? Finally check whether fitting a map helped over the identity in the base-to-chat test.
   </p>
   <figure class="interactive-panel" id="fig-gate18-data">
     <canvas id="canvas-gate18-data" width="720" height="340" aria-label="Measured Gate 18 Part A Test 1, Part B Base to Chat, and Test 2 Negative"></canvas>
@@ -112,7 +112,7 @@
       </div>
     </div>
     <figcaption>
-      Hydrated directly from <code>gate_18</code> in <code>lohecore_compression.json</code>. Pre-specified $D = 128$ <code>whitened_sqrt</code> hits <code>198/200</code> (<code>99.0%</code>) Top-1 on both <code>mid_hidden</code> and <code>m8_ir_key</code>.
+      The controls for representation and normalization apply to Test 1. At the prespecified dimension 128, whitening and alignment found 198 of 200 held-out matches in both representations.
       <span class="readout" id="g18-data-readout">Pre-specified D=128: 198/200 (99.0%) Top-1, 100% Top-4</span>
     </figcaption>
   </figure>
@@ -129,7 +129,8 @@
       $$
         \begin{aligned}
   \htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} &= (X_A - \mu_A)\Sigma_A^{-1/2}, \\
-  \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} &= \arg\min_{Q \in O(D)} \|\htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q}} - \htmlData{symbol=Bwhite}{\htmlClass{eq-symbol state}{B_{\text{white}}}}\|_F = \htmlData{symbol=UVt}{\htmlClass{eq-symbol struct}{U V^\top}} \quad (\htmlData{symbol=Bwhite}{\htmlClass{eq-symbol state}{B_{\text{white}}^\top}} \htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} = \htmlData{symbol=USVt}{\htmlClass{eq-symbol struct}{U\Sigma V^\top}})
+    \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} &\in \arg\min_{Q \in O(D)} \|\htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}}} \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q}} - \htmlData{symbol=Bwhite}{\htmlClass{eq-symbol state}{B_{\text{white}}}}\|_F, \\
+    \htmlData{symbol=Awhite}{\htmlClass{eq-symbol state}{A_{\text{white}}^\top}} \htmlData{symbol=Bwhite}{\htmlClass{eq-symbol state}{B_{\text{white}}}} &= \htmlData{symbol=USVt}{\htmlClass{eq-symbol struct}{U\Sigma V^\top}}, \quad \htmlData{symbol=Qstar}{\htmlClass{eq-symbol op}{Q^\star}} = \htmlData{symbol=UVt}{\htmlClass{eq-symbol struct}{U V^\top}}
   \end{aligned}
         $$
     </div>
@@ -137,7 +138,7 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">In words</span>
-      Built from $500$ shared text anchors with zero neural network training, square-root whitening ($\Sigma^{-1/2}$, algebraic preprocessing) equalizes anisotropic axis scales before the Lean-proven closed-form Procrustes map $Q^\star \in O(D)$ translates chunk geometry across distinct model families and tokenizers.
+      Read each passage as a row. Center and whiten each map on its supported axes. The cross-product $A_{\text{white}}^\top B_{\text{white}}$ gives the order for a map from A to B. The browser also normalizes the rows and floors small eigenvalues. The Lean result concerns optimal alignment under its premises. Test 1 fitted a map using 500 shared text anchors and scored fresh pairs.
     </div>
     <div class="eq-provenance">
       <span>Lean 4:</span>
@@ -148,7 +149,7 @@
 </section>
 
 <section aria-labelledby="ch4-evidence">
-  <h2 id="ch4-evidence">4. Verified Ledger &amp; Opus Pass 3B Scope Caveats</h2>
+  <h2 id="ch4-evidence">4. What passed and what failed?</h2>
   <div class="table-scroll">
     <table class="evidence-table">
       <thead>
@@ -176,7 +177,7 @@
           <td><strong>Part A Test 2 (16K Lazy JIT Q&rarr;Chunk)</strong></td>
           <td><span class="status-pill falsified">CONFIRMED NEGATIVE</span></td>
           <td>Model B exact 16K = $30/30$; ALL 7 retrieval arms score $0\text{–}5/30$ (<code>platonic_atlas_chunk_jit_k16</code> $5/30$, <code>platonic_stream_hidden_jit_k8</code> $1/30$, <code>model_b_native_radar_jit_k8</code> $0/30$)</td>
-          <td>Because Model B's native radar also scores $0/30$, the bottleneck is mean-pooled Q&rarr;Chunk scoring at $\sim 12\text{K}$ context, not cross-model transport.</td>
+          <td>Model B’s own index also scored 0/30. The failure could arise from scoring a whole passage against a question by their averages. This comparison alone cannot identify a unique cause.</td>
         </tr>
       </tbody>
     </table>

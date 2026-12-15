@@ -220,7 +220,7 @@ import { setupHiDPICanvas, runWhenVisible, palette, makeSoundToggle, makeVoices 
       ctx.beginPath(); ctx.arc(wp.sx, wp.sy, 5, 0, Math.PI * 2); ctx.fill();
 
       const tDeg = transHol * 180 / Math.PI, aDeg = areaHol * 180 / Math.PI;
-      const agree = Math.abs(tDeg - aDeg) < 1.5;
+      const agree = Math.abs(Math.atan2(Math.sin(transHol-areaHol), Math.cos(transHol-areaHol))) < 1.5*Math.PI/180;
       ctx.fillStyle = agree ? palette.green : palette.textSoft;
       ctx.font = '13px "SF Mono", monospace'; ctx.textAlign = 'center';
       ctx.fillText(`transport says ${tDeg >= 0 ? '+' : ''}${tDeg.toFixed(1)}° · area says ${aDeg >= 0 ? '+' : ''}${aDeg.toFixed(1)}°${agree ? ' — they agree' : ''}`, 340, 425);
