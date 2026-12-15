@@ -1617,6 +1617,20 @@ export function installSearchTrigger() {
   });
 }
 
+// Only scroll the menu. On a phone the drawer itself scrolls, while a
+// pinned desktop sidebar has a separate scroll pane between its title and footer.
+function revealStudyChapter(sidebar) {
+  const selected = sidebar.querySelector('.sidebar-tree [aria-current="page"]');
+  if (!selected || !selected.offsetHeight) return;
+  const body = sidebar.querySelector('.sidebar-body');
+  const pane = getComputedStyle(body).overflowY === 'visible' ? sidebar : body;
+  const buttonHeight = sidebar.querySelector('.study-map-switch')?.offsetHeight || 0;
+  const y = selected.getBoundingClientRect().top - pane.getBoundingClientRect().top;
+  if (y < buttonHeight || y + selected.offsetHeight > pane.clientHeight) {
+    pane.scrollTop += y - (pane.clientHeight + buttonHeight - selected.offsetHeight) / 2;
+  }
+}
+
 // The map is part of the link, independent of storage, browser history and
 // referrer policy. A direct visit to a research paper or proof keeps its menu.
 function installStudyMap(sidebar) {
@@ -1665,8 +1679,7 @@ function installStudyMap(sidebar) {
     else url.searchParams.delete('guide');
     if (location.protocol!=='file:') history.replaceState(history.state,'',url);
     setMode(i===0);
-    // The switch is also used when the chapter is far below the fold.
-    sidebar.querySelector('.sidebar-body').scrollTop=0;
+    revealStudyChapter(sidebar);
   }));
 }
 
@@ -1703,14 +1716,7 @@ export function installNavShell() {
       (first || sidebar.querySelector('a'))?.focus({ preventScroll: true });
       first?.scrollIntoView({ block: 'nearest' });
     } else if (expanded && !drawer) {
-      // Keep a deep lesson in view without moving the reading pane or its focus.
-      const selected = sidebar.querySelector('.learn-index [aria-current="page"]');
-      const pane = sidebar.querySelector('.sidebar-body');
-      if (selected && pane) {
-        const y = selected.getBoundingClientRect().top - pane.getBoundingClientRect().top;
-        if (y < 0 || y + selected.offsetHeight > pane.clientHeight)
-          pane.scrollTop += y - (pane.clientHeight - selected.offsetHeight) / 2;
-      }
+      if (sidebar.querySelector('.learn-index')) revealStudyChapter(sidebar);
     } else if (!expanded && sidebar.contains(document.activeElement)) {
       toggle.focus({ preventScroll: true });
     }

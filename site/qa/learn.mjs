@@ -51,7 +51,10 @@ const check=async(width,height,theme)=>{
     });
     const current=await page.$$eval('.sidebar-tree a[aria-current="page"]',links=>links.map(a=>{
       const r=a.getBoundingClientRect();
-      return {url:a.pathname,visible:!!r.height&&r.top>=0&&r.bottom<=innerHeight+1};
+      const pane=a.closest('.sidebar-body').getBoundingClientRect();
+      const bar=document.querySelector('.study-map-switch')?.getBoundingClientRect();
+      const top=Math.max(0,pane.top,bar?.bottom||0);
+      return {url:a.pathname,visible:!!r.height&&r.top>=top-1&&r.bottom<=Math.min(pane.bottom,innerHeight)+1};
     }));
     assert.deepEqual(current,[{url:new URL(page.url()).pathname,visible:true}],page.url());
   };
@@ -184,9 +187,11 @@ const check=async(width,height,theme)=>{
   const toggle='.study-map-switch button';
   assert.equal(await page.$eval(toggle+':last-child',b=>b.ariaPressed),'true');
   await page.click(toggle+':first-child');
+  await show();
   await checkPrimary('Learn');
   assert.equal(await active(),'The Platonic rotation');
   await page.click(toggle+':last-child');
+  await show();
   await checkPrimary('Research');
   assert.equal(new URL(page.url()).search,'');
   await visit('/lean/primer.html?guide=learn');
@@ -195,7 +200,24 @@ const check=async(width,height,theme)=>{
   await checkPrimary('Learn');
   await hide();
   await checkFit();
-  console.log(`Learn passed at ${width} × ${height} (${theme}).`);
+  // A deep chapter can sit well below the first screen of either map.
+  // Verify every shared destination, including the return trip to Learn.
+  const crossListed=await page.$$eval('.learn-index [data-course-page]',ls=>ls.map(a=>a.pathname+a.search));
+  assert.ok(crossListed.length);
+  for (const href of crossListed) {
+    await visit(href);
+    await show();
+    await checkPrimary('Learn');
+    const section=await page.$eval(toggle+':last-child',b=>b.textContent.trim());
+    const scrollY=await page.evaluate(()=>window.scrollY);
+    for (const [where,label] of [['last',section],['first','Learn']]) {
+      await page.click(toggle+':'+where+'-child');
+      await show();
+      await checkPrimary(label);
+      assert.equal(await page.evaluate(()=>window.scrollY),scrollY,href);
+    }
+  }
+  console.log(`Learn and ${crossListed.length} shared chapters passed at ${width} × ${height} (${theme}).`);
   await page.close();
 };
 try {

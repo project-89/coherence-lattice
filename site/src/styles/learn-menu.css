@@ -167,5 +167,5 @@
 .study-map-switch button:hover { color: var(--text); border-color: var(--accent); }
 .study-map-panel .nav-item[aria-current] {scroll-margin-block: min(23vh,165px);}
 @media (max-width:1023px) {
-  .study-map-switch:not([hidden]) { position: static; }
+  .study-map-switch:not([hidden]) { top: 0; }
 }
