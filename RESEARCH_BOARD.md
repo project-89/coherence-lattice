@@ -2,6 +2,7 @@
 
 **Last Synced:** 2026-12-13\
 **Purpose:** Single live tally of every active research program, repository boundary, verified baseline, cross-program convergence thread, and open-source launch readiness item across `project-89/coherence-lattice`. See [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) for the master Beginning-of-Time-to-Mind scale ladder, [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) for the canonical 7-step scientific protocol, and [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) for the unified paper registry & peer-review pipeline.\
+**Guiding question · HYPOTHESIS.** Can [Coherence Ascent explain intelligence](INTELLIGENCE_CONJECTURE.md) from matter to mind? For each track, identify what can reorganize and what independent observation would show that the change helped.\
 **Core Ethos:** *No Neural Networks in the Substrate — All Physics, Math & Geometry — Always on a Living Lattice ($\dot{K}_e \neq 0$).*\
 **Epistemic Standard:** Every claim preserves one of six explicit tiers: `PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `MEASURED (Audited)` · `PRELIMINARY / EXPLORATORY` · `HYPOTHESIS` · `FALSIFIED / RETIRED`.
 

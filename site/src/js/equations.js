@@ -1722,10 +1722,32 @@ export const SYMBOL_LEXICON = {
     link: "/papers/knife-edge/",
     linkLabel: "Analyzed in Knife-Edge Report →",
   },
+  freeCapital: {
+    name: "$F$ — Free coherence capital",
+    pronounce: "eff",
+    description: "Weighted alignment minus the total potential cost of the bonds. The phase and bond dynamics can each contribute to its increase.",
+    link: "/foundations/sections/04-coherence-theorem.html",
+    linkLabel: "Explore Coherence Ascent →",
+  },
+  bondAlignment: {
+    name: "$A$ — Weighted alignment",
+    pronounce: "ay",
+    description: "Add each bond strength times the cosine of its phase difference. On the unit circle that cosine is the dot product of two unit vectors.",
+  },
+  bondCost: {
+    name: "$M$ — Bond maintenance",
+    pronounce: "em",
+    description: "The sum of the bond potentials in the bulk Coherence Learning Rule. With unit strength as the reference, a weakening bond can reduce this term faster than alignment falls.",
+  },
+  freeRate: {
+    name: "$\\dot F$ — Rate of free capital",
+    pronounce: "eff dot",
+    description: "With the specified undriven dynamics this is a sum of nonnegative contributions from phase motion and bond adaptation. External work can change the sign of a driven balance.",
+  },
   Cp_scale: {
-    name: "$C_p(Z) = I_\\phi(Z) \\cdot \\mathrm{PR}(Z)^p$ — Scale-Invariant Coherence Capital",
+    name: "$C_p(Z) = I_\\phi(Z) \\cdot \\mathrm{PR}(Z)^p$ — Spectral Coherence Capital",
     pronounce: "\"C sub p of Z equals I sub phi of Z times P-R of Z to the p\"",
-    description: "High-dimensional Coherence Capital pairing local spherical alignment $I_\\phi(Z)$ with the participation ratio $\\mathrm{PR}(Z)^p = \\|M_2(Z)\\|_F^{-2p}$. Strictly invariant across $10^6\\times$ coupling rescaling ($0.00\\,\\text{pp}$ drift), with $p = 1/2$ pinning the self-tuning Nyström fixed point.",
+    description: "High-dimensional Coherence Capital pairing local spherical alignment $I_\\phi(Z)$ with the participation ratio $\\mathrm{PR}(Z)^p = \\|M_2(Z)\\|_F^{-2p}$. Positive uniform rescaling of the bonds scales the score by the same factor. Where the score is positive, the directional derivative of its logarithm with respect to the embedding stays fixed.",
     link: "/papers/coherence-capital-gauge-atlas/",
     linkLabel: "Explored in Paper 4 →",
   },
@@ -2287,9 +2309,9 @@ export const EQUATION_CATALOG = {
   "eq-alpha-bkt": {},
   "eq-paper-coherence-atlas": {
     C: {
-      name: "$C_p(Z) = I_\\phi(Z) \\cdot \\mathrm{PR}(Z)^p$ — Scale-Invariant Coherence Capital",
+      name: "$C_p(Z) = I_\\phi(Z) \\cdot \\mathrm{PR}(Z)^p$ — Spectral Coherence Capital",
       pronounce: "\"C sub p of Z equals I sub phi of Z times P-R of Z to the p\"",
-      description: "High-dimensional Coherence Capital pairing local spherical alignment $I_\\phi(Z)$ with the participation ratio $\\mathrm{PR}(Z)^p = \\|M_2(Z)\\|_F^{-2p}$. Strictly invariant across $10^6\\times$ coupling rescaling ($0.00\\,\\text{pp}$ drift), with $p = 1/2$ pinning the self-tuning Nyström fixed point.",
+      description: "High-dimensional Coherence Capital pairing local spherical alignment $I_\\phi(Z)$ with the participation ratio $\\mathrm{PR}(Z)^p = \\|M_2(Z)\\|_F^{-2p}$. Positive uniform rescaling of the bonds scales the score by the same factor. Where the score is positive, the directional derivative of its logarithm with respect to the embedding stays fixed.",
       link: "/papers/coherence-capital-gauge-atlas/",
       linkLabel: "Explored in Paper 4 →",
     },
@@ -2444,7 +2466,7 @@ export const EQUATION_CATALOG = {
       linkLabel: "Deep Dive in SVD & Procrustes →",
     },
     Cp_scale: {
-      name: "$C_p(Z) = I_\\phi(Z)\\cdot \\mathrm{PR}(Z)^p$ — Scale-Invariant Coherence Capital",
+      name: "$C_p(Z) = I_\\phi(Z)\\cdot \\mathrm{PR}(Z)^p$ — Spectral Coherence Capital",
       pronounce: "\"C sub p of Z\"",
       description: "High-dimensional equilibrium that pretrained models approximate on the unit sphere, balancing neighbor alignment $I_\\phi$ against effective dimension $\\mathrm{PR}(Z)$ with $0.00\\,\\text{pp}$ drift across $10^6\\times$ scale.",
       link: "/papers/coherence-capital-gauge-atlas/",

@@ -5,6 +5,29 @@ import test from 'node:test';
 const built = file => new URL('../dist/' + file, import.meta.url);
 const source = file => new URL('../../docs/' + file, import.meta.url);
 
+test('The Intelligence Conjecture has one statement across the program and agent feeds', () => {
+  const read = file => fs.readFileSync(built(file), 'utf8');
+  const root = file => fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
+  const guide = 'INTELLIGENCE_CONJECTURE.md';
+  const quote = root(guide).match(/^> (.+)$/m)?.[1];
+  assert.ok(quote && root('README.md').includes(quote));
+  assert.equal(read(guide), root(guide));
+  assert.equal(read('docs/CoherenceAscent.lean'), root('docs/CoherenceAscent.lean'));
+  assert.match(read('index.html'), /mission\/#intelligence-conjecture/);
+  assert.ok(read('mission/index.html').includes('id="intelligence-conjecture"'));
+  for (const file of ['mission/index.html', 'agents/index.html', 'llms.txt', 'llms-full.txt',
+    'agents.txt', '.well-known/agent.json']) {
+    const text = read(file).replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+    assert.ok(text.includes(quote), file);
+    assert.match(text, /hypothesis/i, file);
+    assert.match(text, /coherence ascent/i, file);
+  }
+  for (const file of ['AGENTS.md', 'RESEARCH_METHODOLOGY.md', 'RUNGS_ARCHITECTURE.md',
+    'RESEARCH_BOARD.md', 'PROGRAM_MAP.md']) {
+    assert.ok(root(file).includes(guide), file);
+  }
+});
+
 for (const slug of ['manifesto', 'vision']) {
   test(`The ${slug} is readable online and downloadable from home and mission`, () => {
     const page = `/${slug}/`;

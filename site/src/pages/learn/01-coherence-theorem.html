@@ -74,13 +74,13 @@
   $$
   \begin{gathered}
   \htmlData{symbol=C}{\htmlClass{eq-symbol struct}{C}} = \htmlData{symbol=Iphi}{\htmlClass{eq-symbol state}{I_\phi}} \cdot \htmlData{symbol=rho}{\htmlClass{eq-symbol state}{\rho}} \\[4pt]
-  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} := \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}} \ge 0
+  \htmlData{symbol=It}{\htmlClass{eq-symbol struct}{I(t)}} := \htmlData{symbol=dCdt}{\htmlClass{eq-symbol op}{\frac{dC}{dt}}}
   \end{gathered}
   $$
   <p class="eq-prompt">Select any coloured symbol for a closer look.</p>
   <div class="eq-detail"></div>
   <div class="eq-howitworks">
-    Local alignment and diversity enter the first line as a product. The second line is a conditional claim about its rate of change under particular update rules. Here you set a fixed coupling by hand for comparison. The noisy ring need not climb continuously.
+    This demonstration multiplies local alignment by circular diversity. Its slope can have either sign. The ascent theorem uses a different quantity, free capital, which accounts for the cost of maintaining bonds.
   </div>
   <div class="eq-provenance">
     <span>Lean 4:</span>
@@ -102,7 +102,7 @@
         <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent"><code>sl_joint_coherence_ascent</code></a> (joint coherence ascent under legal updates).
       </li>
       <li><strong>Explicit scope &amp; honest boundaries:</strong>
-        The universal Coherence Capital law $C = I_\phi \cdot \rho$ and its scale-invariant lift $C_p(Z)$ depend on zero BKT assumptions; active 4D/5D lattice physics also bypassed BKT completely via <code>CliffordMotherPrimitive</code>. Ascent $dC/dt \ge 0$ holds inside the four unpacked <a href="{{ROOT}}/foundations/sections/03-clr.html#legality-conditions">Legality conditions (L1&ndash;L4)</a>; the circular diversity proxy $\rho = 1 - |\langle e^{i\theta}\rangle|$ illustrates the 1D trade-off while the unrestricted composite-$\rho$ dynamic-graph generalization remains an explicit open frontier.
+        The clock score uses circular diversity $\rho = 1 - |\langle e^{i\theta}\rangle|$. Even two clocks approaching perfect agreement can lose diversity. The <a href="{{ROOT}}/foundations/sections/04-coherence-theorem.html">ascent theorem</a> concerns free capital. The <a href="{{ROOT}}/mission/#intelligence-conjecture">Intelligence Conjecture</a> asks when reorganization can make a system more capable.
       </li>
       <li><strong>Go deeper:</strong> Full derivations live in <a href="{{ROOT}}/foundations/">Track 1: The Core Law</a> and <a href="{{ROOT}}/curriculum/bkt-transition/">BKT Transition Primer</a>.</li>
     </ul>

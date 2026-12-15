@@ -2,6 +2,10 @@
 
 Cross-repository index linking formal proofs, dynamical laws, empirical compression gates, and native geometric architectures. For a plain-English, non-authoritative map of how all three converging tracks fit into the 18-organ Living Mind architecture, see [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md).
 
+## Coherence Ascent across the program
+
+The [Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md) is the shared **HYPOTHESIS**. Start with the [joint state and bond law](foundation/Foundation/Rung0_Substrate/JointCoherenceAscent.lean) and [Lean companion](docs/CoherenceAscent.lean) for the **PROVEN (Lean 4)** relationships between free, spectral, amplitude, driven and thermal capital. Each application needs its own premises and an independent test of the capability it claims.
+
 ## Unified Evidence Tier Vocabulary
 
 All six repositories use one shared epistemic grading scale:

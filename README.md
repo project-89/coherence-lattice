@@ -1,9 +1,19 @@
 # Coherence Lattice (`project-89/coherence-lattice`)
 
-**A unified, measurement-first geometric research ecosystem spanning machine-checked Lean 4 proofs, continuous-time Resonant Organism & Living Mind substrates, 4D/5D Lattice Physics & Emergent Gravity (Candidate Framework), falsifiable consciousness & transformer anatomy, and reversible virtual-memory KV compression.**
+## [The Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md)
+
+**HYPOTHESIS**
+
+> Intelligence is a scale-independent physical process through which organized systems continually discover, preserve, differentiate and improve their organization in reciprocal interaction with their environment.
+
+We propose **Coherence Ascent** as the physical principle behind intelligence. Can the same law that lets matter organize also explain how an organism remembers a place, revises a belief or learns to question its own judgment?
+
+In a living lattice, the parts change their state and their connections. [Lean proves a shared ascent law](foundation/Foundation/Rung0_Substrate/JointCoherenceAscent.lean) for a specific family of these systems. We test what that law can explain across physics, geometry, memory and mind. Each test asks what the system can do after an experience that it could not do before.
+
+[Read the conjecture and its tests](INTELLIGENCE_CONJECTURE.md) · [Check the mathematics](docs/CoherenceAscent.lean) · [Read the manifesto](docs/MANIFESTO.md) · [Explore the vision](docs/VISION.md)
 
 > **Core Ethos:** *No Neural Networks in the Substrate — All Physics, Math & Geometry* (while welcoming AI as a collaborative research partner on our open commons).
-> Every physical track treats intelligence, memory, and physical structure as pre-existing natural geometry discovered analytically through coupled-oscillator coherence physics — anchored in zero-knob **`MotherPrimitive` / `CliffordMotherPrimitive` + `Spine.clr` (`CLR`) + `Coherence Capital` + Living Dynamic Vacuum** (active 4D/5D physics bypassed legacy 2D scalar-BKT completely; **Nov 2025 `CGAT` hardcoded thresholds are retired**). Every empirical track pairs reproducible code and raw JSON receipts with pre-registered falsification criteria, explicit retirements, and independent adversarial audits.
+> Our models use coupled oscillators and adaptive bonds. We compare them with frozen controls, publish the conditions under which each claim would fail and preserve negative results. See our [research methodology](RESEARCH_METHODOLOGY.md).
 >
 > **For agents and new contributors:** start at [`AGENTS.md`](AGENTS.md) (ecosystem handbook) or [`foundation/AGENTS.md`](foundation/AGENTS.md) (Lean 4 & Foundation quick-start).
 

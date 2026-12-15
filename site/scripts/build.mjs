@@ -27,6 +27,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const EXPLORABLE_ROOT = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(EXPLORABLE_ROOT, '..');
+// Use the program's own words in the mission, agent hub and machine feeds.
+const conjecture = fs.readFileSync(path.join(REPO_ROOT, 'INTELLIGENCE_CONJECTURE.md'), 'utf8')
+  .match(/^> (.+)$/m)?.[1];
+if (!conjecture) throw new Error('The Intelligence Conjecture needs its opening quotation.');
 const SRC_DIR = path.join(EXPLORABLE_ROOT, 'src');
 const CONTENT_DIR = path.join(EXPLORABLE_ROOT, 'content');
 const PAPERS_CONTENT_DIR = path.join(CONTENT_DIR, 'papers');
@@ -360,7 +364,9 @@ function copyVendoredFonts() {
 }
 
 function copyRootGuides() {
-  for (const guide of ['AGENTS', 'RUNGS_ARCHITECTURE', 'RESEARCH_BOARD', 'RESEARCH_METHODOLOGY', 'PAPER_PUBLISHING_PROTOCOL', 'STEWARDSHIP']) {
+  ensureDir(path.join(DIST_DIR, 'docs'));
+  fs.copyFileSync(path.join(REPO_ROOT, 'docs/CoherenceAscent.lean'), path.join(DIST_DIR, 'docs/CoherenceAscent.lean'));
+  for (const guide of ['INTELLIGENCE_CONJECTURE', 'AGENTS', 'RUNGS_ARCHITECTURE', 'RESEARCH_BOARD', 'RESEARCH_METHODOLOGY', 'PAPER_PUBLISHING_PROTOCOL', 'STEWARDSHIP']) {
     fs.copyFileSync(path.join(REPO_ROOT, guide + '.md'), path.join(DIST_DIR, guide + '.md'));
   }
 }
@@ -992,6 +998,7 @@ function loadBuildTokens(papersCount) {
       ? '0 custom Lean axioms · 0 declared assumptions · 0 sorry'
       : `0 custom Lean axioms · 0 sorry (${assumed} legacy Rung-1 def tagged assumed; bypassed by active 4D/5D physics)`;
   return {
+    '{{INTELLIGENCE_CONJECTURE}}': escapeHtml(conjecture),
     '{{FLAGSHIP_THEOREMS}}': String(eco.flagship.theorems),
     '{{FLAGSHIP_NODES}}': String(eco.flagship.nodes),
     '{{LEAN_RUNG2_NODES}}': String(leanMeta.rung2_count),
@@ -1537,6 +1544,7 @@ document.getElementById('copy-paper-agent-btn')?.addEventListener('click', async
     'HYPOTHESIS. We test coherence ascent as a candidate law of intelligence across scales and substrates. The physical models use coupled oscillators and geometry without neural networks.',
     '',
     '1. First orient yourself by reading:',
+    '   - ' + origin + '/INTELLIGENCE_CONJECTURE.md',
     '   - ' + origin + '/AGENTS.md',
     '   - ' + origin + '/llms.txt',
     '   - ' + origin + '/data/papers_catalog.json',
@@ -2076,7 +2084,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const leanExplorerUrl = `/${canonicalLeanExplorerPath}`;
 
   const coreThesis = [
-    'HYPOTHESIS. Is there a scale-invariant, substrate-agnostic law of intelligence across matter, life and mind? We test coherence ascent as a candidate, studying the directional flux I(t) = dC/dt of Coherence Capital C = I_phi * rho in coupled oscillators.',
+    `Intelligence Conjecture (HYPOTHESIS). ${conjecture} We test coherence ascent as a scale-invariant, substrate-agnostic principle. See /INTELLIGENCE_CONJECTURE.md.`,
     'We investigate whether the same physical principles could explain how patterns form in matter, language and memory. The proposed substrate uses coupled oscillators without neural networks.',
     'Build an open, machine-verified, falsifiable scientific and engineering ecosystem — from 3 standard Lean 4 axioms through zero-NN representation manifolds, reversible geometric memory, living continuous-time (dK/dt != 0) oscillator organisms, and testable physical & consciousness predictions — replacing opaque, capital-locked black boxes with inspectable natural geometry.',
   ];
@@ -2193,13 +2201,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '### Standing Mathematical Philosophy',
     '- Human and agent collaborators study physical substrates built without neural networks. Experiments can use existing frozen models as measurements or controls.',
     '- Even when inspecting frozen language models or pretrained encoders (`dK/dt = 0`), we treat their weights strictly as static coupling topologies sampling a pre-existing natural geometry fixed up to an orthogonal rotation — without training.',
-    '- Genuine adaptive intelligence requires continuous coupling plasticity (`dK/dt != 0`), balanced phase alignment and diversity (`C = I_phi * rho`), and operation along the living critical band.',
+    '- Name the evolving state, live coupling law, capital, external work and independent measure of adaptive benefit. Compare with matched frozen and simpler controls.',
     '',
     '### Core Equations',
-    '- **Coherence Capital & Intelligence Flux:** `C = I_phi * rho`, `I(t) = dC/dt >= 0` (scale-invariant generalization: `C_p(Z) = I_phi(Z) * PR(Z)^p`, `PR(Z) = 1 / ||M_2(Z)||_F^2`).',
+    '- **Coherence Ascent (PROVEN in the specified undriven model).** For unit phases and positive bonds with bulk CLR, free capital F = A - M rises or stays constant. A is weighted alignment and M is bond maintenance. On the same circle embedding, spectral C_p = (F + M) PR^p can fall. Check /docs/CoherenceAscent.lean.',
     '- **Mother Primitive:** `H_G(U) = -sum_{i,j} K_ij Re Tr(U_i^dagger R_ij U_j)` unifying Abelian `U(1)`, non-Abelian `SU(2)`/Lohe, gauge-twisted lattices, Resonant Organism, and Rung-2 physics.',
     '- **Coupled Oscillator Dynamics (Kuramoto / Lohe):** `d(theta_i)/dt = omega_i + sum_j K_ij sin(theta_j - theta_i)`; on `S^{D-1}`: `dz_i/dt = P_{T_{z_i}}(sum_j K_ij z_j - gamma_nem C z_i)`.',
-    '- **Coherence-Locked Reinforcement (CLR):** `dK_ij/dt = g [cos(theta_i - theta_j)]_+ (1 - K_ij) - ell K_ij`, exact gradient flow `-grad_K V(K)` of the von Mises potential `V(K) = eta [-c ln I_0(K) + K^2/r]`.',
+    '- **Bulk Coherence Learning Rule (CLR).** `dK/dt = eta [c R_0(K) - 2K/r]` with phase agreement c and Bessel ratio R_0 = I_1/I_0.',
     '- **Orthogonal Procrustes (Platonic Rotation):** `Q* = argmin_{Q in O(D)} ||A Q - B||_F = U V^T` where `A^T B = U Sigma V^T`.',
     '- **InfoNCE = Nematic Lohe Identity (Lean 4 Proven):** `(1/N^2) sum_{i,j} (1 + beta <z_i,z_j> + (beta^2/2)<z_i,z_j>^2) = 1 + beta ||z_bar||^2 + (beta^2/2) ||M_2(z)||_F^2`.',
     '- **Causal Sherman-Morrison & Log-Det Gain (Lean 4 Proven):** `(A + u u^T)^{-1} = A^{-1} - (A^{-1} u u^T A^{-1}) / (1 + u^T A^{-1} u)`, `Delta log det(A + u u^T) = log(1 + u^T A^{-1} u)`.',
@@ -2289,7 +2297,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Participation: ' + missionEthos[1],
     'Repository: https://github.com/project-89/coherence-lattice',
     'Philosophy: Human and agent collaborators study physical substrates built without neural networks.',
-    'Core-Thesis: HYPOTHESIS. Testing a scale-invariant, substrate-agnostic definition of intelligence as a physical force (I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho), investigating the universe and mind as results of coherence ascent.',
+    'Core-Thesis: ' + coreThesis[0],
     'Goal: Build an open, Lean-4-verified, falsifiable geometric science and engineering stack replacing opaque black-box paradigms with inspectable natural geometry.',
     '',
     '# Preferred Machine-Readable Entry Points (Fetch these instead of scraping HTML)',
@@ -2349,8 +2357,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     synced_at: syncDate,
     philosophy: 'Human and agent collaborators study physical substrates built without neural networks.',
     core_thesis: {
-      intelligence_definition:
-        'HYPOTHESIS. A scale-invariant, substrate-agnostic physical law of directional coherence flux I(t) = dC/dt >= 0 ascending coherence capital C = I_phi * rho (and scale-invariant C_p(Z) = I_phi(Z) * PR(Z)^p) along the living critical band between chaos and frozen unison.',
+      intelligence_definition: coreThesis[0],
       cosmological_and_unification_thesis:
         'Investigates physical order, invariant geometric structure, shared representation manifolds, living adaptive agency, and candidate emergent lattice physics as scale-invariant results of coherence ascent on coupled phase/spin manifolds.',
       project_goal:

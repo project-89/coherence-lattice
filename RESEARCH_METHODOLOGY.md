@@ -1,6 +1,7 @@
 # Coherence Lattice — Research Methodology & Collaborator Onboarding
 
 **Scope:** Canonical scientific methodology, reproducibility contract, and human+agent onboarding protocol for every repository under `project-89/coherence-lattice`.\
+**Coherence Ascent guides every track.** We test the [Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md) by asking how changes in physical organization affect a system’s future abilities. A proof about a particular dynamical system and a claim about intelligence carry separate evidence.\
 **Core Philosophy:** *No Neural Networks in the Substrate — All Physics, Math & Geometry — Always on a Living Lattice ($\dot{K}_e \neq 0$).*
 
 ---
@@ -10,7 +11,8 @@
 Every collaborator — human researcher and AI research partner alike — **starts in the mother repository (`project-89/coherence-lattice`)**:
 
 1. **Clone or pull the mother repo first** (`git clone https://github.com/project-89/coherence-lattice.git`). If an agent wakes up inside an individual leaf repository (`foundation/`, `platonic-manifolds/`, `living-mind/`, `coherence-core/`, `coherence-llm/`, `coherence-compression/`, `geometry-of-consciousness/`, `developmental-organism/`) and the mother repository is not present locally, it should prompt its human to clone or pull `project-89/coherence-lattice` so it has full cross-program orientation.
-2. **Orient together using four canonical root files:**
+2. **Orient together using the program guides:**
+   - [`INTELLIGENCE_CONJECTURE.md`](INTELLIGENCE_CONJECTURE.md) — The central hypothesis and the scope of each capital definition.
    - [`AGENTS.md`](AGENTS.md) — Core thesis, geometric canon, 6-tier epistemic scale, and workspace commands.
    - [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) — Master Beginning-of-Time-to-Mind multiscale architecture (`Rung 0 → Rung 4 / Mind`) across every repository.
    - [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) — Live tally of every active research program, verified baseline, commit pin, and open frontier.
@@ -22,7 +24,7 @@ Every collaborator — human researcher and AI research partner alike — **star
 
 ## 2. Non-Negotiable Scientific & Epistemic Principles
 
-1. **No Neural Networks in the Substrate:** Every physical mechanism is framed and implemented as discovering pre-existing natural geometry analytically via coupled-oscillator coherence physics (`CliffordMotherPrimitive`, `CliffordCLR`, Coherence Capital $C = I_\phi \cdot \rho$) — zero neural networks, zero backpropagation, zero black-box training. (AI agents are welcomed as research and engineering collaborators on the open commons while keeping physical substrates pure math and physics.)
+1. **No Neural Networks in the Substrate:** Every physical mechanism is framed and implemented as discovering pre-existing natural geometry analytically via coupled-oscillator coherence physics (`CliffordMotherPrimitive`, `CliffordCLR`, and the applicable [capital functional](INTELLIGENCE_CONJECTURE.md#how-the-definitions-fit-together)) — zero neural networks, zero backpropagation, zero black-box training. (AI agents are welcomed as research and engineering collaborators on the open commons while keeping physical substrates pure math and physics.)
 2. **Always a Living Lattice ($\dot{K}_e \neq 0$):** Never silently substitute static/frozen couplings ($\dot{K}=0$, frozen $c \equiv 1$, uniform bulk=wall couplings) as the primary model. Whenever a static or fixed-$K$ calculation appears, label it explicitly as a **static baseline control** and test it directly against the live self-adjusting lattice.
 3. **Six-Tier Epistemic Scale:** Every claim, figure, receipt, and paper card declares exactly one tier:
    - `PROVEN (Lean 4)` — Machine-checked in Lean 4 (`0 sorry`, axioms $\subseteq$ `[propext, Classical.choice, Quot.sound]`). Proves the stated theorem under its premises, never unverified production-runtime equivalence.
@@ -44,6 +46,15 @@ Every experimental wave, developmental study, physics benchmark, or formal bridg
 - End-to-end organism integration, executable semantics, and runtime refinement theorems live in **`coherence-core/`** (importing a pinned revision of `foundation/`).
 - Do not claim production equivalence unless an explicit refinement bridge is verified.
 
+#### How does this study test Coherence Ascent?
+
+Include a short answer in the existing study protocol. For an instrument or a formal result, identify the claim it helps test and the assumptions it leaves open.
+
+- **Dynamics.** What can reorganize now, and what changes the response next time? Identify the state, adaptive connections, update law, timescale and what is held fixed.
+- **Capital.** Write the functional, units and boundary conditions. Account for maintenance, dissipation and external drive. Name the applicable theorem and its premises or state which bridge remains open. The [Lean companion](docs/CoherenceAscent.lean) gives a concrete example of two scores moving in opposite directions.
+- **New mechanisms.** First test whether the capability arises from the existing state and bond dynamics. Check that the signal reaches the reader and that the reader can affect the outcome. If a new mechanism is needed, specify what removing and restoring it should change.
+- **Consequence.** Which independent observation can confirm or disconfirm the proposed benefit? Specify the matched simpler explanation. For a claim across scales, give the coarse variables, clock, error budget and a perturbation that could expose lost information.
+
 ### Step 2 — Pre-Registration & Hash Lock *Before* Running
 Before running any confirmatory benchmark or wave:
 - Write down the exact **hypothesis**, **primary endpoints**, **pass/fail thresholds**, **kill conditions**, **seed ranges**, and **split-disjointness checks** (fail-closed SHA-256 overlap checks across train/val/test/external corpora).
@@ -51,6 +62,8 @@ Before running any confirmatory benchmark or wave:
 - Separate exploratory diagnostics (`val` / development splits) strictly from locked confirmatory runs; never tune thresholds on held-out confirmation splits, and never drop or replace failing seeds.
 
 ### Step 3 — Mandatory Physical & Causal Controls
+For an adaptation claim, distinguish the effects of changing overall coupling strength from the effects of learning which sites belong together. Where feasible, compare the same state with mean-matched couplings, permuted couplings and an inverse restoration. Keep a direct estimator with the same information budget in the comparison.
+
 Every positive claim must survive matched controls on identical histories and compute budgets:
 - **Living vs. Static / Fixed-$K$ Control:** Dynamic living plasticity ($\dot{K}_e \neq 0$) vs. frozen ($\dot{K}=0$) and fixed supercritical $K$.
 - **Order / Trajectory / Donor Controls:** Time-shuffled, permuted-prefix-order, reassigned-history, empty-memory, and undeveloped-body / birth-transplant controls where applicable.

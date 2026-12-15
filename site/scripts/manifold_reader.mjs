@@ -46,6 +46,7 @@ export function addReader({guide,origin,local,write}) {
     '/research/', '/contribute/', '/manifold/', guide.links.phase_lesson,guide.links.sphere_lesson];
   // Keep the agent handoff readable without access to a deployed domain.
   for (const file of ['/llms.txt','/llms-full.txt','/agents.txt','/.well-known/agent.json',
+    '/INTELLIGENCE_CONJECTURE.md','/docs/CoherenceAscent.lean',
     '/AGENTS.md','/RESEARCH_BOARD.md','/RESEARCH_METHODOLOGY.md','/RUNGS_ARCHITECTURE.md',
     guide.links.curriculum,guide.links.catalogue,guide.links.proof_sources]) {
     pages[file] = file.slice(1);
