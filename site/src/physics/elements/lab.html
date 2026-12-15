@@ -1,0 +1,195 @@
+<article id="elements">
+  <header class="el-head">
+    <div>
+      <a class="el-link" href="{{ROOT}}/physics/periodic-table/">← Chapter XII · The periodic table</a>
+      <h1>The <em>elements</em></h1>
+    </div>
+    <div class="el-search">
+      <form id="el-find" role="search">
+        <label for="el-query" class="sr-only">Find an element by name, symbol or atomic number</label>
+        <input type="search" autocomplete="off" id="el-query" placeholder="Name, symbol or number" maxlength="40" list="el-names">
+        <datalist id="el-names"></datalist>
+        <button type="submit" aria-label="Find element"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6"/></svg></button>
+      </form>
+      <a href="#el-bench" data-open="challenge">Try a challenge ↘</a>
+    </div>
+  </header>
+
+  <p id="el-status" role="status">Loading the recorded energies…</p>
+  <noscript>Enable JavaScript to explore the table. The model assumptions and original data are available below.</noscript>
+  <div id="el-ready" hidden>
+    <div class="el-tools">
+      <label><span class="sr-only">Property to compare</span><select id="el-metric"></select></label>
+      <div class="el-group" role="group" aria-label="Represent values using colour or disc area">
+        <button type="button" data-paint="colour" aria-pressed="true">Colour</button>
+        <button type="button" data-paint="area" aria-pressed="false">Size</button>
+      </div>
+      <div class="el-key"><span id="el-low"></span><i id="el-ramp"></i><span id="el-high"></span></div>
+      <label><span class="sr-only">Filter elements</span><select id="el-filter"></select></label>
+      <div class="el-group" role="group" aria-label="Table layout">
+        <button type="button" data-view="table" aria-pressed="true">Fit</button>
+        <button type="button" data-view="zoom" aria-pressed="false">Zoom</button>
+        <button type="button" data-view="cards" aria-pressed="false">Cards</button>
+      </div>
+    </div>
+    <div class="el-explain"><span id="el-note"></span><span id="el-matches" aria-live="polite"></span></div>
+
+    <section id="el-board" aria-label="Interactive periodic table" data-view="table" data-paint="colour">
+      <div id="el-inspector">
+        <button id="el-globe" type="button" data-open="density" aria-label="Open density replay">
+          <canvas width="320" height="320" id="el-mini" aria-hidden="true"></canvas>
+          <span id="el-fallback" aria-hidden="true" hidden></span>
+        </button>
+        <div id="el-selected" aria-live="polite" aria-atomic="true">
+          <small id="el-number"></small>
+          <h2 id="el-name"></h2>
+          <span id="el-value"></span>
+        </div>
+        <div class="el-actions">
+          <button type="button" id="el-pin">Pin atom</button>
+          <button type="button" data-open="compare" id="el-pair">Compare</button>
+          <button type="button" data-open="density" id="el-watch">Cloud ↘</button>
+        </div>
+      </div>
+      <div id="el-scroll">
+        <div id="el-grid" role="group" aria-label="Select an atom. Arrow keys move by row or column. Home and End jump to either end."></div>
+      </div>
+    </section>
+    <div class="el-caption">
+      <span id="el-markers">Select an element or move with the arrow keys. A dashed outline marks the comparison.</span>
+      <span><b>·</b> Saved cloud &nbsp; <b>!</b> Check convergence</span>
+    </div>
+
+    <section id="el-bench" aria-label="Investigate the elements">
+      <a href="#elements" class="el-back">Table ↑</a>
+      <div class="el-tabs" role="tablist" aria-label="Explore the data">
+        <button id="el-tab-compare" role="tab" aria-selected="true" aria-controls="el-compare" type="button">Compare</button>
+        <button id="el-tab-density" role="tab" aria-selected="false" tabindex="-1" aria-controls="el-density" type="button">Electron clouds</button>
+        <button id="el-tab-challenge" role="tab" aria-selected="false" tabindex="-1" aria-controls="el-challenge" type="button">Challenge</button>
+      </div>
+      <section id="el-compare" role="tabpanel" aria-labelledby="el-tab-compare" tabindex="0">
+        <div class="el-section-head">
+          <h2 id="el-versus">Compare two atoms</h2>
+          <div class="el-selectors">
+            <select id="el-a" aria-label="First atom"></select>
+            <button type="button" id="el-swap" aria-label="Swap the two atoms">⇄</button>
+            <select id="el-b" aria-label="Comparison atom"></select>
+          </div>
+        </div>
+        <div class="el-pair-layout">
+          <div>
+            <p class="el-label" id="el-axis"></p>
+            <canvas id="el-line" role="img" aria-label="Property by atomic number" aria-describedby="el-delta"></canvas>
+            <label class="el-dial">Atomic number <input type="range" min="1" max="118" step="1" value="18" id="el-scrub"></label>
+            <p id="el-delta" aria-live="polite"></p>
+          </div>
+          <div>
+            <table id="el-values">
+              <caption class="sr-only">Model and reference values for the two selected atoms</caption>
+              <thead></thead><tbody></tbody>
+            </table>
+            <p class="el-fine">Energies in electronvolts. The hatched cells in the table mark missing values. The quality flag covers both screened calculations.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Compare the shapes occupied by the electrons</summary>
+          <p>Count electrons projected onto each family of angular patterns, across all shells. The adaptive calculation mixes states, so these counts can be fractional. Each bar uses the same scale.</p>
+          <div id="el-bars"></div>
+        </details>
+      </section>
+
+      <section id="el-density" role="tabpanel" aria-labelledby="el-tab-density" tabindex="0" hidden>
+        <div class="el-section-head">
+          <h2 id="el-cloud-title">Follow the cloud</h2>
+          <label>Recorded atoms <select id="el-atom"></select></label>
+        </div>
+        <p id="el-loading" role="status"></p>
+        <div id="el-replay" hidden>
+          <div class="el-pair-layout el-replay-layout">
+            <div>
+              <canvas id="el-cloud" width="520" height="520" role="img" aria-label="Central slice through the spherical average of the electron density"></canvas>
+              <p class="el-fine">Eight Bohr radii from centre to edge. The ring marks your chosen distance.</p>
+            </div>
+            <div>
+              <div class="el-player">
+                <button id="el-play" type="button">Play</button>
+                <input type="range" min="0" max="1" value="0" id="el-frame" aria-label="Saved solver checkpoint">
+                <button type="button" id="el-final">Final</button>
+              </div>
+              <p id="el-step"></p>
+              <p class="el-label">Electrons per unit of natural log radius</p>
+              <canvas id="el-profile" role="img" aria-label="Electron count by distance in Bohr radii on a logarithmic scale" aria-describedby="el-radius-note"></canvas>
+              <label class="el-dial">Distance <input type="range" min="0" max="83" value="45" step="1" id="el-radius"></label>
+              <p id="el-radius-note"></p>
+              <label id="el-overlay"><input type="checkbox" id="el-overlay-on" checked> <span></span></label>
+            </div>
+          </div>
+          <p>One picture measures density per unit volume. The curve counts electrons in spherical layers. The layers get larger as you move outwards, so a peak in the curve can lie beyond the brightest part of the image.</p>
+          <p class="el-fine">Each frame is a recorded step in the adaptive neutral solver. The spacing between saved steps varies. Playback follows an optimisation, with no physical time assigned. The slice uses compressed brightness and interpolation between the recorded radii. Spherical averaging removes directional detail.</p>
+        </div>
+      </section>
+
+      <section id="el-challenge" role="tabpanel" aria-labelledby="el-tab-challenge" tabindex="0" hidden>
+        <div id="el-puzzles" class="el-group" role="group" aria-label="Choose a question"></div>
+        <h2 id="el-prompt"></h2>
+        <p id="el-clue"></p>
+        <div id="el-options"></div>
+        <div id="el-feedback" role="status"></div>
+        <button type="button" id="el-investigate" hidden>Check the numbers ↗</button>
+      </section>
+    </section>
+  </div>
+
+  <section id="el-methods">
+    <div class="el-section-head">
+      <h2>What the colours mean</h2>
+      <span class="status-pill preliminary">Preliminary / exploratory</span>
+    </div>
+    <p>Imagine lifting the easiest electron to remove from a single, isolated atom. The energy you would need is its first ionisation energy. The table opens on the result of an adaptive calculation. Choose the NIST view to check it against the reference data.</p>
+    <details>
+      <summary>How to read the map</summary>
+      <p>Every cell uses the same scale for the selected property. Filters leave the scale unchanged. In Size mode the disc area represents the fraction of the way between the ends of the scale. The two independent-particle controls span several orders of magnitude, so they use a logarithmic scale. On signed scales the centre means zero.</p>
+      <p>The familiar layout is supplied. The two detached rows belong to periods six and seven. We display the complete La–Lu and Ac–Lr series separately and leave the question of group 3 membership open.</p>
+      <p>The model starts with random orthonormal states in a finite basis. It receives nuclear charges, chosen mass numbers and a radius prescription. It has no supplied orbital filling order. Observing a periodic pattern tests that particular calculation.</p>
+    </details>
+    <details>
+      <summary>From energy and density to a number</summary>
+      <div class="math-block" id="eq-el-energy">
+        <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · energy difference</span></div>
+        $$
+        \htmlData{symbol=el_energy}{\htmlClass{eq-symbol struct}{I_1}}
+        =\htmlData{symbol=el_ion}{\htmlClass{eq-symbol state}{E(Z,Z-1)}}
+        -\htmlData{symbol=el_atom}{\htmlClass{eq-symbol param}{E(Z,Z)}}
+        $$
+      </div>
+      <p>Keep the nucleus unchanged. Compare the energy of the relaxed ion with the starting atom. A free electron at rest infinitely far away has zero energy on this scale.</p>
+      <div class="math-block" id="eq-el-shell">
+        <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · spherical layers</span></div>
+        $$
+        \htmlData{symbol=el_log}{\htmlClass{eq-symbol struct}{\frac{dN}{d\log r}}}
+        =\htmlData{symbol=el_rad}{\htmlClass{eq-symbol op}{4\pi r^3}}
+        \htmlData{symbol=el_density}{\htmlClass{eq-symbol state}{\rho(r)}}
+        $$
+      </div>
+      <p>The graph of the cloud uses the natural log of distance. One Bohr radius is the unit of length. Multiply spherical density by the area of the layer and the radius to obtain a count per unit of natural log distance. Select any coloured term to inspect it.</p>
+    </details>
+    <details>
+      <summary>Which predictions hold up?</summary>
+      <p>The NIST Atomic Spectra Database snapshot has 98 direct values and 10 other evaluated entries. The final 10 atoms have no reference here. The display keeps all seven convergence flags, including those within the direct comparison.</p>
+      <p id="el-mae">The two screened calculations have almost identical mean absolute errors against the direct values.</p>
+      <p>The independent-particle controls also differ in basis and physical assumptions from the screened calculations. The adaptive and fixed-background pair isolates the effect of changing the dielectric response. Agreement at the main peaks alone cannot establish an accuracy advantage.</p>
+      <p>Adapted from Michael Sharpe, Project 89 and contributors, Coherence-First Foundation, EXP-LP-095 R2 at <code>360151131</code>. The two extracts include the source paths, run revision and SHA-256 digests.</p>
+      <div class="el-files">
+        <a href="{{ROOT}}/data/physics/periodic-table-results.json" download>Energy records</a>
+        <a href="{{ROOT}}/data/physics/periodic-table-density.json" download>Density records</a>
+        <a href="{{ROOT}}/js/physics/elements-model.js">Inspect the arithmetic</a>
+      </div>
+    </details>
+  </section>
+  <nav class="el-files" aria-label="Continue learning">
+    <a href="{{ROOT}}/physics/periodic-table/">Start with hydrogen ↗</a>
+    <a href="{{ROOT}}/physics/journey/">The architecture of reality ↗</a>
+    <a href="{{ROOT}}/curriculum/studio/experiment/">How to compare two models →</a>
+    <a href="{{ROOT}}/data/physics/guides/elements.json">Guide for your agent ↗</a>
+  </nav>
+</article>

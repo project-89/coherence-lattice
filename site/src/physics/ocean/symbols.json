@@ -1,0 +1,10 @@
+{
+  "ocean_turn":{"name":"Turning speed","pronounce":"theta dot sub eye","description":"How many radians the selected hand turns per model time unit, including its neighbours’ influence."},
+  "ocean_speed":{"name":"Natural speed","pronounce":"omega sub eye","description":"How quickly this clock would turn if all the neighbouring pulls vanished."},
+  "ocean_link":{"name":"Link strength","pronounce":"kay sub eye jay","description":"How strongly two neighbours pull on each other. The same strength acts in both directions."},
+  "ocean_pull":{"name":"Directional pull","pronounce":"sine of theta jay minus theta eye","description":"A small lead pulls a clock forward. A small lag pulls it back. Exactly opposite hands have no preferred way to close the gap."},
+  "ocean_drift":{"name":"Change in strength","pronounce":"kay dot sub eye jay","description":"How fast one link changes in the adaptive field. In the fixed control this rate is zero."},
+  "ocean_response":{"name":"Circular response","pronounce":"ar zero of kay sub eye jay","description":"A number between zero and one for these strengths. It scales the contribution from agreement."},
+  "ocean_agree":{"name":"Agreement","pronounce":"cosine of theta jay minus theta eye","description":"One for hands pointing the same way, zero for a quarter turn and minus one for opposite hands."},
+  "ocean_cost":{"name":"Maintenance cost","pronounce":"one quarter of kay sub eye jay","description":"A term proportional to current strength. A stronger link needs more agreement to keep growing."}
+}

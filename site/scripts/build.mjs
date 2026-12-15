@@ -12,6 +12,7 @@ import { buildLeanSources } from './lean_sources.mjs';
 import { emitFlagshipGuide, guidePath } from './flagship_guide.mjs';
 import { buildJourneys, journeyHead, journeyCards } from './journeys.mjs';
 import { renderMap } from './course_map.mjs';
+import { buildStudio, studioGallery } from './studio.mjs';
 import { coursePlans, renderPlans } from './course_plans.mjs';
 import { buildCurriculum, renderLesson, renderLibrary } from './teaching.mjs';
 import { TIERS, validatePaper, isHeld, paperCredits, applyPaperMetadata } from './paper_manifest.mjs';
@@ -2080,7 +2081,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'We want everyone to be able to keep learning locally, keep their memories and share discoveries by choice. Read the manifesto (/manifesto/) and an imagined future (/vision/). AI research partners are welcome. The physical substrates use no neural networks.',
     'Green Loom is building a philanthropic home for Coherence Lattice through a Swiss association. Its research mandate and terms for receiving gifts are in preparation. See https://greenloom.org/for-agents.md and https://greenloom.org/missions.json for ways to participate. Leave introductions and funding decisions to the person.',
   ];
-  const studyGuide = 'Open /data/journeys.json for three journeys, including guided physics experiments from oscillators to matter and mind. Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. For a guided derivation use /data/clock-workshop.json. Keep proposed courses in /data/course-plans.json separate from available lessons. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';
+  const studyGuide = 'Open /data/journeys.json for three journeys, including guided physics experiments from oscillators to matter and mind. Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. For immersive labs open immersive in /data/journeys.json. For interactive maths notebooks and guided derivations open /data/studio.json. For a guided derivation with two clocks use /data/clock-workshop.json. Keep proposed courses in /data/course-plans.json separate from available lessons. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';
 
   // 1. /llms.txt (Concise standard LLM/agent orientation map)
   const llmsTxt = [
@@ -2393,6 +2394,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       curriculum_json: '/data/curriculum.json',
       course_plans: '/data/course-plans.json',
       journeys: '/data/journeys.json',
+      studio: '/data/studio.json',
       clock_workshop: '/data/clock-workshop.json',
       lean_sources_json: '/data/lean_sources.json',
       courses: '/curriculum/',
@@ -2530,6 +2532,9 @@ function build() {
   parsedPages.push(...journeys);
   navTree.hubSuppressNav.push(...journeys.map(page => page.relPath));
   const plans = coursePlans(curriculum.guide,SRC_DIR);
+  const notebooks = buildStudio(plans,DIST_DIR,SITE_ORIGIN);
+  parsedPages.push(...notebooks);
+  navTree.hubSuppressNav.push(...notebooks.map(page => page.relPath));
   fs.writeFileSync(path.join(DIST_DIR,'data/course-plans.json'),JSON.stringify(plans,null,2)+'\n');
   const routeSet = new Set(parsedPages.map((p) => p.relPath));
   const staticRouteSet = new Set([...routeSet, ...labRouteSet]);
@@ -2638,7 +2643,7 @@ function build() {
       .replaceAll('{{NAV_LINKS}}', renderNavLinks(relPath, paginationGraph, rootRel))
       .replaceAll('{{SCRIPT_TAGS}}', scriptTags);
 
-    let processedBody = body.replaceAll('{{PEDAGOGY_BOX}}', pedagogyHtml).replace('{{JOURNEY_CARDS}}', journeyCards);
+    let processedBody = body.replaceAll('{{PEDAGOGY_BOX}}', pedagogyHtml).replace('{{JOURNEY_CARDS}}', journeyCards).replace('{{STUDIO_GALLERY}}', () => studioGallery);
     if (canonicalPath === '/curriculum/') processedBody = processedBody.replace('{{COURSE_MAP}}', () => renderMap(curriculum.guide, escapeHtml));
     if (canonicalPath === plans.url) processedBody = processedBody.replace('{{COURSE_PLANS}}', () => renderPlans(plans,escapeHtml));
     if (canonicalPath === '/study/') processedBody = processedBody.replace('{{STUDY_LIBRARY}}', () => renderLibrary(curriculum.guide, escapeHtml));

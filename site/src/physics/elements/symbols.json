@@ -1,0 +1,8 @@
+{
+  "el_energy":{"name":"First ionisation energy","pronounce":"I one","description":"The energy required to remove one electron from a neutral isolated atom. The departing electron is at rest far away."},
+  "el_ion":{"name":"Positive ion","pronounce":"E of Z, Z minus one","description":"The relaxed energy with Z protons and one fewer electron. The first hydrogen ion is a bare proton."},
+  "el_atom":{"name":"Neutral atom","pronounce":"E of Z, Z","description":"The starting energy with the same number of protons and electrons."},
+  "el_log":{"name":"Count per natural log interval","pronounce":"dee N by dee log r","description":"An equal horizontal interval on the radial plot represents an equal factor of increase in radius. The curve counts electrons per unit change in natural log radius."},
+  "el_rad":{"name":"Radius factor","pronounce":"four pi r cubed","description":"The surface of a sphere supplies four pi times the squared radius. The extra factor of radius converts a unit of distance into a unit of natural log distance."},
+  "el_density":{"name":"Spherically averaged density","pronounce":"rho of r","description":"The average electron count per unit volume on a sphere at distance r from the nucleus. Directional detail is lost in the averaging."}
+}

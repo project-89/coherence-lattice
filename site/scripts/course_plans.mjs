@@ -63,6 +63,7 @@ export function coursePlans(guide,srcDir) {
   return {
     version:1, status:'planned', url:'/curriculum/map/', available:'/data/curriculum.json',
     instruction:'Use these proposals to discuss future study. The start, preparation and workshop links lead to available activities. For current lessons and progress use the published catalogue.',
+    notebooks:'/data/studio.json',
     workshop:{url:'/curriculum/workshop/',guide:'/data/clock-workshop.json'}, stages
   };
 }
@@ -75,6 +76,7 @@ export function renderPlans(plan, esc){
       <summary><span class="future-number">${String(courses.indexOf(c)+1).padStart(2,'0')}</span>
         <span><strong>${esc(c.title)}</strong><span>${esc(c.question)}</span></span></summary>
       <div class="future-content">
+        <a class="future-start" href="{{ROOT}}/curriculum/studio/${c.id}/">Open the maths notebook →</a>
         <a class="future-start" href="{{ROOT}}${c.start.url}">Try now · ${esc(c.start.subject)} →</a>
         ${c.id==='oscillators'?'<a class="future-start" href="{{ROOT}}/curriculum/workshop/">Try now · Work out the pull of two clocks →</a>':''}
         ${c.preparation.length?'<p class="future-before">Practise first &nbsp; '+c.preparation.map(p=>`<a href="{{ROOT}}${p.url}">${esc(p.subject)}</a>`).join(' · ')+'</p>':''}

@@ -63,7 +63,7 @@ function init(lab) {
     if (path) {
       const {visible:points}=path;
       const speed=3.7/(points.at(-1).length-points[0].length);
-      progress=(progress+speed*Math.min(.05,(time-lastTime)/1000))%1;
+      progress=(progress+speed*Math.min(.05,(time-(lastTime??time))/1000))%1;
       paint();
     }
     lastTime=time;
@@ -73,7 +73,7 @@ function init(lab) {
     cancelAnimationFrame(raf);
     get('play').textContent=playing?'Pause':'Play';
     if (playing && mode==='rays' && visible && !document.hidden) {
-      lastTime=performance.now();
+      lastTime=undefined;
       raf=requestAnimationFrame(frame);
     }
     if (!visible || document.hidden || mode!=='clocks') stopFall();

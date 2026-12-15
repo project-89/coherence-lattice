@@ -1,0 +1,333 @@
+<article class="cf" id="clifford">
+  <nav class="cf-nav cf-wrap" aria-label="Clifford laboratory">
+    <a href="{{ROOT}}/physics/journey/">← Physics journey</a>
+    <div><a href="#cf-words">Signs</a><a href="#cf-spin">Spin</a><a href="#cf-frame">Gauge</a><a href="#cf-proof">Lean</a></div>
+  </nav>
+
+  <header class="cf-hero cf-wrap" id="cf-start">
+    <div class="cf-intro">
+      <div class="cf-eyebrow">Clifford algebra</div>
+      <h1>What do two<br> arrows <em>make?</em></h1>
+      <p>Turn the gold arrow. Watch its shadow shrink as a patch of plane opens between the two arrows. One multiplication can hold both.</p>
+    </div>
+    <div class="cf-product">
+      <canvas id="cf-plane" role="img" aria-label="A gold arrow and a blue arrow span a glowing parallelogram. The dotted line drops onto the blue axis."></canvas>
+      <div class="cf-measures">
+        <div><span>Shadow along blue</span><output id="cf-shadow" for="cf-angle">+0.50</output></div>
+        <div><span>Signed area</span><output id="cf-area" for="cf-angle">+0.87</output></div>
+      </div>
+    </div>
+    <div class="cf-drive">
+      <label for="cf-angle">Angle of the gold arrow <output id="cf-degrees" for="cf-angle">60°</output></label>
+      <input type="range" id="cf-angle" min="-180" max="180" step="1" value="60">
+      <div class="cf-buttons">
+        <button type="button" class="cf-main" id="cf-play">Play</button>
+        <button type="button" data-cf-angle="0">0°</button>
+        <button type="button" data-cf-angle="90">90°</button>
+        <button type="button" data-cf-angle="-60">−60°</button>
+      </div>
+      <p class="cf-small">Drag the gold tip or use the slider. Both arrows have length one.</p>
+    </div>
+  </header>
+
+  <section class="cf-band" id="cf-product">
+    <div class="cf-wrap">
+      <div class="cf-index">01 &nbsp; / &nbsp; The geometric product</div>
+      <h2>Which way round the patch?</h2>
+      <div class="cf-split">
+        <div>
+          <p>The blue arrow is <em>a</em>. The gold arrow is <em>b</em>. Walk around the patch starting along blue, then try starting along gold. You enclose the same area in the opposite direction.</p>
+          <p>We call a patch with a size and an orientation a <strong>bivector</strong>. The little plane symbol <em>xy</em> means a unit square swept from the horizontal direction <em>x</em> towards the vertical direction <em>y</em>.</p>
+        </div>
+        <div class="cf-challenge">
+          <h3>Predict the swap</h3>
+          <p>At 60°, which part of the product changes sign if you multiply in the opposite order?</p>
+          <div class="cf-buttons" role="group" aria-label="Predict which part changes sign">
+            <button type="button" data-cf-guess="number">The number</button>
+            <button type="button" data-cf-guess="area">The area term</button>
+            <button type="button" data-cf-guess="both">Both</button>
+          </div>
+          <p id="cf-prediction" role="status">Choose a prediction to compare the two walks at 60°.</p>
+        </div>
+      </div>
+      <div class="cf-lens">
+        <div class="cf-buttons" role="group" aria-label="Combine the two orders">
+          <button type="button" data-cf-mix="ab" aria-pressed="true">Blue first · ab</button>
+          <button type="button" data-cf-mix="ba" aria-pressed="false">Gold first · ba</button>
+          <button type="button" data-cf-mix="symmetric" aria-pressed="false">Half the sum</button>
+          <button type="button" data-cf-mix="alternating" aria-pressed="false">Half the difference</button>
+        </div>
+        <div class="cf-lens-body">
+          <canvas id="cf-walk" role="img" aria-label="Two walks around the same parallelogram"></canvas>
+          <div>
+            <div class="cf-small" id="cf-operation">Blue followed by gold</div>
+            <div id="cf-result" class="cf-expression" aria-live="polite"></div>
+            <div id="cf-bars"></div>
+            <p id="cf-explain"></p>
+          </div>
+        </div>
+        <label for="cf-angle2">Change the angle again <output id="cf-degrees2" for="cf-angle2"></output></label>
+        <input id="cf-angle2" type="range" min="-180" max="180" value="60" step="1">
+      </div>
+      <div class="cf-split cf-proofline">
+        <div>
+          <h3>Where did the minus sign come from?</h3>
+          <p>We use the convention in our Foundation proofs. Each perpendicular unit basis arrow squares to −1. That makes the number part of the product the <em>negative</em> of the ordinary Euclidean dot product. The shadow itself still points the same way.</p>
+          <p>Other books start with a square of +1. Check which convention you are reading before comparing signs.</p>
+        </div>
+        <div class="math-block" id="eq-cf-product">
+          <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · Cl(0, 3)</span></div>
+          $$
+          \htmlData{symbol=cf_ab}{\htmlClass{eq-symbol state}{ab}}
+          =-\htmlData{symbol=cf_dot}{\htmlClass{eq-symbol param}{a\cdot b}}
+          +\htmlData{symbol=cf_wedge}{\htmlClass{eq-symbol struct}{a\wedge b}}
+          $$
+          <p class="eq-prompt">Select the dot and the wedge. Then isolate each using the buttons above.</p>
+          <div class="eq-detail"></div>
+        </div>
+      </div>
+      <details class="cf-fold">
+        <summary>Derive the split from one rule</summary>
+        <p>Every vector squares to minus its squared length in this convention. Expand the square of the sum, keeping both orders. Compare with the ordinary Euclidean length formula. The individual squares cancel, leaving the symmetric part. What remains is the antisymmetric part.</p>
+        <div class="math-block" id="eq-cf-polar">
+          <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · polarisation</span></div>
+          $$
+          \begin{aligned}
+          (a+b)^2 &amp;= a^2+ab+ba+b^2 \\
+          \htmlData{symbol=cf_sym}{\htmlClass{eq-symbol op}{\tfrac12(ab+ba)}} &amp;= -a\cdot b \\
+          \htmlData{symbol=cf_alt}{\htmlClass{eq-symbol op}{\tfrac12(ab-ba)}} &amp;= a\wedge b
+          \end{aligned}
+          $$
+          <p class="eq-prompt">Select either half. Adding the two halves gives back the original product.</p>
+          <div class="eq-detail"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="cf-wrap cf-part" id="cf-words">
+    <div class="cf-index">02 &nbsp; / &nbsp; The sign laboratory</div>
+    <h2>Can a plane square to minus one?</h2>
+    <p class="cf-lead">Take the unit plane <em>xy</em> twice. To simplify its square, put the letters in alphabetical order. Every swap of two different perpendicular arrows costs one minus sign. Every repeated neighbour collapses to −1.</p>
+    <div class="cf-bench">
+      <div class="cf-buttons" role="group" aria-label="Pick a product to simplify">
+        <button type="button" data-cf-word="xyxy" aria-pressed="true">Plane squared</button>
+        <button type="button" data-cf-word="xyyz">Two planes</button>
+        <button type="button" data-cf-word="zyx">Reverse volume</button>
+        <button type="button" data-cf-word="xyzxyz">Volume squared</button>
+      </div>
+      <div class="cf-workspace">
+        <div>
+          <div id="cf-algebra" class="cf-algebra" aria-live="polite"></div>
+          <div id="cf-moves" class="cf-buttons" role="group" aria-label="Choose the next legal step"></div>
+          <p id="cf-hint"></p>
+        </div>
+        <aside>
+          <h3>Keep the signs</h3>
+          <ol id="cf-history"></ol>
+        </aside>
+      </div>
+      <div class="cf-row">
+        <div class="cf-buttons" role="group" aria-label="Append a basis arrow to the original word">
+          <button type="button" data-cf-add="x">Append x</button>
+          <button type="button" data-cf-add="y">Append y</button>
+          <button type="button" data-cf-add="z">Append z</button>
+        </div>
+        <div class="cf-buttons">
+          <button type="button" id="cf-erase">Clear</button>
+          <button type="button" id="cf-undo">Undo</button>
+          <button type="button" id="cf-finish" class="cf-main">Show all steps</button>
+        </div>
+      </div>
+      <p class="cf-small">Build a new product with up to eight letters. Appending a letter starts from your original expression.</p>
+    </div>
+    <h3>How much geometry is left?</h3>
+    <p>The <strong>grade</strong> counts the distinct perpendicular directions left in a reduced basis product. Choose any example below to put it on the workbench. A sum of different grades is called a multivector.</p>
+    <div class="cf-grades" aria-label="Basis elements by grade">
+      <div data-cf-grade="0"><span>0 · Number</span><button type="button" data-cf-word="">1</button></div>
+      <div data-cf-grade="1"><span>1 · Arrow</span><button type="button" data-cf-word="x">x</button><button type="button" data-cf-word="y">y</button><button type="button" data-cf-word="z">z</button></div>
+      <div data-cf-grade="2"><span>2 · Plane</span><button type="button" data-cf-word="xy">xy</button><button type="button" data-cf-word="xz">xz</button><button type="button" data-cf-word="yz">yz</button></div>
+      <div data-cf-grade="3"><span>3 · Volume</span><button type="button" data-cf-word="xyz">xyz</button></div>
+    </div>
+    <p class="cf-small">A plane lives in grade two. Once you show that the unit plane squares to −1, you have found something that works like the imaginary unit inside real geometry.</p>
+  </section>
+
+  <section class="cf-band" id="cf-spin">
+    <div class="cf-wrap">
+      <div class="cf-index">03 &nbsp; / &nbsp; Rotors and spin</div>
+      <h2>One turn for the arrow.<br><em>Half a turn for the rotor.</em></h2>
+      <p class="cf-lead">Watch the gold tip travel around the blue globe. Its motion is controlled by the smaller dial. Stop at 360°. Where is the arrow? Where is the hand on the dial?</p>
+      <div class="cf-orbit">
+        <div>
+          <canvas id="cf-globe" role="img" aria-label="A three-dimensional globe and a dial showing a rotor’s half-angle"></canvas>
+          <p class="cf-small">Drag to turn the view. The dotted arrow is the start. The small dial tracks the rotor’s number and plane parts.</p>
+        </div>
+        <div class="cf-control">
+          <label for="cf-turn">Turn in space <output id="cf-turn-value" for="cf-turn"></output></label>
+          <input type="range" id="cf-turn" min="0" max="720" step="1" value="120">
+          <div class="cf-buttons">
+            <button type="button" id="cf-run" class="cf-main">Play</button>
+            <button type="button" data-cf-turn="0">0°</button>
+            <button type="button" data-cf-turn="360">360°</button>
+            <button type="button" data-cf-turn="720">720°</button>
+          </div>
+          <div class="cf-readout">
+            <span>Rotor R</span><div class="cf-value" id="cf-rotor"></div>
+            <span id="cf-object">Turned arrow</span><div class="cf-value" id="cf-image"></div>
+          </div>
+          <label class="cf-check"><input type="checkbox" id="cf-tilt" checked> Tilt the starting arrow</label>
+          <label class="cf-check"><input type="checkbox" id="cf-negate"> Use the opposite rotor, −R</label>
+          <label class="cf-check"><input type="checkbox" id="cf-left"> Remove the right factor</label>
+          <p class="cf-note" id="cf-spin-note"></p>
+          <label for="cf-view">Turn the view <output for="cf-view" id="cf-view-value"></output></label>
+          <input type="range" id="cf-view" min="-180" max="180" value="45" step="1">
+        </div>
+      </div>
+      <div class="cf-split cf-proofline">
+        <div>
+          <h3>Why is the arrow in the middle?</h3>
+          <p>A <strong>rotor</strong> here is a unit combination of a number and an oriented plane. To turn an arrow, multiply on the left by the rotor and on the right by its reverse. Each side contributes half of the turn in the plane. The perpendicular component stays put.</p>
+          <p>Try 120° with the tilt on. Remove the right factor. The answer now contains a volume term, <em>xyz</em>. The globe can only draw the arrow part. Put the right factor back and the extra grade cancels.</p>
+        </div>
+        <div class="math-block" id="eq-cf-spin">
+          <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · rotation in xy</span></div>
+          $$
+          \begin{aligned}
+          \htmlData{symbol=cf_R}{\htmlClass{eq-symbol state}{R}} &amp;= \cos\htmlData{symbol=cf_half}{\htmlClass{eq-symbol param}{\tfrac{\phi}{2}}}+\htmlData{symbol=cf_B}{\htmlClass{eq-symbol struct}{B}}\sin\tfrac{\phi}{2} \\
+          \htmlData{symbol=cf_action}{\htmlClass{eq-symbol op}{v'}} &amp;= Rv\htmlData{symbol=cf_reverse}{\htmlClass{eq-symbol op}{\widetilde R}}
+          \end{aligned}
+          $$
+          <p class="eq-prompt">Select B or the reverse to see how this turn is built.</p>
+          <div class="eq-detail"></div>
+        </div>
+      </div>
+      <details class="cf-fold">
+        <summary>Derive a rotation from two arrows</summary>
+        <p>Return to the first picture. Take the product in gold-first order and negate it. Because a unit arrow squares to −1, its inverse is its negative. This product gives the rotor for twice the angle between the arrows.</p>
+        <div class="math-block" id="eq-cf-double">
+          <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · unit arrows in xy</span></div>
+          $$
+          \begin{aligned}
+          \htmlData{symbol=cf_pair}{\htmlClass{eq-symbol state}{-ba}} &amp;= \cos\theta + B\sin\theta \\
+          Rx\widetilde R &amp;= x\cos(2\theta)+y\sin(2\theta)
+          \end{aligned}
+          $$
+          <p class="eq-prompt">Select the product to connect the two experiments.</p>
+          <div class="eq-detail"></div>
+        </div>
+        <p>Multiply out the second line. The identities <em>Bx = y</em> and <em>xB = −y</em> give two equal cross terms. The coefficients are the familiar double-angle rules. With the starting arrow untilted, each full lap in space traces only half a lap on the rotor dial.</p>
+        <p>Send your angle to the globe. If the angle is negative, we add 720° after doubling it. This keeps the same rotor on a dial that starts at zero.</p>
+        <button type="button" id="cf-transfer">Use my two arrows on the globe ↑</button>
+      </details>
+      <p class="cf-insight">At 360° the rotor is −1. At 720° it is +1 again. Both give the same final orientation. We call this a <strong>double cover</strong>.</p>
+      <p>For a spin-half quantum state a complete turn contributes a minus sign. A phase shared by the whole state is unobservable on its own. A relative sign can matter when two paths interfere. The globe illustrates the geometry of this transformation. It is a classical vector, with no claim that a particle spins like a tiny ball.</p>
+    </div>
+  </section>
+
+  <section class="cf-wrap cf-part" id="cf-order">
+    <div class="cf-index">04 &nbsp; / &nbsp; Three dimensions</div>
+    <h2>What if the turns trade places?</h2>
+    <p class="cf-lead">Start along x. A quarter turn in the xy plane sends x to y. A quarter turn in the yz plane sends y to z. Try both orders. In one of them, the first turn leaves the arrow exactly where it began.</p>
+    <div class="cf-orbit">
+      <div><canvas id="cf-routes" role="img" aria-label="Two orders of the same pair of rotations starting at x"></canvas>
+        <p class="cf-small">Both paths start along x. The first step reaches the hollow marker. The solid tip marks the finish. Drag the sphere to change the view.</p>
+      </div>
+      <div class="cf-control">
+        <label for="cf-step">Angle of each turn <output for="cf-step" id="cf-step-value"></output></label>
+        <input type="range" id="cf-step" min="0" max="180" value="90" step="1">
+        <div class="cf-buttons">
+          <button type="button" data-cf-step="0">0°</button>
+          <button type="button" data-cf-step="90">90°</button>
+          <button type="button" data-cf-step="180">180°</button>
+        </div>
+        <div class="cf-readout">
+          <span class="cf-gold">Gold · xy then yz</span><div class="cf-value" id="cf-first"></div>
+          <span class="cf-ice">Blue · yz then xy</span><div class="cf-value" id="cf-second"></div>
+        </div>
+        <p id="cf-order-note"></p>
+        <button type="button" id="cf-show-products" aria-expanded="false" aria-controls="cf-products">Compare the two rotors</button>
+        <div id="cf-products" hidden></div>
+      </div>
+    </div>
+    <details class="cf-fold">
+      <summary>See why the last turn multiplies on the left</summary>
+      <p>Let P make the first turn and Q the second. The reverse of a product reverses the order. Reading from the arrow outwards, each pair of matching factors carries out one turn.</p>
+      <div class="math-block" id="eq-cf-order">
+        <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · composition</span></div>
+        $$
+        Q(Pv\widetilde P)\widetilde Q =
+        \htmlData{symbol=cf_order}{\htmlClass{eq-symbol struct}{(QP)}}v\widetilde{(QP)}
+        $$
+        <p class="eq-prompt">Select the combined rotor. Try 180° in both planes to see a pair of opposite signs.</p>
+        <div class="eq-detail"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="cf-band" id="cf-frame">
+    <div class="cf-wrap">
+      <div class="cf-index">05 &nbsp; / &nbsp; The Mother Primitive</div>
+      <h2>How can two places agree?</h2>
+      <p class="cf-lead">Two sites record a phase. Each uses its own reference frame. To compare them, the left site needs a rule for translating what the right site sends. Change the right frame and watch which numbers move.</p>
+      <div class="cf-orbit">
+        <div><canvas id="cf-bond" role="img" aria-label="Coefficients of a local rotor, a translating link and their product"></canvas>
+          <p class="cf-small">Each row is one even element. Its four signed components are a number and three oriented planes. Bars to the left of centre are negative.</p>
+        </div>
+        <div class="cf-control">
+          <label for="cf-phase">Signal phase <output for="cf-phase" id="cf-phase-value"></output></label>
+          <input type="range" id="cf-phase" min="-180" max="180" step="1" value="90">
+          <label for="cf-gauge">Change the right frame <output for="cf-gauge" id="cf-gauge-value"></output></label>
+          <input type="range" id="cf-gauge" min="-180" max="180" step="1" value="60">
+          <label class="cf-check"><input type="checkbox" checked id="cf-compensate"> Translate the link too</label>
+          <div class="cf-buttons">
+            <button type="button" id="cf-align">Align the signal</button>
+            <button type="button" id="cf-relabel">Half turn of the frame</button>
+          </div>
+          <div class="cf-readout">
+            <span>Agreement before → after</span><div class="cf-value" id="cf-score"></div>
+            <span>Energy of this directed bond</span><div class="cf-value" id="cf-energy"></div>
+          </div>
+          <p id="cf-gauge-note"></p>
+        </div>
+      </div>
+      <div class="cf-split cf-proofline">
+        <div>
+          <h3>Find the cancellation</h3>
+          <p>At the right site the new coordinates are <em>gv</em>. The link must now undo that change before carrying the signal to the left. Its new value is the original link multiplied on the right by the reverse of <em>g</em>.</p>
+          <p>The right phase uses the xy plane. The change of frame uses yz. Each slider measures the angle <em>inside the rotor</em>, just like the small dial earlier. We are multiplying states and links directly here.</p>
+        </div>
+        <div class="math-block" id="eq-cf-bond">
+          <div class="eq-status-row"><span class="status-pill identity">Algebraic identity · one directed link</span></div>
+          $$
+          \begin{aligned}
+          (L\widetilde g)(gv) &amp;= L\htmlData{symbol=cf_cancel}{\htmlClass{eq-symbol op}{(\widetilde g g)}}v=Lv \\
+          \htmlData{symbol=cf_energy}{\htmlClass{eq-symbol state}{H_{ij}}} &amp;= -\htmlData{symbol=cf_K}{\htmlClass{eq-symbol param}{K_{ij}}}\,\htmlData{symbol=cf_trace}{\htmlClass{eq-symbol struct}{T}}(\widetilde u\,\htmlData{symbol=cf_L}{\htmlClass{eq-symbol op}{L}}v)
+          \end{aligned}
+          $$
+          <p class="eq-prompt">Select the cancelling pair and the trace. Try leaving the link unchanged.</p>
+          <div class="eq-detail"></div>
+        </div>
+      </div>
+      <p>The left reference is one. The link starts at −30° in xy, so a 30° signal gives perfect agreement. The energy adds a minus sign and weights each directed comparison. Here we inspect one term at unit weight. In <a href="{{ROOT}}/physics/primitive/">the Mother Primitive experiment</a> you can let the coupling itself adapt.</p>
+    </div>
+  </section>
+
+  <section class="cf-wrap cf-part" id="cf-proof">
+    <div class="cf-index">06 &nbsp; / &nbsp; Inspect the mathematics</div>
+    <h2>Where the proofs begin</h2>
+    <p>The drawings and decimal readouts are numerical illustrations. These links open specific declarations in the site’s pinned Foundation snapshot. Each proof has its own assumptions.</p>
+    <div class="cf-links">
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherEnergy_cl02_eq_kuramoto"><span>Lean 4 · exact identity</span><strong>From planes to phase clocks ↗</strong>With ordinary phase states and identity links, the Clifford energy reduces to the Kuramoto energy.</a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherPrimitive_specializes_u1_and_su2"><span>Lean 4 · exact specialisations</span><strong>From the plane to three dimensions ↗</strong>The even parts in two and three dimensions recover complex numbers and quaternions. Plane rotors commute. Three-dimensional rotors can fail to commute.</a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung2.BellChshTsirelsonAndSpinDoubleCover.su2_quaternion_so3_double_cover_kernel_surjectivity_and_spinor_rotation"><span>Lean 4 · double cover</span><strong>Two signs, one rotation ↗</strong>Unit quaternions cover the three-dimensional rotation group. The two preimages of a rotation differ by sign.</a>
+      <a href="{{ROOT}}/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherPrimitive_gauge_and_holonomy_invariant"><span>Lean 4 · gauge invariance</span><strong>Energy and closed paths ↗</strong>Changing the site coordinates and all their links together preserves the energy and the trace of a closed path under the stated trace and reversion conditions.</a>
+    </div>
+    <p>These results connect several mathematical descriptions. A further claim about which physical systems realise them needs experimental evidence.</p>
+    <nav class="cf-out" aria-label="Continue learning">
+      <a href="{{ROOT}}/physics/rotation/">← Rotations</a>
+      <a href="{{ROOT}}/curriculum/studio/clifford/">Build the algebra step by step →</a>
+    <a href="{{ROOT}}/data/physics/guides/clifford.json">Guide for an agent ↗</a>
+      <a href="{{ROOT}}/physics/primitive/">The Mother Primitive →</a>
+    </nav>
+  </section>
+</article>

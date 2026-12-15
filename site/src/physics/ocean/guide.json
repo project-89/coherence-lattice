@@ -1,0 +1,37 @@
+{
+  "title": "An ocean of clocks",
+  "question": "Where does a wave begin?",
+  "lead": "Every light is a turning hand. Drag a finger through an ocean of clocks, zoom in on a single link and compare two copies of the same experiment. The adaptive copy changes its links. The control holds them fixed.",
+  "activities": [
+    {
+      "title": "Find the first nudge",
+      "try": "Choose Turn one clock in the field guide. The hands begin together, then one is turned. Press Step once. Compare its four nearest neighbours to the diagonal ones.",
+      "notice": "Only the nudged hand and its four nearest neighbours deviate from their undisturbed motion in a single step. Each clock reads the old state of its immediate neighbours."
+    },
+    {
+      "title": "Let order appear",
+      "try": "Select Scatter and play. Watch from above. Compare with Tides and look for structure present even before the first update.",
+      "notice": "The initial waves in Tides were supplied. In Scatter, local patterns form as the initially scattered hands interact. The animation alone cannot establish any advantage over fixed links."
+    },
+    {
+      "title": "Change one rule",
+      "try": "Choose Run the comparison. Advance one step at a time. Inspect Difference before and after the second step, then play. Switch to Zoom in and compare the two hands at the same site.",
+      "notice": "The copies agree on their first phase update. New link strengths can affect directions from the second step onwards. The coral hand is the fixed control. The difference view magnifies small gaps."
+    },
+    {
+      "title": "Hear one pair",
+      "try": "Zoom in, choose Hear pair and tap one clock. Compare with a region keeping nearly the same time. Pause to silence the tones.",
+      "notice": "Two sine tones track instantaneous turning speeds. A small frequency difference produces beats. Sound translates the computed motion into a range we can hear."
+    }
+  ],
+  "limits": "This is an illustrative square grid with open edges and the same explicit update as the introductory journey. The two copies receive identical inputs. Height encodes direction. Overlapping points share pixels. Every site is drawn in the overview and both full grids update during local inspection. The simulation makes no claim about the origin of matter, water waves or an adaptive advantage.",
+  "links": [
+    ["Work through the two-clock maths","/curriculum/studio/oscillators/"],
+    ["From oscillators to the universe", "/physics/journey/"],
+    ["Derive the learning threshold","/curriculum/studio/clr/#derive"],
+    ["The living vacuum", "/physics/vacuum/"],
+    ["The Coherence Learning Rule", "/foundations/sections/03-clr.html"],
+    ["Read the update rule", "/js/physics/universe-model.js"],
+    ["Inspect the experiment", "/js/physics/ocean-model.js"]
+  ]
+}

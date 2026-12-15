@@ -50,6 +50,7 @@
           "open": false,
           "items": [
             { "route": "curriculum/index.html", "label": "Full syllabus", "isHub": true },
+            { "route": "curriculum/studio/index.html", "label": "The maths studio", "isHub": true },
             { "route": "curriculum/workshop/index.html", "label": "Equation workshop", "isHub": true },
             { "route": "curriculum/map/index.html", "label": "Planned courses", "isHub": true },
             {

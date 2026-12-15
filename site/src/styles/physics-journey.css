@@ -145,3 +145,8 @@
   .pj-jump {gap:6px 14px;font-size:.81rem}
   .pj-taster {display:grid}
 }
+.pj-studio{display:flex;align-items:center;justify-content:flex-start;gap:12px 26px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:20px 0;margin:24px 0;font:500 .96rem/1.5 var(--font-ui)}
+.journey-doors+.pj-studio{margin-top:calc(-1 * clamp(48px,7vw,86px));border-top:0;margin-bottom:50px}
+.pj-studio a{text-decoration:none}
+.pj-studio a:first-child{margin-right:auto;color:var(--brass)}
+@media(max-width:640px){.pj-studio a:first-child{flex-basis:100%}}

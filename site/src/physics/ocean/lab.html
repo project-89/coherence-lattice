@@ -1,0 +1,179 @@
+<section class="ocean" id="ocean" aria-label="A live experiment with coupled clocks">
+  <header class="oc-mast">
+    <div class="oc-intro">
+      <div class="oc-overline"><span class="oc-spark" aria-hidden="true"></span><span id="oc-count">262,144</span> oscillators</div>
+      <h1>An <em>ocean</em> of clocks</h1>
+    </div>
+    <div class="oc-views" role="group" aria-label="View the matched experiments">
+      <button type="button" data-oc-arm="live" aria-pressed="true">Adaptive</button>
+      <button type="button" data-oc-arm="fixed" aria-pressed="false">Fixed links</button>
+      <button type="button" data-oc-arm="difference" aria-pressed="false">Difference</button>
+    </div>
+  </header>
+
+  <div class="oc-stage">
+    <canvas id="oc-sea" width="1440" height="760" tabindex="0" role="img"
+      aria-label="A grid of turning hands. Drag or tap to turn a patch. Arrow keys select a clock. Press Enter to nudge it."
+      aria-describedby="oc-hint oc-progress oc-reading">The ocean shows the changing angles of coupled clocks. Read the guide below for a description of the experiment.</canvas>
+    <div class="oc-meter" id="oc-meter" hidden>
+      <span id="oc-cell">Clock</span>
+      <span>Link <output id="oc-link" aria-live="off">1.000</output></span>
+      <span>Pull <output id="oc-pull" aria-live="off">0.00</output></span>
+      <button type="button" id="oc-audio" aria-label="Hear pair" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+        <span>Hear pair</span>
+      </button>
+    </div>
+    <div class="oc-tick" id="oc-progress">Step <span id="oc-ticks">0</span></div>
+    <div class="oc-detail" id="oc-reading"></div>
+  </div>
+
+  <div class="oc-deck">
+    <p id="oc-hint">Drag through the lights. Each clock feels only its neighbours.</p>
+    <div class="oc-strip">
+      <div class="oc-buttons" role="group" aria-label="Playback">
+        <button type="button" id="oc-play" aria-label="Play" title="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="oc-playing" d="M8 5v14M16 5v14"/><path class="oc-paused" d="M7 4l13 8-13 8z"/></svg>
+        </button>
+        <button type="button" id="oc-step" aria-label="Advance one step" title="Advance one step">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14"/></svg>
+        </button>
+        <button type="button" id="oc-reset" aria-label="Reset both experiments" title="Reset both experiments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <label class="oc-seed">
+        <select id="oc-scene" aria-label="Starting pattern">
+          <option value="tides">Tides</option>
+          <option value="twins">Vortex pair</option>
+          <option value="scatter">Scatter</option>
+          <option value="level">In unison</option>
+        </select>
+      </label>
+      <div class="oc-buttons oc-looks" role="group" aria-label="Inspect the lattice">
+        <button type="button" id="oc-zoom" aria-pressed="false" title="Inspect nearby clocks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+          <span>Zoom in</span>
+        </button>
+        <button type="button" id="oc-flat" aria-label="Overhead view" aria-pressed="false" title="Look straight down">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-7 9 7-9 7zM3 16l9 7 9-7"/></svg>
+          <span>Overhead</span>
+        </button>
+      </div>
+      <div class="oc-buttons oc-more">
+        <button type="button" id="oc-config" aria-controls="oc-panel" aria-expanded="false" title="Field settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+          <span>Settings</span>
+        </button>
+        <button type="button" id="oc-full" aria-label="Enter full screen" title="Enter full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <a class="oc-learn" href="#ocean-guide">How it works <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <aside id="oc-panel" aria-label="Field settings" hidden>
+    <div class="oc-panel-head"><strong>Field settings</strong><button type="button" id="oc-close" aria-label="Close settings">×</button></div>
+    <label for="oc-scale">Clocks per field
+      <select id="oc-scale">
+        <option value="64">4,096</option><option value="256">65,536</option><option value="512" selected>262,144</option><option value="768">589,824</option>
+      </select>
+    </label>
+    <label for="oc-strength">Starting link
+      <select id="oc-strength"><option value="0.2">0.2 · gentle</option><option value="1" selected>1 · standard</option><option value="2.5">2.5 · strong</option></select>
+    </label>
+    <p>Changing either restarts both fields. Larger fields take longer per step.</p>
+    <label for="oc-spread">Speed variation <output id="oc-spread-val" aria-live="off">0.35</output></label>
+    <input type="range" id="oc-spread" min="0" max="1.20" step="0.05" value="0.35" aria-label="Variation in natural speeds">
+    <label for="oc-brush">Touch
+      <select id="oc-brush"><option value="single">One clock</option><option value="small" selected>Ripple</option><option value="wide">Wide ripple</option></select>
+    </label>
+    <p id="oc-speed-note">Speed and touch change the next interaction. Both fields receive the same input.</p>
+  </aside>
+  <p class="oc-quiet" id="oc-live" role="status"></p>
+</section>
+
+<article class="ocean-guide" id="ocean-guide">
+  <div class="oc-opening">
+    <div><div class="oc-number">A field guide</div>
+      <h2>Where does a wave begin?</h2>
+    </div>
+    <div>
+      <p>Follow one light. Underneath it is a clock, turning at its own pace. A nearby hand a little ahead pulls it forward. A hand a little behind slows it down. Each clock feels at most four neighbours.</p>
+      <p>We lift a point when its hand turns to the right. Gold marks the crest. The hand keeps turning and the point sinks into blue. Light gathers where points overlap. The clocks stay in place while the crest travels across them.</p>
+    </div>
+  </div>
+  <div class="oc-tries">
+    <section>
+      <div class="oc-number">01</div>
+      <h3>Find the first nudge</h3>
+      <p>Start all the hands together. Turn just one. Step once and look for the first clocks to feel it. Which four should move differently? Try another step.</p>
+      <button type="button" data-oc-try="nudge">Turn one clock <span aria-hidden="true">↑</span></button>
+    </section>
+    <section>
+      <div class="oc-number">02</div>
+      <h3>Let order appear</h3>
+      <p>In Tides, we supplied the wave at the start. Scatter gives each hand a different, reproducible angle. Press Play. Look down from above for small regions that begin to keep time together.</p>
+      <button type="button" data-oc-try="scatter">Scatter the hands <span aria-hidden="true">↑</span></button>
+    </section>
+    <section>
+      <div class="oc-number">03</div>
+      <h3>Change one rule</h3>
+      <p>Watch two copies of the same start. Each link in one copy can change. The other keeps every link fixed. Step twice. Switch to Difference and play. Where do their hands begin to part?</p>
+      <button type="button" data-oc-try="compare">Run the comparison <span aria-hidden="true">↑</span></button>
+    </section>
+  </div>
+  <details class="oc-method">
+    <summary>What does the computer calculate?</summary>
+    <p>Each clock has a direction, its phase. One step lasts 0.04 model time units. First we calculate every pull from the old angles and links. Then we advance all hands. Tap the coloured parts of the equation to read them.</p>
+    <div class="math-block" id="eq-ocean-motion">
+      <div class="eq-status-row"><span class="status-pill preliminary">Illustrative model · coupled phases</span></div>
+      $$
+      \htmlData{symbol=ocean_turn}{\htmlClass{eq-symbol state}{\dot\theta_i}}
+      =\htmlData{symbol=ocean_speed}{\htmlClass{eq-symbol param}{\omega_i}}+
+      \sum_{j\sim i}\htmlData{symbol=ocean_link}{\htmlClass{eq-symbol struct}{K_{ij}}}
+      \htmlData{symbol=ocean_pull}{\htmlClass{eq-symbol op}{\sin(\theta_j-\theta_i)}}
+      $$
+      <div class="eq-detail"></div>
+    </div>
+    <p>The pull displayed in Zoom is the signed contribution of the highlighted horizontal link alone. The highlighted clock also receives its own drive and all the other pulls. Opposite edges of the field are separate.</p>
+    <p>In the adaptive copy, the Coherence Learning Rule changes each link according to the agreement it sees and a cost for maintaining strength. The fixed control skips this update.</p>
+    <div class="math-block" id="eq-ocean-clr">
+      <div class="eq-status-row"><span class="status-pill preliminary">Illustrative model · adaptive links</span></div>
+      $$
+      \htmlData{symbol=ocean_drift}{\htmlClass{eq-symbol state}{\dot K_{ij}}}
+      =0.65\left[
+      \htmlData{symbol=ocean_response}{\htmlClass{eq-symbol op}{R_0(K_{ij})}}
+      \htmlData{symbol=ocean_agree}{\htmlClass{eq-symbol struct}{\cos(\theta_j-\theta_i)}}
+      -\htmlData{symbol=ocean_cost}{\htmlClass{eq-symbol param}{0.25K_{ij}}}
+      \right]
+      $$
+      <div class="eq-detail"></div>
+    </div>
+    <p>In unison starts every clock at zero with a speed of 1.32. An untouched copy would keep that speed exactly. We count a hand as changed when it differs from that reference by more than a millionth of a radian. Zoom marks those hands with a gold halo.</p>
+    <p>The response is the ratio of modified Bessel functions I₁ and I₀. We use a linearly interpolated table. The two fields use the same explicit Euler step. Their first phase update is identical because the initial link strengths agree. Only subsequent steps can carry the effects of adaptation into the angles.</p>
+  </details>
+  <details class="oc-method">
+    <summary>What is supplied, and what can we learn?</summary>
+    <p>We choose the initial waves in Tides and the two windings in Vortex pair. Scatter uses a fixed pseudorandom seed. In unison gives every hand the same direction and speed. We supply the graph, the natural speeds and your touches. What unfolds after that follows the equations.</p>
+    <p>The grid is a flat square. Depth, hue and glow help you see direction and density. Fine brightness variations follow the supplied speed pattern. The overview draws every site. Several may share a screen pixel or hide behind each other. Overhead removes the height effect. Zoom shows only a small patch while both full fields keep updating.</p>
+    <p>Difference compares each pair of corresponding angles by the shortest distance around the circle. Warm light reveals disagreement. Its intensity exaggerates small gaps and saturates. In Zoom a coral hand shows the fixed copy. A difference establishes sensitivity to changing links. It cannot say which system is better without a task.</p>
+    <p>We keep the mesh spacing and the update rule fixed as the field grows. These are different systems. This demonstration does not simulate water, matter or the origin of the universe.</p>
+  </details>
+  <details class="oc-method">
+    <summary>Touch, keyboard and sound</summary>
+    <p>Tap or drag to turn the nearest visible clocks in both fields. Each dab turns the centre by 2.45 radians with a smooth falloff inside the brush. In Zoom a tap selects a single clock and turns it. Use the arrow keys on the field to inspect without disturbing it, Shift and an arrow to move eight places and Enter to turn only the selected hand.</p>
+    <p>In Zoom, Hear pair plays two quiet sine tones. Pitch follows the instantaneous speed of the selected clock and its horizontal neighbour. In Difference the tones instead compare the same clock across copies. Equal speeds sound together and nearby speeds beat against each other. A speed of 1.32 radians per model time unit plays at 220 Hz. Each extra radian per unit adds 4 Hz. Pausing silences them.</p>
+  </details>
+  <nav class="oc-paths" aria-label="Continue exploring">
+    <a href="{{ROOT}}/curriculum/studio/oscillators/">Work through the two-clock maths →</a>
+    <a href="{{ROOT}}/curriculum/studio/clr/#derive">Derive the learning threshold →</a>
+    <a href="{{ROOT}}/data/physics/guides/ocean.json">Guide for your agent ↗</a>
+    <a href="{{ROOT}}/physics/journey/">From oscillators to the universe</a>
+    <a href="{{ROOT}}/physics/vacuum/">The living vacuum</a>
+    <a href="{{ROOT}}/foundations/sections/03-clr.html">The Coherence Learning Rule</a>
+    <a href="{{ROOT}}/js/physics/universe-model.js">Read the update rule</a>
+    <a href="{{ROOT}}/js/physics/ocean-model.js">Inspect the experiment</a>
+  </nav>
+</article>

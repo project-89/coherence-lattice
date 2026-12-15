@@ -1,3 +1,4 @@
+import { gallery, chapterLaunch, studioDoors } from './immersive.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { earlyChapters, earlyLab } from '../src/physics/first-light.mjs';
@@ -52,7 +53,7 @@ export const journeyCards = `<section id="journeys" class="journey-doors" aria-l
   <div class="chapter-label">Choose a way in</div><h2 id="journey-heading">Three journeys, <em>one question.</em></h2>
   <p>How does matter come to understand the world it belongs to?</p>
   <div>${paths.map(p=>`<a href="${link(p.url)}">${engraving(p.id)}<strong>${p.title} ↗</strong><span>${p.line}</span></a>`).join('')}</div>
-</section>`;
+</section>${studioDoors}`;
 
 const label = (url, text) => `<a href="${link(url)}">${esc(text)}</a>`;
 const nav = () => `<nav class="pj-crumb" aria-label="Journeys">${label('/learn/#journeys','← Three journeys')}${label('/curriculum/#courses','Full syllabus')}${label('/study/','Plan my study')}</nav>`;
@@ -70,6 +71,7 @@ function page(url,title,description,body,{script,guide='/data/journeys.json',sty
 }
 
 export function journeyHead(meta,relPath,srcDir) {
+  if(relPath==='demos/index.html')return '<link rel="stylesheet" href="{{ROOT}}/styles/studio.css">\n';
   if(!meta.journeyGuide && !['learn/index.html','curriculum/index.html'].includes(relPath)) return '';
   const css = ['physics-journey',meta.style].filter(Boolean).map(name=>{
     if (!fs.existsSync(path.join(srcDir,'styles',name+'.css'))) throw Error('Missing styles for '+name);
@@ -85,7 +87,7 @@ function chapterBody(chapters,i,html,origin) {
     <header class="pj-opening">
       <a class="chapter-label" href="${link(physics)}#chapters">${c.slug==='cosmic-dawn'?'Interlude':markers[i]} &nbsp; / &nbsp; ${esc(c.title)}</a>
       <h1>${esc(c.question)}</h1><p>${esc(c.lead)}</p>
-      <nav class="pj-jump" aria-label="Chapter shortcuts"><a href="#lesson-1">Walk me through it ↓</a><a href="#evidence">What is established?</a></nav>
+      <nav class="pj-jump" aria-label="Chapter shortcuts"><a href="#lesson-1">Walk me through it ↓</a><a href="#evidence">What is established?</a>${chapterLaunch(c.slug)}</nav>
     </header>
     <section class="physics-lab" id="lab" aria-label="Interactive experiment">${html}</section>
     <section class="pj-walk" id="walk" aria-label="Guided experiments">
@@ -124,6 +126,7 @@ function indexBody(chapters,universe) {
   <nav class="pj-taster" aria-label="Featured experiments">${[
     ['cosmic-dawn','Follow the first light'],['particles','Make a particle pair'],['black-holes','Fall into a black hole'],['periodic-table','Discover the elements']
   ].map(([slug,text])=>label('/physics/'+slug+'/',text+' ↗')).join('')}</nav>
+  ${studioDoors}
   <div class="pj-invitation"><div><div class="chapter-label">A place to begin</div><h2>How far can one idea <em>take us?</em></h2></div>
     <div><p>You can start with a swing or jump straight into a black hole. Each stop gives you something to change and a prediction to test. Open the mathematics when you’re curious. Touch a coloured symbol to learn how to pronounce it.</p>
     <p>Sometimes a model survives the experiment. Sometimes it fails. Learning to tell the difference is part of the journey.</p>
@@ -184,7 +187,7 @@ export function buildJourneys(src,dist,guide,origin) {
     pages.push(existingJourney(p,courses));
     return {...p,courses:courses.map(c=>({id:c.id,question:c.question,lessons:c.lessons.map(l=>l.url)}))};
   });
-  write('/data/journeys.json',{version:1,
+  write('/data/journeys.json',{version:1,immersive:gallery(src,dist,pages),studio:'/data/studio.json',
     instructions:['Choose a journey with the learner. Fetch one chapter guide or use /data/curriculum.json for individual course lessons.',
       'Ask for a prediction before try. Wait for an observation before discussing notice. Offer the next experiment or a deeper source.',
       'Distinguish known, proposal and evidence. A visual analogy does not establish a physical mechanism. Never invent a measurement.'],

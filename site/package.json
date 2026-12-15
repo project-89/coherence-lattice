@@ -10,6 +10,7 @@
     "check:sync": "node scripts/check_sync.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test scripts/paper_manifest.test.mjs scripts/test_*.mjs && node src/js/fiedler.test.mjs && node src/js/math.test.mjs && node scripts/check_site_destinations.mjs",
+    "qa:studio": "node qa/studio.mjs && node qa/studio.mjs --desktop && node qa/elements.mjs",
     "qa:physics": "node qa/physics.mjs",
     "qa:academy": "node qa/academy.mjs",
     "qa:workshop": "node qa/workshop.mjs",

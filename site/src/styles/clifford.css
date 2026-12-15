@@ -1,0 +1,191 @@
+.page.wide:has(> #clifford),.page.wide:has(#clifford) {
+  max-width:none;
+  width:100%;
+  padding:0;
+}
+#clifford {
+  --bg:#071523;--surface:#0b2032;--ice:#91e9ec;--gold:#ffdb9f;--paper:#fff8ea;
+  --accent:var(--ice);--brass:var(--gold);--text-soft:#bbceda;--text:#d9e8ee;
+  --text-dim:#a6c0ce;--rule:#97cfe638;--rule-strong:#97cfe665;
+  --status-identity:var(--ice);--status-proven:#c5daad;--status-preliminary:#ffbb93;
+  --font-cf-display:var(--font-display, Georgia, serif);
+  --font-cf-ui:var(--font-ui, system-ui, sans-serif);
+  background:radial-gradient(ellipse 51% 710px at 76% 220px,#16384980,transparent),var(--bg);
+  color:var(--text);
+  font:400 clamp(1rem,1.27vw,1.1rem)/1.64 var(--font-cf-ui);
+  color-scheme:dark;
+  overflow-x:clip;
+}
+.cf * {box-sizing:border-box}
+.cf [hidden]{display:none!important}
+.cf [id] {scroll-margin-top:calc(var(--topbar-h,66px) + 20px)}
+.cf-wrap {margin-inline:auto;width:min(88vw,1180px)}
+.cf-nav,.cf-nav div,.cf-row,.cf-out,.cf-buttons {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.cf-nav,.cf-row,.cf-out {justify-content:space-between}
+.cf-nav {border-bottom:1px solid var(--rule);padding-block:1.1rem;font-size:.89rem}
+.cf-nav div {gap:clamp(1rem,2vw,2rem)}
+#clifford a {color:var(--ice);text-underline-offset:4px}
+#clifford nav a {text-decoration:none;border:none;color:#d4e6f0}
+#clifford a:hover {color:var(--gold)}
+#clifford :is(a,button,summary,input):focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#clifford p {font:inherit;letter-spacing:0;color:var(--text);text-indent:0;margin:.72em 0;max-width:67ch}
+#clifford strong {font-weight:590;color:var(--paper)}
+#clifford :is(h1,h2,h3) {
+  color:var(--paper);font-family:var(--font-cf-display);font-weight:405;line-height:1.075;
+  letter-spacing:-.034em;margin:.26em 0 .4em; padding:0; border:none; text-wrap:balance;
+}
+#clifford h1 {font-size:clamp(3rem,5.85vw,5.9rem);line-height:1.01}
+#clifford h2 {font-size:clamp(2.4rem,4.45vw,4.25rem);max-width:26ch}
+#clifford h3 {font-size:clamp(1.65rem,2.5vw,2.3rem)}
+#clifford :is(h1,h2) em {font-weight:385;color:var(--gold)}
+#clifford .cf-lead,#clifford .cf-intro p {font-size:clamp(1.05rem,1.5vw,1.29rem);line-height:1.52;color:#d2e3ed}
+.cf-eyebrow,.cf-index,.cf-measures span,.cf-readout span {
+  font:560 .73rem/1.4 var(--font-cf-ui);text-transform:uppercase;letter-spacing:.13em;color:var(--gold)
+}
+.cf-eyebrow,.cf-index {display:flex;align-items:center;gap:14px}
+.cf-eyebrow::before,.cf-index::before {content:"";height:1px;width:36px;background:var(--gold)}
+#clifford .cf-small {color:var(--text-soft);font:400 .88rem/1.45 var(--font-cf-ui)}
+.cf-hero {
+  display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+  grid-template-areas:"intro product" "drive product";
+  align-items:end;column-gap:clamp(24px,4vw,65px);padding-block:clamp(38px,5vh,96px) clamp(50px,6.6vw,100px)
+}
+.cf-intro {grid-area:intro}
+.cf-drive {grid-area:drive;align-self:start;padding-top:1.2rem}
+.cf-product {grid-area:product;align-self:center;min-width:0}
+#clifford canvas {
+  border:0;box-shadow:none;border-radius:0;display:block;width:100%;max-width:100%;margin:0;
+  background:transparent;user-select:none;
+}
+#cf-plane {aspect-ratio:1.28;cursor:crosshair;touch-action:pan-y pinch-zoom}
+.cf-measures {display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.cf-measures div+div {border-left:1px solid var(--rule-strong)}
+.cf-measures span {display:block;letter-spacing:.09em;color:var(--text-soft);font-size:clamp(.69rem,1vw,.79rem)}
+#clifford .cf-measures output {
+  color:var(--ice);font:400 clamp(2rem,3vw,3.1rem)/1.2 var(--font-cf-display);font-variant-numeric:tabular-nums;
+}
+#clifford .cf-measures div+div output {color:var(--gold)}
+#clifford label {display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:#deedf4;font:.97rem/1.4 var(--font-cf-ui);margin:0}
+#clifford .cf-check {justify-content:flex-start;padding:.4rem 0;cursor:pointer}
+#clifford output {color:var(--gold);font-weight:550;font-variant-numeric:tabular-nums}
+#clifford input {accent-color:var(--ice);cursor:pointer}
+#clifford input[type="range"] {appearance:auto;height:35px;padding:0;margin:.25rem 0 .58rem;background:transparent;width:100%;display:block}
+#clifford input[type="checkbox"] {width:1.08rem;height:1.08rem;flex:none;margin:0}
+#clifford button {
+  background:#7dceff07;color:#e1eef3;border:1px solid var(--rule-strong);border-radius:2rem;
+  font:510 .91rem/1.3 var(--font-cf-ui);letter-spacing:0;text-transform:none;min-height:44px;
+  padding:.6rem clamp(.83rem,1.25vw,1.3rem);cursor:pointer;box-shadow:none;touch-action:manipulation;
+}
+#clifford button:is(:hover,[aria-pressed=true],[aria-expanded=true]) {border-color:var(--ice);color:var(--ice);background-color:#91e9ec15}
+#clifford button.cf-main {color:var(--bg);background:var(--ice);border-color:transparent;font-weight:640}
+#clifford button.cf-main:hover {background:#d5ffff}
+#clifford button:disabled {opacity:.5;cursor:default}
+.cf-band {background:linear-gradient(112deg,#0a2033,#081b2b);border-block:1px solid var(--rule)}
+.cf-part,.cf-band {padding-block:clamp(60px,7vw,110px)}
+.cf-split,.cf-orbit,.cf-workspace,.cf-lens-body {display:grid;align-items:center;gap:clamp(25px,5.5vw,85px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.cf-split {align-items:start}
+.cf-challenge {border-left:1px solid var(--rule-strong);padding-left:clamp(20px,3vw,55px)}
+#clifford :is(.cf-challenge p,.cf-control p,.cf-lens p,.cf-bench p) {font-size:.96rem;line-height:1.52}
+#clifford #cf-prediction {color:var(--gold)}
+.cf-lens,.cf-bench {padding:clamp(20px,3.2vw,44px);background:#031321;border:1px solid var(--rule);border-radius:1.55rem;margin-block:2.3rem}
+.cf-lens>.cf-buttons {justify-content:center}
+.cf-lens-body {margin:1rem 0}
+#cf-walk {aspect-ratio:1.72}
+.cf-expression,.cf-algebra {font:415 clamp(2rem,3.6vw,3.8rem)/1.3 var(--font-cf-display);letter-spacing:-.015em;color:var(--paper);font-variant-numeric:tabular-nums}
+.cf-bar {display:grid;grid-template-columns:7.8rem 1fr 4rem;align-items:center;gap:.7rem;font-size:.84rem;margin:.65rem 0}
+.cf-bar i {height:6px;background:#bfdeff17;border-radius:3px;position:relative}
+.cf-bar i::after {content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--text-soft)}
+.cf-bar b {position:absolute;inset-block:0;background:currentColor;border-radius:4px}
+.cf-bar span:last-child {text-align:right;font-variant-numeric:tabular-nums}
+#clifford .cf-ice {color:var(--ice)}
+#clifford .cf-gold {color:var(--gold)}
+#clifford .math-block {margin:0;padding:1.35rem 1.2rem;overflow:auto;min-width:0;background:var(--surface);color:var(--paper)}
+#clifford .katex-display {font-size:1.22em;overflow-x:auto;margin:.7em 0}
+#clifford :is(.eq-prompt,.eq-detail,.eq-legend,.eq-detail p) {font:400 .93rem/1.55 var(--font-cf-ui);color:var(--text-soft)}
+#clifford .eq-detail {background:#071523}
+#clifford .eq-detail .name {color:var(--paper)}
+#clifford .eq-detail .pronounce {color:var(--gold)}
+#clifford .cf-fold {margin-top:1.8rem;padding:.8rem 0;border-block:1px solid var(--rule-strong)}
+#clifford .cf-fold summary {font-weight:520;color:var(--ice);cursor:pointer;padding:.4rem 0}
+#clifford .cf-fold .math-block {max-width:700px;margin:1rem 0}
+.cf-proofline {margin-top:2.5rem}
+.cf-workspace {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;padding:2rem 0;gap:2rem}
+.cf-algebra {display:flex;align-items:center;gap:.25em;flex-wrap:wrap;margin:.2rem 0 1.25rem}
+.cf-algebra em {display:inline-grid;place-items:center;background:#14405a7d;border:1px solid #86d2e055;color:var(--ice);border-radius:.2em;min-width:1.28em;height:1.44em}
+.cf-algebra em[data-axis=y]{color:var(--gold)}
+.cf-algebra em[data-axis=z]{color:#debfff}
+.cf-workspace aside {padding-left:1.7rem;border-left:1px solid var(--rule-strong)}
+#clifford .cf-workspace h3 {font-size:1.54rem}
+#clifford .cf-workspace ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:1.2rem;column-gap:1.5rem;row-gap:.28rem;margin:0}
+#clifford .cf-workspace li {font-size:1rem;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.55;margin:0}
+#clifford .cf-workspace li::marker {font-size:.77rem;color:var(--text-soft)}
+#clifford .cf-workspace li:last-child {color:var(--gold)}
+#clifford .cf-bench .cf-row {border-top:1px solid var(--rule);padding-top:1.15rem}
+.cf-grades {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:1.5rem}
+.cf-grades>div {background-color:#132e454f;border:1px solid var(--rule);padding:.85rem;border-radius:.95rem}
+.cf-grades>div.is-result {background:#ffdb9f0d;border-color:var(--gold)}
+.cf-grades span {display:block;font-size:.9rem;color:var(--text-soft);margin-bottom:.65rem}
+#clifford .cf-grades button {padding:.2rem .5rem;min-width:44px;font:italic 1.35rem var(--font-cf-display);margin:0 .2rem .2rem 0}
+.cf-orbit {grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);margin:2.15rem 0}
+.cf-orbit>div {min-width:0}
+#cf-globe,#cf-routes {aspect-ratio:1.2;cursor:grab;touch-action:pan-y pinch-zoom}
+#cf-globe:active,#cf-routes:active {cursor:grabbing}
+#cf-bond {aspect-ratio:1.48}
+.cf-control {border-block:1px solid var(--rule-strong);padding:1.4rem 0}
+.cf-readout {display:grid;gap:.12rem;margin:1.15rem 0}
+.cf-readout span {letter-spacing:.09em;color:var(--text-soft)}
+.cf-value {
+  font:410 clamp(1.5rem,2.35vw,2.2rem)/1.25 var(--font-cf-display);color:var(--paper);
+  margin-bottom:.53rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+#clifford .cf-note {color:var(--gold);margin:.8rem 0 1rem}
+#clifford .cf-insight {font:410 clamp(1.55rem,2.6vw,2.5rem)/1.26 var(--font-cf-display);color:var(--gold);max-width:44ch;margin-top:1.65em}
+.cf-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 4rem;margin:2.1rem 0}
+#clifford .cf-links a {display:block;border-top:1px solid var(--rule-strong);padding:1.25rem 0 0;font-size:1rem;line-height:1.58;color:var(--text);text-decoration:none}
+#clifford .cf-links span {display:block;font-size:.8rem;color:var(--ice);letter-spacing:.06em}
+#clifford .cf-links strong {display:block;font:430 1.65rem/1.16 var(--font-cf-display);margin:.35em 0;color:var(--paper)}
+#clifford .cf-links a:hover strong {color:var(--gold)}
+.cf-out {padding-top:1.5rem;border-top:1px solid var(--rule-strong);margin-top:3rem;font-size:.96rem}
+@media (max-width:930px) {
+  .cf-wrap {width:min(91vw,830px)}
+  .cf-hero {column-gap:1rem;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr)}
+  #clifford button {font-size:.86rem;padding-inline:.8rem}
+  .cf-orbit {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem}
+  .cf-grades {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #clifford .cf-workspace ol {grid-template-columns:1fr}
+}
+@media (max-width:750px){
+  .cf-wrap {width:min(90vw,580px)}
+  .cf-hero,.cf-split,.cf-orbit,.cf-lens-body,.cf-workspace,.cf-links {grid-template-columns:minmax(0,1fr)}
+  .cf-hero {grid-template-areas:"intro" "product" "drive";padding-block:2rem 3.6rem}
+  #clifford h1 br {display:none}
+  #clifford h1 {font-size:clamp(2.85rem,9vw,3.85rem);text-wrap:pretty}
+  #clifford .cf-intro p {margin-bottom:.1rem}
+  .cf-nav {font-size:.81rem}
+  .cf-nav div {gap:.85rem}
+  .cf-product {margin:0 auto;width:min(100%,470px)}
+  .cf-challenge,.cf-workspace aside {border-left:none;border-top:1px solid var(--rule);padding:1.1rem 0 0}
+  .cf-buttons {gap:.38rem}
+  #clifford .cf-workspace ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cf-workspace {padding-block:1.2rem;gap:1rem}
+  .cf-lens,.cf-bench {margin:1.6rem 0;padding:1.15rem}
+  .cf-lens-body {gap:0}
+  #clifford .cf-lens>.cf-buttons button {flex:1 1 42%;font-size:.79rem;padding:.48rem .26rem}
+  #clifford .math-block {padding:1rem .85rem}
+  #clifford .katex-display {font-size:1em}
+  .cf-bar {grid-template-columns:6.3rem 1fr 3.2rem}
+  .cf-grades>div {padding:.6rem}
+  #clifford .cf-grades button {margin-right:.08rem;min-width:36px;padding:.35rem}
+  #clifford .cf-row {gap:.8rem}
+  #cf-bond {aspect-ratio:1}
+  .cf-out {display:grid;gap:1rem}
+}
+@media(max-width:430px){
+  .cf-nav div {gap:.7rem}
+  .cf-nav div a:first-child {display:none}
+  .cf-algebra {font-size:1.52rem}
+  #clifford button {font-size:.81rem;padding-inline:.66rem}
+  #clifford .cf-measures span {font-size:.65rem;letter-spacing:.05em}
+  #clifford .cf-grades span {font-size:.8rem}
+  #clifford .cf-lens>.cf-buttons button {font-size:.76rem}
+}

@@ -18,6 +18,16 @@ try {
   p.on('console',e=>{if(e.type()==='error')check(false,e.text());});
   p.on('response',r=>check(r.status()<400,r.status()+' '+r.url()));
   await p.evaluateOnNewDocument(()=>{
+    // Simulate a busy first frame. Its time stamp can be older than
+    // performance.now() at the instant the callback was registered.
+    if(location.pathname==='/physics/forces/'){
+      const native=requestAnimationFrame;
+      let first=true;
+      window.requestAnimationFrame=fn=>native(ts=>{
+        if(first&&fn.name==='tick'){first=false;return fn(ts-30);}
+        return fn(ts);
+      });
+    }
     // Record the actual source type and keep the test out of the speakers.
     const connect=AudioNode.prototype.connect;
     AudioNode.prototype.connect=function(to,...args){

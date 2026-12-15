@@ -2,6 +2,8 @@
 
 [The founding vision](THREE_JOURNEYS.md) asks how far we can follow a single turning arrow. [The physics journey](/physics/journey/) is an invitation to try. It has fifteen chapters and an observational interlude. Each stop has an instrument, six guided experiments and a boundary between established knowledge, the programme’s proposals and the available evidence.
 
+The [maths studio](/curriculum/studio/) pairs each planned topic with a working example. [Teaching notes](MATHS_STUDIO.md) connect the notebooks, full-page experiments and agent guides.
+
 ## An evening with a first-time learner
 
 1. Select **Begin the story**. Watch one point of light acquire a neighbour. Stop at **Connect**. Ask the learner to predict what would happen if one hand suddenly jumped ahead.

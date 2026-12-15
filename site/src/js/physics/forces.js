@@ -228,7 +228,9 @@ function setup(root) {
     redraw();
   }
   function tick(time){
-    phase+=Math.min(.06,(time-last)/1000)/(mode==='loop'?3.7:6);
+    // The first frame timestamp can precede the call that registered it.
+    // Always measure elapsed time between animation frames on the same clock.
+    phase+=Math.min(.06,(time-(last??time))/1000)/(mode==='loop'?3.7:6);
     last=time;
     if(phase>=1 && mode==='loop'){send=false;phase=0;get('send').textContent='Send round';paint();return;}
     phase%=1;paint();raf=requestAnimationFrame(tick);
@@ -238,7 +240,7 @@ function setup(root) {
     get('play').textContent=playing?'Pause':'Play';
     get('send').textContent=send?'Stop':'Send round';
     if(visible && !document.hidden && ((mode==='field' && playing) || (mode==='loop' && send))){
-      last=performance.now();raf=requestAnimationFrame(tick);
+      last=undefined;raf=requestAnimationFrame(tick);
     }
   }
   function pressed(key,value) {

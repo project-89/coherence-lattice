@@ -2,6 +2,8 @@
 
 **The promise to a learner.** Start with something you can see, hear or move. If a symbol gets in the way, stop on that symbol. Read its name, say it out loud, find it in the picture and change it. Come back to the question when the picture makes sense.
 
+The [maths studio](/curriculum/studio/) pairs each planned topic with a working example. [Teaching notes](MATHS_STUDIO.md) connect the notebooks, full-page experiments and agent guides.
+
 The [current syllabus](/curriculum/#courses) is for study today. The [proposed programme](/curriculum/map/) is a working design for what we want to teach next. Start links lead to existing lessons. Planned exercises, assessment ideas and projects are proposals. The [workshop](/curriculum/workshop/) is a working example of the new format. It can be used by itself or during the introduction to coupled oscillators.
 
 ## A route for a first-time learner

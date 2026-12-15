@@ -1,0 +1,15 @@
+{
+  "title":"The elements",
+  "question":"What does it cost to free one electron?",
+  "lead":"Explore all 118 neutral atoms from the EXP-LP-095 calculation. Use the colours or the areas of the discs to compare a single quantity. Pin one atom, choose another, and ask what changed.",
+  "activities":[
+    {"title":"A new shell","try":"Compare argon and potassium. Which should hold its outermost electron more tightly? Check the model and the NIST reference.","notice":"The energy falls sharply even though the nuclear charge has increased. The most weakly bound electron in potassium occupies a new shell."},
+    {"title":"Find a gap","try":"Choose the NIST reference view, filter for missing entries and compare oganesson with radon.","notice":"The calculation has an answer for both. This NIST snapshot has no value for oganesson, so the experimental difference remains unknown."},
+    {"title":"Watch the density settle","try":"Filter for saved clouds. Select lithium and open the density replay. Compare the first and final checkpoints. Move the distance probe across the peaks.","notice":"The cloud redistributes while its integral remains three electrons. The image shows density per unit volume. The curve includes the volume of the spherical layers."},
+    {"title":"Remove the interactions","try":"Compare the map of first ionisation with the two independent-particle controls. Look at the steps after 18 and 28.","notice":"Exclusion alone recovers some shell structure. The screened pair changes multiple assumptions relative to the independent-particle controls."},
+    {"title":"Audit the improvement","try":"Compare the effect of adaptation with the model minus NIST view. Read the methods before claiming an improvement.","notice":"A shift in the model is not itself an improvement. Mean absolute errors agree to six decimal places on the 98 direct references."}
+  ],
+  "limits":"PRELIMINARY / EXPLORATORY. The table arrangement is supplied. The calculation starts without a prescribed filling order under a specified physical model and finite basis. Seven elements carry convergence flags. Of 108 references, 98 are direct and 10 evaluated. Ten have no entry in the reference snapshot. The 20 adaptive neutral density trajectories are solver checkpoints. No missing cloud or observation is estimated.",
+  "links":[
+    ["How to compare two models","/curriculum/studio/experiment/"],["Start with hydrogen","/physics/periodic-table/"],["Return to the journey","/physics/journey/"],["Energy data and provenance","/data/physics/periodic-table-results.json"],["Density data and provenance","/data/physics/periodic-table-density.json"],["Calculations behind the explorer","/js/physics/elements-model.js"]]
+}

@@ -100,7 +100,7 @@ export function buildCurriculum({ pages, sources, registry, srcDir, distDir, exp
       'Use challenge or the path inquiry for a follow-up. Offer a control, a possible failure and one way to share the work. Ask before contacting anyone or publishing.',
     ],
     resources: { registry: '/data/lean_foundation.json', proof_sources: '/data/lean_sources.json',
-      journeys:'/data/journeys.json', proposed_courses:'/data/course-plans.json', equation_workshop:'/data/clock-workshop.json',
+      journeys:'/data/journeys.json', studio:'/data/studio.json', proposed_courses:'/data/course-plans.json', equation_workshop:'/data/clock-workshop.json',
       research: '/research/', contribute: '/contribute/', participation: 'https://greenloom.org/for-agents.md' },
     courses: syllabus(lessons), paths: makePaths(lessons), lessons,
   };

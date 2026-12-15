@@ -1,0 +1,26 @@
+{
+  "title": "Clifford algebra",
+  "question": "What do two arrows make?",
+  "lead": "Start with the shadow and signed area of two unit arrows. Use the real Clifford convention in which every unit basis vector squares to minus one. Ask the learner for a prediction before revealing each calculation.",
+  "activities": [
+    {"title":"Read the shadow and the plane","try":"At #cf-start move from 60° to 90°, then to −60°. Ask which measurement can tell 60° and −60° apart.","notice":"The ordinary projection is the cosine, even in the angle. The signed area is the sine and reverses under reflection."},
+    {"title":"Split the product","try":"At #cf-product predict the effect of reversing the order. Try the half sum and half difference. Check the special case of two identical arrows.","notice":"In Cl(0,3) the symmetric term is the negative Euclidean dot product. The wedge is the antisymmetric term. Identical unit arrows give −1."},
+    {"title":"Prove the plane square","try":"At #cf-words simplify xyxy using adjacent pairs. Explain each sign. Then predict the result of squaring xyz.","notice":"The unit plane squares to −1 and the volume squares to +1. Sorting distinct perpendicular directions and removing adjacent repeats both change the sign."},
+    {"title":"Build a rotor","try":"At #cf-spin set 120° with tilt enabled. Remove the right factor and identify the extra grade. Restore it, then use the two-arrow transfer in the derivation.","notice":"One-sided multiplication can introduce a volume term. Both factors together rotate the xy component and preserve the z component. An arrow pair at angle theta supplies a rotor for twice theta."},
+    {"title":"Separate spin and orientation","try":"Compare 0°, 360° and 720° with the tilt on and both factors in place. Flip the rotor sign at an intermediate angle.","notice":"A full spatial turn changes the rotor sign. Its vector action is unchanged. Two full turns bring the continuous lift back to its starting point."},
+    {"title":"Exchange the order","try":"At #cf-order compare quarter turns in xy and yz. Inspect the two products at 180°.","notice":"At 90° the two paths send x to z and y respectively. At 180° the rotors are opposite, so their final vector actions agree."},
+    {"title":"Change one local frame","try":"At #cf-frame align the signal. Turn the right frame through 180° on its internal dial. Keep the link correction on, then remove it.","notice":"With correction the neighbouring inverse factors cancel. Without correction, the sign of the state alone changes the alignment. This comparison uses rotor states directly, unlike the two-sided vector action."},
+    {"title":"Inspect the proof boundary","try":"At #cf-proof open the gauge-invariance declaration. Locate the trace, the reverse-unit premise and the transformation of both endpoints of a link.","notice":"The Lean statement covers the algebra under explicit hypotheses. The numerical drawing and the experimental validity of a physical model require separate checks."}
+  ],
+  "limits":"The interactive work uses real Cl(0,3) with negative basis squares and floating-point arithmetic. Angles in the controls are degrees. The spin example illustrates the double cover geometrically. It does not simulate a quantum particle or a spin measurement. The final bond is a single instantaneous contribution with unit weight.",
+  "links":[
+    ["Build the algebra step by step","/curriculum/studio/clifford/"],
+    ["Open the lab","/physics/clifford/"],
+    ["Rotations","/physics/rotation/"],
+    ["The Mother Primitive","/physics/primitive/"],
+    ["Kuramoto energy identity","/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherEnergy_cl02_eq_kuramoto"],
+    ["Even sectors and order","/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherPrimitive_specializes_u1_and_su2"],
+    ["Double cover","/lean/explorer.html?node=Foundation.Rung2.BellChshTsirelsonAndSpinDoubleCover.su2_quaternion_so3_double_cover_kernel_surjectivity_and_spinor_rotation"],
+    ["Gauge invariance","/lean/explorer.html?node=Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherPrimitive_gauge_and_holonomy_invariant"]
+  ]
+}
