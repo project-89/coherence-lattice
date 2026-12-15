@@ -4,7 +4,7 @@
 
 **HYPOTHESIS**
 
-> Intelligence is a scale-independent physical process through which organized systems continually discover, preserve, differentiate and improve their organization in reciprocal interaction with their environment.
+> Intelligence is a scale-independent physical process through which organized oscillatory systems continually discover, preserve, differentiate and improve their organization in reciprocal interaction with their environment.
 
 We propose **Coherence Ascent** as the physical principle behind intelligence. Can the same law that lets matter organize also explain how an organism remembers a place, revises a belief or learns to question its own judgment?
 

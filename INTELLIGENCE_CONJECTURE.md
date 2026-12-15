@@ -2,9 +2,9 @@
 
 **HYPOTHESIS · The central conjecture of Coherence Lattice**
 
-> Intelligence is a scale-independent physical process through which organized systems continually discover, preserve, differentiate and improve their organization in reciprocal interaction with their environment.
+> Intelligence is a scale-independent physical process through which organized oscillatory systems continually discover, preserve, differentiate and improve their organization in reciprocal interaction with their environment.
 
-We propose **Coherence Ascent** as the physical principle behind that process. We are asking whether the same mathematics that describes how matter organizes can help explain how experience becomes memory, how memory guides action, and how a mind can learn to question its own judgment.
+We propose **Coherence Ascent** as the physical principle behind that process, grounded in the physical premise that all phenomena across scales are oscillatory phenomena governed by coupled phases, spins and adaptive bonds. We are asking whether the same mathematics that describes how matter organizes can help explain how experience becomes memory, how memory guides action, and how a mind can learn to question its own judgment.
 
 Consider a bird returning to a river after a flood. The landmarks it remembers still tell it where it is. The current now makes its old crossing dangerous. What must change in the bird, and what must survive, for the same experience to teach it both things?
 
