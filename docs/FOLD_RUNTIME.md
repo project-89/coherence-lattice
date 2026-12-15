@@ -1,8 +1,37 @@
-# Try Fold-KV on a local model
+# Fold-KV runtime and release decision
 
 **PRELIMINARY / EXPLORATORY** · [Study guide](README.md) · [Pinned runtime](../llama.cpp-fold/)
 
-The mother repository pins the Project 89 fork of llama.cpp. You need access to the fork, CMake, a C++ compiler and a compatible local GGUF model. In a fresh mother-repo clone, build the CPU command-line tool with
+> **HOLD · 15 December 2026** — Do not deploy `llama.cpp-fold` at `df1494949` for extended context or workloads that roll back tokens. The CPU audit found incorrect key rotation, stale cache rows and a model that accepted Fold without recording state. In a separate Python experiment, Fold saved cache space but failed the preregistered test for better predictions.
+
+## What the CPU audit found
+
+**PRELIMINARY / EXPLORATORY.** The probes ran the real C++ runtime with seeded synthetic Gemma fixtures. They tested implementation behavior. They did not measure language quality on production models.
+
+| Operation | Observed failure | Required before lifting the hold |
+|---|---|---|
+| Override rotary position embedding (RoPE) scale | The host used the original scale while the graph used the override. At 2× extension, key cosine similarity fell from 1.000000 to 0.331227. Values matched exactly. | Use the same resolved per-layer scaling on both paths or reject unsupported overrides. Check key direction and absolute error. |
+| Remove and replace a suffix | Removal succeeded, but replacing position 329 left two copies of 329 and seven later rows. A full clear and replay recovered the original result. | Rebuild all affected state or reject the operation without changing it. Compare positions and logits with a clean replay. |
+| Enable Fold on Gemma 3 with sliding-window attention | The request succeeded, but neither layer captured state. | Verify live capture on supported graphs and reject unsupported ones before decoding. |
+
+Two focused CTests passed. All 44 host comparisons matched bit-for-bit on shared ring and bin fields. Retained FP16 rows differed in 16 cases. Host parity alone cannot establish that the attention graph uses the correct state.
+
+## What the four-arm comparison found
+
+**PRELIMINARY / EXPLORATORY · superiority claim failed.** The Python experiment used frozen Stories15M with 256 original positions, 512-token inputs and 24 disjoint Penn Treebank passages. Each arm scored 6,144 next-token predictions beyond position 256. Lower mean negative log-likelihood (NLL) is better.
+
+| Policy | NLL (nats/token) | Peak logical rows | Final cache tensor bytes |
+|---|---:|---:|---:|
+| Unfurled | 9.289411 | 512 | 11,210,640 |
+| Fold only | 9.367138 | 208 | 5,373,456 |
+| Linear RoPE interpolation only | 9.119571 | 512 | 11,210,640 |
+| Fold + linear RoPE | 9.126188 | 208 | 5,373,456 |
+
+Adding Fold to linear RoPE reduced retained cache tensor bytes by **52.1%**. It lowered loss on only 8 of 24 passages (one-sided paired sign test, Holm-adjusted p = 0.968043). The test does not establish superiority in either direction. The secondary distant-repeat benefit also fell. The storage figure excludes weights, temporary workspaces and allocator overhead. No speedup or production context limit follows from this test.
+
+## Local reproduction only
+
+Use a fresh process for each comparison and stay within the original context window. The audit's Apple Silicon CPU build hit a bundled HTTP library error with OpenSSL 4.1. The commands below disable HTTPS and Metal. You need access to the private fork, CMake, a C++ compiler and a local GGUF model.
 
 ```sh
 make init-fold
@@ -15,9 +44,9 @@ llama.cpp-fold/build/bin/llama-cli --help | grep -- '--fold'
 
 Use `make init-compression` to get both the runtime and the compression research repository. The pinned revision stays fixed until the mother repository updates its gitlink.
 
-## Compare the same prompt with folding off and on
+### Compare the same prompt with folding off and on
 
-The [context checks](../llama.cpp-fold/src/llama-context.cpp) require a model that interleaves sliding-window attention with full-attention layers and runs a single sequence. Fold-KV is off by default. The minimum exact window is 256 tokens. Choose a prompt long enough to exercise eviction while staying within the model's trained context. Set `MODEL` and `PROMPT` to the paths of your GGUF file and plain-text prompt.
+The [context checks](../llama.cpp-fold/src/llama-context.cpp) require interleaved sliding-window and full attention and a single sequence. Only the Gemma 4 ISWA graph populated Fold capture in this audit. Fold-KV is off by default. Choose a prompt longer than the minimum 256-token exact window and leave room for the response. Set `MODEL` and `PROMPT` to your GGUF and text file paths.
 
 ```sh
 cli=llama.cpp-fold/build/bin/llama-cli
@@ -25,13 +54,16 @@ cli=llama.cpp-fold/build/bin/llama-cli
 "$cli" -m "$MODEL" -f "$PROMPT" --single-turn --temp 0 -n 64 --fold-kv
 ```
 
-Check the runtime log for actual folding. A successful launch alone says nothing about recall, memory savings or longer context. Model weights remain frozen for this comparison.
+Confirm nonzero captured and folded rows with instrumentation before interpreting output. A successful launch alone says nothing about memory savings or recall.
 
-## Open release check for the runtime and coherence-llm owners
+## Release checks and receipts
 
-**HYPOTHESIS** · Fold memory can preserve useful recall when combined with rotary position embedding (RoPE) extension beyond a model's trained context. This combination still needs an independent evaluation.
+The runtime owner should rerun all three witnesses on a corrected pin and record the model, backend and exact revision. Before making any longer-context claim, the toolkit owner should preregister a new comparison on the intended model and verify both features activate. Preserve the original null and link the new evidence from the [research board](../RESEARCH_BOARD.md).
 
-1. Audit the fork's changes against its upstream base, build from a clean pin and check model compatibility, memory accounting and failure handling. Record backend, model digest, tokenizer, quantization and commit IDs for both projects.
-2. In `coherence-llm`, compare the same model and token sequences with neither feature, Fold alone, RoPE extension alone and both together. Record actual position IDs, scaling policy, cache configuration and eviction counts. Verify both features are active in the combined run.
-3. Test below, at and beyond the documented training limit. Report explicit length rejections and truncations. Check early, middle and recent recall, multi-step retrieval, held-out loss, peak memory, latency and throughput. Compare native and Python results where both support the same configuration.
-4. Register pass criteria before testing. Keep the raw outputs, scripts, failures and independent review in the owning repositories. Link the evidence from the [research board](../RESEARCH_BOARD.md) before advertising an extended context window.
+The standalone `audit/fold-rope` repository is archived locally. Its evidence commit is `8b26466f5333caf2587abcab0071040195409938`, with protocol lock `c777ed55950dd50a5954dd6c8e718c2bdbce5052`, C++ pin `df149494900e079290f35e21cbe4f35c902a9ebb` and Python pin `c365f413f1e893261999912e7b8c5b48920c840e`. The bundle is separate from this repository. In an audit checkout at the evidence commit, run `python3 -IB verify.py` to recompute the paired results from stored rows. See its `REPLAY.md` for a fresh run.
+
+| Artifact | SHA-256 |
+|---|---|
+| `fold-rope-audit-20261215.bundle` | `4464fffb9e705dfab2988f5fbb996be3b3b50caeb046408b1dccc62f7d5305a5` |
+| `results/main.json` | `042db1350f124a34be5fbd3adaf43d02815c9eccbfc91c39738c38908ff15e54` |
+| `audit/parity.json` | `900e22e00a1dfeb59536384a59e40102445a6122c9fe8ac6ad41d6107b1a0798` |

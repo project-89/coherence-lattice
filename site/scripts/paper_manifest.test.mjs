@@ -101,6 +101,9 @@ test('published catalog keeps 07B–D stable, scopes the physics and excludes th
   assert.equal(runtime.submodule_path, 'llama.cpp-fold');
   assert.match(runtime.sha, /^[0-9a-f]{9}$/);
   assert.equal(runtime.make_target, 'make init-fold');
+  if (runtime.sha === 'df1494949') {
+    assert.match(runtime.summary, /HOLD.*extended context.*rollback/i);
+  }
   const flagship = load('papers/the-platonic-manifold/index.html');
   assert.ok(flagship.includes(String(eco.flagship.nodes)) && flagship.includes(String(eco.flagship.theorems)));
   assert.match(flagship, /the_platonic_manifold_quickstart\.ipynb/);

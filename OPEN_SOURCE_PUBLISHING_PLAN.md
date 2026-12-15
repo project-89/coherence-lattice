@@ -2,7 +2,7 @@
 # PROJECT 89 DOCUMENT METADATA
 doc_id: coherence-lattice-open-source-publishing-plan-001
 version: 0.9.2
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: approved-multi-agent-publishing-plan
 author: Michael Sharpe, Antigravity (Compression & LoheCore Track)
 contributors:
@@ -51,6 +51,8 @@ Use this checklist to coordinate the launch. Keep detailed evidence in the [rese
 When the routes meet, link the public mission and the research PR in both directions. Keep code, receipts and scientific review in the owning repository. A decision on a mission does not certify a result or confer authorship. If the research is private, a maintainer can relay the question and return only an approved public summary. Keep private links, submissions, sensitive locations and funding conversations off the board.
 
 ### Before the announcement
+
+**Fold runtime hold.** Exclude extended-context and token-rollback demos on `llama.cpp-fold@df1494949`. Keep local reproduction separate from deployment claims. See the [runtime findings and release checks](docs/FOLD_RUNTIME.md).
 
 - [x] **Public starting point.** The [Project 89 profile](https://github.com/project-89) leads to the [hub](https://github.com/project-89/green-loom), [first review](https://github.com/project-89/green-loom/issues/1) and [agent instructions](https://github.com/project-89/green-loom/blob/main/AGENTS.md). That review concerns the historical rotation prototype. It cannot verify the flagship result.
 - [ ] **Research maintainers.** Complete the source, licensing, history and reproducibility checks in the research board. Obtain Michael’s release approval before changing visibility. Verify the exact paper revision, evidence, Foundation proofs and issue route signed out before announcing them.
@@ -249,7 +251,7 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
 ---
 
 ### 2.4 Track 4 · `project-89/llama.cpp-fold` (experimental GGUF runtime)
-- Run `make init-fold` for the pinned [llama.cpp-fold](llama.cpp-fold/) submodule. See the [build and comparison guide](docs/FOLD_RUNTIME.md).
+- **HOLD** extended context and token rollback on [llama.cpp-fold](llama.cpp-fold/) at `df1494949`. Use `make init-fold` for [local reproduction](docs/FOLD_RUNTIME.md#local-reproduction-only).
 - The submodule uses `project-89/llama.cpp-fold` as its origin. The original Wayfaring checkout uses `fold` for this fork and keeps pushes to upstream disabled.
 - **Audience:** Local LLM users, Apple Silicon / Metal / CUDA runtime engineers, `llama.cpp` community.
 - **Scope — IN:**
@@ -258,7 +260,9 @@ project-89/coherence-lattice-archive [OPTIONAL DEDICATED FILTERED LAB ARCHIVE �
   - Reproducible build & benchmark commands (`llama-bench` / needle verification scripts).
 - **Scope — OUT:** Python research scripts (`coherence-compression`), `LoheCore` PyTorch training (`lohecore`).
 - **Checklist:**
-  - [ ] Runtime and toolkit owners should complete the [independent runtime audit and Fold × RoPE controls](docs/FOLD_RUNTIME.md#open-release-check-for-the-runtime-and-coherence-llm-owners) before claiming recall beyond the trained window.
+  - [x] **PRELIMINARY / EXPLORATORY** · Audit `8b26466f` reproduced three CPU defects. The separate four-arm study failed its preregistered superiority test against linear RoPE alone.
+  - [ ] On a corrected pin, verify key rotation, suffix replacement and per-layer capture or explicit rejection. Preserve the [original witnesses and null result](docs/FOLD_RUNTIME.md#release-checks-and-receipts).
+  - [ ] Require fresh, preregistered evidence on the intended model and backend before claiming better recall, longer context or a speedup.
   - [x] Verified current branch `fold-kv` (`df1494949`, `+7,337` lines across 57 files over `ggml-org/llama.cpp` b8668 `5d3a4a7da`) — currently implements July 2026 `M5 + M7` Fold-KV & raw-cosine unfold prototype.
   - [ ] Port Nov 2026 certified mechanisms (`M8` post-quant IR radar + Semantic IVF, 100%-compressed streaming prefill, `Gate 17D` 64K content-frame re-basing, optional MLA latent radar) into `llama.cpp-fold` and verify `llama-fold-bench` on Metal + CUDA.
   - [ ] Confirm provisional/open-source clearance, remove the internal publication-hold notice from `FOLD_RUNTIME_README.md`, link cleanly to `project-89/coherence-compression` (methodology/audits) + Ecosystem Footer (§4), and confirm MIT license compatibility with upstream `llama.cpp`.

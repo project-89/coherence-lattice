@@ -11,7 +11,7 @@ Choose a path through [Coherence Lattice](../README.md). The papers and experime
 
 ## Try the software
 
-Start with the [Fold runtime guide](FOLD_RUNTIME.md) for a local GGUF model. It separates the command-line example from the pending audit of memory and context extension.
+Read the [Fold runtime audit](FOLD_RUNTIME.md) before using the local GGUF example. Extended context and token rollback are **on hold** at `df1494949`. The guide explains what failed and how to check the evidence.
 
 For organism research, read the [capability ladder](../RESONANT_MIND_LADDER.md), [Core integration roadmap](UNIFIED_COHERENCE_CORE_ROADMAP.md) and [continuous language plan](../CONTINUOUS_LANGUAGE_PLAN.md). The [convergence ledger](../CONVERGENCE_LEDGER.md) records earlier cross-project results.
 

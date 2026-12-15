@@ -43,7 +43,7 @@ Exact live theorem, file, module, and paper counts are ingested dynamically into
 | File | Purpose |
 |---|---|
 | [`README.md`](README.md) | Concise human & contributor front door to every repository and track |
-| [Study guide](docs/README.md) | Read this index to find technical plans and primary sources for your track. For runtime work, check the [Fold-KV test plan](docs/FOLD_RUNTIME.md) before making claims about extended context. |
+| [Study guide](docs/README.md) | Read this index to find technical plans and primary sources for your track. Observe the [Fold-KV deployment hold](docs/FOLD_RUNTIME.md) on extended context and rollback at `df1494949`. |
 | [`INTELLIGENCE_CONJECTURE.md`](INTELLIGENCE_CONJECTURE.md) | Core hypothesis, mathematical definitions, Lean companion and tests that could refute a proposed mechanism |
 | [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) | Master multiscale architecture (Rung 0 → Rung 2 → Rung 2.1–2.5 → Rung 3 → Mind) spanning all repos |
 | [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) | Canonical 7-step reproducible research protocol, Lean-first + living-lattice standards, & human+agent onboarding |
