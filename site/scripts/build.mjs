@@ -418,7 +418,7 @@ function buildReadings() {
     </article>`;
     return { filePath, relPath: slug + '/index.html', body, meta: {
       title, subtitle: label, noAmbient: true, track: 'ecosystem', trackLabel: label,
-      description, noSidebar: true, prerequisites: [], scripts: [],
+      description, noSidebar: false, prerequisites: [], scripts: [],
     } };
   });
 }
@@ -645,6 +645,7 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
       ['lean/index.html', '6', 'Explore a proof'],
       ['papers/index.html', '§', 'Papers Archive'],
       ['ecosystem/index.html', '◈', 'Project directory'],
+      ['genesis/index.html', '◦', 'Genesis labs'],
       ['demos/index.html', '▷', 'Interactive Demos'],
     ].filter(([r]) => staticRouteSet.has(r));
 
@@ -763,8 +764,9 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
 
   const parts = [];
   const headOverride = navTree.sidebarHeadOverrides?.[relPath];
-  const sidebarKicker = inSyllabus ? 'Coherence Lattice' : headOverride?.kicker || 'Pillar';
-  const sidebarTitle = inSyllabus ? 'Curriculum' : headOverride?.title || pillar.label;
+  const directory = pillarId === 'ecosystem';
+  const sidebarKicker = inSyllabus || directory ? 'Coherence Lattice' : headOverride?.kicker || 'Pillar';
+  const sidebarTitle = inSyllabus ? 'Curriculum' : headOverride?.title || (directory ? 'Project guide' : pillar.label);
   parts.push(`<div class="sidebar-pillar-head">`);
   parts.push(`  <div class="sidebar-pillar-kicker">${escapeHtml(sidebarKicker)}</div>`);
   parts.push(`  <div class="sidebar-pillar-title">${escapeHtml(sidebarTitle)}</div>`);
@@ -1475,7 +1477,7 @@ ${findingsHtml}
     </ul>
     <div class="paper-actions-bar" style="margin-bottom:4px;">
       ${p.interactive_exhibit ? `<a class="btn" href="{{ROOT}}${escapeHtml(p.interactive_exhibit.href)}">${escapeHtml(p.interactive_exhibit.label)}</a>` : ''}
-      <a class="btn" href="{{ROOT}}/ecosystem/">Inspect Repo in Ecosystem Map &rarr;</a>
+      <a class="btn" href="{{ROOT}}/ecosystem/">Find the code in the project directory &rarr;</a>
       <a class="btn" href="{{ROOT}}/${canonicalLeanExplorerPath}">Open Foundation Lean 4 Explorer &rarr;</a>
     </div>
   </details>
@@ -2519,6 +2521,7 @@ function build() {
   const headTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'head.html'), 'utf8');
   const topbarTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'topbar.html'), 'utf8');
   const sidebarTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'sidebar.html'), 'utf8');
+  const siteToggle = fs.readFileSync(path.join(PARTIALS_DIR, 'site-toggle.html'), 'utf8').trim();
   const pedagogyTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'pedagogy-box.html'), 'utf8');
   const footerTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'footer.html'), 'utf8');
   const readingsTpl = fs.readFileSync(path.join(PARTIALS_DIR, 'readings.html'), 'utf8');
@@ -2635,9 +2638,10 @@ function build() {
       return out;
     };
 
-    // Always render sidebar + backdrop (CSS hides desktop sidebar on .no-sidebar while keeping <=1023px mobile drawer functional)
+    // Wide pages keep a drawer. Regular desktop pages pin the same guide.
     const sidebarBackdropHtml = '<div class="sidebar-backdrop" hidden></div>';
     const topbarHtml = applyTopActive(topbarTpl)
+      .replace('{{SITE_TOGGLE}}', siteToggle)
       .replace('{{AGENT_HREF}}', relPath === 'index.html' ? '#agent-prompt-band' : '{{ROOT}}/agents/')
       .replaceAll('{{TRACK_LABEL}}', escapeHtml(meta.trackLabel || meta.track))
       .replaceAll('{{SIDEBAR_BACKDROP}}', sidebarBackdropHtml);
@@ -2685,13 +2689,29 @@ function build() {
     // canonical URL, agent discovery and locally vendored math renderer.
     const film = relPath === 'genesis/film/index.html';
     const genesis = film || relPath === 'genesis/index.html';
+    if (genesis) {
+      processedBody = processedBody.replace('{{SITE_TOGGLE}}', siteToggle.replace(
+        'aria-controls="site-sidebar"', 'aria-controls="site-sidebar" aria-haspopup="dialog"'
+      ));
+    }
     const fullHtml = applyTokens(
       (genesis ? [
         headHtml.split('<body')[0]
           .replace(/<link rel="stylesheet" href="[^"]*\/styles\/[^"]+">\s*/g, '')
-          .replace('</head>', `<link rel="stylesheet" href="{{ROOT}}/styles/${film ? 'genesis-film' : 'genesis'}.css">\n</head>`),
+          .replace('</head>', `<link rel="stylesheet" href="{{ROOT}}/styles/${film ? 'genesis-film' : 'genesis'}.css">
+<link rel="stylesheet" href="{{ROOT}}/styles/genesis-menu.css">\n</head>`),
         `<body><a class="skip" href="#main-content">Skip to the ${film ? 'film' : 'experiment'}</a>`,
         processedBody,
+        `<dialog id="site-sidebar" class="sidebar" aria-label="Site navigation">
+          <div class="menu-head"><a href="{{ROOT}}/">Coherence Lattice</a>
+            <button type="button" aria-label="Close site navigation" autofocus>×</button>
+          </div>
+          <nav class="sidebar-tree" aria-label="Project guide">${sidebarTreeHtml}</nav>
+          <nav class="menu-other" aria-label="More from Coherence Lattice">
+            <a href="{{ROOT}}/learn/">Learn</a><a href="{{ROOT}}/research/">Research</a>
+            <a href="{{ROOT}}/lean/">Proofs</a><a href="{{ROOT}}/papers/">Papers</a>
+          </nav>
+        </dialog>`,
         `<script type="module" src="{{ROOT}}/js/${film ? 'genesis-film' : 'genesis/app'}.js"></script></body></html>`,
       ] : [
         headHtml,

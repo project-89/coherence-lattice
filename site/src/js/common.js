@@ -1624,56 +1624,58 @@ export function installNavShell() {
   const backdrop = document.querySelector('.sidebar-backdrop');
   if (!toggle || !sidebar) return;
 
-  const isMobile = () =>
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(max-width: 1023px)').matches;
+  const narrow = window.matchMedia('(max-width: 1023px)');
+  const isDrawer = () => narrow.matches || Boolean(sidebar.closest('.no-sidebar'));
+  const body = document.body;
+  const main = document.querySelector('.main-wrap');
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('coh-sidebar-collapsed') === 'true'; } catch (_) {}
 
-  function setOpen(open) {
-    document.body.setAttribute('data-nav-open', open ? 'true' : 'false');
-    toggle.setAttribute('aria-expanded', String(open));
-    if (backdrop) backdrop.hidden = !open;
-  }
-
-  function setCollapsed(collapsed) {
-    document.body.setAttribute('data-sidebar-collapsed', collapsed ? 'true' : 'false');
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    try {
-      localStorage.setItem('coh-sidebar-collapsed', collapsed ? 'true' : 'false');
-    } catch (_) {}
-  }
-
-  try {
-    if (!isMobile()) {
-      const saved = localStorage.getItem('coh-sidebar-collapsed') === 'true';
-      document.body.setAttribute('data-sidebar-collapsed', saved ? 'true' : 'false');
-      toggle.setAttribute('aria-expanded', String(!saved));
+  // Pinned desktop state survives navigation. Overlay state belongs only to
+  // this visit and must not leave an invisible backdrop across a breakpoint.
+  function render(open = false) {
+    const drawer = isDrawer();
+    const covering = drawer && open;
+    const expanded = drawer ? open : !collapsed;
+    body.dataset.navOpen = String(covering);
+    body.dataset.sidebarCollapsed = String(collapsed);
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Close site navigation' : 'Open site navigation');
+    if (backdrop) backdrop.hidden = !covering;
+    if (main) main.inert = covering;
+    if (covering) {
+      const first = sidebar.querySelector('.sidebar-tree [aria-current="page"], .sidebar-tree .nav-item.active');
+      (first || sidebar.querySelector('a'))?.focus({ preventScroll: true });
+      first?.scrollIntoView({ block: 'nearest' });
+    } else if (!expanded && sidebar.contains(document.activeElement)) {
+      toggle.focus({ preventScroll: true });
     }
-  } catch (_) {}
+  }
+  render();
+  narrow.addEventListener('change', () => render());
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    try { collapsed = localStorage.getItem('coh-sidebar-collapsed') === 'true'; } catch (_) {}
+    render();
+  });
 
   toggle.addEventListener('click', () => {
-    if (isMobile()) {
-      const isOpen = document.body.getAttribute('data-nav-open') === 'true';
-      setOpen(!isOpen);
-    } else {
-      const isCollapsed = document.body.getAttribute('data-sidebar-collapsed') === 'true';
-      setCollapsed(!isCollapsed);
-    }
+    if (isDrawer()) return render(body.dataset.navOpen !== 'true');
+    collapsed = !collapsed;
+    try { localStorage.setItem('coh-sidebar-collapsed', String(collapsed)); } catch (_) {}
+    render();
   });
-
-  if (backdrop) {
-    backdrop.addEventListener('click', () => setOpen(false));
-  }
-
-  sidebar.addEventListener('click', (e) => {
-    const summary = e.target?.closest?.('details.sidebar-group > summary');
-    if (summary && e.detail > 0) {
-      requestAnimationFrame(() => summary.blur());
-    }
+  backdrop?.addEventListener('click', () => render());
+  sidebar.addEventListener('click', e => {
+    const summary = e.target.closest('details.sidebar-group > summary');
+    if (summary && e.detail > 0) requestAnimationFrame(() => summary.blur());
+    if (e.target.closest('a[href]') && isDrawer()) render();
   });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isMobile()) setOpen(false);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && body.dataset.navOpen === 'true') {
+      render();
+      toggle.focus({ preventScroll: true });
+    }
   });
 }
 

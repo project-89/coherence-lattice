@@ -9,6 +9,7 @@ import {walkAt,makeRecipe} from './walks.js';
 import {readLink} from './links.js';
 import {showMap,tripText,tripAddress} from './trip.js';
 import {Reader} from './reader.js';
+import {installSiteMenu} from './site-menu.js';
 import {$,btn,changePressed,esc,glyphs,icon,notify} from './ui.js';
 
 glyphs();
@@ -465,6 +466,7 @@ async function handle(button) {
 }
 let scrubbing=false;
 function bind(){
+  installSiteMenu(()=>toggle(false));
   $('horizon').replaceChildren(...Array.from({length:16},(_,i)=>new Option((i+1)+' step'+(i?'s':'')+' ahead',i+1)));
   $('horizon').addEventListener('change',e=>{
     if(busy||seeking||session.instrument?.id!=='origin')return;
@@ -506,7 +508,7 @@ function bind(){
   window.addEventListener('pagehide',archive);
   window.addEventListener('popstate',safe(fromURL));
   document.addEventListener('keydown',e=>{
-    if($('reader').open||busy||seeking||!session.run||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(document.querySelector('dialog[open]')||busy||seeking||!session.run||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key==='Escape'&&guide.tab){guide.close();return;}
     if(e.target.closest('input,select,textarea,[contenteditable],summary,a,button'))return;
     const keys={' ':'play',ArrowRight:'step',ArrowLeft:'backTick',a:'atlas',l:'notebook',m:'measure',r:'reset',f:'branch','?':'info','+':'near','-':'far'};

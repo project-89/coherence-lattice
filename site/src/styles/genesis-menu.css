@@ -1,0 +1,56 @@
+/* The project guide belongs to the site. Keep the simulation's own
+   instrument picker in its original place and the canvas at full width. */
+.site-corner { display: flex; align-items: center; gap: 11px; }
+.site-corner .sidebar-toggle, #site-sidebar .menu-head button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  color: #c2ced8; background: #c7deff05; border: 1px solid #304452;
+  border-radius: 9px; width: 38px; height: 38px; padding: 0;
+}
+.site-corner .sidebar-toggle:hover, #site-sidebar .menu-head button:hover {
+  background: #c7deff14; color: #edece6;
+}
+#site-sidebar {
+  position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0 20px 28px;
+  border: 0; border-right: 1px solid #203443; border-radius: 0;
+  width: min(324px, 92vw); height: 100vh; height: 100dvh; max-height: none;
+  color: #edece6; background: #08131f; overflow-y: auto; overscroll-behavior: contain;
+  font: 14px/1.45 var(--sans,Inter), system-ui, sans-serif;
+}
+#site-sidebar[open] { display: block; }
+#site-sidebar::backdrop { background: #02091499; }
+body:has(#site-sidebar[open]) { overflow: hidden; }
+#site-sidebar .menu-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 0; border-bottom: 1px solid #203443; margin-bottom: 18px;
+}
+#site-sidebar .menu-head button { font-size: 22px; }
+#site-sidebar a { text-decoration: none; color: #c2ced8; }
+#site-sidebar a[data-web]::after { content: ' ↗'; font: 12px/1 var(--mono); color: #97adbc; }
+#site-sidebar .menu-head a { font: 23px/1 var(--serif,Newsreader), Georgia, serif; color: #edece6; }
+#site-sidebar .sidebar-pillar-head { display: none; }
+#site-sidebar .nav-group { margin-bottom: 20px; }
+#site-sidebar .nav-group-label {
+  font: 11px/1.35 var(--mono); color: #9bb2c5; letter-spacing: .1em;
+  text-transform: uppercase; padding: 0 8px 6px;
+}
+#site-sidebar .nav-item, #site-sidebar .nav-subitem, #site-sidebar .menu-other a {
+  display: flex; padding: 9px 8px; align-items: center; gap: 10px; border-radius: 7px;
+}
+#site-sidebar .nav-num { width: 1.2em; text-align: center; color: #97adbc; }
+#site-sidebar .nav-num-hub::before { content: '◦'; }
+#site-sidebar .nav-sublist { border-left: 1px solid #304452; margin: 3px 0 5px 16px; padding-left: 12px; }
+#site-sidebar .nav-subitem { font-size: 13px; color: #a8c1cf; }
+#site-sidebar .menu-other { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #203443; padding-top: 10px; }
+#site-sidebar a:is(:hover,:focus-visible) { color: #fff; background: #ffffff0c; }
+#site-sidebar [aria-current="page"] { color: #93eddf; background: #89ffe410; box-shadow: inset 2px 0 #89eadb; }
+
+@media (max-width: 490px) {
+  .skybar .site-corner { gap: 7px; }
+  .skybar .brand svg { display: none; }
+  .skybar .sidebar-toggle { width: 34px; height: 36px; }
+}
+@media (max-width: 350px) {
+  .skybar .site-corner { gap: 4px; }
+  .skybar .brand > span { font-size: 18px; }
+  .skybar .atlas-trigger { padding-inline: 6px; }
+}

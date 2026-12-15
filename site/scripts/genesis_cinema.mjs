@@ -18,7 +18,10 @@ export function genesisCinema(esc){
       <a href="${path(c)}">Open experiment <span aria-hidden="true">↗</span></a>
     </li>`).join('');
   const body=`<header class="film-top">
-    <a href="{{ROOT}}/genesis/" class="film-word">Genesis</a>
+    <div class="site-corner">
+      {{SITE_TOGGLE}}
+      <a href="{{ROOT}}/genesis/" class="film-word">Genesis</a>
+    </div>
     <nav aria-label="Genesis"><a href="{{ROOT}}/genesis/vision/">The vision</a><a href="{{ROOT}}/genesis/?path=first">Take the journey →</a></nav>
   </header>
   <main id="main-content">

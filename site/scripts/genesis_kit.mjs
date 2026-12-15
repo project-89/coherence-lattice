@@ -45,9 +45,21 @@ function fontSheet(base,css) {
     });
 }
 
+// The three packaged destinations work directly on disk. Mark the other
+// guide links as web links so they never resolve against a local directory.
+function localMenu(page,route) {
+  const local = {'/genesis/':'Genesis.html','/genesis/vision/':'Vision.html','/genesis/film/':'Film.html'};
+  return page.replace(/<dialog id="site-sidebar"[\s\S]*?<\/dialog>/, menu =>
+    menu.replace(/href="([^"]+)"/g, (_,href) => {
+      const url = new URL(href,web+route);
+      const file = local[url.pathname];
+      return file ? 'href="'+file+'"' : 'href="'+url.href+'" data-web title="Needs an internet connection"';
+    }));
+}
+
 function application(dist,data) {
   const page=readFileSync(join(dist,'genesis/index.html'),'utf8');
-  const start=page.slice(page.indexOf('<body>'),page.indexOf('<script type="module"'))
+  const start=localMenu(page.slice(page.indexOf('<body>'),page.indexOf('<script type="module"')), '/genesis/')
     .replace('class="brand" href="../"','class="brand" href="'+web+'/"');
   const loader='const embeddedBytes='+JSON.stringify(data)+';\n'+embeddedFetch.toString()+'\n';
   const worker=bundle('research-worker.js',true);
@@ -63,7 +75,7 @@ class EmbeddedWorker extends Worker {
 }
 `;
   const script=loader+boot+bundle('app.js');
-  const fonts=fontSheet(dist,'vendor/katex/katex.min.css')+'\n'+fontSheet(dist,'styles/genesis.css');
+  const fonts=fontSheet(dist,'vendor/katex/katex.min.css')+'\n'+fontSheet(dist,'styles/genesis.css')+'\n'+fontSheet(dist,'styles/genesis-menu.css');
   const katex=readFileSync(join(dist,'vendor/katex/katex.min.js'),'utf8');
   return text(`<!doctype html><html lang="en" data-theme="dark"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -94,17 +106,18 @@ nav a{display:block}footer{margin:3em 0}
 function cinema(dist){
   const captions=readFileSync(join(dist,'media/genesis/film.vtt')).toString('base64');
   const page=readFileSync(join(dist,'genesis/film/index.html'),'utf8');
-  const body=page.slice(page.indexOf('<body>'),page.indexOf('<script type="module"'))
+  const body=localMenu(page.slice(page.indexOf('<body>'),page.indexOf('<script type="module"')), '/genesis/film/')
     .replaceAll('../../genesis/vision/','Vision.html')
     .replaceAll('../../genesis/?path=','Genesis.html#scene=origin&path=')
     .replaceAll('../../genesis/?','Genesis.html#')
     .replaceAll('../../genesis/','Genesis.html')
     .replaceAll('../../','public/')
     .replace('src="public/media/genesis/film.vtt"','src="data:text/vtt;base64,'+captions+'"');
-  const js=readFileSync(join(dist,'js/genesis-film.js'),'utf8');
+  const js=buildSync({entryPoints:[join(dist,'js/genesis-film.js')],bundle:true,write:false,
+    target:'es2022',platform:'browser',format:'iife'}).outputFiles[0].text;
   return text(`<!doctype html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis · Walk into the film</title>
-<style>${fontSheet(dist,'styles/genesis-film.css')}</style></head>
+<style>${fontSheet(dist,'styles/genesis-film.css')}${fontSheet(dist,'styles/genesis-menu.css')}</style></head>
 ${body}<script type="module">${safeScript(js)}</script></body></html>`);
 }
 
@@ -126,6 +139,7 @@ export function buildGenesisKit(dist) {
   for(const name of readdirSync(join(site,'scripts')).filter(f=>/^(?:genesis_|test_genesis).+\.(?:mjs|py|json)$/.test(f)).sort())
     include('scripts/'+name);
   include('src/styles/genesis.css');
+  include('src/styles/genesis-menu.css');
   for(const name of readdirSync(join(site,'docs')).filter(f=>/^GENESIS.*\.md$/.test(f)).sort())
     archive['docs/'+name]=text(read('docs/'+name).toString('utf8').replaceAll('](/genesis/?','](../Genesis.html#'));
   include('docs/GENESIS_KIT.md','README.md');

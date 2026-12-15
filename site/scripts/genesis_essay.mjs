@@ -52,6 +52,6 @@ export function genesisEssay(esc) {
   return {filePath, relPath:'genesis/vision/index.html', body, meta:{
     title, subtitle:'Genesis', noAmbient:true, track:'ecosystem', trackLabel:'Genesis',
     description:'An illustrated invitation to build an open laboratory. Step into a field of clocks, trace light around a black hole and watch a bond change hands.',
-    noSidebar:true, prerequisites:[], scripts:[]
+    noSidebar:false, prerequisites:[], scripts:[]
   }};
 }

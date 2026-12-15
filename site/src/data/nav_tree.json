@@ -330,24 +330,43 @@
     },
     "ecosystem": {
       "id": "ecosystem",
-      "label": "Ecosystem",
+      "label": "Projects",
       "href": "/ecosystem/",
       "tracks": ["ecosystem", "mission", "demos", "contribute", "glossary", "agents"],
       "groups": [
         {
-          "id": "ecosystem-hubs",
-          "label": "Ecosystem & Reference",
+          "id": "purpose",
+          "label": "Our purpose",
           "track": "ecosystem",
           "items": [
-            { "route": "mission/index.html", "label": "Mission & Values", "num": "✧" },
-            { "route": "manifesto/index.html", "label": "The Manifesto" },
-            { "route": "vision/index.html", "label": "The Vision" },
+            { "route": "mission/index.html", "label": "Mission & values", "num": "✧" },
+            { "route": "manifesto/index.html", "label": "The manifesto" },
+            { "route": "vision/index.html", "label": "The vision" }
+          ]
+        },
+        {
+          "id": "explore",
+          "label": "Explore",
+          "track": "ecosystem",
+          "items": [
             { "route": "ecosystem/index.html", "label": "Project directory", "num": "◈" },
-            { "route": "genesis/index.html", "label": "Genesis · Virtual laboratories", "isHub": true },
-            { "route": "demos/index.html", "label": "Interactive Demos Gallery", "num": "▷" },
-            { "route": "contribute/index.html", "label": "Contribute & Open Problems", "num": "+" },
-            { "route": "glossary.html", "label": "Glossary & Prerequisites", "num": "?" },
-            { "route": "agents/index.html", "label": "For Agents (llms.txt)", "num": "»" }
+            { "route": "genesis/index.html", "label": "Genesis labs", "isHub": true,
+              "children": [
+                { "route": "genesis/film/index.html", "label": "Watch the film" },
+                { "route": "genesis/vision/index.html", "label": "The illustrated vision" }
+              ]
+            },
+            { "route": "demos/index.html", "label": "Interactive demos", "num": "▷" },
+            { "route": "glossary.html", "label": "Glossary", "num": "?" }
+          ]
+        },
+        {
+          "id": "participate",
+          "label": "Take part",
+          "track": "ecosystem",
+          "items": [
+            { "route": "contribute/index.html", "label": "Ways to contribute", "num": "+" },
+            { "route": "agents/index.html", "label": "For agents", "num": "»" }
           ]
         }
       ]
@@ -367,7 +386,7 @@
   ],
   "sidebarHeadOverrides": {
     "mission/index.html": {
-      "kicker": "About",
+      "kicker": "Coherence Lattice",
       "title": "Mission & Values"
     }
   },

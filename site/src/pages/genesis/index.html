@@ -13,6 +13,8 @@
 }
 @endmeta -->
 <header class="skybar">
+  <div class="site-corner">
+  {{SITE_TOGGLE}}
   <a class="brand" href="{{ROOT}}/" aria-label="Genesis · Back to Coherence Lattice">
     <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true">
       <circle cx="24" cy="24" r="19" opacity=".66"/>
@@ -23,6 +25,7 @@
     </svg>
     <span>Genesis<small>Coherence Lattice</small></span>
   </a>
+  </div>
   <button id="open-atlas" class="atlas-trigger" aria-haspopup="dialog" aria-label="Open the atlas of laboratories" data-cmd="atlas">
     <i data-icon="compass"></i><span>Explore<span id="lab-name"></span></span><i data-icon="down"></i>
   </button>

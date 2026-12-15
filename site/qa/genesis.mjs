@@ -161,7 +161,14 @@ async function offline(){
   const p=await setup(true);
   const base=pathToFileURL(join(root,'Genesis.html')).href;
   await frameHandoff(p,pathToFileURL(join(root,'Film.html')).href);
-  await p.goto(pathToFileURL(join(root,'Vision.html')).href);
+  await p.goto(base);await loaded(p);
+  for(const name of ['Film.html','Vision.html']){
+    await click(p,'.sidebar-toggle');
+    const files=await p.$$eval('#site-sidebar a:not([data-web])',links=>links.map(a=>a.getAttribute('href')).sort());
+    assert.deepEqual(files,['Film.html','Genesis.html','Vision.html']);
+    await Promise.all([p.waitForNavigation(),p.click('#site-sidebar a[href="'+name+'"]')]);
+    assert.equal(p.url(),pathToFileURL(join(root,name)).href);
+  }
   await p.$$eval('figure img',imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode();})));
   const plates=Object.keys(JSON.parse(readFileSync(join(dist,'images/genesis/plates.json'))));
   assert.ok(await p.$$eval('figure img',(list,n)=>list.length===n&&list.every(img=>img.complete&&img.naturalWidth>0),plates.length));

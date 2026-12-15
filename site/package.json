@@ -15,6 +15,7 @@
     "qa:physics": "node qa/physics.mjs",
     "qa:academy": "node qa/academy.mjs",
     "qa:workshop": "node qa/workshop.mjs",
+    "qa:navigation": "node qa/navigation.mjs",
     "qa:links": "node qa/destinations.mjs"
   },
   "devDependencies": {

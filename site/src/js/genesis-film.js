@@ -1,6 +1,8 @@
 // The edit can skip or hold ticks. Follow the actual source tick list,
 // including at a cut. Video time never stands in for physical time.
+import {installSiteMenu} from './genesis/site-menu.js';
 const movie=document.getElementById('movie');
+installSiteMenu(()=>movie.pause());
 const name=document.getElementById('current-scene');
 const tick=document.getElementById('film-tick');
 const enter=document.querySelector('.enter-scene');

@@ -24,6 +24,7 @@ Run the following from this directory after installing the site and QA dependenc
 ```sh
 npm run build && npm test
 npm run qa:links
+npm run qa:navigation
 node scripts/check_flagship_release.mjs
 node qa/flagship.mjs
 node scripts/package_manifold.mjs
@@ -32,7 +33,7 @@ node qa/manifold_pack.mjs
 
 The [packaging script](scripts/package_manifold.mjs) produces `qa/artifacts/The-Platonic-Manifold.zip` outside the public build. Extract the whole folder and open `index.html` in a current browser. The essay, its directly linked lessons, cited Lean source and data work offline. The rest of the portal and external references require network access. Keep this editorial copy private until release.
 
-The [link checker](scripts/check_site_destinations.mjs) runs with `npm test`. It checks local files, redirects, fragments, agent feeds and search destinations. The browser test `npm run qa:links` follows filtered results and opens Lean modules and the paper's proof. Run `node scripts/check_site_destinations.mjs --external` for anonymous public checks. It reports inaccessible repositories before requesting any of their individual files. After deployment, run `node scripts/check_flagship_release.mjs --public` against the intended host using `SITE_URL`. None of these commands publishes anything.
+The [link checker](scripts/check_site_destinations.mjs) runs with `npm test`. It checks local files, redirects, fragments, agent feeds and search destinations. Run `npm run qa:navigation` to follow the project guide across essays, the full-screen laboratory, its film and phone layouts. The browser test `npm run qa:links` follows filtered results and opens Lean modules and the paper's proof. Run `node scripts/check_site_destinations.mjs --external` for anonymous public checks. It reports inaccessible repositories before requesting any of their individual files. After deployment, run `node scripts/check_flagship_release.mjs --public` against the intended host using `SITE_URL`. None of these commands publishes anything.
 
 The films and social card are local assets under [public/press](public/press/platonic-manifold/). To regenerate them after a build, run `node scripts/render_manifold_media.mjs` with Chrome and FFmpeg installed, then rebuild and test. Use `--stills --out=qa/artifacts/stills` to export individual frames. The [evidence guide](scripts/flagship_guide.mjs) pins the steering and shuffle data to their exact source revision. Check all affected text and visuals together before changing a receipt.
 
