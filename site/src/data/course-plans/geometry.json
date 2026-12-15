@@ -1,0 +1,237 @@
+[
+  {
+    "id": "manifolds",
+    "title": "Differential geometry",
+    "question": "How can you walk straight and arrive back where you started?",
+    "start": "02-manifolds",
+    "lessons": [
+      [
+        "A map small enough to trust",
+        "Lay a square of tracing paper over a globe. Shrink the square until you can press it down with almost no wrinkling.",
+        "Mark two independent directions in the patch and explain why describing the surface locally takes two numbers even though the globe sits in three dimensions."
+      ],
+      [
+        "Two maps of one place",
+        "Slide a pin across two overlapping maps of a polar island. Rotate one map and follow the pin on both coordinate grids.",
+        "Convert a point from one chart to the other and back. Check that it lands on the same mark even where longitude becomes a poor guide."
+      ],
+      [
+        "The tangent plane",
+        "Roll a ball past a lamp and freeze it. Draw an arrow from its centre to a spot of light on the surface, then slide a small flat mirror against that spot.",
+        "Remove the radial part of a trial velocity. Check that the remaining arrow lies in the mirror plane by checking that its dot product with the radius is zero."
+      ],
+      [
+        "A ruler that changes with latitude",
+        "Draw two short eastward paths covering the same change in longitude, one at the equator and one at 60 degrees north. Unroll their latitude circles side by side.",
+        "Show that the second path is half as long. Use the local scale factors for east and north to estimate a short diagonal distance."
+      ],
+      [
+        "A compass at every step",
+        "Attach a pair of perpendicular unit arrows to a moving point. Turn the pair in its tangent plane and adjust the two components of a walking direction to keep your path fixed.",
+        "Reconstruct the same direction in both local frames. Check its length and its angle to a second walking direction."
+      ],
+      [
+        "The straightest route",
+        "Stretch a thread between two points on a globe. Compare a great circle with a line of constant latitude, then extend the great circle past the opposite side.",
+        "Find a great-circle arc that is straight in the surface yet longer than another route between its endpoints. Distinguish a geodesic from a global minimum."
+      ],
+      [
+        "A triangle with three right angles",
+        "Carry a tangent arrow along two meridians a quarter-turn apart and the equator between them. Keep it parallel along each leg, even when your walking direction changes.",
+        "Predict a quarter-turn after the loop on a round sphere. Reverse the route and check the sign of the turn against a flat triangle."
+      ]
+    ],
+    "project": "Make a navigation chart for two routes between the same pair of landmarks. Compare lengths and final arrow directions using two different local frames, then halve the step size. Report the changes due to discretisation and explain why a single loop cannot map the curvature of the entire surface."
+  },
+  {
+    "id": "lie",
+    "title": "Lie groups and algebras",
+    "question": "How much of a large turn can you discover from a tiny nudge?",
+    "start": "07-rotation-groups",
+    "lessons": [
+      [
+        "A family of turns",
+        "Put a transparent compass rose over a map. Stack two turns, undo each in reverse order and slide the angle smoothly from zero to a full revolution.",
+        "Identify composition, the identity and an inverse. Find two different angle readings that give exactly the same rotation."
+      ],
+      [
+        "The order of two turns",
+        "Mark the nose and roof of a small box. Give it quarter-turns about two fixed perpendicular axes, then repeat from the start in the opposite order.",
+        "Draw the final nose direction in each trial. Repeat about a single axis to find a pair of rotations that commute."
+      ],
+      [
+        "A generator at rest",
+        "Trace the tip of a unit arrow during the first instant of a rotation. Shrink the time between two snapshots and divide the displacement by that time.",
+        "Recover a tangent velocity perpendicular to the arrow. Differentiate the condition that the rotation preserves dot products to explain why its generator at the identity is skew-symmetric."
+      ],
+      [
+        "From a generator to a turn",
+        "Build a quarter-turn from many small tangent steps without rescaling the arrow. Compare the growing spiral with the circle traced by the matrix exponential.",
+        "Show that one unit-speed tangent step of size h multiplies the squared length by one plus h squared. Hold the total angle fixed and test whether smaller steps reduce the drift."
+      ],
+      [
+        "A loop that leaves a turn",
+        "Turn a marked cube a little about two fixed axes, then undo the first turn before undoing the second. Compare the final orientation with the starting one.",
+        "Measure the residual angle after halving both small turns. Look for a factor close to four and connect the leading effect to the difference between the two orders of generator multiplication, the Lie bracket."
+      ],
+      [
+        "Three axes and a bracket",
+        "Colour three perpendicular rotation axes. Apply the first two infinitesimal generators in both orders to each basis arrow and subtract the results.",
+        "For right-handed rotations with column vectors, show that the x generator times the y generator minus the reverse product acts like the z generator. Check the sign after swapping x and y."
+      ],
+      [
+        "From two coordinates to four",
+        "Rotate one arrow by multiplying by a unit complex number. Add two more perpendicular coordinates and mark one point at a time on the four-coordinate unit sphere using paired discs.",
+        "Build a unit quaternion from an axis and half an angle. Check that the squared coordinates sum to one, then see how a pair of complex numbers can record the same four real values."
+      ],
+      [
+        "Two lifts of a single turn",
+        "Follow a marked frame through a full turn while tracking the four coordinates of its unit quaternion. Pair the quaternion with its two-by-two complex matrix in SU(2).",
+        "Check that opposite unit quaternions rotate a test vector identically. Follow a continuous lift of the turn to see why its sign returns only after a second revolution."
+      ]
+    ],
+    "project": "Build a small orientation recorder for a sequence of turns about fixed axes. Compare the ordered product with one exponential of the summed generators and repeat at half the angles. Include a commuting control and identify where a small-angle approximation stops meeting your chosen tolerance."
+  },
+  {
+    "id": "clifford",
+    "title": "Clifford geometric algebra",
+    "question": "Could the plane swept out by two arrows be a number you can multiply?",
+    "start": "07-rotation-groups",
+    "lessons": [
+      [
+        "Length and a swept area",
+        "Lay out two arrows on a square grid. Start with the arrows parallel, then swing one through a right angle and shade the parallelogram they span.",
+        "In the positive Euclidean convention, split the geometric product into a scalar dot product and an oriented area called a bivector. Predict which part changes sign when you swap the arrows."
+      ],
+      [
+        "Building a multiplication table",
+        "Give each of two perpendicular unit arrows a tile. Write products by lining up tiles, then use the rules for swapping perpendicular arrows and cancelling equal neighbours.",
+        "Reduce the square of the ordered pair to minus one when both arrows square to plus one. Use the four pieces scalar, first arrow, second arrow and oriented plane to reconstruct a product."
+      ],
+      [
+        "Changing the signature",
+        "Give each basis tile a plus or minus badge for the sign of its square. Try all four sign choices for two perpendicular tiles.",
+        "Show that the plane squares to minus the product of the two signs. Explain why a plane with mixed signs needs a different exponential from the circular one."
+      ],
+      [
+        "Reversing a product",
+        "Flip a strip of tiles end to end without changing the individual tiles. Compare the reversed scalar, arrow and plane with their originals.",
+        "Check that reversing a product reverses the order of its factors. Multiply a scalar plus a circular plane by its reverse and recover the sum of the squares of its two coefficients."
+      ],
+      [
+        "Two mirrors make a rotor",
+        "Reflect a pencil direction in a line, then in another line 30 degrees from the first. Draw both images and turn the second mirror.",
+        "Measure a 60 degree turn. Reproduce it by sandwiching a vector between a unit rotor and its reverse, and explain why the rotor uses half the physical angle."
+      ],
+      [
+        "Three planes in one room",
+        "Build the three coordinate planes from three mutually perpendicular arrows. Use the convention in which each arrow squares to minus one, as in the three-axis Foundation example.",
+        "Multiply the first two oriented planes in both orders. Choose signs for the three plane units so their multiplication agrees with the quaternion table."
+      ],
+      [
+        "Spin and the missing sign",
+        "Trace a unit rotor and its negative as they act on an entire frame of arrows. Then compare the component lists of the two rotors themselves.",
+        "Verify that the two signs cancel in the sandwich action. Identify the even products used to construct the spin group and explain why testing reverse times rotor alone is too broad in general."
+      ]
+    ],
+    "project": "Make a rotor calculator using only the basis multiplication table. Test two ordered rotations against an ordinary rotation matrix on three independent arrows and check that the reverse undoes the action. State the signature you used and show which step would fail unchanged in a mixed-sign plane."
+  },
+  {
+    "id": "primitive",
+    "title": "The Clifford Mother Primitive",
+    "question": "How can two neighbouring oscillators agree when each keeps its own compass?",
+    "start": "02-gauge",
+    "lessons": [
+      [
+        "A link between compasses",
+        "Give two sites separate compass roses. Hold their physical arrows fixed while turning one rose, then adjust the link that translates the second reading into the first frame.",
+        "Compare the apparent angle difference before and after transport. Find the link update that preserves the physical comparison."
+      ],
+      [
+        "The score of one bond",
+        "Move a state across the link, multiply on the left by the reverse of the receiving state and read the scalar trace. Try aligned, perpendicular and opposite unit phases.",
+        "Reproduce scores of one, zero and minus one with identity transport in the circular example. Reverse the link and exchange the sites to check reciprocity."
+      ],
+      [
+        "From one bond to a network",
+        "Colour the three edges of a triangle by their scores. Multiply each directed score by its coupling, add the contributions and change the sign to obtain the Mother energy.",
+        "With reciprocal links, equal weights in both directions and no self-links, check the factor of two between the ordered sum in CliffordMotherPrimitive and a sum over each edge once."
+      ],
+      [
+        "Changing every frame",
+        "Give each vertex its own rotor. Transform each site by left multiplication, then update each link with the receiving rotor on the left and the reverse sending rotor on the right.",
+        "Cancel each adjacent reverse and rotor in the transformed bond. Check that the network energy survives, then deliberately omit one link update to see how the comparison can fail."
+      ],
+      [
+        "What comes back around a loop",
+        "Carry a frame round a square and multiply the links in path order. Repaint the local frames and compare the returned transformation, called the holonomy, with its scalar trace.",
+        "Show where the intermediate frame changes cancel. Demonstrate that the remaining change of basis can alter the displayed loop product while preserving its trace."
+      ],
+      [
+        "Two familiar faces of the energy",
+        "Set the links to identity and compare a ring of unit complex phases with a ring of unit quaternions. Vary one state and follow the resulting bond scores.",
+        "Recover the cosine of a phase difference in the circular case and the four-coordinate dot product in the quaternion case. Identify the additional choice of dynamics needed to turn an energy into a trajectory."
+      ],
+      [
+        "A bond that adjusts itself",
+        "Plot the U(1) and SU(2) response curves used by CliffordCLR. For an aligned bond, subtract a straight cost line of slope two divided by r and follow the sign of the drift.",
+        "With positive learning rate and positive r, compare r equal to four and five. Count strictly positive equilibria separately from the origin and check the threshold against the Lean statement."
+      ],
+      [
+        "When alignment changes",
+        "Keep r at five and move an alignment dial from one to three quarters. In the alignment-dependent extension, multiply the response by this value before subtracting the cost line.",
+        "Check when the product of alignment and r falls below four. Explain why the cost parameter in the aligned rule and the observed alignment in the extension must be kept separate."
+      ]
+    ],
+    "project": "Construct a four-site loop with adaptive bonds and a frozen control. Replay the same initial physical state in two local frame systems, compare the energy and loop trace at each step, and deliberately break one transport update. Document which checks follow from the algebra and which depend on your numerical update."
+  },
+  {
+    "id": "scale",
+    "title": "Coarse-graining and physical scales",
+    "question": "When can one oscillator stand in for a whole crowd?",
+    "start": "01-squinting",
+    "lessons": [
+      [
+        "Drawing a boundary",
+        "Partition a small lattice into blocks. Highlight the bonds inside each block and those crossing between blocks, then slide the boundaries by one site.",
+        "Recover the original total energy by summing the two sets with the same counting convention. Explain why this exact regrouping has yet to save any state."
+      ],
+      [
+        "The arrow a group leaves behind",
+        "Average unit arrows in a block. Pull half of them away from the others until the mean vanishes, then try drawing a unit arrow along the mean.",
+        "Check that the mean squared distance from the mean equals one minus its squared length. Show what information would disappear if you kept only a direction."
+      ],
+      [
+        "A quiet interior and a restless edge",
+        "Prepare two blocks with identical mean arrows. Exchange boundary and interior arrows in one block while leaving its neighbour untouched.",
+        "Compare the average alignment of touching pairs with the dot product of the two block means. Construct a case where the means stay fixed and the measured boundary alignment changes."
+      ],
+      [
+        "The cost of averaging a living bond",
+        "Place two equally weighted bonds of different strengths on a boundary. Compare their average adaptive drift with the drift evaluated at their mean strength, keeping alignment fixed and positive.",
+        "Use the bend of the response curve to predict the direction of the difference. Duplicate the boundary and check which changes, the average strength or the sum."
+      ],
+      [
+        "Springs in series",
+        "Stretch a chain by a fixed amount and let the internal points settle. Soften one link and watch where the largest part of the displacement goes.",
+        "Add the reciprocals of the positive link stiffnesses and invert the total. Check that four identical links give a quarter of the stiffness of one, then compare with a rigid-block approximation."
+      ],
+      [
+        "Knowing when to zoom back in",
+        "Run a fine and a grouped model from the same patch. Follow a disturbance towards a block boundary and shade the uncertainty around the grouped prediction.",
+        "Keep a coarse decision only when its entire error interval stays on one side of the decision threshold. Refine a boundary where this fails and check the assumptions behind the error bound."
+      ],
+      [
+        "Could a four-dimensional lattice carry gravity?",
+        "Inspect a proposed four-dimensional spacetime calculation. Put the original correlation curve beside curves from shuffled sites and white noise after the same processing.",
+        "Identify the steep fall that also appears in the controls. Propose a measurement that would distinguish a propagating gravitational pattern from an effect of the frame comparison."
+      ],
+      [
+        "What would a fifth dimension have to explain?",
+        "Stack layers of a proposed five-dimensional gauge model. Compare its adaptive couplings with the frozen baseline, then trace which effective quantities would pass into a lower-dimensional description.",
+        "Separate chosen inputs from outputs. Check a candidate against both the force comparison and a proton lifetime bound, and identify the missing evidence linking this model to the four-dimensional gravity proposal."
+      ]
+    ],
+    "project": "Design a resolution test for a travelling disturbance. Compare a fully resolved adaptive lattice with a uniformly grouped version and one that restores detail at uncertain boundaries. Set an error tolerance before running, record any missed crossings and explain why agreement on this test would leave the proposed four- and five-dimensional physics open."
+  }
+]

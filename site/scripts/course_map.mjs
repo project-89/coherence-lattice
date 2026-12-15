@@ -137,6 +137,10 @@ export function renderMap(guide,esc) {
     <div class="chapter-label">The full syllabus</div>
     <h2 id="courses">From a number line to a <em>living mind.</em></h2>
     <p>Follow the chapters in order or find a question of your own. Each lesson opens with something to try. A <a href="{{ROOT}}/study/">personal study plan</a> can bring in the background you need.</p>
+    <nav class="syllabus-more" aria-label="Beyond the syllabus">
+      <a href="{{ROOT}}/curriculum/workshop/">Try the equation workshop →</a>
+      <a href="{{ROOT}}/curriculum/map/">Explore planned courses →</a>
+    </nav>
     <div class="syllabus-tools" hidden>
       <label><span>Find a lesson</span><input type="search" id="find-lesson" placeholder="Try complex numbers, attention, or memory" autocomplete="off"></label>
       <output id="lesson-count" for="find-lesson">${total} lessons</output>

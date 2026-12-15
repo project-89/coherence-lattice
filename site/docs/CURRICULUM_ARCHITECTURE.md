@@ -6,6 +6,8 @@ That last question connects the curriculum to the research programme. We are inv
 
 ## Ways in
 
+The [curriculum development plan](NEXT_COURSES.md) links the proposed sequences, the visual and mathematical design principles, and tests for deciding when a lesson is ready. The new [equation workshop](/curriculum/workshop/) is a supplementary activity. The [future course map](/curriculum/map/) is intentionally separate from learner progress.
+
 - [First visit](/learn/) opens on the firefly meadow. A visitor can try the five short encounters in any session.
 - [Full syllabus](/curriculum/#courses) gives the long route, a searchable index and direct links to individual chapters. It works as a list of links without JavaScript.
 - [Study plan](/study/) offers one lesson, a shorter path or a course arranged around a question. Prerequisites expand on the long route. Completion belongs to a personal plan and stays on the device.

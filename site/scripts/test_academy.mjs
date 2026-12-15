@@ -113,3 +113,55 @@ test('the two signs in a graph retain distinct colours with either palette forma
   assert.equal(lerpColor('rgb(20,30,0)','#0D6168',1),'rgb(13,97,104)');
   assert.equal(lerpColor('#5C646E','#B45309',1),'rgb(180,83,9)');
 });
+
+import {advancePair,advanceRing,clockRates,ringState,bondRate} from '../src/js/curriculum/clock-model.js';
+
+test('a gap responds to both signed pulls, even at a dial crossing',()=>{
+  for(const initial of [-Math.PI,-1,0,.5,Math.PI,7])for(const k of [0,.1,.8,1.2]){
+    const p={a:6,b:6+initial,k,lead:.8,adapt:true};
+    const r=clockRates(p);
+    near(r.b-r.a,.8-2*k*Math.sin(initial));
+    near(r.b+r.a,3.8);
+    near(r.change,clockRates({...p,a:p.a+3,b:p.b+3}).change);
+    const old=r.gap;
+    advancePair(p);
+    near(p.b-p.a,old+.01*r.change);
+    near(p.k,k+.01*bondRate(k,old));
+  }
+});
+
+test('matched pair holds a 30 degree gap in the fixed control and changes it under CLR',()=>{
+  const p={a:0,b:Math.PI/6,k:.8,lead:.8,adapt:true};
+  const fixed={...p,adapt:false},half={...p};
+  near(clockRates(p).change,0);
+  for(let i=0;i<400;i++){
+    advancePair(p);advancePair(fixed);
+    advancePair(half,.005);advancePair(half,.005);
+    near(fixed.b-fixed.a,Math.PI/6,1e-11);
+  }
+  near(fixed.k,.8);
+  assert.ok(p.k>1.1 && p.b-p.a<.4);
+  near(p.b-p.a,half.b-half.a,1e-3);
+  near(p.k,half.k,1e-3);
+  near(bondRate(0,0),0);
+  // Independent angular quadrature checks the Bessel response used by the live rule.
+  let mass=0,mean=0;
+  for(let i=0;i<128;i++){
+    const c=Math.cos(2*Math.PI*i/128),weight=Math.exp(.8*c);
+    mass+=weight;mean+=weight*c;
+  }
+  near(bondRate(.8,Math.PI/6),.65*(Math.cos(Math.PI/6)*mean/mass-.2),1e-7);
+});
+
+test('a nudge initially changes only incident bonds and neighbouring velocities',()=>{
+  const a=ringState(),b=ringState();
+  b.phase[0]+=Math.PI/2;
+  const before=b.phase.reduce((x,y)=>x+y,0), drift=b.base.reduce((x,y)=>x+y,0);
+  advanceRing(a);advanceRing(b);
+  near(b.phase.reduce((x,y)=>x+y,0),before+.01*drift);
+  assert.deepEqual(b.k.flatMap((v,i)=>v!==a.k[i]?[i]:[]),[0,11]);
+  assert.deepEqual(b.phase.flatMap((v,i)=>v!==a.phase[i]?[i]:[]),[0,1,11]);
+  for(let step=0;step<6000;step++)advanceRing(b);
+  assert.ok(b.phase.every(Number.isFinite));
+  assert.ok(b.k.every(k=>k>0&&k<4));
+});

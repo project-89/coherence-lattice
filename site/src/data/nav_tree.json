@@ -47,6 +47,8 @@
           "open": false,
           "items": [
             { "route": "curriculum/index.html", "label": "Full syllabus", "isHub": true },
+            { "route": "curriculum/workshop/index.html", "label": "Equation workshop", "isHub": true },
+            { "route": "curriculum/map/index.html", "label": "Planned courses", "isHub": true },
             {
               "route": "curriculum/maths/01-number-line.html",
               "label": "Maths from the beginning",
@@ -364,6 +366,8 @@
     }
   },
   "hubSuppressNav": [
+    "curriculum/map/index.html",
+    "curriculum/workshop/index.html",
     "study/index.html",
     "index.html",
     "learn/index.html",

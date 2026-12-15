@@ -11,6 +11,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test scripts/paper_manifest.test.mjs scripts/test_readings.mjs scripts/test_sky.mjs scripts/test_lean_sources.mjs scripts/test_teaching.mjs scripts/test_academy.mjs scripts/test_flagship_guide.mjs && node src/js/fiedler.test.mjs && node src/js/math.test.mjs && node scripts/check_site_destinations.mjs",
     "qa:academy": "node qa/academy.mjs",
+    "qa:workshop": "node qa/workshop.mjs",
     "qa:links": "node qa/destinations.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,176 @@
+<!-- @meta
+{
+  "title": "Why do two clocks pull twice?",
+  "track": "curriculum",
+  "trackLabel": "Equation workshop",
+  "description": "Move two hands, see what each symbol means and build an equation for the gap. Try each step with the clocks beside you.",
+  "wide":true, "noSidebar":true, "noAmbient":true,
+  "prerequisites":[], "layerTags":["intuition","interactive","formalism"],
+  "scripts":["/js/curriculum/workshop.js"]
+}
+@endmeta -->
+<div class="course-journey workshop">
+  <header>
+    <a class="chapter-label" href="{{ROOT}}/curriculum/">Open curriculum</a> &nbsp; · &nbsp; Equation workshop
+    <h1>Will the gap <em>close?</em></h1>
+    <p>Blue is behind. Gold would turn faster on its own. But they can pull on each other. Can you tell what the gap will do in the very next instant?</p>
+  </header>
+
+  <div class="workbench">
+    <figure class="course-stage pair-stage" id="instrument">
+      <div class="pair-key"><span>A · Blue</span><span>B · Gold</span></div>
+      <canvas width="560" height="328" id="pair-clock" role="img" aria-describedby="pair-note" aria-label="Two counterclockwise hands on one dial. The two curves show their heights over one turn from the current positions."></canvas>
+      <div class="pair-values">
+        <div>Gap <output id="gap-reading">90°</output></div>
+        <div>Bond <output id="k-reading">0.80</output></div>
+      </div>
+      <div class="course-tools">
+        <button type="button" id="pair-play">Play</button>
+        <button type="button" id="pair-step">Step 0.1 s</button>
+        <button type="button" id="pair-reset">Reset</button>
+      </div>
+      <div class="pair-sliders">
+        <label>Starting gap <output id="angle-value" for="angle">90°</output>
+          <input type="range" min="-180" max="180" step="5" id="angle" value="90"></label>
+        <label>Gold’s extra pace (rad/s) <output id="lead-value" for="lead">0.80</output>
+          <input type="range" min="0" max="1.6" step="0.1" id="lead" value="0.8"></label>
+        <label>Starting bond <output id="bond-value" for="bond">0.80</output>
+          <input type="range" min="0" max="1.2" step="0.1" id="bond" value="0.8"></label>
+      </div>
+      <div class="course-tools" role="group" aria-label="Bond behaviour">
+        <button type="button" id="live-bond" aria-pressed="true">Adapting bond</button>
+        <button type="button" id="held-bond" aria-pressed="false">Fixed control</button>
+      </div>
+      <figcaption id="pair-note">The dotted guides connect each hand to its wave. One full turn per second is about 6.28 radians per second (rad/s). Moving a slider restarts the clocks. Reset restores the original example.</figcaption>
+    </figure>
+    <section class="walk" aria-label="Build the equation">
+      <div id="walk-top" class="chapter-label" tabindex="-1">One line at a time</div>
+      <section class="move" id="measure">
+        <h2>Which way is ahead?</h2>
+        <p>Start at three o’clock and turn anticlockwise. Call each hand’s angle <em>theta</em>. The little letter underneath tells you whose hand you’re reading. Gold ahead counts as a positive gap.</p>
+        <div class="math-block" id="eq-pair-measure">
+          <span class="status-pill identity">ALGEBRAIC IDENTITY · Definition</span>
+          $$
+          \htmlData{symbol=pairGap}{\htmlClass{eq-symbol struct}{\delta}} =
+          \htmlData{symbol=pairB}{\htmlClass{eq-symbol state}{\theta_B}} -
+          \htmlData{symbol=pairA}{\htmlClass{eq-symbol state}{\theta_A}}
+          $$
+          <p class="eq-prompt">Touch a coloured symbol to read its name, pronunciation and value.</p>
+        </div>
+        <p class="spoken">“Delta equals theta B minus theta A.” Follow the turns across the starting line. The gap can grow beyond a full turn.</p>
+        <p>Now put a dot above a letter to ask how fast it changes. Which operation gives the rate of change of the gap?</p>
+        <div class="choices">
+          <button type="button" data-hint="Adding counts motion they share. If both hands turn together, their gap stays still.">Add the two speeds</button>
+          <button type="button" data-hint="Yes. Any speed they share drops out of the difference." data-correct>Subtract A’s speed from B’s</button>
+        </div>
+      </section>
+      <section class="move" id="difference">
+        <h2>Subtract the whole speed.</h2>
+        <p>Each clock has a natural pace, read as <em>omega</em>. Call the pull on blue <em>p</em>. The same amount comes off gold’s speed. If the pull changes sign, their roles reverse.</p>
+        <div class="math-block" id="eq-pair-difference">
+          <span class="status-pill identity">ALGEBRAIC IDENTITY · Equal and opposite pulls</span>
+          $$
+          \begin{aligned}
+          \htmlData{symbol=pairSpeedB}{\htmlClass{eq-symbol state}{\dot\theta_B}} &= \htmlData{symbol=pairWB}{\htmlClass{eq-symbol param}{\omega_B}}-\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}}\\[1.15em]
+          \htmlData{symbol=pairSpeedA}{\htmlClass{eq-symbol state}{\dot\theta_A}} &= \htmlData{symbol=pairWA}{\htmlClass{eq-symbol param}{\omega_A}}+\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}}\\[1.15em]
+          \htmlData{symbol=pairRate}{\htmlClass{eq-symbol struct}{\dot\delta}} &=
+          (\htmlData{symbol=pairWB}{\htmlClass{eq-symbol param}{\omega_B}}-\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}})-
+          (\htmlData{symbol=pairWA}{\htmlClass{eq-symbol param}{\omega_A}}+\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}})
+          \end{aligned}
+          $$
+        </div>
+        <p class="spoken">“Delta dot is gold’s speed minus blue’s speed.” The last bracket is everything blue does.</p>
+        <p>Remove the last bracket. Tap the two signs below to rebuild the line. Can you keep the answer unchanged for <em>any</em> pull?</p>
+        <div class="sign-lab">
+          <div class="edit-signs" role="group" aria-label="Change the signs after removing the bracket">
+            <span>Gold’s speed</span>
+            <button type="button" id="sign-pace" aria-label="Subtract blue’s natural pace" aria-pressed="false">+</button>
+            <span>Blue’s pace</span>
+            <button type="button" id="sign-pull" aria-label="Subtract blue’s pull" aria-pressed="false">+</button>
+            <span>Pull</span>
+          </div>
+          <div class="sign-values">
+            <span>With bracket <output id="original-rate"></output></span>
+            <span>Your line <output id="edited-rate"></output></span>
+          </div>
+          <button type="button" id="sign-check">Check both signs</button>
+        </div>
+      </section>
+      <section class="move" id="collect">
+        <h2>Bring the pulls together.</h2>
+        <p>Group the two natural paces. The last two terms describe what happens when one hand slows down and the other speeds up.</p>
+        <div class="math-block" id="eq-pair-collect">
+          <span class="status-pill identity">ALGEBRAIC IDENTITY</span>
+          $$
+          \htmlData{symbol=pairRate}{\htmlClass{eq-symbol struct}{\dot\delta}} =
+          (\htmlData{symbol=pairWB}{\htmlClass{eq-symbol param}{\omega_B}}-\htmlData{symbol=pairWA}{\htmlClass{eq-symbol param}{\omega_A}})
+          -\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}}-\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}}
+          $$
+        </div>
+        <p id="two-pulls" class="spoken"></p>
+        <p>Which expression replaces the two pull terms for <em>every</em> possible pull?</p>
+        <div class="choices">
+          <button type="button" data-hint="The pulls cancel in the sum of the speeds. Here we took the difference.">0</button>
+          <button type="button" data-hint="That counts only one hand. Subtracting three twice takes away six.">−p</button>
+          <button type="button" data-correct data-hint="Exactly. Both hands contribute to the change in the gap.">−2p</button>
+        </div>
+      </section>
+      <section class="move" id="replace">
+        <h2>Give the pull a shape.</h2>
+        <p>The sine of the gap gives the sideways pull on a unit hand. It peaks a quarter turn ahead and vanishes half a turn away. The bond strength, <em>kay</em>, scales it.</p>
+        <div class="math-block" id="eq-pair-replace">
+          <span class="status-pill identity">ALGEBRAIC IDENTITY · Sine coupling</span>
+          $$
+          \begin{aligned}
+          \htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}} &= \htmlData{symbol=pairK}{\htmlClass{eq-symbol param}{K}}\htmlData{symbol=pairSine}{\htmlClass{eq-symbol op}{\sin}}\htmlData{symbol=pairGap}{\htmlClass{eq-symbol struct}{\delta}}\\[1.15em]
+          \htmlData{symbol=pairRate}{\htmlClass{eq-symbol struct}{\dot\delta}} &= \htmlData{symbol=pairLead}{\htmlClass{eq-symbol param}{\Delta\omega}}-2\htmlData{symbol=pairPull}{\htmlClass{eq-symbol op}{p}}
+          \end{aligned}
+          $$
+        </div>
+        <p class="spoken">“Delta omega” is how much faster gold would go on its own. Replace the letter p in the second line with its value from the first.</p>
+        <div class="choices">
+          <button type="button" data-hint="That drops the bond strength. If the link were cut, could the hands still pull on each other?">Use sine alone</button>
+          <button type="button" data-correct data-hint="You kept both parts of the pull. The factor of two stays outside.">Use K times sine of the gap</button>
+        </div>
+      </section>
+      <section class="move" id="predict">
+        <h2>Make a prediction.</h2>
+        <div class="math-block" id="eq-pair-result">
+          <span class="status-pill identity">ALGEBRAIC IDENTITY · This pair</span>
+          $$
+          \htmlData{symbol=pairRate}{\htmlClass{eq-symbol struct}{\dot\delta}}=
+          \htmlData{symbol=pairLead}{\htmlClass{eq-symbol param}{\Delta\omega}}-2\htmlData{symbol=pairK}{\htmlClass{eq-symbol param}{K}}
+          \htmlData{symbol=pairSine}{\htmlClass{eq-symbol op}{\sin}}\htmlData{symbol=pairGap}{\htmlClass{eq-symbol struct}{\delta}}
+          $$
+        </div>
+        <p class="spoken">“Delta dot equals delta omega minus twice kay times the sine of delta.”</p>
+        <p id="pair-totals"></p>
+        <p>Which way is the signed gap moving right now? A negative gap can decrease by going further below zero.</p>
+        <div class="choices">
+          <button type="button" data-guess="-1">Decreasing</button>
+          <button type="button" data-guess="0">Still</button>
+          <button type="button" data-guess="1">Increasing</button>
+        </div>
+      </section>
+      <p id="feedback" role="status"></p>
+      <div class="work-navigation">
+        <button id="walk-back" type="button">← Back</button>
+        <button id="walk-next" type="button">Next line →</button>
+      </div>
+    </section>
+  </div>
+  <section class="first-route" id="comparison">
+    <div class="chapter-label">A second experiment</div>
+    <h2>Can a gap hold <em>still?</em></h2>
+    <p>Choose <button type="button" id="balance">a balanced start</button>. The gap is 30°, so the sine is one half. Each hand contributes 0.40 radians per second. Together they exactly offset gold’s extra 0.80. Try Play with the fixed control. The hands move together, still 30° apart.</p>
+    <p>Now choose <strong>Adapting bond</strong> and press Play again. The same balance holds for the first instant. Does it last? A rule for what happens now can be true even as the bond itself changes.</p>
+    <p><a href="{{ROOT}}/foundations/sections/03-clr.html">What changes a bond? →</a> &nbsp; <a href="{{ROOT}}/curriculum/map/#oscillators">The oscillator course plan →</a></p>
+  </section>
+  <details class="course-note">
+    <summary>How the clocks and waves work</summary>
+    <p>Blue’s natural pace is 1.5 radians per second. Gold’s is 1.5 plus the slider value. Both hands use the same bond in both directions. The factor of two depends on that choice. The five lines are exact algebra under these assumptions.</p>
+    <p>The dial shows a direction modulo one turn. The gap readout keeps complete turns as well. Each wave plots height against an extra common turn from the current angle. It shows the geometry of the gap, not a prediction of future motion. The screen uses degrees for angles and radians per second for rates. One full turn is about 6.28 radians.</p>
+    <p>The animation is a numerical example. Each step advances both angles from the same snapshot by 0.01 seconds. The adapting link follows the local <a href="{{ROOT}}/foundations/sections/03-clr.html#eq-clr-potential">learning rule</a> with cost parameter 8 and rate 0.65. A zero link stays zero under this rule. The fixed control skips that update. Readouts round small values. In the prediction exercise “still” means a rate within 0.000001 radians per second of zero.</p>
+    <a class="story-link" href="{{ROOT}}/data/clock-workshop.json">Guide for a study partner or agent →</a>
+  </details>
+</div>

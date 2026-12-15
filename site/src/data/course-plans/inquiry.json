@@ -1,0 +1,83 @@
+[
+  {
+    "id":"networks","title":"Networks, modes and sound","question":"Can you hear where a network is weakest?","start":"01-modes",
+    "lessons":[
+      ["Build a graph","Lay threads between pegs and change their strengths independently.","Write a symmetric weight table and recover each weighted degree."],
+      ["Local differences","Give each peg a height. Display every incident contribution as a signed arrow.","Assemble one row of the graph Laplacian and check that a constant pattern gives zero."],
+      ["A shape that rings","Pluck a string of pegs and split the motion into its normal modes.","Check an eigenpair. Explain the difference between a squared frequency and a decay rate."],
+      ["A weak bridge","Connect two clusters with one adjustable bond and disconnect it completely.","Predict the extra zero mode at disconnection. Find an initial pattern with no contribution from the slowest nonconstant mode."],
+      ["A graph that changes","Compare a network with adaptive edges against a copy held fixed at the start.","Track a changing spectrum. Explain why an early mode need not remain a mode later."]
+    ],
+    "project":"Infer the weak link from a vibration pattern, then test the prediction by changing that edge. Repeat with a symmetric graph where several links would give indistinguishable evidence."
+  },
+  {
+    "id":"stability","title":"Stability, bifurcations and memory","question":"What makes a small disturbance fade, grow or change everything?","start":"05-memory-basins",
+    "lessons":[
+      ["Find the resting places","Slide a horizontal line through a curve of rates. Mark every zero and inspect arrows on either side.","Classify a stable and an unstable fixed point. Test a flat zero separately."],
+      ["A neighbourhood under glass","Magnify a small patch of a two-dimensional flow and compare it with its linear approximation.","Read growth and rotation from the linearised map. State what a zero real part leaves undecided."],
+      ["A threshold moves","Sweep a parameter slowly through a change in the number of steady states.","Draw a branching diagram from roots. Separate an unstable solution from a solution never found by forward simulation."],
+      ["Along and across an orbit","Displace a recurring motion forward in time and then sideways.","Distinguish a persistent phase shift from a failure to recover orbit shape."],
+      ["Visit a basin twice","Run a grid of starts, then repeat with changed bonds and with the original bonds restored.","Compare basins at matched observation times. Identify a long transient that could masquerade as memory."],
+      ["When history matters","Sweep up and down at several speeds, including a long wait between increments.","Separate delayed response from evidence for two stable outcomes under the same conditions."]
+    ],
+    "project":"Make a map of initial conditions for a pair of coupled oscillators. Mark unresolved runs. Check whether apparent boundaries survive a finer time step, a longer observation and small perturbations."
+  },
+  {
+    "id":"probability","title":"Probability and uncertainty","question":"How surprising is a pattern you found by looking?","start":"08-chance",
+    "lessons":[
+      ["Make a sample space","Place coloured tiles in a bag. Compare one draw, two draws with replacement and two without.","Build a probability tree whose branches sum to one."],
+      ["Condition on a clue","Filter a grid by one colour and examine how the denominator changes.","Swap a conditional question with its inverse. Use counts to explain why the answers can differ."],
+      ["Expected and observed","Move weights along a line and balance their centre. Draw repeated samples.","Compute the mean and variance. Construct two distributions with the same mean and different spreads."],
+      ["Count independent worlds","Replay the same noisy trace many times, then draw new independent traces.","Identify the independent sampling unit. Explain why a thousand frames need not be a thousand trials."],
+      ["Try many doors","Keep only the best result of several searches. Repeat the entire search under a null model.","Compare the chance of one success with the chance of any success and name the independence assumption."],
+      ["An interval with a job","Simulate repeated studies and mark which intervals cover the known parameter.","Explain coverage across repeats and distinguish uncertainty about a mean from variability of individual outcomes."]
+    ],
+    "project":"Design a fair guessing task and predict the chance of a lucky run before opening the outcomes. Compare independent guesses with a repeated sequence that has the same individual frequencies."
+  },
+  {
+    "id":"thermal","title":"Thermal physics and statistical mechanics","question":"How can a crowd have a temperature or an arrow of time?","start":"free-energy-entropy",
+    "lessons":[
+      ["Many arrangements, one reading","Sort tiny spin configurations by total magnetisation. Count how many fall in each group.","Distinguish a microscopic configuration from a macroscopic reading and calculate its multiplicity."],
+      ["Temperature changes the odds","Give a two-level system a heat bath. Move an energy level and change the temperature independently.","Normalise Boltzmann weights and distinguish energy from energy divided by temperature in consistent units."],
+      ["Free energy","Compare one low-energy configuration with a larger group of higher-energy ones.","Locate a change in the preferred group and explain the contribution of entropy."],
+      ["Correlations at a distance","Measure similarity at increasing separations across several sample sizes.","Estimate a correlation length with its range of validity. Test for effects of finite size."],
+      ["Defects in a phase field","Walk a small loop and add the wrapped phase differences. Move a vortex pair across its boundary.","Recover the signed winding and test sensitivity to sampling near half a turn."],
+      ["Driving and dissipation","Track work entering a driven toy model and energy leaving through friction.","Close the energy balance. Explain why a local rise in order alone says little about total entropy production."]
+    ],
+    "project":"Compare order, energy and multiplicity for a small exactly enumerable system. Check the same observables by sampling. Record any failure of equilibration before attempting a larger lattice."
+  },
+  {
+    "id":"lean","title":"Writing and checking proofs in Lean","question":"Can a machine catch the assumption you forgot?","start":"primer",
+    "lessons":[
+      ["A proposition and its witness","Match a small claim with the object that would establish it. Watch the expected type change.","Read the goal and local context. Tell a definition from a theorem."],
+      ["Your first checked file","Open a tiny project using a pinned toolchain. Complete a reflexive equality.","Run the checker, change one side and explain the resulting error."],
+      ["Rewrite one expression","Select an occurrence of an equal term and substitute in either direction.","Choose a rewrite and predict the next proof state before applying it."],
+      ["The missing premise","Multiply the numbers one and two by the same factor. Set that factor to zero. The products now agree. Can you cancel the factor and conclude that one equals two?","State the nonzero assumption, then use it to prove a corrected cancellation rule for real numbers."],
+      ["Two pulls","Prove the subtraction identity for a pair of clocks using abstract real variables.","Separate an algebraic normalisation step from the modelling assumptions that supply its inputs."],
+      ["Audit a dependency","Inspect an imported theorem and follow one dependency to source. Check the axioms of your own result.","Record the revision, statement, build command and dependencies. Identify what a successful check leaves open."]
+    ],
+    "project":"Contribute a small self-contained lemma and a worked counterexample to a stronger claim. A second person should be able to check both from the recorded toolchain and commands."
+  },
+  {
+    "id":"experiment","title":"Designing a decisive experiment","question":"What result would change your mind?","start":"10-transfer",
+    "lessons":[
+      ["Name the claim","Compare two explanations for one identical motion trace. Mark their first divergent prediction.","Write a measurable primary outcome and an explicit failure condition."],
+      ["Break one link","Cut a causal path, restore it and swap its input with a plausible wrong one.","Distinguish necessity, sufficiency and a rescue. Check that the comparison retains the same opportunity to act."],
+      ["Seal a test","Group related examples before splitting them and inspect their time order.","Find a future clue in a practice set. Freeze the analysis before revealing new outcomes."],
+      ["Compare like with like","Pair worlds by shared initial state. Match elapsed time, observations, memory and computation, then report any differences.","Calculate paired effects and uncertainty across independent worlds. Keep abstentions and failures in the denominators."],
+      ["An independent replay","Recompute summaries from individual trials. Replay one positive and one failed case.","Explain the difference between replaying the same run and replicating a result on fresh data."]
+    ],
+    "project":"Write a short preregistration for a local experiment. Have a partner look for leakage or an unfair comparison. Freeze the design, execute it and publish the result with its limitations, including a null outcome."
+  },
+  {
+    "id":"research","title":"A first independent investigation","question":"What would you like the next person to be able to check?","start":"falsification",
+    "lessons":[
+      ["Choose a small discrepancy","Find a case where a measurement and a prediction disagree. Reproduce it at the stated settings.","Separate a numerical effect, a change in assumptions and a genuinely open question."],
+      ["State a rival explanation","Construct a simpler system that can imitate the observed result.","Name an intervention on which the two explanations predict different outcomes."],
+      ["Follow the argument","Trace each exact step to a derivation or a checked statement and each empirical claim to a trial record.","Mark the first inference still unsupported. Define an experiment that addresses that gap."],
+      ["Run and document","Record the protocol, software, inputs and unexpected outcomes. Ask a second reader to replay the analysis.","Reconcile discrepancies without changing the original criterion. Preserve the raw results."],
+      ["Teach the finding","Make a visual explanation with one adjustable control. Include an example that defeats an attractive overstatement.","Ask a newcomer to predict an unseen case, then revise the explanation where they stumble."]
+    ],
+    "project":"Submit a reproducible investigation for review with a plain-language explanation, a technical account and a package another learner can run. Keep the question open if the comparison was inconclusive."
+  }
+]

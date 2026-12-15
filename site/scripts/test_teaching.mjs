@@ -232,3 +232,39 @@ test('every chapter has exactly one lesson review', () => {
   });
   assert.deepEqual(reviewed.sort(),urls);
 });
+
+test('future course outlines point to present lessons without entering study progress',()=>{
+  const plan = json(guide.resources.proposed_courses);
+  assert.equal(plan.status,'planned');
+  const page = built(plan.url), seen = new Set();
+  checkAlternate(page,plan.url,guide.resources.proposed_courses);
+  for(const stage of plan.stages)for(const course of stage.courses){
+    assert.ok(page.includes('id="'+course.id+'"'));
+    assert.ok(!seen.has(course.id));
+    assert.ok(course.requires.every(id=>seen.has(id)),course.title);
+    seen.add(course.id);
+    assert.ok(course.lessons.length && course.project && course.question);
+    for(const lesson of course.lessons){
+      assert.ok(lesson.title && lesson.explore && lesson.check);
+      assert.equal(lesson.url,undefined);
+    }
+    for(const {url} of [course.start,...course.preparation]){
+      assert.ok(guide.lessons[url] && page.includes('href="../..'+url+'"'));
+    }
+  }
+  for(const focus of ['oscillators','capital','clr','ascent','lie','clifford','primitive','organism'])assert.ok(seen.has(focus));
+  assert.ok(!guide.lessons[plan.url]);
+  assert.equal(json('/.well-known/agent.json').endpoints.course_plans,guide.resources.proposed_courses);
+});
+
+test('the clock guide carries every equation plus the names and pronunciations of its symbols',()=>{
+  const lesson=json(guide.resources.equation_workshop);
+  const html=built(lesson.url);
+  checkAlternate(html,lesson.url,guide.resources.equation_workshop);
+  assert.equal(lesson.moves.length,5);
+  for(const {anchor,prompt,symbols,tex} of lesson.moves){
+    assert.ok(prompt&&tex&&html.includes('id="'+anchor+'"'));
+    assert.ok(Object.keys(symbols).length>=2);
+    for(const term of Object.values(symbols))assert.ok(term.name&&term.pronunciation&&term.meaning);
+  }
+});

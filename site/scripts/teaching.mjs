@@ -69,6 +69,26 @@ export function buildCurriculum({ pages, sources, registry, srcDir, distDir, exp
       });
     }
   }
+  const workshop = byUrl.get('/curriculum/workshop/');
+  if(workshop){
+    write('/data/clock-workshop.json',{
+      version:1, url:'/curriculum/workshop/', title:workshop.meta.title,
+      guidance:'Invite the learner to predict the gap first. Give one move at a time. Read a symbol aloud and ask what it measures. Offer a hint before the next line. Wait for the learner to report what they see.',
+      prerequisite:'/curriculum/maths/04-unit-circle.html',
+      moves:equations(workshop.body).map((expression,i)=>({
+        ...expression,
+        prompt:[
+          'With gold ahead counted positive, how do you turn two speeds into a change of gap?',
+          'What does the minus before the second bracket apply to? Try ten minus the sum of five and two.',
+          'What single term could replace the two subtractions for every pull?',
+          'Replace p with the entire expression for one pull. What survives if the bond vanishes?',
+          'Use the current extra pace and twice the pull to predict the sign of the next change. Test a different starting gap.',
+        ][i],
+      })),
+      comparison:'Choose the balanced start. Compare the fixed and adapting bonds from the same initial conditions. A zero rate for one instant does not imply lasting synchrony.',
+      limits:'The identity assumes equal and opposite corrections. The animation uses simultaneous Euler steps of 0.01 seconds, with the local CLR in the adapting case. Changes in coupling alone do not establish useful learning.',
+    });
+  }
   const guide = {
     version: 1, planner: '/study/', levels, lengths,
     instructions: [
@@ -80,6 +100,7 @@ export function buildCurriculum({ pages, sources, registry, srcDir, distDir, exp
       'Use challenge or the path inquiry for a follow-up. Offer a control, a possible failure and one way to share the work. Ask before contacting anyone or publishing.',
     ],
     resources: { registry: '/data/lean_foundation.json', proof_sources: '/data/lean_sources.json',
+      proposed_courses:'/data/course-plans.json', equation_workshop:'/data/clock-workshop.json',
       research: '/research/', contribute: '/contribute/', participation: 'https://greenloom.org/for-agents.md' },
     courses: syllabus(lessons), paths: makePaths(lessons), lessons,
   };

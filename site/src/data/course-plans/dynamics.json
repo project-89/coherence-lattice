@@ -1,0 +1,213 @@
+[
+  {
+    "id": "oscillators",
+    "title": "Coupled oscillators",
+    "question": "How can two clocks keep time together while one hand stays ahead?",
+    "start": "01-oscillators",
+    "lessons": [
+      [
+        "Draw the gap",
+        "Put two hands on one dial. Turn the paper until hand A points straight up, then draw the turn from A to B.",
+        "Start at 350° and 10°. Turn both hands by 20°. The raw difference jumps from −340° to 20°. Add a whole turn to see the same gap on the dial. Keep a separate count of complete turns to detect a gained lap."
+      ],
+      [
+        "When a turn becomes a wave",
+        "Trace the height of a circling dot on a moving strip of paper. Start a second dot a quarter turn ahead at the same speed.",
+        "Mark the time between the two crests as a fraction of a period. Double both speeds and predict which changes, the time delay or the phase gap."
+      ],
+      [
+        "Hear one clock gain a lap",
+        "Add two sine waves of equal amplitude at 220 and 222 cycles per second. Listen quietly or follow the changing height of the combined wave.",
+        "Count two loudness peaks per second. Match each peak to another full turn gained by the faster hand and each quiet point to half a turn of separation."
+      ],
+      [
+        "A push at the right moment",
+        "Give a dot on a circle the same small push to the right at four places on its journey. Draw a line from the centre through each new position to read the new angle.",
+        "Mark where the push changes only the radius. Show why the pushes at the top and bottom change the phase in opposite directions."
+      ],
+      [
+        "Two pulls in one equation",
+        "Link the clocks so each changes its speed by K times the sine of the angle to its neighbour. Draw both changes as arrows beside the hands.",
+        "Subtract A’s speed from B’s. The gap changes at the free speed difference minus twice K times the sine of the gap. Explain where the factor of two came from."
+      ],
+      [
+        "The last slip",
+        "Hold the link strength fixed as a control. Plot the correction against the gap and slide a horizontal line for the free speed difference across it.",
+        "Within one turn, find two crossings, one touching point and then no crossing as the speed difference grows. Show why the largest possible correction is twice K when speeds are in radians per second."
+      ],
+      [
+        "Which gap holds?",
+        "Choose a positive speed difference below that limit. Nudge each crossing a little in both directions and follow the gap over several turns.",
+        "Identify the crossing that draws the gap back from both sides. Add the two speed equations to predict the shared speed once the gap holds steady."
+      ],
+      [
+        "Follow a wave round a ring",
+        "Arrange twelve identical clocks with equal fixed links in a ring. Start each hand a twelfth of a turn ahead of its previous neighbour, then compare with all hands together.",
+        "Draw the two pulls on one clock and show their cancellation in each arrangement. Use the gaps to tell a travelling wave from unison even when every clock has the same speed."
+      ],
+      [
+        "Find a ripple in noise",
+        "Copy a noisy grid just before nudging a small patch. Give both copies the same sequence of disturbances and ring the clocks whose angles differ by at least a tenth of a radian.",
+        "Count differences outside the patch at a chosen time. Repeat without the nudge and check that the count stays at zero."
+      ]
+    ],
+    "project": "Make a map of how far a nudge travels. Compare adapting links with a fixed control starting from the same strengths, and give each its own unnudged twin. Repeat across starting patterns and report how much the map changes when you change the angle cut-off."
+  },
+  {
+    "id": "capital",
+    "title": "Coherence Capital",
+    "question": "How much can neighbours agree while a wave still travels through the crowd?",
+    "start": "02-capital",
+    "lessons": [
+      [
+        "Measure one pair",
+        "Lay two equal arrows tail to tail. Drop a perpendicular from the tip of one onto the line through the other and colour the signed length of the shadow.",
+        "For unit arrows, read the cosine of the gap from the shadow. Predict the scores for matching directions, a quarter turn and opposite directions."
+      ],
+      [
+        "From a pair to a neighbourhood",
+        "Join four clocks in a line and choose gaps of zero, zero and half a turn. Write the agreement on each link and average the three numbers.",
+        "Get one third by taking the positive part after averaging. Show why discarding negative scores on each link first would give two thirds."
+      ],
+      [
+        "How long is the average arrow?",
+        "Bring the tails of eight unit arrows together. Put all eight in one direction, then turn four of them to face the other way.",
+        "Add the arrows and divide by eight. Subtract the length of that mean arrow from one to get circular diversity, then predict the result for eight evenly spaced directions."
+      ],
+      [
+        "Move the neighbours",
+        "Seat four east-facing and four west-facing clocks around a ring. Try two solid groups, then alternate the directions at every seat.",
+        "Keep circular diversity at one in both arrangements. Count the agreeing and opposing links to get a positive-part mean of one half for the groups and zero for the alternating ring."
+      ],
+      [
+        "A rectangle that can shrink",
+        "Draw a rectangle with agreement as its width and diversity as its height. Compare sides of 0.6 and 0.8 with sides of 0.9 and 0.2.",
+        "Use the area to calculate the circular capital score in each case. Explain how agreement can rise while the product falls from 0.48 to 0.18."
+      ],
+      [
+        "Two ways to cancel",
+        "Compare equal numbers of east and west arrows with equal numbers pointing north, south, east and west. Plot how much squared projection each set puts on the horizontal and vertical axes.",
+        "Find a zero mean in both sets. Show why the first uses only one axis while the second shares its weight equally across two."
+      ],
+      [
+        "Count the directions in use",
+        "Make a small table for each unit arrow by multiplying each coordinate by each coordinate, including itself. Average the tables and rotate the entire picture together.",
+        "Square every entry of the mean table, add them and take the reciprocal. Recover participation ratios of one and two for the previous sets and check that rotating the axes leaves each answer unchanged."
+      ],
+      [
+        "Choose what to reward",
+        "Give each pair a weight and add its weight times its dot product to a running total. Multiply that total by the participation ratio raised to a power you choose.",
+        "Hold the weights fixed and compare powers zero, one half and one. Show why identical unit arrows give participation one and circular diversity zero, so the two capital formulas can disagree even in unison."
+      ]
+    ],
+    "project": "Build two arrangements of the same arrows that tie on one score and separate on another. Keep the graph and weight normalisation fixed, then rotate both arrangements to check the result. Explain what neither score tells you about how well the network will remember a cue."
+  },
+  {
+    "id": "clr",
+    "title": "The Coherent Learning Rule",
+    "question": "When can a fleeting moment of agreement leave a lasting connection?",
+    "start": "03-clr",
+    "lessons": [
+      [
+        "The link has a history",
+        "Watch two hands turn and draw a ribbon between them. Give the ribbon a width K that can change as the hands move. Keep a second pair at its starting width as a control.",
+        "Mark two moments with the same gap but different widths. Predict which pair feels the stronger pull at a quarter turn."
+      ],
+      [
+        "A circle of possible gaps",
+        "Cover a circle with equally spaced marks and give each mark a weight equal to the exponential of K times its cosine. Increase K and watch the weight gather near zero angle.",
+        "Divide the weighted sum of cosines by the total weight. Use finer spacing to approximate the circular response called R₀ and check that it starts at zero when K is zero."
+      ],
+      [
+        "The cost of a strong link",
+        "Hold the observed cosine c still. Draw the reward c times R₀ alongside a straight cost line of slope two divided by a positive number r.",
+        "Subtract the cost line’s height from the reward at a chosen K. Multiply by a positive adaptation rate to predict whether the link grows or shrinks."
+      ],
+      [
+        "Why four appears",
+        "Zoom in on the two curves near zero strength. Give the clocks a fixed positive agreement and compare the initial reward slope of c divided by two with the cost slope.",
+        "Multiply the slope inequality by twice r to obtain r times c greater than four. Try equality and explain why a tangent at zero alone cannot rule out another crossing further away."
+      ],
+      [
+        "Find the positive crossing",
+        "For positive K, plot R₀ divided by K. Follow its decrease from a limiting height of one half towards zero and draw a line at two divided by the product of r and c.",
+        "Use the strict decrease and the endpoint limits to explain why exactly one positive equilibrium exists above the threshold and none exists at equality. Check the zero solution separately."
+      ],
+      [
+        "Draw the valley",
+        "Trace a curve whose slope at each strength is the cost line minus the reward. Place a bead just to either side of the positive crossing and mark its downhill direction.",
+        "Recover the potential by subtracting the area under the reward curve from the area under the cost line. Check that the cost is K squared divided by r and the accumulated reward is c times the logarithm of the mean circular weight I₀."
+      ],
+      [
+        "Let the hands move again",
+        "Start two pairs at the same gap of 0.4 radians with the same free speed difference of 1.2 radians per second. Set r to 5.9 and compare starting strengths of 0.06 and 1.5.",
+        "Track how the gap changes the reward curve while the link changes the gap. Find a moment when a growing link begins to shrink or explain why the pair stays on one side of the crossing."
+      ],
+      [
+        "A thread and a break",
+        "Weaken the same links in two copies of a striped grid. Leave a thin connection in one and set the other exactly to zero. Repeat the comparison with and without a reminder of the stripes.",
+        "Substitute zero into both terms of the local update. Count regrown links separately from agreement within stripes and opposition across their boundary."
+      ],
+      [
+        "A bridge seen from afar",
+        "Connect two groups by one bridge. Colour the sites by the graph’s slowest nonconstant vibration and compare the squared colour differences across the links.",
+        "Subtract the mean of those differences and check that the corrections sum to zero before clipping. Cut the bridge and test whether an extra graph-wide signal can restore a known connection that the local rule leaves at zero."
+      ]
+    ],
+    "project": "Test whether earlier contact changes the response to a later cue. Compare an adapting pair, a fixed pair and a pair whose link you reset just before the cue, matching the phases and future disturbances. Report both the link strength and the time to the next slip, including trials with no slip before observation ends."
+  },
+  {
+    "id": "ascent",
+    "title": "Coherence Ascent",
+    "question": "When every part can move, what can we prove will keep climbing?",
+    "start": "04-coherence-theorem",
+    "lessons": [
+      [
+        "A score that can fall",
+        "Start two identical clocks a small angle apart and let an attractive link pull them together. Watch the width and height of the agreement and diversity rectangle.",
+        "Predict the limiting area as the gap closes. Use the example to challenge the claim that every measure of coherence must rise."
+      ],
+      [
+        "Where the change comes from",
+        "Stretch one side of the rectangle and shorten the other. Shade the two thin strips and mark the little corner counted in the change.",
+        "Shrink the time interval. For smoothly changing sides, recover the rate of change of the area from width times the height’s rate plus height times the width’s rate."
+      ],
+      [
+        "A slope becomes a square",
+        "Place a bead on a hillside. Give it a velocity equal to the negative slope, then repeat on the opposite side of the valley.",
+        "Multiply slope by velocity to find the change in height per second. Reverse the sign of the height and explain why its rate becomes a square, including at a flat point."
+      ],
+      [
+        "A shared hill for phases and links",
+        "Turn two connected hands while changing the width of their link. Draw the surface for the link strength times the cosine of the gap, less a cost that depends only on strength.",
+        "For positive K, factor the local update into the adaptation rate times R₀ times a remaining difference. Recover the required cost slope as twice K divided by the product of r and R₀. Compare it with the fixed-gap potential."
+      ],
+      [
+        "Add up the gains",
+        "Use a fixed graph with positive links and clocks of identical natural speed. Watch from a frame turning at that speed. Colour each clock by its squared phase force and each link by its weighted squared mismatch.",
+        "Add the two sets of contributions to recover the slope of free capital under the specified local dynamics. Identify the nonnegative weight on each square and show when every contribution can vanish."
+      ],
+      [
+        "Hands that can change length",
+        "Replace each unit hand with a movable tip in the plane. Stretch one hand while keeping its angle fixed, then add a smooth energy cost for each tip’s squared distance from the centre.",
+        "Replace the cosine in the link rule by the dot product of the two hands. Trace the two coordinate gradients and the link contribution in the undriven amplitude identity. Explain why a changing length affects the score even at a fixed gap."
+      ],
+      [
+        "Read the promise in Lean",
+        "Lay the phase and amplitude results side by side. Match each assumption to the part of the diagram it controls, then cover one assumption at a time.",
+        "Locate the positive links, nonnegative adaptation rate, nonzero cost parameter and exact gradient velocities. Identify the extra differentiability condition on the amplitude costs and explain why these are statements about an instantaneous derivative."
+      ],
+      [
+        "A step can go too far",
+        "Send a bead down a bowl whose height is position squared. Try an Euler step of a quarter of a time unit, then a step of two from the same nonzero start.",
+        "Calculate both endpoints using the starting slope. Reject proposals that lower the negative height and add the accepted gains. Verify that the sum equals the final score minus the initial score, even when a step is rejected."
+      ],
+      [
+        "A moving target can do work",
+        "Give each clock a moving reference hand and use the differences between those references as the preferred link gaps. Move the imposed drives with the references, then change one drive alone.",
+        "Subtract each reference speed from its imposed drive. Show why matching them removes the extra power term. Reverse the mismatch at the same state and check that the work changes sign while the internal squared gains stay the same."
+      ]
+    ],
+    "project": "Choose a small graph and plot circular capital and free capital on separate axes. Compare undriven evolution with a moving target, then halve the integration step and repeat over the same duration. Account for a dip using the score definition, numerical error or signed external work, and mark any discrepancy you cannot yet explain."
+  }
+]

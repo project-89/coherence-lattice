@@ -1,0 +1,63 @@
+[
+  {
+    "id":"algebra", "title":"The language of equations", "question":"What can you change without changing the answer?", "start":"01-number-line",
+    "lessons":[
+      ["Find the missing length","Slide a cover over part of a ruler. The uncovered part and the whole stay labelled.","Replace the cover with a letter. Explain the difference between an unknown and a unit."],
+      ["Keep a balance","Lift three identical weights from each pan, then try lifting them from just one.","Undo an addition on both sides and check the answer in the original balance."],
+      ["One part of a whole","Stretch a ribbon cut into equal lengths. Change the number of pieces without changing the whole.","Solve for one piece by division. Explain why zero pieces is a different problem."],
+      ["What a minus sign reaches","Reverse an entire walk one segment at a time. Compare with reversing the last step alone.","Open a bracket after a minus sign. Predict which terms change sign."],
+      ["Powers and roots","Tile a square with smaller squares. Reflect its side along a signed axis.","Find both real solutions to a positive square and identify the principal square root."],
+      ["Reading a formula aloud","Touch the base, subscript and dot on one moving hand. Hide the notation and describe the same motion.","Translate a sentence into symbols, including units, then read it back without the picture."]
+    ],
+    "project":"Write the balance for two unknown journey times with a known sum and difference. Solve it by reversing operations. Check both original conditions and show how a misplaced minus sign spoils one."
+  },
+  {
+    "id":"linear", "title":"Linear algebra you can move", "question":"Which parts of a picture survive a change of coordinates?", "start":"03-vectors",
+    "lessons":[
+      ["Build a direction","Drag two arrows tip to tail and change their lengths independently.","Reach a target using two basis arrows. Find a target that becomes unreachable when they line up."],
+      ["Cast a shadow","Turn a lamp until a projection changes sign. Keep both arrow lengths visible.","Rebuild the dot product from the projected length and explain the role of a unit vector."],
+      ["Move the whole grid","Move just the ends of the basis arrows. A photograph on the grid follows them.","Construct the columns of a matrix. Predict where a third point lands."],
+      ["Order of operations","Reflect the picture, then turn it. Swap the two actions.","Multiply two matrices in the observed order. Find a pair for which order does matter."],
+      ["Information lost","Press the grid onto a line and colour all points with the same image.","Exhibit a nonzero input that maps to zero. Explain why a unique inverse is impossible."],
+      ["Directions that stay on a line","Rotate a test arrow before stretching the grid. Look for arrows that only change length or reverse.","Check an eigenvector by multiplication and distinguish a negative eigenvalue from a rotation through a right angle."],
+      ["An ellipse in three moves","Turn a circle, stretch along perpendicular axes and turn again. Watch one axis shrink to nothing.","Reconstruct a small singular value decomposition and measure the loss when you keep one direction."]
+    ],
+    "project":"Fit a turn or a reflection on a small constellation. Predict the positions of stars held out of the fit and report the distance errors. Include an example in which the fit is ambiguous."
+  },
+  {
+    "id":"calculus", "title":"Rates, accumulation and gradients", "question":"How can one instant tell you where a whole curve is going?", "start":"02-functions",
+    "lessons":[
+      ["Approach a moment","Bring two marks together on a moving trace. Try the same action at a sharp corner.","Compare left and right slopes and find a point where a derivative fails to exist."],
+      ["Add up the journey","Walk three metres out and three back. Approximate the area under the velocity trace with thin rectangles. Colour those below zero differently.","Count the return area negatively to recover zero displacement. Count both areas positively to recover six metres travelled."],
+      ["One change inside another","Turn a wheel twice as fast and watch the projected height and its slope.","Use the chain rule to recover the speed of the shadow. Keep track of radians and seconds."],
+      ["A growing rectangle","Change both width and height. Colour the two added strips and the tiny corner separately.","Divide by elapsed time. Explain why the corner disappears in the product rule when both rates stay finite."],
+      ["Growth by a fraction","Give each stretch of a spring the same fractional change. Plot the result on ordinary and logarithmic axes.","Turn a product into a sum with logarithms and infer a constant exponential rate."],
+      ["The slope on a hill","Walk north, east and diagonally over the same patch of a height map.","Build a gradient from partial derivatives. Predict change along a chosen unit direction."],
+      ["A step too far","Give two walkers the same uphill arrow and different step lengths.","Produce one uphill step that loses height. Separate a local derivative from a claim about a finite update."]
+    ],
+    "project":"Use a recorded pair of changing measurements to predict the slope of their product. Compare that prediction with shorter and shorter finite differences. Include a point where one factor is zero."
+  },
+  {
+    "id":"odes", "title":"Differential equations and motion", "question":"Can a rule for the next instant draw a whole orbit?", "start":"04-unit-circle",
+    "lessons":[
+      ["A field of instructions","Place a bead among arrows on a line. Start two beads at different positions.","Sketch the motion before pressing play. Identify the starting condition and the evolution law."],
+      ["A return to rest","Displace a bead pulled back at a rate proportional to its distance. Double the rate.","Check an exponential solution by differentiation and predict the time to halve the displacement."],
+      ["Two numbers for a swing","Release a pendulum from one position at different speeds. Plot position against velocity.","Rewrite a second order equation as two first order equations. Identify what a position alone cannot predict."],
+      ["Energy and friction","Turn on damping and follow a shrinking orbit. Repeat without damping.","Differentiate the energy of the linear spring and identify the term that removes it."],
+      ["A push in time","Push at equal intervals, then shift the phase or frequency of the drive.","Identify when the push adds energy and when it removes it. Compare equal forcing over equal times."]
+    ],
+    "project":"Predict which of two damped oscillators returns faster. Estimate the decay rate from a trace and test it on a second release. Explain where the linear spring analogy ceases to apply."
+  },
+  {
+    "id":"simulation", "title":"Building a trustworthy simulation", "question":"Did the spiral come from the rule or from our computer?", "start":"09-gradients",
+    "lessons":[
+      ["Build a clock from steps","Advance the same arrow with an exact turn and a tangent step. Leave the length visible.","Write one Euler update and account for the extra squared length."],
+      ["Change the ruler of time","Halve the interval repeatedly. Stop every run at the same physical time.","Estimate the error against a known orbit and distinguish the number of frames from the number of steps."],
+      ["Sample the middle","Compare a first slope with a slope taken halfway through the step.","Construct a midpoint update. Compare accuracy at equal simulated time and count function evaluations."],
+      ["Neighbours on one clock","Update a row of sites in place, reverse the order and try a second buffer.","Show when reading an already updated neighbour changes the system being simulated."],
+      ["Keep the geometry","Compare a normalised step with a turn on the sphere. Repeat close to a pole.","Measure angular error as well as length error. Identify one failure that a unit norm can conceal."],
+      ["Replay the noise","Save a starting state and a sequence of disturbances. Replay them in a matched control.","Check a deterministic replay and separate joint noise from independent draws."]
+    ],
+    "project":"Build a minimal two-clock simulation from an empty file. Save settings and trajectories, establish convergence on a known example, then change one coupling law. Report an outcome that would reverse your conclusion."
+  }
+]

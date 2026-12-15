@@ -1,0 +1,87 @@
+[
+  {
+    "id": "information",
+    "title": "Information and geometry",
+    "question": "How much can a flash of light tell you about the next one?",
+    "start": "08-chance",
+    "lessons": [
+      ["The cost of a surprise", "Cover a row of lamps and uncover them one at a time. Mark each surprise as a bar, with longer bars for rarer colours.", "Take the negative base-two logarithm of the colour’s probability. Halving the probability adds one bit of surprise."],
+      ["A fair coin and a stubborn lamp", "Slide the chance of a blue flash from zero to one. Plot the average surprise of the two possible colours.", "Weight each surprise by its probability, omitting impossible outcomes. Show that binary entropy peaks at one bit when the colours are equally likely."],
+      ["A clue in the next room", "Watch a second lamp that sometimes copies the first. Sort the flashes into two piles by the colour of the first lamp.", "Subtract the size-weighted average uncertainty left in the piles from the uncertainty before sorting. For fair colours, perfect copying and perfect inversion both carry one bit of mutual information."],
+      ["The price of a bad forecast", "Give two forecasters the same sequence of flashes. Let one assign a tiny probability to a colour that keeps appearing.", "Average the negative log probabilities of the observed colours. Subtract the sequence’s empirical entropy to recover the divergence from observed frequencies to the forecast."],
+      ["A matching game", "Play a short sound and find its waveform among three unrelated traces. Give each candidate a similarity score and turn the temperature dial.", "Divide scores by temperature, exponentiate and divide by their sum. Take the negative base-two log of the partner’s probability. Equal scores give an InfoNCE loss of two bits."],
+      ["Where the other candidates came from", "Draw a true pair and hide the partner in a random slot. Fill the other slots with independent draws from the partner’s overall distribution, then repeat with deliberately similar distractors.", "Under the first sampling rule, log candidate count minus expected InfoNCE loss gives a lower bound on mutual information. Identify the sampling assumption the second deal changes."],
+      ["A crowd seen two ways", "Place unit arrows around a circle. Compare the average of all pairwise dot products, including self-pairs, with the squared length of the mean arrow. Repeat after squaring each dot product.", "For the second comparison, average the outer products of the arrows and sum the squares of that matrix’s entries. Use the two equalities to reconstruct the constant, linear and quadratic terms of the averaged exponential."],
+      ["Where the identity ends", "Cluster the arrows on one side. Compare the quadratic calculation with the full exponential as you increase inverse temperature. Take logs before and after averaging the rows.", "Recover the exact quadratic identity from the mean and second moment. Find a configuration where the mean of the row logs differs from the log of the mean and explain why the full contrastive loss needs a separate calculation."]
+    ],
+    "project": "Build a lamp game with a known joint probability table. Compare exact mutual information with an InfoNCE bound averaged over repeated random deals, then replace the exponential with its quadratic approximation. Report where the approximation breaks down and why a finite sample can cross an expectation bound."
+  },
+  {
+    "id": "transformers",
+    "title": "A transformer by hand",
+    "question": "What changes inside a reader when one word in a sentence changes?",
+    "start": "01-tokens",
+    "lessons": [
+      ["An alphabet of arrows", "Give six tokens four coordinates each. Lay out two short sentences that share a beginning and colour the rows selected from the same fixed table.", "Write the shape of the resulting grid. Show why two occurrences of the same token start with identical rows before position or context enters."],
+      ["The copy a head reads", "Draw a copy of each row beside the running state. Centre its coordinates, divide by the square root of the variance plus a small positive constant and apply fixed gains and shifts.", "Add the same number to every coordinate of one input row. Check that its LayerNorm copy stays the same while the original row changes."],
+      ["Three views of one word", "Multiply the normalised grid by three fixed matrices. Draw one query, four keys and the value carried by each key.", "For one query, multiply matching coordinates of each key and add. Divide each score by the square root of the key dimension. Change a value and check that the scores stay put."],
+      ["Clock hands for position", "Pair the query and key coordinates. Turn each pair by its position times a shared rate for that plane, then shift every position by three places.", "Show that the dot product after both turns equals the dot product with just the relative turn applied to the key. Change the gap and test again."],
+      ["Closing the future", "Arrange the scores in a square. Cover the cells beyond the current word and convert each visible row to a probability distribution.", "Subtract the largest visible score before exponentiating. Verify that the row still sums to one after normalisation and every covered cell has zero weight."],
+      ["Writing back", "Scale each value arrow by its attention weight and add the arrows. Project the result back to four coordinates and add it to the original running state.", "Hold the write fixed and double the length of the starting arrow. Predict the smaller turn for a sideways write and check it with a dot product."],
+      ["A second kind of change", "Normalise the updated rows again. At each position apply a fixed matrix, set negative entries to zero, apply a second matrix and add this result back to the row.", "Trace one coordinate through the two matrices. Verify that this part of the block operates separately at each position."],
+      ["The next token", "Normalise the final row and use a fixed output matrix to score the six tokens. Turn the scores into probabilities and highlight the token that actually came next.", "Compute the loss from the chosen probability. Change the last input token and compare all earlier probability rows to test the causal mask."]
+    ],
+    "project": "Build a one-head, one-block frozen reader with a visible grid for every intermediate result. Compare the full masked pass with processing each prefix separately and repeat with the mask removed. Matching rows test the implementation, while predicting useful text would require a separate evaluation."
+  },
+  {
+    "id": "zeronn",
+    "title": "Language from oscillator motion",
+    "question": "Can a pattern of words pull a field of arrows into a map that a language model recognises?",
+    "start": "04-zero-nn-frontier-e6-e7",
+    "lessons": [
+      ["A map before the coordinates", "Slide a small window across a paragraph and connect words that appear nearby. Compare with a copy in which you have shuffled the words.", "Count how often each word appears and how often each pair meets. Identify a relationship lost by shuffling even though every individual count survived."],
+      ["Turning on a sphere", "Give each word a random unit arrow. Add its neighbours’ arrows with weights from the graph and split the pull into an outward part and a sideways part.", "Subtract the arrow times its dot product with the pull. Check that the remaining pull is perpendicular, then take a small step and restore unit length."],
+      ["Why a map needs room", "Let attraction act alone on a connected example. Then add a penalty for crowded directions and replay the same starting arrows.", "Compare neighbourhood agreement and the participation ratio. On unit rows, take the reciprocal of the sum of squared entries of their mean outer product to count effective directions."],
+      ["Climbing Coherence Capital", "Plot agreement and effective dimension on separate axes. Colour each point by agreement multiplied by effective dimension raised to a chosen power.", "Start with positive agreement and compare two configurations as the power changes. Calculate the change in capital after a tangent step and halve the step if it falls."],
+      ["An arrival among landmarks", "Hold the established arrows still as a baseline. Add a new word using only its links to existing landmarks, then repeat with a live map whose couplings can change.", "Measure the new word’s movement and the largest old landmark displacement separately. When comparing histories, remove a common rotation before attributing a change to deformation."],
+      ["A second map inside a model", "Choose a frozen model layer and an agreed way to combine its token states. Pair some passages with their oscillator representations and put the other passages aside.", "Fit any centring, dimension reduction and orthogonal alignment on the paired examples alone. Test whether an unseen passage retrieves its partner among unseen alternatives."],
+      ["What survives a change of scale?", "Build a grid of runs with more text along one axis and more coordinates along the other. Keep the evaluation vocabulary, candidates and held-out passages fixed.", "Compare one row and one column at a time across repeated starts. Plot retrieval and computation cost together and mark any plateau or reversal."],
+      ["From resemblance to influence", "Map a direction into a frozen recipient layer. Compare the recipient’s predictions before the intervention, after it and after a shuffled direction of the same size.", "Measure the change in log probability of a target chosen in advance. Include mismatched donors to see whether a persuasive direction can also mislead."]
+    ],
+    "project": "Construct a small ZeroNN map from text counts and settling alone. Compare it with a direct count baseline and a shuffled-text map on fresh passages, using the same alignment budget and a second subject area. A positive match would show shared structure under those conditions. Its origin beyond language remains an open question."
+  },
+  {
+    "id": "foldcore",
+    "title": "FoldCore and ordered memory",
+    "question": "Can you fold a journey into one instruction and still know what the journey did?",
+    "start": "03-fold-kv-and-ir-radar",
+    "lessons": [
+      ["The order of a journey", "Move a marker one square east and then turn the whole page a quarter turn about the origin. Reverse the operations and trace both routes.", "Show that the same two operations can give different endpoints. Explain which information a bag of unordered events loses."],
+      ["A turn and a displacement", "Draw a packet with two parts, a rotation and an offset. Apply it to a point by turning the point first and then adding the offset.", "For a displacement supplied before the turn, rotate that displacement once to get the stored offset. Check both descriptions on two starting points."],
+      ["Combining two packets", "Lay the older packet on the left and the newer one on the right. Follow an input through both, keeping the old displacement in a different colour.", "Compose the newer rotation after the older one. Turn the older offset by the newer rotation, then add the newer offset. Compare with direct replay."],
+      ["Pages without a lost step", "Cut a long route into pages, combine the packets on each page and combine the page results. Move a page boundary and try an empty page.", "Use the identity rotation and zero offset for the empty operation. Check that regrouping keeps the result while swapping two pages can change it."],
+      ["Whose compass?", "Give each page boundary its own compass. Express the packet in its incoming and outgoing frames, then turn one shared boundary compass.", "Undo the incoming frame, apply the original turn and express the result in the outgoing frame. Express the offset in that outgoing frame too. Check cancellation where adjacent frames agree."],
+      ["What the summary forgets", "Add a turn and its inverse inside a route. Compare the combined packet with the original and mark an intermediate stop that disappears from the summary.", "Construct two distinct histories with identical final action. Decide which original records must be retained to answer a question about an intermediate visit."],
+      ["An index into cold storage", "Store detailed pages behind a small searchable index. Move a rare clue between pages and compare every candidate the index selects with an exhaustive search.", "Count missed pages separately from failed answers after retrieval. Measure index bytes, stored page bytes and pages opened per query."],
+      ["A round trip through the archive", "Export the pages, restore them in another frame and replay them. Try a missing offset, an explicit zero offset and a broken link between two pages.", "Require evidence of page order and matching boundaries before certifying a route. Refuse unknown offsets for exact replay and compare numerical drift with the margin needed for the decision."]
+    ],
+    "project": "Build a little archive with a direct replay reference. Test random page splits, reflected coordinate frames, reordered pages and a lower-precision codec. Report worst replay error, retrieval misses and total storage separately. An exact combined action cannot reconstruct every event it summarises."
+  },
+  {
+    "id": "organism",
+    "title": "A living memory",
+    "question": "Can a body use its quiet moments to make a better choice when a familiar signal returns?",
+    "start": "04-living-mind-arch",
+    "lessons": [
+      ["A world without words", "Build a small world with two paths, the same returning cue and different correct actions depending on the earlier route. Disconnect the language interface and draw each signal that enters the body.", "Keep the answer and the route label outside the body. Require the same cue to lead to the correct opposite actions across a matched pair of histories."],
+      ["Listening to a moving body", "Make two copies of the same adaptive oscillator state. Apply a pulse to one and let the other continue without input. Draw the difference in their first movements at several sites.", "Compare the residual using the current couplings with one estimated from stale couplings. Test the recovered direction at a site left out of the estimate."],
+      ["Which visit was this?", "Run the two histories through fast and slow traces. Mark the trace just before the cue arrives, then attach the observed successor only when it occurs.", "Reverse the history while keeping the cue fixed. Compare the winning visit’s margin with uncertainty in both the recorded and returning traces. Withhold the choice when the margin is insufficient."],
+      ["Following a memory", "Trace a Living Mind decision from the ordered visit through the stored episode to the next link. Colour each step by the current evidence for taking it.", "Cut one handover and restore it with the correct signal. Compare with a swapped signal, a missing terminal and a shortcut that would skip a disputed step."],
+      ["What may still be used?", "Make a Core decision record listing the visits it depends on. Withdraw one of them and ask separately what was recorded then and what the body can use now.", "Check that a stale record adds no support to the present choice. Repeat after withdrawing an unrelated visit and distinguish a fresh decision from reusing the old record."],
+      ["What happens in silence?", "Branch one state into immediate recall, matched quiet time with plasticity frozen, living quiet time and living replay. Show every change to a coupling or a stored route.", "Hold the later query rules fixed. Count correct choices, wrong choices, refusals and memory reads separately. Check that observing a branch leaves its state unchanged."],
+      ["Which part developed?", "Give a developed body’s record to a body reset to birth and a body whose couplings were fixed during development. Swap the writers and readers in a grid, then mask some observations.", "Use the same adaptive probe in every cell. Recreate the DO-12 comparison where the birth body tied the developed body on the same masked record. Separate a writing advantage from a reading advantage."],
+      ["A consequence comes back", "Let the world respond to the chosen action and return an independent observation. Save the body, restart it and revisit the cue alongside an old skill and an unfamiliar cue.", "Trace each observation to its action. Test whether the new evidence changes a later decision, whether the old skill survives and whether the body can decline the unfamiliar cue."]
+    ],
+    "project": "Predeclare a language-off return task with fresh worlds, paired histories and a fixed time budget. Compare living quiet time with frozen, shuffled and replay controls, scoring both actions in each pair and estimating uncertainty across independent worlds. A gain would support learning on this task, while a claim about prose prediction needs a separate held-out language test."
+  }
+]

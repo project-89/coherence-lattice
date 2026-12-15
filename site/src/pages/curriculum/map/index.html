@@ -1,0 +1,61 @@
+<!-- @meta
+{
+  "title": "The curriculum ahead",
+  "track":"curriculum",
+  "trackLabel":"Curriculum",
+  "description":"A map of the courses we want to make, from reading a first equation to designing an independent experiment. Each plan includes an activity you can try today.",
+  "noAmbient":true, "noSidebar":true, "wide":true,
+  "prerequisites":[], "layerTags":["intuition","interactive"],
+  "scripts":["/js/curriculum/map.js"]
+}
+@endmeta -->
+<div class="course-journey future">
+  <header class="course-intro">
+    <div>
+      <div class="chapter-label">The curriculum ahead</div>
+      <h1>How far can one <em>question</em> take you?</h1>
+      <p>Can a group of clocks learn to keep time together? Follow one hand, then look at the bonds between neighbours. Watch the same little world through three different lenses.</p>
+      <p>Every course below is a plan. Each begins with a lesson you can already try.</p>
+      <a class="course-start" href="#plan">Explore the plans ↓</a>
+      <a class="academy-start" href="{{ROOT}}/curriculum/#courses">Available lessons →</a>
+    </div>
+    <figure class="course-stage">
+      <canvas width="600" height="436" id="ring" role="img" aria-label="Twelve coupled clock hands with a shared centre. Switch between the motion of a hand, the changing strengths of the links and the group average."></canvas>
+      <div class="course-tools" role="group" aria-label="Inspect the same clocks">
+        <button type="button" data-view="hand" aria-pressed="true">One hand</button>
+        <button type="button" data-view="bonds" aria-pressed="false">Bonds</button>
+        <button type="button" data-view="mean" aria-pressed="false">The crowd</button>
+      </div>
+      <figcaption id="ring-note" aria-live="polite">The centre enlarges the hand at the top. Which way will it move?</figcaption>
+      <div class="course-stage-foot"><button id="ring-play" type="button">Play</button><button type="button" id="ring-nudge">Nudge one hand</button><button type="button" id="ring-reset">Reset</button></div>
+    </figure>
+  </header>
+  <details class="course-note" id="model">
+    <summary>What is moving here?</summary>
+    <p>Each hand has its own pace. It speeds up or slows down in response to the other hand on either side. Each link adjusts according to their agreement and a cost for staying strong. The ring uses the local <a href="{{ROOT}}/foundations/sections/03-clr.html">Coherent Learning Rule</a> with cost parameter 8 and rate 0.65. Thickness shows strength. The view buttons leave the motion alone.</p>
+    <p>In the crowd view, imagine moving all twelve arrows to the same starting point. The gold arrow points to the average of their tips. Its length tells you how much they line up. A short arrow could also come from two neat groups pointing opposite ways.</p>
+    <p>This is a teaching simulation. A change in a link is a trace of the past. Finding out whether it helps the clocks on a fresh task takes <a href="{{ROOT}}/curriculum/maths/10-transfer.html">a separate test</a>.</p>
+  </details>
+  <section class="first-route" aria-labelledby="visit">
+    <div class="chapter-label">A first afternoon · available now</div>
+    <h2 id="visit">Start with a <em>single turn.</em></h2>
+    <ol>
+      <li><a href="{{ROOT}}/curriculum/maths/04-unit-circle.html">Draw a wave</a><p>Follow a point around a wheel. Cover the wave and guess where the next crest belongs.</p></li>
+      <li><a href="{{ROOT}}/curriculum/maths/05-complex-numbers.html">Turn a number</a><p>Give an arrow two quarter turns. What operation could have the same effect in one step?</p></li>
+      <li><a href="{{ROOT}}/curriculum/workshop/">Work out the pull</a><p>Let two hands change each other’s pace. Rearrange their equations until you can predict the gap.</p></li>
+    </ol>
+  </section>
+  <section id="plan" aria-labelledby="plan-title">
+    <div class="chapter-label">The proposed programme</div>
+    <h2 id="plan-title">What we want to <em>build together.</em></h2>
+    <p>Open a question to see the experiments, the skills they teach and a project to work towards. Choose <strong>Try now</strong> for a related activity in the current syllabus.</p>
+    {{COURSE_PLANS}}
+  </section>
+  <footer class="course-continue">
+    <h2>Help us teach <em>one idea.</em></h2>
+    <p>Where did you first get lost? Which picture made something click? A sketch of that moment could be the beginning of a lesson for thousands of other people.</p>
+    <a class="story-link" href="{{ROOT}}/contribute/">Contribute a lesson →</a>
+    <a class="story-link" href="{{ROOT}}/data/course-plans.json">Course plans for agents →</a>
+    <a class="story-link" href="#plan">Back to the map ↑</a>
+  </footer>
+</div>

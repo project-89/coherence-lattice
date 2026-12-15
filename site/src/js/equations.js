@@ -20,6 +20,57 @@ import { mathsSymbols } from './maths-symbols.js';
 
 export const SYMBOL_LEXICON = {
   ...mathsSymbols,
+  pairA: {
+    name:'Blue’s angle', pronounce:'theta sub A, say THAY-tuh A',
+    description:'The angle the blue hand has turned from three o’clock. Count anticlockwise as positive, keeping complete revolutions.',
+    link:'/curriculum/maths/04-unit-circle.html', linkLabel:'See an angle draw a wave →'
+  },
+  pairB: {
+    name:'Gold’s angle', pronounce:'theta sub B, say THAY-tuh B',
+    description:'The angle of the gold hand, measured from the same starting line as blue. The subscript B is a label.'
+  },
+  pairGap: {
+    name:'Signed gap', pronounce:'delta, say DELL-tuh',
+    description:'Gold’s angle minus blue’s. A positive value means gold is ahead in accumulated turns. Rotating both by the same amount leaves this difference unchanged.'
+  },
+  pairSpeedA: {
+    name:'Blue’s speed', pronounce:'theta dot sub A',
+    description:'The dot tells us how fast the angle is changing. Blue adds the signed pull to its natural pace.',
+    link:'/curriculum/maths/02-functions.html', linkLabel:'Read a rate of change →'
+  },
+  pairSpeedB: {
+    name:'Gold’s speed', pronounce:'theta dot sub B',
+    description:'Gold subtracts the signed pull from its natural pace. If the pull is negative, gold speeds up.'
+  },
+  pairWA: {
+    name:'Blue’s natural pace', pronounce:'omega sub A, say oh-MAY-guh A',
+    description:'The speed blue would keep with no link. This example sets it to 1.5 radians per second.'
+  },
+  pairWB: {
+    name:'Gold’s natural pace', pronounce:'omega sub B, say oh-MAY-guh B',
+    description:'The speed gold would keep with no link. The extra pace slider changes this speed.'
+  },
+  pairRate: {
+    name:'Rate of change of the gap', pronounce:'delta dot',
+    description:'How fast the signed gap is changing at this instant. Zero means the hands have matching speeds right now. They can still point in different directions.'
+  },
+  pairLead: {
+    name:'Difference in natural paces', pronounce:'capital delta omega',
+    description:'Gold’s natural pace minus blue’s. This is the rate at which the gap would grow without the link.'
+  },
+  pairK: {
+    name:'Strength of the bond', pronounce:'kay',
+    description:'A multiplier for the pull. On the adapting setting the strength changes with the clocks. The fixed control holds it at the initial value.',
+    link:'/foundations/sections/03-clr.html', linkLabel:'How does a bond change? →'
+  },
+  pairSine: {
+    name:'Sine of the gap', pronounce:'sine of delta',
+    description:'Turn the page until blue points right. Read the height of the gold tip on a circle of radius one. Above the midline is positive and below it is negative.'
+  },
+  pairPull: {
+    name:'One hand’s correction', pronounce:'pee, for pull',
+    description:'The bond strength times the sine of the gap. This amount is added to blue’s speed and subtracted from gold’s.'
+  },
   C: {
     name: "$C$ — Coherence Capital",
     pronounce: "\"C\" or \"coherence capital\"",
