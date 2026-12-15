@@ -243,6 +243,8 @@
   letter-spacing: -.042em;
   text-wrap: pretty;
 }
+.purpose h2 { text-wrap: balance; }
+.purpose h2 em { white-space: nowrap; }
 .purpose h2 em, .invitation-end h2 em, .mission-story h1 em, .hero-editorial h2 em { color: var(--brass); }
 .purpose p, .invitation-end p {
   font: 400 clamp(1.03rem, 1.4vw, 1.22rem)/1.65 var(--font-serif);
