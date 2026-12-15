@@ -226,7 +226,14 @@ export async function runTier1({ site, server, page, options }) {
     );
 
     // Canvas non-blank check (supports both 2D & WebGL via elementHandle.screenshot + zlib PNG)
-    const canvasMeta = await page.evaluate(() => {
+    const canvasMeta = await page.evaluate(async () => {
+      // Chromium can report layout boxes for the contents of a closed
+      // disclosure. Open the workshops before measuring or capturing them.
+      const labs = document.querySelectorAll('details.light-lab');
+      if (labs.length) {
+        for (const lab of labs) lab.open = true;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
       const isDisplayed = (el) => {
         let cur = el;
         while (cur && cur.nodeType === 1) {
