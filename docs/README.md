@@ -8,6 +8,7 @@ Choose a path through [Coherence Lattice](../README.md). The papers and experime
 2. [The Platonic Manifold](../site/public/papers/the-platonic-manifold.pdf) and its [interactive essay](https://lattice.project89.org/labs/the-platonic-manifold/) walk through one measurement and its controls.
 3. [The architecture](../RUNGS_ARCHITECTURE.md) connects the research areas. The [program map](../PROGRAM_MAP.md) traces individual claims to proofs and experiments.
 4. [The manifesto](MANIFESTO.md), [vision](VISION.md) and [applications](../NORTH_STAR_APPLICATIONS.md) describe what the project is trying to achieve.
+5. [The founding conversation](FOUNDING_CONVERSATION.md) preserves the two original reflections on a planetary intelligence and a shared inheritance, followed by [a note on the living world](FOUNDING_CONVERSATION.md#a-note-on-the-living-world).
 
 ## Try the software
 
