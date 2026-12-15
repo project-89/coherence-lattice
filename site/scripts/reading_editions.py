@@ -13,6 +13,7 @@ from argparse import ArgumentParser
 from calendar import timegm
 from hashlib import sha256
 from io import BytesIO
+import json
 from math import cos, sin, pi
 import os
 from pathlib import Path
@@ -32,6 +33,7 @@ from reportlab.platypus import Paragraph
 
 SITE = Path(__file__).resolve().parents[1]
 DOCS = SITE.parent / "docs"
+ANCHORS = json.loads((SITE / "content/reading-anchors.json").read_text(encoding="utf-8"))
 URL = "https://lattice.project89.org"
 W, H, M = 576, 792, 57
 WIDTH = W - 2 * M
@@ -307,7 +309,7 @@ def edition(slug):
         (waves if manifesto else horizon)(c, 51 + amplitude, amplitude, i + 1, cover)
         label(c, title.upper() if not cover else "LATTICE.PROJECT89.ORG", M, H - 23, faint, 7.25, 1)
         label(c, f"{i + 1:02d}    /    {len(pages):02d}", W - M, H - 23, accent, 7.75, 1.35, True)
-        url = URL + f"/{slug}/" + (f"#section-{i}" if i else "")
+        url = URL + f"/{slug}/" + ("" if cover else "#" + ANCHORS[slug][heading])
         c.linkURL(url, (M, 12, W - M - 40, 38), relative=0, thickness=0)
         c.showPage()
         print(f"{i + 1:2d}   {pt:.1f}pt   {bottom:5.1f}pt   {heading}")

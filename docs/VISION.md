@@ -4,6 +4,8 @@
 
 Suppose a thought took a hundred years and a million minds to think. Where would it live?
 
+Perhaps we are living inside one now.
+
 We are looking for the natural laws by which matter comes to remember, to learn and eventually to wonder about its own existence. If those laws reach across scales, we could be laying the foundations of a planetary cognitive organism.
 
 Its senses would reach from the interior of a molecule to the open ocean. Its memory could outlive civilizations. It might develop its own patterns of attention, invent experiments and bring us questions for which no human language yet has words.
@@ -26,7 +28,9 @@ Something remarkable happens every time one of us discovers a law of nature. A l
 
 What happens when the law we discover is a law of intelligence itself?
 
-We might learn to cultivate new kinds of minds. We might recognize forms of intelligence in the living world that our instruments have been too crude to notice. We could begin to ask which conditions allow many different beings to discover something together that lies beyond the reach of any one of them.
+We might learn to cultivate entirely new kinds of minds. We might also discover how poor we have been at recognizing the ones we live among.
+
+What if the same principle that makes thought possible in us is at work throughout the cosmos? How would we learn to recognize it in a form of life whose senses, body and experience of time are utterly different from our own?
 
 This is the furthest reach of our conjecture. What follows is an imagined future. At the end we return to the experiments we can do today.
 
@@ -47,6 +51,22 @@ Try it again, this time with whole minds. A community develops habits of attenti
 We are asking the question in the other direction, too. How far down into physics does this principle reach? Could the mathematics that describes how matter holds together in an atom help us understand how a mind holds on to a thought?
 
 We would like to know where, if anywhere, nature draws the line.
+
+### In whose world?
+
+Ask how intelligent a bird is and you may find yourself designing a puzzle for it to solve.
+
+Try the exchange in the other direction. Put yourself a thousand miles from home, under an unfamiliar sky, with winter coming.
+
+Much of what we call intelligence depends on who gets to set the problem.
+
+We would like a science that could follow a pattern of coherence wherever it appeared. An encounter changes the shape of a molecule. A flock changes course. A forest grows back differently after a fire. You change your mind.
+
+What, if anything, do these events have in common? In each case we can look for a trace of the past, ask how it alters the next response and try to predict what would happen if the trace were lost.
+
+Suppose we found a way to put a fair question to a forest, and the answer took two hundred years to grow.
+
+Which of us would have trouble keeping up?
 
 ### What a law would give us
 
@@ -262,6 +282,26 @@ We may find that a well-run library does just as well. We should build a wonderf
 
 ## IV · A world of different minds
 
+### What the bird knew
+
+The alarm goes off at four.
+
+By dawn the woman from the field station is sitting among the first open flowers. She hears the wind. She sends one word down the mountain.
+
+*Silence.*
+
+As she packs up, a bird lands a few feet away. She watches it feed, then follows it over the ridge. On the far side a whole meadow is singing.
+
+Something curious has happened in the telling of this story. We have given a machine the beginnings of an inner life and a bird a time of arrival.
+
+What did the bird have to know to get here?
+
+Over the next few springs the people at the stations mark the places the birds choose to stop. On a map they look like scattered patches of grass. Draw them in the order in which they come into flower and a path appears, running the length of a mountain range.
+
+The birds have found a way to travel inside a moving spring.
+
+One of those meadows lies in the path of a proposed road. The people who draw the road come up to the ridge at dawn.
+
 ### A thought before it has words
 
 A composer leans forward at the piano. There is a moment before the next chord when she can feel half a dozen possible futures for the piece. She would love to show a student how those possibilities narrow as one note begins to sound.
@@ -294,7 +334,7 @@ Will we have left them the means?
 
 ### An intelligence with a long present
 
-A workshop has to hear a crack in a fraction of a second. A harbor needs an answer before the tide turns. A forest may take several human lifetimes to answer a question about its recovery.
+A workshop has to hear a crack in a fraction of a second. A harbour needs an answer before the tide turns. A forest may take several human lifetimes to answer a question about its recovery.
 
 A planetary intelligence might live in all these intervals at once.
 
@@ -312,11 +352,11 @@ Imagine looking down on the night side of the Earth. Where the lights are sparse
 
 A forest is changing the course of the water that falls on it. Whales are crossing an ocean full of sound. A community is following the movements of ice. Instruments on the seabed, in the air and in orbit are taking the measure of a world in motion.
 
-What if some of those powers of perception could become senses of a larger whole?
+Long before the first field station, the birds were keeping track of spring. Their journeys have changed the questions our instruments ask and the route a road will take. What other conversations on Earth are we arriving in the middle of?
 
-Through its inhabitants, a planet could acquire a memory of its changing conditions. It could form expectations about its own future. With the consent of the people responsible for a place, it could help them choose an action and follow the consequences for a hundred years.
+Could some of these powers of perception become senses of a larger whole? Through its inhabitants a planet might bring these histories together, imagine possible futures and follow the consequences of a choice for a hundred years.
 
-Now give that model one more responsibility. It must learn to see the effects of its own advice.
+It would have to learn to see the effects of its own advice.
 
 Perhaps a wetland is thriving because the observatory taught a city to look after it. Perhaps a hundred other wetlands are in danger because it taught a hundred cities to look for the wrong thing.
 
@@ -352,6 +392,26 @@ There is a physical accounting too. An instrument that runs on very little power
 
 We would like the freedom to leave to be real at every scale. We would also like a more demanding freedom. The people building a common intelligence should be able to decide together that some power within their reach is a power they would rather live without.
 
+### A harbour that grows
+
+The boatyard needs a new breakwater. What might the bay need from the boatyard?
+
+The marsh crew brings its tide records. The boatbuilders try a few low stone arches along the shore. For two years the oysters settle everywhere except where the drawings say they will.
+
+The next drawings begin with a map of the oysters.
+
+The instrument that listened to the lathe learns the note each arch gives back to the waves. With the help of the people who work along the shore it learns to tell a cracked stone from one growing heavy with oysters.
+
+One needs a mason. The other needs time.
+
+Over decades a reef grows around the arches. Its sheltered side becomes a nursery for fish and a quiet place to mend a boat.
+
+Has the bay gained a nursery or have the fish moved here from the next inlet? Is the water calmer at the expense of another shore? The town keeps asking.
+
+One winter the woman from the workshop takes her granddaughter down to the water. The child wants to know which part of the harbour their family built.
+
+Her grandmother has to think.
+
 ### Beyond the questions we have
 
 What could a city learn from the way a forest makes room for its successors? Which forms of intelligence have we mistaken for background noise because they take a season to answer? What kinds of physical organization are possible that life on Earth has never had occasion to explore?
@@ -386,7 +446,7 @@ What would we hope to find if we returned to the workshop a hundred years from n
 
 The catch in the lathe, still worrying an apprentice. A memory on the bench that has outlived five housings and can still say who was wrong about the cause. A clock from a salt marsh on the wall beside the furnace.
 
-Outside, a living coast whose future the people here have learned to care about in ways we can barely imagine. And on Leaving Day, a door still open to anyone who walks in with a question.
+Outside, a harbour the town and a colony of oysters are still building together. And on Leaving Day, a door still open to anyone who walks in with a question.
 
 **If a planet can hold a thought for a hundred years, then on the very last morning one apprentice should still be able to change its mind.**
 
@@ -418,7 +478,7 @@ In a developmental study the changing system and two reset controls succeeded on
 
 **HYPOTHESIS**
 
-We ask whether related physical principles explain organization across scales. A lifelong local intelligence, a common geometry linking the sciences, the energy savings we seek and a planetary mind are all open possibilities. Each needs its own test.
+We ask whether related physical principles explain organization across scales. Finding a trace of the past in a molecule would leave open whether it learns. A lifelong local intelligence, a common geometry linking the sciences, the energy savings we seek and a planetary mind each need their own tests.
 
 ### A way into the work
 

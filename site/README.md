@@ -13,6 +13,8 @@ The [mission](src/pages/mission/index.html) states what we are testing, the [man
 
 The web and print editions share the Markdown sources. In the manifesto each second-level heading opens a chapter. The longer vision uses second-level headings for parts and third-level headings for chapters. Keep a blank line between paragraphs. Each chapter fits on one printed page. The renderer uses the local fonts installed by `npm ci` and checks space above the illustration. The static build copies [the manifesto PDF](../docs/MANIFESTO.pdf) and [the vision PDF](../docs/VISION.pdf) unchanged. Agents can fetch the same text through `endpoints.manifesto_md` and `endpoints.vision_md` in `/.well-known/agent.json`.
 
+Both editions use [permanent chapter links](content/reading-anchors.json). Keep the ID when renaming a heading and give new chapters a descriptive ID. Earlier PDFs link to the original numbered sections. The [founding conversation](../docs/FOUNDING_CONVERSATION.md) preserves the original reflections separately in the repository.
+
 After editing, run these commands from `site/` with the site and QA dependencies installed. Only editors regenerating the books need `uv`. Stage the PDFs alongside their sources. The site tests check the source digest, return links and downloads.
 
 ```sh

@@ -2,7 +2,7 @@
 
 *The Coherence Lattice Manifesto · Project 89*
 
-We have barely begun to recognize the intelligence of the world we live in. Already we are deciding who will own the means of making more of it.
+We have barely begun to recognize the intelligence of the world we live in. Already we are deciding who will own the means of cultivating it.
 
 When only a handful of institutions can afford to build a thinking machine, they get a vote in everyone else’s curiosity. They can decide which languages are worth supporting, which questions are worth the electricity and which memories survive an upgrade.
 
@@ -16,9 +16,9 @@ To get there, we are willing to go all the way back to physics.
 
 ## We begin with life
 
-Consider the intelligence it takes to find a new way home through a landscape that has changed. To learn the weight of a tool. To hear, in a familiar voice, the moment a friend needs you to stay.
+What if intelligence runs through the whole of nature?
 
-Every one of these capacities came into the world through matter. A living body grew, encountered other lives and changed what it could do.
+We recognize it when a friend hears in our voice that we need them to stay. How would we come to recognize it in a forest? What could the question mean for a single molecule?
 
 We seek the natural principles through which matter organizes, life develops, memory persists and intelligence emerges. We want to know whether the same law runs through any part of that extraordinary passage.
 
@@ -61,6 +61,22 @@ We want to count those hours.
 We will also count the cost wherever it falls. Follow the metal back to the mine and the water back to the watershed. Ask who assembled the machine, how much power it draws through a quiet night and where every part goes when it breaks. Then count the whole fleet.
 
 A civilization that gives a billion people new powers of attention owes some of that attention to the places and the lives that made those powers possible.
+
+## What the whales can hear
+
+Picture a ship carrying an instrument so sensitive that it can tell two whales apart by their voices. The ship’s engines are so loud that the whales can no longer hear each other.
+
+How intelligent is this ship?
+
+We have become extraordinarily good at changing a world we barely understand. Our inventions carry the limits of our understanding out into the lives of other beings.
+
+We want to turn that ingenuity towards learning how to live here.
+
+Build the quiet ship. Then ask a harder question. Could a harbour grow richer in life because a town had made its home there? Could we heal something in ourselves by helping a damaged coast recover?
+
+We want to learn the art of symbiosis well enough to practise it in the way we grow food, make things and build cities.
+
+**What becomes possible for other lives because we are here?**
 
 ## A living commons of intelligence
 

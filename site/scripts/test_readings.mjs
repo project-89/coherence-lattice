@@ -5,6 +5,7 @@ import test from 'node:test';
 
 const built = file => new URL('../dist/' + file, import.meta.url);
 const source = file => new URL('../../docs/' + file, import.meta.url);
+const anchors = JSON.parse(fs.readFileSync(new URL('../content/reading-anchors.json', import.meta.url), 'utf8'));
 
 test('The Intelligence Conjecture has one statement across the program and agent feeds', () => {
   const read = file => fs.readFileSync(built(file), 'utf8');
@@ -52,11 +53,15 @@ for (const slug of ['manifesto', 'vision']) {
       const words = block.replace(/^#+ /, '').replaceAll('*', '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
       assert.ok(text.includes(words), `Missing from ${page} — ${words}`);
     }
-    const chapterCount = markdown.filter(x => x.startsWith(slug === 'vision' ? '### ' : '## ')).length;
-    for (let i = 1; i <= chapterCount; ++i) {
-      const id = 'section-' + i;
+    const chapters = markdown.filter(x => x.startsWith(slug === 'vision' ? '### ' : '## '))
+      .map(x => x.replace(/^#+ /, ''));
+    assert.deepEqual(Object.keys(anchors[slug]).sort(), [...chapters].sort());
+    assert.equal(new Set(Object.values(anchors[slug])).size, chapters.length);
+    for (const heading of chapters) {
+      const id = anchors[slug][heading];
+      assert.match(id, /^[a-z][a-z0-9-]+$/);
       assert.ok(book.includes(page + '#' + id), 'Missing return link from print edition to ' + id);
-      assert.ok(article.includes('href="#' + id + '"') && article.includes('id="' + id + '"'));
+      assert.ok(article.includes('href="#' + id + '">' + heading + '</a>') && article.includes('id="' + id + '"'));
     }
 
     for (const route of ['/', '/mission/', page]) {

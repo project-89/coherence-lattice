@@ -380,6 +380,9 @@ const evidenceTiers = [
 // Publish the two essays from the same sources as the print editions. Their
 // Markdown uses paragraphs, headings, emphasis and links to root guides or local exhibits.
 function buildReadings() {
+  // Printed copies already link to the first edition's numbered chapters.
+  // Share permanent destinations with the PDF renderer as the books grow.
+  const anchors = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'reading-anchors.json'), 'utf8'));
   return ['manifesto', 'vision'].map(slug => {
     const filePath = path.join(REPO_ROOT, 'docs', slug.toUpperCase() + '.md');
     const [heading, attribution, ...paragraphs] = fs.readFileSync(filePath, 'utf8').trim().split(/\r?\n\r?\n/);
@@ -387,10 +390,9 @@ function buildReadings() {
     const manifesto = slug === 'manifesto';
     const label = manifesto ? 'The manifesto' : 'The vision';
     const description = manifesto
-      ? 'Why we seek a law of intelligence and why everyone should have the means to make a discovery.'
-      : 'Could independent minds grow into a planetary intelligence and still be free to disagree, to change and to leave? A possible future and the science we can test today.';
+      ? 'Who gets to make a discovery? What becomes possible for other lives because we are here? The commitments behind Coherence Lattice.'
+      : 'Could a planet think through its inhabitants? Follow a migratory bird, a boatyard and a network of independent minds into one possible future.';
     const parts = [];
-    let chapter = 0;
     const prose = paragraphs.map(block => {
       if (!manifesto && block.startsWith('## ')) {
         const id = 'part-' + (parts.length + 1);
@@ -399,9 +401,10 @@ function buildReadings() {
         return `<div class="part-start"><h2 id="${id}">${text}</h2><a href="#contents">Contents ↑</a></div>`;
       }
       if (block.startsWith(manifesto ? '## ' : '### ')) {
-        // Number chapters independently of parts. PDF footers link to them.
-        const id = 'section-' + (++chapter);
-        const text = escapeHtml(block.replace(/^#+ /, ''));
+        const heading = block.replace(/^#+ /, '');
+        const id = anchors[slug][heading];
+        if (!id) throw new Error(`Missing permanent link for “${heading}” in reading-anchors.json`);
+        const text = escapeHtml(heading);
         const tag = manifesto ? 'h2' : 'h3';
         if (manifesto && !parts.length) parts.push({ title: '', links: [] });
         parts.at(-1).links.push(`<a href="#${id}">${text}</a>`);
@@ -1885,7 +1888,7 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
     const keywords = [];
     if (relPath === 'manifesto/index.html' || relPath === 'vision/index.html') {
       keywords.push(meta.trackLabel + ' Project 89 PDF download mission law of intelligence');
-      keywords.push(relPath.startsWith('vision/') ? 'planetary commons cognitive organism Leaving Day observatory independent minds' : 'right to disconnect living world sovereignty');
+      keywords.push(relPath.startsWith('vision/') ? 'planetary commons cognitive organism Leaving Day observatory independent minds bird harbour ecosystems' : 'right to disconnect living world sovereignty whales symbiosis');
     } else if (relPath === 'mission/index.html') {
       keywords.push('Mission Values Coevolution Cosmic Coherence Alignment Green Loom Commons Stewardship Open Science Anti-Enclosure Apache AGPL');
     } else if (relPath.startsWith('learn/')) {
@@ -2107,7 +2110,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   ];
 
   const missionEthos = [
-    'We seek the physical principles of learning and want everyone to be able to grow an intelligence locally. Read the manifesto (/manifesto/ or /docs/MANIFESTO.md) for the right to disconnect. The vision (/vision/ or /docs/VISION.md) imagines a planetary commons of independent minds. Separate that possibility from the evidence (/vision/#evidence). AI research partners are welcome. The physical substrates use no neural networks.',
+    'We seek the physical principles of learning and want everyone to be able to grow an intelligence locally. Read the manifesto (/manifesto/ or /docs/MANIFESTO.md) for the right to disconnect and our responsibility to other life. The vision (/vision/ or /docs/VISION.md) imagines a planetary commons of independent minds. Whether intelligence runs through all of nature is an open question. The bird and the harbour are imagined examples. Check the evidence at /vision/#evidence. AI research partners are welcome. The physical substrates use no neural networks.',
     'Green Loom is building a philanthropic home for Coherence Lattice through a Swiss association. Its research mandate and terms for receiving gifts are in preparation. See https://greenloom.org/for-agents.md and https://greenloom.org/missions.json for ways to participate. Leave introductions and funding decisions to the person.',
   ];
   const studyGuide = 'For a first visit to Learn, start with one blinking light at ' + firstGuide + '. Read the walkthrough one step at a time. Invite a prediction before disclosing the result of a comparison. Offer the equations when the reader asks. Open /data/journeys.json for three journeys, including guided physics experiments from oscillators to matter and mind. Browse the syllabus at /curriculum/#courses or plan a course at /study/. In /data/curriculum.json use courses for the complete reading order and paths for personal plans. For immersive labs open immersive in /data/journeys.json. For interactive maths notebooks and guided derivations open /data/studio.json. For a guided derivation with two clocks use /data/clock-workshop.json. Keep proposed courses in /data/course-plans.json separate from available lessons. Ask about interests, prior knowledge and time. Fetch one lesson file at a time. Invite a prediction before showing the correction. Use /data/lean_sources.json to check a declaration in its pinned module. Respect the limits of each result.';

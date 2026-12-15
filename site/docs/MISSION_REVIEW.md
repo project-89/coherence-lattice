@@ -67,6 +67,14 @@ These two local research snapshots may require separate access. We checked the r
 
 Lifelong learning within a household budget, transfer of geometric intuition, an independently developing planetary intelligence and a shared point of view are distinct proposals. The scenes in Parts I–V explore what success might mean. They supply no additional evidence.
 
+## The living world in the revised edition
+
+After these readings Michael asked us to preserve [the original exchange](../../docs/FOUNDING_CONVERSATION.md) and described why he wants the living world to participate. The following changes came after the two reviews.
+
+*In whose world?* asks who sets the test for intelligence. *What the bird knew* returns to the mountain and lets the birds change the observers’ model of the season. *What the whales can hear* asks whose abilities a machine could diminish. In *A harbour that grows*, the workshop learns from the oysters, and the town has to check whether the whole bay benefits.
+
+The stories are thought experiments. Treat the belief that intelligence runs through nature as a philosophical starting point. A test of the conjecture would have to say what a particular system can preserve, learn or improve, and what evidence would count against that explanation.
+
 ## Before the next edition
 
 Keep the public text usable without a specialist vocabulary. Read the first page for scale, the last page of Part V for agency and Part VI for the limits of the evidence. If the status of a study changes, inspect its records and update the labels before changing the prose. The [edition instructions](../README.md#mission-and-essays) cover the web, print and agent copies.

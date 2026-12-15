@@ -81,8 +81,9 @@ try {
       });
       assert.deepEqual(issues.bad, []);
       checked += issues.count;
+      const destination = await page.$eval('.essay-index nav a:last-child', a => a.hash);
       await page.click('.essay-index nav a:last-child');
-      await page.waitForFunction(() => location.hash.startsWith('#section-'));
+      await page.waitForFunction(hash => location.hash === hash, {}, destination);
       await page.click('.essay footer a[href="#contents"]');
       await page.waitForFunction(() => location.hash === '#contents');
       await visit('/mission/#writings');
@@ -90,20 +91,24 @@ try {
   }
   await page.setJavaScriptEnabled(false);
   await page.setViewport({width: 375, height: 812});
-  // Go via the other essay so the evidence URL is a fresh deep link,
-  // independent of the open/closed state of the previous contents list.
-  for (const route of ['/vision/', '/manifesto/', '/vision/#evidence']) {
+  // Start each visit from another document. A fragment-only navigation
+  // preserves the previous contents list's open state.
+  for (const route of ['/vision/', '/manifesto/', '/vision/#section-16',
+    '/manifesto/#what-the-whales-can-hear', '/vision/#in-whose-world',
+    '/vision/#what-the-bird-knew', '/vision/#a-harbour-that-grows', '/vision/#evidence']) {
+    await page.goto('about:blank');
     await visit(route);
     await checkLayout('.essay-body');
-    if (route.endsWith('#evidence')) {
-      const visible = await page.$eval('#evidence', node => {
+    if (route.includes('#')) {
+      const hash = new URL(route, server.baseUrl).hash;
+      const visible = await page.$eval(hash, node => {
         const r = node.getBoundingClientRect();
         return r.top >= document.querySelector('.topbar').getBoundingClientRect().bottom && r.bottom < innerHeight;
       });
-      assert.ok(visible, 'Evidence should land below the header on a fresh visit');
+      assert.ok(visible, route + ' should land below the header on a fresh visit');
     }
     await page.click('#contents');
-    await page.waitForSelector('details[open] nav a', {visible: true});
+    await page.waitForSelector('.essay-index[open] nav a', {visible: true});
   }
   assert.deepEqual(errors, []);
   console.log(checked, 'chapter and part landings passed at five widths, both themes, keyboard navigation and script-free reading.');
