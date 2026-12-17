@@ -586,7 +586,7 @@
 .pulse-record details summary { padding-bottom: 12px; font: 480 .85rem/1.4 var(--font-sans); }
 .pulse-record details p { font-size: .94rem; }
 .closing-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 26px; }
-#support, #open-problems-heading { scroll-margin-top: calc(var(--topbar-h) + 24px); }
+#support, #open-problems-heading, #platonic-manifolds { scroll-margin-top: calc(var(--topbar-h) + 24px); }
 .support-work { max-width: 720px; margin: 5rem auto 0; }
 .support-work .ways-in { margin-bottom: 2em; }
 @media (min-width: 1024px) and (max-width: 1160px) {

@@ -147,6 +147,13 @@ try {
     await follow('.paper-hero-header a[href$="/research/platonic-manifold/"]',guide.url);
     await follow('.programme-lead a.btn',guide.links.essay);
     await follow('#programme a[href$="/research/platonic-manifold/"]',guide.url);
+    await follow('.research-invitation .primary',guide.links.contribute);
+    const landing = await page.$eval('#platonic-manifolds h3', heading => ({
+      y:heading.getBoundingClientRect().top,
+      bar:document.querySelector('.topbar').getBoundingClientRect().bottom,
+    }));
+    assert.ok(landing.y >= landing.bar && landing.y < 180, 'Contribution heading hidden or off screen');
+    await follow('#platonic-manifolds a[href$="/research/platonic-manifold/"]',guide.url);
     console.log('Pass · interactive routes and controls at ' + width + 'px');
   }
   for (const width of [320, 390, 768, 940, 1024, 1280]) {
