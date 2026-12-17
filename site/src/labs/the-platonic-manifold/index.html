@@ -120,6 +120,7 @@ a:hover {
 }
 .top-strip a:hover { color: var(--ink-strong); opacity: 1; }
 .top-links { display: flex; flex-wrap: wrap; gap: 16px; }
+@media (max-width: 620px) { .top-links .programme-link { display: none; } }
 
 /* Single centered editorial reading column (720px content width for commanding frameless figures) */
 article {
@@ -558,6 +559,7 @@ figcaption {
     <div class="top-links">
       <a href="../../papers/the-platonic-manifold.pdf">Paper PDF ↗</a>
       <a href="#results">Results</a>
+      <a class="programme-link" href="../../research/platonic-manifold/">Research</a>
       <a href="#investigate">For agents</a>
     </div>
   </nav>
@@ -618,7 +620,7 @@ figcaption {
     <p>We used 900 known subjects to align each model, then tested 388 others. With short Wikipedia profiles to locate them on our map, the correct subject appeared among the ten nearest matches <strong>78.5% of the time</strong>, averaged across the models. Masking identifying clues in the profiles brought that to <strong>66.4%</strong>. The resemblance reaches inside these models, and it has limits.</p>
     <details class="method-note">
       <summary>What exactly did the oscillators recover?</summary>
-      <p><strong>MEASURED (Audited).</strong> We used GPT-2’s vocabulary and a window of five tokens. Directed word associations became links between two sets of oscillators. The 512-dimensional solver took about 932 seconds to settle. Model vectors entered at the comparison stage. We chose the token pairs from the 10,000 most frequent active tokens in the first million tokens of text.</p>
+      <p><strong>PRELIMINARY / EXPLORATORY.</strong> This comparison comes from the paper’s exploratory scaling study. We used GPT-2’s vocabulary and a window of five tokens. Directed word associations became links between two sets of oscillators. The 512-dimensional solver took about 932 seconds to settle. Model vectors entered at the comparison stage. We chose the token pairs from the 10,000 most frequent active tokens in the first million tokens of text.</p>
       <p>We centred, reduced and normalised the two sets of vectors, then fitted an orthogonal alignment in 256 dimensions. The test tokens participated in the map but were withheld from the fit. The 89.55% first-choice and 98.25% top-ten rates measure retrieval among 2,000 candidates. They tell us neither the fraction of a network recovered nor how well the map can generate text.</p>
       <p>In the <a href="../../data/platonic-manifold-oscillators.json">results file</a>, follow <code>by_scale → 300M → cc_dirjw_zero_svd → 512</code>. A separate comparison pooled token positions to represent sentences. After calibration on 1,400 sentence pairs, 554 of 600 test sentences found their OpenAI match first, and all 600 found it in the top ten. The opening animation shows a different experiment.</p>
       <p>For the hidden-state comparison, we sampled one internal layer in each of five model families (Llama, Falcon, Gemma, Mistral and Qwen). We used profile text to locate subjects on the oscillator map. The full and redacted results are under <code>llm5_unred_mean</code> and <code>llm5_redacted_mean</code>.</p>
@@ -660,7 +662,7 @@ figcaption {
     <p id="growth-finding">By 20 million tokens we’d already gained 896 of those 1,152 extra GPT-2 matches. More text still helped, but the biggest gains came early.</p>
     <details class="method-note">
       <summary>How we measured scaling · See every oscillator run</summary>
-      <p><strong>MEASURED (Audited).</strong> The scaling study used progressively longer portions of the same English corpus. For each run we built a fresh oscillator map, then fitted an alignment using the same 8,000 token pairs for GPT-2 or 1,400 sentence pairs for OpenAI’s text-embedding-3-large. We tested the remaining 2,000 tokens or 600 sentences. The two tasks have different candidate sets.</p>
+      <p><strong>PRELIMINARY / EXPLORATORY.</strong> The authors checked the numbers against the archived results. They describe this follow-up in Section 6 as exploratory. The scaling study used progressively longer portions of the same English corpus. For each run we built a fresh oscillator map, then fitted an alignment using the same 8,000 token pairs for GPT-2 or 1,400 sentence pairs for OpenAI’s text-embedding-3-large. We tested the remaining 2,000 tokens or 600 sentences. The two tasks have different candidate sets.</p>
       <p>We compared the maps in up to 256 dimensions. Even when we doubled the map from 256 to 512 dimensions, the comparison stayed at 256. The curves show the range we measured. How far the trend continues is an open question.</p>
       <div id="growth-data"></div>
       <p>In the <a href="../../data/platonic-manifold-oscillators.json">recorded results</a>, open <code>by_scale</code>, choose a text size, then <code>cc_dirjw_zero_svd</code> and a width. We plot <code>top1</code> in percent. The paper also studies a separate spectral method. <a href="../../papers/the-platonic-manifold.pdf#page=23">See the scaling study</a>.</p>
@@ -885,6 +887,18 @@ figcaption {
   </ul>
 
   </details>
+  <section id="programme" class="opendoor">
+    <div class="kicker">Beyond the paper</div>
+    <h2>How far does the map reach?</h2>
+    <p>Change one atom in a molecule. Change one sentence in a story. Can we recognise the change in a map made from a different kind of evidence?</p>
+    <p><a href="../../research/platonic-manifold/">Explore the full Platonic Manifold research programme →</a></p>
+    <nav aria-label="Research in progress">
+      <a href="../../research/platonic-manifold/#molecules">Molecules</a>
+      <a href="../../research/platonic-manifold/#reading">Brain recordings</a>
+      <a href="../../research/platonic-manifold/#memory">Living maps</a>
+      <a href="../../research/platonic-manifold/#number">Geometry of number</a>
+    </nav>
+  </section>
   <section id="investigate" class="opendoor">
     <div class="kicker">An open invitation</div>
     <h2>What would convince you?</h2>
@@ -910,7 +924,8 @@ figcaption {
       <a href="../../papers/the-platonic-manifold/">Equations, receipts &amp; BibTeX</a>
       <a href="../../lean/explorer.html">Explore the Lean 4 proofs</a>
       <a href="../../data/platonic-manifold-files/cpu-notebook.zip" download>CPU notebook &amp; library (ZIP)</a>
-      <a href="../../manifold/">Manifold Track</a>
+      <a href="../../manifold/">Learn the geometry</a>
+      <a href="../../research/platonic-manifold/">Research programme</a>
     </div>
     <div>
     <p>To try the notebook, unzip the folder and open the file in <code>notebooks</code> with Jupyter. Keep <code>zero_nn</code> alongside that folder. Python dependencies and the optional GPT-2 comparison may require internet access. <a href="../../data/platonic-manifold-files/LICENSE.txt">Source licence</a></p>

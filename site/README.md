@@ -33,19 +33,24 @@ npm run qa:navigation
 
 Start with the [research launch guide](docs/RESEARCH_LAUNCH_GUIDE.md). The [first release plan](docs/PLATONIC_MANIFOLD_LAUNCH.md) includes the seven draft posts, follow-ups, media, credit, paper audit and release checks. Share the interactive essay at `/labs/the-platonic-manifold/`. The PDF, source references and citation are available via `/papers/the-platonic-manifold/`. For a web agent, `/.well-known/agent.json` points to `/data/platonic-manifold.json`. The guide links the essay, the paper, the matched controls, the limitations and a reproducible check.
 
-Run the following from this directory after installing the site and QA dependencies. The browser test uses a local Chrome installation. The optional review pack uses the system `zip` utility.
+The [programme](scripts/manifold_research.mjs) at `/research/platonic-manifold/` follows the work beyond the first paper. Its reading list selects the approved entries belonging to the Platonic Manifolds repository, across all archive themes. New papers enter through the [publishing protocol](../PAPER_PUBLISHING_PROTOCOL.md). Give an existing paper a question and scope each finding in [archive.mjs](content/research/archive.mjs). A document’s publication status comes from its owner.
+
+To add an investigation, edit [manifold.mjs](content/research/manifold.mjs) and its [illustration](scripts/manifold_figures.mjs). Give the comparison, the strongest limitation, a proposed next test and a source. The same entries supply the HTML and `/data/platonic-manifold-research.json`. Use an exact revision and relative file path for a research note ahead of the public edition. With those revisions available, run `node scripts/check_manifold_notes.mjs ../platonic-manifolds` from here. Additional clones can be given as arguments. This optional check reads the cited files from Git without changing any checkout.
+
+Run the following from this directory after installing the site and QA dependencies. The browser test uses a local Chrome installation. The optional review pack uses the system `zip` utility and needs the pinned Foundation revision available in the local Git history at build time. The public site can still build from the registry snapshot alone.
 
 ```sh
 npm run build && npm test
 npm run qa:links
 npm run qa:navigation
+npm run qa:research
 node scripts/check_flagship_release.mjs
 node qa/flagship.mjs
 node scripts/package_manifold.mjs
 node qa/manifold_pack.mjs
 ```
 
-The [packaging script](scripts/package_manifold.mjs) produces `qa/artifacts/The-Platonic-Manifold.zip` outside the public build. Extract the whole folder and open `index.html` in a current browser. The essay, its directly linked lessons, cited Lean source and data work offline. The rest of the portal and external references require network access. Keep this editorial copy private until release.
+The [packaging script](scripts/package_manifold.mjs) produces `qa/artifacts/The-Platonic-Manifold.zip` outside the public build. Extract the whole folder and open `index.html` in a current browser. The essay, its directly linked lessons, cited Lean source, programme comparisons, agent briefs and catalogue pages work offline. The rest of the portal and external references require network access. Keep this editorial copy private until release.
 
 The [link checker](scripts/check_site_destinations.mjs) runs with `npm test`. It checks local files, redirects, fragments, agent feeds and search destinations. Run `npm run qa:navigation` to follow the project guide across essays, the full-screen laboratory, its film and phone layouts. The browser test `npm run qa:links` follows filtered results and opens Lean modules and the paper's proof. Run `node scripts/check_site_destinations.mjs --external` for anonymous public checks. It reports inaccessible repositories before requesting any of their individual files. After deployment, run `node scripts/check_flagship_release.mjs --public` against the intended host using `SITE_URL`. None of these commands publishes anything.
 

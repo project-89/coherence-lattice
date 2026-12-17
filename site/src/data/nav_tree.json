@@ -188,7 +188,8 @@
           "label": "Start here",
           "track": "research",
           "items": [
-            { "route": "research/index.html", "label": "Research with us", "isHub": true }
+            { "route": "research/index.html", "label": "Research with us", "isHub": true },
+            { "route": "research/platonic-manifold/index.html", "label": "The Platonic Manifold", "num": "★" }
           ]
         },
         {
@@ -316,7 +317,15 @@
           "label": "Papers & Preprints",
           "track": "papers",
           "items": [
-            { "route": "papers/index.html", "label": "Papers Archive Hub", "num": "§" }
+            { "route": "papers/index.html", "label": "Featured paper & archive", "num": "§" }
+          ]
+        },
+        {
+          "id": "manifold-programme",
+          "label": "Research programme",
+          "track": "research",
+          "items": [
+            { "route": "research/platonic-manifold/index.html", "label": "Platonic Manifold research", "num": "◇" }
           ]
         },
         {
@@ -400,6 +409,7 @@
     "index.html",
     "learn/index.html",
     "research/index.html",
+    "research/platonic-manifold/index.html",
     "mission/index.html",
     "manifesto/index.html",
     "vision/index.html",
@@ -424,6 +434,7 @@
     "agents/index.html",
     "glossary.html",
     "papers/index.html",
+    "research/platonic-manifold/index.html",
     "lean/explorer.html",
     "lean/02-explorer.html",
     "lean/sections/02-registry-explorer.html",

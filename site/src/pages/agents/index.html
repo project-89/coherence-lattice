@@ -24,6 +24,7 @@
 
 <div class="mission-cta-row">
   <button type="button" class="btn primary" id="copy-oneliner-btn">Copy a starting prompt</button>
+  <a href="{{ROOT}}/research/platonic-manifold/">Investigate the Platonic Manifold →</a>
   <a href="{{ROOT}}/study/">Plan a course with your agent →</a>
   <a href="{{ROOT}}/contribute/#open-problems-heading">Browse open problems &rarr;</a>
   <a href="#agents-endpoints-heading">Find data for agents &darr;</a>
@@ -293,7 +294,7 @@ const CORE_VISION_BLOCK = [
   '- Test coherence ascent as a scale-invariant, substrate-agnostic principle. Identify the actual capital functional, the evolving bonds, external work and an independent criterion for benefit. Read ' + origin + '/INTELLIGENCE_CONJECTURE.md',
   '- Investigate how far coherence ascent on coupled Phase U(1) and Frame Sector SO(3)/SU(2) manifolds can explain physical order. Treat language as a removable interface.',
   '- Mission & Philosophy: No neural networks in the substrate — all physics, math & geometry, discovering pre-existing natural geometry analytically without neural networks or backpropagation — paired with warm human-AI coevolution and the proposed Green Loom partnership (' + origin + '/mission/). Frozen pretrained encoders (dK/dt = 0) are analyzed strictly as static coupling topologies sampling an invariant manifold.',
-  `- Research board (${repoCount} repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.34.0-dev (Wave 34C prose null), coherence-core (partially verified shared runtime), coherence-llm v0.3.0 (GPU qualification pending), developmental-organism (standalone research), platonic-manifolds (zero_nn v0.17.0, ${papers.length || {{PAPERS_COUNT}}} Papers archive, 64.55 PPL pure-physics LM), coherence-compression v0.2.0 (archived reference for FoldCoreArchive v0.2.2, active FoldCore work in coherence-llm), geometry-of-consciousness v0.6.0+ (F3-passive-static fired, protocols-v0.9), llama.cpp-fold, and lohecore (ON HOLD).`,
+  `- Research board (${repoCount} repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.34.0-dev (Wave 34C prose null), coherence-core (partially verified shared runtime), coherence-llm v0.3.0 (GPU qualification pending), developmental-organism (standalone research), platonic-manifolds (zero_nn, programme and reading list at ${origin}/data/platonic-manifold-research.json), coherence-compression v0.2.0 (archived reference for FoldCoreArchive v0.2.2, active FoldCore work in coherence-llm), geometry-of-consciousness v0.6.0+ (F3-passive-static fired, protocols-v0.9), llama.cpp-fold, and lohecore (ON HOLD).`,
 ].join('\n');
 
 const EPISTEMIC_CONTRACT_BLOCK = [
@@ -657,6 +658,8 @@ document.querySelectorAll('.copy-code-btn').forEach((btn) => {
 const ENDPOINTS = [
   { path: '/data/platonic-manifold.json', rel: `${ROOT}/data/platonic-manifold.json`, fmt: 'JSON',
     desc: 'Start here for the interactive essay, paper, steering results, limits, source revision and replication instructions.' },
+  { path: '/data/platonic-manifold-research.json', rel: `${ROOT}/data/platonic-manifold-research.json`, fmt: 'JSON',
+    desc: 'Follow the wider programme. Each question has controls, limits and a next experiment. Research notes are separate from the manuscript catalogue.' },
   { path: '/data/curriculum.json', rel: `${ROOT}/data/curriculum.json`, fmt: 'JSON',
     desc: 'Personal study paths with individual lesson files, predictions, experiments, misconceptions, equations and further questions.' },
   { path: '/data/lean_sources.json', rel: `${ROOT}/data/lean_sources.json`, fmt: 'JSON',

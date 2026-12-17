@@ -42,13 +42,15 @@ export function addReader({guide,origin,local,write}) {
   const read = url => fs.readFileSync('dist'+url, 'utf8');
   function copy(url) { write('reader'+url,fs.readFileSync('dist'+url)); }
   const imports = {}, bodies = {}, pages = {};
-  const direct = ['/', '/agents/', '/study/', '/lean/explorer.html', guide.links.paper,
+  const catalogue = JSON.parse(read(guide.links.catalogue)).papers;
+  const direct = ['/', '/agents/', '/study/', '/lean/explorer.html',
+    guide.links.research_programme, '/papers/', ...catalogue.map(p => '/papers/' + p.slug + '/'),
     '/research/', '/contribute/', '/manifold/', guide.links.phase_lesson,guide.links.sphere_lesson];
   // Keep the agent handoff readable without access to a deployed domain.
   for (const file of ['/llms.txt','/llms-full.txt','/agents.txt','/.well-known/agent.json',
     '/INTELLIGENCE_CONJECTURE.md','/docs/CoherenceAscent.lean',
     '/AGENTS.md','/RESEARCH_BOARD.md','/RESEARCH_METHODOLOGY.md','/RUNGS_ARCHITECTURE.md',
-    guide.links.curriculum,guide.links.catalogue,guide.links.proof_sources]) {
+    guide.links.curriculum,guide.links.catalogue,guide.links.proof_sources,guide.links.research_guide]) {
     pages[file] = file.slice(1);
     copy(file);
   }
@@ -60,19 +62,27 @@ export function addReader({guide,origin,local,write}) {
     for (const file of fs.readdirSync('dist'+dir,{recursive:true}))
       if (fs.statSync('dist'+dir+'/'+file).isFile()) copy(dir+'/'+file);
   }
-  for (const file of ['/favicon.svg','/images/valley.webp','/images/tides.svg']) copy(file);
+  copy('/favicon.svg');
+  // Include the portal illustrations, leaving the large laboratory collections on the site.
+  for (const file of fs.readdirSync('dist/images', {withFileTypes:true})) {
+    if (file.isFile() && /\.(svg|webp|png|jpe?g)$/i.test(file.name)) copy('/images/'+file.name);
+  }
   for (const file of fs.readdirSync('dist/data').filter(f=>f.endsWith('.json'))) {
     bodies['/data/'+file] = read('/data/'+file);
   }
   const demo = guide.links.essay+'data/manifold_demo_data.json';
   bodies[demo] = read(demo);
   const sources = JSON.parse(bodies[guide.links.proof_sources]);
-  const paper = JSON.parse(bodies[guide.links.catalogue]).papers.find(p=>p.title===guide.title);
+  const paper = catalogue.find(p=>p.slug === 'the-platonic-manifold');
   const sourcePaths = new Set();
   for (const decl of paper.lean_decls) {
     const mod = sources.modules[sources.declarations[decl].module];
+    const license = sources.licenses[mod.revision];
+    if (!mod.local_url || !license?.url) {
+      throw Error(`The offline reader needs Foundation ${mod.revision}. Fetch that revision in foundation/ and rebuild the site to include ${mod.file} and its licence.`);
+    }
     sourcePaths.add(mod.local_url);
-    sourcePaths.add(sources.licenses[mod.revision].url);
+    sourcePaths.add(license.url);
   }
   for (const url of sourcePaths) {
     bodies[url] = read(url);

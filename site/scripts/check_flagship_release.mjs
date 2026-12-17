@@ -43,6 +43,16 @@ try {
       await get(live?card:new URL(card).pathname,'image/png');
     }
   }
+  assert.equal(nav.research_programme,manifest.endpoints.platonic_manifold_research);
+  assert.equal(nav.research_guide,manifest.endpoints.platonic_manifold_research_json);
+  const research = await get(nav.research_guide,'application/json');
+  assert.equal(research.url,nav.research_programme);
+  assert.equal(research.links.guide,guideRoute);
+  const programme = await get(research.url,'text/html');
+  assert.ok(research.investigations.length && programme.includes('datetime="'+research.edition+'"'));
+  for (const study of research.investigations) {
+    assert.ok(programme.includes('id="'+study.id+'"'),study.url);
+  }
   const pdf=await get(nav.pdf,'application/pdf',evidence.pdf_sha256);
   for (const route of [nav.study,nav.source_license,nav.exporter,nav.notebook]) {
     const file=await get(route);
@@ -67,8 +77,11 @@ try {
   }
   const catalogue=await get(nav.catalogue,'application/json');
   assert.ok(catalogue.papers.some(p=>p.title===title && p.version===version && p.pdf_url===nav.pdf));
+  assert.deepEqual(research.library.map(p=>p.slug).sort(),
+    catalogue.papers.filter(p=>p.repo===research.repository).map(p=>p.slug).sort());
   console.log(origin,title,version,checks+' GETs passed.');
-  console.log(geometry.tier,'GPT-2 top 1, top 10 (%)',actual.top1,actual.top10,'Batch insertion mean (ms)',insertion.batch_mean_ms);
+  console.log(geometry.tier,'GPT-2 top 1, top 10 (%)',actual.top1,actual.top10);
+  console.log(insertion.tier,'Batch insertion mean (ms)',insertion.batch_mean_ms);
   console.log(steering.tier,arm.key,arm.target,'vs',arm.wrong_name,'on',steering.interventions_per_arm,'swaps per condition');
   console.log('Site content only. Check the external code links separately while signed out.');
 }finally{

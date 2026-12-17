@@ -92,8 +92,12 @@ write('README.txt',`THE PLATONIC MANIFOLD  ·  AUTHOR REVIEW COPY
 Michael Sharpe, Project 89  ·  ${guide.version}
 
 Unzip the whole folder and open index.html in a browser. The interactive
-essay, PDF, comparison data, films, linked lessons and Lean proof work
-offline in a current browser. Keep the reader directory beside index.html.
+essay, PDF, comparison data, films, linked lessons, research programme,
+paper catalogue and cited Lean proof work offline in a current browser.
+Keep the reader directory beside index.html. Open the research programme
+at reader/research/platonic-manifold/index.html or give your agent
+reader/data/platonic-manifold-research.json. Research checkout references
+in that guide identify additional sources outside this folder.
 The rest of the portal and external sites require a network connection.
 The CPU notebook ZIP includes the code. Its dependencies and model may
 require downloads. See LICENSE.txt for the accompanying research files.

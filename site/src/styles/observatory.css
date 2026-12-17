@@ -637,6 +637,13 @@
 }
 .inquiry h1 em { color: var(--brass); }
 .page .inquiry header p { font: 410 clamp(1rem, 1.65vw, 1.22rem)/1.55 var(--font-serif); max-width: 57ch; margin: 1em auto; text-wrap: balance; }
+.inquiry .inquiry-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  font: 460 .89rem/1.6 var(--font-sans);
+}
 .inquiry .ripple {
   background: radial-gradient(ellipse at 50% 30%, #0e2738, #06101d 80%);
   border: 1px solid #263949;

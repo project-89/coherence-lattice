@@ -13,6 +13,9 @@ import { emitGenesis } from './genesis_guide.mjs';
 import { genesisCinema } from './genesis_cinema.mjs';
 import { genesisEssay } from './genesis_essay.mjs';
 import { buildGenesisKit } from './genesis_kit.mjs';
+import { archiveNote } from '../content/research/archive.mjs';
+import { feature } from './papers_feature.mjs';
+import { buildManifoldResearch, flagship, programme, programmeGuide } from './manifold_research.mjs';
 import { emitFlagshipGuide, guidePath } from './flagship_guide.mjs';
 import { buildJourneys, journeyHead, journeyCards } from './journeys.mjs';
 import { renderMap } from './course_map.mjs';
@@ -665,6 +668,7 @@ function renderSidebarTree(navTree, relPath, meta, rootRel, routeSet, staticRout
       ['vision/index.html', '·', 'The Vision'],
       ['learn/index.html', '✦', 'Start learning'],
       ['research/index.html', '✧', 'Explore a question'],
+      [programme.slice(1) + 'index.html', '★', 'Platonic Manifold research'],
       ['curriculum/index.html', '0', 'In-depth courses'],
       ['foundations/index.html', '1', 'Foundations of coherence'],
       ['manifold/index.html', '2', 'Zero-NN Manifold'],
@@ -1157,8 +1161,10 @@ function loadPaperManifests() {
       throw new Error(`Duplicate or unapproved paper ${p.slug}`);
     }
     slugs.add(p.slug);
+    p.archive = archiveNote(p);
   }
-  return result.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.slug.localeCompare(b.slug));
+  return result.sort((a, b) => Number(b.slug === flagship) - Number(a.slug === flagship) ||
+    (a.order ?? 999) - (b.order ?? 999) || a.slug.localeCompare(b.slug));
 }
 
 
@@ -1205,14 +1211,9 @@ function paperDotClass(statusClass) {
   return 'measured';
 }
 
-function paperQuietStatusLabel(p) {
-  if (p.evidence_tiers?.length || p.auto_discovered) return p.status_label;
-  const sc = String(p.status_class || '').toLowerCase();
-  if (sc === 'proven') return 'Lean 4 Verified';
-  if (sc === 'identity') return 'Exact Identity';
-  if (sc === 'falsified') return 'Falsification Report';
-  if (sc === 'hypothesis' || sc === 'preliminary') return 'Falsifiable Hypothesis';
-  return 'Measured';
+function evidenceHighlights(p) {
+  return p.archive.evidence.map(({scope, tier}) =>
+    `<span class="archive-evidence"><span>${escapeHtml(scope)}</span><span class="evidence-line ${TIERS.get(tier)}">${escapeHtml(tier)}</span></span>`).join('');
 }
 
 function buildPaperPages(papers, canonicalLeanExplorerPath) {
@@ -1233,23 +1234,16 @@ function buildPaperPages(papers, canonicalLeanExplorerPath) {
   }
   const activeCategories = categoryOrder.filter((c) => (categoryCounts.get(c) || 0) > 0);
 
+  const lead = papers.find(p => p.slug === flagship);
   const hubBody = `
-<nav class="breadcrumb">
-  <a href="{{ROOT}}/index.html">&larr; Home</a>
-  <span class="sep">&middot;</span>
-  <span class="section-num">Papers Archive</span>
-</nav>
+${feature(DIST_DIR, lead)}
 
-<header class="track-entry">
-  <h1>Behind each paper, <em>a question.</em></h1>
-  <p class="lead">Choose a picture that catches your eye. Try the experiment, then open the paper to see how the authors made their case and where the evidence runs out.</p>
-</header>
-
-<section aria-label="Filter papers">
+<section id="archive-tools" hidden aria-label="Filter papers">
   <div class="search-bar">
     <label for="papers-search" class="sr-only" style="position:absolute;left:-9999px;">Filter papers</label>
     <input id="papers-search" class="search-input" type="search" placeholder="Search manuscripts..." autocomplete="off">
-    <span class="readout" id="papers-count">${papers.length} papers</span>
+    <span class="readout" id="papers-count" role="status">${papers.length} papers</span>
+    <button type="button" class="archive-motion" data-illustrations hidden>Pause illustrations</button>
   </div>
   <div class="filter-chips paper-filter-bar" id="papers-filters" role="group" aria-label="Filter papers by theme">
     <button type="button" class="filter-chip active" data-category="all" data-label="All">All (${papers.length})</button>
@@ -1262,16 +1256,18 @@ function buildPaperPages(papers, canonicalLeanExplorerPath) {
   </div>
 </section>
 
-<section id="papers-grid" class="papers-gallery" aria-live="polite">
+<p id="archive-empty" hidden>No papers match those filters. <button class="btn" type="button" id="archive-reset">Show all papers</button></p>
+<noscript><style>.paper-card-visual{display:none}</style></noscript>
+<section id="papers-grid" class="papers-gallery" aria-label="Archive entries">
   ${papers
     .map((p) => {
       const cat = paperEditorialCategory(p);
-      const numVer = formatPaperNumberVersion(p);
-      const dotCls = paperDotClass(p.status_class);
-      const quietStatus = paperQuietStatusLabel(p);
-      const hook = p.plain_hook || p.subtitle || p.tldr || '';
+      const hook = p.archive.question;
+      const badge = String(p.number || '').toLowerCase().includes(p.archive.kind.toLowerCase())
+        ? p.number : [p.number, p.archive.kind].filter(Boolean).join(' · ');
+      const scope = p.archive.evidence.map(h => h.scope + ' ' + h.tier).join(' ');
       const searchBlob = escapeHtml(
-        `${p.number || ''} ${p.version || ''} ${p.title || ''} ${p.subtitle || ''} ${hook} ${p.tldr || ''} ${cat} ${p.track || ''} ${p.repo || ''} ${quietStatus}`
+        `${p.number || ''} ${p.version || ''} ${p.title || ''} ${p.subtitle || ''} ${hook} ${p.tldr || ''} ${cat} ${p.track || ''} ${p.repo || ''} ${p.archive.kind} ${scope} ${p.plain_hook || ''}`
       ).toLowerCase();
       return `
   <a class="paper-showcase-card" href="{{ROOT}}/papers/${escapeHtml(p.slug)}/" data-category="${escapeHtml(cat)}" data-search="${searchBlob}">
@@ -1280,12 +1276,13 @@ function buildPaperPages(papers, canonicalLeanExplorerPath) {
     </div>
     <div class="paper-card-body">
       <div class="paper-card-kicker">
-        <span>${escapeHtml(numVer)}</span>
-        <span class="paper-card-status"><span class="paper-status-dot ${escapeHtml(dotCls)}" aria-hidden="true"></span><span>${escapeHtml(quietStatus)}</span></span>
+        <span>${escapeHtml(badge)}</span>
+        <span>${p.pdf_url?.startsWith('/') ? 'PDF on site' : p.pdf_url ? 'PDF on GitHub' : 'GitHub source'}</span>
       </div>
       <h3>${formatInlineMathHtml(p.title)}</h3>
       <p class="paper-card-hook">${escapeHtml(hook)}</p>
-      <span class="paper-card-cta"><span>Explore Paper</span><span aria-hidden="true">&rarr;</span></span>
+      <span class="paper-evidence">${evidenceHighlights(p)}</span>
+      <span class="paper-card-cta"><span>Explore paper</span><span aria-hidden="true">&rarr;</span></span>
     </div>
   </a>`;
     })
@@ -1300,49 +1297,6 @@ function buildPaperPages(papers, canonicalLeanExplorerPath) {
   </p>
 </details>
 
-<script type="module">
-const cards = [...document.querySelectorAll('.paper-showcase-card')];
-const searchEl = document.getElementById('papers-search');
-const countEl = document.getElementById('papers-count');
-const chipsEl = document.getElementById('papers-filters');
-const chipBtns = chipsEl ? [...chipsEl.querySelectorAll('.filter-chip')] : [];
-let activeCat = 'all';
-let query = '';
-function applyFilter() {
-  const q = query.trim().toLowerCase();
-  const catMatches = new Map();
-  let totalQ = 0;
-  let shown = 0;
-  for (const c of cards) {
-    const okQ = !q || (c.dataset.search || '').includes(q);
-    const cat = c.dataset.category || '';
-    if (okQ) {
-      totalQ++;
-      catMatches.set(cat, (catMatches.get(cat) || 0) + 1);
-    }
-    const okCat = activeCat === 'all' || cat === activeCat;
-    const vis = okCat && okQ;
-    c.style.display = vis ? 'flex' : 'none';
-    if (vis) shown++;
-  }
-  for (const b of chipBtns) {
-    const cat = b.dataset.category || 'all';
-    const baseLabel = b.dataset.label || b.textContent.replace(/\s*\(\d+\)\s*$/, '');
-    const n = cat === 'all' ? totalQ : (catMatches.get(cat) || 0);
-    b.textContent = baseLabel + ' (' + n + ')';
-  }
-  if (countEl) countEl.textContent = shown + (shown === 1 ? ' paper' : ' papers');
-}
-searchEl?.addEventListener('input', (e) => { query = e.target.value; applyFilter(); });
-chipsEl?.addEventListener('click', (e) => {
-  const btn = e.target.closest('.filter-chip');
-  if (!btn) return;
-  chipBtns.forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  activeCat = btn.dataset.category || 'all';
-  applyFilter();
-});
-</script>
 `;
 
   generated.push({
@@ -1351,13 +1305,14 @@ chipsEl?.addEventListener('click', (e) => {
     meta: {
       title: 'Papers & Preprints',
       track: 'papers',
-      trackLabel: 'Papers Hub',
-      subtitle: `${papers.length} manuscripts turning coherence physics into inspectable geometry — live figures, plain-English essays, and reproducible proofs`,
-      description: 'Dedicated landing pages for all Coherence Lattice manuscripts, falsification reports, bespoke geometric visuals, plain-English guides, interactive equations, and reproducible CPU commands.',
+      trackLabel: 'Papers',
+      subtitle: 'Explore The Platonic Manifold, follow the research questions and search the complete archive.',
+      description: 'Watch a map of English emerge from coupled oscillators. Explore the first paper, our research frontiers and the archive of papers, preprints and reports.',
       wide: true,
-      layerTags: ['intuition', 'formalism', 'evidence', 'boundary'],
-      scripts: ['/js/paper_visuals.js'],
-      noSidebar: false,
+      layerTags: ['intuition', 'interactive', 'formalism', 'evidence', 'boundary'],
+      scripts: ['/js/paper_visuals.js', '/js/paper-collection.js'],
+      noSidebar: true,
+      noAmbient: true,
       landing: false,
     },
     body: hubBody,
@@ -1368,8 +1323,9 @@ chipsEl?.addEventListener('click', (e) => {
     const p = papers[i];
     const cat = paperEditorialCategory(p);
     const numVer = formatPaperNumberVersion(p);
-    const dotCls = paperDotClass(p.status_class);
-    const quietStatus = paperQuietStatusLabel(p);
+    const featured = p.slug === flagship;
+    const hasCommand = !p.reproduce_cmd.startsWith('#');
+    const manifold = p.repo === 'project-89/platonic-manifolds';
     const ghUrl = inferPaperGithubUrl(p);
     const pdfUrl = String(p.pdf_url || '').trim();
     const readHref = pdfUrl ? (pdfUrl.startsWith('/') ? `{{ROOT}}${pdfUrl}` : pdfUrl) : ghUrl;
@@ -1411,16 +1367,14 @@ chipsEl?.addEventListener('click', (e) => {
 <nav class="breadcrumb">
   <a href="{{ROOT}}/index.html">&larr; Home</a>
   <span class="sep">&middot;</span>
-  <a href="{{ROOT}}/papers/">Papers Archive</a>
+  <a href="{{ROOT}}/papers/#archive">Papers Archive</a>
   <span class="sep">&middot;</span>
   <span class="section-num">${escapeHtml(numVer)}</span>
 </nav>
 
 <header class="paper-hero-header">
   <div class="paper-hero-kicker">
-    <span>${escapeHtml(numVer)}</span>
-    <span aria-hidden="true">&middot;</span>
-    <span class="paper-card-status"><span class="paper-status-dot ${escapeHtml(dotCls)}" aria-hidden="true"></span><span>${escapeHtml(quietStatus)}</span></span>
+    <span>${escapeHtml(p.archive.kind)}</span>
     <span aria-hidden="true">&middot;</span>
     <span>${escapeHtml(cat)}</span>
   </div>
@@ -1432,19 +1386,23 @@ chipsEl?.addEventListener('click', (e) => {
   <div class="paper-hero-meta">
     <span><code>${escapeHtml(p.repo)}</code></span>
     ${p.date ? `<span>${escapeHtml(p.date)}</span>` : ''}
-    <span>${escapeHtml(p.status_label)}</span>
   </div>
+  <div class="paper-evidence">${evidenceHighlights(p)}</div>
 
   <div class="paper-actions-bar">
-    <a class="btn primary" href="${concepts.length ? '#paper-concepts-heading' : '#paper-eq-heading'}">Read the Story &darr;</a>
-    ${p.interactive_exhibit ? `<a class="btn" href="{{ROOT}}${escapeHtml(p.interactive_exhibit.href)}">Try the Lab &rarr;</a>` : ''}
+    ${featured ? `<a class="btn primary" href="{{ROOT}}${escapeHtml(p.interactive_exhibit.href)}">Explore the discovery →</a>` :
+      `<a class="btn primary" href="${concepts.length ? '#paper-concepts-heading' : '#paper-eq-heading'}">Read the story ↓</a>
+       ${p.interactive_exhibit ? `<a class="btn" href="{{ROOT}}${escapeHtml(p.interactive_exhibit.href)}">Try the lab →</a>` : ''}`}
     <a class="btn" href="${escapeHtml(readHref)}" target="_blank" rel="noopener">${readLabel}</a>
+    <a class="btn" href="#reproduce">${hasCommand ? 'Reproduce' : 'Methods'} ↓</a>
+    ${featured ? '<a class="btn" href="{{ROOT}}/agents/#verify-flagship">Verify with an agent →</a>' : ''}
   </div>
+  ${manifold ? `<a class="story-link" href="{{ROOT}}${programme}">Explore the Platonic Manifold research programme →</a>` : ''}
 </header>
 
 <figure class="paper-hero-stage">
   <canvas data-paper-visual="${escapeHtml(p.slug)}" data-variant="hero" width="880" height="280" aria-label="${escapeHtml(p.visual_caption || p.title)}"></canvas>
-  <figcaption class="paper-hero-caption">${escapeHtml(p.visual_caption || p.subtitle)}</figcaption>
+  <figcaption class="paper-hero-caption">${escapeHtml(p.visual_caption || p.subtitle)} <button class="archive-motion" data-illustrations type="button" hidden>Pause illustrations</button></figcaption>
 </figure>
 
 ${
@@ -1475,7 +1433,7 @@ ${p.core_equation_tex ? `<section aria-labelledby="paper-eq-heading">
 </section>` : (p.lean_decls?.length ? `<p>${leanLinksHtml}</p>` : '')}
 
 ${metricsHtml ? `<section aria-labelledby="paper-metrics-heading">
-  <h2 id="paper-metrics-heading">Key Verified Numbers</h2>
+  <h2 id="paper-metrics-heading">Results and limits</h2>
   <div class="ledger">
 ${metricsHtml}
   </div>
@@ -1495,17 +1453,18 @@ ${findingsHtml}
     </div>
   </details>
 
-  <details class="receipt-drawer">
-    <summary>Reproduce Locally &amp; Audit With an Agent (<code>${escapeHtml(p.repo_path)}</code>)</summary>
+  <details class="receipt-drawer" id="reproduce">
+    <summary>${hasCommand ? 'Reproduce and check the evidence' : 'Check the sources and methods'}</summary>
+    <p class="paper-location"><code>${escapeHtml(p.repo_path)}</code></p>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-      <strong>${p.reproduce_cmd.startsWith('#') ? 'Source and methods' : 'Local reproduction'}</strong>
+      <strong>${hasCommand ? 'Local reproduction' : 'Source and methods'}</strong>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="copy-code-btn" data-copy-target="repro-code">Copy Command</button>
+        <button type="button" class="copy-code-btn" data-copy-target="repro-code">${hasCommand ? 'Copy command' : 'Copy source link'}</button>
         <button type="button" class="btn" id="copy-paper-agent-btn">Copy Agent Audit Prompt</button>
         <a class="btn" href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener">Open Source on GitHub &#8599;</a>
       </div>
     </div>
-    <pre id="repro-code" style="overflow-x:auto;font-size:0.84em;"><code>${escapeHtml(p.reproduce_cmd)}</code></pre>
+    <pre id="repro-code" style="overflow-x:auto;font-size:0.84em;"><code>${escapeHtml(hasCommand ? p.reproduce_cmd : ghUrl)}</code></pre>
   </details>
 
   <details class="receipt-drawer">
@@ -1519,6 +1478,11 @@ ${findingsHtml}
 </section>
 
 <script type="module">
+function openReproducer() {
+  if (location.hash === '#reproduce') document.getElementById('reproduce').open = true;
+}
+openReproducer();
+window.addEventListener('hashchange', openReproducer);
 const PAPER_META = ${JSON.stringify({
   number: p.number,
   version: versionStr || numVer,
@@ -1528,7 +1492,7 @@ const PAPER_META = ${JSON.stringify({
   repo_path: p.repo_path,
   github_url: ghUrl,
   pdf_url: pdfUrl,
-  status_label: p.status_label,
+  evidence: p.archive.evidence.map(row => row.scope + ' · ' + row.tier).join(', '),
   tldr: p.tldr,
   lean_decls: p.lean_decls || [],
   reproduce_cmd: p.reproduce_cmd,
@@ -1568,16 +1532,16 @@ document.getElementById('copy-paper-agent-btn')?.addEventListener('click', async
     '2. Target Paper: ' + PAPER_META.number + verSuffix + ' — ' + PAPER_META.title,
     '   - Repo path: ' + PAPER_META.repo + ' :: ' + PAPER_META.repo_path,
     '   - GitHub: ' + PAPER_META.github_url,
-    '   - Current Evidence Tier: ' + PAPER_META.status_label,
+    '   - Selected findings and their evidence: ' + PAPER_META.evidence,
     '   - Summary: ' + PAPER_META.tldr,
     '   - Cited Lean 4 declarations: ' + leanList,
-    '   - Reproduce command:',
-    PAPER_META.reproduce_cmd,
+    PAPER_META.reproduce_cmd.startsWith('#') ? '   - See the manuscript for methods.' :
+      '   - Local reproduction command follows. Review it before running.\\n' + PAPER_META.reproduce_cmd,
     '',
     '3. Audit Contract:',
     '   - Strictly distinguish PROVEN (Lean 4) theorems from ALGEBRAIC IDENTITIES, MEASURED gates, PRELIMINARY results, HYPOTHESES, and FALSIFIED/RETIRED paths.',
     '   - Note Tier-D retirements accurately: legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], and Nov 2025 CGAT are formally RETIRED; active Lattice Physics (Tiers A-C) lives at /physics/.',
-    '   - Verify every claim against raw JSON receipts, reproduce.py, and ' + origin + '/data/lean_foundation.json.',
+    '   - Check each claim against the available records, reproduction scripts and ' + origin + '/data/lean_foundation.json. Identify anything you could not inspect.',
     '   - Highlight both verified strengths AND honest nulls, scope boundaries, or potential confounds.',
   ].join('\\n');
   try {
@@ -1885,7 +1849,7 @@ function emitSearchIndex(parsedPages, papers, eco, lean, navTree, canonicalLeanE
       const txt = stripTexForSnippet(stripHtmlTags(hm[1]));
       if (txt) h2s.push(truncateText(txt, 72));
     }
-    const keywords = [];
+    const keywords = meta.keywords ? [meta.keywords] : [];
     if (relPath === 'manifesto/index.html' || relPath === 'vision/index.html') {
       keywords.push(meta.trackLabel + ' Project 89 PDF download mission law of intelligence');
       keywords.push(relPath.startsWith('vision/') ? 'planetary commons cognitive organism Leaving Day observatory independent minds bird harbour ecosystems' : 'right to disconnect living world sovereignty whales symbiosis');
@@ -2069,8 +2033,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const core = syllabus.courses.find(c=>c.id==='first-light');
   const steps = core.lessons.map(({url,subject}) => '- `'+url+'` — '+subject);
   const firstGuide = syllabus.lessons[core.lessons[0].url].file;
-  emitFlagshipGuide(DIST_DIR, papers);
-  const firstVisit = `Ask what the reader wants to learn, check or contribute. For a first experiment, open ${guidePath} for The Platonic Manifold. Follow its links to the interactive essay, PDF, oscillator measurements and limitations. Read public materials first. Leave publication and contact to the reader.`;
+  const firstVisit = `Ask what the reader wants to learn, check or contribute. For a first experiment, open ${guidePath} for The Platonic Manifold. Follow its links to the interactive essay, PDF, oscillator measurements and limitations. For the wider programme see ${programme} and ${programmeGuide}. Read public materials first. Leave publication and contact to the reader.`;
   const ecoPath = path.join(SRC_DIR, 'data', 'ecosystem_sync.json');
   const leanPath = path.join(SRC_DIR, 'data', 'lean_foundation.json');
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : {};
@@ -2451,6 +2414,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       lean_foundation_json: '/data/lean_foundation.json',
       papers_catalog_json: '/data/papers_catalog.json',
       platonic_manifold_json: guidePath,
+      platonic_manifold_research: programme,
+      platonic_manifold_research_json: programmeGuide,
       search_index_json: '/data/search_index.json',
       glossary_json: '/data/glossary.json',
       routes_json: '/routes.json',
@@ -2555,6 +2520,7 @@ function build() {
     ? 'lean/explorer.html'
     : 'lean/02-explorer.html';
 
+  const flagshipGuide = emitFlagshipGuide(DIST_DIR, papers);
   const parsedPages = [
     ...pageFiles.map((filePath) => {
       const relPath = path.relative(PAGES_DIR, filePath).split(path.sep).join('/');
@@ -2563,6 +2529,7 @@ function build() {
       return { filePath, relPath, meta, body: body.replace('{{READINGS}}', readingsTpl) };
     }),
     ...buildReadings(),
+    buildManifoldResearch(DIST_DIR, papers, flagshipGuide, escapeHtml),
     genesisEssay(escapeHtml),
     genesisCinema(escapeHtml),
     ...buildPaperPages(papers, canonicalLeanExplorerPath),
@@ -2643,8 +2610,10 @@ function build() {
     const headHtml = applyTokens(
       headTpl
         .replace('</head>', () => journeyHead(meta, relPath, SRC_DIR) + '</head>')
+        .replace('</head>', pillarId === 'papers' || canonicalPath === programme
+          ? '<link rel="stylesheet" href="{{ROOT}}/styles/research.css">\n</head>' : '</head>')
         .replace('</head>', alternate
-          ? `<link rel="alternate" type="application/json" title="Study guide" href="{{ROOT}}${alternate}">\n</head>`
+          ? `<link rel="alternate" type="application/json" title="${canonicalPath === programme ? 'Research guide' : 'Study guide'}" href="{{ROOT}}${alternate}">\n</head>`
           : '</head>')
         .replace('{{BODY_ATTRS}}', meta.noAmbient ? ' data-no-ambient="1"' : '')
         .replaceAll('{{SHELL_CLASS}}', shellClass)

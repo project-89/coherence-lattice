@@ -8,7 +8,7 @@
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/the_platonic_manifold/",
   "status_class": "preliminary",
-  "status_label": "PRELIMINARY / EXPLORATORY",
+  "status_label": "Scaling and name-only steering · PRELIMINARY / EXPLORATORY · Insertion · MEASURED (Audited)",
   "title": "The Platonic Manifold",
   "subtitle": "What does Plato’s Key open?",
   "plain_hook": "Do language models invent their shared geometry or discover it in language? We built a map from English with coupled oscillators on a CPU. After fitting an alignment, it matched 1,791 of 2,000 test tokens to their counterparts in GPT-2 on the first try.",
@@ -33,7 +33,7 @@
     {
       "label": "GPT-2 matches · first / top ten",
       "value": "89.55% / 98.25%",
-      "note": "MEASURED (Audited) · 2,000 test tokens. Table 5, 512-dimensional oscillator map from 300M tokens. The neural comparison used 8,000 calibration pairs."
+      "note": "PRELIMINARY / EXPLORATORY · 2,000 test tokens. Table 5, 512-dimensional oscillator map from 300M tokens. The neural comparison used 8,000 calibration pairs."
     },
     {
       "label": "Frozen-key settling",
@@ -56,15 +56,15 @@
   "core_equation_badge_class": "proven",
   "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{C_p(Z)}} &= \\htmlData{symbol=Iphi}{\\htmlClass{eq-symbol state}{I_\\phi(Z)}} \\cdot \\htmlData{symbol=PR_rank}{\\htmlClass{eq-symbol struct}{\\mathrm{PR}(Z)}}^{\\htmlData{symbol=p_exp}{\\htmlClass{eq-symbol param}{p}}}, \\qquad D^\\star(T) = \\bigl|\\{k : \\lambda_k^2 > \\sigma^2 / T\\}\\bigr|, \\\\\n\\htmlData{symbol=Rw_gauge}{\\htmlClass{eq-symbol op}{R^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{R \\in O(D)}}} \\sum_i \\|R\\, \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_i}} - h_i\\|_2^2\n\\end{aligned}",
   "key_findings": [
-    "MEASURED (Audited) · At 256 dimensions, increasing the text from one million to 300 million tokens raised correct first choices on the same 2,000-token GPT-2 test from 584 to 1,736. Doubling the oscillator map width to 512 dimensions brought the total to 1,791.",
+    "PRELIMINARY / EXPLORATORY · At 256 dimensions, increasing the text from one million to 300 million tokens raised correct first choices on the same 2,000-token GPT-2 test from 584 to 1,736. Doubling the oscillator map width to 512 dimensions brought the total to 1,791.",
     "PROVEN (Lean 4) · The paper registers {{FLAGSHIP_NODES}} nodes and {{FLAGSHIP_THEOREMS}} theorems and lemmas. The cited results include scale invariance and optimal dimension under a stylized spectral model.",
     "ALGEBRAIC IDENTITY · The second-order exponential kernel average from spherical InfoNCE equals a constant plus mean and nematic terms. The numerical residual was at most 2.22 × 10⁻¹⁶. The full logarithmic loss is outside this identity.",
-    "MEASURED (Audited) · On 300M English tokens using the 768-dimensional spectral solver, five frozen language models retrieved 39.0% of 388 held-out entities at rank one and 83.2% in the top ten. Corpus gains were steepest in the first 20M tokens.",
+    "PRELIMINARY / EXPLORATORY · On 300M English tokens using the 768-dimensional spectral solver, five frozen language models retrieved 39.0% of 388 held-out entities at rank one and 83.2% in the top ten. Corpus gains were steepest in the first 20M tokens.",
     "PRELIMINARY / EXPLORATORY · Across five models, widening the map from 32 to 768 dimensions raised unredacted steering from 20.7% to 45.8% and redacted steering from 12.9% to 28.3%. The 57.4% self-swap rate is a reference. The object-class oracle reached 60.4%.",
     "PRELIMINARY / EXPLORATORY · Combining the English map with the small curated graph reached 51.6% steering. The graph alone reached 48.6%.",
     "FALSIFIED / RETIRED · The small masked graph failed to outperform the clustered comparison. With cities held out of alignment, steering fell to zero in that test.",
     "PRELIMINARY / EXPLORATORY · Steering beyond answer class remained unconfirmed after correction for eleven comparisons. In a separate small-graph experiment holding out entity types reduced steering to 3.2%.",
-    "MEASURED (Audited) · Section 6.6 fixes projection width at 192 and samples a single layer one quarter of the way through each model. Across Pythia sizes, calibrated global CKA rose from 0.267 to 0.478. Sentence retrieval declined with mean pooling but rose with last-token readout."
+    "PRELIMINARY / EXPLORATORY · Section 6.6 fixes projection width at 192 and samples a single layer one quarter of the way through each model. Across Pythia sizes, calibrated global CKA rose from 0.267 to 0.478. Sentence retrieval declined with mean pooling but rose with last-token readout."
   ],
   "lean_decls": [
     "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic",

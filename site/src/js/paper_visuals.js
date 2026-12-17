@@ -8,6 +8,7 @@
  * Strictly pauses offscreen via runWhenVisible(); subtle pointer orbit/interaction in hero mode.
  */
 
+import { loadSentences } from './sentence-field.js';
 import {
   palette,
   getTheme,
@@ -122,7 +123,7 @@ function drawHeroTag(ctx, w, h, leftText, rightText) {
   }
 }
 
-function mountPaperCanvas(canvas, factory) {
+function mountPaperCanvas(canvas, factory, playback) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
@@ -133,6 +134,11 @@ function mountPaperCanvas(canvas, factory) {
   let cssH = fallbackH;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let sizeDirty = true;
+  let animation;
+  function resize() {
+    sizeDirty = true;
+    if (!animation && !canvas.closest('[hidden]')) frame(false);
+  }
 
   const pointer = { active: false, nx: 0.5, ny: 0.5, smoothX: 0, smoothY: 0 };
   if (isHero) {
@@ -173,15 +179,11 @@ function mountPaperCanvas(canvas, factory) {
       const e = entries[0];
       const nextW = e ? Math.round(e.contentRect.width) : 0;
       const nextH = e ? Math.round(e.contentRect.height) : 0;
-      if (isHero) {
-        if (Math.abs(nextW - cssW) > 1) sizeDirty = true;
-      } else if (Math.abs(nextW - cssW) > 1 || Math.abs(nextH - cssH) > 1) {
-        sizeDirty = true;
-      }
+      if (Math.abs(nextW - cssW) > 1 || (!isHero && Math.abs(nextH - cssH) > 1)) resize();
     });
     ro.observe(canvas);
   } else {
-    window.addEventListener('resize', () => { sizeDirty = true; });
+    window.addEventListener('resize', resize);
   }
 
   const renderFn = factory(isHero, pointer);
@@ -200,8 +202,18 @@ function mountPaperCanvas(canvas, factory) {
     ctx.restore();
   }
 
-  redrawOnTheme(() => frame(false));
-  return runWhenVisible(canvas, () => frame(true));
+  // A paused thumbnail needs one still at the new size or in the new
+  // palette. Don't keep a frame loop alive merely to show a static image.
+  redrawOnTheme(() => { if (!animation) frame(false); });
+  playback(paused => {
+    if (paused) {
+      animation?.stop();
+      animation = null;
+      frame(false);
+    } else if (!animation) {
+      animation = runWhenVisible(canvas, () => frame(true));
+    }
+  });
 }
 
 // =========================================================================
@@ -1259,13 +1271,13 @@ function makeDefaultPaperVisual(isHero, pointer) {
 function makePlatonicManifold(isHero, pointer, { meta, hero, points_meta }) {
   const { frames, edges } = hero;
   const { dom_ids } = points_meta;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let elapsed = 0, last = performance.now();
+  let elapsed = matchMedia('(prefers-reduced-motion: reduce)').matches ? 9000 : 0;
+  let last = performance.now();
   return (ctx, w, h, advance) => {
     const now = performance.now();
-    if (advance && !reduced) elapsed += Math.min(now - last, 80);
+    if (advance) elapsed += Math.min(now - last, 80);
     last = now;
-    const phase = reduced ? 1 : Math.min(1, (elapsed % 12000) / 9000);
+    const phase = Math.min(1, (elapsed % 12000) / 9000);
     const t = phase * (frames.length - 1);
     const a = frames[Math.floor(t)], b = frames[Math.ceil(t)];
     const mix = t - Math.floor(t);
@@ -1310,26 +1322,35 @@ const PAPER_FACTORIES = {
 };
 
 function bootPaperVisuals() {
-  let replay;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.querySelector('[data-illustrations]');
+  const listeners = [];
+  let paused = preference.matches;
+  function playback(fn) {
+    listeners.push(fn);
+    fn(paused);
+  }
+  function update(next) {
+    paused = next;
+    if (toggle) toggle.textContent = paused ? 'Play illustrations' : 'Pause illustrations';
+    for (const fn of listeners) fn(paused);
+  }
+  preference.addEventListener('change', () => update(preference.matches));
+  if (toggle) {
+    toggle.addEventListener('click', () => update(!paused));
+    update(paused);
+    toggle.hidden = false;
+  }
   document.querySelectorAll('canvas[data-paper-visual]').forEach(async (canvas) => {
     const slug = canvas.dataset.paperVisual || '';
     const factory = PAPER_FACTORIES[slug] || makeDefaultPaperVisual;
-    if (factory !== makePlatonicManifold) return mountPaperCanvas(canvas, factory);
+    if (factory !== makePlatonicManifold) return mountPaperCanvas(canvas, factory, playback);
     try {
-      const url = new URL('../labs/the-platonic-manifold/data/manifold_demo_data.json', import.meta.url);
-      replay ??= fetch(url).then(response => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      });
-      const data = await replay;
+      const data = await loadSentences();
       const count = data.meta.n_points;
-      if (!data.hero.frames.length || data.points_meta.dom_ids.length !== count ||
-          data.hero.frames.some(frame => frame.pts.length !== count)) {
-        throw new Error('Incomplete sentence snapshots');
-      }
       canvas.dataset.sentenceCount = count;
       canvas.setAttribute('aria-label', `${count} sentences grouped by topic over ${data.hero.frames.length} recorded snapshots`);
-      mountPaperCanvas(canvas, (isHero, pointer) => factory(isHero, pointer, data));
+      mountPaperCanvas(canvas, (isHero, pointer) => factory(isHero, pointer, data), playback);
     } catch {
       canvas.replaceWith('Sentence replay unavailable. See the paper for the recorded results.');
     }

@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const guidePath = '/data/platonic-manifold.json';
+export const programme = '/research/platonic-manifold/';
+export const programmeGuide = '/data/platonic-manifold-research.json';
 const receiptPath = '/data/platonic-manifold-steering.json';
 const slug = 'the-platonic-manifold';
 // The receipt and the release it came from stay paired even on shallow builds.
@@ -81,12 +83,16 @@ export function emitFlagshipGuide(distDir, papers) {
       catalogue: '/data/papers_catalog.json',
       proof_sources: '/data/lean_sources.json',
       research: '/research/',
+      research_programme: programme,
+      research_guide: programmeGuide,
       contribute: '/contribute/#open-problems-heading',
       author_guide: '/PAPER_PUBLISHING_PROTOCOL.md',
       ...companions,
     },
     geometry: {
-      ...oscillators, tier: 'MEASURED (Audited)',
+      ...oscillators, tier: 'PRELIMINARY / EXPLORATORY',
+      provenance: 'The paper labels Section 6 an exploratory follow-up. Archived results and independent numerical checks allow verification of the reported values. The scaling study was not preregistered.',
+      study_record: source + '/audits/FINDINGS_SCALING_AND_CONFOUND_AUDIT_2026-12-10.md',
       source: 'PDF p. 23, Table 5. by_scale["300M"].cc_dirjw_zero_svd["512"]',
       experiment: source + '/experiments/exp_zero_nn_scaling_laws.py',
       task: 'Coherence Capital on word associations, p=0.5. Build the map before comparison to neural vectors. Use the GPT-2 vocabulary. Fit a separate orthogonal alignment after preprocessing for each target.',
@@ -174,4 +180,5 @@ export function emitFlagshipGuide(distDir, papers) {
     },
   };
   fs.writeFileSync(path.join(distDir, guidePath), JSON.stringify(guide, null, 2) + '\n');
+  return guide;
 }

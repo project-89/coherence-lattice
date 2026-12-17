@@ -78,6 +78,16 @@ try {
     if (!url.pathname.endsWith('.html')) continue;
     await page.goto(link);
     if (url.hash) await page.waitForSelector(url.hash);
+    if (url.pathname.endsWith('/research/platonic-manifold/index.html') && !url.hash) {
+      await page.waitForSelector('[data-play-table]:not([hidden])');
+      const brief = await page.$eval('#clocks textarea', el => el.value);
+      assert.ok(brief.includes('reader/data/platonic-manifold-research.json') && !brief.includes('file:'));
+      const localPages = await page.$$eval('#library li a, .programme-note a', links=>links.map(a=>a.href));
+      assert.ok(localPages.length > 1);
+      for (const dest of localPages) assert.ok(fs.statSync(fileURLToPath(dest)).isFile(),dest);
+      await page.click('#clocks fieldset label:last-of-type');
+      assert.match(await page.$eval('#clocks [data-view]:not([hidden]) strong',e=>e.textContent),/both histories/);
+    }
     if (url.hash==='#verify-flagship') {
       await page.waitForFunction(()=>document.querySelector('#agent-prompt-output').value.includes('Table 5'));
       const feeds = await page.$$eval('a[href]',links=>links.map(a=>a.href).filter(href=>/\/(llms.txt|\.well-known\/agent.json)$/.test(href)));
