@@ -1,0 +1,25 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "3d-molecular-resonance",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/02_3d_molecular_resonance",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "FINDINGS_R3D_v3.md",
+      "bytes": 44854,
+      "sha256": "7eb8db11f75f603d39644b4e3fc1e5fe6ffbf2f55d1fb7e29bb3fc158243a695",
+      "path": "papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md"
+    }
+  ],
+  "archive": {
+    "kind": "Findings report",
+    "version": "v3.1.1",
+    "date": "2026-11-28",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "On unfamiliar molecular scaffolds the 3D representation alone trailed the 2D graph baseline. The research article remains in preparation."
+  }
+}

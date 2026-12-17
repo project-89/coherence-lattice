@@ -1,0 +1,53 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "cross-company-stage-s3-transplant",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/06_cross_company_stage_s3_transplant",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "MANUSCRIPT.md",
+      "bytes": 108618,
+      "sha256": "d36daef2676e8ce420c2174ec1bab7e83a4657ab19514ae431cc0304d36e0908",
+      "path": "papers/06_cross_company_stage_s3_transplant/MANUSCRIPT.md"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig1_cross_company_cancellation_and_byzantine_gate.png",
+      "bytes": 861972,
+      "sha256": "3b9599d66279ea491adeab8140c880898f4721b63a016841c6101f6666eed4d4",
+      "path": "papers/06_cross_company_stage_s3_transplant/figures/fig1_cross_company_cancellation_and_byzantine_gate.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig2_holonomy_tomography_and_equal_budget_fisher.png",
+      "bytes": 625153,
+      "sha256": "565a4de481e941def0af956632f28fc9be3f4f5b8335f17c1c4a4817c9abdcca",
+      "path": "papers/06_cross_company_stage_s3_transplant/figures/fig2_holonomy_tomography_and_equal_budget_fisher.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig3_stressed_living_mind_transplant_and_stacked_r3.png",
+      "bytes": 675103,
+      "sha256": "f48fbf4ed22a4c3048b130ab1db1f6607bce8cba297a798e941ad01d1cf346a7",
+      "path": "papers/06_cross_company_stage_s3_transplant/figures/fig3_stressed_living_mind_transplant_and_stacked_r3.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig4_noisy_raw_prose_living_mind_ear.png",
+      "bytes": 624222,
+      "sha256": "5cc15c3a698ebd99974daf8ee0f62db1bb76122cbd5e54fc5c3d104096d05d50",
+      "path": "papers/06_cross_company_stage_s3_transplant/figures/fig4_noisy_raw_prose_living_mind_ear.png"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v1.2.0",
+    "date": "2026-12-01",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The initial Stage S3 pilot was exploratory. Keep its result separate from the later tests."
+  }
+}

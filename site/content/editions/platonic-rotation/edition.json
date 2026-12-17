@@ -1,0 +1,101 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "platonic-rotation",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/00_platonic_rotation",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "paper.tex",
+      "bytes": 31199,
+      "sha256": "0d985ced1975feeebca46354e7e6fb96ca89bc8b5de4d807e30315b36cfc435a",
+      "path": "papers/00_platonic_rotation/paper.tex"
+    },
+    {
+      "role": "figure",
+      "file": "figures/anchor_scaling.png",
+      "bytes": 68345,
+      "sha256": "baf3a6bca7c4060551a217052c334fde6c90b7061747974fd9b043d432bc89ea",
+      "path": "papers/00_platonic_rotation/figures/anchor_scaling.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/capability_convergence.png",
+      "bytes": 271713,
+      "sha256": "42b309953dc5628b0fc2853cfd99d108ebf4667c7c7125786a443a302a4a9818",
+      "path": "papers/00_platonic_rotation/figures/capability_convergence.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/dimensional_collapse.png",
+      "bytes": 129905,
+      "sha256": "4990f8a3f762558266031fd6f4b6729d1f8dc9fedd72c314c414c8dd45dcbed0",
+      "path": "papers/00_platonic_rotation/figures/dimensional_collapse.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/domain_holdout.png",
+      "bytes": 73203,
+      "sha256": "5cc67eb4d72cb37125fc8244f4258ae6446e94b8abf1949a568f2e5ac2fea71d",
+      "path": "papers/00_platonic_rotation/figures/domain_holdout.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/encoder_zoo.png",
+      "bytes": 86194,
+      "sha256": "811393a5bfade778f522844e54bf30c8868af167950e6758167797988cf10b31",
+      "path": "papers/00_platonic_rotation/figures/encoder_zoo.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/multi_pair_dstar.png",
+      "bytes": 90367,
+      "sha256": "986b61258a12db5524d3dd575f3410aaa19b7e97e9214cee67bc3e8690b75921",
+      "path": "papers/00_platonic_rotation/figures/multi_pair_dstar.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/narrowing_dstar_loose.png",
+      "bytes": 76830,
+      "sha256": "fab61deb80a968e221114da55d7e19c7d9a8dcb00b07e0e5f92acd0e9b09b616",
+      "path": "papers/00_platonic_rotation/figures/narrowing_dstar_loose.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/platonic_score.png",
+      "bytes": 110838,
+      "sha256": "c28804c36481f3c0dbc42542fe66642819d39132986842f86bc27a51e4f0a15e",
+      "path": "papers/00_platonic_rotation/figures/platonic_score.png"
+    },
+    {
+      "role": "bibliography",
+      "file": "references.bib",
+      "bytes": 2990,
+      "sha256": "41bd4e2ee95db5ee586e10c31853aba450d598564ac72e094c76b0b99e08dc53",
+      "path": "papers/00_platonic_rotation/references.bib"
+    },
+    {
+      "role": "notice",
+      "file": "NOTICE",
+      "bytes": 363,
+      "sha256": "dff06e222a51940b24016218c5de060a6347c3344f66f5c9e4458faaf02de57e",
+      "path": "papers/00_platonic_rotation/NOTICE"
+    },
+    {
+      "role": "typeset",
+      "file": "paper.pdf",
+      "bytes": 1155325,
+      "sha256": "d4b8dd8ce5034d233188d39a4d2c81adbdfa4e2e5ca31e3086d01bd349226a6b"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v1.0",
+    "date": "2026-05",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The retrieval test supplied paired examples to orient the two maps. It leaves unanchored alignment open."
+  }
+}

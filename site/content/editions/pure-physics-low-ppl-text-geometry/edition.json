@@ -1,0 +1,53 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "pure-physics-low-ppl-text-geometry",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/07_pure_physics_low_ppl_text_geometry",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "MANUSCRIPT.md",
+      "bytes": 24094,
+      "sha256": "eae6140e42416dfc78881c874e6da5eb66c067f94051b163155ed92baa51575e",
+      "path": "papers/07_pure_physics_low_ppl_text_geometry/MANUSCRIPT.md"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig1_perplexity_ladder_val_and_sealed.png",
+      "bytes": 259408,
+      "sha256": "193d9f44296a726263faedee20de326deafcbd975b6263435328d00a9080ab7b",
+      "path": "papers/07_pure_physics_low_ppl_text_geometry/figures/fig1_perplexity_ladder_val_and_sealed.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig2_nonabelian_gauge_operator_anatomy.png",
+      "bytes": 237374,
+      "sha256": "7bec7b68bacf23b23ee6cb8eed250ee6cef61babfcaf62cb75c8a245e0ee3175",
+      "path": "papers/07_pure_physics_low_ppl_text_geometry/figures/fig2_nonabelian_gauge_operator_anatomy.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig3_quantum_density_born_and_renyi_purity.png",
+      "bytes": 237750,
+      "sha256": "d32f3479cc4b5503e5bfc4c9d8cdad47cb1024de683ce130848b2617acf195e0",
+      "path": "papers/07_pure_physics_low_ppl_text_geometry/figures/fig3_quantum_density_born_and_renyi_purity.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig4_autopsy_and_tracks_fusion.png",
+      "bytes": 310401,
+      "sha256": "1e9911156605408b414dfb226b70d0aa9368d59c35d06fd701423f213ee5868f",
+      "path": "papers/07_pure_physics_low_ppl_text_geometry/figures/fig4_autopsy_and_tracks_fusion.png"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "3b47d7660",
+    "date": "2026-12-07",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The result depends on the text split and comparison model. A lower surprise score on these texts leaves reasoning ability untested."
+  }
+}

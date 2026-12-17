@@ -1,0 +1,201 @@
+// An edition is a reviewed snapshot of a manuscript. It is independent of the
+// software checkout, and is the only way a new paper can enter a release.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { legacy, manuscripts, restricted, validatePaper } from './paper_manifest.mjs';
+import { paperLocation, paperSource } from './paper_sources.mjs';
+
+export const site = fileURLToPath(new URL('../', import.meta.url));
+export const editions = path.join(site, 'content/editions');
+export const preview = path.join(site, 'qa/artifacts/paper-preview');
+export const sourceKey = m => m.repo + '/' + m.subpath;
+export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+export const readJSON = filename => JSON.parse(fs.readFileSync(filename, 'utf8'));
+export const provenDeclarations = () => new Set(readJSON(path.join(site, 'src/data/lean_foundation.json'))
+  .nodes.filter(n => n.kind === 'proven').map(n => n.decl));
+const join = (...names) => names.filter(Boolean).join('/');
+const revisionFormat = /^[\da-f]{40}$/;
+const cleanPath = /^[\w-][\w.-]*(?:\/[\w-][\w.-]*)*$/;
+const slugFormat = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const maxSize = 96 * 1024 * 1024;
+
+// Never check out a candidate, follow a symlink, compile TeX, import the
+// reproducer or inspect uncommitted changes. A release always names Git bytes.
+export function openSource(dir, revision = 'HEAD') {
+  assert(fs.existsSync(path.join(dir, '.git')), 'Expected a separate Git repository');
+  assert(revision === 'HEAD' || revisionFormat.test(revision), 'Use a full commit hash');
+  const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', dir, ...args],
+    { encoding:'buffer', maxBuffer:maxSize + 4096, stdio:['ignore','pipe','pipe'] });
+  const sha = git('rev-parse', '--verify', revision + '^{commit}').toString().trim();
+  assert(revision === 'HEAD' || sha === revision, 'Expected a commit');
+  const names = git('ls-tree', '-rz', '--name-only', sha, '--', 'paper.json', 'papers')
+    .toString().split('\0').filter(Boolean);
+  const paths = new Set(names);
+  function readBlob(file) {
+    assert(cleanPath.test(file), 'Unsafe paper path');
+    const line = git('ls-tree', '-lz', sha, '--', file).toString();
+    const match = /^100(?:644|755) blob ([a-f0-9]{40}) +(\d+)\t([^\0]+)\0$/.exec(line);
+    assert(match && match[3] === file, 'Missing or linked file ' + file);
+    assert(Number(match[2]) <= maxSize && Number(match[2]) > 0, 'Empty or oversized file ' + file);
+    return git('cat-file', 'blob', match[1]);
+  }
+  return { revision:sha, paths, readBlob };
+}
+
+// A contributor's extra working notes never become part of an agent feed.
+export function publicManifest(m) {
+  const pick = (o, keys) => Object.fromEntries(keys.filter(k => Object.hasOwn(o, k)).map(k => [k,o[k]]));
+  const person = p => pick(p, ['name','github','orcid','roles']);
+  return {
+    ...pick(m, ['schema_version','slug','repo','subpath','title','version','date','status','license',
+      'plain_hook','abstract','evidence_tiers','lean_theorems','reproducer','honest_negatives',
+      'interactive_lab','pdf','manuscript','figures']),
+    authors:m.authors.map(person), contributors:m.contributors.map(person),
+    receipts:m.receipts.map(r => pick(r, ['path','sha256'])),
+    audits:m.audits.map(a => pick(a, ['round','reviewer','verdict','path'])),
+  };
+}
+
+function checkContent(file, bytes) {
+  const prefix = bytes.subarray(0,12).toString('hex');
+  if (/\.pdf$/i.test(file)) {
+    assert(prefix.startsWith('255044462d') && bytes.subarray(-2048).includes('%%EOF'), 'Invalid PDF');
+  } else if (/\.png$/i.test(file)) assert(prefix.startsWith('89504e470d0a1a0a'), 'Invalid PNG');
+  else if (/\.jpe?g$/i.test(file)) assert(prefix.startsWith('ffd8ff'), 'Invalid JPEG');
+  else if (/\.webp$/i.test(file)) assert(/^52494646.{8}57454250/.test(prefix), 'Invalid WebP');
+  else {
+    assert(bytes.length < 4 * 1024 * 1024, 'Provide a shorter text manuscript and a PDF');
+    const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+    assert(!/[\0]|\/(?:Users|home)\/[^/]+\/|[A-Z]:\\Users\\/i.test(text), 'Binary manuscript or local path');
+    assert(!/version https:\/\/git-lfs\.github\.com\/spec\/v1/.test(text), 'Unresolved LFS pointer');
+  }
+}
+
+export function submissions(source, tree, proven) {
+  if (source.frozen) return [];
+  const results = [];
+  for (const name of tree.paths) {
+    const where = paperLocation(source, name);
+    if (!where) continue;
+    const raw = tree.readBlob(name);
+    const parsed = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(raw));
+    if (restricted(parsed)) continue;
+    const { subpath } = where;
+    const assets = new Map();
+    const readBlob = file => {
+      if (!assets.has(file)) assets.set(file, tree.readBlob(file));
+      return assets.get(file);
+    };
+    const repo = source.repo;
+    const manifest = publicManifest(validatePaper(parsed, { repo, subpath, proven, readBlob }));
+    const { slug } = manifest;
+    const manuscript = manifest.manuscript || manuscripts.find(f => tree.paths.has(join(subpath, f)));
+    assert(manuscript, 'Missing manuscript for ' + slug);
+    const out = new Map();
+    const add = (role, file) => {
+      assert(!out.has(file), 'Duplicate paper file');
+      const name = join(subpath, file);
+      const bytes = readBlob(name);
+      checkContent(file, bytes);
+      out.set(file, bytes);
+      return {role, file, path:name, bytes:bytes.length, sha256:digest(bytes)};
+    };
+    const files = [add('document', manuscript)];
+    if (manifest.pdf) files.push(add('pdf', manifest.pdf));
+    for (const f of manifest.figures ?? []) files.push(add('figure', f));
+    const checks = [manifest.reproducer, ...manifest.audits.map(a => join(subpath,a.path))]
+      .map(file => ({path:file,sha256:digest(readBlob(file))}));
+    const record = { edition_schema:1, profile:'submission', slug, repo, subpath, revision:tree.revision,
+      manifest_sha256:digest(raw), manifest, files, checks };
+    results.push({record, assets:out});
+  }
+  return results;
+}
+
+function checkedBytes(root, file) {
+  assert(cleanPath.test(file));
+  const absolute = path.join(fs.realpathSync(root), file);
+  assert(fs.realpathSync(absolute) === absolute && fs.statSync(absolute).isFile(), 'Linked file ' + file);
+  return fs.readFileSync(absolute);
+}
+
+export function editionBytes(dir, entry) {
+  return entry.public
+    ? checkedBytes(path.join(site,'public'),entry.public.slice(1))
+    : checkedBytes(dir, entry.file);
+}
+
+export function validateEdition(e, dir, proven) {
+  const {profile,repo,subpath,revision,files,slug} = e;
+  assert(e.edition_schema === 1 && slugFormat.test(slug) && path.basename(dir) === slug, 'Invalid edition');
+  const source = paperSource(repo);
+  const where = paperLocation(source, join(subpath,'paper.json'));
+  assert(source.repo === repo && where && where.subpath === subpath && revisionFormat.test(revision), 'Invalid source');
+  assert(!restricted(e) && !restricted(e.manifest), 'Held edition');
+  assert(files?.length && files[0].role === 'document', 'Missing document');
+  if (profile === 'archive') {
+    assert(legacy.has(source.id + '/' + where.folder) && e.archive?.limitation && !e.manifest,
+      'Only the original named papers may use archival metadata');
+  } else {
+    assert(profile === 'submission' && !source.frozen && !e.archive && /^[a-f0-9]{64}$/.test(e.manifest_sha256));
+    const m = validatePaper(e.manifest, {repo, subpath, proven});
+    assert.deepEqual(publicManifest(m), m);
+    assert.equal(m.slug, slug);
+    assert(m.manuscript ? files[0].file === m.manuscript : manuscripts.includes(files[0].file), 'Unexpected document');
+    assert.deepEqual(files.map(f => [f.role, f.file]), [
+      ['document', files[0].file], ...(m.pdf ? [['pdf',m.pdf]] : []),
+      ...(m.figures || []).map(f => ['figure',f]),
+    ]);
+    assert.deepEqual(e.checks.map(c => c.path), [m.reproducer, ...m.audits.map(a => join(subpath,a.path))]);
+    assert(e.checks.every(c => /^[a-f0-9]{64}$/.test(c.sha256)));
+  }
+  const seen = new Set();
+  for (const f of files) {
+    assert(cleanPath.test(f.file) && !seen.has(f.file) && /^(?:[\w-][\w.-]*\.(?:md|tex|pdf|bib)|NOTICE|figures\/[\w-][\w.-]*\.(?:png|jpe?g|webp))$/i.test(f.file),
+      'Unexpected reading copy ' + f.file);
+    seen.add(f.file);
+    if (f.public) assert(profile === 'archive' && /^\/papers\/[\w-]+\.pdf$/.test(f.public));
+    if (f.role === 'typeset') assert(profile === 'archive' && slug === 'platonic-rotation' && !f.path);
+    else if (f.role === 'ledger') assert(profile === 'archive' && source.rootPaper && cleanPath.test(f.path));
+    else assert.equal(f.path, join(subpath,f.file));
+    const bytes = editionBytes(dir, f);
+    assert(f.bytes === bytes.length && f.sha256 === digest(bytes), 'Reading copy mismatch for ' + slug);
+    checkContent(f.file, bytes);
+  }
+  return e;
+}
+
+// An overlay substitutes only the records explicitly staged for a preview.
+// Identity is both the public slug and the source directory.
+export function readEditions(proven, override) {
+  const bySource = new Map(), bySlug = new Map();
+  for (const root of [editions, override].filter(Boolean)) {
+    for (const name of fs.readdirSync(root).sort()) {
+      if (name.startsWith('.')) continue;
+      assert(slugFormat.test(name) && fs.lstatSync(path.join(root,name)).isDirectory(), 'Invalid edition directory');
+      const dir = path.join(root, name);
+      const e = validateEdition(JSON.parse(checkedBytes(dir,'edition.json')), dir, proven);
+      const key = sourceKey(e);
+      assert(!bySlug.has(name) || bySlug.get(name) === key, 'Another source owns ' + name);
+      assert(!bySource.has(key) || bySource.get(key).record.slug === name, 'Changing an existing URL requires review');
+      bySource.set(key, {record:e, dir});
+      bySlug.set(name, key);
+    }
+  }
+  return bySource;
+}
+
+export function verifyEditionSource(e, tree, proven) {
+  assert.equal(tree.revision, e.revision);
+  if (e.profile === 'submission') {
+    const item = submissions(paperSource(e.repo), tree, proven).find(c => c.record.slug === e.slug);
+    assert.deepEqual(item?.record, e, 'Source record no longer matches ' + e.slug);
+  }
+  for (const f of e.files) {
+    if (f.path) assert.equal(digest(tree.readBlob(f.path)), f.sha256, 'Source mismatch ' + f.path);
+  }
+}

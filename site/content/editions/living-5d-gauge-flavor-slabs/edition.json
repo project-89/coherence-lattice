@@ -1,0 +1,26 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "living-5d-gauge-flavor-slabs",
+  "repo": "project-89/Foundation",
+  "subpath": "papers/07a_living_5d_gauge_flavor_slabs",
+  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "files": [
+    {
+      "role": "document",
+      "file": "main.pdf",
+      "bytes": 6233153,
+      "sha256": "990b17274aa52d0ba87eb068f67487a56b548cd598e6d4ced829cbd9a2b3c7fe",
+      "path": "papers/07a_living_5d_gauge_flavor_slabs/main.pdf",
+      "public": "/papers/07a-living-5d-gauge-flavor-slabs.pdf"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v1.0 (R3-Accept)",
+    "date": "2026-12",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The simulation follows specified lattice rules. Its agreement with selected patterns leaves the physical existence of the proposed extra dimension open."
+  }
+}

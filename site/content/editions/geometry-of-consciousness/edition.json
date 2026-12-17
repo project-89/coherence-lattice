@@ -1,0 +1,32 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "geometry-of-consciousness",
+  "repo": "project-89/geometry-of-consciousness",
+  "subpath": "",
+  "revision": "2bd1c7da7a4ada4a4de0e72a5289216a41d9df34",
+  "files": [
+    {
+      "role": "document",
+      "file": "GEOMETRY_OF_CONSCIOUSNESS.md",
+      "bytes": 120525,
+      "sha256": "ef0c3039bac1667933b15e5d49a415712e735f116121cca04ba361d37b1a7848",
+      "path": "GEOMETRY_OF_CONSCIOUSNESS.md"
+    },
+    {
+      "role": "ledger",
+      "file": "CLAIM_LEDGER_v4.md",
+      "bytes": 30249,
+      "sha256": "0847c26c229e3b683b2fb5dc2c30e58077498048be3358130280b6ecbc18b4e7",
+      "path": "audits/2026-12-04/CLAIM_LEDGER_v4.md"
+    }
+  ],
+  "archive": {
+    "kind": "Preprint",
+    "version": "v4.0",
+    "date": "2026-12-04",
+    "credit": "Michael Sharpe with Claude & Antigravity",
+    "license": "CC-BY-4.0",
+    "limitation": "The tested passive measures failed their controls. Calibration on constructed systems leaves the question of conscious experience open."
+  }
+}

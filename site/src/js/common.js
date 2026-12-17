@@ -612,6 +612,7 @@ export function renderMath(root = typeof document !== 'undefined' ? document.bod
     return;
   }
   window.renderMathInElement(root, {
+    ignoredClasses: ['reading-source'], // Pre-rendered from the archived document with trust disabled.
     delimiters: [
       { left: '$$', right: '$$', display: true },
       { left: '$', right: '$', display: false },

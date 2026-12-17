@@ -1,0 +1,95 @@
+name: Review a paper edition
+
+on:
+  repository_dispatch:
+    types: [paper-approved-v1]
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Registered repository name
+        required: true
+        type: string
+      revision:
+        description: Full SHA of the approved publication branch tip
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    # Keep cross-repository credentials confined to the trusted portal branch.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Resolve a registered owner and publication branch
+        id: owner
+        env:
+          SOURCE: ${{ inputs.source || github.event.client_payload.source }}
+          REVISION: ${{ inputs.revision || github.event.client_payload.revision }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {paperSource} from './site/scripts/paper_sources.mjs';
+          const source = paperSource(process.env.SOURCE);
+          if (source.frozen || !/^[0-9a-f]{40}$/.test(process.env.REVISION)) throw Error('Expected an active owner and a full commit SHA');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,
+            'repo='+source.repo+'\nbranch='+source.branch+'\nrevision='+process.env.REVISION+'\n');
+          NODE
+      - name: Read the approved branch without running its code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.owner.outputs.repo }}
+          ref: refs/heads/${{ steps.owner.outputs.branch }}
+          token: ${{ secrets.PAPER_SOURCE_READ || github.token }}
+          path: .paper-source
+          persist-credentials: false
+          submodules: false
+      - name: Verify the owner revision and prepare the candidate
+        id: stage
+        env:
+          SOURCE: ${{ steps.owner.outputs.repo }}
+          REVISION: ${{ steps.owner.outputs.revision }}
+        run: |
+          set -eu
+          test "$(git -C .paper-source rev-parse HEAD)" = "$REVISION"
+          npm --prefix site ci
+          cd site
+          npm run papers:stage -- --repo "$SOURCE" --revision "$REVISION" --source ../.paper-source
+          node -e 'console.log("count="+require("./qa/artifacts/paper-preview/report.json").changes.length)' >> "$GITHUB_OUTPUT"
+      - name: Check the combined archive and prepare an inspectable patch
+        if: steps.stage.outputs.count != '0'
+        env:
+          SOURCE: ${{ steps.owner.outputs.repo }}
+          REVISION: ${{ steps.owner.outputs.revision }}
+        run: |
+          set -eu
+          cd site
+          npm run papers:verify -- --repo "$SOURCE" --source ../.paper-source --revision "$REVISION"
+          npm run build
+          npm test
+          cd ..
+          git add -N -- site/content/editions
+          git diff --binary -- site/content/editions > site/qa/artifacts/paper-preview/edition.patch
+          test -s site/qa/artifacts/paper-preview/edition.patch
+      - uses: actions/upload-artifact@v4
+        if: steps.stage.outputs.count != '0'
+        with:
+          name: review-edition-${{ steps.owner.outputs.revision }}
+          path: |
+            site/qa/artifacts/paper-preview/dist/
+            site/qa/artifacts/paper-preview/edition.patch
+            site/qa/artifacts/paper-preview/report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

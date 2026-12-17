@@ -11,7 +11,9 @@
  */
 
 import fs from 'node:fs';
-import { readPaper, texTitle, isHeld, flagshipTotals } from './paper_manifest.mjs';
+import { readPaper, texTitle, flagshipTotals } from './paper_manifest.mjs';
+import { privateFolder } from './paper_sources.mjs';
+import { publicManifest } from './paper_editions.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -2055,6 +2057,7 @@ function discoverSubmodulePapers(lean) {
   const byRepo = {};
 
   const scanPaperDir = ({ repo, repoId, rootDir, relSubdir, folderName, slugOverride = null }) => {
+    if (privateFolder(folderName)) return;
     const absDir = relSubdir ? path.join(rootDir, relSubdir) : rootDir;
     if (!fs.existsSync(absDir)) return;
     const entries = fs.readdirSync(absDir).filter((n) => !n.startsWith('.'));
@@ -2065,7 +2068,6 @@ function discoverSubmodulePapers(lean) {
       entrySet.has('MANUSCRIPT.md') ||
       entrySet.has('GEOMETRY_OF_CONSCIOUSNESS.md') ||
       entrySet.has('ESSAY.md') ||
-      entrySet.has('PAPER_DRAFT.md') ||
       entrySet.has('paper.md') ||
       entrySet.has('main.tex') ||
       entrySet.has('paper.tex') ||
@@ -2080,8 +2082,6 @@ function discoverSubmodulePapers(lean) {
       }
     }
 
-    // Paper 09 remains embargoed pending owner review, including on local research branches.
-    if (repoId === 'platonic-manifolds' && isHeld(folderName)) return;
     let optionalManifest;
     try {
       optionalManifest = readPaper({ repoId, folderName, entries: entrySet, root: rootDir, repo, subpath: relSubdir, proven });
@@ -2089,9 +2089,11 @@ function discoverSubmodulePapers(lean) {
       throw new Error(`${repo}/${relSubdir}/paper.json: ${err.message}`);
     }
 
-    const mdCandidates = ['MANUSCRIPT.md', 'GEOMETRY_OF_CONSCIOUSNESS.md', 'paper.md', 'PAPER_DRAFT.md', 'ESSAY.md', 'README.md'];
+    if (optionalManifest === undefined) return; // A private edition, never a legacy fallback.
+    const mdCandidates = optionalManifest ? [] :
+      ['MANUSCRIPT.md','GEOMETRY_OF_CONSCIOUSNESS.md','paper.md','FINDINGS_R3D_v3.md','ESSAY.md','README.md'];
     const texCandidates = ['main.tex', 'paper.tex'];
-    const pdfFile = entries.find((f) => f.toLowerCase() === 'main.pdf') || entries.find((f) => f.toLowerCase().endsWith('.pdf')) || null;
+    const pdfFile = optionalManifest ? optionalManifest.pdf : entries.find((f) => f.toLowerCase() === 'main.pdf') || entries.find((f) => f.toLowerCase().endsWith('.pdf')) || null;
 
     let title = optionalManifest?.title ? cleanDiscoveredText(optionalManifest.title) : '';
     let abstractText = optionalManifest?.plain_hook || optionalManifest?.abstract || optionalManifest?.tldr || '';
@@ -2143,7 +2145,7 @@ function discoverSubmodulePapers(lean) {
       revision,
       pdf_rel: pdfRel,
       evidence_tiers: optionalManifest?.evidence_tiers || (
-        repoId === 'foundation' ? ['PROVEN (Lean 4)', 'PRELIMINARY / EXPLORATORY'] :
+        repoId === 'foundation' || folderName === '02_3d_molecular_resonance' ? ['PRELIMINARY / EXPLORATORY'] :
         folderName === '07_pure_physics_low_ppl_text_geometry' ? ['MEASURED (Audited)'] : []
       ),
       title,
@@ -2151,7 +2153,7 @@ function discoverSubmodulePapers(lean) {
       plain_hook: abstractText,
       theme,
       has_reproducer: entrySet.has('reproduce.py'),
-      optional_manifest: optionalManifest,
+      optional_manifest: optionalManifest ? publicManifest(optionalManifest) : null,
     });
     byRepo[repoId] = (byRepo[repoId] || 0) + 1;
   };
@@ -2160,6 +2162,7 @@ function discoverSubmodulePapers(lean) {
     { repo: 'project-89/platonic-manifolds', repoId: 'platonic-manifolds', rootDir: REPO_PLATONIC, papersDir: 'papers' },
     { repo: 'project-89/Foundation', repoId: 'foundation', rootDir: REPO_FOUNDATION, papersDir: 'papers' },
     { repo: 'project-89/coherence-compression', repoId: 'coherence-compression', rootDir: REPO_COMPRESSION, papersDir: 'papers' },
+    { repo: 'project-89/geometry-of-consciousness', repoId: 'geometry-of-consciousness', rootDir: REPO_GOC, papersDir: 'papers' },
   ];
 
   for (const cfg of paperRoots) {

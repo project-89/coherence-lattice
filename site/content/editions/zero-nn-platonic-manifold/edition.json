@@ -1,0 +1,46 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "zero-nn-platonic-manifold",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/01_zero_nn_platonic_manifold",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "MANUSCRIPT.md",
+      "bytes": 45445,
+      "sha256": "9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec",
+      "path": "papers/01_zero_nn_platonic_manifold/MANUSCRIPT.md"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig1_pareto_spectral_unification.png",
+      "bytes": 501154,
+      "sha256": "0e385506405421cc4a0ff2f7be676a649536c287e22c98518973fbca453ef3ad",
+      "path": "papers/01_zero_nn_platonic_manifold/figures/fig1_pareto_spectral_unification.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig2_e6_v4_live_5llm_steering.png",
+      "bytes": 474504,
+      "sha256": "834762af5ddc79479c5c69f31542771cd168a8f9918caa27a1e59d40aab31194",
+      "path": "papers/01_zero_nn_platonic_manifold/figures/fig2_e6_v4_live_5llm_steering.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig3_e7b_symmetry_and_waterfilling.png",
+      "bytes": 495907,
+      "sha256": "2ea179f3aec0faec6c1f4f63b0d516433d5e147ca7853c74bc915978cbf2e101",
+      "path": "papers/01_zero_nn_platonic_manifold/figures/fig3_e7b_symmetry_and_waterfilling.png"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v2.1.0",
+    "date": "2026-11-29",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The unanchored test failed. Symmetries can leave several equally good ways to match the same points."
+  }
+}

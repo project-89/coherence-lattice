@@ -1,39 +1,37 @@
 # Coherence Lattice — Unified Paper Registry & Publishing Protocol
 
-**Scope:** Ecosystem-wide paper registry, standardized `paper.json` metadata contract, open peer-review & contributor credit workflow, GitHub PR/branch ingestion pipeline design, and domain-agent contribution lanes for `site/`.
+An observation becomes more useful when someone else can understand it, try to reproduce it and tell us where it breaks. The authoring team owns the result. The portal keeps an exact reading copy, a clearly scoped summary and a way to challenge it.
 
----
+## 1. Find a paper
 
-## 1. High-Level Ecosystem Paper Registry (Live Tally — 2026-12-13)
+On the portal, open `/papers/`. An agent can start at `/data/papers_catalog.json`. The catalogue and `/data/papers_discovered.json` describe the same public editions. For a single paper, read `/papers/<slug>/edition.json`. It identifies the repository, source commit, document hashes, public files, evidence, limitations and tasks. Fetch `reading.source` for the original bytes and `reading.read` for the reading view. Follow local URLs on the same origin.
 
-*Live build-time discovery is automatically synced into `site/src/data/papers_discovered.json` and merged with curated pages in `site/content/papers/*.json` by `make site-all`. This table tracks all active manuscripts across every repository — including manuscripts staged for next week's sync.*
+The current registry is the directory `site/content/editions/` in the portal repository. The checked-in `site/src/data/papers_discovered.json` is a separate input describing the pinned submodules. An edition can move ahead of its software pin. Always cite the revision on the paper.
 
-| Paper ID / Slug | Repository & Path | Track / Domain | Status | Evidence Tier(s) | Launch / Portal Priority |
-|---|---|---|---|---|---|
-| `the-platonic-manifold` | `platonic-manifolds/papers/the_platonic_manifold/` | Platonic Manifolds (Flagship) | Audited (`Sec 6.6` ARH refutation + 50M scramble audit) | `PROVEN (Lean 4)` + `ALGEBRAIC IDENTITY` + `MEASURED (Audited)` | **NEXT WEEK FLAGSHIP LAUNCH** (`/papers/the-platonic-manifold/`, interactive essay, short visual demos) |
-| `00-platonic-rotation` | `platonic-manifolds/papers/00_platonic_rotation/` | Platonic Manifolds | Published / Curated | `PROVEN (Lean 4)` + `MEASURED (Audited)` | Live on `site/` |
-| `01-zero-nn-platonic-manifold` | `platonic-manifolds/papers/01_zero_nn_platonic_manifold/` | Zero-NN / `E6–E7` | Published / Curated | `PROVEN (Lean 4)` + `ALGEBRAIC IDENTITY` + `MEASURED (Audited)` | Live on `site/` |
-| `02-3d-molecular-resonance` | `platonic-manifolds/papers/02_3d_molecular_resonance/` | Chemistry (`R3D v3.2`) | Published / Curated | `PRELIMINARY / EXPLORATORY` | Live on `site/` |
-| `03-living-platonic-dynamics` | `platonic-manifolds/papers/03_living_platonic_dynamics/` | Causal Burg / Active Anchors | Audited (`v1.0.2`, Fable R3 PASS) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Live on `site/` |
-| `04-coherence-capital-gauge-atlas` | `platonic-manifolds/papers/04_coherence_capital_gauge_atlas/` | Gauge Atlas & Fiber LM | Audited (`v1.0.1`, Opus R2 PASS) | `PROVEN (Lean 4)` + `MEASURED (Audited)` | Live on `site/` |
-| `05-geometric-extraction-gauge-capital` | `platonic-manifolds/papers/05_geometric_extraction_gauge_capital/` | Black-Box Geometric Harvesting | Audited (`v1.0.0`, Neon R2 PASS) | `PROVEN (Lean 4)` + `MEASURED (Audited)` | Live on `site/` |
-| `06-cross-company-stage-s3-transplant` | `platonic-manifolds/papers/06_cross_company_stage_s3_transplant/` | Cross-Company Organ Transplant | Audited (`v1.2.0`, Opus R3 PASS) | `PROVEN (Lean 4)` + `MEASURED (Audited)` | Live on `site/` |
-| `07-pure-physics-low-ppl-text-geometry` | `platonic-manifolds/papers/07_pure_physics_low_ppl_text_geometry/` | Pure-Physics Generative LM | Auto-discovered | `MEASURED (Audited)` | Needs curated override check |
-| `08-zero-nn-neural-language-manifold` | `platonic-manifolds/papers/08_zero_nn_neural_language_manifold/` | Zero-NN BCI & Chiral EEG | Audited (`29` Cold Audits, `reproduce.py` PASS) | `PROVEN (Lean 4)` + `MEASURED (Audited)` | Live on `site/` |
-| `09-zero-nn-closed-loop-eeg-language-diffusion` | `platonic-manifolds/papers/09_zero_nn_closed_loop_eeg_language_diffusion/` | Closed-Loop EEG ↔ Language Diffusion | Working Draft (`c86761d`, `paper.json` present, `12/12` SHA-256 receipts verified, pending cold audit + live multi-sitting Sec 7) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Held outside the public catalog pending owner review |
-| `07-coherence-lattice-physics-cosmology` | `foundation/papers/07_coherence_lattice_physics_cosmology/` | Fundamental Physics (Archive) | Complete `175 pp.` Archive + 35-item Falsification Ledger | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` + `FALSIFIED / RETIRED` | Live on `site/` (sync to `b107e4a45`) |
-| `07a-living-5d-gauge-flavor-slabs` | `foundation/papers/07a_living_5d_gauge_flavor_slabs/` | Fundamental Physics (5D `SU(5)`) | **arXiv-ready** (`28 pp.`, Fable R3 `ACCEPT`) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Live on `site/` (sync to `b107e4a45`) |
-| `07b-living-4d-simplicial-gravity` | `foundation/papers/07b_living_4d_simplicial_gravity/` | Fundamental Physics (4D Gravity) | **arXiv-ready** (`26 pp.`, Fable R6 `ACCEPT`) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Layout commands stripped. Owner to supply v1 metadata. |
-| `07c-living-vacuum-cosmology-axion-leptogenesis` | `foundation/papers/07c_living_vacuum_cosmology_axion_leptogenesis/` | Fundamental Physics (Cosmology) | **arXiv-ready** (`41 pp.`, Fable R4 `ACCEPT`) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Included at `b107e4a45`. Owner to supply v1 metadata. |
-| `07d-living-gauge-unification-closure` | `foundation/papers/07d_living_coupling_5d_hmc_anisotropy_unification/` | Fundamental Physics (Gauge Closure) | **arXiv-ready** (`44 pp.`, Fable R6 `ACCEPT`) | `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` | Stable portal slug at `b107e4a45`. Owner to supply v1 metadata. |
-| `knife-edge` | `coherence-compression/papers/knife_edge/` | LLM KV Compression Refutation | Audited (`v0.2.0`) | `MEASURED (Audited)` + `FALSIFIED / RETIRED` | Live on `site/` |
-| `geometry-of-consciousness` | `geometry-of-consciousness/` | Consciousness & Perturbational GoC | Active (`protocols-v0.9` LLM scale ladder) | `PROVEN (Lean 4)` + `MEASURED (Audited)` + `HYPOTHESIS` | Live on `site/` (sync to `0ccae2b`) |
+### Where work belongs
 
----
+| Owner | Publication branch | Manuscript directory |
+|---|---|---|
+| `project-89/platonic-manifolds` | `main` | `papers/<name>/` |
+| `project-89/Foundation` | `main` | `papers/<name>/` |
+| `project-89/geometry-of-consciousness` | `master` | `papers/<name>/` and the original root preprint |
+| `project-89/coherence-core` | `main` | `papers/<name>/` |
+| `project-89/living-mind` | `main` | `papers/<name>/` |
+| `project-89/developmental-organism` | `main` | `papers/<name>/` |
+| `project-89/coherence-llm` | `main` | `papers/<name>/` including new FoldCore work |
+| `project-89/llama.cpp-fold` | `fold-kv` | `papers/<name>/` |
+
+The original `coherence-compression` material stays frozen. Archived manuscripts predate this process. Their records identify a source document, credit, scope and copy hash, with a null formal publication status. Peer review and release dates cannot be inferred from their place in the archive. A findings report can be shared while a longer article remains private.
+
+### What approval means
+
+The owner reviews scope, consent, credit, release rights and evidence in the source repository. An approved manuscript can be a preprint. Journal acceptance, mathematical proof, an audited measurement and an informative failure are different statements. Each finding carries the appropriate evidence label. Include the most important negative result in ordinary language.
+
+Only put **public material** in an eligible record. Files outside its declared document, PDF and figures stay with the owner. File paths, names, review summaries, reference hashes and the public text of the manifest are visible. Use `status: "draft"`, `"held"`, `"embargoed"`, `"private"`, `"unverified"` or `publish: false` for work awaiting release. Held directories are excluded before discovery. Keep sensitive drafts outside public repositories too. A private portal preview cannot undo an upstream disclosure.
 
 ## 2. Standard Paper Directory & `paper.json` v1 Contract
 
-Every paper directory under `<repo>/papers/<slug>/` **must** include a `paper.json` manifest (backwards-compatible with `site/scripts/ingest_data.mjs`) alongside its manuscript (`MANUSCRIPT.md` and/or `main.tex` + `main.pdf`), reproducer script, and raw receipts:
+For a new submission, commit the manuscript, `paper.json`, the reproduction instructions or script and the promised evidence in the source repository. Replace all sample values below.
 
 ```json
 {
@@ -75,16 +73,12 @@ Every paper directory under `<repo>/papers/<slug>/` **must** include a `paper.js
 
 ### Validation and publication
 
-New submissions require a v1 manifest. Only the named legacy directories in [the validator](site/scripts/paper_manifest.mjs) retain automatic scraping. A malformed file in a legacy directory fails validation too. Use a stable lowercase kebab-case slug, ISO date and status `preprint`, `accepted` or `published` after owner review. A status field records the owner's decision. It cannot substitute for review. The designated closed-loop EEG draft stays outside the portal until the hold is explicitly lifted.
+Use a stable lowercase kebab-case slug, an ISO date and the exact case of the registered repository. Use `preprint`, `accepted` or `published` only after owner approval. The same source directory keeps the same URL across revisions. Unrelated software commits leave the paper revision intact.
 
-Resolve `pdf` and `audits[].path` inside the paper directory. Resolve `reproducer` and `receipts[].path` from the leaf root. Replace the example hash with the full lowercase SHA-256 digest of the committed bytes. Symlinks and traversal are rejected. Give at least one receipt, one author, roles for each credited person, a review for measured claims and exact **declaration** identifiers for proven claims. Use empty arrays for other inapplicable lists and omit optional PDF or lab fields when absent.
-
-Run `make site-all` in a fully initialized release checkout. Commit the changed gitlinks and generated snapshots together. Run `node site/scripts/verify_paper_sources.mjs` against the resulting commit to compare the manifests and receipt bytes with the pinned sources. PR checks fetch changed pins and every leaf supplying v1 manifests. Manual workflow runs check all four. Unavailable pins fail verification. The validator never executes submitted reproducers.
-
-**Why `paper.json` is mandatory going forward:**
-- Eliminates LaTeX title-scraping bugs (such as raw `\vspace{-1.4em}` leaking into `site/src/data/papers_discovered.json`).
-- Gives external contributors, co-authors, peer reviewers, and verifiers **structured, machine-readable credit** rendered automatically on `/papers/<slug>/`.
-- Enables automated verification of SHA-256 receipts, Lean theorem cross-links, and zero local path leaks in CI.
+- The default source is `MANUSCRIPT.md`, `main.tex`, `paper.md`, `GEOMETRY_OF_CONSCIOUSNESS.md` or `paper.tex` in that order. Set `manuscript` explicitly if filenames differ. Submit a ready-to-read PDF with TeX when available. The portal never compiles submitted TeX.
+- `pdf`, `audits[].path` and an optional `figures` array (for example `["figures/curve.png"]`) resolve inside the manuscript directory. Local PNG, JPEG and WebP files can appear in the reader. Remote images stay unloaded. `interactive_lab` must resolve to an existing portal lab.
+- `reproducer` and `receipts[].path` resolve from the repository root. Include at least one receipt with the SHA-256 of the original file. Paths must be regular committed files. Include named authors with roles, review details for measured results and proven declaration names for Lean claims. Use empty arrays for fields without entries. The portal reads files as data. It never runs a submitted reproducer or treats a matching hash as replication.
+- Preserve negative results, failed runs, corrections and competing explanations. A reviewer can request a correction or explicit withdrawal. A missing source, branch change or subsequent private draft cannot silently remove a public record.
 
 ---
 
@@ -100,9 +94,36 @@ If you want a question to work on, browse the [Green Loom mission board](https:/
 3. **New Paper Submission PR:** Create `papers/<slug>/` with `paper.json`, `MANUSCRIPT.md` / `main.tex`, runnable `reproduce.py`, raw receipts, and honest-negative section following [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md).
 4. **Explorable Explanation / Visual / Curriculum PR (`coherence-lattice/site/`):** Add a Tier-2 curated page (`site/content/papers/<slug>.json`), interactive visual component, or `/learn/` module without modifying core scientific manuscripts.
 
-### Target Automated Ingestion Pipeline (CI)
-1. **Leaf-Repo PR Gate:** Validates `paper.json` against the v1 schema, checks `0` absolute workstation/home-directory path leaks, verifies declared `receipts[].sha256` checksums, and checks LaTeX/Markdown hygiene.
-2. **Mother-Repo Submodule Bump + Site Sync:** On leaf merge (or scheduled/dispatched GitHub Action in `project-89/coherence-lattice`), CI bumps the submodule ref, runs `make site-all && npm --prefix site run check:sync -- --strict && make site-qa`, and opens an automated preview PR on Netlify showing the updated `/papers/` archive, `/learn/` links, and agent discovery feeds (`/llms.txt`, `/llms-full.txt`, `/data/papers_catalog.json`).
+### From an approved commit to a review copy
+
+Run these commands in the mother repository. Node and the portal dependencies are required. The default scan reads committed Git objects across the available registered checkouts. It ignores working-tree changes and skips the frozen source.
+
+```sh
+npm --prefix site ci
+npm --prefix site run papers:preview
+npm --prefix site run papers:preview -- --repo coherence-llm --revision "$PAPER_SHA"
+```
+
+Use `--source` for a different checkout. A change produces `site/qa/artifacts/paper-preview/report.json`, proposed edition directories and a complete separate `dist/`. An empty report means no eligible changes. Every preview replaces the previous preview. It leaves the served portal and participating repositories alone.
+
+For an automatic handoff, the owner can install the template in `site/docs/paper-handoff.yml` as a workflow on its protected publication branch. Match **both** branch checks to the table above. Configure the owner's `PAPER_DISPATCH` with access to send a repository event to the portal. The event `paper-approved-v1` carries only `source` (registered repository) and `revision` (full SHA). The mother workflow `.github/workflows/paper-preview.yml` also accepts those fields by manual dispatch. Public repos require no additional read credential. For a restricted repository use a narrowly scoped `PAPER_SOURCE_READ` in the portal. Only opt in when approved files can be shared with everyone able to read the preview artifact.
+
+The portal reads the registered branch head, checks that its SHA matches, validates the declared record and builds a review artifact with a binary patch. No process merges or deploys that artifact. If the branch has moved, submit its new approved tip.
+
+### Release review
+
+Inspect the reading copy, credits, licence and caveats alongside the owner's review. To stage just one source, use the approved SHA from the preview.
+
+```sh
+npm --prefix site run papers:stage -- --repo coherence-llm --revision "$PAPER_SHA"
+npm --prefix site run papers:verify -- --repo coherence-llm --revision "$PAPER_SHA"
+npm --prefix site run build
+npm --prefix site test
+```
+
+Staging writes proposed files in `site/content/editions/`. Review them on a portal PR. The central build validates local hashes even on a shallow checkout. The source verification command also compares the edition against the original commit, including declared receipts, when available. Use `npm --prefix site run papers:verify` with all sources to check the entire archive. The interactive essay and major-discovery slot are editorial choices requiring a separate review.
+
+Keep software pin changes separate when possible. For a gitlink update use `make site-all` with the exact pinned checkouts, `make site-check`, `node site/scripts/verify_paper_sources.mjs` and `make site-qa`. Preserve the new gitlinks and generated bundles together.
 
 ---
 
@@ -112,7 +133,7 @@ To keep the main portal continuously reflective of all active research without m
 
 | Contribution Surface | Where Domain Agents Write | Sync Mechanism |
 |---|---|---|
-| **Individual Paper Card & Page (Tier 1 — Zero-Config)** | `<leaf-repo>/papers/<slug>/paper.json` + manuscript | Auto-discovered by `site/scripts/ingest_data.mjs` on `make site-all` |
-| **Rich Interactive Paper Page (Tier 2 — Curated Override)** | `site/content/papers/<slug>.json` + optional visual module | Overrides Tier-1 entry by slug; must use `{{LEAN_*}}` dynamic tokens and color-coded interactive KaTeX symbols (`site/src/js/equations.js`) |
+| **Individual paper and reading copy** | `<leaf-repo>/papers/<slug>/paper.json` + manuscript | Review with `npm --prefix site run papers:preview` and stage the approved revision |
+| **Rich Interactive Paper Page (Tier 2 — Curated Override)** | `site/content/papers/<slug>.json` + optional visual module | Matches by repository, path and slug. Preserve owner credit and use `{{LEAN_*}}` dynamic tokens and color-coded interactive KaTeX symbols (`site/src/js/equations.js`) |
 | **Learning Curriculum (`/learn/`) & Explorable Labs (`/labs/`)** | Scoped PRs into `site/src/` / `site/src/labs/` | Zero external CDNs; verified by `make site-test` + `make site-qa` (Tier 1 + Tier 4 epistemic framing linter) |
 | **Program Status & Open Problems** | `RESEARCH_BOARD.md` + `foundation/OPEN_PROBLEMS.md` | Ingested dynamically into `site/src/data/ecosystem_sync.json` |

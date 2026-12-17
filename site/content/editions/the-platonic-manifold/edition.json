@@ -1,0 +1,26 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "the-platonic-manifold",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/the_platonic_manifold",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "main.pdf",
+      "bytes": 5368459,
+      "sha256": "6e306f35b9f62ad2c516ac19df0435d14bd80e62bbfd087297ab61607a83acf9",
+      "path": "papers/the_platonic_manifold/main.pdf",
+      "public": "/papers/the-platonic-manifold.pdf"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v1.1.0",
+    "date": "2026-12",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The small masked graph failed to beat the clustered comparison. Some steering prompts also contained the answer. Check the redacted comparison separately."
+  }
+}

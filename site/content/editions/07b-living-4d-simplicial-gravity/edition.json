@@ -1,0 +1,25 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "07b-living-4d-simplicial-gravity",
+  "repo": "project-89/Foundation",
+  "subpath": "papers/07b_living_4d_simplicial_gravity",
+  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "files": [
+    {
+      "role": "document",
+      "file": "main.pdf",
+      "bytes": 4816609,
+      "sha256": "b585740b83bf663929d721ee2bac3f5dade515227f8fd0868b0c3d09f2e1cf69",
+      "path": "papers/07b_living_4d_simplicial_gravity/main.pdf"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "b107e4a45",
+    "date": "2026-12",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "Passing checks on a simulated lattice leaves open whether the same rules describe gravity in nature."
+  }
+}

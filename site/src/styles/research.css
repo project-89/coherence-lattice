@@ -436,3 +436,105 @@
   .experiment-plate [data-view][hidden], .experiment-plate .static-label, .experiment-plate [data-static-table][hidden] { display: block !important; }
   .experiment-plate [data-view] { break-inside: avoid; }
 }
+
+/* Each research record leads to a reading copy, with the same type, paper
+   and margin notes as the programme. Keep wide equations within their column. */
+.page :is(.edition-panel,.paper-inquiry,.paper-reader) {
+  width: min(100%, 48rem);
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.page :is(.edition-panel,.paper-inquiry,.paper-reader) p { text-indent: 0; max-width: none; }
+.page :is(.edition-panel,.paper-inquiry) { margin-block: clamp(2.2rem,6vw,4.4rem); }
+.page :is(.edition-panel,.paper-inquiry) h2 {
+  font: 435 clamp(2rem,4.2vw,3.2rem)/1.1 var(--font-display);
+  letter-spacing: -.03em; margin: .28em 0;
+}
+.page .edition-overline {
+  font: 500 .72rem/1.55 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--brass);
+}
+.page .edition-credit {
+  font: 480 .86rem/1.52 var(--font-sans);
+  margin: .6rem 0 1.2rem;
+  color: var(--text-soft);
+}
+.edition-links, .reading-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.3rem;
+  row-gap: .45rem;
+  font: 510 .9rem/1.5 var(--font-sans);
+}
+.edition-links { margin: 1.2rem 0 .85rem; }
+.edition-links a, .reading-top a { display:inline-flex; align-items:center; padding-block:.6rem; }
+.edition-links a:first-child {
+  border-radius: 2rem; padding: .72rem 1.25rem; background: var(--accent);
+  color: var(--bg); border: 0; transition: background .14s;
+}
+.edition-links a:first-child:hover { background: var(--brass); }
+.edition-details { font-size: .9rem; color: var(--text-soft); }
+.page .edition-details p, .page .edition-details code { font-size: .88rem; line-height:1.68; white-space: normal; }
+.edition-details summary, .reading-contents summary { cursor: pointer; font: 510 .9rem/1.5 var(--font-sans); padding-block:.68rem; }
+.paper-steps { margin-block: 1.4rem; border-bottom: 1px solid var(--rule); }
+.paper-steps details { padding:0; border-top:1px solid var(--rule); }
+.paper-steps summary {
+  font: 440 1.45rem/1.18 var(--font-display); color:var(--text);
+  display:flex; align-items:center; justify-content:space-between; padding:.96rem 0; cursor:pointer;
+}
+.paper-steps summary::-webkit-details-marker { display:none; }
+.paper-steps summary::after { content:'+'; font:400 1.5rem/1 var(--font-mono); color:var(--accent); }
+.paper-steps details[open] summary::after { content:'−'; }
+.paper-steps :is(summary:hover,[open] summary), .edition-details summary:hover { color:var(--accent); }
+.paper-steps .copy-code-btn { margin: .5rem 0 1.15rem; min-height: 42px; }
+.paper-steps .copy-code-btn[hidden] { display:none; }
+.page .paper-steps p { margin: 0 0 .6rem; color: var(--text-soft); }
+.paper-steps textarea {
+  display:block; resize:vertical; width:100%; padding:1rem; font: .875rem/1.5 var(--font-mono);
+  color:var(--text); background:var(--surface); border:1px solid var(--rule-strong); border-radius:.45rem;
+}
+.paper-inquiry .study-link { font:510 .94rem/1.5 var(--font-sans); }
+.paper-reader :where([id]), #edition-heading, #participate, #reading-start { scroll-margin-top: calc(var(--topbar-h) + 1.4rem); }
+.reading-top { justify-content:space-between; font-size:.85rem; border-bottom:1px solid var(--rule); padding-bottom: .6rem; margin-bottom: 2.6rem; }
+.paper-reader footer.reading-top { border-top:1px solid var(--rule); border-bottom:none; margin:2.6rem 0; padding:1rem 0; }
+.page .paper-reader h1 {
+  font: 430 clamp(2.58rem,5.6vw,4.45rem)/1.04 var(--font-display);
+  letter-spacing:-.043em; margin:.28em 0 .35em; text-wrap:balance; text-align:left;
+}
+.reading-scope { border-left:2px solid var(--brass); padding: .12rem 0 .12rem 1.25rem; margin: 1.6rem 0; }
+.page .reading-scope p { font: 400 1.04rem/1.6 var(--font-body); margin: 0 0 .48rem; }
+.reading-scope a,.reading-contents { font: 490 .87rem/1.55 var(--font-sans); }
+.reading-contents { padding:.36rem 0; color:var(--accent); border-block:1px solid var(--rule); }
+.reading-contents ol { padding-left:1.35rem; }
+.reading-contents li { padding:.22rem 0; font: 430 .92rem/1.45 var(--font-sans); }
+.reading-source { margin: 3rem auto; font: 400 clamp(1.04rem,1.43vw,1.17rem)/1.72 var(--font-body); min-width:0; }
+.page .reading-source :is(h2,h3,h4,h5,h6,p,ol,ul,pre,figure,blockquote,.math-block) { max-width:100%; }
+.page .reading-source :is(h2,h3,h4,h5,h6) { color:var(--text); text-wrap:pretty; letter-spacing:-.016em; line-height:1.18; }
+.page .reading-source h2 { font-size:clamp(1.72rem,3vw,2.4rem); }
+.page .reading-source h3 { font-size:clamp(1.52rem,2vw,1.9rem); margin: 2em 0 .6em; }
+.page .reading-source h4 { font-size:1.26rem; }
+.page .reading-source p, .page .reading-source li { font:inherit; margin: 0 0 .9em; }
+.page .reading-source :is(ol,ul) { padding-inline-start:clamp(1.15em,4vw,1.7em); }
+.page .reading-source :is(blockquote,pre) { margin:1.45rem 0; }
+.page .reading-source blockquote { color:var(--text-soft); padding-left:1.15rem; border-left:2px solid var(--rule-strong); }
+.page .reading-source :is(code,pre) { font: .84em/1.55 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.reading-source img { width:auto; max-width:100%; display:block; margin:1.8rem auto; background:white; border-radius:.28rem; }
+.reading-table { width:100%; overflow:auto; margin:1.2rem 0 2rem; border: 1px solid var(--rule); border-radius:.38rem; }
+.page .reading-table table { margin:0; font: .84rem/1.46 var(--font-sans); min-width:100%; }
+.reading-table :is(th,td) { min-width:6em; word-break:normal; padding: .75em; }
+.reading-source .katex { font-size:1.04em; }
+.reading-source .katex-display { display:block; max-width:100%; overflow-x:auto; padding:.45rem 0; }
+.reading-source .katex-display > .katex { white-space:nowrap; }
+.reading-source .katex:not(.katex-display *) { display:inline-block; overflow:auto; max-width:100%; vertical-align:middle; }
+.reading-source .math-block { display:block; margin:1.3rem 0; }
+.reading-note { color:var(--text-soft); font-style:italic; }
+@media(max-width:520px) {
+  .reading-top { margin-bottom:1.7rem; gap:.4rem .9rem; font-size:.81rem; }
+  .reading-scope { padding-left:.9rem; }
+  .page .edition-links { gap:.25rem 1rem; }
+}

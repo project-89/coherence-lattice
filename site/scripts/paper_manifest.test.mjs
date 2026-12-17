@@ -86,7 +86,8 @@ test('published catalog keeps 07B–D stable, scopes the physics and excludes th
     const p = papers.find(item => item.slug === slug);
     assert.ok(p && !p.title.includes('-1.4em'));
     assert.equal(p.status_class, 'preliminary');
-    assert.deepEqual(p.evidence_tiers, ['PROVEN (Lean 4)', 'PRELIMINARY / EXPLORATORY']);
+    assert.deepEqual(p.evidence_tiers, ['PRELIMINARY / EXPLORATORY']);
+    assert.deepEqual(p.archive.evidence.map(f => f.tier), p.evidence_tiers);
     const page = load('papers/' + slug + '/index.html');
     assert.match(page, /Candidate framework/);
     assert.doesNotMatch(page, /id="paper-eq-heading"|Auto-Synced Manuscript/);

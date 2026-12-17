@@ -1,0 +1,46 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "living-platonic-dynamics",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/03_living_platonic_dynamics",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "MANUSCRIPT.md",
+      "bytes": 47479,
+      "sha256": "6f15d3f02b5f5eab3d47b21d03d7d658ef603e614d9ec8cc97252e4d9716b275",
+      "path": "papers/03_living_platonic_dynamics/MANUSCRIPT.md"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig1_living_world_frozen_bath_vs_eigh.png",
+      "bytes": 591402,
+      "sha256": "3b4ef04434c08f5e30736d0d4a427472489d4b445a03763ce797dc4dca393f19",
+      "path": "papers/03_living_platonic_dynamics/figures/fig1_living_world_frozen_bath_vs_eigh.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig2_causal_huber_sherman_morrison_limit.png",
+      "bytes": 415173,
+      "sha256": "2438e7467faa1158a19258260096f6b7d2a2ad067bf2e2b522f8b43405c334f1",
+      "path": "papers/03_living_platonic_dynamics/figures/fig2_causal_huber_sherman_morrison_limit.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig3_active_anchor_doptimal_and_logdet.png",
+      "bytes": 586983,
+      "sha256": "464c9721f367b9bc8c393a2013c01daac3e42d0b89c5f3736619100d7516f5d9",
+      "path": "papers/03_living_platonic_dynamics/figures/fig3_active_anchor_doptimal_and_logdet.png"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v1.0.2",
+    "date": "2026-11-29",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "In the small-ridge test, the representation retained many directions while retrieval deteriorated."
+  }
+}

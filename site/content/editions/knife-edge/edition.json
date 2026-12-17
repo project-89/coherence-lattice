@@ -1,0 +1,25 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "knife-edge",
+  "repo": "project-89/coherence-compression",
+  "subpath": "papers/knife_edge",
+  "revision": "7360afc65d4c542310e21cf5a8397f338065b765",
+  "files": [
+    {
+      "role": "document",
+      "file": "paper.md",
+      "bytes": 36497,
+      "sha256": "7066ea8410f95c8ec2754bc4109218ae8286c629581c334ce24f217d0f28c8eb",
+      "path": "papers/knife_edge/paper.md"
+    }
+  ],
+  "archive": {
+    "kind": "Falsification report",
+    "version": "v1.0",
+    "date": "2026-11",
+    "credit": "Project 89",
+    "license": "CC-BY-4.0",
+    "limitation": "An apparently faithful average can conceal a changed decision. The report tests one model and a particular family of compression rules."
+  }
+}

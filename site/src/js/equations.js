@@ -19,6 +19,18 @@ import { labSymbols } from './lab-symbols.js';
 import { mathsSymbols } from './maths-symbols.js';
 
 export const SYMBOL_LEXICON = {
+  // Common operations in original, author-supplied equations. The letter
+  // names and conventions surrounding them vary across manuscripts.
+  readEquals: {name:'Equality',pronounce:'equals',description:'The two expressions have the same value under the conditions stated here.'},
+  readApprox: {name:'Approximation',pronounce:'is approximately equal to',description:'The two sides are close. Check the surrounding argument for the approximation and the size of the error.'},
+  readAtMost: {name:'Upper bound',pronounce:'is at most',description:'The left side can reach the value on the right or fall below it.'},
+  readAtLeast: {name:'Lower bound',pronounce:'is at least',description:'The left side can reach the value on the right or exceed it.'},
+  readPlus: {name:'Addition',pronounce:'plus',description:'Combine the term before this sign with the one after it.'},
+  readMinus: {name:'Minus sign',pronounce:'minus',description:'Between quantities, subtract the second from the first. A leading minus reverses a sign.'},
+  readSum: {name:'Summation',pronounce:'sum over',description:'For each allowed index, evaluate the expression and add the results.'},
+  readArrow: {name:'Arrow',pronounce:'goes to',description:'Look at the two sides to follow a map or a limiting value. The paper specifies which reading applies.'},
+  readProduct: {name:'Product',pronounce:'times',description:'For numbers this multiplies two values. For vectors the dot gives their inner product.'},
+  readIntegral: {name:'Integral',pronounce:'integral of',description:'Accumulate contributions across the specified range. The differential tells you which quantity varies.'},
   ...globalThis.__PHYSICS_SYMBOLS__,
   ...mathsSymbols,
   pairA: {

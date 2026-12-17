@@ -1,0 +1,25 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "07d-living-gauge-unification-closure",
+  "repo": "project-89/Foundation",
+  "subpath": "papers/07d_living_coupling_5d_hmc_anisotropy_unification",
+  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "files": [
+    {
+      "role": "document",
+      "file": "main.pdf",
+      "bytes": 6432335,
+      "sha256": "c96172230431787cd5ee7600341dae0f9688f2d8a9652886ca3d176f6909e786",
+      "path": "papers/07d_living_coupling_5d_hmc_anisotropy_unification/main.pdf"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "b107e4a45",
+    "date": "2026-12",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "Numerical agreement on a finite lattice leaves open what survives at other sizes and in physical measurements."
+  }
+}

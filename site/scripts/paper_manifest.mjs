@@ -15,6 +15,13 @@ export function isHeld(slug) {
   return /^(?:09[-_])?zero[-_]nn[-_]closed[-_]loop[-_]eeg[-_]language[-_]diffusion$/i.test(slug);
 }
 
+export function restricted(m) {
+  return isHeld(m?.slug) || ['draft','held','embargoed','private','unverified'].includes(m?.status)
+    || m?.publish === false;
+}
+
+export const manuscripts = ['MANUSCRIPT.md','main.tex','paper.md','GEOMETRY_OF_CONSCIOUSNESS.md','paper.tex'];
+
 export function texTitle(raw) {
   const start = /\\title(?:\[[^\]]*\])?\s*\{/.exec(raw);
   if (!start) return '';
@@ -64,13 +71,13 @@ function people(list, field) {
 }
 
 // Revalidate snapshots on shallow builds. Verify bytes only in a full leaf checkout.
-export function validatePaper(m, { repo, subpath, proven, root }) {
+export function validatePaper(m, { repo, subpath, proven, root, readBlob }) {
   check(m?.schema_version === 1, 'schema_version must be 1');
   check(!/(?:\/(?:Users|home)\/[^/]+\/|[A-Za-z]:[\\/]+Users[\\/])/i.test(JSON.stringify(m)), 'workstation path');
   check(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text(m.slug, 'slug')) && !isHeld(m.slug), 'invalid or held slug');
-  check(m.repo === repo && m.subpath === subpath && /^project-89\/[\w-]+$/.test(repo), 'repo/subpath mismatch');
+  check(m.repo === repo && m.subpath === subpath && /^project-89\/[\w.-]+$/.test(repo), 'repo/subpath mismatch');
   if (subpath) relative(subpath);
-  check(['preprint', 'published', 'accepted'].includes(m.status), 'draft or unverified status');
+  check(!restricted(m) && ['preprint', 'published', 'accepted'].includes(m.status), 'draft or unverified status');
   for (const key of ['title','version','license','plain_hook','abstract']) text(m[key], key);
   check(!/[\\{}$<>]|-?\d+(?:\.\d+)?em\b/.test(m.title) && m.abstract.length <= 1920, 'title or abstract');
   check(/^\d{4}-\d\d-\d\d$/.test(text(m.date, 'date')) && new Date(m.date).toISOString().startsWith(m.date), 'date');
@@ -83,13 +90,25 @@ export function validatePaper(m, { repo, subpath, proven, root }) {
   for (const item of array(m.honest_negatives, 'honest_negatives')) text(item, 'honest_negatives');
   const file = (name, local = false) => {
     const rel = [local && subpath, relative(name)].filter(Boolean).join('/');
+    if (readBlob) return readBlob(rel);
     if (!root) return;
     const full = path.join(fs.realpathSync(root), rel);
     check(fs.realpathSync(full) === full && fs.statSync(full).isFile(), `invalid or symlinked file ${rel}`);
     return full;
   };
   file(m.reproducer);
-  if (m.pdf != null) file(m.pdf, true);
+  if (m.pdf != null) {
+    check(/\.pdf$/i.test(m.pdf), 'pdf extension');
+    file(m.pdf, true);
+  }
+  if (m.manuscript != null) {
+    check(/^[\w-][\w.-]*\.(?:md|tex)$/i.test(m.manuscript), 'manuscript');
+    file(m.manuscript, true);
+  }
+  for (const figure of array(m.figures ?? [], 'figures')) {
+    check(/^figures\/[\w-][\w.-]*\.(?:png|jpe?g|webp)$/i.test(figure), 'figure');
+    file(figure, true);
+  }
   if (m.interactive_lab != null) check(/^\/labs\/[a-z0-9-]+(?:\/|\.html)$/.test(text(m.interactive_lab, 'interactive_lab')), 'interactive_lab');
   for (const a of array(m.audits, 'audits', m.evidence_tiers.includes('MEASURED (Audited)'))) {
     for (const key of ['round','reviewer','verdict']) text(a?.[key], key);
@@ -98,7 +117,7 @@ export function validatePaper(m, { repo, subpath, proven, root }) {
   for (const r of array(m.receipts, 'receipts', true)) {
     check(/^[a-f0-9]{64}$/.test(text(r?.sha256, 'sha256')), 'invalid receipt sha256');
     const full = file(r.path);
-    if (full) check(createHash('sha256').update(fs.readFileSync(full)).digest('hex') === r.sha256, `receipt SHA-256 mismatch for ${r.path}`);
+    if (full) check(createHash('sha256').update(readBlob ? full : fs.readFileSync(full)).digest('hex') === r.sha256, `receipt SHA-256 mismatch for ${r.path}`);
   }
   return m;
 }
@@ -111,13 +130,14 @@ export function readPaper({ repoId, folderName, entries, ...context }) {
   const full = path.join(fs.realpathSync(context.root), context.subpath, 'paper.json');
   check(fs.realpathSync(full) === full && fs.statSync(full).isFile(), 'invalid paper.json');
   const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
-  const manuscript = ['MANUSCRIPT.md', 'main.tex', 'paper.md', 'GEOMETRY_OF_CONSCIOUSNESS.md'].find(f => entries.has(f));
-  check(manuscript && fs.lstatSync(path.join(path.dirname(full), manuscript)).isFile(), 'missing manuscript');
+  if (restricted(parsed)) return undefined;
+  const manuscript = parsed.manuscript || manuscripts.find(f => entries.has(f));
+  check(manuscript && entries.has(manuscript) && fs.lstatSync(path.join(path.dirname(full), manuscript)).isFile(), 'missing manuscript');
   return validatePaper(parsed, context);
 }
 
 // Only named pre-v1 manuscripts may fall back to scraping.
-const legacy = new Set([
+export const legacy = new Set([
   'platonic-manifolds/00_platonic_rotation',
   'platonic-manifolds/01_zero_nn_platonic_manifold',
   'platonic-manifolds/02_3d_molecular_resonance',

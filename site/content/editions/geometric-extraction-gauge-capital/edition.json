@@ -1,0 +1,53 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "geometric-extraction-gauge-capital",
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/05_geometric_extraction_gauge_capital",
+  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "files": [
+    {
+      "role": "document",
+      "file": "MANUSCRIPT.md",
+      "bytes": 81029,
+      "sha256": "6094f6339777a4ac5a49e5fccc1f19085d13baca4b64a588f8d6464da7c85334",
+      "path": "papers/05_geometric_extraction_gauge_capital/MANUSCRIPT.md"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig1_blackbox_tomography_and_fiber_extraction.png",
+      "bytes": 621866,
+      "sha256": "75fff01529c9791abb69ad4b330d71d87746fb5b83427565f3b668376705a36b",
+      "path": "papers/05_geometric_extraction_gauge_capital/figures/fig1_blackbox_tomography_and_fiber_extraction.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig2_unified_space_gauge_crystal_and_filler_wall.png",
+      "bytes": 670581,
+      "sha256": "cdc377e6ccf0896cbed3d5d5406506f9905ac41bb2c287f5d8b6abaf1223613b",
+      "path": "papers/05_geometric_extraction_gauge_capital/figures/fig2_unified_space_gauge_crystal_and_filler_wall.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig3_equivariance_precision_cures_noise_trap.png",
+      "bytes": 703716,
+      "sha256": "a09698825c014ce8c02bae241cb2f5fb1ee3535dcdf111f66d11d321e4c44781",
+      "path": "papers/05_geometric_extraction_gauge_capital/figures/fig3_equivariance_precision_cures_noise_trap.png"
+    },
+    {
+      "role": "figure",
+      "file": "figures/fig4_sharp_phase_boundaries_and_bundle_scaling.png",
+      "bytes": 697151,
+      "sha256": "42d8e0421d44854995e0f5c504b5fa32527656342573ad2569679a0152f481a3",
+      "path": "papers/05_geometric_extraction_gauge_capital/figures/fig4_sharp_phase_boundaries_and_bundle_scaling.png"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "v1.0.0",
+    "date": "2026-12-01",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "Several proposed gains failed in the comparison tests. In particular, the equal-noise control in experiment H6b went the other way."
+  }
+}

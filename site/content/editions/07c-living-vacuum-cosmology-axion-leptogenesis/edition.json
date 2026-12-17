@@ -1,0 +1,25 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "07c-living-vacuum-cosmology-axion-leptogenesis",
+  "repo": "project-89/Foundation",
+  "subpath": "papers/07c_living_vacuum_cosmology_axion_leptogenesis",
+  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "files": [
+    {
+      "role": "document",
+      "file": "main.pdf",
+      "bytes": 7305029,
+      "sha256": "144572bad36e3efb961c08f800534a0807758046ca976df304605ba7fd94c5b9",
+      "path": "papers/07c_living_vacuum_cosmology_axion_leptogenesis/main.pdf"
+    }
+  ],
+  "archive": {
+    "kind": "Manuscript",
+    "version": "b107e4a45",
+    "date": "2026-12",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The proposed observational signatures depend on model assumptions. They remain predictions to test."
+  }
+}

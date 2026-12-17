@@ -1,0 +1,7 @@
+# Preserve document hashes including Markdown hard breaks and original line endings.
+**/*.md -text -whitespace
+**/*.tex -text -whitespace
+**/*.bib -text -whitespace
+**/NOTICE -text -whitespace
+**/*.png binary
+**/*.pdf binary

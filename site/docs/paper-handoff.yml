@@ -1,0 +1,28 @@
+# Install in the source repository on its protected publication branch.
+# Set branches to the branch registered in site/scripts/paper_sources.mjs.
+# The token below only sends the repository name and commit. Never send a paper
+# file or secrets as event data. Credential setup stays with the owner.
+name: Request a Coherence Lattice paper preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/**'
+      - 'paper.json'
+      - 'GEOMETRY_OF_CONSCIOUSNESS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify the portal after source review
+        env:
+          GH_TOKEN: ${{ secrets.PAPER_DISPATCH }}
+        run: |
+          node -e 'console.log(JSON.stringify({
+            event_type:"paper-approved-v1",
+            client_payload:{source:process.env.GITHUB_REPOSITORY,revision:process.env.GITHUB_SHA}
+          }))' | gh api --method POST repos/project-89/coherence-lattice/dispatches --input -

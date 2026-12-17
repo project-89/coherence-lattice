@@ -1,0 +1,168 @@
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+import { digest, openSource, provenDeclarations, readJSON, readEditions, site, submissions,
+  validateEdition, verifyEditionSource } from './paper_editions.mjs';
+import { paperSources, paperLocation, paperSource } from './paper_sources.mjs';
+import { renderDocument } from './paper_reader.mjs';
+import { collectLibrary } from './paper_library.mjs';
+import { TIERS } from './paper_manifest.mjs';
+
+const temp = fs.mkdtempSync(path.join(os.tmpdir(),'publication-'));
+after(()=>fs.rmSync(temp,{recursive:true,force:true}));
+const source = paperSource('coherence-llm');
+const known = provenDeclarations();
+const proof = [...known][0];
+const output = url => path.join(site,'dist', url.replace(/\/$/,'/index.html'));
+const read = url => fs.readFileSync(output(url),'utf8');
+const sha = 'b'.repeat(40);
+const slug = 'counterexample';
+const dir = 'papers/counterexample';
+const raw = Buffer.from('{"outcome":"negative"}\n');
+const manifest = { schema_version:1,repo:source.repo,subpath:dir,slug,title:'A counterexample',version:'v1.0.0',
+  date:'2026-12-06',status:'preprint',license:'CC-BY-4.0',plain_hook:'What changes?',abstract:'The effect disappeared.',
+  authors:[{name:'A. Researcher',roles:['author']}], contributors:[{name:'B. Reader',roles:['verifier']}],
+  lean_theorems:[proof],evidence_tiers:['PROVEN (Lean 4)','MEASURED (Audited)','FALSIFIED / RETIRED'],
+  honest_negatives:['No lift above the matched control.'],reproducer:dir+'/verify.py',
+  receipts:[{path:'results/negative.json',sha256:digest(raw)}],
+  audits:[{path:'audits/r1.md',round:'R1',reviewer:'C. Reviewer',verdict:'ACCEPT'}],
+};
+function tree(changes={},omit=[]) {
+  const files = new Map([
+    [dir+'/paper.json',Buffer.from(JSON.stringify({...manifest,...changes}))],
+    [dir+'/MANUSCRIPT.md',Buffer.from('# A counterexample\n\nThe effect disappeared.')],
+    [dir+'/verify.py',Buffer.from('raise RuntimeError("never run source code")')],
+    [dir+'/audits/r1.md',Buffer.from('reproduced')],
+    ['results/negative.json',raw],
+    ['papers/held/paper.json',Buffer.from('intentionally unreadable')],
+    ['papers/09_zero_nn_closed_loop_eeg_language_diffusion/paper.json',Buffer.from('held')],
+    ['papers/team/private/paper.json',Buffer.from('private')],
+    [dir+'/PAPER_DRAFT.md',Buffer.from('unpublished')],
+  ]);
+  omit.forEach(file=>files.delete(file));
+  return {paths:new Set(files.keys()),files,revision:sha,readBlob(file){
+    assert(files.has(file),'Missing file '+file);
+    return files.get(file);
+  }};
+}
+const collect = (...args) => submissions(source,tree(...args),known);
+const save = (root,item) => {
+  const dir=path.join(root,item.record.slug);
+  fs.mkdirSync(dir,{recursive:true});
+  for(const [name,bytes] of item.assets) fs.writeFileSync(path.join(dir,name),bytes);
+  fs.writeFileSync(path.join(dir,'edition.json'),JSON.stringify(item.record));
+  return dir;
+};
+
+test('every active repository can propose a paper without changing a software pin',()=>{
+  for (const owner of paperSources) {
+    const record=tree({repo:owner.repo});
+    assert.equal(submissions(owner,record,known).length,owner.frozen?0:1);
+    assert.equal(!!paperLocation(owner,'paper.json'),!!owner.rootPaper);
+  }
+  assert.throws(()=>paperSource('somebody/else'),/Unregistered/);
+});
+test('preprint, accepted and published states keep credit and exact negative evidence',()=>{
+  for (const status of ['preprint','accepted','published']) {
+    const [item] = collect({status,internal_note:'private field'});
+    assert.deepEqual([...item.assets.keys()],['MANUSCRIPT.md']);
+    assert.equal(item.record.manifest.status,status);
+    assert(!JSON.stringify(item.record).includes('private field'));
+    assert.deepEqual(item.record.manifest.honest_negatives,manifest.honest_negatives);
+    const overlay=fs.mkdtempSync(path.join(temp,'overlay-'));
+    const stage=save(overlay,item);
+    validateEdition(item.record,stage,known);
+    const curated=fs.readdirSync(path.join(site,'content/papers')).filter(f=>f.endsWith('.json')).map(f=>readJSON(path.join(site,'content/papers',f)));
+    const {papers}=collectLibrary({curated,discoveries:readJSON(path.join(site,'src/data/papers_discovered.json')).papers,
+      proven:known,overlay,synthesize:d=>({slug:d.slug,repo:d.repo,repo_path:d.subpath,title:d.title})});
+    const p=papers.find(p=>p.slug===slug);
+    assert.equal(p.authors[0].name,'A. Researcher');
+    assert.equal(p.archive.publication_status,status);
+    assert.deepEqual(p.evidence_tiers,manifest.evidence_tiers);
+    assert.deepEqual(p.audits,manifest.audits);
+    assert.equal(p.reading.reader,'/papers/'+slug+'/read/');
+    fs.writeFileSync(path.join(stage,'MANUSCRIPT.md'),'changed');
+    assert.throws(()=>validateEdition(item.record,stage,known),/mismatch/);
+  }
+});
+test('the release boundary excludes private work, misattribution and incomplete evidence',()=>{
+  for (const status of ['draft','private','held','embargoed','unverified']) assert.equal(collect({status}).length,0);
+  assert.equal(collect({publish:false}).length,0);
+  for (const proposal of [
+    {repo:'project-89/Foundation'},{subpath:'papers/other'},{status:'ready'},{lean_theorems:['unproved']},
+    {receipts:[{path:'results/negative.json',sha256:'0'.repeat(64)}]},{pdf:'../private.pdf'},
+    {audits:[]},{figures:['figures/test.svg']},{reproducer:'../program.py'},
+  ]) assert.throws(()=>collect(proposal));
+  assert.throws(()=>collect({},[dir+'/MANUSCRIPT.md']),/Missing manuscript/);
+  assert.throws(()=>collect({pdf:'main.pdf'}),/Missing/);
+  assert.throws(()=>collect({},[dir+'/audits/r1.md']),/Missing/);
+  const overlay=path.join(temp,'collision');
+  save(overlay,collect({slug:'knife-edge'})[0]);
+  assert.throws(()=>readEditions(known,overlay),/owns/);
+});
+test('a real Git import reads committed source and refuses symlinked evidence',()=>{
+  const work=path.join(temp,'leaf');
+  fs.mkdirSync(work);
+  const git=(...args)=>execFileSync('git',['-C',work,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid',
+    '-c','commit.gpgsign=false','-c','core.hooksPath=/dev/null',...args],{encoding:'utf8'}).trim();
+  git('init','-q');
+  for (const [file,data] of tree().files) {
+    fs.mkdirSync(path.dirname(path.join(work,file)),{recursive:true});
+    fs.writeFileSync(path.join(work,file),data);
+  }
+  git('add','.');git('commit','-qm','Approved');
+  const original=git('rev-parse','HEAD');
+  const name=path.join(work,dir,'MANUSCRIPT.md');
+  fs.writeFileSync(name,'UNCOMMITTED');
+  const committed=openSource(work);
+  const [item]=submissions(source,committed,known);
+  assert.equal(item.record.revision,original);
+  assert(!item.assets.get('MANUSCRIPT.md').toString().includes('UNCOMMITTED'));
+  verifyEditionSource(item.record,committed,known);
+  fs.unlinkSync(name);
+  fs.symlinkSync('PAPER_DRAFT.md',name);
+  git('add','.');git('commit','-qm','Invalid link');
+  assert.throws(()=>submissions(source,openSource(work),known),/linked/);
+  verifyEditionSource(item.record,openSource(work,original),known);
+});
+test('reading copies display contributors’ math without inserting scripts, remote images or raw HTML',()=>{
+  const example = '# A sample\n\n$$a+b=c$$\n\n<script>bad()</script>\n\n![figure](figures/plot.png) ![external](https://example.org/x.jpg)\n\n[x](javascript:foo)\n\n{{ROOT}}';
+  const {html}=renderDocument(example,new Set(['figures/plot.png']),s=>s);
+  assert.match(html,/data-symbol="readEquals"/);
+  assert.match(html,/src="\.\.\/files\/figures\/plot.png"/);
+  assert.doesNotMatch(html,/<script|src="https|href="javascript|\{\{ROOT/);
+});
+test('every public copy, card, agent record and source byte agrees',()=>{
+  const {papers} = readJSON(output('/data/papers_catalog.json'));
+  const discovered = readJSON(output('/data/papers_discovered.json'));
+  const ecosystem = readJSON(output('/data/ecosystem_sync.json'));
+  assert.deepEqual(discovered.by_repo,ecosystem.papers_by_repo);
+  assert.equal(discovered.count,papers.length);
+  assert.equal(new Set(papers.map(p=>p.slug)).size,papers.length);
+  for (const p of papers) {
+    const e = readJSON(output(p.reading.record));
+    const page = read('/papers/'+p.slug+'/');
+    assert.equal(e.revision,p.revision);
+    assert.equal(e.publication_status,p.status ?? null);
+    assert.deepEqual(e.evidence,p.archive.evidence);
+    assert.deepEqual(discovered.papers.find(d=>d.slug===p.slug).evidence_tiers,p.evidence_tiers);
+    assert.deepEqual(p.evidence_tiers,[...new Set(e.evidence.map(row=>row.tier))]);
+    assert(p.evidence_tiers.every(t=>TIERS.has(t)));
+    assert((p.lean_decls||[]).every(name=>known.has(name)),p.slug);
+    assert(page.includes('id="participate"') && page.includes('title="Paper edition"'),p.slug);
+    assert.equal(e.participate.length,4);
+    assert(fs.existsSync(output(p.reading.read)));
+    if(p.reading.reader) assert(read(p.reading.reader).includes('class="reading-source"'));
+    for (const f of e.files) assert.equal(digest(fs.readFileSync(output(f.url))),f.sha256);
+    assert.equal(digest(fs.readFileSync(output(p.reading.source))),p.reading.source_sha256);
+  }
+  const chemistry=papers.find(p=>p.slug==='3d-molecular-resonance');
+  if(chemistry.reading.profile==='archive') assert(chemistry.reading.source.endsWith('FINDINGS_R3D_v3.md'));
+  for (const f of ['/data/papers_catalog.json','/data/papers_discovered.json','/data/search_index.json',
+    '/PAPER_PUBLISHING_PROTOCOL.md','/llms.txt','/llms-full.txt','/papers/','/routes.json','/.well-known/agent.json']) {
+    assert.doesNotMatch(read(f),/09[-_]zero[-_]nn[-_]closed|PAPER_DRAFT\.md/,f);
+  }
+});

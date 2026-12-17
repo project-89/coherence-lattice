@@ -1,0 +1,26 @@
+{
+  "edition_schema": 1,
+  "profile": "archive",
+  "slug": "coherence-lattice-physics-cosmology",
+  "repo": "project-89/Foundation",
+  "subpath": "papers/07_coherence_lattice_physics_cosmology",
+  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "files": [
+    {
+      "role": "document",
+      "file": "main.pdf",
+      "bytes": 41443269,
+      "sha256": "b129ba03fc7574e32784c6d3de16ca6e5069ab455ed9608d0c61f6e2709e8359",
+      "path": "papers/07_coherence_lattice_physics_cosmology/main.pdf",
+      "public": "/papers/07-coherence-lattice-physics-cosmology.pdf"
+    }
+  ],
+  "archive": {
+    "kind": "Technical archive",
+    "version": "v1.7 (R10-R2)",
+    "date": "2026-12",
+    "credit": "Michael Sharpe",
+    "license": "CC-BY-4.0",
+    "limitation": "The archive retains rejected models, including the scalar derivation of the fine-structure constant. The surviving physical framework remains a proposal."
+  }
+}
