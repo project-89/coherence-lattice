@@ -489,6 +489,16 @@ async function wake(){
   const p=await setup(false);
   const view=()=>p.$eval('#view-select',el=>el.value);
   const button=id=>'#actions [data-cmd="act"][data-id="'+id+'"]';
+  const wide={width:2000,height:1014};
+  await p.setViewport(wide);
+  await openScene(p,'tidepool','&preset=8&tick=1249&view=water');
+  const pool=await (await p.$('#primary canvas')).boundingBox();
+  const question=await (await p.$('#question')).boundingBox();
+  assert.ok(pool.height>wide.height*.66&&pool.x+pool.width<=question.x,'Give the pool space beside the question');
+  await click(p,command('branch'));await loaded(p);
+  await fieldCheck(p,'two pools with controls',true);
+  await click(p,command('closePanel'));await loaded(p);
+  await fieldCheck(p,'two pools at full width',true);
   for(const size of [desktop,mobile,tiny]){
     await p.setViewport(size);
     await openScene(p,'tidepool','&tick=165');

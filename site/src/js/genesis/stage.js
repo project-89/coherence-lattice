@@ -72,6 +72,7 @@ export class Stage {
     this.renderer=alternate||instrument.renderer;
     this.cameraActive=instrument.cameraViews
       ?instrument.cameraViews.includes(this.session.view):instrument.camera&&!alternate;
+    $('stage').dataset.scene=instrument.id;
     $('stage').classList.toggle('split',!!ref);
     $('stage').classList.toggle('instrument',instrument.id!=='origin'||!!alternate);
     $('secondary').hidden=$('compare').hidden=!ref;

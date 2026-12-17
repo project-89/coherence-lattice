@@ -5,13 +5,19 @@ import {centre} from './wake.js';
 import {differences,windings,fieldKey,probeLens,gapTrace,waterClock} from './wake-view.js';
 import {wrap} from '../world/field.js';
 
-// At portrait sizes rotate the entire map one quarter turn. This keeps both
-// axes legible and preserves handedness. Point records use the original map.
-function projection(info) {
-  const {width,height}=info, rotate=height>width;
-  const w=rotate?height:width,h=rotate?width:height;
-  const a=w/W,b=h/H;
-  return {rotate,w,h,a,b,pixel:1/Math.sqrt(a*b)};
+// Show exactly one period with square sites. In portrait, turn the whole
+// pool clockwise. Undo the same turn and inset before recording a point.
+function projection({width,height}) {
+  const rotate=height>width;
+  const across=rotate?height:width,down=rotate?width:height;
+  const unit=Math.min(across/W,down/H),w=W*unit,h=H*unit;
+  const left=(across-w)/2,top=(down-h)/2;
+  const pick=(x,y)=>{
+    const u=((rotate?y:x)*across-left)/w;
+    const v=((rotate?1-x:y)*down-top)/h;
+    return u>=0&&u<=1&&v>=0&&v<=1?{x:u,y:v}:null;
+  };
+  return {rotate,left,top,w,h,unit,pixel:1/unit,pick};
 }
 
 // A compact CPU colour pass works without WebGL. Interpolate *phasors* at
@@ -247,29 +253,33 @@ function closeUp(c,s,info,lens,surface) {
 
 export function poolRenderer(canvas) {
   const frame=layer(canvas), paint=waterImage(canvas);
-  let lens;
+  let pick;
   return {
-    pick(x,y,info){
-      if(info.view==='close'&&lens)return lens.pick(x,y);
-      if(info.view==='probe')return {x:.5,y:.5};
-      return projection(info).rotate?{x:y,y:1-x}:{x,y};
-    },
+    pick(x,y){return pick?.(x,y)??null;},
     draw(s,p,info) {
       const c=frame(info),{view,width,height}=info;
-      const {rotate,a,b,w,h,pixel}=projection(info);
       const pool=view==='twin'?s.twin:s.live, mesh=view==='mesh';
-      lens=null;
-      if(view==='probe'&&s.flat)return probeLens(c,s,width,height);
+      if(view==='probe'&&s.flat){
+        pick=()=>({x:.5,y:.5});
+        return probeLens(c,s,width,height);
+      }
+      const map=projection(info);
+      const {rotate,left,top,w,h,unit,pixel}=map;
       if(view==='close'&&pool.bodies.length){
-        lens=microscope(pool.bodies[s.selected],width,height);
+        const lens=microscope(pool.bodies[s.selected],width,height);
+        pick=lens.pick;
         closeUp(c,s,info,lens,paint(c,pool.f,s.twin.f,view,w,h));
         return;
       }
+      pick=map.pick;
       c.save();
       if(rotate){c.translate(width,0);c.rotate(Math.PI/2);}
+      c.translate(left,top);
+      // Wrapped bodies and trails can straddle a seam, but never the margins.
+      c.beginPath();c.rect(0,0,w,h);c.clip();
       if(view!=='echo')paint(c,pool.f,s.twin.f,view==='close'?'water':view,w,h,!!s.test);
       rim(c,w,h,s.removed===null?.56:.84);
-      c.scale(a,b);
+      c.scale(unit,unit);
       if(view==='tracks'){
         if(s.test){
           c.save();c.globalAlpha=.37;sites(c,pool.f,false,pixel);c.restore();

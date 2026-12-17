@@ -28,6 +28,7 @@ try {
   const frames=await page.evaluate(async({scene,view,sizes,send,preset})=>{
     const {Trial}=await import('/js/genesis/engine.js');
     const {default:module}=await import('/js/genesis/life/'+(scene==='all'?'index':scene)+'.js');
+    const {W,H}=await import('/js/genesis/life/pool.js');
     const frames=[];
     for(const m of Array.isArray(module)?module:[module]){
       const c=document.createElement('canvas'), r=m.renderer(c);
@@ -40,12 +41,35 @@ try {
           const info={width,height,dpr,view:lens,tick,now:0,playing:false,reduce:true,zoom:1,yaw:0,pitch:0};
           const before=JSON.stringify(trial.state);
           const paint=t=>r.draw(t.state,t.params,info);
+          // Read the actual transform of the first grid dot, including the
+          // rounded backing-store dimensions on fractional-density screens.
+          const ctx=c.getContext('2d');
+          const dots=m.id==='tidepool'&&lens==='water'&&trial.state.live.bodies.length;
+          let grid;
+          if(dots)ctx.arc=function(...args){
+            grid=this.getTransform();
+            delete this.arc;
+            this.arc(...args);
+          };
           const t0=performance.now();
           paint(trial);
           const ms=performance.now()-t0;
           if(c.width!==Math.round(width*dpr)||c.height!==Math.round(height*dpr))throw Error('Wrong surface size');
           if(before!==JSON.stringify(trial.state))throw Error('Drawing altered state');
-          const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+          if(dots){
+            const dx=Math.hypot(grid.a*width/c.width,grid.b*height/c.height);
+            const dy=Math.hypot(grid.c*width/c.width,grid.d*height/c.height);
+            if(Math.abs(dx-dy)>1e-4)throw Error('Stretched pool sites at '+width+'x'+height);
+            for(const [x,y] of [[.5,.5],[W/2,H/2],[W-.5,H-.5]]){
+              const pt=grid.transformPoint({x,y});
+              const hit=r.pick(pt.x/c.width,pt.y/c.height,info);
+              if(!hit||Math.abs(hit.x*W-x)>1e-4||Math.abs(hit.y*H-y)>1e-4)
+                throw Error('Pool tap missed the rendered site');
+            }
+            if(Math.abs(Math.max(width,height)/Math.min(width,height)-W/H)>.01&&r.pick(0,0,info))
+              throw Error('Pool accepted a tap in the margin');
+          }
+          const pixels=ctx.getImageData(0,0,c.width,c.height).data;
           let light=0,ink=0;
           for(let i=0;i<pixels.length;i+=44) {
             const luminance=pixels[i]+pixels[i+1]+pixels[i+2];
@@ -57,10 +81,10 @@ try {
           if(lens==='close'&&trial.state.live.bodies.length){
             const b=trial.state.live.bodies[trial.state.selected];
             const pos=r.pick(.5,.515,info);
-            if(Math.abs(pos.x*64-b.x)>1e-9||Math.abs(pos.y*40-b.y)>1e-9)throw Error('Centre pick failed');
+            if(Math.abs(pos.x*W-b.x)>1e-9||Math.abs(pos.y*H-b.y)>1e-9)throw Error('Centre pick failed');
             const size=Math.min(width/8.3,height/8.85);
             const target=r.pick(.5-1.52*size/width,.515-1.65*size/height,info);
-            const {feeler,period,W,H}=await import('/js/genesis/life/pool.js');
+            const {feeler,period}=await import('/js/genesis/life/pool.js');
             const [left,top]=feeler(b,-1);
             if(Math.abs(target.x*W-period(left,W))>1e-9||Math.abs(target.y*H-period(top,H))>1e-9)throw Error('Feeler pick failed');
           }
