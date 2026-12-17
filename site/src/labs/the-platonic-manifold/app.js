@@ -14,6 +14,34 @@
     "#db2777", // NLP
     "#4f46e5", // Number Theory
   ];
+  const DARK_TOPICS = [
+    "#9fbaff", "#61da9e", "#c6a4ff", "#62ccff", "#ff8b91",
+    "#55dee2", "#f6bc65", "#ff9a62", "#ff99cb", "#ada3ff",
+  ];
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  const color = window.ManifoldTheme.color;
+  const topicColors = () => isDark() ? DARK_TOPICS : TOPIC_COLORS;
+  const topicLabelsCSS = TOPIC_COLORS.map((_, i) => `var(--manifold-topic-${i})`);
+  function updateTopics() {
+    topicColors().forEach((value, i) => {
+      document.documentElement.style.setProperty(`--manifold-topic-${i}`, value);
+    });
+  }
+  updateTopics();
+  document.addEventListener("themechange", updateTopics);
+
+  // Preserve the original SVG paints and the focused mark. Changing a theme
+  // must not rebuild the chart, dismiss its tooltip or restart playback.
+  function paintChart(host) {
+    const dark = isDark();
+    for (const prop of ["fill", "stroke"]) {
+      for (const node of host.querySelectorAll(`[${prop}^="#"]`)) {
+        const source = node.getAttribute(prop);
+        const topic = TOPIC_COLORS.indexOf(source);
+        node.style[prop] = topic >= 0 ? (dark ? DARK_TOPICS[topic] : source) : color(source);
+      }
+    }
+  }
 
   let DATA = null;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -46,6 +74,7 @@
     }).observe(canvas);
     new ResizeObserver(requestDraw).observe(canvas.parentElement);
     document.addEventListener("visibilitychange", resume);
+    document.addEventListener("themechange", requestDraw);
     document.fonts.ready.then(requestDraw);
     return requestDraw;
   }
@@ -86,25 +115,25 @@
 
   function drawCrispGlobe(ctx, rotY, rotX, cx, cy, R) {
     ctx.save();
-    // Subtle translucent sunlit globe wash on pure white
+    const dark = isDark();
     const g = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.08, cx, cy, R);
-    g.addColorStop(0, "rgba(248, 250, 252, 0.72)");
-    g.addColorStop(0.78, "rgba(241, 245, 249, 0.36)");
-    g.addColorStop(1, "rgba(226, 232, 240, 0.22)");
+    g.addColorStop(0, dark ? "rgba(53, 87, 99, 0.45)" : "rgba(248, 250, 252, 0.72)");
+    g.addColorStop(0.78, dark ? "rgba(40, 68, 78, 0.32)" : "rgba(241, 245, 249, 0.36)");
+    g.addColorStop(1, dark ? "rgba(58, 96, 108, 0.22)" : "rgba(226, 232, 240, 0.22)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fill();
 
     // Crisp outer rim
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
+    ctx.strokeStyle = dark ? "rgba(183, 221, 234, 0.35)" : "rgba(15, 23, 42, 0.14)";
     ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.stroke();
 
     // Whisper-light latitude/longitude rings
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.065)";
+    ctx.strokeStyle = dark ? "rgba(183, 221, 234, 0.16)" : "rgba(15, 23, 42, 0.065)";
     ctx.lineWidth = 0.9;
     for (let ring = 0; ring < 3; ring++) {
       ctx.beginPath();
@@ -175,32 +204,27 @@
     const img = ctx.createImageData(size, size);
     const d = img.data;
 
-    // Pure white at low similarity -> deep editorial teal (or muted terracotta for collapsed smear!)
+    // Interpolate from the page to the series color using the same intensity
+    // curve in both themes. Resolve the two six-digit hex colors just once.
+    const rgb = hex => color(hex).slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    const [r0, g0, b0] = rgb("#ffffff");
+    const [r1, g1, b1] = rgb(palette === "danger" ? "#c2410c" : "#0f766e");
     for (let i = 0; i < size * size; i++) {
       const v = u8[i] / 255.0; // mapped from [-0.15, 0.75]
       // Zero cosine sits around v = 0.167; enhance contrast cleanly above baseline
       const t = Math.max(0, Math.min(1, (v - 0.14) / 0.72));
       const p = Math.pow(t, 0.85);
-      let r, g, b;
-      if (palette === "danger") {
-        // Warm white -> terracotta coral smear
-        r = Math.round(255 - p * (255 - 194));
-        g = Math.round(255 - p * (255 - 65));
-        b = Math.round(255 - p * (255 - 12));
-      } else {
-        // Pure white -> crisp deep oceanic teal (#0f766e)
-        r = Math.round(255 - p * (255 - 15));
-        g = Math.round(255 - p * (255 - 118));
-        b = Math.round(255 - p * (255 - 110));
-      }
       const k = i * 4;
-      d[k] = r; d[k + 1] = g; d[k + 2] = b; d[k + 3] = 255;
+      d[k] = Math.round(r0 + p * (r1 - r0));
+      d[k + 1] = Math.round(g0 + p * (g1 - g0));
+      d[k + 2] = Math.round(b0 + p * (b1 - b0));
+      d[k + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
 
     // Subtle hairline crosshair on hovered row
     if (hoverRow >= 0 && hoverRow < size) {
-      ctx.fillStyle = "rgba(17, 24, 39, 0.22)";
+      ctx.fillStyle = isDark() ? "rgba(239, 247, 246, 0.45)" : "rgba(17, 24, 39, 0.22)";
       ctx.fillRect(0, hoverRow, size, 1);
     }
   }
@@ -229,6 +253,8 @@
 
     let mode = "three";
     let scaleIdx = 6;
+    const redrawTiles = [];
+    document.addEventListener("themechange", () => redrawTiles.forEach(draw => draw()));
 
     function attachTileHover(canvas, u8, palette, top4, regimeLabel) {
       canvas.tabIndex = 0;
@@ -238,19 +264,25 @@
       canvas.setAttribute("aria-valuemin", "1");
       canvas.setAttribute("aria-valuemax", String(size));
       canvas.setAttribute("aria-valuenow", "1");
-      let current = 0;
+      let current = 0, visibleRow = -1;
+      function draw(row = visibleRow) {
+        visibleRow = row;
+        renderSimilarityTile(canvas, u8, size, palette, row);
+      }
+      redrawTiles.push(draw);
+      draw();
       function highlight(row) {
         current = Math.max(0, Math.min(size - 1, row));
         row = current;
-        renderSimilarityTile(canvas, u8, size, palette, row);
+        draw(row);
         const origIdx = subIdx[row];
         const tName = topicLabels[domIds[origIdx]];
         const nbrs = top4[row].slice(0, 3).map((rIdx) => {
           const ni = subIdx[rIdx];
           const nd = domIds[ni];
-          return `<span style="color:${TOPIC_COLORS[nd]};font-weight:600">${topicLabels[nd]}</span>`;
+          return `<span style="color:${topicLabelsCSS[nd]};font-weight:600">${topicLabels[nd]}</span>`;
         }).join(", ");
-        hoverOut.innerHTML = `<strong>${regimeLabel}</strong> &middot; <span style="color:${TOPIC_COLORS[domIds[origIdx]]};font-weight:600">${tName}:</span> “${texts[origIdx].slice(0, 78)}…” &rarr; nearest neighbors: ${nbrs}`;
+        hoverOut.innerHTML = `<strong>${regimeLabel}</strong> &middot; <span style="color:${topicLabelsCSS[domIds[origIdx]]};font-weight:600">${tName}:</span> “${texts[origIdx].slice(0, 78)}…” &rarr; nearest neighbors: ${nbrs}`;
         canvas.setAttribute("aria-valuenow", String(row + 1));
         canvas.setAttribute("aria-valuetext", hoverOut.textContent);
       }
@@ -267,7 +299,7 @@
         e.preventDefault();
         highlight(next[e.key]);
       });
-      const clear = () => renderSimilarityTile(canvas, u8, size, palette, -1);
+      const clear = () => draw(-1);
       canvas.addEventListener("blur", clear);
       canvas.addEventListener("mouseleave", () => {
         if (document.activeElement !== canvas) clear();
@@ -275,6 +307,7 @@
     }
 
     function renderView() {
+      redrawTiles.length = 0;
       hoverOut.textContent = "Tap a row, hover or use the up and down arrows to explore each sentence and its closest neighbors.";
       if (mode === "three") {
         scaleWrap.style.display = "none";
@@ -299,9 +332,6 @@
         const cCol = document.getElementById("tileCol");
         const cBal = document.getElementById("tileBal");
         const cFlat = document.getElementById("tileFlat");
-        renderSimilarityTile(cCol, u8Collapsed, size, "danger", -1);
-        renderSimilarityTile(cBal, u8Balanced, size, "teal", -1);
-        renderSimilarityTile(cFlat, u8Flat, size, "teal", -1);
         attachTileHover(cCol, u8Collapsed, "danger", T.collapsed.top4, "Too much pull");
         attachTileHover(cBal, u8Balanced, "teal", T.balanced.top4, "Coherence Capital");
         attachTileHover(cFlat, u8Flat, "teal", T.flat.top4, "Forced flat");
@@ -327,8 +357,6 @@
 
         const cCC = document.getElementById("tileScaleCC");
         const cFix = document.getElementById("tileScaleFix");
-        renderSimilarityTile(cCC, u8CCRef, size, "teal", -1);
-        renderSimilarityTile(cFix, u8ScaleFixed[scaleIdx], size, collapsed ? "danger" : "teal", -1);
         attachTileHover(cCC, u8CCRef, "teal", T.cc_ref_top4, "Coherence Capital");
         attachTileHover(cFix, u8ScaleFixed[scaleIdx], collapsed ? "danger" : "teal", s.fixed_top4, `Hand-set (${s.label})`);
 
@@ -588,7 +616,7 @@
 
       nbrList.innerHTML = top3.map((item) => {
         const dIdx = domIds[item.i];
-        const col = TOPIC_COLORS[dIdx % TOPIC_COLORS.length];
+        const col = topicLabelsCSS[dIdx % topicLabelsCSS.length];
         return `<li><span class="nbr-topic" style="color:${col}">${topicLabels[dIdx]}</span>${texts[item.i]}</li>`;
       }).join("");
     }
@@ -645,7 +673,10 @@
       }
 
       const { ctx, w, h } = setupCanvas(canvas);
-      ctx.fillStyle = "#ffffff";
+      const dark = isDark();
+      const topics = topicColors();
+      const gold = dark ? "246, 188, 101" : "217, 119, 6";
+      ctx.fillStyle = color("#ffffff");
       ctx.fillRect(0, 0, w, h);
 
       const cx = w * 0.5, cy = h * 0.5;
@@ -662,7 +693,7 @@
         for (let i = 0; i < N; i += 2) {
           const g = projectUnitSphere(ringsS2[i], cam.rotY, cam.rotX, cx, cy, R);
           if (g.z < 0) continue;
-          ctx.strokeStyle = "rgba(15, 23, 42, 0.22)";
+          ctx.strokeStyle = dark ? "rgba(183, 221, 234, 0.42)" : "rgba(15, 23, 42, 0.22)";
           ctx.lineWidth = 1.0;
           ctx.beginPath();
           ctx.arc(g.x, g.y, 4.6 * g.s, 0, Math.PI * 2);
@@ -678,13 +709,13 @@
           const p0 = projectUnitSphere(a, cam.rotY, cam.rotX, cx, cy, R);
           const p1 = projectUnitSphere([vx / vn, vy / vn, vz / vn], cam.rotY, cam.rotX, cx, cy, R);
           if (i % 3 === 0 && (p0.z > -0.1 || p1.z > -0.1)) {
-            ctx.strokeStyle = `rgba(194, 65, 12, ${(0.24 * eased).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${dark ? "255, 153, 121" : "194, 65, 12"}, ${(0.24 * eased).toFixed(3)})`;
             ctx.lineWidth = 0.9;
             ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
           }
           const isFront = p1.z >= 0;
           ctx.globalAlpha = isFront ? 0.85 : 0.16;
-          ctx.fillStyle = TOPIC_COLORS[domIds[i] % TOPIC_COLORS.length];
+          ctx.fillStyle = topics[domIds[i] % topics.length];
           ctx.beginPath();
           ctx.arc(p1.x, p1.y, 3.2 * p1.s, 0, Math.PI * 2);
           ctx.fill();
@@ -703,12 +734,12 @@
           const isHi = highlightSet && highlightSet.has(it.i);
           const isFront = it.z >= 0;
           ctx.globalAlpha = isHi ? 1.0 : (isFront ? 0.34 : 0.09);
-          ctx.fillStyle = TOPIC_COLORS[it.d % TOPIC_COLORS.length];
+          ctx.fillStyle = topics[it.d % topics.length];
           ctx.beginPath();
           ctx.arc(it.x, it.y, (isHi ? 5.4 : 3.0) * it.s, 0, Math.PI * 2);
           ctx.fill();
           if (isHi) {
-            ctx.strokeStyle = "#111827";
+            ctx.strokeStyle = color("#111827");
             ctx.lineWidth = 1.4;
             ctx.stroke();
           }
@@ -725,7 +756,7 @@
             const aid = pullAnchorIds[k];
             const ap = items[aid];
             const strength = 1 - k / Math.max(pullAnchorIds.length, 1);
-            ctx.strokeStyle = `rgba(217, 119, 6, ${(0.14 + 0.38 * strength).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${gold}, ${(0.14 + 0.38 * strength).toFixed(3)})`;
             ctx.lineWidth = 0.8 + 1.0 * strength;
             ctx.beginPath();
             ctx.moveTo(ap.x, ap.y);
@@ -738,7 +769,7 @@
             for (let t = 1; t <= endIdx; t++) {
               const pa = projectUnitSphere(activeTrail[t - 1], cam.rotY, cam.rotX, cx, cy, R);
               const pb = projectUnitSphere(activeTrail[t], cam.rotY, cam.rotX, cx, cy, R);
-              ctx.strokeStyle = "rgba(217, 119, 6, 0.9)";
+              ctx.strokeStyle = `rgba(${gold}, 0.9)`;
               ctx.lineWidth = 2.6;
               ctx.lineCap = "round";
               ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
@@ -748,13 +779,13 @@
           // Glowing gold star at exact real position
           const grad = ctx.createRadialGradient(headPos.x, headPos.y, 1, headPos.x, headPos.y, 20);
           grad.addColorStop(0, "rgba(245, 158, 11, 0.95)");
-          grad.addColorStop(0.45, "rgba(217, 119, 6, 0.36)");
-          grad.addColorStop(1, "rgba(217, 119, 6, 0)");
+          grad.addColorStop(0.45, `rgba(${gold}, 0.36)`);
+          grad.addColorStop(1, `rgba(${gold}, 0)`);
           ctx.fillStyle = grad;
           ctx.beginPath(); ctx.arc(headPos.x, headPos.y, 20, 0, Math.PI * 2); ctx.fill();
 
-          ctx.fillStyle = "#d97706";
-          ctx.strokeStyle = "#ffffff";
+          ctx.fillStyle = color("#d97706");
+          ctx.strokeStyle = color("#ffffff");
           ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.arc(headPos.x, headPos.y, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.restore();
@@ -825,14 +856,14 @@
       svg += `<ellipse cx="102" cy="50" rx="30" ry="10" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
       const sDots = [[90,42,"#0284c7"],[111,38,"#059669"],[117,55,"#d97706"],[93,61,"#7c3aed"],[105,50,"#0f766e"]];
       for (const [dx, dy, c] of sDots) svg += `<circle cx="${dx}" cy="${dy}" r="3.4" fill="${c}"/>`;
-      svg += `<text x="102" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">Physics map (no neural net)</text>`;
+      svg += `<text x="94" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">Physics map (no neural net)</text>`;
 
       // Arrow + Rotate glyph
       svg += `<line x1="142" y1="50" x2="310" y2="50" stroke="#94a3b8" stroke-width="1.4"/>`;
       svg += `<polygon points="310,46 318,50 310,54" fill="#94a3b8"/>`;
       svg += `<circle cx="232" cy="50" r="15" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>`;
       svg += `<text x="232" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0f766e">R</text>`;
-      svg += `<text x="232" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">One turn per model</text>`;
+      svg += `<text x="242" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#6b7280">One turn per model</text>`;
 
       // Frozen LLM stack of horizontal layer lines (x=332..474), entry ~1/4 up!
       const lx1 = 332, lx2 = 474;
@@ -973,13 +1004,16 @@
       pinRow.classList.toggle("visible", chart === "anchors");
       if (chart === "steering") renderSteeringSVG();
       else renderAnchorsSVG();
+      paintChart(svgHost);
     }
+    document.addEventListener("themechange", () => paintChart(svgHost));
 
     pinBtns.forEach((b) => b.addEventListener("click", () => {
       if (timer) { clearInterval(timer); timer = null; playBtn.innerHTML = "&#9654;"; }
       activePinIdx = parseInt(b.dataset.pidx, 10);
       pinBtns.forEach((p) => selectButton(p, p === b));
       renderAnchorsSVG();
+      paintChart(svgHost);
     }));
 
     pills.forEach((p) => p.addEventListener("click", () => {
@@ -1492,7 +1526,9 @@
       else if (curView === "tokens") renderTokensSVG();
       else if (curView === "models") renderModelsSVG();
       else renderOracleSVG();
+      paintChart(chartSlot);
     }
+    document.addEventListener("themechange", () => paintChart(chartSlot));
 
     function setView(v) {
       curView = v;

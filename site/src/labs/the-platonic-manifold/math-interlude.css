@@ -4,8 +4,16 @@
   --om-rust: #b63e25;
   --om-rule: #d7e1e1;
   --om-slate: #516267;
+  --om-power: #604da2;
   max-width: 710px;
   margin-inline: auto;
+}
+[data-theme="dark"] #oscillator-math {
+  --om-teal: var(--accent);
+  --om-rust: var(--danger);
+  --om-rule: var(--stroke);
+  --om-slate: var(--ink-muted);
+  --om-power: #cbb8ff;
 }
 #oscillator-math .om-lab {
   margin: 1.6rem 0;
@@ -83,7 +91,7 @@
   margin-left: .08em;
   padding-inline: .2em;
   vertical-align: super;
-  color: #604da2;
+  color: var(--om-power);
 }
 #oscillator-math .om-state { color: var(--om-teal); }
 #oscillator-math .om-struct { color: var(--om-rust); }

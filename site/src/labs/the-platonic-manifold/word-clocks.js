@@ -29,7 +29,7 @@
       <mask id="clock-past"><rect width="${length+4}" height="${spacing}" y="${-spacing/2}" x="-2" fill="url(#clock-fade)"/></mask>
     </defs>
     ${chosen.map((_,i) => `<g class="clock-link" transform="translate(${cx} ${spacing*(i+.5)+radius})">
-      <path d="M0 0V29" stroke="#bbc9cd" stroke-width="2" stroke-dasharray="2 4"/>
+      <path d="M0 0V29" stroke="var(--clock-link, #bbc9cd)" stroke-width="2" stroke-dasharray="2 4"/>
       <path class="live-link" d="M0 0V29" stroke="${colours[2*i]}" stroke-width="3"/>
     </g>`).join('')}
     ${words.map((word,i) => `<g class="clock-row" transform="translate(0 ${spacing*(i+.5)})" style="color:${colours[i]}">
@@ -40,19 +40,19 @@
         <g class="word-hand">
           <path d="M0 4V${-radius*.72}" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
           <circle cy="${-radius*.72}" r="5.8" fill="currentColor"/>
-          <circle r="3.1" fill="white" stroke="currentColor" stroke-width="2"/>
+          <circle r="3.1" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
           <path class="torque" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
           <path class="arrow" fill="currentColor" d="M0 0l-9 -5v10Z"/>
         </g>
         <circle class="chime" r="${radius-1}" stroke="currentColor" stroke-width="3" fill="none"/>
       </g>
       <g transform="translate(${plot} 0)">
-        <path d="M0 0H${length}M0 ${-radius*.9}V${radius*.9}" fill="none" stroke="#ccd9dd" stroke-width="1"/>
+        <path d="M0 0H${length}M0 ${-radius*.9}V${radius*.9}" fill="none" stroke="var(--clock-axis)" stroke-width="1"/>
         <g mask="url(#clock-past)">
           <path class="wave-wash" fill="currentColor" opacity=".075"/>
           <path class="word-wave" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
         </g>
-        <circle class="wave-point" r="5.8" stroke="white" stroke-width="1.5" fill="currentColor"/>
+        <circle class="wave-point" r="5.8" stroke="var(--bg)" stroke-width="1.5" fill="currentColor"/>
       </g>
     </g>`).join('')}`;
     rows = [...svg.querySelectorAll('.clock-row')].map(row=>({

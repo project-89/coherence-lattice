@@ -34,14 +34,21 @@ const ranks = [...document.querySelectorAll('[data-rank]')];
 const message = document.getElementById('rank-note');
 fetch('../../data/platonic-manifold-oscillators.json').then(r=>r.json()).then(raw=>{
   const rates=raw.by_scale['300M'].cc_dirjw_zero_svd['512'].gpt2_wte;
-  function paint(rank){
-    const hits=Math.round(rates[rank]*20);
+  let hits;
+  function drawTally(){
     const c=tally.getContext('2d');
+    const styles=getComputedStyle(tally);
+    const hit=styles.getPropertyValue('--rank-hit').trim() || '#097c73';
+    const miss=styles.getPropertyValue('--rank-miss').trim() || '#c9d2d4';
     c.clearRect(0,0,tally.width,tally.height);
     for(let i=0;i<2000;i++){
-      c.fillStyle=i<hits?'#097c73':'#c9d2d4';
+      c.fillStyle=i<hits?hit:miss;
       c.beginPath();c.arc(8+(i%100)*16,8+Math.floor(i/100)*16,6.2,0,2*Math.PI);c.fill();
     }
+  }
+  function paint(rank){
+    hits=Math.round(rates[rank]*20);
+    drawTally();
     ranks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rank===rank)));
     const line=hits.toLocaleString('en-US')+(rank==='top1'?' matched first. ':' matched in the top ten. ')+(2000-hits)+' missed.';
     message.textContent=line;
@@ -49,6 +56,7 @@ fetch('../../data/platonic-manifold-oscillators.json').then(r=>r.json()).then(ra
   }
   for(const b of ranks)b.onclick=()=>paint(b.dataset.rank);
   paint('top1');
+  document.addEventListener('themechange',drawTally);
 }).catch(()=>{
   tally.hidden=true;
   ranks.forEach(b=>b.disabled=true);

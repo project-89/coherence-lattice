@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const words = ['star', 'moon', 'tide'];
-  const colours = ['#007b72', '#4756ac', '#ca542f'];
+  const colours = ['var(--clock-star)', 'var(--clock-moon)', 'var(--clock-tide)'];
   const turn = 2 * Math.PI;
   const hz = 120, period = 2.8, end = 9.6, engage = 1.4;
   const frames = Math.round(end * hz);
@@ -69,7 +69,7 @@
 
   function face(radius) {
     return `<g transform="scale(${radius/50})">
-      <circle r="50" fill="white" stroke="currentColor" stroke-width="1.4" stroke-opacity=".32"/>
+      <circle r="50" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" stroke-opacity=".32"/>
       ${Array.from({length:36},(_,i)=>`<path d="M0 -47v${i%3 ? 2.6 : 5}" transform="rotate(${10*i})" stroke="currentColor" opacity="${i%3 ? .22 : .54}" stroke-width="1.5"/>`).join('')}
     </g>`;
   }

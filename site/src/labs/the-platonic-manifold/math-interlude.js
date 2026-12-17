@@ -29,12 +29,12 @@
           ${face(71)}
           ${colours.map((colour,i)=>`<g class="om-needle" style="color:${colour}">
             <path d="M0 0V-53" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/>
-            <circle cy="-53" r="${8-i*2.1}" fill="currentColor" stroke="white" stroke-width=".9"/>
+            <circle cy="-53" r="${8-i*2.1}" fill="currentColor" stroke="var(--bg)" stroke-width=".9"/>
           </g>`).join('')}
-          <circle r="4" fill="white" stroke="#38545b" stroke-width="2.6"/>
+          <circle r="4" fill="var(--bg)" stroke="var(--clock-ink, #38545b)" stroke-width="2.6"/>
         </g>
         <g transform="translate(11 190)">
-          <path d="M0 0H218" stroke="#ccd9dd"/>
+          <path d="M0 0H218" stroke="var(--clock-axis)"/>
           ${colours.map(colour=>`<path class="om-trace" fill="none" stroke="${colour}" stroke-width="2.8" stroke-opacity=".87"/>`).join('')}
         </g>
       </svg>

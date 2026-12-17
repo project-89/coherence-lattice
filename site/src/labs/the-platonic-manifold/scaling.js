@@ -65,26 +65,26 @@
     const label = textSweep() ? 'Text (millions of tokens)' : 'Dimensions in the map';
     const grid = [0,25,50,75,100].map(rate=>{
       const y = base-(base-top)*rate/100;
-      return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="${rate?'#dfe7e7':'#afbfbe'}"/>
+      return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="${rate?'var(--growth-grid, #dfe7e7)':'var(--growth-axis, #afbfbe)'}"/>
         <text x="${left-8}" y="${y+4}" text-anchor="end">${rate}%</text>`;
     }).join('');
-    const marks = sample.map((r,i)=>`<circle cx="${xs[i]}" cy="${ys[i]}" r="5" stroke="var(--series)" stroke-width="2.5" fill="white"/>
+    const marks = sample.map((r,i)=>`<circle cx="${xs[i]}" cy="${ys[i]}" r="5" stroke="var(--series)" stroke-width="2.5" fill="var(--bg)"/>
       <text x="${xs[i]}" y="${base+20}">${dimension(r)}</text>`).join('');
     svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
     svg.innerHTML = `<defs><linearGradient id="growth-wash" x2="0" y2="1">
         <stop stop-color="var(--series)" stop-opacity=".13"/>
         <stop offset="1" stop-color="var(--series)" stop-opacity=".012"/>
       </linearGradient></defs>
-      <g fill="#506369" text-anchor="middle">
+      <g fill="var(--growth-label, #506369)" text-anchor="middle">
         ${grid}
         <polygon fill="url(#growth-wash)" points="${left},${base} ${points} ${right},${base}"/>
         <polyline points="${points}" fill="none" stroke="var(--series)" stroke-width="3" stroke-linejoin="round"/>
         ${marks}
         <text x="${(left+right)/2}" y="${h-3}">${label}</text>
         <g class="growth-mark" fill="var(--series)">
-          <circle r="13" opacity=".17"/><circle r="6.25" stroke="white" stroke-width="2"/>
+          <circle r="13" opacity=".17"/><circle r="6.25" stroke="var(--bg)" stroke-width="2"/>
           <g><rect x="-32" y="-13" width="64" height="26" rx="6"/>
-            <text y="4.5" font-size="13" font-weight="600" fill="white"></text></g>
+            <text y="4.5" font-size="13" font-weight="600" fill="var(--bg)"></text></g>
         </g>
       </g>`;
     pick(index);

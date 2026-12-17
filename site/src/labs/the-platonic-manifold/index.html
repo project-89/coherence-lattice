@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark light" />
+<script src="theme.js"></script>
 <title>The Platonic Manifold — Project 89 · Coherence Lattice</title>
 <meta name="description" content="We used coupled oscillators to recover part of the geometry a language model learns. Watch a map form from English, then compare it with a neural model." />
 <link rel="canonical" href="{{SITE_ORIGIN}}/labs/the-platonic-manifold/" />
@@ -59,16 +61,6 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --ink-strong: #1b1f23;
-  --ink: #3f4650;
-  --ink-muted: #6b7280;
-  --ink-subtle: #9ca3af;
-  --stroke: #e5e7eb;
-  --stroke-strong: #d1d5db;
-  --accent: #0f766e;
-  --danger: #c2410c;
-  --gold: #d97706;
   --font-display: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -89,7 +81,7 @@ html, body {
 a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: #cde6e3;
+  text-decoration-color: var(--link-line);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   transition: opacity 0.15s ease, text-decoration-color 0.15s ease;
@@ -214,7 +206,7 @@ ul.dash-list li::before {
   font-weight: 500;
 }
 
-/* Frameless interactive figures directly on pure white */
+/* Frameless interactive figures on the page background */
 figure.stage {
   margin: 28px 0 38px;
   padding: 0;
@@ -224,7 +216,7 @@ figure.stage {
   position: relative;
   width: 100%;
   height: 500px;
-  background: #ffffff;
+  background: var(--bg);
   cursor: grab;
   user-select: none;
 }
@@ -263,7 +255,7 @@ figure.stage {
   padding: 5px 13px 5px 7px;
   border-radius: 999px;
   border: 1px solid var(--stroke-strong);
-  background: #ffffff;
+  background: var(--bg);
   color: var(--ink-muted);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -280,16 +272,16 @@ figure.stage {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #f3f4f6;
+  background: var(--soft);
   color: var(--ink-muted);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .anim-step.active { border-color: var(--accent); color: var(--ink-strong); }
-.anim-step.active .step-num { background: var(--accent); color: #ffffff; }
+.anim-step.active .step-num { background: var(--accent); color: var(--on-accent); }
 .anim-step.danger.active { border-color: var(--danger); color: var(--danger); }
-.anim-step.danger.active .step-num { background: var(--danger); color: #ffffff; }
+.anim-step.danger.active .step-num { background: var(--danger); color: var(--on-accent); }
 
 .play-btn {
   margin-left: auto;
@@ -297,7 +289,7 @@ figure.stage {
   height: 28px;
   border-radius: 6px;
   border: 1px solid var(--stroke-strong);
-  background: #ffffff;
+  background: var(--bg);
   color: var(--ink-strong);
   display: inline-flex;
   align-items: center;
@@ -361,8 +353,8 @@ figcaption {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #ffffff;
-  border: 1px solid #eceff2;
+  background: var(--bg);
+  border: 1px solid var(--stroke);
   cursor: crosshair;
 }
 .tile-canvas-wrap canvas {
@@ -453,7 +445,7 @@ figcaption {
   font-size: 13px;
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: #cde6e3;
+  text-decoration-color: var(--link-line);
   text-underline-offset: 2px;
   cursor: pointer;
 }
@@ -479,7 +471,7 @@ figcaption {
 }
 .live-neighbors li {
   padding: 5px 0;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--soft);
 }
 .live-neighbors li:first-child { border-top: 0; }
 .nbr-topic {
@@ -491,7 +483,7 @@ figcaption {
 }
 
 /* Figure 4: Pure crisp SVG */
-.stage-svg-box { width: 100%; background: #ffffff; }
+.stage-svg-box { width: 100%; background: var(--bg); }
 .stage-svg-box svg { display: block; width: 100%; height: auto; }
 .pin-row {
   display: none;
@@ -504,7 +496,7 @@ figcaption {
 .pin-row.visible { display: flex; flex-wrap: wrap; }
 .pin-btn {
   border: 1px solid var(--stroke-strong);
-  background: #ffffff;
+  background: var(--bg);
   color: var(--ink-muted);
   border-radius: 999px;
   padding: 3px 10px;
@@ -557,10 +549,11 @@ figcaption {
   <nav class="top-strip" aria-label="Coherence Lattice navigation">
     <a class="imprint" href="../../"><img width="30" height="30" src="../../favicon.svg" alt="">Coherence Lattice</a>
     <div class="top-links">
-      <a href="../../papers/the-platonic-manifold.pdf">Paper PDF ↗</a>
+      <a href="../../papers/the-platonic-manifold.pdf"><span class="paper-prefix">Paper </span>PDF ↗</a>
       <a href="#results">Results</a>
       <a class="programme-link" href="../../research/platonic-manifold/">Research</a>
       <a href="#investigate">For agents</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-label="Switch to light mode">☼</button>
     </div>
   </nav>
 <article>
@@ -573,7 +566,7 @@ figcaption {
   </header>
 
   <figure id="fig1" class="formation">
-    <div class="map-labels"><div>Coupled oscillators</div><div>OpenAI model</div></div>
+    <div class="map-labels" id="heroMapLabels"><div class="map-lbl-osc"><span class="lbl-mark lbl-dot" aria-hidden="true"></span>Coupled oscillators</div><div class="map-lbl-oai"><span class="lbl-mark lbl-ring" aria-hidden="true"></span>OpenAI model</div></div>
     <canvas id="heroCanvas" width="1440" height="624" tabindex="0" aria-label="Two maps of 400 science sentences. The oscillators on the left settle into groups that resemble the groups on the right. Drag or use arrow keys to turn both maps. Select a dot or press Enter to follow a sentence." aria-describedby="heroStepCap"></canvas>
     <div id="map-topics" role="group" aria-label="Isolate a topic on both maps">
       <button type="button" data-topic="0" aria-pressed="false">Astronomy</button>
@@ -592,7 +585,7 @@ figcaption {
     <details class="method-note">
       <summary>What is recorded, and what is drawn?</summary>
       <p>On the left, each sentence starts in a random direction. We connect sentences using shared words weighted by how distinctive they are. Topic colours help you follow three of the ten subjects. The simulation never receives the topic labels. On the right are the representations from OpenAI’s text-embedding-3-large.</p>
-      <p>Both maps use all 400 sentences. We interpolate saved positions, slowing the first few steps. The display projects through the final fitted alignment into three dimensions. We deliberately turn the left globe away and back so you can see what a rotation preserves. Linking a dot to its counterpart uses the sentence ID.</p>
+      <p>Both maps use all 400 sentences. We interpolate saved positions, slowing the first few steps. The display projects through the final fitted alignment into three dimensions. We deliberately turn the left globe away and back so you can see what a rotation preserves, then slide the two spheres together so you can inspect the overlap directly (solid dots = coupled oscillators, open rings = OpenAI). Linking a dot to its counterpart uses the sentence ID.</p>
       <p>The actual test runs in 128 dimensions. At each saved step we fit an alignment on 280 pairs. For the other 120, we ask whether the correct sentence in the model’s map is among the ten nearest of those 120 candidates. The count rises from 13 to 117, with small reversals along the way. <a href="data/manifold_demo_data.json">Inspect the recorded frames</a>.</p>
     </details>
   </figure>

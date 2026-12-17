@@ -14,12 +14,46 @@ try {
   await page.setRequestInterception(true);
   page.on('request', req => /^https?:/.test(req.url()) && !req.url().startsWith(server.baseUrl + '/')
     ? req.abort() : req.continue());
-  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  const media = scheme => page.emulateMediaFeatures([
+    { name: 'prefers-reduced-motion', value: 'reduce' },
+    { name: 'prefers-color-scheme', value: scheme },
+  ]);
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  const cuePaper = () => page.$eval('#cue-scene', el =>
+    Array.from(el.getContext('2d').getImageData(0, 0, 1, 1).data));
+  const palette = () => page.evaluate(() => {
+    const css = getComputedStyle(document.documentElement);
+    const lab = !!document.querySelector('#theme-toggle');
+    const keys = lab
+      ? ['bg','surface','soft','stroke','stroke-strong','ink','ink-muted','ink-subtle','accent','gold']
+      : ['bg','surface','surface-well','rule','rule-strong','text','text-soft','text-faint','accent','brass'];
+    const button = document.querySelector('.theme-toggle');
+    const style = getComputedStyle(button);
+    return [...keys.map(k => css.getPropertyValue('--'+k).trim().toLowerCase()),
+      button.textContent.trim(), style.backgroundColor, style.borderColor, style.color, style.borderRadius];
+  });
+  const checkCanvas = async () => {
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const [r,g,b,a] = await cuePaper();
+    assert.equal(a,255);
+    assert.equal('rgb('+[r,g,b].join(', ')+')',background);
+  };
   const text = sel => page.$eval(sel, el => el.textContent.trim());
   const fit = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
     'Horizontal overflow at ' + page.viewport().width + 'px');
   for (const width of [375, 1280]) {
+    const initialTheme = width === 375 ? 'dark' : 'light';
+    const alternate = initialTheme === 'dark' ? 'light' : 'dark';
+    await media('light');
     await page.setViewport({ width, height: 820 });
+    await page.goto(server.baseUrl + '/papers/');
+    await page.waitForSelector('.theme-toggle');
+    assert.equal(await theme(),'dark');
+    const portal = { dark: await palette() };
+    await page.click('.theme-toggle');
+    await page.mouse.move(0,0);
+    portal.light = await palette();
+    if (initialTheme === 'dark') await page.evaluate(()=>localStorage.removeItem('coh-theme'));
     await page.goto(server.baseUrl + '/labs/the-platonic-manifold/');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForSelector('#model-choice:enabled');
@@ -32,9 +66,32 @@ try {
       assert.equal(await page.$eval('#heroBar [aria-pressed="true"]', el=>+el.dataset.step),i);
     }
     assert.match(await text('#heroStepCap'), /117 of 120/);
+    assert.equal(await theme(),initialTheme);
+    assert.deepEqual(await palette(),portal[initialTheme]);
+    await checkCanvas();
+    assert.equal(await page.$eval('#theme-toggle', el=>el.getAttribute('aria-label')), 'Switch to '+alternate+' mode');
+    assert.ok(await page.evaluate(()=>{
+      const mid = selector => {
+        const rect = document.querySelector(selector).getBoundingClientRect();
+        return rect.top + rect.height / 2;
+      };
+      return Math.abs(mid('.imprint') - mid('#theme-toggle')) < 2;
+    }),'The theme control and site title should fit on one row');
     await page.click('#map-topics [data-topic="0"]');
     await page.click('#map-example');
     assert.match(await text('#picked-text'), /dips in starlight/);
+    const beforeSwitch = await cuePaper();
+    await page.focus('#theme-toggle');
+    await page.keyboard.press('Enter');
+    assert.equal(await theme(),alternate);
+    assert.deepEqual(await palette(),portal[alternate]);
+    await checkCanvas();
+    assert.notDeepEqual(await cuePaper(),beforeSwitch,'Paused steering canvas stayed in the old theme');
+    assert.match(await text('#picked-text'), /dips in starlight/);
+    assert.equal(await text('#heroPlayBtn'),'Replay');
+    await page.click('#theme-toggle');
+    assert.equal(await theme(),initialTheme);
+    assert.deepEqual(await cuePaper(),beforeSwitch);
     await page.click('#clear-sentence');
     await page.click('[data-rank="top10"]');
     assert.match(await text('#rank-note'),/1,965/);
@@ -157,6 +214,13 @@ try {
     assert.match(await text('#liveReadout'), /shared words/);
     assert.equal(await page.$$eval('#liveNeighbors li', els => els.length), 3);
     await fit();
+    await media(alternate);
+    await page.reload();
+    await page.waitForSelector('#theme-toggle:not([hidden])');
+    assert.equal(await theme(),initialTheme,'Saved theme should override device settings after reload');
+    await page.goto(server.baseUrl + '/');
+    assert.equal(await theme(),initialTheme,'Portal should pick up the choice made in the essay');
+    await page.evaluate(()=>localStorage.removeItem('coh-theme'));
     await page.goto(server.baseUrl + guide.links.verification_prompt);
     await page.waitForFunction(() => document.querySelector('#agent-prompt-output')?.value.includes('Table 5'));
     assert.equal(await page.$eval('#agent-paper-select', el => el.value), 'the-platonic-manifold');

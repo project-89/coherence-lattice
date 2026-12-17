@@ -148,24 +148,37 @@
   const c=canvas.getContext('2d');
   // A paper diagram keeps the prompt, intervention site and readout still.
   // Only the substituted signal moves. The separate social film uses scene().
+  const diagram = {};
+  function updatePalette() {
+    const css = getComputedStyle(canvas);
+    const value = name => css.getPropertyValue('--' + name).trim();
+    const dark = document.documentElement.dataset.theme === 'dark';
+    Object.assign(diagram, {
+      bg:value('bg'), ink:value('ink'), grey:value('ink-muted'), teal:value('accent'),
+      rule:value('stroke'), rust:dark ? '#ff9979' : '#bc462c',
+      edge:dark ? '#506b77' : '#b5c8cc', node:dark ? '#88a3b2' : '#8aa1ac',
+      wire:dark ? '#506b77' : '#bccbcd', neuron:dark ? '#88a3b2' : '#98aab2'
+    });
+  }
+  updatePalette();
   function paper(t) {
-    const dark='#142b35',grey='#55646a',teal='#04786f',rust='#bc462c';
+    const {bg,ink,grey,teal,rust,edge,node,wire,neuron,rule} = diagram;
     const u=ease((t-4.45)/2.1),found=stage(t)>0;
-    c.fillStyle='#fff';c.fillRect(0,0,1000,700);
+    c.fillStyle=bg;c.fillRect(0,0,1000,700);
     label(c,'ILLUSTRATION    /    SAME PROMPT',500,41,27,grey);
-    label(c,'Which country is Kyoto in?',500,115,66,dark,460,serif);
+    label(c,'Which country is Kyoto in?',500,115,66,ink,460,serif);
     const locations=[[147,322],[268,347],[180,396],[175,251],[301,250],[384,305],[344,415],[243,430]];
     for(const [a,b] of [[0,1],[0,2],[0,3],[1,2],[2,7],[1,4],[4,3],[6,1],[4,5],[7,6],[1,5],[5,6]]) {
-      line(c,[locations[a],locations[b]],'#b5c8cc',3);
+      line(c,[locations[a],locations[b]],edge,3);
     }
-    for(const [x,y] of locations)dot(c,x,y,10,'#8aa1ac');
+    for(const [x,y] of locations)dot(c,x,y,10,node);
     for(let i=-2;i<=2;i++) {
       const y=347+i*40;
-      line(c,[[639,y],[873,y]],'#bccbcd',3);
-      for(let j=0;j<6;j++) dot(c,641+j*46,y,9,'#98aab2');
+      line(c,[[639,y],[873,y]],wire,3);
+      for(let j=0;j<6;j++) dot(c,641+j*46,y,9,neuron);
     }
     function mark(x,y,col) {
-      dot(c,x,y,25,'#fff');dot(c,x,y,21,col);dot(c,x,y,8,'#fff');
+      dot(c,x,y,25,bg);dot(c,x,y,21,col);dot(c,x,y,8,bg);
     }
     if(found){
       label(c,'Venice',268,201,44,teal,550);
@@ -178,11 +191,11 @@
     if(found)mark(268+465*u,347,teal);
     label(c,'Word map',256,517,38,grey);
     label(c,'Internal state',748,517,38,grey);
-    line(c,[[60,563],[940,563]],'#d6e0e1',2);
+    line(c,[[60,563],[940,563]],rule,2);
     label(c,'Answer',75,636,43,grey,470,sans,'left');
     label(c,'Japan',stage(t)<3?683:521,644,75,stage(t)<3?rust:grey,475,serif);
     if(stage(t)===3) {
-      label(c,'→',694,633,58,dark);label(c,'Italy',847,644,78,teal,490,serif);
+      label(c,'→',694,633,58,ink);label(c,'Italy',847,644,78,teal,490,serif);
     }
   }
   const $=id=>document.getElementById(id);
@@ -217,6 +230,7 @@
   control.onclick=()=>{if(!play && t>=7)t=0;play=!play;sync();draw();};
   motion.addEventListener('change',()=>{if(motion.matches){play=false;t=8;sync();draw();}});
   document.addEventListener('visibilitychange',sync);
+  document.addEventListener('themechange',()=>{updatePalette();draw();});
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.2}).observe(canvas);
   document.fonts.ready.then(draw);
   draw();sync();
