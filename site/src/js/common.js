@@ -622,6 +622,53 @@ export function renderMath(root = typeof document !== 'undefined' ? document.bod
   });
 }
 
+// KaTeX hides the visual equation from screen readers in favour of MathML.
+// Keep the notation intact. One real button per distinct term gives people
+// a larger touch target and a keyboard route outside the hidden spans.
+function readingKeys(legend, prompt, detail, symbols, definitions) {
+  legend.removeAttribute('aria-hidden');
+  legend.setAttribute('role','group');
+  legend.setAttribute('aria-label','Symbols in this equation');
+  legend.replaceChildren();
+  detail.setAttribute('aria-live','polite');
+  detail.setAttribute('aria-atomic','true');
+  prompt.textContent = 'Choose a symbol for its pronunciation and meaning.';
+  const seen = new Map();
+  for (const s of symbols) {
+    const id=s.dataset.symbol;
+    const info=definitions[id];
+    if (!info) continue;
+    if (!seen.has(id)) {
+      const key=document.createElement('button');
+      const role=['state','param','struct','op'].find(c=>s.classList.contains(c));
+      key.type='button';
+      key.className='reading-key eq-symbol '+role;
+      key.dataset.symbol=id;
+      key.textContent=s.textContent;
+      key.title=info.name;
+      key.setAttribute('aria-label',info.pronounce+' · '+info.name);
+      seen.set(id,key);
+      legend.append(key);
+    }
+    const key=seen.get(id);
+    s.addEventListener('click',() => key.click());
+  }
+  // A wide equation may extend off the edge of a phone. Reveal the first
+  // matching glyph without scrolling the page away from the explanation.
+  legend.closest('.reading-equation').addEventListener('coh:symbol-focus', e => {
+    if (!e.detail.active) return;
+    const glyphs=symbols.filter(s=>s.dataset.symbol===e.detail.symbol);
+    const display=glyphs[0]?.closest('.katex-display');
+    if (!display || display.scrollWidth<=display.clientWidth) return;
+    const view=display.getBoundingClientRect();
+    const rects=glyphs.map(el=>el.getBoundingClientRect());
+    if (!rects.some(r=>r.left>=view.left && r.right<=view.right)) {
+      display.scrollLeft+=rects[0].left-view.left+(rects[0].width-view.width)/2;
+    }
+  });
+  return [...seen.values()];
+}
+
 export function wireEquation(blockIdOrEl, symbolData = {}) {
   if (typeof document === 'undefined') return;
   const container = typeof blockIdOrEl === 'string'
@@ -686,12 +733,15 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
     // Store latest symbol map on container so re-calls update definitions without duplicating listeners
     container._eqSymbolMap = { ...(container._eqSymbolMap || {}), ...resolvedMap };
 
+    const reading = container.classList.contains('reading-equation');
     if (container.dataset.eqWired === 'true') {
+      if (reading) return true;
       // Still bind any newly rendered .eq-symbol nodes if KaTeX ran after an earlier call
       symbols.forEach((s) => attachSym(s));
       return true;
     }
     container.dataset.eqWired = 'true';
+    const controls = reading ? readingKeys(legend,prompt,detail,symbols,resolvedMap) : symbols;
 
     let activeEl = null;
 
@@ -763,7 +813,7 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
         ${linkHtml}
       `;
       detail.classList.add('visible');
-      if (prompt) prompt.style.display = 'none';
+      if (prompt && !reading) prompt.style.display = 'none';
       if (legend) legend.style.display = '';
       renderMath(detail);
       container.dispatchEvent(new CustomEvent('coh:symbol-focus', {
@@ -773,7 +823,7 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
     }
 
     function stepSymbol(currentEl, delta) {
-      const list = [...container.querySelectorAll('.eq-symbol[data-symbol]')];
+      const list = reading ? controls : [...container.querySelectorAll('.eq-symbol[data-symbol]')];
       if (list.length === 0) return;
       const idx = list.indexOf(currentEl);
       const nextIdx = ((idx < 0 ? 0 : idx) + delta + list.length) % list.length;
@@ -831,7 +881,7 @@ export function wireEquation(blockIdOrEl, symbolData = {}) {
       });
     }
 
-    symbols.forEach((s) => attachSym(s));
+    controls.forEach((s) => attachSym(s));
     return true;
   };
 

@@ -207,12 +207,20 @@ function runFramingUnitChecks() {
   });
 
   // Ground-truth & disclosure regex hardening unit checks
-  const m07 = GROUND_TRUTH_METRICS.find((m) => m.id === 'M07_LEAN_FRONTIER');
-  const m07Pat = m07?.patterns?.[0];
+  const m07 = GROUND_TRUTH_METRICS.find((m) => m.id === 'M07_LEAN_AXIOMS');
+  const hasLeanDisclosures = (text) => m07?.patterns.every((pattern) => pattern.test(text));
+  const basis = '[propext, Classical.choice, Quot.sound]';
+  const assumption = 'Foundation.Rung1.K_BKT';
   checks.push({
-    name: 'regex-unit-M07-frontier-57-boundary',
-    passed: Boolean(m07Pat && m07Pat.test('+57 nodes') && m07Pat.test('57 frontier') && !m07Pat.test('0.57') && !m07Pat.test('1957')),
-    detail: `M07 pattern=${m07Pat}`,
+    name: 'regex-unit-M07-axiom-basis-and-named-assumption',
+    passed: Boolean(
+      hasLeanDisclosures(`${basis} · assumed ${assumption}`) &&
+      hasLeanDisclosures(`${basis} · assumed KBKT`) &&
+      !hasLeanDisclosures(basis) &&
+      !hasLeanDisclosures(assumption) &&
+      !hasLeanDisclosures(`${basis} · BKT transition`)
+    ),
+    detail: `M07 patterns=${m07?.patterns}`,
   });
 
   const m10 = GROUND_TRUTH_METRICS.find((m) => m.id === 'M10_CRT_ROTATION');

@@ -29,7 +29,7 @@ export function archivedQuote(route, raw) {
     .match(/^\s*#\s+([^\r\n]+)\r?\n/)?.[1]?.trim();
   if (raw.split('class="reading-quotation"').length!==2) return null;
   for (const heading of new Set(['',title])) {
-    const quote = manuscriptQuote(bytes.toString(),files,heading);
+    const quote = manuscriptQuote(bytes.toString(),files,heading,doc.sha256);
     if (raw.includes(quote)) return quote;
   }
   return null;

@@ -90,6 +90,7 @@ export function archiveNote(paper) {
 
 // Each clarification accompanies one exact historical text. A revision
 // needs a new reading. No archival wording carries over to submissions.
+export const mindV4 = 'ef0c3039bac1667933b15e5d49a415712e735f116121cca04ba361d37b1a7848';
 const sourceNotes = new Map([
   // zero-nn-platonic-manifold
   ['9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec',
@@ -113,7 +114,7 @@ const sourceNotes = new Map([
   ['7066ea8410f95c8ec2754bc4109218ae8286c629581c334ce24f217d0f28c8eb',
     'The alarm has access to the compressed memory. Look for the two cases that look the same to that alarm and still lead to different decisions.'],
   // geometry-of-consciousness
-  ['ef0c3039bac1667933b15e5d49a415712e735f116121cca04ba361d37b1a7848',
+  [mindV4,
     'The preprint compares patterns in brain recordings with activity inside existing language models. Applying the same instrument to both says nothing by itself about what either one experiences.'],
   // zero-nn-neural-language-manifold
   ['f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',

@@ -4,13 +4,31 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Markdown from 'markdown-it';
 import katex from 'katex';
+import { mindV4 } from '../content/research/archive.mjs';
 
 const operations = new Map(Object.entries({
   '=':'Equals','≈':'Approx','≤':'AtMost','≥':'AtLeast','+':'Plus','−':'Minus',
   '→':'Arrow','⋅':'Product','∑':'Sum','∫':'Integral',
 }));
 
-function math(md) {
+// These glyphs refer to the five displays of one particular manuscript.
+// In the coupling rule I is a Bessel function. In the last definition a
+// different I denotes a proposed measure of capacity.
+const mindDisplays = [
+  { S:'struct Shape', Σ:'struct System', M:'struct Manifold', g:'struct Metric',
+    '∇':'op Connection', χ:'param Response', W:'struct SelfModel' },
+  { x:'state Unit', 'Π':'op Project', K:'param Bond', a:'state Amplitude', u:'state Input',
+    ξ:'state Noise', v:'state Vector', i:'param Site', j:'param Neighbour', ij:'param Pair' },
+  { K:'param Bond', ij:'param Pair', η:'param Pace', R:'op ResponseFactor', cos:'op Cos',
+    Δ:'op Difference', θ:'state Phase', r:'param Cost', I:'op Bessel' },
+  { ι:'struct Flux', t:'param Time', d:'op Rate', Φ:'struct Capital', γ:'state Path' },
+  { I:'struct Capacity', Σ:'struct System', E:'op Mean', u:'state Inputs', D:'struct Sample',
+    '∼':'op SampleFrom', Φ:'struct Capital', γ:'state Path', T:'param Duration' },
+];
+
+const mindSections = ['shape','motion','coupling','flux','capacity'];
+function math(md,displays) {
+  let displayIndex=0;
   md.inline.ruler.before('escape','paper_math',(state,silent) => {
     const {src,pos} = state;
     if (src[pos] !== '$' && src[pos] !== '\\') return false;
@@ -40,11 +58,22 @@ function math(md) {
       return '<code class="source-math">'+md.utils.escapeHtml(content)+'</code>';
     }
     if (!block) return html;
-    // Annotate only operators whose meaning is shared. Never reinterpret a
-    // paper's symbols using the terminology of a different field.
-    html=html.replace(/<span class="(mrel|mbin|mop|mord)([^"]*)"([^>]*)>([=≈≤≥+−→⋅∑∫])<\/span>/gu,
-      (_,t,more,attrs,op) => `<span class="${t}${more} eq-symbol op" data-symbol="read${operations.get(op)}"${attrs}>${op}</span>`);
-    return '<span class="math-block reading-equation">'+html+
+    // Only the visible KaTeX layer gets handlers. Preserve the entire
+    // original TeX annotation and MathML for assistive technology.
+    const anchor=displays[displayIndex] ? ` id="${mindSections[displayIndex]}"` : '';
+    const symbols=displays[displayIndex++] ?? {};
+    html=html.replace(/<span class="(mrel|mbin|mop|mord)([^"]*)"([^>]*)>([^<>]+)<\/span>/gu,
+      (span,t,more,attrs,glyph) => {
+        let role='op',key;
+        if (operations.has(glyph)) key='read'+operations.get(glyph);
+        else if (Object.hasOwn(symbols,glyph)) {
+          const [kind,name]=symbols[glyph].split(' ');
+          role=kind;
+          key='mindRead'+name;
+        } else return span;
+        return `<span class="${t}${more} eq-symbol ${role}" data-symbol="${key}"${attrs}>${glyph}</span>`;
+      });
+    return '<span class="math-block reading-equation"'+anchor+'>'+html+
       '<a href="#reading-scope" class="reading-boundary" data-epistemic-status="boundary">Source equation · Check scope ↑</a></span>';
   };
   // A display can also occur in a paragraph on its own.
@@ -76,9 +105,9 @@ function protectTableCells(text) {
   }).join('\n');
 }
 
-export function renderDocument(raw,files,esc,pageTitle='') {
+export function renderDocument(raw,files,esc,pageTitle='',sourceHash='') {
   const md = new Markdown({html:false,linkify:false,typographer:false,maxNesting:40});
-  math(md);
+  math(md,sourceHash===mindV4 ? mindDisplays : []);
   const toc = [];
   md.renderer.rules.heading_open = (tokens,i) => {
     const level = Math.min(6,Number(tokens[i].tag[1])+1);
@@ -118,8 +147,8 @@ export function renderDocument(raw,files,esc,pageTitle='') {
   return {html:safe(html),toc:toc.map(({id,title})=>({id,title:safe(esc(title))}))};
 }
 
-export function manuscriptQuote(raw,files,pageTitle) {
-  const {html,toc}=renderDocument(raw,files,Markdown().utils.escapeHtml,pageTitle);
+export function manuscriptQuote(raw,files,pageTitle,sourceHash) {
+  const {html,toc}=renderDocument(raw,files,Markdown().utils.escapeHtml,pageTitle,sourceHash);
   const contents=toc.length ? `<details class="reading-contents"><summary>In this document</summary><ol>${toc.map(h=>`<li><a href="#${h.id}">${h.title}</a></li>`).join('')}</ol></details>` : '';
   return `<div class="reading-quotation">${contents}<article class="reading-source" aria-label="Reading copy">${html}</article></div>`;
 }
@@ -129,9 +158,8 @@ export function readingPages(papers,dist,esc) {
     const {reading:r}=p;
     const filePath=path.join(dist,r.source);
     const files=JSON.parse(fs.readFileSync(path.join(dist,r.record),'utf8')).files;
-    const quote=manuscriptQuote(fs.readFileSync(filePath,'utf8'),new Set(files.map(f=>f.file)),p.title);
+    const quote=manuscriptQuote(fs.readFileSync(filePath,'utf8'),new Set(files.map(f=>f.file)),p.title,r.source_sha256);
     const note=r.annotation;
-    const doc = p.archive.kind === 'Findings report' ? 'Findings' : 'Manuscript';
     const back=`{{ROOT}}/papers/${p.slug}/`;
     const ledger=r.supplements.find(f=>f.role==='ledger');
     return {
@@ -144,7 +172,7 @@ export function readingPages(papers,dist,esc) {
           <a href="${back}">← Paper overview</a>
           <a href="{{ROOT}}${esc(r.source)}" download>Original Markdown ↓</a>
         </header>
-        <p class="edition-overline">${doc} · ${esc(p.version)} · ${esc(p.date)}</p>
+        <p class="edition-overline">${esc(p.archive.kind)} · ${esc(p.version)} · ${esc(p.date)}</p>
         <h1>${esc(p.title)}</h1>
         <p class="edition-credit">${esc(p.credit || p.authors.map(a=>a.name).join(', '))} · ${esc(p.license)}</p>
         <aside class="reading-scope" id="reading-scope">

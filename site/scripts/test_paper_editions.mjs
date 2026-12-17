@@ -9,6 +9,8 @@ import { digest, openSource, provenDeclarations, readJSON, readEditions, site, s
 import { paperSources, paperLocation, paperSource } from './paper_sources.mjs';
 import { renderDocument } from './paper_reader.mjs';
 import { archivedQuote } from '../qa/lib/archived_quote.mjs';
+import { SYMBOL_LEXICON } from '../src/js/equations.js';
+import { mindV4 } from '../content/research/archive.mjs';
 import { collectLibrary, compactPaperFeed } from './paper_library.mjs';
 import { TIERS } from './paper_manifest.mjs';
 
@@ -152,6 +154,26 @@ test('an evaluation bar or a code literal never costs a table its final conditio
   const example=renderDocument('```\n'+table+'\n```',new Set(),s=>s);
   assert.ok(example.html.replaceAll('&#36;','$').includes(table));
 });
+test('the five definitions use only their edition’s symbols and distinguish the two letters I',()=>{
+  const r=readJSON(output('/papers/geometry-of-consciousness/edition.json')).reading;
+  if (r.source_sha256!==mindV4) return;
+  const page=read(r.reader);
+  const displays=[...page.matchAll(/class="math-block reading-equation" id="([^"]+)">([\s\S]+?)<a href="#reading-scope"/g)];
+  assert.deepEqual(displays.map(d=>d[1]),['shape','motion','coupling','flux','capacity']);
+  const keys = d=>[...d[2].matchAll(/data-symbol="(mindRead\w+)"/g)].map(m=>m[1]);
+  assert.deepEqual(keys(displays[0]),['mindReadShape','mindReadSystem','mindReadManifold','mindReadMetric','mindReadConnection','mindReadResponse','mindReadSelfModel']);
+  assert.ok(keys(displays[2]).includes('mindReadBessel'));
+  assert.ok(keys(displays[4]).includes('mindReadCapacity'));
+  const used=new Set(displays.flatMap(keys));
+  assert.deepEqual(used,new Set(Object.keys(SYMBOL_LEXICON).filter(k=>k.startsWith('mindRead'))));
+  for(const key of used) {
+    const term=SYMBOL_LEXICON[key];
+    assert.ok(term.name && term.pronounce && term.description);
+    if(term.link) assert.ok(fs.existsSync(output(term.link.split('#')[0])),key);
+  }
+  const other=renderDocument('$$I(K)=M$$',new Set(),s=>s);
+  assert.ok(!other.html.includes('mindRead'));
+});
 test('only a reviewed historical source plus its exact scope note can count as a quotation',()=>{
   const {papers}=readJSON(output('/data/papers_catalog.json'));
   for(const p of papers.filter(p=>p.reading.reader)) {
@@ -166,6 +188,7 @@ test('only a reviewed historical source plus its exact scope note can count as a
     assert.equal(archivedQuote(route,page.replace(p.reading.annotation,'Changed note')),null);
     assert.equal(archivedQuote(route,page.replace('</article></div>','Changed statement</article></div>')),null);
     assert.equal(archivedQuote('/papers/'+p.slug+'/index.html',page),null);
+    assert.ok(page.includes('class="edition-overline">'+p.archive.kind+' · '),p.slug+' reading label');
     assert.ok(!quote.includes('reading-annotation'));
     assert.ok(!quote.includes('class="source-math"'),p.slug);
   }

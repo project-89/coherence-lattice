@@ -123,6 +123,8 @@ npm --prefix site test
 
 Staging writes proposed files in `site/content/editions/`. Review them on a portal PR. The central build validates local hashes even on a shallow checkout. The source verification command also compares the edition against the original commit, including declared receipts, when available. Use `npm --prefix site run papers:verify` with all sources to check the entire archive. Run `npm --prefix site run qa:papers` against the built portal with the QA dependencies installed to check the reading links and agent prompts. The interactive essay and major-discovery slot are editorial choices requiring a separate review.
 
+The older manuscripts keep their original wording, even when later work changed our interpretation. In a reading copy, put editorial qualifications above the source and link to later corrections. The page checks count terminology and claim matches in an annotated historical quotation separately from the portal’s own words. This requires a matching original document hash, exact rendered text and a visible reading note. Current submissions, introductions, captions and evidence summaries go through the standard editorial checks.
+
 Keep software pin changes separate when possible. For a gitlink update use `make site-all` with the exact pinned checkouts, `make site-check`, `node site/scripts/verify_paper_sources.mjs` and `make site-qa`. Preserve the new gitlinks and generated bundles together.
 
 ---

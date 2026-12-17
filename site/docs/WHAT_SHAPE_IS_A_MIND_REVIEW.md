@@ -10,6 +10,7 @@ Keep this as an invitation to challenge an instrument. A claim to have detected 
 
 - **Give the same nudge twice.** Move the push, scrub time and make the two turning rules agree. The dots depict a translated distribution. The line tracks its centre. There is no inference from recorded brain activity.
 - **Take two arrows home.** Walk a triangle on a sphere and a sheet. Change the angle between the two meridians, reverse the walk, or stop at a corner. The dial compares the beginning and end in the same tangent plane. The globe teaches transport. The later order test concerns two timed inputs to a dynamical system.
+- **Read the definition in the paper.** The essay leads to the first formula. Each symbol has a pronunciation, an explanation and, where useful, a path back to an experiment. The connection symbol leads back to the globe. The coupling rule and the definition of capacity use different meanings of the letter I. Each gets its own explanation. The notes apply only to the original edition.
 - **Try to fool the instrument.** Recount the original simulated trials under a different choice of checks. The paper page gives people and agents the same four ways in, including a challenge to invent a simpler imitation.
 
 The [essay](../src/labs/what-shape-is-a-mind.html), [curated paper page](../content/papers/06-geometry-of-consciousness.json) and [evidence edition](../content/editions/geometry-of-consciousness/edition.json) have different jobs. The essay teaches, the page states the limits and the edition preserves the source bytes. Start at `/labs/what-shape-is-a-mind.html`. Link to `#passive` for the sleep table or `#recount` for the switches.
@@ -43,7 +44,7 @@ All the additional controls in the last row are linear feedback loops. Removing 
 
 ## Reproduction and release
 
-From `site/` run `npm run build` and `npm test`. With the QA dependencies and Chrome, run `npm run qa:mind`. To render the share image from the actual nudge instrument, run `npm run qa:mind -- --cover` and rebuild. With the source repository present, compare the distributed bytes to Git using `npm run papers:verify -- --repo geometry-of-consciousness`.
+From `site/` run `npm run build` and `npm test`. With the QA dependencies and Chrome, run `npm run qa:mind` and `npm run qa:papers`. The second check compares symbol positions with the unannotated typesetting and opens the controls and links at phone width. To render the share image from the actual nudge instrument, run `npm run qa:mind -- --cover` and rebuild. With the source repository present, compare the distributed bytes to Git using `npm run papers:verify -- --repo geometry-of-consciousness`.
 
 The [mathematical and evidence tests](../scripts/test_mind_shape.mjs) cover the differential equation, constant spread, tangent transport, return angle, every choice of checks, recorded aggregate and published hashes. [Browser tests](../qa/mind_shape.mjs) cover small screens, touch, keyboard, light and dark themes, reduced motion, direct links, clipboard refusal and access without scripts. These checks do not rerun the original research.
 

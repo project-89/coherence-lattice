@@ -122,6 +122,25 @@ try {
   assert.match(brief,/Challenge .+ @ [0-9a-f]{40}/);
   assert.match(brief,/simpler system/);
   await fits('Paper detail and agent prompt');
+  await page.setViewport({width:375,height:820,hasTouch:true});
+  await page.goto(essay+'#question');
+  await settled();
+  await Promise.all([page.waitForNavigation(),click('#question a[href$="#shape"]')]);
+  assert.equal(page.url(),paper+'read/#shape');
+  const key=id=>'#shape button[data-symbol="mindRead'+id+'"]';
+  await page.waitForSelector(key('Connection'));
+  await page.focus(key('Connection'));
+  await page.keyboard.press('Enter');
+  assert.match(await read('#shape .eq-detail .pronounce'),/nabla/);
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.$eval(key('Response'),el=>document.activeElement===el),true);
+  assert.match(await read('#shape .eq-detail .description'),/gently/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.$('#shape .eq-detail.visible'),null);
+  await page.tap(key('Connection'));
+  await Promise.all([page.waitForNavigation(),click('#shape .eq-detail a')]);
+  assert.equal(page.url(),essay+'#journey');
+  await settled();
   await page.goto(paper+'read/');
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.$$eval('.paper-reader h1',els=>els.length),1);
@@ -132,7 +151,7 @@ try {
   assert.match(await read('#essay'),/220/);
   assert.equal(await page.$eval('#switchboard',el=>el.hidden),true);
   assert.deepEqual(issues,[]);
-  console.log('Pass · live play and pause, deep links, local reading copy, agent prompts, script-free sources');
+  console.log('Pass · live motion, essay to formula to globe by touch and keyboard, agent prompts, script-free sources');
 } finally {
   if(browser)await browser.close();
   await server.close();

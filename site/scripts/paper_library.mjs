@@ -231,7 +231,7 @@ export function compactPaperFeed(intro, papers, outro, summarize) {
     p => [
       `### ${p.number} · ${p.title}`,
       `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.revision?.slice(0,9) || p.version}`,
-      `- ${summarize(p.tldr || p.archive.question)}`,
+      `- ${summarize(p.archive?.question || p.tldr)}`,
       '',
     ].join('\n'),
     p => `- /papers/${p.slug}/ · ${p.title} · ${p.status_label}`,

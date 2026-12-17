@@ -10,7 +10,7 @@ const dist=new URL('../dist/',import.meta.url);
 const {papers}=JSON.parse(readFileSync(new URL('data/papers_catalog.json',dist)));
 const server=await startServer(fileURLToPath(dist));
 const issues=[];
-let browser, copies=0, prompts=0, equations=0;
+let browser, copies=0, prompts=0, equations=0, terms=0;
 try {
   ({browser}=await launchBrowser());
   const page=await browser.newPage();
@@ -72,12 +72,58 @@ try {
     if (p.reading.reader) {
       const result=await visit(p.reading.reader);
       assert.equal(result.source,p.reading.source,p.slug+' source download');
+      // The equation stays readable by MathML. Each distinct annotated
+      // symbol also has a real, legible control outside KaTeX's hidden layer.
+      const reader=await page.evaluate(()=>{
+        const problems=[], links=new Set();
+        let count=0;
+        for (const display of document.querySelectorAll('.reading-equation')) {
+          const glyphs=[...display.querySelectorAll('.katex .eq-symbol')];
+          const buttons=[...display.querySelectorAll('button.reading-key')];
+          if (new Set(glyphs.map(n=>n.dataset.symbol)).size!==buttons.length) problems.push('Missing key');
+          if (display.querySelector('[aria-hidden="true"] [tabindex="0"]')) problems.push('Hidden tab stop');
+          const positions=()=>glyphs.map(n=>{
+            const b=n.getBoundingClientRect();
+            return [b.left,b.top,b.width,b.height];
+          }).flat();
+          const a=positions();
+          for(const g of glyphs)g.classList.remove('eq-symbol');
+          const b=positions();
+          for(const g of glyphs)g.classList.add('eq-symbol');
+          if (a.some((n,i)=>Math.abs(n-b[i])>1)) problems.push('Annotation changes the typesetting');
+          for (const button of buttons) {
+            if (button.getAttribute('aria-pressed')!=='true') button.click();
+            const panel=display.querySelector('.eq-detail.visible');
+            if (!panel || !button.getAttribute('aria-label') || !panel.querySelector('.pronounce em')?.textContent
+              || !panel.querySelector('.description')?.textContent) problems.push(button.dataset.symbol+' missing definition');
+            if (Math.min(button.offsetWidth,button.offsetHeight)<36) problems.push('Small control '+button.dataset.symbol);
+            const link=panel?.querySelector('a');
+            if(link)links.add(link.pathname+link.hash);
+            const active=[...display.querySelectorAll('.katex-display .eq-symbol.active')];
+            const bounds=display.querySelector('.katex-display').getBoundingClientRect();
+            if (!active.some(el=>{
+              const b=el.getBoundingClientRect();
+              return b.left>=bounds.left-1 && b.right<=bounds.right+1;
+            })) problems.push('Selected term still off screen '+button.dataset.symbol);
+            count++;
+          }
+        }
+        return {count,problems,links:[...links]};
+      });
+      assert.deepEqual(reader.problems,[],p.slug+' equation interactions');
+      for(const href of reader.links) {
+        const destination=new URL(href,server.baseUrl);
+        const response=await fetch(destination);
+        assert.equal(response.status,200,href);
+        if (destination.hash) assert.ok((await response.text()).includes('id="'+destination.hash.slice(1)+'"'),href);
+      }
+      terms+=reader.count;
       copies++;
     }
   }
   assert.deepEqual(issues,[]);
   assert(equations>0,'No interactive equations found');
-  console.log('Pass · '+papers.length+' entries, '+copies+' manuscript readers, '+prompts+' local prompts, '+equations+' pages with clickable math');
+  console.log('Pass · '+papers.length+' entries, '+copies+' manuscript readers, '+prompts+' local prompts, '+equations+' pages with clickable math, '+terms+' manuscript symbol controls');
 } finally {
   if(browser)await browser.close();
   await server.close();
