@@ -9,6 +9,7 @@ Choose a path through [Coherence Lattice](../README.md). The papers and experime
 3. [The architecture](../RUNGS_ARCHITECTURE.md) connects the research areas. The [program map](../PROGRAM_MAP.md) traces individual claims to proofs and experiments.
 4. [The manifesto](MANIFESTO.md), [vision](VISION.md) and [applications](../NORTH_STAR_APPLICATIONS.md) describe what the project is trying to achieve.
 5. [The founding conversation](FOUNDING_CONVERSATION.md) preserves the two original reflections on a planetary intelligence and a shared inheritance, followed by [a note on the living world](FOUNDING_CONVERSATION.md#a-note-on-the-living-world).
+6. [Geometry of Number · Riemann and Euler](GEOMETRY_OF_NUMBER.md) follows a question from arithmetic to memory. What can we learn by disturbing a system when all its visible parts agree?
 
 ## Try the software
 

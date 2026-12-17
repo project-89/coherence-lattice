@@ -2,6 +2,15 @@
 
 Cross-repository index linking formal proofs, dynamical laws, empirical compression gates, and native geometric architectures. For a plain-English, non-authoritative map of how all three converging tracks fit into the 18-organ Living Mind architecture, see [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md).
 
+## [Geometry of Number · Riemann and Euler](docs/GEOMETRY_OF_NUMBER.md)
+
+**HYPOTHESIS** · A response can distinguish states that agree on every visible relation. The [research guide](docs/GEOMETRY_OF_NUMBER.md) connects the [common bond energy](foundation/Foundation/Rung0_Substrate/MotherPrimitive.lean) to two independent tests.
+
+| Track | What the observer gets | Decisive comparison |
+|---|---|---|
+| Riemann · PRELIMINARY / EXPLORATORY | Direction of motion and restoring pull after the hands reset | Compare the inferred timing offset with the internal strengths, then test whether opposite histories can give the same noisy readings. |
+| Euler · PROVEN (Lean 4) under a finite promise | Anonymous products and exact replies to additional questions | Compare fixed and adaptive questions and prove the minimum needed to identify every permitted table. |
+
 ## Coherence Ascent across the program
 
 The [Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md) is the shared **HYPOTHESIS**. Start with the [joint state and bond law](foundation/Foundation/Rung0_Substrate/JointCoherenceAscent.lean) and [Lean companion](docs/CoherenceAscent.lean) for the **PROVEN (Lean 4)** relationships between free, spectral, amplitude, driven and thermal capital. Each application needs its own premises and an independent test of the capability it claims.

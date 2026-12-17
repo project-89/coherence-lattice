@@ -19,6 +19,12 @@ In a living lattice, the parts change their state and their connections. [Lean p
 
 ---
 
+## [Geometry of Number · Riemann and Euler](docs/GEOMETRY_OF_NUMBER.md)
+
+**Can perfect agreement hide a difference?** Give each number a clock. If every hand points straight up, every product agrees, including every wrong answer. The [Geometry of Number](docs/GEOMETRY_OF_NUMBER.md) program asks what a gentle nudge or a carefully chosen question can reveal.
+
+**HYPOTHESIS** · Relationships can preserve distinctions in how a system responds after its visible state has reset. Riemann tests this in changing connections. Euler asks which missing products distinguish different arithmetic worlds. [Read the evidence, limits and open tests](docs/GEOMETRY_OF_NUMBER.md#technical-details--receipts).
+
 ## Start with The Platonic Manifold
 
 [Read the paper](site/public/papers/the-platonic-manifold.pdf) · [Explore the 400-sentence essay](https://lattice.project89.org/labs/the-platonic-manifold/) · [Inspect the formal registry](site/src/data/lean_foundation.json)
