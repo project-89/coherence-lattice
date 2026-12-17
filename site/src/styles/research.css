@@ -4,7 +4,8 @@
   --space: clamp(48px, 7vw, 92px);
   --column-gap: clamp(26px, 5vw, 76px);
 }
-.research-suite [id], #reproduce { scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.research-suite [id], #reproduce, #paper-eq-heading, #paper-concepts-heading,
+[aria-labelledby="paper-eq-heading"] .math-block { scroll-margin-top: calc(var(--topbar-h) + 20px); }
 .page .research-suite p { text-indent: 0; text-wrap: pretty; }
 .research-suite :is(h1,h2) em { color: var(--brass); font-weight: 410; }
 .research-suite h1 {

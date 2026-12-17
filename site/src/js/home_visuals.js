@@ -1546,116 +1546,13 @@ function initLabMetamaterial(canvas) {
   });
 }
 
-function initLabMindShape(canvas) {
-  // Large full-frame radiant 3D wireframe torus with multi-layered glowing (2, 3) manifold ribbon + wake tracer
+async function initLabMindShape(canvas) {
+  const {touchPreview} = await import('./mind/portrait.js');
+  const theme = () => ({dark:getTheme() !== 'light', paper:wellBg(getTheme() === 'light')});
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   mountExhibit(canvas, 480, 200, () => {
-    const R = 1.06;
-    const r = 0.43;
-    const torusPt = (u, v) => [
-      (R + r * Math.cos(v)) * Math.cos(u),
-      r * Math.sin(v),
-      (R + r * Math.cos(v)) * Math.sin(u),
-    ];
-
-    let yaw = 0.42;
-    let t = 0;
-
-    return (ctx, w, h, advance) => {
-      if (advance) {
-        yaw += 0.0052;
-        t += 0.025;
-      }
-      const isLight = getTheme() === 'light';
-      ctx.fillStyle = wellBg(isLight);
-      ctx.fillRect(0, 0, w, h);
-
-      const cx = w * 0.5;
-      const cy = h * 0.51;
-      // Generously zoomed full-frame torus
-      const focal = Math.min(w * 0.86, h * 2.10);
-      const pitch = 0.52;
-      const P = (pt) => proj3(pt, yaw, pitch, 3.55, focal, cx, cy);
-
-      // Subtle translucent torus wireframe + geodesic curvature bands
-      const nMeridians = 24;
-      for (let m = 0; m < nMeridians; m++) {
-        const u = (m / nMeridians) * Math.PI * 2;
-        ctx.strokeStyle = m % 4 === 0 ? palette.axis : palette.grid;
-        ctx.lineWidth = m % 4 === 0 ? 1.0 : 0.75;
-        ctx.beginPath();
-        for (let k = 0; k <= 24; k++) {
-          const v = (k / 24) * Math.PI * 2;
-          const pt = P(torusPt(u, v));
-          if (k === 0) ctx.moveTo(pt[0], pt[1]);
-          else ctx.lineTo(pt[0], pt[1]);
-        }
-        ctx.stroke();
-      }
-      const nParallels = 10;
-      for (let p = 0; p < nParallels; p++) {
-        const v = (p / nParallels) * Math.PI * 2;
-        ctx.strokeStyle = p % 5 === 0 ? palette.axis : palette.grid;
-        ctx.lineWidth = p % 5 === 0 ? 1.0 : 0.75;
-        ctx.beginPath();
-        for (let k = 0; k <= 44; k++) {
-          const u = (k / 44) * Math.PI * 2;
-          const pt = P(torusPt(u, v));
-          if (k === 0) ctx.moveTo(pt[0], pt[1]);
-          else ctx.lineTo(pt[0], pt[1]);
-        }
-        ctx.stroke();
-      }
-
-      // Multi-layered glowing (2, 3) braided manifold ribbon (3 parallel harmonic strands)
-      const STEPS = 150;
-      const strandOffsets = [-0.14, 0.0, 0.14];
-      if (!isLight) ctx.globalCompositeOperation = 'lighter';
-      for (let st = 0; st < strandOffsets.length; st++) {
-        const vOff = strandOffsets[st];
-        const isCenter = st === 1;
-        const pts = [];
-        for (let k = 0; k <= STEPS; k++) {
-          const s = (k / STEPS) * Math.PI * 2;
-          pts.push({ p: P(torusPt(2 * s, 3 * s + t * 0.35 + vOff)), s });
-        }
-        for (let k = 0; k < STEPS; k++) {
-          const a = pts[k];
-          const b = pts[k + 1];
-          const depth = (a.p[2] + b.p[2]) * 0.5;
-          const front = Math.max(0.20, Math.min(1, (4.7 - depth) / 2.2));
-          ctx.strokeStyle = phaseColor(a.s * 2 + t * 0.5 + st * 0.25, isLight, 1);
-          ctx.globalAlpha = (isCenter ? 0.30 + 0.70 * front : 0.14 + 0.36 * front);
-          ctx.lineWidth = isCenter ? 1.4 + 2.2 * front : 0.8 + 1.0 * front;
-          ctx.beginPath();
-          ctx.moveTo(a.p[0], a.p[1]);
-          ctx.lineTo(b.p[0], b.p[1]);
-          ctx.stroke();
-        }
-      }
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-
-      // Glowing orbital state tracer with fading multi-bead wake
-      const sparkS = (t * 0.44) % (Math.PI * 2);
-      for (let wIdx = 5; wIdx >= 0; wIdx--) {
-        const sWake = sparkS - wIdx * 0.055;
-        const sp = P(torusPt(2 * sWake, 3 * sWake + t * 0.35));
-        const fade = 1 - wIdx / 6;
-        if (!isLight && wIdx === 0) {
-          ctx.fillStyle = palette.orange;
-          ctx.globalAlpha = 0.35;
-          ctx.beginPath();
-          ctx.arc(sp[0], sp[1], 12, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 0.25 + 0.75 * fade;
-        ctx.fillStyle = wIdx === 0 ? palette.orange : palette.accent;
-        ctx.beginPath();
-        ctx.arc(sp[0], sp[1], 2.0 + 3.0 * fade, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
+    const paint = touchPreview(theme);
+    return (ctx, w, h, advance) => paint(ctx, w, h, advance && !still.matches);
   });
 }
 

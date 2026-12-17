@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Shape Is a Mind? · Coherence Lattice</title>
-  <meta name="description" content="Two clouds look identical. Nudge them and they turn opposite ways. Try three experiments about the geometry of a mind and the limits of our evidence.">
+  <meta name="description" content="Touch a ring of coupled clocks, cut two links and reverse two signals. Explore how we study the shape of possible responses and why our first test failed.">
   <link rel="canonical" href="{{SITE_ORIGIN}}/labs/what-shape-is-a-mind.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate" type="application/json" title="Paper, research ledger and data" href="../papers/geometry-of-consciousness/edition.json">
@@ -16,10 +16,10 @@
   <meta property="og:image" content="{{SITE_ORIGIN}}/labs/mind-shape/cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Two matching clouds respond to a nudge with spirals in opposite directions.">
+  <meta property="og:image:alt" content="Two rings receive the same touch. The response spreads in one and stops at the missing links in the other.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What Shape Is a Mind?">
-  <meta name="twitter:description" content="Three experiments about what a snapshot misses.">
+  <meta name="twitter:description" content="Touch one light. Which other lights change because you did?">
   <meta name="twitter:image" content="{{SITE_ORIGIN}}/labs/mind-shape/cover.png">
   <script>
     const html=document.documentElement;
@@ -30,6 +30,7 @@
     if(!html.dataset.theme) html.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   </script>
   <link rel="stylesheet" href="mind-shape/essay.css">
+  <script type="module" src="mind-shape/touches.js"></script>
   <script type="module" src="mind-shape/instruments.js"></script>
   <script type="module" src="mind-shape/evidence.js"></script>
 </head>
@@ -60,115 +61,95 @@
   <header class="lead">
     <p class="kicker">The Geometry of Consciousness <span>·</span> An interactive essay</p>
     <h1>What Shape Is <i>a Mind?</i></h1>
-    <p>If you could photograph every flicker of activity in a mind at once, what would you still be missing?</p>
+    <p>Touch one light. How far does the change travel?</p>
   </header>
 
-  <figure class="instrument first" id="nudge" aria-label="Two systems with the same resting distribution">
-    <div class="paired clouds">
+  <figure class="instrument first experiment" id="touch" aria-label="Touch two rings of coupled clocks">
+    <div class="paired rings">
       <div class="station first-station">
-        <canvas id="cloud-a" width="400" height="360" aria-label="System A. After the nudge its centre spirals counterclockwise."></canvas>
-        <span id="motion-a">A</span>
+        <canvas id="whole-ring" width="400" height="400" role="slider" tabindex="0" aria-label="Choose the light to touch on both rings, connected view" aria-valuemin="1" aria-valuemax="32" aria-valuenow="1" aria-describedby="touch-hint"></canvas>
+        <h3>Connected</h3>
       </div>
       <div class="station">
-        <canvas id="cloud-b" width="400" height="360" aria-label="System B. Its centre can spiral clockwise or follow the same rule as A."></canvas>
-        <span id="motion-b">B</span>
+        <canvas id="cut-ring" width="400" height="400" role="slider" tabindex="0" aria-label="Choose the light to touch on both rings, comparison view" aria-valuemin="1" aria-valuemax="32" aria-valuenow="1" aria-describedby="touch-hint"></canvas>
+        <h3 id="second-ring-label">Two links cut</h3>
       </div>
     </div>
     <div class="controls">
-      <button class="primary" type="button" data-play>Nudge both</button>
-      <input data-time type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub through the response">
+      <button class="primary" type="button" data-play>Touch both</button>
+      <input data-time type="range" min="0" max="252" value="0" step="1" aria-label="Time since the touch">
       <button type="button" data-reset>Reset</button>
     </div>
-    <figcaption class="observation" id="nudge-note" aria-live="polite">Two matching clouds. Where will their centres go?</figcaption>
+    <p class="observation" id="touch-note" aria-live="polite">Both rings of clocks get the same touch. Its effect travels between neighbours until a missing link stops it.</p>
     <div class="tuning">
-      <label for="push-angle">Direction <output for="push-angle" id="direction-value">0°</output></label>
-      <input id="push-angle" type="range" min="0" max="360" value="0" step="1">
-      <label class="check"><input type="checkbox" id="same-spin"> Match their turns</label>
+      <label class="check"><input type="checkbox" id="cut-links" checked> Cut two links</label>
+      <label class="check"><input type="checkbox" id="no-touch"> Try without a touch</label>
     </div>
-    <p class="caption">Mathematical illustration · Tap either cloud to choose the nudge, or use the direction slider.</p>
-    <noscript><p>Two clouds with the same spread can turn opposite ways. A single observation of their spread cannot tell you which way either will go.</p></noscript>
+    <figcaption class="caption" id="touch-hint">Tap a light or use the arrow keys. Colour shows what the touch changed.</figcaption>
   </figure>
 
   <article>
-    <p class="byline">From an essay by Michael Sharpe &amp; Claude <span>·</span> Updated research edition <a href="#sources">Sources ↓</a></p>
-    <p>A photograph can tell you where the water is. A leaf dropped into the river will tell you which way it flows.</p>
-    <p>In the experiment above you can drop the same leaf twice.</p>
-    <p>Each cloud shows the possible states of a very simple system. The dots show how common different states are. Give both systems the same push and follow the centres as they return to rest. One turns left. The other turns right. Their resting pictures agree perfectly.</p>
-    <p>Something similar can happen when we try to understand a mind. We can make an exquisite map of which parts of a brain are active together and still miss something as basic as <em>which way a change travels</em>.</p>
-    <p>Our research asks whether the way activity can move through a system might help us understand what makes experience possible. So far, our first attempt to measure that shape in people has failed. The failure changed the experiment.</p>
-    <details class="margin">
-      <summary>What the two clouds actually prove</summary>
-      <p class="tag">Proven (Lean 4) · A limit on one measurement</p>
-      <p>Covariance records how quantities vary together. In a family of linear systems with noise, you can change the circulating part of the motion while keeping the same stationary covariance and noise. The proof checks a matrix identity under explicit assumptions. It leaves open what a time series might reveal.</p>
-      <p>In this example, each cloud is a set of points drawn to represent the same round Gaussian distribution. The dots stand for probability density. The line tracks the mean after the push. Each mean shrinks exponentially while it rotates, with opposite signs for the turning speed. Matching their turns makes the lines coincide.</p>
-      <p><a href="../lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov">Inspect the theorem and its assumptions →</a></p>
+    <p class="byline">By Michael Sharpe &amp; Claude <span>·</span> Updated research edition <a href="#sources">Sources ↓</a></p>
+    <p>Watch the lights on the far side of the cuts. They’re still moving. How can you tell whether your touch had anything to do with it?</p>
+    <p>We get to do something extraordinary in a simulation. We can go back to the instant before you touched the ring, let time run again, and leave it alone.</p>
+    <p>Each ring above has an invisible twin. The hands turn in both. A light fills with colour only where your touch made a difference. Try taking the touch away. What keeps moving?</p>
+    <details class="light-lab margin" id="how-to-touch">
+      <summary>See the twins and move the cuts</summary>
+      <p class="tag">Teaching model · Genesis</p>
+      <p>Each light is a clock. Neighbours pull on each other’s hands, and the strength of that pull can change as they turn. For visibility, a touch turns one hand through a large angle. The paired slashes mark the two links we cut and keep apart.</p>
+      <div class="measurements" id="touch-measurements">
+        <h3>One clock beyond the cut</h3>
+        <p>Follow light <strong id="probe-number"></strong>, just past the clockwise boundary. The solid hand belongs to the trial you chose. The dashed hand belongs to its untouched twin. When the hands line up, the touch made no visible difference here.</p>
+        <div class="paired twins">
+          <div class="station first-station">
+            <span>Connected</span>
+            <canvas width="200" height="200" id="whole-hands" aria-label="The chosen clock and its twin on the connected ring"></canvas>
+            <span>Gap <span id="whole-tip"></span></span>
+          </div>
+          <div class="station">
+            <span id="probe-label">Two links cut</span>
+            <canvas width="200" height="200" id="cut-hands" aria-label="The same clock and its twin on the comparison ring"></canvas>
+            <span>Gap <span id="cut-tip"></span></span>
+          </div>
+        </div>
+        <label class="scrub" for="probe-time">Rewind the touch <input type="range" id="probe-time" min="0" max="252" step="1" value="0"></label>
+        <div class="fine-controls">
+          <label for="touch-site">Light to touch <output id="site-value" for="touch-site">1</output></label>
+          <input type="range" id="touch-site" min="1" max="32" value="1">
+          <label for="radius">Neighbours on each side <output id="radius-value" for="radius">1</output></label>
+          <input type="range" id="radius" min="0" max="8" value="1">
+        </div>
+        <p>Across all the clocks outside those boundaries at <span id="touch-tick"></span></p>
+        <div class="paired-numbers">
+          <span>Left <span id="whole-result"></span></span>
+          <span>Right <span id="cut-result"></span></span>
+        </div>
+        <p><a id="touch-lab" href="../genesis/?scene=response">Open the right ring in Genesis →</a></p>
+      </div>
+      <p>The gap is the straight-line distance between the tips of the hands. A gap of one equals the length of a hand. Across all clocks outside the two boundaries, we report the root mean square distance.</p>
+      <p>Back on the rings, follow a thread from the centre to the rim to see one clock’s swing over time. The rim shows the present. Colour amplifies small differences. The little triangle marks the light you chose.</p>
+      <p>Changing a setting repeats the comparison from the beginning. Restoring the links shows what would have happened had they stayed intact. Both untouched twins evolve under the same rules as their respective partners.</p>
+      <p>This is a model of how influence travels. The separate research protocol tests much more than that.</p>
     </details>
 
     <section id="question">
       <p class="kicker">The hypothesis</p>
-      <h2>A river and its bed</h2>
-      <p>Picture a river cutting a new channel. Each flood follows the land, and each flood leaves the land a little different. To understand the river you need both the path of the water and the shape that makes some paths possible.</p>
-      <p>Try the same distinction on yourself. You hear the opening notes of a tune you learned as a child. A moment later you can hear the next note in your head. Nobody played it.</p>
-      <p>The passage from one note to the next is a <strong>trajectory</strong>. All the ways your activity could have continued, the turns it could take, the places it could return to, belong to what we call its <strong>shape</strong>.</p>
-      <p>Our working preprint makes a bold proposal. Intelligence might have to do with what a system builds along its path. Conscious experience might depend on a particular kind of shape. We can look for features of that shape. We have no proof that possessing them implies an inner life.</p>
-      <p><a href="../papers/geometry-of-consciousness/read/#shape">Take the paper’s definition of shape apart, one symbol at a time →</a></p>
+      <h2>The note nobody played</h2>
+      <p>Hum a tune you know by heart. Stop one note before the end.</p>
+      <p><em>Did you hear it anyway?</em></p>
+      <p>Now sing that last note out of key. The very same sound might have gone unnoticed at the beginning of the song. Everything you heard along the way prepared you to hear it differently.</p>
+      <p>One performance traces a path through the possible states of a mind. What fascinates us is the shape of the possibilities around that path. What else might you have heard? What tiny change would have sent the melody somewhere new?</p>
+      <p>Our hypothesis is that something about the way those possibilities fit together matters for conscious experience. To study them, we need to find out what a system <em>would do</em> if something changed.</p>
+      <p><a href="../papers/geometry-of-consciousness/read/#shape">Explore the original definition of shape, one symbol at a time →</a></p>
     </section>
-
-    <section id="transport">
-      <p class="kicker">A geometric experiment</p>
-      <h2>Can a journey leave a trace?</h2>
-      <p>Carry an arrow around a triangle. Keep it level with the surface. When you reach a corner, change the way you walk without twisting the arrow in your hand.</p>
-      <p>You come home to exactly the place you left. <em>Will the arrow still point east?</em></p>
-    </section>
-  </article>
-
-  <figure class="instrument" id="journey" aria-label="Parallel transport around a globe and a flat triangle">
-    <div class="paired shapes">
-      <div class="station first-station">
-        <h3>On a globe</h3>
-        <canvas id="globe" width="400" height="390" aria-label="The arrow travels on great circles from the equator to the pole and back."></canvas>
-        <div class="dial" id="round-angle"><span aria-hidden="true"></span><output aria-label="Globe return angle">Start</output></div>
-      </div>
-      <div class="station">
-        <h3>On a sheet</h3>
-        <canvas id="sheet" width="400" height="390" aria-label="The arrow keeps a fixed direction on a flat sheet of paper."></canvas>
-        <div class="dial" id="flat-angle"><span aria-hidden="true"></span><output aria-label="Sheet return angle">Start</output></div>
-      </div>
-    </div>
-    <div class="controls">
-      <button type="button" class="primary" data-play>Carry the arrows</button>
-      <input data-time type="range" min="0" max="1000" value="0" step="1" aria-label="Position around the triangles">
-      <button type="button" id="next-corner">Next corner</button>
-      <button type="button" data-reset>Reset</button>
-    </div>
-    <figcaption id="travel-note" class="observation" aria-live="polite">Both arrows point east. Carry them around the loops.</figcaption>
-    <div class="tuning">
-      <label for="loop-width">Width <output id="width-value" for="loop-width">90°</output></label>
-      <input id="loop-width" type="range" min="20" max="125" value="90" step="5">
-      <label class="check"><input id="backward" type="checkbox"> Reverse the walk</label>
-    </div>
-    <p class="caption">Geometric illustration · The little dials compare directions at home, where both arrows started.</p>
-  </figure>
-
-  <article>
-    <p>On the sheet the arrow returns unchanged. On the globe it comes back turned. Make the loop narrower. Reverse the walk. See how much of the journey the arrow brings home.</p>
-    <p>Geometers call this <strong>holonomy</strong>. The rule for carrying a direction without turning it locally is called <strong>parallel transport</strong>. Following that rule all the way around can reveal the curvature of a surface from the inside.</p>
-    <details class="margin">
-      <summary>Why does a quarter turn appear?</summary>
-      <p>Start on the equator, walk a quarter of the way around the world, go to the North Pole and return along the original meridian. The triangle has three right angles. Their sum exceeds the flat triangle’s angle sum by a quarter turn. On a sphere that excess is the arrow’s rotation, with a sign set by the direction of travel.</p>
-      <p>The globe is projected onto a flat screen. The dials use the actual tangent vectors at the starting point. The drawing and the mathematical comparison answer different questions.</p>
-      <p><a href="../curriculum/gauge-holonomy/sections/01-parallel-transport.html">Learn to carry a direction over a curved surface →</a></p>
-    </details>
-    <p>Now imagine doing geometry in the space of possible activity. Suppose a system comes back to a familiar pattern. Does a small signal pass through it the same way as before? A difference could tell us something about its history.</p>
-    <p>A globe has curvature. A compass can respond to a disturbance. Neither fact tells us whether anything is felt. The hard part is turning a beautiful comparison into a test that an ordinary mechanism could fail.</p>
 
     <section id="first-test">
-      <p class="kicker">The first test · Falsified / retired</p>
+      <p class="kicker">The passive test · Falsified / retired</p>
       <h2>The imitation that fooled us</h2>
-      <p>In recordings of people asleep and awake, a measure of curvature appeared to distinguish deep sleep from both waking and REM sleep. It looked like the kind of difference we were looking for.</p>
+      <p>Our first approach was to watch. Could we tell something about experience from the shape traced out by brain activity alone? One measure of curvature seemed to distinguish deep sleep from both waking and REM sleep.</p>
       <p>Then we made an imitation. We gave a random signal much of the same pattern of variation across the recording channels. It reproduced nearly all the separation. A second comparison that preserved simple patterns over time also explained the apparent effect.</p>
       <p><strong>The difference was there. Our explanation for it had failed.</strong></p>
-      <p>That matters. A test can tell two recordings apart for reasons that have very little to do with the question we meant to ask.</p>
+      <p>That failure changed the experiment. Instead of waiting for the system to show us where it happens to go, we can give it a gentle push and compare the path it takes with the path it would otherwise have taken.</p>
 
       <details class="margin" id="passive">
         <summary>Which results failed, and which stayed open?</summary>
@@ -190,34 +171,225 @@
           <p>We took the direction from the original waking comparison for each measure. A negative fraction means the difference went the other way after the control. These are checks on the same discovery data.</p>
         </div>
         <p><a id="sleep-data" href="../papers/geometry-of-consciousness/files/nhd_rem_summary.json">Open the NHD-REM summary</a> · <a href="#sources">See the ledger</a></p>
+        <p><a href="../genesis/?scene=passive">Compare the passive measurements in Genesis →</a></p>
       </details>
 
       <details class="margin">
-        <summary>How did language models do?</summary>
+        <summary>What did the earlier language model tests find?</summary>
         <p class="tag">Research ledger · I-01 and T-01 through T-04</p>
         <p>The first instrument for measuring curvature failed its own calibration. Its replacement could distinguish known curved and flat examples in the tested simulations. We then used it on a small language model, GPT-2. The selected layers failed the curvature check. The tests for persistent loops and a working model of its own activity also came up short.</p>
         <p>Some trajectories did differ from those of shuffled models. For the Pythia model, none of the seven registered comparisons with a shuffled twin survived adjustment for testing several possibilities. Other comparisons gave mixed results. A model’s words alone cannot settle what it experiences.</p>
       </details>
     </section>
+    <details class="light-lab margin detour" id="snapshot">
+      <summary>Try it · What can a snapshot miss?</summary>
+      <p>Two clouds have the same shape at rest. Push both in the same direction. Can you tell which way each centre will turn from the picture you started with?</p>
+      <figure class="instrument" id="nudge" aria-label="Two systems with the same resting distribution">
+        <div class="paired clouds">
+          <div class="station first-station">
+            <canvas id="cloud-a" width="400" height="360" aria-label="System A. After the nudge its centre spirals counterclockwise."></canvas>
+            <span id="motion-a">A</span>
+          </div>
+          <div class="station">
+            <canvas id="cloud-b" width="400" height="360" aria-label="System B. Its centre can spiral clockwise or follow the same rule as A."></canvas>
+            <span id="motion-b">B</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary" type="button" data-play>Nudge both</button>
+          <input data-time type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub through the response">
+          <button type="button" data-reset>Reset</button>
+        </div>
+        <p class="observation" id="nudge-note" aria-live="polite">Two matching clouds. Where will their centres go?</p>
+        <div class="tuning">
+          <label for="push-angle">Direction <output for="push-angle" id="direction-value">0°</output></label>
+          <input id="push-angle" type="range" min="0" max="360" value="0" step="1">
+          <label class="check"><input type="checkbox" id="same-spin"> Match their turns</label>
+        </div>
+        <noscript><p>Two clouds with the same spread can turn opposite ways. A single observation of their spread cannot tell you which way either will go.</p></noscript>
+        <figcaption class="caption">Mathematical illustration · Tap either cloud to choose the nudge, or use the direction slider.</figcaption>
+      </figure>
+      <p>The dots represent the spread of possible states in a simple mathematical model. The two systems can have exactly the same spread and still circulate in opposite directions. A photograph can tell you where the water is. Drop a leaf in the river to learn which way it flows.</p>
+      <details class="margin">
+        <summary>What the mathematics proves</summary>
+        <p class="tag">Proven (Lean 4) · A limit on one measurement</p>
+        <p>Covariance records how quantities vary together. In a family of linear systems with noise, you can change the circulating part of the motion while keeping the same stationary covariance and noise. The proof checks a matrix identity under explicit assumptions. It leaves open what a time series might reveal.</p>
+        <p>In this example, each cloud is a set of points drawn to represent the same round Gaussian distribution. The dots stand for probability density. The line tracks the mean after the push. Each mean shrinks exponentially while it rotates, with opposite signs for the turning speed. Matching their turns makes the lines coincide.</p>
+        <p><a href="../lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov">Inspect the theorem and its assumptions →</a></p>
+      </details>
+    </details>
+
+    <details class="light-lab margin detour" id="transport">
+      <summary>Try it · Why we first looked for curvature</summary>
+      <p>The original paper asked whether a journey through a space of possible activity could leave a trace. A globe gives us a way to see how that can happen.</p>
+      <p>Carry an arrow around a triangle. Keep it level with the surface. At each corner, change the way you walk without twisting the arrow in your hand. When you arrive home, will it still point east?</p>
+      <figure class="instrument" id="journey" aria-label="Parallel transport around a globe and a flat triangle">
+        <div class="paired shapes">
+          <div class="station first-station">
+            <h3>On a globe</h3>
+            <canvas id="globe" width="400" height="390" aria-label="The arrow travels on great circles from the equator to the pole and back."></canvas>
+            <div class="dial" id="round-angle"><span aria-hidden="true"></span><output aria-label="Globe return angle">Start</output></div>
+          </div>
+          <div class="station">
+            <h3>On a sheet</h3>
+            <canvas id="sheet" width="400" height="390" aria-label="The arrow keeps a fixed direction on a flat sheet of paper."></canvas>
+            <div class="dial" id="flat-angle"><span aria-hidden="true"></span><output aria-label="Sheet return angle">Start</output></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="primary" data-play>Carry the arrows</button>
+          <input data-time type="range" min="0" max="1000" value="0" step="1" aria-label="Position around the triangles">
+          <button type="button" id="next-corner">Next corner</button>
+          <button type="button" data-reset>Reset</button>
+        </div>
+        <p id="travel-note" class="observation" aria-live="polite">Both arrows point east. Carry them around the loops.</p>
+        <div class="tuning">
+          <label for="loop-width">Width <output id="width-value" for="loop-width">90°</output></label>
+          <input id="loop-width" type="range" min="20" max="125" value="90" step="5">
+          <label class="check"><input id="backward" type="checkbox"> Reverse the walk</label>
+        </div>
+        <figcaption class="caption">Geometric illustration · The little dials compare directions at home, where both arrows started.</figcaption>
+      </figure>
+      <p>On the sheet the arrow returns unchanged. On the globe it comes back turned. Make the loop narrower. Reverse the walk. See how much of the journey the arrow brings home.</p>
+      <p>Geometers call this <strong>holonomy</strong>. The rule for carrying a direction without turning it locally is called <strong>parallel transport</strong>. Following that rule all the way around can reveal the curvature of a surface from the inside.</p>
+      <details class="margin">
+        <summary>Why does a quarter turn appear?</summary>
+        <p>Start on the equator, walk a quarter of the way around the world, go to the North Pole and return along the original meridian. The triangle has three right angles. Their sum exceeds the flat triangle’s angle sum by a quarter turn. On a sphere that excess is the arrow’s rotation, with a sign set by the direction of travel.</p>
+        <p>The globe is projected onto a flat screen. The dials use the actual tangent vectors at the starting point. The drawing and the mathematical comparison answer different questions.</p>
+        <p><a href="../curriculum/gauge-holonomy/sections/01-parallel-transport.html">Learn to carry a direction over a curved surface →</a></p>
+      </details>
+      <p>The globe teaches a geometric idea. To study how one event changes the response to another, we now use the <a href="#new-test">two-touch experiment</a> below.</p>
+    </details>
 
     <section id="new-test">
-      <p class="kicker">The next experiment · Preliminary / exploratory</p>
-      <h2>Ask the system to answer by changing</h2>
-      <p>Return to the two clouds. The crucial information was in how each one moved after the same nudge. We are now studying the response to a controlled disturbance and comparing it with what happens when the disturbance is withheld.</p>
-      <p>First we need a way to catch impostors. We built simulated systems with particular kinds of feedback, then built others that could imitate parts of their behaviour. Even a simple circuit can ring for a long time.</p>
-      <p>Below, each mark is one recorded run. A run passes only when it meets every selected condition. <em>Which check would you take away?</em></p>
+      <p class="kicker">The new question</p>
+      <h2>Did the first touch change the response to the second?</h2>
+      <p>Give one clock, A, a turn. Wait a moment and turn its neighbour, B. Now rewind to the very beginning and give B the first turn. What happens at A?</p>
+      <p>There’s a trap here. When A goes first, it has longer to turn. Even a system that simply adds the two responses can draw two different lines.</p>
+      <p>Try the <strong>linear control</strong>. Then subtract what each touch did on its own, at exactly the time it occurred. What’s left?</p>
+    </section>
+  </article>
+
+  <figure class="instrument experiment" id="order" aria-labelledby="order-heading">
+    <h3 id="order-heading">The order of two touches</h3>
+    <fieldset class="choice">
+      <legend class="sr-only">How neighbouring clocks interact</legend>
+      <label><input type="radio" name="response-rule" value="living" checked>Adaptive links</label>
+      <label><input type="radio" name="response-rule" value="linear">Linear control</label>
+      <label><input type="radio" name="response-rule" value="sine">Fixed sine</label>
+    </fieldset>
+    <div class="chart-key">
+      <span id="trace-title">Total response at A</span>
+      <span class="ab">A then B</span>
+      <span class="ba">B then A</span>
+    </div>
+    <canvas id="two-pulses" width="810" height="272" role="img" aria-label="Change of angle at A over time when the same two touches arrive in opposite orders" aria-describedby="order-note"></canvas>
+    <div class="order-tools">
+      <label class="check"><input type="checkbox" id="subtract">Subtract single touches</label>
+      <div class="lag">
+        <label for="interval">Delay</label>
+        <input id="interval" type="range" min="0" max="32" step="1" value="18">
+        <output id="lag-value" for="interval">18 steps</output>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="primary" type="button" data-play>Play both</button>
+      <input data-time type="range" min="0" max="132" value="132" step="1" aria-label="Time in the two-touch experiment">
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <p class="observation" id="order-note" aria-live="polite">The linear control gives two different paths. Both collapse to zero once we account for the separate touches.</p>
+    <figcaption class="caption">Teaching model · Set the delay to zero to take away the order.</figcaption>
+  </figure>
+
+  <article>
+    <p>In the linear control, the two lines fall together at zero. Now keep the subtraction on and choose <strong>Adaptive links</strong>. The two paths open up again. The first touch changed the conditions the second one met.</p>
+    <p>Does that mean the ring learned? Try <strong>Fixed sine</strong>. Even with the links held fixed, the pull between two hands still depends on their angle. That alone can make the order matter.</p>
+    <details class="margin" id="subtraction">
+      <summary>Why does this take seven copies?</summary>
+      <p>We start with one untouched ring. Four more each get a single touch, either A or B, early or late. The last two get both touches in opposite orders.</p>
+      <p>We measure each response against the untouched ring. For A then B, subtract the response to A alone early and B alone late. Do the same for B then A. Any gap left between the results tells us that the two touches interacted differently in the two orders.</p>
+      <div class="measurements" id="order-measurements">
+        <p><span id="order-reading">Total response at A</span> in radians, step <span id="order-tick"></span></p>
+        <div class="paired-numbers">
+          <span>A then B <span id="ab-turn"></span></span>
+          <span>B then A <span id="ba-turn"></span></span>
+        </div>
+        <p>Root mean square gap across the ring <strong id="order-gap"></strong> radians</p>
+        <p><a id="order-lab" href="../genesis/?scene=sequence">Open this comparison in Genesis →</a></p>
+      </div>
+      <p>We keep counting turns past a full revolution. A shared vertical scale fits both traces for the selected experiment. We show differences below a trillionth of a radian as zero. <a href="../papers/geometry-of-consciousness/#paper-eq-heading">Explore the subtraction, one symbol at a time →</a></p>
+      <p class="tag">Proven (Lean 4) · Linear superposition</p>
+      <p>For a linear response to added signals the interaction cancels exactly. <a href="../lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes">Inspect the identity and its assumptions →</a></p>
+      <p>This illustration uses a deterministic ring. The <a href="../papers/geometry-of-consciousness/files/perturbational-v09.md">research protocol</a> compares repeated noisy trials, samples many pairs of sites and checks that the late effect repeats in independent groups of trials.</p>
+    </details>
+
+    <section id="return">
+      <p class="kicker">A harder question</p>
+      <h2>Can a change come back to the part that made it?</h2>
+      <p>Suppose you hear yourself singing a little flat. You raise your pitch, and now you hear a different note. Your estimate of what you’re doing has changed what you do. And what you do has changed your estimate.</p>
+      <p>We can look for a loop like that inside a simulation. Call the part that tracks the system its <em>monitor</em>. Call the rest its <em>body</em>.</p>
+      <p>First ask if the monitor helps predict the body’s next move. Then disturb the monitor. Does the body change course? Does that change travel back and alter the monitor again?</p>
+      <p>There’s a way to catch a false return. Repeat the disturbance while holding the body to its undisturbed path. Whatever lingers in the monitor then can’t be credited to a journey through the body.</p>
+    </section>
+  </article>
+
+  <figure class="instrument circuit" id="circuits" aria-labelledby="circuit-heading" hidden>
+    <h3 id="circuit-heading">Which way can influence travel?</h3>
+    <fieldset class="choice">
+      <legend class="sr-only">Select a recorded simulation design</legend>
+      <label><input type="radio" name="design" value="observer" checked>Observer only</label>
+      <label><input type="radio" name="design" value="linear">Linear loop</label>
+      <label><input type="radio" name="design" value="adaptive">Adaptive loop</label>
+    </fieldset>
+    <svg viewBox="0 0 480 163" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--a)"/></marker>
+        <marker id="other-tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--b)"/></marker>
+      </defs>
+      <circle cx="80" cy="81" r="57" fill="var(--sea)" stroke="var(--a)"/>
+      <circle cx="400" cy="81" r="57" fill="var(--sand)" stroke="var(--b)"/>
+      <text x="80" y="87">Body</text>
+      <text x="400" y="87">Monitor</text>
+      <path class="route track" d="M137 58 Q240 4 343 58" marker-end="url(#tip)"/>
+      <text x="240" y="60" class="action">observation</text>
+      <g class="steer">
+        <path class="route" d="M343 104 Q240 158 137 104" marker-end="url(#other-tip)"/>
+        <text x="240" y="111" class="action">steering</text>
+      </g>
+      <g class="blocked">
+        <path d="M343 104 Q300 126 253 130 M227 130 Q180 126 137 104" stroke="var(--muted)" stroke-dasharray="4 6" fill="none"/>
+        <path d="M234 124l12 12m0-12l-12 12" stroke-width="2.5" stroke="var(--b)" fill="none"/>
+        <text x="240" y="111" class="action">no return path</text>
+      </g>
+    </svg>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="observation" id="circuit-note"></p>
+      <div class="circuit-scores">
+        <span>Self-model check <b id="self-count"></b></span>
+        <span>All four checks <b id="all-count"></b></span>
+      </div>
+    </div>
+    <figcaption class="caption">Preliminary / exploratory · Arrows show the wiring. Counts come from separate sets of recorded simulations. Each design differs in more than its wiring.</figcaption>
+  </figure>
+
+  <article>
+    <section id="calibration">
+      <p class="kicker">Preliminary / exploratory · Synthetic calibration</p>
+      <h2>Try to fool the test</h2>
+      <p>A linear loop passed the self-model check on every run shown here. The check on the order of two touches caught it. A monitor that could only watch slipped through the other three checks.</p>
+      <p>That’s why the proposed test asks all four questions of the <em>same system</em>. Each dot below is one recorded run. Remove a question and see what slips through.</p>
     </section>
   </article>
 
   <figure class="recount" id="recount" aria-labelledby="calibration-heading">
-    <h3 id="calibration-heading">Can an imitation get through?</h3>
+    <h3 id="calibration-heading">Which questions earn their place?</h3>
     <p class="caption">Synthetic systems only · Switch off a check to recount the original runs.</p>
     <div id="switchboard" hidden>
       <fieldset class="switches">
         <legend class="sr-only">Require each selected check</legend>
-        <label><input type="checkbox" name="gate" value="L_poised" checked><span><b>Does it return?</b> Look for feedback that lasts after the input ends.</span></label>
-        <label><input type="checkbox" name="gate" value="late_C_pass" checked><span><b>Is there variety?</b> Look for distinct responses after the first wave has passed.</span></label>
-        <label><input type="checkbox" name="gate" value="S_pass" checked><span><b>Does it model itself?</b> A part must help predict the system and influence it in turn.</span></label>
+        <label><input type="checkbox" name="gate" value="L_poised" checked><span><b>Does the change last?</b> Look for a response that lasts beyond the first wave, then gradually fades.</span></label>
+        <label><input type="checkbox" name="gate" value="late_C_pass" checked><span><b>Is there variety?</b> Do several distinct patterns survive, or is a single rhythm doing all the work?</span></label>
+        <label><input type="checkbox" name="gate" value="S_pass" checked><span><b>Does the loop close?</b> A monitor must help predict the body, steer it and receive an effect back through it.</span></label>
         <label><input type="checkbox" name="gate" value="F_pass" checked><span><b>Does order matter?</b> Reverse two inputs and look for an interaction that simple addition cannot explain.</span></label>
       </fieldset>
       <div class="score-head">
@@ -242,28 +414,33 @@
       <span class="sr-only" id="score-live" role="status"></span>
     </div>
     <p id="no-scores">Read the results and follow the links below to see each recorded run.</p>
-    <figcaption>Each row is one setup repeated with different random seeds. A filled mark passes your rule. A hollow mark fails it. Changing the rule reuses the same data.</figcaption>
+    <figcaption>Each row is one setup repeated with different random seeds. A dot combines the checks for that setup and seed. A filled mark passes your rule. A hollow mark fails it. Changing the rule reuses the same data.</figcaption>
   </figure>
 
   <article>
     <p>With all four checks in place, <strong>98 of 100</strong> runs built to pass did so. Across <strong>220</strong> control runs, none slipped through. Two intended cases failed in the weak, noisy setting.</p>
     <p>Take away the check on order and a linear feedback loop gets through. Take away the check on variety and the count stays the same. That last result gives us a good reason to design more demanding controls.</p>
+    <p>Even a one-way chain carried information about the order of earlier inputs. It never passed the four checks together. That’s why we score the ability to remember an order separately from the way influence travels through a system.</p>
     <p>We knew how we had built these systems. We have no independent way of knowing whether any of them felt anything. That distance between a working instrument and an answer about experience is the central difficulty of the research.</p>
     <details class="margin">
       <summary>How did the question change?</summary>
       <p>The original preprint proposed four features of a shape. A system would need loops that cannot simply shrink to a point, a change of orientation around some paths, a balance between stability and sensitivity, and an internal model that helps predict and affect the system’s own behaviour.</p>
       <p>The later protocol asks four related questions about responses over time. Its order test compares two sequences of inputs after accounting for the single inputs. The globe illustrates geometric transport. It does not run that test. Even a fixed nonlinear circuit can respond differently to different orders.</p>
-      <p>The researchers measure a separate ability to carry information along a path. It plays no part in deciding whether these four checks pass. A test of competence and a claim about experience need separate evidence.</p>
-      <p>The simulated trials share designs and seeds. A zero count here offers no guarantee on new systems. The feedback estimate can also miss slow rhythms in noise. The proposed link to conscious experience remains a hypothesis.</p>
+      <p>The one-way chain passed the separate task of carrying information about earlier inputs in all 20 of its runs. It failed the four checks together in all 20.</p>
+      <p>The simulated trials share designs and seeds. A zero count here offers no guarantee on new systems. The estimate of how long activity persists can miss slow rhythms in noise.</p>
+      <p><strong>What remains open.</strong> The ledger retires the passive approach under F3. The new proposal, F3b, has passed a calibration on simulations. The ledger reports no test of the complete rule on human brains or language models. The proposed link to experience is a hypothesis.</p>
       <p><a href="../papers/geometry-of-consciousness/files/perturbational-v09.md">Read the full test protocol</a> · <a id="synthetic-data" href="../papers/geometry-of-consciousness/files/v09_oos_calibration_v2_summary.json">Inspect each simulation run</a></p>
     </details>
+
+    <p><a id="decoys-lab" href="../genesis/?scene=decoys">Take this rule into Genesis →</a></p>
 
     <section class="end" id="invitation">
       <p class="kicker">An open question</p>
       <h2>Where does a mind end?</h2>
-      <p>When two musicians play together, each anticipates the other. A hesitation in one pair of hands changes what the other pair does next. A rhythm emerges that neither player could sustain alone.</p>
+      <p>Return to the last note of the song. This time imagine you’re playing it with someone else. You hesitate. Your partner holds the chord a little longer. You hear the extra space and decide to leave the note unsung.</p>
       <p>Where would you look for the boundary of the system? Which connections belong to each musician, and which come into being only while they play together?</p>
-      <p>We can begin to ask what happens when a connection is interrupted and restored. We can ask how much each part understands of its own motion. Whether there is anyone there to experience the music as a whole is a further question.</p>
+      <p>We can ask which possibilities disappear when the players can no longer hear one another. We can open the connection again and listen for what returns.</p>
+      <p>Whether there is anyone there to experience the music as a whole is a question we still don’t know how to answer.</p>
       <p class="closing">Can you build something simple enough to understand completely, yet rich enough to fool every one of our checks?</p>
       <a class="primary" href="../papers/geometry-of-consciousness/#participate">Take up the challenge <span aria-hidden="true">→</span></a>
     </section>
@@ -276,7 +453,8 @@
         <li><a href="../papers/geometry-of-consciousness/read/">Preprint v4.0</a> · The original proposal</li>
         <li><a href="../papers/geometry-of-consciousness/files/CLAIM_LEDGER_v4.md">Research ledger through v4.5</a> · See B-08 and I-06</li>
         <li><a href="../papers/geometry-of-consciousness/edition.json">Edition and data for agents</a> · File hashes and tasks</li>
-        <li><a href="../mind/sections/03-criteria-c1-c4.html">Guided lesson</a> · Follow the tests in detail</li>
+        <li><a href="../papers/geometry-of-consciousness/files/perturbational-v09.md">Perturbation protocol v0.9</a> · The current measurements</li>
+        <li><a href="../mind/sections/03-criteria-c1-c4.html">Guided lesson</a> · From the early tests to the new experiments</li>
         <li><a href="../lean/explorer.html?node=Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov">Lean proof</a> · A limit on static covariance</li>
       </ul>
       <p>Text and figures CC BY 4.0 · Code AGPL-3.0-only</p>

@@ -11,23 +11,23 @@
   "status_class": "hypothesis",
   "status_label": "HYPOTHESIS · FALSIFIED / RETIRED passive test",
   "title": "The Geometry of Consciousness",
-  "subtitle": "Could the ways a system can change help explain conscious experience?",
-  "plain_hook": "Two systems can look identical at rest and turn opposite ways after a nudge. Try it, then see how an imitation fooled our first test.",
+  "subtitle": "Can we learn something about experience by changing one thing and watching what follows?",
+  "plain_hook": "Turn one clock. Where does the change travel? Cut two links and find out.",
   "plain_concepts": [
     {
       "heading": "The next note",
-      "body": "Hum the first notes of a song. The path you take is one melody. All the ways you could carry on give a sense of what we mean by shape. Could the shape of activity in a brain tell us anything about experience?"
+      "body": "Hum a tune and leave out the last note. Did you hear it anyway? One melody traces a path. The preprint asks whether experience depends on the shape of all the paths you could have taken."
     },
     {
       "heading": "What fooled us",
       "body": "A measure of curvature seemed to distinguish deep sleep from waking and REM sleep. Random signals that preserved the way recording channels varied together reproduced nearly all of that difference. We withdrew the interpretation."
     },
     {
-      "heading": "What a nudge can reveal",
-      "body": "Compare two systems after the same small push. Does the effect return? Does changing the order of two pushes change the response? Our new checks can reject some convincing imitations in simulations. What that tells us about consciousness is open."
+      "heading": "What changed because of us?",
+      "body": "In a simulation we can go back and see what would have happened without our touch. We can even ask whether the first touch changed how the second one landed. The later protocol turns that idea into a test."
     }
   ],
-  "visual_caption": "Illustration · Carry the orange arrow around the ring without twisting it. Back at the starting point, it sits a quarter turn from the grey arrow. The turn depends on the path.",
+  "visual_caption": "Teaching model · Each clock has a twin that nobody touched. Colour shows the difference. On the right, two missing links contain the change.",
   "pdf_url": "",
   "tldr": "The preprint proposes that conscious experience might depend on the geometry of possible activity. The later research ledger, through v4.5, records where our measurements fell short. Controls explained the apparent sleep effect. A new protocol asks how activity responds to a disturbance. Its results so far concern simulated systems with known designs. They cannot establish who or what has an inner life.",
   "metrics": [
@@ -53,10 +53,12 @@
     }
   ],
   "core_equation_id": "eq-paper-goc",
-  "core_equation_badge": "GEOMETRY · PARALLEL TRANSPORT",
+  "core_equation_badge": "PROTOCOL v0.9 · TWO TOUCHES",
   "core_equation_badge_class": "hypothesis",
-  "core_equation_tex": "\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} = \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right)",
+  "core_equation_tex": "\\begin{aligned} \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol state}{\\Delta_{AB}}} &\\htmlData{symbol=readEquals}{\\htmlClass{eq-symbol op}{=}} \\htmlData{symbol=mindBoth}{\\htmlClass{eq-symbol struct}{X_{AB}}} \\htmlData{symbol=readMinus}{\\htmlClass{eq-symbol op}{-}} \\htmlData{symbol=mindEarly}{\\htmlClass{eq-symbol param}{X_{A0}}} \\\\[1.05em] &\\quad \\htmlData{symbol=readMinus}{\\htmlClass{eq-symbol op}{-}} \\htmlData{symbol=mindLate}{\\htmlClass{eq-symbol param}{X_{B1}}} \\htmlData{symbol=readPlus}{\\htmlClass{eq-symbol op}{+}} \\htmlData{symbol=mindQuiet}{\\htmlClass{eq-symbol struct}{X_{\\emptyset}}} \\\\[1.1em] \\htmlData{symbol=order_gap}{\\htmlClass{eq-symbol state}{C_{AB}}} &\\htmlData{symbol=readEquals}{\\htmlClass{eq-symbol op}{=}} \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol state}{\\Delta_{AB}}} \\htmlData{symbol=readMinus}{\\htmlClass{eq-symbol op}{-}} \\htmlData{symbol=paired_reverse}{\\htmlClass{eq-symbol state}{\\Delta_{BA}}} \\end{aligned}",
+  "core_equation_note": "Start with A then B. Subtract A alone at the early time and B alone at the late time. Add the untouched reading back once because we subtracted it twice. Now repeat in reverse order. The second line compares what’s left at the same time. The later protocol checks whether that difference persists across repeated trials.",
   "key_findings": [
+    "PROVEN (Lean 4) · For a linear response to added inputs, accounting for each input separately leaves zero interaction. The two raw responses can still differ in time.",
     "PROVEN (Lean 4) · Under the stated assumptions, opposite circulations can obey the same stationary covariance equation. A snapshot of covariance alone can miss the direction of motion.",
     "FALSIFIED / RETIRED · The tested passive approach failed its controls. In NHD-REM, none of 16 candidate measures survived a reanalysis of the sleep discovery data. The paired PRIOS cortical comparison remained inconclusive because a prerequisite check failed.",
     "PRELIMINARY / EXPLORATORY · After we replaced a curvature test that failed calibration, GPT-2 small failed the revised check in the tested layers. No Pythia comparison with its own shuffled twin survived correction across the seven tests.",
@@ -64,6 +66,7 @@
     "HYPOTHESIS · The proposed link between geometry and experience remains open. Neither the mathematical proofs nor the simulation results establish a test for consciousness."
   ],
   "lean_decls": [
+    "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes",
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov",
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.so_k_holonomy_trace_defect_nonneg_and_basis_invariant",
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_sphere_exact_positive",
@@ -71,7 +74,7 @@
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.car_balanced_dipole_cancels_first_harmonic_pas"
   ],
   "interactive_exhibit": {
-    "label": "Try the experiments in What Shape Is a Mind? →",
+    "label": "Touch the rings in What Shape Is a Mind? →",
     "href": "/labs/what-shape-is-a-mind.html"
   },
   "reproduce_cmd": "cd experiments && python -m pytest -q tests/test_protocols_v09_rulers.py",

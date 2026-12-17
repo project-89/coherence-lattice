@@ -1,11 +1,19 @@
 import {calibrationRows,countGroups,gates,sleepRows} from './records.js';
 
 const $=s=>document.querySelector(s);
-function showSleepTable() {
-  if(location.hash==='#passive') $('#passive').open=true;
+// Old links into the preprint's illustrations should still land on the
+// illustration, even though those sections now start folded.
+function revealAnchor() {
+  const target=document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  for (let p=target.closest('details'); p; p=p.parentElement.closest('details')) p.open=true;
+  if (target.closest('details') || target.id==='circuits') {
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
 }
-showSleepTable();
-window.addEventListener('hashchange',showSleepTable);
+revealAnchor();
+window.addEventListener('hashchange',revealAnchor);
+
 async function record(id) {
   const reply=await fetch($(id).href);
   if(!reply.ok) throw Error('Reading copy unavailable');
@@ -29,6 +37,35 @@ const names=new Map([
   ['Decoy_NL_Seizure','Nonlinear burst'],
   ['Decoy_Pink_Noise_Null','Pink noise'],
 ]);
+
+// A wiring diagram is a guide to the recorded designs. Counts come from
+// the original per-seed flags and stay fixed as the reader changes the
+// exploratory selection below.
+function showCircuits(groups) {
+  const designs={
+    observer:['Decoy_ReadOnly_SelfProbe','The monitor can follow the body. Disturbing the monitor cannot change what the body does next.'],
+    linear:['Decoy_Linear_Coupled_SelfLoop','The monitor can steer the body and hear back. The two touches still add up exactly, so the order check fails.'],
+    adaptive:['Pos_LM_128Hz_Nominal','In this reference design the loop closes and the first touch changes the effect of the second.'],
+  };
+  const chart=$('#circuits');
+  const update=()=>{
+    const id=chart.querySelector('input:checked').value;
+    const [label,note]=designs[id];
+    const group=groups.find(g=>g.label===label);
+    const tally=active=>{
+      const {passed}=countGroups([group],active).groups[0];
+      return passed.filter(Boolean).length+' / '+passed.length;
+    };
+    chart.dataset.design=id;
+    $('#self-count').textContent=tally(['S_pass']);
+    $('#all-count').textContent=tally(gates);
+    $('#circuit-note').textContent=note;
+  };
+  update();
+  chart.addEventListener('change',update);
+  chart.hidden=false;
+  if (location.hash==='#circuits') revealAnchor();
+}
 
 async function calibration() {
   const input=calibrationRows(await record('#synthetic-data'));
@@ -62,6 +99,10 @@ async function calibration() {
     }
     $('#target-count').textContent=result.hits+' / '+result.targets;
     $('#decoy-count').textContent=result.alarms+' / '+result.decoys;
+    const query=new URLSearchParams({scene:'decoys',loops:selected.includes('L_poised'),
+      complex:selected.includes('late_C_pass'),steering:selected.includes('S_pass'),
+      order:selected.includes('F_pass'),path:false});
+    $('#decoys-lab').href='../genesis/?'+query;
     $('#restore').disabled=!missing.length;
     $('#score-label').textContent=missing.length ? 'Your rule · exploratory recount' : 'Original four checks · synthetic calibration';
     const explanation = missing.length===0 ?
@@ -80,6 +121,7 @@ async function calibration() {
   for(const c of controls) c.addEventListener('change',update);
   $('#restore').addEventListener('click',()=>{for(const c of controls)c.checked=true;update();});
   update();
+  showCircuits(input);
   $('#switchboard').hidden=false;
   $('#no-scores').hidden=true;
 }

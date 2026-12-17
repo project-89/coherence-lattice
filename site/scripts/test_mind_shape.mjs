@@ -5,6 +5,13 @@ import {createHash} from 'node:crypto';
 import {camera,cloud,DAMPING,DURATION,flatFrame,globeFrame,PUSH,RATE,
   response,returnedAngle} from '../src/labs/mind-shape/geometry.js';
 import {calibrationRows,countGroups,gates,sleepRows} from '../src/labs/mind-shape/records.js';
+import {Trial} from '../src/js/genesis/engine.js';
+import {readLink} from '../src/js/genesis/links.js';
+import {N} from '../src/js/genesis/mind/garden.js';
+import {response as responseLab} from '../src/js/genesis/awareness/response.js';
+import {commutator} from '../src/js/genesis/awareness/commutator.js';
+import {touchRun,siteAt,genesisURL,touchAngle,tickAt,finalTick} from '../src/js/mind/touch.js';
+import {orders,lastStep} from '../src/labs/mind-shape/orders.js';
 
 const read = name => readFileSync(new URL('../'+name,import.meta.url));
 const record = name => JSON.parse(read('content/editions/geometry-of-consciousness/'+name));
@@ -64,6 +71,116 @@ test('Parallel transport is continuous, unit and tangent, including both corners
 });
 
 const calibration=record('v09_oos_calibration_v2_summary.json');
+
+test('The clock touched on screen is the clock used by the model, clockwise from noon',()=>{
+  for(let i=0;i<N;i++) {
+    const angle=2*Math.PI*i/N;
+    assert.equal(siteAt(Math.sin(angle),-Math.cos(angle)),i+1);
+  }
+  for(let t=0;t<=finalTick;t++)assert.equal(tickAt(t/finalTick),t);
+});
+
+test('The diagrams use four actual Genesis histories, including an untreated twin on each side',()=>{
+  for(const [site,radius,amplitude] of [[1,1,touchAngle],[32,0,touchAngle],[15,8,touchAngle],[7,4,0]]) {
+    const run=touchRun({site,radius,amplitude});
+    const {row,pause}=readLink(genesisURL('response',0,'cut',{site,radius,amplitude}));
+    const trial=new Trial(responseLab,row.trial,{bytes:0});
+    assert.ok(pause && row.view==='cut' && !trial.params.fixed);
+    const initial=trial.state.arms[0].ring.slice();
+    assert.equal(run.frames.length,finalTick+1);
+    assert.deepEqual(run.before.intact.phase,run.before.broken.phase);
+    assert.deepEqual(run.before.intact.phase,run.frames[0].intact.twin);
+    assert.equal(run.before.reach,0);
+    assert.equal(run.before.severed,0);
+    for(const [t,frame] of run.frames.entries()) {
+      if(t)trial.advance();
+      const {arms}=trial.state;
+      const {intact,broken}=frame;
+      const sum=[0,0];
+      for(const [k,pair] of [intact,broken].entries()) {
+        assert.deepEqual(pair.phase,arms[2*k].theta);
+        assert.deepEqual(pair.twin,arms[2*k+1].theta);
+        for(let i=0;i<N;i++) {
+          const theta=pair.phase[i],base=pair.twin[i];
+          const chord2=(Math.cos(theta)-Math.cos(base))**2+(Math.sin(theta)-Math.sin(base))**2;
+          close(pair.effect[i]**2,chord2);
+          const steps=Math.abs(i+1-site);
+          const distance=Math.min(steps,N-steps);
+          if(distance>radius)sum[k]+=chord2;
+          if(distance>t || !amplitude || (k && distance>radius))assert.equal(theta,base);
+        }
+      }
+      for(const edge of run.breaks)for(const arm of arms.slice(2))assert.equal(arm.ring[edge],0);
+      close(frame.reach,Math.sqrt(sum[0]/(N-2*radius-1)));
+      assert.equal(frame.severed,0);
+      if (t<=radius || !amplitude) assert.equal(frame.reach,0);
+    }
+    assert.notDeepEqual(trial.state.arms[0].ring,initial,'the intact links evolve');
+    if (amplitude) assert.ok(run.frames.at(-1).reach>0);
+    for(const tick of [0,85,finalTick]) {
+      const link=genesisURL('response',tick,'signal',{site,radius,amplitude});
+      const replay=new Trial(responseLab,readLink(link).row.trial);
+      assert.equal(replay.tick,tick);
+      assert.deepEqual(replay.state.signal,run.frames[tick].intact.effect);
+      assert.equal(replay.read().reach,run.frames[tick].reach);
+    }
+  }
+});
+
+test('The order graph accounts for the wait, the baseline and all four single touches',()=>{
+  const rms=a=>Math.hypot(...a)/Math.sqrt(a.length);
+  for(const rule of ['living','linear','sine'])for(const lag of [0,1,18,32]) {
+    const rows=orders(rule,lag);
+    const url=genesisURL('sequence',lastStep,'signal',{rule,lag});
+    const {row,pause}=readLink(url);
+    assert.ok(pause && row.view==='signal');
+    const trial=new Trial(commutator,row.trial,{defer:true,bytes:0});
+    assert.equal(rows.length,lastStep+1);
+    for(const [t,r] of rows.entries()) {
+      if(t)trial.advance();
+      const {site,arms}=trial.state;
+      const [quiet,a,b,lateA,lateB,ab,ba]=arms.map(a=>a.chart);
+      const extra=(both,first,second)=>both.map((v,k)=>(v-quiet[k])-(first[k]-quiet[k])-(second[k]-quiet[k]));
+      const forward=extra(ab,a,lateB),back=extra(ba,b,lateA);
+      assert.deepEqual(r.raw,[ab[site]-quiet[site],ba[site]-quiet[site]]);
+      close(r.corrected[0],forward[site]);
+      close(r.corrected[1],back[site]);
+      close(r.naive,rms(delta(ab,ba)));
+      close(r.contrast,rms(delta(forward,back)));
+      assert.equal(r.jump,t===lag && t>0 ? trial.params.amplitude : 0);
+      if(t<=lag || rule==='linear' || !lag) close(r.contrast,0,1e-12);
+      if(rule==='linear')for(const v of r.corrected)close(v,0,1e-12);
+      if(!lag)assert.equal(r.naive,0);
+    }
+    if (lag===18) {
+      assert.ok(rows.at(-1).naive>.001);
+      if(rule!=='linear')assert.ok(rows.at(-1).contrast>.001);
+    }
+    const direct=new Trial(commutator,row.trial);
+    assert.equal(direct.tick,lastStep);
+    assert.equal(direct.read().contrast,rows.at(-1).contrast);
+  }
+});
+
+test('The circuit diagrams and the separate order task agree with the archived runs',()=>{
+  const records=calibrationRows(calibration);
+  for(const [label,self,all] of [
+    ['Decoy_ReadOnly_SelfProbe',0,0],
+    ['Decoy_Linear_Coupled_SelfLoop',20,0],
+    ['Pos_LM_128Hz_Nominal',20,20],
+  ]){
+    const r=records.find(g=>g.label===label);
+    assert.equal(r.decisions.length,20);
+    const result=active=>countGroups([r],active).groups[0].passed.filter(Boolean).length;
+    assert.equal(result(['S_pass']),self);
+    assert.equal(result(gates),all);
+    assert.equal(result(gates.filter(k=>k!==(self?'F_pass':'S_pass'))),20);
+  }
+  const feedForward=calibration.regimes.find(g=>g.label==='Decoy_FF_DAG_NonAbelian');
+  assert.equal(feedForward.pass_counts.I_path,feedForward.n_seeds);
+  assert.equal(feedForward.pass_counts.full4_L_C_S_F,0);
+});
+
 test('The four-switch default agrees with every seeded decision and the frozen aggregate',()=>{
   const groups=calibrationRows(calibration);
   const {positive_total,decoy_total,standalone_and_conjunction:totals}=calibration.aggregate_confusion;
@@ -106,6 +223,33 @@ test('Recounts keep all original rows, including imitations and the uninformativ
   }
 });
 
+test('The essay and Genesis recount the same source files, seeds and decisions',()=>{
+  const lab=JSON.parse(read('dist/data/genesis/awareness.json'));
+  // The two readers can be built at different repo revisions. The actual
+  // receipts, not the commit labels, must agree across the hand-off.
+  for (const file of ['v09_oos_calibration_v2_summary.json','nhd_rem_summary.json']) {
+    const digest=createHash('sha256').update(read('content/editions/geometry-of-consciousness/'+file)).digest('hex');
+    assert.equal(lab.sources.find(r=>r.file.endsWith('/'+file)).sha256,digest);
+  }
+  assert.deepEqual(lab.bits,['L','late_C','S','F','I_path']);
+  assert.equal(lab.synthetic.length,calibration.regimes.length);
+  for (const group of calibration.regimes) {
+    const entry=lab.synthetic.find(e=>e.model===group.label);
+    assert.equal(entry.positive,group.expected_full4);
+    assert.deepEqual(lab.seeds,group.per_seed.map(r=>r.seed));
+    const bits=[...gates,'I_pass'];
+    const encoded=group.per_seed.map(row=>bits.reduce((sum,bit,i)=>sum+(row[bit]?2**i:0),0));
+    assert.deepEqual(entry.mask,encoded);
+  }
+  const sleep=record('nhd_rem_summary.json').brain_arm_anphy_clean8;
+  assert.equal(lab.human.length,Object.keys(sleep).length);
+  for(const item of lab.human) {
+    const src=sleep[item.name];
+    assert.deepEqual([item.wake,item.deep,item.rem,item.wakeOnly,item.survives],
+      [src.raw_w_mean,src.raw_n3_mean,src.raw_r_mean,src.wake_only_O2,src.full_O3_survivor]);
+  }
+});
+
 test('The NHD-REM table counts candidate measures on existing data',()=>{
   const raw=record('nhd_rem_summary.json');
   const rows=sleepRows(raw);
@@ -131,7 +275,13 @@ test('The essay, manuscript, later ledger, protocol and simulation records stay 
   assert.match(html, /Preprint v4\.0/);
   assert.match(html, /ledger through v4\.5/);
   assert.ok(html.includes('lyapunov_antisymmetric_drift_unidentifiable_from_static_cov'));
-  assert.match(html,/Three experiments/);
+  assert.match(html,/How far does the change travel/);
+  for(const id of ['touch','whole-hands','order','return','circuits','recount','passive','journey','nudge'])
+    assert.ok(html.includes('id="'+id+'"'),id);
+  assert.match(html,/lti_superposition_perturbation_commutator_vanishes/);
+  const page=read(base+'index.html').toString();
+  for(const id of ['mindQuiet','mindBoth','mindEarly','mindLate','paired_extra','paired_reverse','order_gap'])
+    assert.ok(page.includes('htmlData{symbol='+id+'}'),id);
   assert.ok(read(base+'index.html').toString().includes('labs/what-shape-is-a-mind.html'));
   for(const role of ['document','ledger','passive','calibration','protocol']) {
     const file=edition.files.find(row=>row.role===role);

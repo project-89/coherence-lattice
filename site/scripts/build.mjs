@@ -125,10 +125,10 @@ const FLAGSHIP_LABS = [
   {
     route: 'labs/what-shape-is-a-mind.html',
     url: '/labs/what-shape-is-a-mind.html',
-    title: 'What Shape Is a Mind? — Interactive Holonomy & Geometry of Consciousness Essay',
-    desc: 'What a snapshot misses. Nudge two clouds, carry an arrow around a globe and test new rules against the original simulation records.',
+    title: 'What Shape Is a Mind? — The Geometry of Consciousness',
+    desc: 'Turn a clock in two rings, compare each with its untouched twin and reverse two signals. See why the passive test failed. Recount the later synthetic calibration.',
     cat: 'mind',
-    keywords: 'What Shape Is a Mind holonomy parallel transport consciousness GoC F3-passive-static protocols-v0.9',
+    keywords: 'What Shape Is a Mind perturbation clocks order feedback self-model holonomy parallel transport consciousness GoC F3-passive-static protocols-v0.9',
   },
 ];
 
@@ -1387,6 +1387,7 @@ ${paperCredits(p, escapeHtml)}
 </details>
 ${p.core_equation_tex ? `<section aria-labelledby="paper-eq-heading">
   <h2 id="paper-eq-heading">Interactive Core Equation</h2>
+  ${p.core_equation_note ? `<p>${escapeHtml(p.core_equation_note)}</p>` : ''}
   <div class="math-block" id="${escapeHtml(p.core_equation_id)}">
     <div class="eq-status-row">
       <span class="paper-card-status"><span class="paper-status-dot ${escapeHtml(paperDotClass(p.core_equation_badge_class || p.status_class))}" aria-hidden="true"></span><span>${escapeHtml(p.core_equation_badge || p.status_label)}</span></span>
@@ -1395,7 +1396,7 @@ ${p.core_equation_tex ? `<section aria-labelledby="paper-eq-heading">
     ${p.core_equation_tex}
     $$
     <div class="eq-provenance">
-      ${leanLinksHtml}
+      ${p.core_equation_note ? `<details><summary>Related proofs in Lean</summary>${leanLinksHtml}</details>` : leanLinksHtml}
     </div>
   </div>
 </section>` : (p.lean_decls?.length ? `<p>${leanLinksHtml}</p>` : '')}
@@ -2259,7 +2260,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '## 8. Guided Core Journey (`/learn/`), Embedded Labs (`/labs/`) & Local Commands',
     '- **'+core.question+'** '+core.intro,
     ...steps,
-    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (matching snapshots, holonomy, `F3-passive-static`, and a `protocols-v0.9` synthetic recount).',
+    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (Genesis teaching rings, response to two inputs in opposite orders, the failed `F3-passive-static` approach and a `protocols-v0.9` synthetic recount).',
     '```bash',
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
     'cd coherence-lattice',

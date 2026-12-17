@@ -2,18 +2,29 @@
 
 ## Editorial verdict
 
-Lead with the nudge. A reader can see two identical resting pictures, make a prediction, and watch the mistake a still picture allows. That is the narrow thing we know how to demonstrate. Whether the ways activity can change tell us anything about experience is the larger question. The old essay opened with a vocabulary lesson and let the geometric analogy carry too much weight.
+Give the reader an intervention immediately. Two rings are turning. After a touch they are still turning. Which motions did the reader cause? A simulation lets us repeat the same history without the touch. Comparing those histories makes a possibility we usually cannot see visible. Cutting two links and reversing two inputs give the reader increasingly precise questions to ask about that difference.
+
+The hypothesis concerns the shape of possible responses. One can study that shape by changing the conditions and following what happens. The early work tried to infer too much from the geometry of recorded activity. Keep the clouds and globe as optional illustrated notes for the original preprint. The negative sleep result is the turning point in the argument. The ending returns to the missing note in a familiar tune, this time with another musician listening.
 
 Keep this as an invitation to challenge an instrument. A claim to have detected consciousness would outrun every result here. The simplest memorable fact is that a random signal reproduced nearly all of a difference we had hoped would tell us about minds.
 
 ## What the reader can do
 
+- **Touch a ring.** Choose a clock on either ring. A simulation runs the touch and the untouched twin under each wiring. Reconnect the links or set the touch to zero. Change the boundary and rewind the close-up one clock beyond it. The distance between hand tips stays in the original units. The coloured trace amplifies small changes for visibility.
+- **Reverse the inputs.** Compare A then B with B then A. The two raw lines differ even in the linear control. Subtract the separate early and late responses. Compare the resulting null with adaptive links and with the fixed sine control. A nonlinear response alone cannot establish adaptation. The graph shows one continuous angle at A. The aggregate measures the entire ring.
+- **Investigate a return path.** The three diagrams select original simulation groups and recount recorded flags. They are wiring schematics. The groups differ in more than one respect, so switching between them cannot establish an isolated causal effect.
 - **Give the same nudge twice.** Move the push, scrub time and make the two turning rules agree. The dots depict a translated distribution. The line tracks its centre. There is no inference from recorded brain activity.
 - **Take two arrows home.** Walk a triangle on a sphere and a sheet. Change the angle between the two meridians, reverse the walk, or stop at a corner. The dial compares the beginning and end in the same tangent plane. The globe teaches transport. The later order test concerns two timed inputs to a dynamical system.
 - **Read the definition in the paper.** The essay leads to the first formula. Each symbol has a pronunciation, an explanation and, where useful, a path back to an experiment. The connection symbol leads back to the globe. The coupling rule and the definition of capacity use different meanings of the letter I. Each gets its own explanation. The notes apply only to the original edition.
 - **Try to fool the instrument.** Recount the original simulated trials under a different choice of checks. The paper page gives people and agents the same four ways in, including a challenge to invent a simpler imitation.
 
-The [essay](../src/labs/what-shape-is-a-mind.html), [curated paper page](../content/papers/06-geometry-of-consciousness.json) and [evidence edition](../content/editions/geometry-of-consciousness/edition.json) have different jobs. The essay teaches, the page states the limits and the edition preserves the source bytes. Start at `/labs/what-shape-is-a-mind.html`. Link to `#passive` for the sleep table or `#recount` for the switches.
+The [essay](../src/labs/what-shape-is-a-mind.html), [curated paper page](../content/papers/06-geometry-of-consciousness.json) and [evidence edition](../content/editions/geometry-of-consciousness/edition.json) have different jobs. The essay teaches, the page states the limits and the edition preserves the source bytes. Start at `/labs/what-shape-is-a-mind.html`. Link to `#touch` for the opening experiment, `#how-to-touch` for the twins, `#order` for the two inputs, `#circuits` for the monitor, `#passive` for the sleep table or `#recount` for the switches. Links to `#nudge` and `#journey` still open the original illustrations.
+
+## How the essay relates to Genesis
+
+The [rings](../src/js/mind/touch.js) and [two-touch plot](../src/labs/mind-shape/orders.js) sample the same [four-copy experiment](../src/js/genesis/awareness/response.js) and [seven-copy experiment](../src/js/genesis/awareness/commutator.js) used in Genesis. Each link to the full lab carries the selected comparison, parameters and step. Before the touch, the link starts the trial at its first intervention. A different setting replays from the start. The recount link carries the exact selection of checks and keeps the separate order skill out of the rule.
+
+The landing page explains the two-touch subtraction in the later protocol. The manuscript reader keeps the author's equations intact. The classroom models leave out the protocol's noisy repeats, late window, normalized comparison across independent groups and statistical decision. They never generate a protocol verdict.
 
 ## Evidence boundaries
 
@@ -21,6 +32,7 @@ The source is [The Geometry of Consciousness](../content/editions/geometry-of-co
 
 | Scope | What the evidence supports | Limit |
 | --- | --- | --- |
+| PROVEN (Lean 4) | `lti_superposition_perturbation_commutator_vanishes` gives zero interaction for a linear map applied to added inputs and a common baseline. | It says nothing about the raw order difference. An interaction can also occur with fixed nonlinear links. |
 | PROVEN (Lean 4) | `lyapunov_antisymmetric_drift_unidentifiable_from_static_cov` preserves the Lyapunov equation when the drift gains a skew matrix times the symmetric inverse covariance. The clouds use identity covariance and equal diffusion. | This is an identity under hypotheses. The animation implements an analytic example. Time-resolved observations can contain other evidence. |
 | FALSIFIED / RETIRED | The tested passive approach fell short. On ANPHY-Sleep a covariance-matched comparison recovered 93–100% of the apparent separation. The nonlinear interpretation was withdrawn. | A result about these measures cannot rule out every future use of passive recordings. |
 | PRELIMINARY / EXPLORATORY | PRIOS yielded no qualifying curvature detection in either condition in seven people. The check on the state change failed. | The paired comparison was inconclusive. Fourteen condition records are seven pairs. |
@@ -44,8 +56,8 @@ All the additional controls in the last row are linear feedback loops. Removing 
 
 ## Reproduction and release
 
-From `site/` run `npm run build` and `npm test`. With the QA dependencies and Chrome, run `npm run qa:mind` and `npm run qa:papers`. The second check compares symbol positions with the unannotated typesetting and opens the controls and links at phone width. To render the share image from the actual nudge instrument, run `npm run qa:mind -- --cover` and rebuild. With the source repository present, compare the distributed bytes to Git using `npm run papers:verify -- --repo geometry-of-consciousness`.
+From `site/` run `npm run build` and `npm test`. With the QA dependencies and Chrome, run `npm run qa:mind` and `npm run qa:papers`. The second check compares symbol positions with the unannotated typesetting and opens the controls and links at phone width. To render the share image from the actual paired rings, run `npm run qa:mind -- --cover` and rebuild. With the source repository present, compare the distributed bytes to Git using `npm run papers:verify -- --repo geometry-of-consciousness`.
 
-The [mathematical and evidence tests](../scripts/test_mind_shape.mjs) cover the differential equation, constant spread, tangent transport, return angle, every choice of checks, recorded aggregate and published hashes. [Browser tests](../qa/mind_shape.mjs) cover small screens, touch, keyboard, light and dark themes, reduced motion, direct links, clipboard refusal and access without scripts. These checks do not rerun the original research.
+The [mathematical and evidence tests](../scripts/test_mind_shape.mjs) cover the hand-tip measurements, persistent cuts, sham input, Genesis replay, both orderings with timing controls, the differential equation, constant spread, tangent transport, return angle, every choice of checks, recorded aggregate and published hashes. [Browser tests](../qa/mind_shape.mjs) cover small screens, touch, keyboard, light and dark themes, reduced motion, direct links, clipboard refusal and access without scripts. These checks do not rerun the original research.
 
-For a public announcement, show two matching still pictures, give them the same push, then follow their centres. Keep the caption “Mathematical illustration” on screen. A useful closing question is “Can you build something simple enough to understand completely, yet rich enough to fool every one of our checks?” Link the paper and the corrections together.
+For a public announcement, touch both rings and show the two links open on the right. Rewind the two hands just outside the cuts. Ask “Which motion did you cause?” Keep the caption “Teaching model” on screen. A useful closing question is “Can you build something simple enough to understand completely, yet rich enough to fool every one of our checks?” Link the paper and the corrections together.

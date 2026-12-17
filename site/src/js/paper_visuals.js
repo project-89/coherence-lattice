@@ -1025,127 +1025,13 @@ function makeKnifeEdge(isHero, pointer) {
 }
 
 // =========================================================================
-// 9. Paper: geometry-of-consciousness — 3D Torus with Parallel-Transported Holonomy Arrow
+// 9. Paper: geometry-of-consciousness — replay the essay's matched trial
 // =========================================================================
 
-function makeGeometryOfConsciousness(isHero, pointer) {
-  const R = 1.02;
-  const r = 0.42;
-  const torusPt = (u, v) => [
-    (R + r * Math.cos(v)) * Math.cos(u),
-    r * Math.sin(v),
-    (R + r * Math.cos(v)) * Math.sin(u),
-  ];
-  const torusFrame = (u, v) => {
-    // Orthonormal tangent basis (e_u, e_v) on T^2
-    const eu = [-Math.sin(u), 0, Math.cos(u)];
-    const ev = [-Math.sin(v) * Math.cos(u), Math.cos(v), -Math.sin(v) * Math.sin(u)];
-    return { eu, ev };
-  };
-
-  // On a latitude v the angle in the moving orthonormal frame satisfies
-  // dφ/du = -sin(v). Choosing sin(v)=1/4 gives a 90° turn at home.
-  const loop = Math.asin(.25);
-  const tau = Math.PI * 2;
-  let elapsed = 0, last = 0;
-  return (ctx, w, h, advance) => {
-    if (advance) {
-      const now = performance.now();
-      if (last) elapsed += Math.min(.07, (now-last)/1000);
-      last = now;
-    } else last = 0;
-    const step = elapsed % 10;
-    // Hold both arrows together at the end. A reduced-motion still shows
-    // the answer too. Pausing mid-journey preserves the current position.
-    const progress = !advance && !elapsed ? 1 : Math.max(0,Math.min(1,(step-.55)/7.35));
-    const compare = isHero && w >= 580;
-    const cx = w * (compare ? .344 : .5);
-    const cy = h * .5;
-    const yaw = 1.08 + pointer.smoothX * .52;
-    const pitch = .46 + pointer.smoothY * .23;
-    const scale = Math.min(w*(compare ? .214 : .295), h*(isHero ? .455 : .505));
-    const P = pt => {
-      const [x,y]=rot3(pt,yaw,pitch);
-      return [cx+scale*x,cy-scale*y];
-    };
-    ctx.fillStyle = wellBg(getTheme()==='light');
-    ctx.fillRect(0,0,w,h);
-
-    // Wireframe torus T^2
-    ctx.strokeStyle = palette.grid;
-    ctx.lineWidth = 0.8;
-    for (let m = 0; m < 20; m++) {
-      const u = (m / 20) * Math.PI * 2;
-      ctx.beginPath();
-      for (let k = 0; k <= 20; k++) {
-        const v = (k / 20) * Math.PI * 2;
-        const pt = P(torusPt(u, v));
-        if (k === 0) ctx.moveTo(pt[0], pt[1]);
-        else ctx.lineTo(pt[0], pt[1]);
-      }
-      ctx.stroke();
-    }
-    for (let p = 0; p < 8; p++) {
-      const v = (p / 8) * Math.PI * 2;
-      ctx.beginPath();
-      for (let k = 0; k <= 40; k++) {
-        const u = (k / 40) * Math.PI * 2;
-        const pt = P(torusPt(u, v));
-        if (k === 0) ctx.moveTo(pt[0], pt[1]);
-        else ctx.lineTo(pt[0], pt[1]);
-      }
-      ctx.stroke();
-    }
-
-    const uCur = progress * tau;
-    const holAng = -uCur * Math.sin(loop);
-    const trace = (angle,color,weight) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = weight;
-      ctx.beginPath();
-      for (let i=0; i<=96; i++) {
-        const [x,y]=P(torusPt(angle*i/96,loop));
-        if(i) ctx.lineTo(x,y);
-        else ctx.moveTo(x,y);
-      }
-      ctx.stroke();
-    };
-    trace(tau,palette.textFaint,1.2);
-    trace(uCur,palette.accent,isHero?2.6:1.9);
-    const hand = (lon,angle,color,reference) => {
-      const from=torusPt(lon,loop);
-      const {eu,ev}=torusFrame(lon,loop);
-      const tip=from.map((x,i)=>x+.39*(Math.cos(angle)*eu[i]+Math.sin(angle)*ev[i]));
-      const [x,y]=P(from), [a,b]=P(tip);
-      drawArrow(ctx,x,y,a,b,color,reference?1.9:2.9,isHero?8:6);
-      ctx.fillStyle=color;
-      ctx.beginPath();
-      ctx.arc(x,y,isHero?4.3:3.1,0,tau);
-      ctx.fill();
-    };
-    hand(0,0,palette.textSoft,true);
-    hand(uCur,holAng,palette.orange,false);
-    if (compare) {
-      const x=w*.796, y=cy, radius=Math.min(w*.088,h*.224);
-      ctx.lineWidth=1.2;
-      ctx.strokeStyle=palette.grid;
-      ctx.beginPath();
-      ctx.arc(x,y,radius,0,tau);
-      ctx.stroke();
-      const drawHand=(a,color)=>drawArrow(ctx,x,y,x+radius*.81*Math.cos(a),y-radius*.81*Math.sin(a),color,2.4,9);
-      drawHand(0,palette.textSoft);
-      drawHand(holAng,palette.orange);
-      ctx.textAlign='center';
-      ctx.font='500 13px Inter, sans-serif';
-      ctx.fillStyle=palette.textSoft;
-      ctx.fillText(progress===1?'At home':'In the local frame',x,y-radius-19);
-      ctx.font='500 21px Inter, sans-serif';
-      ctx.fillStyle=palette.text;
-      ctx.fillText(Math.round(progress*90)+'° clockwise',x,y+radius+36);
-    } else if (isHero) {
-      drawHeroTag(ctx,w,h,'PARALLEL TRANSPORT',progress===1?'Back home · 90° turn':'In the local frame · '+Math.round(progress*90)+'°');
-    }
-  };
+async function mountMindShape(canvas, playback) {
+  const {touchPreview} = await import('./mind/portrait.js');
+  const theme = () => ({dark:getTheme() !== 'light', paper:wellBg(getTheme() === 'light')});
+  mountPaperCanvas(canvas, isHero => touchPreview(theme, isHero), playback);
 }
 
 // =========================================================================
@@ -1337,7 +1223,6 @@ const PAPER_FACTORIES = {
   'geometric-extraction-gauge-capital': makeGeometricExtraction,
   'cross-company-stage-s3-transplant': makeStageS3Transplant,
   'knife-edge': makeKnifeEdge,
-  'geometry-of-consciousness': makeGeometryOfConsciousness,
   'coherence-lattice-physics-cosmology': makePhysicsCosmology,
   'living-5d-gauge-flavor-slabs': makePhysicsCosmology,
 };
@@ -1364,6 +1249,7 @@ function bootPaperVisuals() {
   }
   document.querySelectorAll('canvas[data-paper-visual]').forEach(async (canvas) => {
     const slug = canvas.dataset.paperVisual || '';
+    if (slug === 'geometry-of-consciousness') return mountMindShape(canvas, playback);
     const factory = PAPER_FACTORIES[slug] || makeDefaultPaperVisual;
     if (factory !== makePlatonicManifold) return mountPaperCanvas(canvas, factory, playback);
     try {

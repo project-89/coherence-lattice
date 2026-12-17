@@ -163,7 +163,7 @@ export function writeLibrary(dist, papers, snapshots) {
 export function paperTasks(p) {
   if (p.slug === 'geometry-of-consciousness' && p.reading?.supplements.some(f=>f.role==='calibration')) {
     return [
-      {task:'Understand',prompt:'Explain why two systems can look alike at rest and respond differently. Compare the preprint with the later ledger, especially the corrections in the sleep study.'},
+      {task:'Understand',prompt:'Explain what an untouched twin lets us measure. Why can the order of two touches seem to matter even in a linear system? Compare the preprint with the later ledger, including the sleep correction.'},
       {task:'Reproduce',prompt:'Check the files against the edition hashes. Recount the four checks from each simulation row. Then omit the order check. Which imitation gets through? Keep these synthetic runs separate from the human sleep results.'},
       {task:'Challenge',prompt:'Can you design a simpler system that would pass all four checks? Read the test protocol and the control runs, describe what would fool each check and name one observation that could prove you wrong.'},
       {task:'Extend',prompt:'Removing the variety check changes no decisions in the recorded runs. Propose a new control that only this check would reject. Specify what would count as failure before any trial.'},

@@ -165,7 +165,6 @@ input[type=checkbox]{width:1.1rem;height:1.1rem;margin:0 .1rem 0 0;accent-color:
 }
 .margin summary::-webkit-details-marker{display:none}
 .margin summary::after{content:'+';font:400 1.6rem/1 var(--sans)}
-.margin[open] summary::after{content:'−'}
 .margin strong{color:var(--ink)}
 .margin p:last-child{margin-bottom:1.5rem}
 .table-scroll{overflow:auto;margin:1rem 0}
@@ -175,7 +174,7 @@ th:first-child{text-align:left}
 td.passes{color:var(--a);font-weight:650}
 caption{margin:.5rem 0;text-align:left;font:540 .93rem/1.55 var(--sans);color:var(--ink)}
 .recount{font-family:var(--sans);padding-top:2.5rem}
-.recount h3{font:450 clamp(1.8rem,3.3vw,2.55rem)/1.12 var(--serif);letter-spacing:-.034em;text-wrap:balance}
+.recount h3,.instrument>h3{font:450 clamp(1.8rem,3.3vw,2.55rem)/1.12 var(--serif);letter-spacing:-.034em;text-wrap:balance}
 .switches{
   display:grid;grid-template-columns:1fr 1fr;gap:.75rem;
   padding:0;margin:1.7rem 0 1.35rem;border:0;text-align:left;min-width:0;
@@ -216,7 +215,100 @@ footer{margin-top:5rem;padding-top:2rem;border-top:1px solid var(--line);color:v
 footer h2{color:var(--ink);font-size:2.08rem}
 footer ul{padding:0;list-style:none;margin:1rem 0 1.5rem}
 footer li{margin-bottom:.6rem}
-html:not(.instruments-ready) .instrument :is(.paired,.controls,.tuning,.caption),#switchboard[hidden]~figcaption{display:none}
+/* The central experiment. Each side shares the same ring size, even on
+   phones. Reserve the canvas boxes before loading the simulation. */
+.rings{max-width:min(50rem,88svh)}
+.rings canvas{aspect-ratio:1;cursor:crosshair;touch-action:manipulation;border-radius:50%}
+.rings .station h3{margin-top:.05rem}
+.joined .station{color:var(--a)}
+#touch .tuning{margin-top:.15rem;color:var(--ink)}
+#touch .observation{min-height:1.55em}
+#touch .caption{margin-top:.15rem}
+.measurements{
+  margin:1rem 0 1.3rem;padding:1.15rem clamp(.85rem,3.5vw,1.5rem) 1.1rem;
+  background:var(--panel);border-radius:.75rem;font:455 .91rem/1.48 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+.measurements p:last-child{margin-bottom:0}
+.measurements h3{font:490 1.7rem/1.2 var(--serif);letter-spacing:-.025em;text-align:center;color:var(--ink);margin:.3rem auto .7rem}
+.twins{max-width:26rem;margin:1.25rem auto .75rem}
+.twins canvas{aspect-ratio:1;max-width:11rem;margin:auto}
+.twins .station>span{font-size:.9rem;font-variant-numeric:tabular-nums}
+#touch.joined+article .twins .station{color:var(--a)}
+.scrub{display:flex;align-items:center;justify-content:center;gap:.85rem;cursor:pointer;flex-wrap:wrap}
+.scrub input{width:clamp(5rem,28vw,13rem)}
+.measurements output,.measurements strong{color:var(--ink)}
+.fine-controls{
+  display:grid;grid-template-columns:minmax(10rem,1fr) minmax(4.5rem,1fr);
+  gap:.25rem 1.2rem;align-items:center;border-bottom:1px solid var(--line);
+  padding-bottom:.65rem;margin-bottom:1rem;
+}
+.fine-controls label{display:flex;justify-content:space-between;align-items:center;gap:.3rem}
+.fine-controls input{width:100%}
+.paired-numbers,.circuit-scores{
+  display:flex;gap:.85rem 2.2rem;flex-wrap:wrap;justify-content:center;
+  color:var(--muted);font:480 .86rem/1.45 var(--sans);
+}
+.paired-numbers{justify-content:flex-start;margin:-.4em 0 1rem}
+.paired-numbers span span,.circuit-scores b{
+  margin-left:.3rem;color:inherit;font:520 1.47rem/1.35 var(--serif);
+  font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.015em;vertical-align:middle;
+}
+.margin>summary::after{flex:none}
+.margin[open]>summary::after{content:'−'}
+.detour .instrument{margin:1rem auto 1.6rem;padding:1rem 0 1.5rem;color:var(--ink)}
+.detour .margin{border-bottom:0;margin:0}
+.detour .controls [data-time]{max-width:11rem}
+.detour .margin p:last-child{padding-bottom:.8rem}
+.choice{
+  display:flex;gap:.32rem;max-width:31rem;margin:1.5rem auto 1.3rem;
+  padding:0;min-width:0;justify-content:center;border:0;
+}
+.choice label{
+  flex:1;display:flex;align-items:center;justify-content:center;position:relative;
+  padding:.6rem .35rem;min-height:44px;border-radius:.55rem;
+  font:480 .87rem/1.3 var(--sans);color:var(--muted);text-wrap:balance;
+  border:1px solid var(--line);cursor:pointer;
+}
+.choice label:has(:checked){background:var(--sea);border-color:var(--a);color:var(--a);font-weight:610}
+.choice label:hover{border-color:var(--a)}
+.choice label:has(:focus-visible){outline:2px solid var(--b);outline-offset:2px}
+.choice input{appearance:none;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#order,.circuit{max-width:50rem;padding-inline:.15rem}
+.chart-key,.order-tools,.lag,.order-tools .check{
+  display:flex;align-items:center;justify-content:center;gap:.5rem 1rem;
+  font:480 .86rem/1.45 var(--sans);color:var(--ink);
+}
+.chart-key{margin:1.85rem auto .35rem;flex-wrap:wrap}
+.chart-key .ab,.paired-numbers>span:first-child{color:var(--a)}
+.chart-key .ba,.paired-numbers>span:last-child{color:var(--b)}
+#touch.joined+article .paired-numbers>span:last-child{color:var(--a)}
+.chart-key .ab::before,.chart-key .ba::before{
+  display:inline-block;vertical-align:middle;margin:0 .45rem .12rem 0;content:'';
+  border-top:3px solid currentColor;width:1.7rem;
+}
+.chart-key .ba::before{border-top-style:dashed}
+#trace-title{margin-right:auto;color:var(--muted)}
+#two-pulses{height:clamp(13rem,32vw,18rem)}
+.order-tools{
+  width:100%;border-block:1px solid var(--line);margin-top:1rem;padding:.6rem 0;
+  flex-wrap:wrap;column-gap:2rem;
+}
+.lag,.order-tools .check{min-height:44px;gap:.6rem;cursor:pointer}
+.lag input{width:clamp(7rem,18vw,11rem)}
+.lag output{font-variant-numeric:tabular-nums;min-width:5rem;text-align:left;color:var(--a)}
+.circuit svg{max-width:31rem;width:100%;height:auto;margin:.1rem auto 1rem;display:block}
+.circuit .route{fill:none;stroke-width:2.5;stroke:var(--a)}
+.circuit .steer .route{stroke:var(--b)}
+.circuit svg text{fill:var(--ink);text-anchor:middle;font:500 25px var(--serif)}
+.circuit svg .action{font:500 18px var(--sans);fill:var(--muted)}
+.circuit[data-design=observer] .steer,.circuit:not([data-design=observer]) .blocked{display:none}
+.circuit-scores{padding:1rem 0 .8rem}
+.circuit-scores b{color:var(--a);font-size:1.65rem}
+.circuit .observation{min-height:3em}
+html:not(.touch-ready) .experiment>:not(.observation),html:not(.touch-ready) .measurements,
+html:not(.instruments-ready) .detour .instrument :is(.paired,.controls,.tuning,.caption),
+#switchboard[hidden]~figcaption{display:none}
 @media(max-width:870px){
   .results{grid-template-columns:1fr;gap:.6rem}
   .scores{gap:1rem;padding:.8rem 0}
@@ -225,6 +317,21 @@ html:not(.instruments-ready) .instrument :is(.paired,.controls,.tuning,.caption)
   .dots{max-width:18rem}
 }
 @media(max-width:670px){
+  .choice label{font-size:.8rem}
+  .chart-key,.order-tools,.lag,.order-tools .check{font-size:.82rem}
+  .order-tools{row-gap:0;padding-block:.35rem}
+  .order-tools .check{font-weight:570}
+  .lag input{width:clamp(7rem,33vw,11rem)}
+  .chart-key{margin-top:1.2rem}
+  #trace-title{flex-basis:100%}
+  .circuit .observation{min-height:4.5em}
+  .circuit-scores{gap:.5rem 1.2rem}
+  .circuit-scores b{display:block;margin:0}
+  .paired-numbers{gap:.4rem 1rem}
+  .paired-numbers span span{display:block;margin-left:0;font-size:1.27rem}
+  .fine-controls{font-size:.82rem;column-gap:.7rem}
+  .measurements{font-size:.84rem}
+
   .mast{padding:.7rem 1rem;gap:.8rem}
   .mast .home{font-size:1.07rem;letter-spacing:-.03em;gap:.35rem}
   .home img{width:23px;height:23px}
@@ -244,7 +351,7 @@ html:not(.instruments-ready) .instrument :is(.paired,.controls,.tuning,.caption)
   #journey [data-time]{width:100%;order:4}
   .tuning{font-size:.79rem;column-gap:.65rem;row-gap:0}
   .tuning .check{margin-left:0}
-  .observation{min-height:3em}
+  .observation,#touch .observation{min-height:3em}
   .switches{grid-template-columns:1fr;gap:.55rem}
   .switches label{padding:.79rem .86rem;gap:.5rem;font-size:.82rem}
   .switches b{font-size:.91rem}
@@ -272,6 +379,12 @@ html:not(.instruments-ready) .instrument :is(.paired,.controls,.tuning,.caption)
   #journey button{font-size:.78rem;padding:.62rem .72rem}
 }
 @media(max-width:365px){
+  .choice label{font-size:.76rem;padding-inline:.25rem}
+  .circuit-scores{font-size:.76rem}
+  .fine-controls{grid-template-columns:1fr 5rem}
+  .rings .station h3{font-size:1.21rem}
+  .twins .station>span{font-size:.8rem}
+  #touch .observation{min-height:4.5em}
   .mast{padding-inline:.75rem;gap:.48rem}
   .mast .home img{display:none}
   .mast button{padding-inline:.6rem}

@@ -43,6 +43,7 @@ const cards = {
   'geometry-of-consciousness': [
     'What can a small disturbance reveal about a mind that a still picture misses?',
     ['Conscious experience', 'HYPOTHESIS'], ['Passive test', 'FALSIFIED / RETIRED'],
+    ['Simulated responses', exploratory],
   ],
   'coherence-lattice-physics-cosmology': [
     'Which attempts to build a physical world from a lattice have survived their tests? Which have we retired?',
@@ -115,7 +116,7 @@ const sourceNotes = new Map([
     'The alarm has access to the compressed memory. Look for the two cases that look the same to that alarm and still lead to different decisions.'],
   // geometry-of-consciousness
   [mindV4,
-    'The preprint compares patterns in brain recordings with activity inside existing language models. Applying the same instrument to both says nothing by itself about what either one experiences.'],
+    'The preprint asks what we can learn from the shape of activity in brain recordings and language models. The later protocol studies responses to interventions. Its calibration used simulations. Neither approach establishes what a system experiences.'],
   // zero-nn-neural-language-manifold
   ['f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
     'Some observations set the reference values for later comparisons. Check what the listener heard and when, then ask what the recording tells us beyond the stimulus.'],
