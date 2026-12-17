@@ -76,18 +76,22 @@ To add a lesson, update [curriculum lessons](src/data/teaching_curriculum.json) 
 - **Interactive curriculum.** Mathematical Toolkit, Core Law, Zero-NN Manifold (`E1–E7`, `R3D`), Transformer & LoheCore, Living Mind & Holonomy, candidate lattice physics (the scalar-BKT derivation is retired), and Foundation Lean 4 Explorer.
 - **100% Color-Coded Interactive Equations:** Every display equation across all pages, the Glossary, Papers Hub, and the Lean 4 Theorem Inspector highlights on click and explains what each symbol is, how to pronounce it, and what it means.
 - **Live Submodule Sync (`scripts/ingest_data.mjs`):** Pulls directly from pinned sibling submodules (`../foundation/generated/registry.yaml`, `../foundation/OPEN_PROBLEMS.md`, `../PROGRAM_MAP.md`, `../platonic-manifolds/`, `../coherence-compression/`) into `src/data/lean_foundation.json` and `src/data/ecosystem_sync.json`.
-- **Papers and peer review.** Add a [v1 paper manifest](../PAPER_PUBLISHING_PROTOCOL.md) beside the leaf manuscript. Update the leaf pin and commit the three generated snapshots together. Optional `content/papers/<slug>.json` files supply curated visuals and equations. The archive preserves author and reviewer credits, receipt hashes, evidence tiers and limitations.
+- **Papers and peer review.** Follow the [publication protocol](../PAPER_PUBLISHING_PROTOCOL.md). Each owner approves a `paper.json` alongside its manuscript. Preview the changes in `site/qa/artifacts/paper-preview/`, then review the proposed reading copies for release. Paper revisions are independent of software pins. Use `content/papers/<slug>.json` for a curated guide with original visuals. [What Shape Is a Mind?](docs/WHAT_SHAPE_IS_A_MIND_REVIEW.md) shows how to pair a paper with an interactive challenge and its underlying records.
 - **Lessons and labs.** Use `src/pages/learn/` for a lesson with prerequisites and `src/labs/` for self-contained interactive assets. Add navigation in `src/data/nav_tree.json` and exercise the resulting route in browser QA.
-- **Ecosystem Map (`/ecosystem/`), Interactive Demos (`/demos/`), Contribute Frontier (`/contribute/`), and Agent-First Onboarding (`/agents/`):** Includes auto-generated `/llms.txt`, `/llms-full.txt`, `/agents.txt`, and `/.well-known/agent.json` feeds (with permissive CORS in `netlify.toml`), role-based orientation prompts, and per-paper `"Copy Agent Audit Prompt"` buttons.
+- **Ecosystem Map (`/ecosystem/`), Interactive Demos (`/demos/`), Contribute Frontier (`/contribute/`), and Agent-First Onboarding (`/agents/`):** Includes auto-generated `/llms.txt`, `/llms-full.txt`, `/agents.txt`, and `/.well-known/agent.json` feeds (with permissive CORS in `netlify.toml`), role-based orientation prompts, and prompts to understand, reproduce, challenge or extend a paper.
 
 ## Commands from the mother repository root
 ```bash
 npm ci --prefix site
 npm ci --prefix site/qa
 make site-sync     # Refresh Lean, ecosystem and discovery data with all four pinned sources
+npm --prefix site run papers:preview  # Check new approvals in committed source, in a separate preview
+npm --prefix site run papers:verify   # Compare each edition to its exact source commit
 make site-build    # Build static HTML + vendored KaTeX into site/dist/
 make site-test     # Run Fiedler, Bessel, Lean integrity, paper manifest, equation & leak tests
 make site-qa       # Run Tier 1 + Tier 4 in Chrome with Poppler pdfinfo for PDF links
+npm --prefix site run qa:papers       # Check phone layout, reading links and copyable agent prompts
+npm --prefix site run qa:mind         # Check the geometry demos, controls and recounts
 node site/qa/journey.mjs  # Try the learning path and replay controls at phone and desktop sizes
 make site-dev      # Serve no-cache local preview at http://127.0.0.1:8140/
 ```

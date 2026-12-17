@@ -15,9 +15,17 @@ export function isHeld(slug) {
   return /^(?:09[-_])?zero[-_]nn[-_]closed[-_]loop[-_]eeg[-_]language[-_]diffusion$/i.test(slug);
 }
 
+// Publication state belongs to the source team. A reference to an explicitly
+// draft-only document is a mistake even in an otherwise approved manifest.
+export function privatePaperFile(name) {
+  return /(?:^|\/)(?:drafts?|private|held|embargoed|unverified)\//i.test(name)
+    || /(?:^|[\/_.-])(?:drafts?|private|embargoed|unverified)(?:[\/_.-]|$)/i.test(name)
+    || /(?:^|[\/_.-])held\.[^.]+$/i.test(name);
+}
+
 export function restricted(m) {
   return isHeld(m?.slug) || ['draft','held','embargoed','private','unverified'].includes(m?.status)
-    || m?.publish === false;
+    || (m?.publish !== undefined && m.publish !== true);
 }
 
 export const manuscripts = ['MANUSCRIPT.md','main.tex','paper.md','GEOMETRY_OF_CONSCIOUSNESS.md','paper.tex'];
@@ -98,15 +106,15 @@ export function validatePaper(m, { repo, subpath, proven, root, readBlob }) {
   };
   file(m.reproducer);
   if (m.pdf != null) {
-    check(/\.pdf$/i.test(m.pdf), 'pdf extension');
+    check(/^[\w-][\w.-]*\.pdf$/i.test(m.pdf) && !privatePaperFile(m.pdf), 'pdf filename or release status');
     file(m.pdf, true);
   }
   if (m.manuscript != null) {
-    check(/^[\w-][\w.-]*\.(?:md|tex)$/i.test(m.manuscript), 'manuscript');
+    check(/^[\w-][\w.-]*\.(?:md|tex)$/i.test(m.manuscript) && !privatePaperFile(m.manuscript), 'manuscript filename or release status');
     file(m.manuscript, true);
   }
   for (const figure of array(m.figures ?? [], 'figures')) {
-    check(/^figures\/[\w-][\w.-]*\.(?:png|jpe?g|webp)$/i.test(figure), 'figure');
+    check(/^figures\/[\w-][\w.-]*\.(?:png|jpe?g|webp)$/i.test(figure) && !privatePaperFile(figure), 'figure filename or release status');
     file(figure, true);
   }
   if (m.interactive_lab != null) check(/^\/labs\/[a-z0-9-]+(?:\/|\.html)$/.test(text(m.interactive_lab, 'interactive_lab')), 'interactive_lab');

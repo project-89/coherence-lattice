@@ -8,7 +8,8 @@ import { digest, openSource, provenDeclarations, readJSON, readEditions, site, s
   validateEdition, verifyEditionSource } from './paper_editions.mjs';
 import { paperSources, paperLocation, paperSource } from './paper_sources.mjs';
 import { renderDocument } from './paper_reader.mjs';
-import { collectLibrary } from './paper_library.mjs';
+import { archivedQuote } from '../qa/lib/archived_quote.mjs';
+import { collectLibrary, compactPaperFeed } from './paper_library.mjs';
 import { TIERS } from './paper_manifest.mjs';
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(),'publication-'));
@@ -91,6 +92,12 @@ test('preprint, accepted and published states keep credit and exact negative evi
 test('the release boundary excludes private work, misattribution and incomplete evidence',()=>{
   for (const status of ['draft','private','held','embargoed','unverified']) assert.equal(collect({status}).length,0);
   assert.equal(collect({publish:false}).length,0);
+  assert.equal(collect({publish:'false'}).length,0);
+  assert.throws(()=>collect({manuscript:'PAPER_DRAFT.md'}),/release status/);
+  assert.throws(()=>collect({pdf:'notes.private.pdf'}),/release status/);
+  assert.throws(()=>collect({figures:['figures/plot-draft.png']}),/release status/);
+  assert.equal(paperLocation(source,'papers/team-draft/paper.json'),null);
+  assert.equal(paperLocation(source,'papers/held-out-study/paper.json').folder,'held-out-study');
   for (const proposal of [
     {repo:'project-89/Foundation'},{subpath:'papers/other'},{status:'ready'},{lean_theorems:['unproved']},
     {receipts:[{path:'results/negative.json',sha256:'0'.repeat(64)}]},{pdf:'../private.pdf'},
@@ -135,6 +142,34 @@ test('reading copies display contributors’ math without inserting scripts, rem
   assert.match(html,/src="\.\.\/files\/figures\/plot.png"/);
   assert.doesNotMatch(html,/<script|src="https|href="javascript|\{\{ROOT/);
 });
+test('an evaluation bar or a code literal never costs a table its final condition',()=>{
+  const table='| Claim | Rule | Condition |\n|---|---|---|\n| A | $x|_0$ | finite only |\n| B | `x|y` | test only |';
+  const {html}=renderDocument(table,new Set(),s=>s);
+  assert.equal((html.match(/<td>/g)||[]).length,6);
+  assert.match(html,/class="katex"/);
+  assert.match(html,/<td>finite only<\/td>/);
+  assert.match(html,/<td><code>x\|y<\/code><\/td>\s*<td>test only<\/td>/);
+  const example=renderDocument('```\n'+table+'\n```',new Set(),s=>s);
+  assert.ok(example.html.replaceAll('&#36;','$').includes(table));
+});
+test('only a reviewed historical source plus its exact scope note can count as a quotation',()=>{
+  const {papers}=readJSON(output('/data/papers_catalog.json'));
+  for(const p of papers.filter(p=>p.reading.reader)) {
+    const route=p.reading.reader+'index.html', page=read(route);
+    const quote=archivedQuote(route,page);
+    if (p.reading.profile!=='archive') {
+      assert.equal(quote,null);
+      continue;
+    }
+    assert.ok(quote && p.reading.annotation,p.slug);
+    assert.ok(page.includes('id="reading-scope"'));
+    assert.equal(archivedQuote(route,page.replace(p.reading.annotation,'Changed note')),null);
+    assert.equal(archivedQuote(route,page.replace('</article></div>','Changed statement</article></div>')),null);
+    assert.equal(archivedQuote('/papers/'+p.slug+'/index.html',page),null);
+    assert.ok(!quote.includes('reading-annotation'));
+    assert.ok(!quote.includes('class="source-math"'),p.slug);
+  }
+});
 test('every public copy, card, agent record and source byte agrees',()=>{
   const {papers} = readJSON(output('/data/papers_catalog.json'));
   const discovered = readJSON(output('/data/papers_discovered.json'));
@@ -160,9 +195,34 @@ test('every public copy, card, agent record and source byte agrees',()=>{
     assert.equal(digest(fs.readFileSync(output(p.reading.source))),p.reading.source_sha256);
   }
   const chemistry=papers.find(p=>p.slug==='3d-molecular-resonance');
-  if(chemistry.reading.profile==='archive') assert(chemistry.reading.source.endsWith('FINDINGS_R3D_v3.md'));
+  if(chemistry.reading.profile==='archive') {
+    assert(chemistry.reading.source.endsWith('FINDINGS_R3D_v3.md'));
+    assert.equal(chemistry.archive.kind,'Findings report');
+    assert.ok(chemistry.bibtex.includes('version = {'+chemistry.version.replace(/^v/,'')+'}'));
+    assert.ok(chemistry.lean_decls.some(d=>d.includes('chiral_tetrahedron_debye_blind_witness')));
+  }
   for (const f of ['/data/papers_catalog.json','/data/papers_discovered.json','/data/search_index.json',
     '/PAPER_PUBLISHING_PROTOCOL.md','/llms.txt','/llms-full.txt','/papers/','/routes.json','/.well-known/agent.json']) {
     assert.doesNotMatch(read(f),/09[-_]zero[-_]nn[-_]closed|PAPER_DRAFT\.md/,f);
   }
+});
+
+test('the compact agent pack scales without preferentially discarding late papers or negative results',()=>{
+  const entries=Array.from({length:1500},(_,i)=>({
+    number:'Paper '+i,title:'How might we test this? '.repeat(5),
+    slug:'release-'+i,status_label:'FALSIFIED / RETIRED',evidence_tiers:['FALSIFIED / RETIRED'],
+    repo:source.repo,revision:sha,tldr:'Unchanged on the new sample. ☾'.repeat(6),
+  }));
+  const pack=n=>compactPaperFeed(['Begin','/data/papers_catalog.json'],entries.slice(0,n),['End'],text=>text);
+  const small=pack(20),middle=pack(140),large=pack(1500);
+  for (const text of [small,middle,large]) {
+    assert(Buffer.byteLength(text)<=40*1024);
+    assert.match(text,/^Begin\n\/data\/papers_catalog.json/);
+    assert.match(text,/End$/);
+  }
+  assert.ok(small.includes(entries[0].tldr));
+  assert.equal(middle.match(/FALSIFIED \/ RETIRED/g)?.length,140);
+  assert.ok(middle.includes('/papers/release-139/'));
+  assert.ok(!middle.includes(entries[0].tldr));
+  assert.ok(large.includes('/llms.txt') && !large.includes('/papers/release-0/'));
 });

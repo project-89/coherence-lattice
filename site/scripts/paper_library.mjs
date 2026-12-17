@@ -4,7 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { readEditions, editionBytes, sourceKey } from './paper_editions.mjs';
 import { TIERS, validatePaper, applyPaperMetadata, isHeld } from './paper_manifest.mjs';
-import { archiveNote } from '../content/research/archive.mjs';
+import { archiveNote, sourceNote } from '../content/research/archive.mjs';
 import { paperSource } from './paper_sources.mjs';
 
 const fileURL = (base, f) => f.public || base + 'files/' + f.file;
@@ -27,9 +27,10 @@ function readingLinks(e) {
     reader:markdown ? base+'read/' : null,
     source:fileURL(base,document),
     source_sha256:document.sha256,
+    annotation:e.profile==='archive' ? sourceNote(document.sha256) : undefined,
     pdf:pdf ? fileURL(base,pdf) : null,
     typeset:pdf?.role === 'typeset',
-    supplements:e.files.filter(f => ['notice','ledger','bibliography'].includes(f.role))
+    supplements:e.files.filter(f => ['notice','ledger','bibliography','protocol','passive','calibration'].includes(f.role))
       .map(f=>({role:f.role,url:fileURL(base,f),sha256:f.sha256})),
   };
 }
@@ -145,7 +146,7 @@ export function writeLibrary(dist, papers, snapshots) {
       evidence:p.archive.evidence,publication_status:p.archive.publication_status,
       limitations:p.honest_negatives,source:p.github_url,
       access:'Local reading copy. Access to code, reviews and raw data in the source repository may vary.',
-      participate:paperTasks(p),
+      exhibit:p.interactive_exhibit?.href || null,participate:paperTasks(p),
     };
     fs.mkdirSync(path.dirname(path.join(dist,p.reading.record)),{recursive:true});
     fs.writeFileSync(path.join(dist,p.reading.record),JSON.stringify(published,null,2)+'\n');
@@ -160,6 +161,14 @@ export function writeLibrary(dist, papers, snapshots) {
 }
 
 export function paperTasks(p) {
+  if (p.slug === 'geometry-of-consciousness' && p.reading?.supplements.some(f=>f.role==='calibration')) {
+    return [
+      {task:'Understand',prompt:'Explain why two systems can look alike at rest and respond differently. Compare the preprint with the later ledger, especially the corrections in the sleep study.'},
+      {task:'Reproduce',prompt:'Check the files against the edition hashes. Recount the four checks from each simulation row. Then omit the order check. Which imitation gets through? Keep these synthetic runs separate from the human sleep results.'},
+      {task:'Challenge',prompt:'Can you design a simpler system that would pass all four checks? Read the test protocol and the control runs, describe what would fool each check and name one observation that could prove you wrong.'},
+      {task:'Extend',prompt:'Removing the variety check changes no decisions in the recorded runs. Propose a new control that only this check would reject. Specify what would count as failure before any trial.'},
+    ];
+  }
   const limit = p.honest_negatives?.[0];
   return [
     {task:'Understand',prompt:'Explain the question in plain language. Describe one observation that would answer it.'},
@@ -179,7 +188,7 @@ export function editionPanel(p,esc) {
     ...(r.reader ? [href(r.reader,'Read online')] : []),
     ...(r.pdf ? [href(r.pdf,r.typeset?'Typeset PDF':'Download PDF',true)] : []),
     ...(r.source!==r.pdf ? [href(r.source,/\.tex$/i.test(r.source)?'TeX source':'Markdown source',true)] : []),
-    ...r.supplements.map(f=>href(f.url,({ledger:'Claim ledger',notice:'Copyright notice',bibliography:'Bibliography'})[f.role])),
+    ...r.supplements.map(f=>href(f.url,({ledger:'Claim ledger',notice:'Copyright notice',bibliography:'Bibliography',protocol:'Test protocol',passive:'Sleep analysis JSON',calibration:'Simulation runs JSON'})[f.role])),
     href(r.record,'Edition JSON'),
   ];
   const credit=profile ? esc(p.credit) : esc(p.authors.map(a=>a.name).join(', '));
@@ -213,4 +222,26 @@ export function participation(p,esc) {
     </div>
     <a class="study-link" href="{{ROOT}}/contribute/">Share a replication, correction or new question →</a>
   </section>`;
+}
+
+// The compact pack travels in one request. Keep every paper at the same
+// level of detail. Never truncate a finding or quietly drop the last papers.
+export function compactPaperFeed(intro, papers, outro, summarize) {
+  const formats = [
+    p => [
+      `### ${p.number} · ${p.title}`,
+      `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.revision?.slice(0,9) || p.version}`,
+      `- ${summarize(p.tldr || p.archive.question)}`,
+      '',
+    ].join('\n'),
+    p => `- /papers/${p.slug}/ · ${p.title} · ${p.status_label}`,
+    p => `- /papers/${p.slug}/ · ${p.evidence_tiers.join(' · ')}`,
+  ];
+  for (const format of formats) {
+    const text = [...intro,...papers.map(format),...outro].join('\n');
+    if (Buffer.byteLength(text) <= 40 * 1024) return text;
+  }
+  // Even a bare list will eventually outgrow the pack. Keep the complete,
+  // unabridged indexes in llms.txt and papers_catalog.json at every size.
+  return [...intro,'See `/llms.txt` for every paper and its evidence labels.',...outro].join('\n');
 }

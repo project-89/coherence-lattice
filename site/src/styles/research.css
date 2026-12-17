@@ -532,6 +532,8 @@
 .reading-source .katex-display > .katex { white-space:nowrap; }
 .reading-source .katex:not(.katex-display *) { display:inline-block; overflow:auto; max-width:100%; vertical-align:middle; }
 .reading-source .math-block { display:block; margin:1.3rem 0; }
+.reading-boundary { display:block; width:fit-content; margin:.4rem auto 0; font:490 .78rem/1.5 var(--font-sans); }
+#reading-scope { scroll-margin-top:6rem; }
 .reading-note { color:var(--text-soft); font-style:italic; }
 @media(max-width:520px) {
   .reading-top { margin-bottom:1.7rem; gap:.4rem .9rem; font-size:.81rem; }

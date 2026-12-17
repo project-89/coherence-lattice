@@ -20,6 +20,8 @@
     "qa:learn": "node qa/learn.mjs",
     "qa:workshop": "node qa/workshop.mjs",
     "qa:research": "node qa/research.mjs",
+    "qa:mind": "node qa/mind_shape.mjs",
+    "qa:papers": "node qa/paper_library.mjs",
     "qa:navigation": "node qa/navigation.mjs",
     "qa:links": "node qa/destinations.mjs"
   },

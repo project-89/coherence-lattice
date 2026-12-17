@@ -13,7 +13,7 @@ import { emitGenesis } from './genesis_guide.mjs';
 import { genesisCinema } from './genesis_cinema.mjs';
 import { genesisEssay } from './genesis_essay.mjs';
 import { buildGenesisKit } from './genesis_kit.mjs';
-import { collectLibrary, writeLibrary, editionPanel, participation, paperTasks } from './paper_library.mjs';
+import { collectLibrary, writeLibrary, editionPanel, participation, paperTasks, compactPaperFeed } from './paper_library.mjs';
 import { preview as paperPreview } from './paper_editions.mjs';
 import { readingPages } from './paper_reader.mjs';
 import { feature } from './papers_feature.mjs';
@@ -126,7 +126,7 @@ const FLAGSHIP_LABS = [
     route: 'labs/what-shape-is-a-mind.html',
     url: '/labs/what-shape-is-a-mind.html',
     title: 'What Shape Is a Mind? — Interactive Holonomy & Geometry of Consciousness Essay',
-    desc: 'Interactive offprint essay with live spherical vs flat parallel-transport holonomy figure, falsification criteria, and honest December 5, 2026 F3-passive-static and protocols-v0.9 status ledger.',
+    desc: 'What a snapshot misses. Nudge two clouds, carry an arrow around a globe and test new rules against the original simulation records.',
     cat: 'mind',
     keywords: 'What Shape Is a Mind holonomy parallel transport consciousness GoC F3-passive-static protocols-v0.9',
   },
@@ -1158,11 +1158,11 @@ function paperEditorialCategory(p) {
   if (tr.includes('physics') || tr.includes('cosmology') || tr.includes('gravity')) {
     return 'Physics & Cosmology';
   }
-  if (tr.includes('compression') || tr.includes('anatomy') || tr.includes('memory')) {
-    return 'Memory & Compression';
-  }
   if (tr.includes('mind') || tr.includes('goc') || tr.includes('consciousness')) {
     return 'Living Mind & Consciousness';
+  }
+  if (tr.includes('compression') || tr.includes('anatomy') || tr.includes('memory')) {
+    return 'Memory & Compression';
   }
   return 'Manifolds & Meaning';
 }
@@ -2105,18 +2105,18 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '  `PROVEN (Lean 4)` | `ALGEBRAIC IDENTITY` | `MEASURED (Audited)` | `PRELIMINARY / EXPLORATORY` | `HYPOTHESIS` | `FALSIFIED / RETIRED`.',
     `- **Hard Boundary:** Lean 4 checks deductive necessity from 3 standard axioms (\`propext\`, \`Classical.choice\`, \`Quot.sound\`) — ${assumedDisclosure}. Never claim empirical benchmarks, Candidate Framework lattice physics, or consciousness hypotheses (\`C1-C5\`) as Lean-proven theorems.`,
     '- **Tier-D Retirements & Active Lattice Physics:** Legacy April 2026 scalar-BKT `alpha = 1/137.036` (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid periodic 4D crystal gravity (`A_4/B_4/F_4`), Nov 2025 `CGAT`, and 35 total Tier-D pathways are formally **RETIRED** (archived at `/physics/alpha/` & `/physics/falsification/`). Active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, Tiers A–C: `CliffordMotherPrimitive`, `CliffordCLR`, Modules 72–80, `EXP-LP-020`–`076`, Modular Two-Stage Benchmark, Zero-SUSY Maass `SU(5) x S_4`, 3D-printable `.STL` Zero-Kleinman lenses, JUNO/DESI/LIGO/ACT audits) lives at `/physics/`.',
-    '- **Equal-Footing Negatives:** Falsifications, powered nulls, and holds (`d411`, `H7`, `E7b`, `knife-edge`, `GPT-2 C1/C4`, `GoC F3-passive-static` `0/16` survivors on blind human EEG/ECoG, `lohecore` Gate 19F/20B/23A hold, `d429` refutations, and Tier-D retirements) are first-class scientific results and must be reported accurately alongside verified wins.',
+    '- **Equal-Footing Negatives:** Falsifications, powered nulls, and holds (`d411`, `H7`, `E7b`, `knife-edge`, `GPT-2 C1/C4`, `GoC F3-passive-static` `0/16` measures survived the NHD-REM sleep reanalysis, `lohecore` Gate 19F/20B/23A hold, `d429` refutations, and Tier-D retirements) are first-class scientific results and must be reported accurately alongside verified wins.',
     '',
     `## Live Verification Snapshot (Synced ${syncDate})`,
     `- **Lean 4 Formal Core:** \`project-89/Foundation\` (\`main @ ${leanSha}\`) — **${leanProven} machine-checked Lean 4 declarations** (${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules, 27 GoC theorems, 51 BCI theorems).`,
     `- **Ecosystem Repositories:** ${repoCount} tracked repositories (including \`living-mind v0.34.0-dev\` organism, coherence-core, coherence-llm v0.3.0, developmental-organism, \`zero_nn v0.17.0\`, \`FoldCoreArchive v0.2.2\`, \`GoC protocols-v0.9\`), ${programMapCount} Program Map entries.`,
     `- **Site Portal:** ${routesManifest.length} static routes (offline-ready, self-hosted typography, zero external CDNs), every display equation color-coded and interactive.`,
-    `- **Papers Archive:** ${papers.length} dedicated shareable paper pages with GitHub links, reproducers, and BibTeX.`,
+    `- **Papers Archive:** ${papers.length} reading copies with provenance, evidence limits and replication tasks.`,
     `- **Open Frontiers:** ${openProblemsCount} concrete falsifiable problems synced from \`foundation/OPEN_PROBLEMS.md\`.`,
     '',
     '## Machine-Readable Endpoints (Start Here)',
     `- \`/AGENTS.md\`: Authoritative repository agent orientation handbook (mirrored directly from repo root)`,
-    `- \`/llms-full.txt\`: Compact single-fetch Markdown context pack (thesis, equations, all ${repoCount} repos, ${programMapCount} Program Map summaries, ${papers.length} papers, ${openProblemsCount} open problems)`,
+    `- \`/llms-full.txt\`: Compact context pack with thesis, equations, ${repoCount} repos, ${programMapCount} Program Map summaries, an archive guide and ${openProblemsCount} open problems.`,
     '- `/agents.txt`: Plain-text agent rules of engagement and endpoint index',
     '- `/.well-known/agent.json`: Structured JSON discovery manifest for automated agents',
     `- \`/data/ecosystem_sync.json\`: Live submodule SHAs, ${repoCount} repositories, ${programMapCount} structured \`PROGRAM_MAP.md\` rows, and ${openProblemsCount} \`OPEN_PROBLEMS.md\` items`,
@@ -2136,7 +2136,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     ...steps,
     '- `/agents/` — Agent Onboarding & Role-Based Prompt Builder',
     `- \`/ecosystem/\` — Live ${repoCount}-Repo Map, ${programMapCount}-Row \`PROGRAM_MAP.md\` Ledger & Two-Layer Stewardship Licensing`,
-    `- \`/papers/\` — Papers & Preprint Hub (${papers.length} Papers — Flagship, Papers 00–08, Knife-Edge Falsification & Preprint v4.4 Geometry of Consciousness)`,
+    `- \`/papers/\` — Papers & Preprint Hub (${papers.length} Papers — Flagship, Papers 00–08, Knife-Edge Falsification & Geometry of Consciousness preprint v4.0 and ledger through v4.5)`,
     '- `/demos/` — Gallery of Interactive 3D WebGL, Physics, Chemistry & Compression Labs',
     '- `/contribute/` — Per-Discipline Contributor Map & Open-Problems Board',
     `- \`${leanExplorerUrl}\` — Interactive \`${leanNodes}\`-Node Lean 4 Constellation, Keystone Spine & Searchable Registry`,
@@ -2162,13 +2162,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '## Papers (`/papers/<slug>/`)',
     ...papers.map((p) => {
       const verTag = p.version && !String(p.number || '').includes(String(p.version)) ? ` (${p.version})` : '';
-      return `- \`/papers/${p.slug}/\` — **${p.number}${verTag} — ${p.title}** [${p.status_label}]: ${p.subtitle}`;
+      return `- \`/papers/${p.slug}/\` — **${p.number}${verTag} — ${p.title}** [${p.status_label}] · ${p.subtitle || p.archive.question}`;
     }),
     '',
   ].join('\n');
 
   // 2. /llms-full.txt (Compact single-fetch context bundle <= 40 KB)
-  const llmsFull = [
+  const llmsFull = compactPaperFeed([
     '# Coherence Lattice — Agent Orientation & Ground-Truth Context Pack',
     '', firstVisit,
     '', studyGuide,
@@ -2209,7 +2209,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '3. `MEASURED (Audited)` — Empirical benchmark with pre-registered endpoints, raw JSON receipts, and verbatim independent adversarial audits (Opus 5.5 / Fable 5.2 / Neon).',
     '4. `PRELIMINARY / EXPLORATORY` — Reproducible early finding or Candidate Framework component (active Lattice Physics Tiers A–C at `/physics/`, `R3D v3.2`) not yet confirmed as completed theory.',
     '5. `HYPOTHESIS` — Falsifiable theoretical proposal with explicit kill conditions (Geometry of Consciousness `C1-C5` & perturbational `protocols-v0.9`, emergent gravity open frontiers).',
-    '6. `FALSIFIED / RETIRED` — Refuted or held paths preserved permanently in public view: legacy `1/137.036` scalar-BKT (`EXP-LP-033/034/035`, archived at `/physics/alpha/`), `[H-STIFF]`, Nov 2025 `CGAT`, rigid 4D crystal gravity (`A_4/B_4/F_4`), `d411`, `H7`, `E7b`, `knife-edge`, `GPT-2 C1/C4`, `GoC F3-passive-static` (`0/16` blind human EEG/ECoG survivors), `lohecore` Gate 19F/20B/23A hold, and `d429` refutations.',
+    '6. `FALSIFIED / RETIRED` — Refuted or held paths preserved permanently in public view: legacy `1/137.036` scalar-BKT (`EXP-LP-033/034/035`, archived at `/physics/alpha/`), `[H-STIFF]`, Nov 2025 `CGAT`, rigid 4D crystal gravity (`A_4/B_4/F_4`), `d411`, `H7`, `E7b`, `knife-edge`, `GPT-2 C1/C4`, `GoC F3-passive-static` (`0/16` measures survived the NHD-REM sleep reanalysis), `lohecore` Gate 19F/20B/23A hold, and `d429` refutations.',
     '',
     '## 3. Foundation Lean 4 Formal Bedrock',
     `- Repository: \`project-89/Foundation\` (\`main @ ${leanSha}\`)`,
@@ -2247,14 +2247,9 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       return `${idx + 1}. **${title}** [${tier} | ${repoLabel}] — ${summary}`;
     }),
     '',
-    `## 6. Published & Staged Papers Archive (${papers.length} Manuscripts)`,
-    'Use `/data/papers_catalog.json` for the approved archive. Each `/papers/<slug>/edition.json` contains original document links, checksums, limits and ways to participate. Access to upstream code and raw data can vary.',
-    ...papers.map(p => [
-      `### ${p.number} · ${p.title}`,
-      `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.revision?.slice(0, 9) || p.version}`,
-      `- ${sanitizeEpistemicFeedLine(truncateText(p.tldr || '', 120))}`,
-      '',
-    ].join('\n')),
+    `## 6. Research archive (${papers.length} papers)`,
+    'Use \`/data/papers_catalog.json\` for the complete archive. Each \`/papers/<slug>/edition.json\` contains original document links, checksums, limits and ways to participate. Access to upstream code and raw data can vary.',
+  ], papers, [
     `## 7. Open Problems & Collaborator Frontiers (${openProblemsCount} Items — \`foundation/OPEN_PROBLEMS.md\`)`,
     ...openProblems.map(
       (op, idx) =>
@@ -2264,7 +2259,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '## 8. Guided Core Journey (`/learn/`), Embedded Labs (`/labs/`) & Local Commands',
     '- **'+core.question+'** '+core.intro,
     ...steps,
-    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (holonomy essay + Dec 5, 2026 `F3-passive-static` / `protocols-v0.9` ledger).',
+    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (matching snapshots, holonomy, `F3-passive-static`, and a `protocols-v0.9` synthetic recount).',
     '```bash',
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
     'cd coherence-lattice',
@@ -2275,7 +2270,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'make site-all           # sync submodules -> build static portal -> run verification tests',
     '```',
     '',
-  ].join('\n');
+  ], sanitizeEpistemicFeedLine);
 
   // 3. /agents.txt (Plain-text agent discovery & contract)
   const agentsTxt = [
@@ -2325,7 +2320,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Rule-1: Preserve the 6-tier evidence grading scale (PROVEN (Lean 4) | ALGEBRAIC IDENTITY | MEASURED | PRELIMINARY | HYPOTHESIS | FALSIFIED / RETIRED).',
     'Rule-2: Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], rigid 4D crystals, and Nov 2025 CGAT are Tier-D RETIRED (archived at /physics/alpha/); active Lattice Physics (Tiers A-C) lives at /physics/. Never represent Candidate Framework gravity or C1-C5 consciousness hypotheses as Lean-proven theorems.',
     'Rule-3: Report Lean 4 provenance accurately: ' + leanProven + ' machine-checked theorems with ' + assumedDisclosure + '.',
-    'Rule-4: Report explicit negatives, nulls, and holds (Tier-D retirements, GoC F3-passive-static 0/16 blind human EEG/ECoG survivors, lohecore Gate 19F/20B/23A hold, d411, H7, E7b, knife-edge, GPT-2 null) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
+    'Rule-4: Report explicit negatives, nulls, and holds (Tier-D retirements, GoC F3-passive-static 0/16 measures survived the NHD-REM sleep reanalysis, lohecore Gate 19F/20B/23A hold, d411, H7, E7b, knife-edge, GPT-2 null) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
     'Rule-5: Find the paper in /data/papers_catalog.json and verify numerical claims against its receipts or local reproduce.py scripts before quoting.',
     'License-Layer-1: Apache-2.0 (Lean proofs & open science code), CC-BY-4.0 (papers, docs, audits), MIT (llama.cpp-fold)',
     'License-Layer-2: AGPL-3.0-only + Commercial Dual License (living-mind, GoC executable suite, LoheCore)',
@@ -2452,7 +2447,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       'Prefer /AGENTS.md, /llms.txt, /llms-full.txt, and /data/*.json over scraping HTML.',
       'Strictly distinguish Lean-4-proven theorems from algebraic identities, audited measurements, exploratory hypotheses, and falsified or retired paths.',
       'Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], Nov 2025 CGAT, and 35 total Tier-D pathways are formally RETIRED (archived at /physics/alpha/ & /physics/falsification/); active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, CliffordMotherPrimitive, CliffordCLR, Modules 72-80, Tiers A-C) lives at /physics/.',
-      `Lean 4 core has ${assumedDisclosure}; report negative results and holds (d411, H7, E7b, knife-edge, GPT-2 null, GoC F3-passive-static 0/16, lohecore Gate 19F/20B/23A hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2).`,
+      `Lean 4 core has ${assumedDisclosure}; report negative results and holds (d411, H7, E7b, knife-edge, GPT-2 null, GoC F3-passive-static 0/16 measures in the NHD-REM sleep reanalysis, lohecore Gate 19F/20B/23A hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2).`,
       'Frame analyses strictly in terms of physics, mathematics, and natural geometry.',
     ],
   };

@@ -4,7 +4,7 @@ An observation becomes more useful when someone else can understand it, try to r
 
 ## 1. Find a paper
 
-On the portal, open `/papers/`. An agent can start at `/data/papers_catalog.json`. The catalogue and `/data/papers_discovered.json` describe the same public editions. For a single paper, read `/papers/<slug>/edition.json`. It identifies the repository, source commit, document hashes, public files, evidence, limitations and tasks. Fetch `reading.source` for the original bytes and `reading.read` for the reading view. Follow local URLs on the same origin.
+On the portal, open `/papers/`. An agent can start at `/data/papers_catalog.json`. The catalogue and `/data/papers_discovered.json` describe the same public editions. For a single paper, read `/papers/<slug>/edition.json`. It identifies the repository, source commit, document hashes, public files, evidence, limitations and tasks. Fetch `reading.source` for the original bytes and `reading.read` for the reading view. Follow local URLs on the same origin. The compact context pack at `/llms-full.txt` has a size limit. Use `/llms.txt` or the catalogue for the complete paper index.
 
 The current registry is the directory `site/content/editions/` in the portal repository. The checked-in `site/src/data/papers_discovered.json` is a separate input describing the pinned submodules. An edition can move ahead of its software pin. Always cite the revision on the paper.
 
@@ -27,7 +27,7 @@ The original `coherence-compression` material stays frozen. Archived manuscripts
 
 The owner reviews scope, consent, credit, release rights and evidence in the source repository. An approved manuscript can be a preprint. Journal acceptance, mathematical proof, an audited measurement and an informative failure are different statements. Each finding carries the appropriate evidence label. Include the most important negative result in ordinary language.
 
-Only put **public material** in an eligible record. Files outside its declared document, PDF and figures stay with the owner. File paths, names, review summaries, reference hashes and the public text of the manifest are visible. Use `status: "draft"`, `"held"`, `"embargoed"`, `"private"`, `"unverified"` or `publish: false` for work awaiting release. Held directories are excluded before discovery. Keep sensitive drafts outside public repositories too. A private portal preview cannot undo an upstream disclosure.
+Only put **public material** in an eligible record. Files outside its declared document, PDF and figures stay with the owner. File paths, names, review summaries, reference hashes and the public text of the manifest are visible. Use `status: "draft"`, `"held"`, `"embargoed"`, `"private"`, `"unverified"` or `publish: false` for work awaiting release. The scanner skips held directories and rejects files marked as drafts in an approved reading copy. Keep sensitive drafts outside public repositories too. A private portal preview cannot undo an upstream disclosure.
 
 ## 2. Standard Paper Directory & `paper.json` v1 Contract
 
@@ -76,7 +76,7 @@ For a new submission, commit the manuscript, `paper.json`, the reproduction inst
 Use a stable lowercase kebab-case slug, an ISO date and the exact case of the registered repository. Use `preprint`, `accepted` or `published` only after owner approval. The same source directory keeps the same URL across revisions. Unrelated software commits leave the paper revision intact.
 
 - The default source is `MANUSCRIPT.md`, `main.tex`, `paper.md`, `GEOMETRY_OF_CONSCIOUSNESS.md` or `paper.tex` in that order. Set `manuscript` explicitly if filenames differ. Submit a ready-to-read PDF with TeX when available. The portal never compiles submitted TeX.
-- `pdf`, `audits[].path` and an optional `figures` array (for example `["figures/curve.png"]`) resolve inside the manuscript directory. Local PNG, JPEG and WebP files can appear in the reader. Remote images stay unloaded. `interactive_lab` must resolve to an existing portal lab.
+- `manuscript` and `pdf` are filenames in the paper directory. `audits[].path` and an optional `figures` array (for example `["figures/curve.png"]`) resolve relative to that same directory. Local PNG, JPEG and WebP files can appear in the reader. Remote images stay unloaded. `interactive_lab` must resolve to an existing portal lab.
 - `reproducer` and `receipts[].path` resolve from the repository root. Include at least one receipt with the SHA-256 of the original file. Paths must be regular committed files. Include named authors with roles, review details for measured results and proven declaration names for Lean claims. Use empty arrays for fields without entries. The portal reads files as data. It never runs a submitted reproducer or treats a matching hash as replication.
 - Preserve negative results, failed runs, corrections and competing explanations. A reviewer can request a correction or explicit withdrawal. A missing source, branch change or subsequent private draft cannot silently remove a public record.
 
@@ -121,7 +121,7 @@ npm --prefix site run build
 npm --prefix site test
 ```
 
-Staging writes proposed files in `site/content/editions/`. Review them on a portal PR. The central build validates local hashes even on a shallow checkout. The source verification command also compares the edition against the original commit, including declared receipts, when available. Use `npm --prefix site run papers:verify` with all sources to check the entire archive. The interactive essay and major-discovery slot are editorial choices requiring a separate review.
+Staging writes proposed files in `site/content/editions/`. Review them on a portal PR. The central build validates local hashes even on a shallow checkout. The source verification command also compares the edition against the original commit, including declared receipts, when available. Use `npm --prefix site run papers:verify` with all sources to check the entire archive. Run `npm --prefix site run qa:papers` against the built portal with the QA dependencies installed to check the reading links and agent prompts. The interactive essay and major-discovery slot are editorial choices requiring a separate review.
 
 Keep software pin changes separate when possible. For a gitlink update use `make site-all` with the exact pinned checkouts, `make site-check`, `node site/scripts/verify_paper_sources.mjs` and `make site-qa`. Preserve the new gitlinks and generated bundles together.
 

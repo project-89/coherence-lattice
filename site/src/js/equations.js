@@ -1833,12 +1833,19 @@ export const SYMBOL_LEXICON = {
     link: "/lohecore/03-fold-kv-and-ir-radar.html",
     linkLabel: "Explored in Compression & FoldCore →",
   },
-  I_pert: {
-    name: "$\\mathcal{I}_{\\text{pert}}$ — Perturbational Response Functional",
-    pronounce: "\"script I sub pert\"",
-    description: "Causal perturbation observable in <code>protocols-v0.9</code> measuring nonlinear late-wave integration and rotational drift invisible to passive static covariance.",
+  order_gap: {
+    name: "$C_{AB}(t)$ — Order effect",
+    pronounce: '"C sub A B of t"',
+    description: "Subtract the extra response to B then A from the extra response to A then B. For a linear system both extra responses vanish. The protocol checks this difference after the first wave has passed.",
+    link: "/labs/what-shape-is-a-mind.html#recount",
+    linkLabel: "Recount the simulated runs →",
+  },
+  paired_extra: {
+    name: "$\\Delta_{AB}$ — Extra response to a pair",
+    pronounce: '"delta sub A B"',
+    description: "How much the response to a pair differs from adding their individual effects at the same times, after accounting for baseline activity. The subscripts give the order of the two pushes.",
     link: "/papers/geometry-of-consciousness/",
-    linkLabel: "Explored in GoC Preprint v4.4 →",
+    linkLabel: "Read the protocol and the preprint →",
   },
   L1_floor: {
     name: "$\\mathrm{L1}$: $I_\\phi(t) \\ge \\varepsilon_I > 0$ — Coherence Floor",

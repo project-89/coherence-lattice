@@ -1043,22 +1043,33 @@ function makeGeometryOfConsciousness(isHero, pointer) {
     return { eu, ev };
   };
 
-  let yaw = 0.45;
-  let t = 0;
-
+  // On a latitude v the angle in the moving orthonormal frame satisfies
+  // dφ/du = -sin(v). Choosing sin(v)=1/4 gives a 90° turn at home.
+  const loop = Math.asin(.25);
+  const tau = Math.PI * 2;
+  let elapsed = 0, last = 0;
   return (ctx, w, h, advance) => {
     if (advance) {
-      yaw += 0.0046;
-      t += 0.020;
-    }
-    const isLight = getTheme() === 'light';
-    ctx.fillStyle = wellBg(isLight);
-    ctx.fillRect(0, 0, w, h);
-
-    const cx = w * 0.5;
-    const cy = h * 0.52;
-    const focal = Math.min(w * 0.72, h * 1.90);
-    const P = (pt) => proj3(pt, yaw + pointer.smoothX, 0.52 + pointer.smoothY * 0.5, 3.6, focal, cx, cy);
+      const now = performance.now();
+      if (last) elapsed += Math.min(.07, (now-last)/1000);
+      last = now;
+    } else last = 0;
+    const step = elapsed % 10;
+    // Hold both arrows together at the end. A reduced-motion still shows
+    // the answer too. Pausing mid-journey preserves the current position.
+    const progress = !advance && !elapsed ? 1 : Math.max(0,Math.min(1,(step-.55)/7.35));
+    const compare = isHero && w >= 580;
+    const cx = w * (compare ? .344 : .5);
+    const cy = h * .5;
+    const yaw = 1.08 + pointer.smoothX * .52;
+    const pitch = .46 + pointer.smoothY * .23;
+    const scale = Math.min(w*(compare ? .214 : .295), h*(isHero ? .455 : .505));
+    const P = pt => {
+      const [x,y]=rot3(pt,yaw,pitch);
+      return [cx+scale*x,cy-scale*y];
+    };
+    ctx.fillStyle = wellBg(getTheme()==='light');
+    ctx.fillRect(0,0,w,h);
 
     // Wireframe torus T^2
     ctx.strokeStyle = palette.grid;
@@ -1086,43 +1097,53 @@ function makeGeometryOfConsciousness(isHero, pointer) {
       ctx.stroke();
     }
 
-    // Closed non-contractible loop gamma on upper outer curvature (v = 0.72)
-    const vLoop = 0.72;
-    ctx.strokeStyle = palette.accent;
-    ctx.lineWidth = isHero ? 2.2 : 1.7;
-    ctx.beginPath();
-    for (let k = 0; k <= 64; k++) {
-      const u = (k / 64) * Math.PI * 2;
-      const pt = P(torusPt(u, vLoop));
-      if (k === 0) ctx.moveTo(pt[0], pt[1]);
-      else ctx.lineTo(pt[0], pt[1]);
-    }
-    ctx.stroke();
-
-    // Parallel-transported holonomy vector rotating cleanly by delta_phi = -u * sin(vLoop) along the loop!
-    const uCur = (t * 0.55) % (Math.PI * 2);
-    const base3 = torusPt(uCur, vLoop);
-    const { eu, ev } = torusFrame(uCur, vLoop);
-    const holAng = -uCur * Math.sin(vLoop);
-    const vecLen = 0.42;
-    const tip3 = [
-      base3[0] + vecLen * (Math.cos(holAng) * eu[0] + Math.sin(holAng) * ev[0]),
-      base3[1] + vecLen * (Math.cos(holAng) * eu[1] + Math.sin(holAng) * ev[1]),
-      base3[2] + vecLen * (Math.cos(holAng) * eu[2] + Math.sin(holAng) * ev[2]),
-    ];
-
-    const pBase = P(base3);
-    const pTip = P(tip3);
-    drawArrow(ctx, pBase[0], pBase[1], pTip[0], pTip[1], palette.orange, isHero ? 2.6 : 2.1, isHero ? 8 : 6);
-
-    ctx.fillStyle = palette.orange;
-    ctx.beginPath();
-    ctx.arc(pBase[0], pBase[1], isHero ? 4.2 : 3.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (isHero) {
-      const deg = Math.round(((Math.abs(holAng) * 180) / Math.PI) % 360);
-      drawHeroTag(ctx, w, h, 'PARALLEL TRANSPORT HOLONOMY ON T\u00b2', `Accumulated loop turn: ${deg}\u00b0`);
+    const uCur = progress * tau;
+    const holAng = -uCur * Math.sin(loop);
+    const trace = (angle,color,weight) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = weight;
+      ctx.beginPath();
+      for (let i=0; i<=96; i++) {
+        const [x,y]=P(torusPt(angle*i/96,loop));
+        if(i) ctx.lineTo(x,y);
+        else ctx.moveTo(x,y);
+      }
+      ctx.stroke();
+    };
+    trace(tau,palette.textFaint,1.2);
+    trace(uCur,palette.accent,isHero?2.6:1.9);
+    const hand = (lon,angle,color,reference) => {
+      const from=torusPt(lon,loop);
+      const {eu,ev}=torusFrame(lon,loop);
+      const tip=from.map((x,i)=>x+.39*(Math.cos(angle)*eu[i]+Math.sin(angle)*ev[i]));
+      const [x,y]=P(from), [a,b]=P(tip);
+      drawArrow(ctx,x,y,a,b,color,reference?1.9:2.9,isHero?8:6);
+      ctx.fillStyle=color;
+      ctx.beginPath();
+      ctx.arc(x,y,isHero?4.3:3.1,0,tau);
+      ctx.fill();
+    };
+    hand(0,0,palette.textSoft,true);
+    hand(uCur,holAng,palette.orange,false);
+    if (compare) {
+      const x=w*.796, y=cy, radius=Math.min(w*.088,h*.224);
+      ctx.lineWidth=1.2;
+      ctx.strokeStyle=palette.grid;
+      ctx.beginPath();
+      ctx.arc(x,y,radius,0,tau);
+      ctx.stroke();
+      const drawHand=(a,color)=>drawArrow(ctx,x,y,x+radius*.81*Math.cos(a),y-radius*.81*Math.sin(a),color,2.4,9);
+      drawHand(0,palette.textSoft);
+      drawHand(holAng,palette.orange);
+      ctx.textAlign='center';
+      ctx.font='500 13px Inter, sans-serif';
+      ctx.fillStyle=palette.textSoft;
+      ctx.fillText(progress===1?'At home':'In the local frame',x,y-radius-19);
+      ctx.font='500 21px Inter, sans-serif';
+      ctx.fillStyle=palette.text;
+      ctx.fillText(Math.round(progress*90)+'° clockwise',x,y+radius+36);
+    } else if (isHero) {
+      drawHeroTag(ctx,w,h,'PARALLEL TRANSPORT',progress===1?'Back home · 90° turn':'In the local frame · '+Math.round(progress*90)+'°');
     }
   };
 }

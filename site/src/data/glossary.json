@@ -1,6 +1,6 @@
 {
   "schema_version": "glossary/v1",
-  "updated": "2026-12-05",
+  "updated": "2026-12-16",
   "count": 76,
   "tracks": [
     "Core Law & Math",
@@ -706,7 +706,7 @@
       "lean_note": "27 GoC invariance & poise theorems in Lean 4; passive static EEG/ECoG falsified (F3-passive-static)",
       "used_in": [
         "Living Mind & GoC",
-        "Paper 06 (GoC v4.4)"
+        "Geometry of Consciousness (preprint v4.0 and later ledger)"
       ]
     },
     {
@@ -1007,18 +1007,18 @@
       "term": "Perturbational GoC (protocols-v0.9 & F3-passive-static)",
       "track": "Living Mind & GoC",
       "status_class": "hypothesis",
-      "status_label": "F3-PASSIVE-STATIC FIRED · v0.9 PROTOTYPE",
-      "intuition": "Blind human EEG (ds005620), ANPHY-Sleep, direct-cortex PRIOS ECoG ($0/14$ curvature NULL), and NHD-REM ($0/16$ passive O3 survivors) formally fired F3-passive-static. Lean 4 proves passive covariance cannot see rotational drift, motivating active perturbational protocols-v0.9 ($98/100$ sens., $0/220$ FPR synthetic) while untouched blind cohorts stay locked.",
-      "formal_tex": "\\htmlData{symbol=I_pert}{\\htmlClass{eq-symbol op}{\\mathcal{I}_{\\text{pert}}}} \\;\\text{detects}\\; \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} \\neq I \\quad \\text{where static } \\Sigma \\text{ cannot see } A - A^\\top",
-      "link": "/papers/geometry-of-consciousness/",
-      "link_label": "GoC Preprint v4.4 (protocols-v0.9)",
+      "status_label": "HYPOTHESIS · SYNTHETIC CALIBRATION ONLY",
+      "intuition": "A still picture can miss the direction of motion. Give a system two pushes in one order, then reverse them. Subtract the effects of the individual pushes before comparing the responses. This is one of four checks in the new protocol. Its calibration used simulations. The earlier passive approach failed its controls in sleep recordings.",
+      "formal_tex": "\\htmlData{symbol=order_gap}{\\htmlClass{eq-symbol struct}{C_{AB}(t)}} = \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol state}{\\Delta_{AB}(t)}} - \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol param}{\\Delta_{BA}(t)}}",
+      "link": "/labs/what-shape-is-a-mind.html#recount",
+      "link_label": "What Shape Is a Mind? · Recount the trials",
       "lean_decls": [
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov",
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.car_balanced_dipole_cancels_first_harmonic_pas"
       ],
-      "lean_note": "27 Lean 4 theorems explain passive obstructions; Stage 2 clinical/LLM perturbational validation open",
+      "lean_note": "These proofs concern limits of passive measurements. The proposed connection to experience is open.",
       "used_in": [
-        "Paper 06 (GoC v4.4)",
+        "Geometry of Consciousness (preprint v4.0 and later ledger)",
         "Living Mind & GoC"
       ]
     },

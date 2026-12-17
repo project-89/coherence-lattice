@@ -1,6 +1,6 @@
 // Source names and default branches are controlled here, never by a submission.
 // A paper revision can advance independently of a software or proof pin.
-import { isHeld } from './paper_manifest.mjs';
+import { isHeld, privatePaperFile } from './paper_manifest.mjs';
 
 const sources = [
   ['platonic-manifolds', 'main', 'Manifold & Zero-NN'],
@@ -36,5 +36,5 @@ export function paperLocation(source, filename) {
 }
 
 export function privateFolder(folder) {
-  return isHeld(folder) || /^(?:drafts?|private|held|embargoed)$/i.test(folder);
+  return isHeld(folder) || privatePaperFile(folder + '/');
 }

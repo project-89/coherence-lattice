@@ -1,67 +1,67 @@
 {
   "order": 6,
   "slug": "geometry-of-consciousness",
-  "number": "Preprint v4.4",
-  "version": "v4.4",
-  "date": "2026-12",
+  "number": "Preprint v4.0",
+  "version": "v4.0",
+  "date": "2026-12-04",
   "track": "Living Mind & GoC",
   "repo": "project-89/geometry-of-consciousness",
   "repo_path": "geometry-of-consciousness/",
   "github_url": "https://github.com/project-89/geometry-of-consciousness",
   "status_class": "hypothesis",
-  "status_label": "FALSIFIABLE HYPOTHESIS · 27 LEAN THMS · F3-PASSIVE-STATIC FIRED",
+  "status_label": "HYPOTHESIS · FALSIFIED / RETIRED passive test",
   "title": "The Geometry of Consciousness",
-  "subtitle": "A falsifiable, measurement-first framework testing closed, curved, poised, and self-modeling dynamics across human brains, pure-physics organisms, and frozen transformers",
-  "plain_hook": "A falsifiable geometric test asking whether consciousness is a closed, curved, critically poised shape—and honestly reporting where passive brain recordings fell short.",
+  "subtitle": "Could the ways a system can change help explain conscious experience?",
+  "plain_hook": "Two systems can look identical at rest and turn opposite ways after a nudge. Try it, then see how an imitation fooled our first test.",
   "plain_concepts": [
     {
-      "heading": "The Question",
-      "body": "If intelligence is the trajectory of ascending coherence, could consciousness correspond to the physical shape of the dynamics—closed loops, curved loop holonomy, living-edge poise, and genuine self-modeling?"
+      "heading": "The next note",
+      "body": "Hum the first notes of a song. The path you take is one melody. All the ways you could carry on give a sense of what we mean by shape. Could the shape of activity in a brain tell us anything about experience?"
     },
     {
-      "heading": "The Geometric Discovery",
-      "body": "Backed by 27 machine-checked Lean 4 invariance theorems, the framework measures brains, frozen language models, and living oscillator organisms with the exact same geometric rulers. Under a cured intrinsic curvature ruler, frozen transformers measure flat and blind passive-static human EEG and cortical recordings formally falsified passive static-covariance curvature."
+      "heading": "What fooled us",
+      "body": "A measure of curvature seemed to distinguish deep sleep from waking and REM sleep. Random signals that preserved the way recording channels varied together reproduced nearly all of that difference. We withdrew the interpretation."
     },
     {
-      "heading": "Why It Matters",
-      "body": "Real science locks its untouched blind data and lets falsification sharpen the instrument. Those formal theorems explain why static passive snapshots cannot see rotational dynamics—focusing the next chapter cleanly on active perturbational geometry while preserving every negative result on the record."
+      "heading": "What a nudge can reveal",
+      "body": "Compare two systems after the same small push. Does the effect return? Does changing the order of two pushes change the response? Our new checks can reject some convincing imitations in simulations. What that tells us about consciousness is open."
     }
   ],
-  "visual_caption": "A luminous tangent arrow carried around a closed loop on a curved 3D torus, returning rotated by the enclosed curvature—a coordinate-free geometric witness of shape.",
+  "visual_caption": "Illustration · Carry the orange arrow around the ring without twisting it. Back at the starting point, it sits a quarter turn from the grey arrow. The turn depends on the path.",
   "pdf_url": "",
-  "tldr": "Proposes an operational, falsifiable separation between shape (closed loops, curved holonomy, critical poise, and self-modeling: criteria C1–C5) and trajectory (intelligence), tested identically on human EEG/ECoG, pure-physics coupled-oscillator organisms, and frozen transformers (dK/dt = 0). Under GoC v0.6.0+ (v4.4), the cured C3'' curvature ruler passes through noise = 0.08 and measures GPT-2 small as flat/null (K = -0.011; fails S1, S2, and S4), while blind human brain campaigns (ds005620 EEG, ANPHY-Sleep, direct-cortex PRIOS ECoG 0/14, and NHD-REM 0/16) formally fired F3-passive-static. Backed by 27 kernel-checked Lean 4 invariance and poise theorems (0 sorry), the program locks remaining untouched blind cohorts and pivots to pure-physics perturbational protocols-v0.9.",
+  "tldr": "The preprint proposes that conscious experience might depend on the geometry of possible activity. The later research ledger, through v4.5, records where our measurements fell short. Controls explained the apparent sleep effect. A new protocol asks how activity responds to a disturbance. Its results so far concern simulated systems with known designs. They cannot establish who or what has an inner life.",
   "metrics": [
     {
-      "label": "Formal Bedrock",
-      "value": "27 Lean 4 Thms",
-      "note": "GoCMeasurementInvarianceAndPoiseLaws (0 sorry)"
+      "label": "Sleep comparison",
+      "value": "93–100%",
+      "note": "A control with matching covariance reproduced this much of the apparent separation in ANPHY-Sleep."
     },
     {
-      "label": "Cured C3'' & GPT-2 Small",
-      "value": "K = -0.011 (Null)",
-      "note": "Ruler S^2 +0.997 / H^2 -0.743; GPT-2 fails S1, S2, S4"
+      "label": "Sleep reanalysis",
+      "value": "0 of 16",
+      "note": "Candidate measures that survived all checks in the same 12 people."
     },
     {
-      "label": "Human EEG & ECoG",
-      "value": "F3-passive-static",
-      "note": "ds005620, ANPHY-Sleep, PRIOS (0/14), NHD-REM (0/16)"
+      "label": "Synthetic targets",
+      "value": "98 of 100",
+      "note": "Runs designed to pass all four checks that passed. Both misses were in the weak, noisy setting."
     },
     {
-      "label": "Perturbational Pivot",
-      "value": "protocols-v0.9",
-      "note": "98/100 sens., 0/220 FPR synthetic; blind cohorts locked"
+      "label": "Synthetic controls",
+      "value": "0 of 220",
+      "note": "Imitation runs that passed all four checks. These runs share designs and seeds."
     }
   ],
   "core_equation_id": "eq-paper-goc",
-  "core_equation_badge": "27 LEAN 4 INVARIANCE THMS · EMPIRICAL HYPOTHESIS",
+  "core_equation_badge": "GEOMETRY · PARALLEL TRANSPORT",
   "core_equation_badge_class": "hypothesis",
-  "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} &= \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right), \\qquad \\|\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} - I\\| > \\htmlData{symbol=delta_hol}{\\htmlClass{eq-symbol param}{\\delta}}, \\\\\n\\htmlData{symbol=C1_crit}{\\htmlClass{eq-symbol state}{C_1}} &\\land \\htmlData{symbol=C2_crit}{\\htmlClass{eq-symbol struct}{C_2}} \\land \\htmlData{symbol=C3_crit}{\\htmlClass{eq-symbol param}{C_3}} \\land \\htmlData{symbol=C4_crit}{\\htmlClass{eq-symbol op}{C_4}}\n\\end{aligned}",
+  "core_equation_tex": "\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} = \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right)",
   "key_findings": [
-    "Cured intrinsic curvature (C3'', protocols-v0.4) passes synthetic rulers through noise = 0.08 (S^2 +0.997, H^2 -0.743, flat <= 0.10) and measures GPT-2 small as flat/null (K = -0.011), so GPT-2 fails S1, S2, and S4; audited Pythia-410M Arm B confirms frozen-weight transport saturation (dK/dt = 0, 0/7 Holm under own_twin).",
-    "Completed blind human brain campaigns — clinical EEG (OpenNeuro ds005620, F3-diagnostic), ANPHY-Sleep (Opus 5.5 audit showed 93–100% 2nd-order covariance anisotropy; curvature claim rescinded), blind direct-on-cortex human ECoG (PRIOS ds004370, 0/14 intrinsic curvature NULL under protocols-v0.8), and NHD-REM (0/16 passive O3 survivors) — formally fired F3-passive-static.",
-    "27 kernel-checked Lean 4 theorems in GoCMeasurementInvarianceAndPoiseLaws.lean (0 sorry) prove why static covariance cannot identify antisymmetric rotational drift, explain CAR dipole cancellation on first-harmonic PAS, certify Gauss Egregium curvature invariance, and bound smooth two-mode Stuart–Landau poise windows.",
-    "Pure-physics perturbational protocols-v0.9 (zero neural libraries, 10/10 unit tests PASS) achieves 98/100 (98.0%) sensitivity and 0/220 (0.00%) FPR across 320 calibrated synthetic runs, while living-mind v0.2.0-dev achieved 5/5 qualified GoC PASS (I_cogated = +0.0094) via smooth C^1 poise.",
-    "Strict blind-cohort preservation: untouched held-out passive cohorts (ANPHY-Sleep EPCTL13–29, N=17; ds004541, N=7) remain 100% locked against passive-geometry reuse while Stage 2 perturbational clinical/LLM validation opens."
+    "PROVEN (Lean 4) · Under the stated assumptions, opposite circulations can obey the same stationary covariance equation. A snapshot of covariance alone can miss the direction of motion.",
+    "FALSIFIED / RETIRED · The tested passive approach failed its controls. In NHD-REM, none of 16 candidate measures survived a reanalysis of the sleep discovery data. The paired PRIOS cortical comparison remained inconclusive because a prerequisite check failed.",
+    "PRELIMINARY / EXPLORATORY · After we replaced a curvature test that failed calibration, GPT-2 small failed the revised check in the tested layers. No Pythia comparison with its own shuffled twin survived correction across the seven tests.",
+    "PRELIMINARY / EXPLORATORY · The response protocol passed its synthetic calibration. Removing the order check lets linear feedback loops through. Removing the variety check changes no classifications on this set.",
+    "HYPOTHESIS · The proposed link between geometry and experience remains open. Neither the mathematical proofs nor the simulation results establish a test for consciousness."
   ],
   "lean_decls": [
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov",
@@ -71,9 +71,9 @@
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.car_balanced_dipole_cancels_first_harmonic_pas"
   ],
   "interactive_exhibit": {
-    "label": "Open Living Mind, Holonomy & GoC Criteria Labs →",
-    "href": "/mind/sections/03-criteria-c1-c4.html"
+    "label": "Try the experiments in What Shape Is a Mind? →",
+    "href": "/labs/what-shape-is-a-mind.html"
   },
-  "reproduce_cmd": "git clone https://github.com/project-89/geometry-of-consciousness.git\ncd geometry-of-consciousness\npip install -r requirements.txt\ncd experiments && python -m pytest -q",
-  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title  = {The Geometry of Consciousness: Consciousness Is a Shape; Intelligence Is a Trajectory},\n  year   = {2026},\n  version = {4.4},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {https://github.com/project-89/geometry-of-consciousness}\n}"
+  "reproduce_cmd": "cd experiments && python -m pytest -q tests/test_protocols_v09_rulers.py",
+  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title = {The Geometry of Consciousness},\n  year = {2026},\n  version = {4.0},\n  note = {Working preprint with Claude and Antigravity},\n  url = {https://github.com/project-89/geometry-of-consciousness/blob/2bd1c7da7a4ada4a4de0e72a5289216a41d9df34/GEOMETRY_OF_CONSCIOUSNESS.md}\n}"
 }

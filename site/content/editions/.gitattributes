@@ -3,5 +3,6 @@
 **/*.tex -text -whitespace
 **/*.bib -text -whitespace
 **/NOTICE -text -whitespace
+**/*_summary.json -text -whitespace
 **/*.png binary
 **/*.pdf binary

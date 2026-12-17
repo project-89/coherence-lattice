@@ -1037,7 +1037,7 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     feedWaveErrs.join(' | ')
   );
 
-  // 5g. Design review P0/P1 invariants: 0 hardcoded "Papers 00–06", neutral /mission/ topbar, Lean Explorer pedagogy suppressed, WSM Preprint v4.4 + toggle, & smart search.js ranking
+  // 5g. Design review P0/P1 invariants: 0 hardcoded "Papers 00–06", neutral /mission/ topbar, Lean Explorer pedagogy suppressed, WSM source version + later research ledger + toggle, & smart search.js ranking
   const staleCountTargets = [
     'index.html',
     'ecosystem/index.html',
@@ -1087,8 +1087,8 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     if (/Paper\s+06\b/i.test(wsmHtml)) {
       iaPolishErrs.push('labs/what-shape-is-a-mind.html still labels GoC as "Paper 06"');
     }
-    if (!wsmHtml.includes('Preprint v4.4')) {
-      iaPolishErrs.push('labs/what-shape-is-a-mind.html missing "Preprint v4.4" label');
+    if (!wsmHtml.includes('Preprint v4.0') || !wsmHtml.includes('ledger through v4.5')) {
+      iaPolishErrs.push('labs/what-shape-is-a-mind.html missing the distinct preprint and ledger versions');
     }
     if (!wsmHtml.includes('id="wsm-theme-toggle"') || !wsmHtml.includes('Switch to light') || !wsmHtml.includes('Switch to dark')) {
       iaPolishErrs.push('labs/what-shape-is-a-mind.html missing unambiguous Switch to light/dark theme toggle');
@@ -1288,9 +1288,9 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     if (!papersHubRawForSidebar.includes('<span class="nav-num">★</span>') ||
         !papersHubRawForSidebar.includes('<span class="nav-num">00</span>') ||
         !papersHubRawForSidebar.includes('<span class="nav-num">F</span>') ||
-        !papersHubRawForSidebar.includes('<span class="nav-num">v4.4</span>') ||
+        !papersHubRawForSidebar.includes('<span class="nav-num">v4.0</span>') ||
         !['07B', '07C', '07D'].every(n => papersHubRawForSidebar.includes(`<span class="nav-num">${n}</span>`))) {
-      sidebarErrs.push('papers/index.html missing compact paper rail badges (★, 00, F, v4.4, 07B–07D)');
+      sidebarErrs.push('papers/index.html missing compact paper rail badges (★, 00, F, v4.0, 07B–07D)');
     }
     if (papersHubRawForSidebar.includes('<span class="nav-title">Paper 00 · ')) {
       sidebarErrs.push('papers/index.html still has redundant "Paper 00 · " inside .nav-title');

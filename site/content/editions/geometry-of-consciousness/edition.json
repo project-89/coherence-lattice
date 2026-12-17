@@ -19,6 +19,27 @@
       "bytes": 30249,
       "sha256": "0847c26c229e3b683b2fb5dc2c30e58077498048be3358130280b6ecbc18b4e7",
       "path": "audits/2026-12-04/CLAIM_LEDGER_v4.md"
+    },
+    {
+      "role": "passive",
+      "file": "nhd_rem_summary.json",
+      "bytes": 53824,
+      "sha256": "95d98d8e5a0fb5b12a1eee75c08cb639388f195122367f4725277bde0b151f98",
+      "path": "experiments/2026-12-nhd-rem/results/nhd_rem_summary.json"
+    },
+    {
+      "role": "calibration",
+      "file": "v09_oos_calibration_v2_summary.json",
+      "bytes": 346348,
+      "sha256": "d1f2df6f967585df47e694000953961b4f599875fe06e15da90c545b414568c5",
+      "path": "experiments/2026-12-protocols-v09-calibration/results/v09_oos_calibration_v2_summary.json"
+    },
+    {
+      "role": "protocol",
+      "file": "perturbational-v09.md",
+      "bytes": 14897,
+      "sha256": "23880f6877b6b37dba8ba224f2676458b0b3e4685dac934848086e3e481f4661",
+      "path": "protocols/perturbational-v09.md"
     }
   ],
   "archive": {

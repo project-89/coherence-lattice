@@ -155,12 +155,14 @@ export function validateEdition(e, dir, proven) {
   }
   const seen = new Set();
   for (const f of files) {
-    assert(cleanPath.test(f.file) && !seen.has(f.file) && /^(?:[\w-][\w.-]*\.(?:md|tex|pdf|bib)|NOTICE|figures\/[\w-][\w.-]*\.(?:png|jpe?g|webp))$/i.test(f.file),
+    assert(cleanPath.test(f.file) && !seen.has(f.file) && /^(?:[\w-][\w.-]*\.(?:md|tex|pdf|bib|json)|NOTICE|figures\/[\w-][\w.-]*\.(?:png|jpe?g|webp))$/i.test(f.file),
       'Unexpected reading copy ' + f.file);
     seen.add(f.file);
     if (f.public) assert(profile === 'archive' && /^\/papers\/[\w-]+\.pdf$/.test(f.public));
     if (f.role === 'typeset') assert(profile === 'archive' && slug === 'platonic-rotation' && !f.path);
-    else if (f.role === 'ledger') assert(profile === 'archive' && source.rootPaper && cleanPath.test(f.path));
+    else if (['ledger','protocol','calibration','passive'].includes(f.role)) {
+      assert(profile === 'archive' && source.rootPaper && cleanPath.test(f.path) && path.basename(f.path) === f.file);
+    }
     else assert.equal(f.path, join(subpath,f.file));
     const bytes = editionBytes(dir, f);
     assert(f.bytes === bytes.length && f.sha256 === digest(bytes), 'Reading copy mismatch for ' + slug);

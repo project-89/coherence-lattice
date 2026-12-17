@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { attachCollectors, scrollToBoot, sleep } from '../browser.mjs';
 import { decodePng, pixelDiffRatio } from '../png.mjs';
+import { archivedQuote } from '../archived_quote.mjs';
 
 // ============================================================================
 // 1. Two-Stage Standing Principle Framing Linter
@@ -252,12 +253,15 @@ function collectSiteTextFiles(rootDir) {
   return out;
 }
 
-function runEpistemicClaimScan(rootDir) {
+function runEpistemicClaimScan(rootDir, reviewedQuotes) {
   const files = collectSiteTextFiles(rootDir);
   const violations = [];
   for (const f of files) {
     const raw = fs.readFileSync(f.fullPath, 'utf8');
-    const hits = lintEpistemicClaims(raw, f.relPath);
+    const quote = reviewedQuotes.get(f.relPath);
+    // Verbatim, annotated historical passages are audited separately below.
+    // Every other byte, including all new submissions, uses the strict rules.
+    const hits = lintEpistemicClaims(quote ? raw.replace(quote,'') : raw, f.relPath);
     violations.push(...hits);
   }
   return { fileCount: files.length, violations };
@@ -787,6 +791,7 @@ export async function runTier4({ site, server, page, options }) {
   await page.setViewport({ width: 1280, height: 800 });
 
   // Collect rendered text per route for framing lint + ground-truth + honest disclosures + Lean deep-links
+  const reviewedQuotes = new Map();
   const routeTexts = new Map();
   const staticRouteTexts = new Map();
   const discoveredDeepLinks = new Map(); // decl -> { decl, url, source }
@@ -838,6 +843,8 @@ export async function runTier4({ site, server, page, options }) {
     // Extract static HTML Lean deep-links as well as DOM a[href]
     if (r.filePath && fs.existsSync(r.filePath)) {
       const rawHtml = fs.readFileSync(r.filePath, 'utf8');
+      const quote = archivedQuote(r.urlPath,rawHtml);
+      if (quote) reviewedQuotes.set(r.urlPath,quote);
       LEAN_PATH_DEEPLINK_RE.lastIndex = 0;
       let dm;
       while ((dm = LEAN_PATH_DEEPLINK_RE.exec(rawHtml)) !== null) {
@@ -851,7 +858,8 @@ export async function runTier4({ site, server, page, options }) {
       }
     }
 
-    const extracted = await page.evaluate(() => {
+    const quote = reviewedQuotes.get(r.urlPath);
+    const extracted = await page.evaluate((reviewed) => {
       const title = document.title || '';
       const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
 
@@ -890,7 +898,12 @@ export async function runTier4({ site, server, page, options }) {
         return document.body || document.documentElement;
       };
 
+      const note = document.querySelector('#reading-scope .reading-annotation');
+      const article = reviewed && document.querySelector('.reading-quotation');
+      const annotationVisible = !!(note && note.getClientRects().length &&
+        getComputedStyle(note).visibility==='visible' && note.getBoundingClientRect().height>0);
       const lines = [];
+      const quotedLines = [];
       const staticLines = [];
       let curOwner = null;
       let buf = '';
@@ -902,6 +915,10 @@ export async function runTier4({ site, server, page, options }) {
         if (isSkipped(tn)) continue;
         const val = tn.nodeValue || '';
         if (!val.trim()) continue;
+        if (article && article.contains(tn)) {
+          quotedLines.push(val);
+          continue;
+        }
         const mc = isMcLive(tn);
         const owner = blockOwner(tn);
         if (owner !== curOwner) {
@@ -981,8 +998,21 @@ export async function runTier4({ site, server, page, options }) {
         domHrefs,
         mathBlockCount: mathBlocks.length,
         unbackedBlocks,
+        annotationVisible,
+        quotedText:quotedLines.join(' '),
       };
-    });
+    }, !!quote);
+
+    if (quote) {
+      // Keep a separate review record for each archived original. A change
+      // to its source, note or rendered words cancels this attribution.
+      const terms = lintFramingText(extracted.quotedText,r.urlPath);
+      const claims = lintEpistemicClaims(quote,r.urlPath);
+      const readable = !!extracted.quotedText && extracted.annotationVisible;
+      addCheck(r.urlPath,'reviewed-source-quotation',readable,
+        readable ? `Exact archived text · visible scope note · ${terms.length} terminology and ${claims.length} claim matches in the source`
+          : 'Missing reading text or visible scope note for the historical quotation');
+    }
 
     for (const href of extracted.domHrefs || []) {
       if (href.includes('node=')) {
@@ -1141,13 +1171,13 @@ export async function runTier4({ site, server, page, options }) {
 
   // Check 4b: Strict Epistemic Claim Lint across dist/**/*.html and dist/**/*.js
   {
-    const scan = runEpistemicClaimScan(site.rootDir);
+    const scan = runEpistemicClaimScan(site.rootDir, reviewedQuotes);
     addCheck(
       '/',
       'strict-epistemic-claim-lint',
       scan.violations.length === 0,
       scan.violations.length === 0
-        ? `0 unqualified "zero/0/no free parameters" or "parameter-free" claims across ${scan.fileCount} HTML/JS files`
+        ? `0 unqualified "zero/0/no free parameters" or "parameter-free" claims across ${scan.fileCount} HTML/JS files outside ${reviewedQuotes.size} separately checked historical quotations`
         : scan.violations
             .slice(0, 3)
             .map((v) => `${v.source}: "${v.match}" in "${v.snippet}"`)

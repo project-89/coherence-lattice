@@ -2,73 +2,76 @@
   "order": 2,
   "slug": "3d-molecular-resonance",
   "number": "Paper 02",
-  "version": "v3.0.0",
-  "date": "2026-11",
+  "version": "v3.1.1",
+  "date": "2026-11-28",
   "track": "Manifold & Chemistry",
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/02_3d_molecular_resonance/",
-  "status_class": "measured",
-  "status_label": "MEASURED · OPUS + FABLE AUDITED",
+  "status_class": "preliminary",
+  "status_label": "PRELIMINARY / EXPLORATORY · FINDINGS REPORT",
   "title": "3D Molecular Electron-Density & Electrostatic Resonance",
-  "subtitle": "Do E(3)-invariant 3D electron-density and electrostatic spectra beat 2D molecular graphs on novel scaffolds? Clean-room R3D v0–v3 Debye X-ray & Darboux fields, 91 Lean 4 theorems, live 5-LLM steering, and honest PSD–localization limits",
-  "plain_hook": "Testing whether pure 3D electron-density and electrostatic fields beat 2D molecular graphs on novel drug scaffolds—with honest, audited boundaries.",
+  "subtitle": "Can three-dimensional fields predict more than a flat map of the bonds?",
+  "plain_hook": "Turn a molecule in your hand. It looks different but its atoms are still the same distance apart. How much can we learn from those distances? And what disappears when we keep only them?",
   "plain_concepts": [
     {
-      "heading": "The Question",
-      "body": "Molecules live in three-dimensional space as clouds of electrons and electric charge. If we compute those physical 3D fields analytically from first principles, do they outperform standard 2D chemical bond graphs on unfamiliar drug scaffolds?"
+      "heading": "What survives a turn?",
+      "body": "An ordinary diagram records which atoms are connected. A model in three dimensions can also describe the distribution of electrons and charge. We asked whether the extra detail helped when the chemical framework was unfamiliar."
     },
     {
-      "heading": "The Geometric Discovery",
-      "body": "Backed by 91 formal Lean 4 theorems, clean-room 3D Debye electron-density and electrostatic spectra reveal two clear geometric laws: local molecular frames face a sharp trade-off between spatial sharpness and positive-definite averaging, while regularized diffusion geometry beats rank-saturated oscillator equilibria by over 7 percentage points."
+      "heading": "Where a distance map fails",
+      "body": "Your left hand and its mirror image have matching distances between corresponding fingertips. The distances alone cannot tell you which hand you are looking at. Local coordinate frames can keep track of that distinction."
     },
     {
-      "heading": "Why It Matters",
-      "body": "Scientific honesty matters most when an intuitive hypothesis meets a real ceiling. Pure 2D bond graphs still steer frozen language models strongly and outperform standalone 3D fields on broad scaffold splits, charting exactly where 3D physical resonance helps and where further physics is needed."
+      "heading": "What the comparison found",
+      "body": "On the main comparisons, three-dimensional fields alone failed to beat the simpler bond diagrams. Two narrower tests succeeded. One concerned how to compare shapes. The other concerned how to turn a combined map into predictions."
     }
   ],
-  "visual_caption": "A tumbling 3D molecular skeleton surrounded by concentric harmonic electron-density shells that stay invariant under every rotation and reflection.",
+  "visual_caption": "Illustration · Rotate a molecular structure. The distances between atom pairs stay fixed. The rings illustrate the idea of a radial measurement.",
   "pdf_url": "",
-  "tldr": "Tests pure physical 3D electron-density and electrostatic fields (E7c + R3D v0–v3) against 2D molecular graphs across N = 1,011 FDA drugs and N = 597 ChEMBL single-protein bioisosteres, backed by 91 Lean 4 theorems (MolecularFieldGeometry + DarbouxEnsembleGeometry). Finds that standalone 3D still trails 2D graphs on broad splits while establishing two sharp discoveries: a PSD–localization trade-off for Darboux local frames and a +7.08 to +7.99 pp win for regularized Diffusion Nyström over rank-saturated Nematic Lohe.",
+  "tldr": "The public findings report covers two molecular collections. Only two of seven planned comparisons passed after correction. On unfamiliar chemical frameworks, the extra three-dimensional detail alone failed to establish an advantage over bond graphs.",
   "metrics": [
     {
-      "label": "E7c 2D Pure-SMILES Steering",
-      "value": "34.68% vs 2.03%",
-      "note": "Live 5-LLM cross-modal alignment (zero chemistry weights)"
+      "label": "Planned comparisons",
+      "value": "2 of 7 passed",
+      "note": "After correction across the seven tests. Five proposed improvements fell short."
     },
     {
-      "label": "Lean 4 Companion Proofs",
-      "value": "91 Theorems",
-      "note": "MolecularFieldGeometry (50) + DarbouxEnsemble (41)"
+      "label": "Shape comparison",
+      "value": "+4.07 points",
+      "note": "Improvement over an older method in V3-H1. Several parts changed together."
     },
     {
-      "label": "Diffusion Nyström vs Lohe",
-      "value": "+7.08 to +7.99 pp",
-      "note": "V3-H7 p_holm7 ≤ 0.0007 (replicated on strict PSD)"
+      "label": "Combined vs graph only",
+      "value": "+2.44 points",
+      "note": "V3-H5. The interval included zero. A gain remains unconfirmed."
     },
     {
-      "label": "Honest Standalone 3D Audit",
-      "value": "2/7 Holm PASS",
-      "note": "Standalone 3D still trails 2D (-4.55/-11.19 pp)"
+      "label": "Same combined map",
+      "value": "+7.08 points",
+      "note": "V3-H7. Changing the readout improved balanced accuracy on this task. Both methods used the same inputs."
     }
   ],
   "core_equation_id": "eq-paper-r3d-molecular",
-  "core_equation_badge": "PHYSICS DEFINITION · T1–T8 + 91 LEAN THMS",
+  "core_equation_badge": "DEFINITION · NORMALIZED DEBYE SPECTRUM",
   "core_equation_badge_class": "measured",
   "core_equation_tex": "\\htmlData{symbol=Prho}{\\htmlClass{eq-symbol struct}{P_\\rho(k)}} = \\frac{\\sum_{i=1}^N \\htmlData{symbol=fik}{\\htmlClass{eq-symbol state}{f_i(k)^2}} + 2\\sum_{i \\lt j} \\htmlData{symbol=fik}{\\htmlClass{eq-symbol state}{f_i(k)f_j(k)}}\\,\\htmlData{symbol=sinc_op}{\\htmlClass{eq-symbol op}{\\operatorname{sinc}}}(\\htmlData{symbol=k_wave}{\\htmlClass{eq-symbol param}{k}}\\, \\htmlData{symbol=rij_dist}{\\htmlClass{eq-symbol struct}{r_{ij}}})}{\\left(\\sum_{i=1}^N f_i(0)\\right)^2}",
   "key_findings": [
-    "Clean-room R3D v0–v3 replaces the quarantined Nov 2025 atlas with exact Waasmaier–Kirfel Debye X-ray spectra, pH 7.4 electrostatics, Lebedev surface ESP, and RI-JK B3LYP/def2-SVP DFT validation (36/36 converged).",
-    "PSD–Localization Trade-off (R3D v3): local Darboux max alignment beats inertial-only (+2.80 pp) and fixed-frame Haussler PSD sum (+10.32 pp) on single protein targets, while PSD summing hurts (-5.26 pp).",
-    "Regularized diag=0 Diffusion Nyström (D = 192) beats converged rank-saturated Nematic Lohe (PR = 28.8) by +7.08 to +7.99 pp (V3-H7, p_holm7 ≤ 0.0007).",
-    "Honest negatives disclosed verbatim: standalone 3D still trails 2D graphs on scaffold splits, V3-H2..H6 fail, and calibrated 5-LLM steering gain (+0.9954) is donor-specific rather than 3D-specific."
+    "PRELIMINARY / EXPLORATORY · On held-out chemical frameworks, the three-dimensional fields alone trailed the two-dimensional graph baseline. Adding them to the graph failed to clear the planned comparison in V3-H5.",
+    "PRELIMINARY / EXPLORATORY · The shape comparison V3-H1 changed several ingredients together. V3-H7 compares ways to read a combined map. Neither establishes that three-dimensional fields alone beat a bond graph.",
+    "PRELIMINARY / EXPLORATORY · Renumbering atoms exposed a limit of an inherited method. It keeps only the first 28 features on large molecules, so their order can change the result. See section 6 of the report.",
+    "PROVEN (Lean 4) · Pair distances can fail to distinguish mirror images. The proofs also specify what local coordinates preserve under rotations. The accuracy figures come from the experiments."
   ],
   "lean_decls": [
-    "Foundation.Rung0.ZeroNNFrontier.orthoProjector_grassmann_transfer_bound",
-    "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
+    "Foundation.Rung2.chiral_tetrahedron_debye_blind_witness",
+    "Foundation.Rung2.darbouxLocalCoords_SE3_invariant",
+    "Foundation.Rung2.darbouxLocalCoords_improper_O3_flip",
+    "Foundation.Rung2.gaussianFieldOverlap_E3_invariant",
+    "Foundation.Rung2.r3d_v3_pure_schur_darboux_psd"
   ],
   "interactive_exhibit": {
     "label": "Open 3D Molecular Electron Density & R3D Lab →",
     "href": "/manifold/05-molecular-electron-density-r3d.html"
   },
-  "reproduce_cmd": "cd coherence-lattice/platonic-manifolds/papers/02_3d_molecular_resonance\ncat FINDINGS_R3D_v3.md",
-  "bibtex": "@misc{sharpe2026molecular_resonance,\n  author = {Sharpe, Michael},\n  title  = {Do E(3)-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds?},\n  year   = {2026},\n  version = {3.0.0},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/02\\_3d\\_molecular\\_resonance)}\n}"
+  "reproduce_cmd": "# See the report for methods.",
+  "bibtex": "@techreport{sharpe2026r3dfindings,\n  author = {Sharpe, Michael},\n  title = {R3D v3 (v3.1.1 Post-Fable-5.2 Round-2 Audit)},\n  number = {findings-r3d-v3-001},\n  institution = {Project 89},\n  year = {2026},\n  version = {3.1.1},\n  note = {Findings report on Darboux-frame molecular fields, Boltzmann ensembles and Schur fusion in the ChEMBL single-protein bioisostere benchmark. Short title},\n  url = {https://github.com/project-89/platonic-manifolds/blob/3b47d7660ab53ae518f5d77b8ca8f07566ec881c/papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md}\n}"
 }
