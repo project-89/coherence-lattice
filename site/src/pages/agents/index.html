@@ -627,15 +627,19 @@ async function copyTextWithFeedback(btn, text, successLabel) {
 }
 
 document.getElementById('copy-agent-prompt-btn')?.addEventListener('click', (e) => {
+  window.posthog?.capture('agent_brief_copied', { source: 'agents_page', role: activeRole });
+  window.posthog?.logger?.info('agent brief copied', { source: 'agents_page', role: activeRole });
   copyTextWithFeedback(e.currentTarget, promptOut.value, 'Brief copied');
 });
 
 document.getElementById('copy-oneliner-btn')?.addEventListener('click', (e) => {
+  window.posthog?.capture('agent_brief_copied', { source: 'agents_page_oneliner' });
   const oneLiner = `Explore ${origin}/ with me. Read ${origin}/.well-known/agent.json and ask what I’d like to try. If I’m unsure, use ${origin}/data/platonic-manifold.json to guide me through one experiment, one finding and one limit. Cite what you could check.`;
   copyTextWithFeedback(e.currentTarget, oneLiner, 'Prompt copied');
 });
 
 document.getElementById('download-agent-prompt-btn')?.addEventListener('click', () => {
+  window.posthog?.capture('agent_brief_downloaded', { source: 'agents_page', role: activeRole });
   const blob = new Blob([promptOut?.value || ''], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

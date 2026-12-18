@@ -135,6 +135,7 @@ function planner(guide) {
       const check = button(done ? '✓' : String(index+1).padStart(2,'0'), () => {
         const doneNow = read().done;
         if (save(done ? doneNow.filter(u => u !== url) : [...new Set([...doneNow, url])])) {
+          if (!done) window.posthog?.capture('study_step_completed', { lesson_url: url, location: 'plan' });
           render();
           steps.querySelectorAll('li > button')[index].focus({ preventScroll: true });
         }
@@ -178,10 +179,19 @@ function planner(guide) {
       status.textContent = 'This will clear your plan and all completed steps on this device. Your current choices will stay on screen.';
     } else if (write(null)) render();
   };
-  $('study-share').onclick = () => copy(origin + pathURL(choices), $('study-url'), status, 'Link copied. Only the topic, starting point and length are shared.');
+  $('study-share').onclick = () => {
+    window.posthog?.capture('study_plan_shared', { interest: choices.interest, level: choices.level, length: choices.length });
+    window.posthog?.logger?.info('study plan share link copied', { interest: choices.interest, level: choices.level, length: choices.length });
+    return copy(origin + pathURL(choices), $('study-url'), status, 'Link copied. Only the topic, starting point and length are shared.');
+  };
   $('study-note').oninput = makeBrief;
-  $('copy-study').onclick = () => copy($('study-prompt').value, $('study-prompt'), $('brief-status'), 'Copied. Paste this into your agent.');
+  $('copy-study').onclick = () => {
+    window.posthog?.capture('agent_brief_copied', { source: 'study_plan', interest: choices.interest, level: choices.level, length: choices.length });
+    window.posthog?.logger?.info('agent brief copied', { source: 'study_plan' });
+    return copy($('study-prompt').value, $('study-prompt'), $('brief-status'), 'Copied. Paste this into your agent.');
+  };
   $('download-study').onclick = () => {
+    window.posthog?.capture('agent_brief_downloaded', { source: 'study_plan', interest: choices.interest, level: choices.level, length: choices.length });
     const url = URL.createObjectURL(new Blob([$('study-prompt').value + '\n'], { type:'text/markdown' }));
     const a = anchor('Download', url);
     a.download = 'coherence-' + choices.interest + '.md';
@@ -203,11 +213,14 @@ function lesson(section) {
   const progress = section.querySelector('.study-progress');
   const ask = section.querySelector('[data-lesson-copy]');
   ask.hidden = false;
-  ask.onclick = () => copy([
+  ask.onclick = () => {
+    window.posthog?.capture('agent_brief_copied', { source: 'study_lesson', lesson_url: studyUrl });
+    return copy([
     'Explore this Coherence Lattice lesson with me — ' + origin + studyUrl,
     'Read its guide at ' + origin + file + '. Begin with the question, offer any background I need, then ask me to predict and wait. Guide the activity one step at a time. Let me describe what I observe before we discuss the correction.',
     'Help me test a competing explanation. Use the listed equations or proof sources if I ask to go deeper. Distinguish the model from observations and theorems. Note any sources you cannot check.',
   ].join('\n\n'), section.querySelector('textarea'), ask, 'Prompt copied');
+  };
 
   function update(focus = false) {
     const state = read(), i = state.route.indexOf(studyUrl);
@@ -219,7 +232,10 @@ function lesson(section) {
     home.replaceChildren(anchor('← My study plan', back), 'Step ' + (i+1) + ' of ' + state.route.length + (done ? ' · Complete' : ''));
     const check = button(done ? '✓ Complete · Undo' : 'Mark this lesson complete', () => {
       state.done = done ? state.done.filter(u => u !== studyUrl) : [...state.done,studyUrl];
-      if (write(state)) update(true);
+      if (write(state)) {
+        if (!done) window.posthog?.capture('study_step_completed', { lesson_url: studyUrl, location: 'lesson' });
+        update(true);
+      }
       else check.textContent = 'This browser has blocked saving';
     });
     check.setAttribute('aria-pressed', String(done));

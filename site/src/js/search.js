@@ -74,6 +74,15 @@ let activeIdx = 0;
 let lastFocusedEl = null;
 let isOpen = false;
 
+function trackSelection(item, method) {
+  window.posthog?.capture('search_result_selected', {
+    result_kind: item?.kind,
+    facet: activeFacet,
+    query_length: inputEl ? inputEl.value.trim().length : 0,
+    input_method: method,
+  });
+}
+
 function getRoot() {
   if (typeof window !== 'undefined' && typeof window.__COH_ROOT__ === 'string') {
     return window.__COH_ROOT__.replace(/\/$/, '');
@@ -569,7 +578,10 @@ function renderResults() {
     }
 
     a.addEventListener('mouseenter', () => setActiveIndex(idx, false));
-    a.addEventListener('click', () => closeSearch());
+    a.addEventListener('click', () => {
+      trackSelection(item, 'click');
+      closeSearch();
+    });
     frag.appendChild(a);
   });
 
@@ -748,6 +760,7 @@ function buildModal() {
       const target = currentMatches[activeIdx];
       if (target) {
         e.preventDefault();
+        trackSelection(target, 'enter');
         closeSearch();
         window.location.href = resolveUrl(target.url);
       }

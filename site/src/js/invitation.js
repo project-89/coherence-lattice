@@ -56,6 +56,7 @@ for (const button of modes) {
 }
 
 document.querySelector('#home-copy-agent-btn').addEventListener('click', async () => {
+  window.posthog?.capture('agent_brief_copied', { source: 'home_invitation', mode });
   try {
     await navigator.clipboard.writeText(prompt.value);
     feedback.textContent = 'Copied. Paste the prompt into your agent to begin.';
