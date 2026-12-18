@@ -460,6 +460,7 @@ function wireSourceReader(reader, n, meta) {
         : 'Explain the definition, where it enters as a premise and what still needs justification.'}`,
       'Cite the lines you use. Separate module imports from dependencies of the declaration. Say what would require an experiment or a separate check of the implementation. If you cannot access the source, say so.',
     ].join('\n');
+    window.posthog?.capture('agent_brief_copied', { source: 'lean_explorer', declaration_kind: n.kind });
     try {
       await navigator.clipboard.writeText(brief.value);
       copyStatus.textContent = 'Brief copied';

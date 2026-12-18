@@ -28,6 +28,7 @@ import { buildCurriculum, renderLesson, renderLibrary } from './teaching.mjs';
 import { TIERS, isHeld, paperCredits } from './paper_manifest.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSync } from 'esbuild';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +46,8 @@ const PARTIALS_DIR = path.join(SRC_DIR, 'partials');
 const PUBLIC_DIR = path.join(EXPLORABLE_ROOT, 'public');
 const reviewingPapers = process.argv.includes('--paper-preview');
 const DIST_DIR = path.join(reviewingPapers ? paperPreview : EXPLORABLE_ROOT, 'dist');
+// Local builds read PostHog settings from .env; hosted builds set them in the environment.
+try { process.loadEnvFile(path.join(EXPLORABLE_ROOT, '.env')); } catch { /* no .env file */ }
 const SITE_ORIGIN = (process.env.SITE_URL || process.env.URL || 'https://coherence.greenloom.org').replace(/\/+$/, '');
 const NODE_MODULES_DIR = path.join(EXPLORABLE_ROOT, 'node_modules');
 const KATEX_DIST_DIR = path.join(NODE_MODULES_DIR, 'katex', 'dist');
@@ -2479,6 +2482,28 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   return { llmsFullBytes };
 }
 
+// Self-host posthog-js: bundle the init module over the plain copy in dist/js.
+// A missing token or host is not a build error; emit a no-op stub so local,
+// offline, and QA builds stay lightweight with zero third-party SDK overhead.
+function bundlePosthog() {
+  const projectKey = process.env.POSTHOG_PROJECT_TOKEN || '';
+  const host = process.env.POSTHOG_HOST || '';
+  const outfile = path.join(DIST_DIR, 'js', 'posthog.js');
+  if (!projectKey || !host) {
+    fs.writeFileSync(outfile, '/* PostHog analytics disabled: POSTHOG_PROJECT_TOKEN or POSTHOG_HOST unset. */\n');
+    return;
+  }
+  buildSync({
+    entryPoints: [path.join(SRC_DIR, 'js', 'posthog.js')],
+    outfile,
+    bundle: true, minify: true, format: 'esm', target: 'es2022', platform: 'browser',
+    define: {
+      __POSTHOG_PROJECT_TOKEN__: JSON.stringify(projectKey),
+      __POSTHOG_HOST__: JSON.stringify(host),
+    },
+  });
+}
+
 function build() {
   emptyDir(DIST_DIR);
 
@@ -2488,6 +2513,7 @@ function build() {
 
   copyDir(path.join(SRC_DIR, 'styles'), path.join(DIST_DIR, 'styles'));
   copyDir(path.join(SRC_DIR, 'js'), path.join(DIST_DIR, 'js'), (_f, name) => !name.endsWith('.test.mjs'));
+  bundlePosthog();
   copyDir(path.join(SRC_DIR, 'data'), path.join(DIST_DIR, 'data'));
   copyDir(PUBLIC_DIR, DIST_DIR);
 
