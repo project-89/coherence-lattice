@@ -8,11 +8,13 @@ import Foundation.Rung0_Substrate.SpineCoherenceAscent
 import Foundation.Rung0_Substrate.JointCoherenceAscentExtensions
 import Foundation.Rung0_Substrate.AmplitudeJointCoherenceAscent
 import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
+import Foundation.Rung0_Substrate.FaithfulGaugeCoherenceCapital
 
 namespace CoherenceLattice.Ascent
 open Foundation.Rung0 Foundation.Rung0.SpineCoherenceAscent
 open Foundation.Rung0.JointCoherenceAscent Foundation.Rung0.CoherenceCapitalLohe
 open Foundation.Rung0.ZeroNNFrontier Foundation.Rung0.SpectralLoheNystrom
+open Foundation.Rung0.FaithfulGaugeCoherenceCapital
 noncomputable section
 set_option autoImplicit false
 
@@ -122,6 +124,68 @@ theorem thermal_average {Ω : Type*} [Fintype Ω] (g : BondGraph n m) (r T : ℝ
   rw [← Finset.sum_mul, hq, one_mul]
   ring
 
+/-- Faithful gauge capital with trivial gauge (`R ≡ 1`) and zero spread weights
+recovers `freeCapital` identically on unit-circle phases. -/
+theorem faithful_on_circle (g : BondGraph n m) (r β : ℝ)
+    (φ : Fin n → ℝ) (k : Fin m → ℝ) :
+    faithfulGaugeCapital (bondRelEdges g) r 0 0 0 β (circle φ) (fun _ => 1) k =
+      freeCapital g r φ k :=
+  (faithfulGaugeCapital_u1_eq_freeCapital g r β φ k).2
+
+/-- Adding bulk Nematic spread and full log-sum-exp InfoNCE on unit-circle phases
+expresses `faithfulGaugeCapital` directly in terms of `freeCapital`, `diversity 1`,
+and `infoncePotential`. -/
+theorem faithful_via_diversity_and_infonce (hn : 0 < n) (g : BondGraph n m)
+    (r γ₂ γ_d β : ℝ) (φ : Fin n → ℝ) (k : Fin m → ℝ) :
+    faithfulGaugeCapital (bondRelEdges g) r 0 γ₂ γ_d β (circle φ) (fun _ => 1) k =
+      freeCapital g r φ k - (γ₂ / 4) * ((n : ℝ) ^ 2 / diversity 1 φ) -
+        infoncePotential γ_d β (circle φ) := by
+  have hAlign : ∀ e : Fin m,
+      edgeAlign (bondRelEdges g) (circle φ) (fun _ => 1) e = Real.cos (bondDiff g φ e) :=
+    (faithfulGaugeCapital_u1_eq_freeCapital g r β φ k).1
+  have hPR := (unit_sphere_participationRatio_bounds hn (circle φ) (unit_circle φ)).2.2.2.2.1
+  have hn2 : (n : ℝ) ^ 2 ≠ 0 := pow_ne_zero 2 (Nat.cast_ne_zero.mpr (Nat.ne_of_gt hn))
+  have hNem : ∑ i : Fin n, ∑ j : Fin n, (dot (circle φ i) (circle φ j)) ^ 2 =
+      (n : ℝ) ^ 2 / diversity 1 φ := by
+    have hFrob : ∑ i : Fin n, ∑ j : Fin n, (dot (circle φ i) (circle φ j)) ^ 2 =
+        frobSq (gramMatrix (circle φ)) := by
+      unfold frobSq gramMatrix
+      simp only [Matrix.of_apply]
+    rw [hFrob, diversity, Real.rpow_one, hPR, div_div_eq_mul_div, mul_div_cancel_left₀ _ hn2]
+  unfold faithfulGaugeCapital freeCapital
+  simp_rw [hAlign]
+  rw [hNem, Finset.sum_sub_distrib]
+  ring
+
+/-- Regular `m`-to-1 quotient folding leaves `participationRatio` unchanged while
+full log-sum-exp InfoNCE strictly charges logarithmic erasure penalty above threshold. -/
+theorem faithful_quotient_blindness_vs_infonce
+    {N K D q : ℕ} [NeZero N] (hN : 0 < N) (hK : 0 < K) (hq : 0 < q)
+    {γ_d β c_max : ℝ} (hγd : 0 < γ_d) (hβ : 0 < β)
+    (Q_sep : Fin N → Fin D → ℝ) (hunit_sep : ∀ i, normSq (Q_sep i) = 1)
+    (hsep : ∀ i j, j ≠ i → dot (Q_sep i) (Q_sep j) ≤ c_max)
+    (Q₀ : Fin K → Fin D → ℝ) (hunit₀ : ∀ k, normSq (Q₀ k) = 1)
+    (f : Fin N → Fin K)
+    (hf : ∀ k : Fin K, (Finset.univ.filter (fun i : Fin N => f i = k)).card = q) :
+    participationRatio (gramMatrix (Q₀ ∘ f)) = participationRatio (gramMatrix Q₀) ∧
+    (N : ℝ) * (γ_d / β) * (Real.log (q : ℝ) -
+        Real.log (1 + ((N - 1 : ℕ) : ℝ) * Real.exp (β * (c_max - 1)))) ≤
+      infoncePotential γ_d β (Q₀ ∘ f) - infoncePotential γ_d β Q_sep := by
+  have hblind := (nematic_participationRatio_and_quotient_blindness hN hK hq
+    Q_sep hunit_sep Q₀ hunit₀ f hf).2.2.2.2.2.1
+  have hsh : ∀ i : Fin N, ∃ S : Finset (Fin N),
+      q ≤ S.card ∧ ∀ j ∈ S, dot ((Q₀ ∘ f) i) ((Q₀ ∘ f) j) = 1 := by
+    intro i
+    refine ⟨Finset.univ.filter (fun j : Fin N => f j = f i), (hf (f i)).ge, ?_⟩
+    intro j hj
+    have hfj : f j = f i := (Finset.mem_filter.mp hj).2
+    change dot (Q₀ (f i)) (Q₀ (f j)) = 1
+    rw [hfj]
+    exact hunit₀ (f i)
+  have hgap := (infonce_shadow_gap_and_log_factor_erasure_law hγd hβ q hq
+    Q_sep (Q₀ ∘ f) hunit_sep hsep hsh).2.2.2.1
+  exact ⟨hblind, hgap⟩
+
 /- A live, aligned edge. The phases stay equal and its positive strength
 follows the CLR at the observation time. This is a derivative comparison,
 not a global existence or convergence claim. -/
@@ -187,6 +251,9 @@ theorem live_witness (p : ℝ) :
 #print axioms amplitude_on_circle
 #print axioms driven_value
 #print axioms thermal_average
+#print axioms faithful_on_circle
+#print axioms faithful_via_diversity_and_infonce
+#print axioms faithful_quotient_blindness_vs_infonce
 #print axioms aligned_spectral
 #print axioms opposite_rates
 #print axioms live_witness

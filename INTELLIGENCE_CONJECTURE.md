@@ -60,6 +60,7 @@ $$
 | [Amplitude free capital](foundation/Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean) | $F_{\rm amp}=F-nV(1)$ | At unit amplitude on $n$ sites. Equality here says nothing about staying on the circle |
 | Driven amplitude capital | $F_u=F_{\rm amp}+\sum_i x_i\cdot u_i$ | Planar state $x_i$ and drive $u_i$. The rate balance includes signed external power $\sum_i x_i\cdot\dot u_i$ |
 | [Thermal capital](foundation/Foundation/Rung0_Substrate/ThermalJointCoherenceAscent.lean) | $F_T=\mathbb E_q[F]+T H(q)$ | Normalized finite phase distribution, common bonds, Shannon entropy $H(q)$. Thermal ascent has its own dynamics and premises |
+| [Faithful gauge capital](foundation/Foundation/Rung0_Substrate/FaithfulGaugeCoherenceCapital.lean) $F_{\rm faithful}$ | $F_{\rm faithful}=F-\frac{\gamma_2}{4}\frac{n^2}{\mathrm{PR}(G)}-V_{\rm InfoNCE}$ | Unit-circle phases with $R\equiv I$ and $\gamma_1=0$ (and $F_{\rm faithful}=F$ at $\gamma_1=\gamma_2=\gamma_d=0$). In $D$ dimensions with living $SO(D)$ transport $R_a$, bulk $\mathrm{PR}(G)$ is invariant under regular $q$-to-$1$ quotient collapse while full log-sum-exp InfoNCE charges $\ge n\frac{\gamma_d}{\beta}(\log q - \log(1+(n-1)e^{\beta(c_{\max}-1)}))$ |
 
 For nonempty unit rows of $Z$, the [second-moment convention](foundation/Foundation/Rung0_Substrate/SpectralLoheNystromDuality.lean) gives the same participation ratio, $\mathrm{PR}(G)=1/\lVert M_2\rVert_F^2$ with $M_2=Z^\top Z/n$. This quantity equals one at full alignment. The circular diversity in the introductory clock demonstration equals zero there. They answer different questions.
 
@@ -99,7 +100,7 @@ To check the mathematical companion, use the [Foundation revision pinned by this
 
 ```sh
 cd foundation
-lake build Foundation.Rung0_Substrate.CoherenceCapitalPlatonicLohe Foundation.Rung0_Substrate.SpineCoherenceAscent Foundation.Rung0_Substrate.JointCoherenceAscentExtensions Foundation.Rung0_Substrate.AmplitudeJointCoherenceAscent Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
+lake build Foundation.Rung0_Substrate.CoherenceCapitalPlatonicLohe Foundation.Rung0_Substrate.SpineCoherenceAscent Foundation.Rung0_Substrate.JointCoherenceAscentExtensions Foundation.Rung0_Substrate.AmplitudeJointCoherenceAscent Foundation.Rung0_Substrate.ThermalJointCoherenceAscent Foundation.Rung0_Substrate.FaithfulGaugeCoherenceCapital
 lake env lean ../docs/CoherenceAscent.lean
 ```
 
