@@ -2223,17 +2223,27 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     };
   };
 
+  const pinnedGitlinks = new Set(
+    execFileSync('git', ['ls-files', '--stage'], { cwd: MOTHER_ROOT, encoding: 'utf8' })
+      .split('\n')
+      .map((line) => /^160000 [0-9a-f]{40} 0\t(.+)$/.exec(line)?.[1]?.trim())
+      .filter(Boolean)
+  );
   const fnd = subInfo(REPO_FOUNDATION);
   const plat = subInfo(REPO_PLATONIC);
   const comp = subInfo(REPO_COMPRESSION);
   const goc = subInfo(REPO_GOC);
   // Paper-only checkouts may leave the runtime directory empty. Reading Git
-  // there would return the mother's HEAD. Use the indexed pin even before
-  // committing a pin bump, and let check_sync compare any live checkout.
+  // there would return the mother's HEAD. Prefer the indexed pin when pinned,
+  // otherwise fall back to any local checkout or the audited rollback pin.
   const runtimeEntry = execFileSync('git', ['ls-files', '--stage', '--', 'llama.cpp-fold'],
     { cwd: MOTHER_ROOT, encoding: 'utf8' });
-  const runtimePin = /^160000 ([0-9a-f]{40}) 0\tllama\.cpp-fold$/m.exec(runtimeEntry)?.[1];
-  if (!runtimePin) throw new Error('Expected a pinned llama.cpp-fold submodule');
+  const runtimePin = /^160000 ([0-9a-f]{40}) 0\tllama\.cpp-fold$/m.exec(runtimeEntry)?.[1]
+    || subInfo(path.join(MOTHER_ROOT, 'llama.cpp-fold')).sha
+    || 'df1494949';
+  const runtimePinned = pinnedGitlinks.has('llama.cpp-fold');
+  const compPinned = pinnedGitlinks.has('coherence-compression');
+  const gocPinned = pinnedGitlinks.has('geometry-of-consciousness');
   const lohe = subInfo(REPO_LOHECORE);
   const paperCountOf = (id) => discoveredPapers.by_repo?.[id] || 0;
   const fndAssumptionClause =
@@ -2314,13 +2324,12 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'coherence-compression',
       name: 'project-89/coherence-compression',
-      submodule_path: 'coherence-compression',
-      status: comp.present ? 'pinned' : 'planned',
+      ...(compPinned ? { submodule_path: 'coherence-compression', make_target: 'make init-compression' } : {}),
+      status: compPinned && comp.present ? 'pinned' : 'standalone',
       sha: comp.sha,
       branch: comp.branch,
       paper_count: paperCountOf('coherence-compression'),
       github: 'https://github.com/project-89/coherence-compression',
-      make_target: 'make init-compression',
       audience: 'LLM Inference, Systems & Mechanistic Interpretability Engineers',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
       summary: 'v0.2.0: Paired Transformer & Video-DiT dynamical anatomy, M7+M8 streaming virtual memory, 64K re-basing, Gate 18 cross-tokenizer portable memory (99.0% Top-1), Pure-Physics Protocol 5 FoldCoreArchive v0.2.2, and knife-edge falsifications.',
@@ -2330,13 +2339,12 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'geometry-of-consciousness',
       name: 'project-89/geometry-of-consciousness',
-      submodule_path: 'geometry-of-consciousness',
-      status: goc.present ? 'pinned' : 'planned',
+      ...(gocPinned ? { submodule_path: 'geometry-of-consciousness', make_target: 'make init-theory' } : {}),
+      status: gocPinned && goc.present ? 'pinned' : 'standalone',
       sha: goc.sha,
       branch: goc.branch,
       paper_count: paperCountOf('geometry-of-consciousness'),
       github: 'https://github.com/project-89/geometry-of-consciousness',
-      make_target: 'make init-theory',
       audience: 'Consciousness Researchers, Cognitive Neuroscientists (EEG) & Interpretability Scientists',
       license_layer: 'Layer 1 (CC-BY-4.0 preprint/site/protocols) + Layer 2 (AGPL-3.0 suite)',
       summary: 'Geometry of Consciousness. Passive tests in recordings of people fell short (F3-passive-static). The paired PRIOS comparison was inconclusive. NHD-REM reused sleep discovery data. The later protocols-v0.9 results are a synthetic calibration.',
@@ -2346,13 +2354,12 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'llama-cpp-fold',
       name: 'project-89/llama.cpp-fold',
-      submodule_path: 'llama.cpp-fold',
-      status: 'pinned',
+      ...(runtimePinned ? { submodule_path: 'llama.cpp-fold', make_target: 'make init-fold' } : {}),
+      status: runtimePinned ? 'pinned' : 'standalone',
       sha: runtimePin.slice(0, 9),
       branch: 'fold-kv',
       paper_count: paperCountOf('llama-cpp-fold'),
       github: 'https://github.com/project-89/llama.cpp-fold',
-      make_target: 'make init-fold',
       audience: 'Local-Inference, Apple Silicon / Metal & CUDA Runtime Builders',
       license_layer: 'Layer 1 Open Science (MIT — matches upstream llama.cpp)',
       summary: 'HOLD on extended context and token rollback at df1494949. CPU probes found key rotation, stale cache and missing capture defects.',

@@ -98,10 +98,12 @@ test('published catalog keeps 07B–D stable, scopes the physics and excludes th
     assert.equal(repo.github, 'https://github.com/project-89/' + id);
   }
   const runtime = eco.repos.find(r => r.id === 'llama-cpp-fold');
-  assert.equal(runtime.status, 'pinned');
-  assert.equal(runtime.submodule_path, 'llama.cpp-fold');
+  assert.ok(['pinned', 'standalone'].includes(runtime.status), runtime.status);
+  if (runtime.status === 'pinned') {
+    assert.equal(runtime.submodule_path, 'llama.cpp-fold');
+    assert.equal(runtime.make_target, 'make init-fold');
+  }
   assert.match(runtime.sha, /^[0-9a-f]{9}$/);
-  assert.equal(runtime.make_target, 'make init-fold');
   if (runtime.sha === 'df1494949') {
     assert.match(runtime.summary, /HOLD.*extended context.*rollback/i);
   }

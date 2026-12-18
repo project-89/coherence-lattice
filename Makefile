@@ -6,13 +6,13 @@ init-platonic:
 	git submodule update --init --recursive platonic-manifolds foundation
 
 init-compression:
-	git submodule update --init --recursive coherence-compression llama.cpp-fold
+	@echo "coherence-compression and llama.cpp-fold are currently private (pending public release) and unlisted from .gitmodules."
 
 init-fold:
-	git submodule update --init --recursive llama.cpp-fold
+	@echo "llama.cpp-fold is currently private (pending public release) and unlisted from .gitmodules."
 
 init-theory:
-	git submodule update --init --recursive foundation geometry-of-consciousness
+	git submodule update --init --recursive foundation
 
 init-lohecore:
 	git submodule update --init --recursive platonic-manifolds foundation

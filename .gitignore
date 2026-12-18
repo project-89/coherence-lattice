@@ -8,10 +8,13 @@ site/qa/artifacts/
 wt-*/
 
 # Nested standalone companion Git repositories (not submodules in .gitmodules)
+/coherence-compression/
 /coherence-core/
 /coherence-llm/
 /developmental-organism/
+/geometry-of-consciousness/
 /living-mind/
+/llama.cpp-fold/
 
 # Preserved local launch media and original session archives
 /Voice-*.zip

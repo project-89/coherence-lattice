@@ -19,7 +19,15 @@ const ciCheckout = process.argv.includes('--checkout');
 const changed = base && /^[a-f0-9]{40}$/.test(base) && !/^0+$/.test(base)
   ? new Set(git('diff', '--name-only', base, 'HEAD').split('\n')) : null;
 
+const pinned = new Set(
+  git('ls-tree', 'HEAD')
+    .split('\n')
+    .map(line => line.match(/^160000\s+commit\s+[0-9a-f]{40}\t(.+)$/)?.[1]?.trim())
+    .filter(Boolean)
+);
+
 for (const repoId of ['foundation', 'platonic-manifolds', 'coherence-compression', 'geometry-of-consciousness']) {
+  if (!pinned.has(repoId)) continue;
   const pin = git('rev-parse', 'HEAD:' + repoId);
   const source = paperSource(repoId);
   const { repo } = source;
