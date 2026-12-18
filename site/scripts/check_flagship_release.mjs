@@ -7,7 +7,7 @@ import { startServer } from '../qa/lib/server.mjs';
 
 const live = process.argv.includes('--public');
 const server = live ? null : await startServer(fileURLToPath(new URL('../dist/',import.meta.url)));
-const origin = live ? new URL(process.env.SITE_URL || 'https://lattice.project89.org').origin : server.baseUrl;
+const origin = live ? new URL(process.env.SITE_URL || 'https://coherence.greenloom.org').origin : server.baseUrl;
 let checks = 0;
 async function get(route, type, digest) {
   const url = new URL(route,origin);

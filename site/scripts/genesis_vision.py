@@ -22,7 +22,7 @@ ART = PUBLIC / "images/genesis"
 PAGES = json.loads((ROOT / "scripts/genesis_plates.json").read_text())
 FRAMES = json.loads((ART / "plates.json").read_text())
 TITLE, *SECTIONS = (PUBLIC / "data/genesis/vision.md").read_text().strip().split("\n\n## ")
-HOST = "https://lattice.project89.org"
+HOST = "https://coherence.greenloom.org"
 DOCUMENT = PUBLIC / "output/pdf/Genesis.pdf"
 DOCUMENT.parent.mkdir(parents=True, exist_ok=True)
 WIDTH, HEIGHT = 572, 816
@@ -138,7 +138,7 @@ def body(n, section, plate):
     button(LEFT,759,plate["label"],jump)
     put(RIGHT,759,f"{n:02d}   /   {len(SECTIONS):02d}","Sans",9,SOFT,1,True)
     put(LEFT,788,"GENESIS     /     COHERENCE LATTICE", "Cap",7.6,SOFT,1)
-    put(RIGHT,788,"lattice.project89.org/genesis/", "Sans",8.4,MINT,0,True)
+    put(RIGHT,788,"coherence.greenloom.org/genesis/", "Sans",8.4,MINT,0,True)
     c.linkURL(HOST+"/genesis/",(RIGHT-155,21,RIGHT,42),relative=0,thickness=0)
     c.showPage()
 

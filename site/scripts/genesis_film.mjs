@@ -244,7 +244,7 @@ async function installCamera({width:W,height:H,fps,clean,audio}){
     letter(shot.credit.toUpperCase(),x+94*unit,.326*H,24,mono,gold,W*.39,2.6);
     letter('Genesis',x-6*unit,.564*H,222,roman,paper,W*.455,-7);
     letter(shot.line,x,.645*H,51,roman,paper,W*.438,0,'left',true);
-    if(!opening)letter('lattice.project89.org/genesis/',x,.748*H,33,mono,cool,W*.438,.35);
+    if(!opening)letter('coherence.greenloom.org/genesis/',x,.748*H,33,mono,cool,W*.438,.35);
     ctx.restore();
     if(!opening){
       ctx.fillStyle='rgba(4,11,20,'+(1-ease((shot.seconds-t)/.5))+')';

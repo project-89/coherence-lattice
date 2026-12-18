@@ -20,7 +20,7 @@ const pages = new Map();
 const links = [];
 const external = new Set();
 const errors = [];
-const origin = new URL(process.env.SITE_URL || process.env.URL || 'https://lattice.project89.org').origin;
+const origin = new URL(process.env.SITE_URL || process.env.URL || 'https://coherence.greenloom.org').origin;
 const counts = { pages: site.routes.length, anchors: 0, downloads: 0, controls: 0, local: 0, fragments: 0, generated: 0, declarations: 0, modules: 0, scriptLinks: 0, external: 0 };
 
 // Only read the emitted markup. Script templates can otherwise create phantom

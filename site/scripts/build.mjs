@@ -45,7 +45,7 @@ const PARTIALS_DIR = path.join(SRC_DIR, 'partials');
 const PUBLIC_DIR = path.join(EXPLORABLE_ROOT, 'public');
 const reviewingPapers = process.argv.includes('--paper-preview');
 const DIST_DIR = path.join(reviewingPapers ? paperPreview : EXPLORABLE_ROOT, 'dist');
-const SITE_ORIGIN = (process.env.SITE_URL || process.env.URL || 'https://lattice.project89.org').replace(/\/+$/, '');
+const SITE_ORIGIN = (process.env.SITE_URL || process.env.URL || 'https://coherence.greenloom.org').replace(/\/+$/, '');
 const NODE_MODULES_DIR = path.join(EXPLORABLE_ROOT, 'node_modules');
 const KATEX_DIST_DIR = path.join(NODE_MODULES_DIR, 'katex', 'dist');
 
@@ -424,7 +424,7 @@ function buildReadings() {
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         .replace(/\*([^*]+)\*/g, '<em>$1</em>')
         .replace(/\[([^\]]+)\]\(\.\.\/([A-Z_]+\.md)\)/g, '<a href="{{ROOT}}/$2">$1</a>')
-        .replace(/\[([^\]]+)\]\(https:\/\/lattice\.project89\.org(\/[^)\s]*)\)/g, '<a href="{{ROOT}}$2">$1</a>');
+        .replace(/\[([^\]]+)\]\(https:\/\/(?:coherence\.greenloom\.org|lattice\.project89\.org)(\/[^)\s]*)\)/g, '<a href="{{ROOT}}$2">$1</a>');
       return `<p${style ? ` class="${style}"` : ''}>${html}</p>`;
     }).join('\n');
 

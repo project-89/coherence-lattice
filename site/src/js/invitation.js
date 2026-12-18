@@ -1,5 +1,5 @@
 // A question is only put on the clipboard by an explicit user action.
-const origin = location.protocol === 'file:' ? 'https://lattice.project89.org' : location.origin;
+const origin = location.protocol === 'file:' ? 'https://coherence.greenloom.org' : location.origin;
 const approaches = {
   explain: {
     question: 'How could a rhythm become a memory?',

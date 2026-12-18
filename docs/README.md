@@ -5,11 +5,12 @@ Choose a path through [Coherence Lattice](../README.md). The papers and experime
 ## Understand the research
 
 1. [The Intelligence Conjecture](../INTELLIGENCE_CONJECTURE.md) states the hypothesis and what would count against it. [Coherence Ascent](CoherenceAscent.lean) gives the mathematical companion.
-2. [The Platonic Manifold](../site/public/papers/the-platonic-manifold.pdf) and its [interactive essay](https://lattice.project89.org/labs/the-platonic-manifold/) walk through one measurement and its controls.
+2. [The Platonic Manifold](../site/public/papers/the-platonic-manifold.pdf) and its [interactive essay](https://coherence.greenloom.org/labs/the-platonic-manifold/) walk through one measurement and its controls.
 3. [The architecture](../RUNGS_ARCHITECTURE.md) connects the research areas. The [program map](../PROGRAM_MAP.md) traces individual claims to proofs and experiments.
 4. [The manifesto](MANIFESTO.md), [vision](VISION.md) and [applications](../NORTH_STAR_APPLICATIONS.md) describe what the project is trying to achieve.
 5. [The founding conversation](FOUNDING_CONVERSATION.md) preserves the two original reflections on a planetary intelligence and a shared inheritance, followed by [a note on the living world](FOUNDING_CONVERSATION.md#a-note-on-the-living-world).
 6. [Geometry of Number · Riemann and Euler](GEOMETRY_OF_NUMBER.md) follows a question from arithmetic to memory. What can we learn by disturbing a system when all its visible parts agree?
+7. [ZeroNN · Pure Geometry Without Neural Networks](ZERONN.md) introduces the static and living pure-geometry program — from coupled-oscillator maps across language, molecules, and EEG to perturbation word-order reading and our table-free blank-slate substrate, alongside honest caveats and receipts.
 
 ## Try the software
 

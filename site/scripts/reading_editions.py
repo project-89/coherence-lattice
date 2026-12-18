@@ -34,7 +34,7 @@ from reportlab.platypus import Paragraph
 SITE = Path(__file__).resolve().parents[1]
 DOCS = SITE.parent / "docs"
 ANCHORS = json.loads((SITE / "content/reading-anchors.json").read_text(encoding="utf-8"))
-URL = "https://lattice.project89.org"
+URL = "https://coherence.greenloom.org"
 W, H, M = 576, 792, 57
 WIDTH = W - 2 * M
 PAPER, TEAL, INK, MUTED = "#fbfaf5", "#136361", "#122e34", "#4e666b"
@@ -307,7 +307,7 @@ def edition(slug):
             paragraph.drawOn(c, M, y)
         amplitude = min(77, (bottom - 64) * 0.45)
         (waves if manifesto else horizon)(c, 51 + amplitude, amplitude, i + 1, cover)
-        label(c, title.upper() if not cover else "LATTICE.PROJECT89.ORG", M, H - 23, faint, 7.25, 1)
+        label(c, title.upper() if not cover else "COHERENCE.GREENLOOM.ORG", M, H - 23, faint, 7.25, 1)
         label(c, f"{i + 1:02d}    /    {len(pages):02d}", W - M, H - 23, accent, 7.75, 1.35, True)
         url = URL + f"/{slug}/" + ("" if cover else "#" + ANCHORS[slug][heading])
         c.linkURL(url, (M, 12, W - M - 40, 38), relative=0, thickness=0)

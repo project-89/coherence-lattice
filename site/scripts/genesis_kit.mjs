@@ -12,7 +12,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const read=path=>readFileSync(join(site,path));
 const text=s=>Buffer.from(s,'utf8');
 const safeScript=s=>s.replace(/<\/script/gi,'<\\/script');
-const web='https://lattice.project89.org';
+const web='https://coherence.greenloom.org';
 
 // The package has its own compiled-in loader. Only local byte tables are
 // visible to it. There is no fallback to a real request.

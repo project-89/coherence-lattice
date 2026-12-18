@@ -246,7 +246,7 @@ const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt
 const origin =
   window.location.protocol !== 'file:' && window.location.origin && window.location.origin !== 'null'
     ? window.location.origin
-    : 'https://lattice.project89.org';
+    : 'https://coherence.greenloom.org';
 
 const [ecoRes, papersRes] = await Promise.all([
   fetch(`${ROOT}/data/ecosystem_sync.json`).catch(() => null),

@@ -75,7 +75,7 @@ for(const doc of ['BOLD_VISUAL_PRESENTATION_PLAYBOOK.md','PLATONIC_MANIFOLD_LAUN
     if (href.endsWith('/results/FINDINGS_E6_v4.md')) return '](FINDINGS_E6_v4.md)';
     if (href.startsWith('https://')) {
       const url = new URL(href);
-      return ']('+(url.origin===origin.origin || url.hostname==='lattice.project89.org' ? offline(url) : href)+')';
+      return ']('+(url.origin===origin.origin || url.hostname==='coherence.greenloom.org' || url.hostname==='lattice.project89.org' ? offline(url) : href)+')';
     }
     if (href.endsWith('/papers/the-platonic-manifold.json')) return '](paper-manifest.json)';
     if (href.endsWith('the-platonic-manifold/index.html'))return '](index.html)';

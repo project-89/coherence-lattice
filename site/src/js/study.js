@@ -2,7 +2,7 @@
 // enter the URL or storage. Completion is always an explicit learner decision.
 const $ = id => document.getElementById(id);
 const key = 'coherence-study-v1';
-const origin = location.protocol === 'file:' ? 'https://lattice.project89.org' : location.origin;
+const origin = location.protocol === 'file:' ? 'https://coherence.greenloom.org' : location.origin;
 const anchor = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href });
 const button = (text, onclick) => Object.assign(document.createElement('button'), { type:'button', textContent:text, onclick });
 // Personal study steps are inserted after the static navigation is ready.

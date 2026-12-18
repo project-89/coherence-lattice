@@ -54,7 +54,7 @@ try {
     function cover(){
       label(c,'What does Plato’s Key open?',600,73,39,grey,445,serif);
       label(c,'The Platonic Manifold',600,157,83,black,480,serif);
-      atlas(12,600,201,1.115);
+      atlas(10.65,600,201,1.115);
       row('Coupled oscillators',395,586,30,teal,'center');
       row('Trained model',805,586,30,black,'center');
     }
@@ -97,18 +97,31 @@ try {
     function manifold(t) {
       text('What does Plato’s Key open?',81,47,grey);
       text('The Platonic Manifold',173,89,black);
-      for(const [x,name] of [[286,'Coupled oscillators'],[794,'Trained model']])
-        row(name,x,285,37,black,'center');
+      const m=window.ManifoldFormation.mergeOf(t);
+      if (m<0.95) {
+        c.save(); c.globalAlpha=1-m;
+        for(const [x,name] of [[286,'Coupled oscillators'],[794,'Trained model']])
+          row(name,x,285,37,black,'center');
+        c.restore();
+      }
+      if (m>0.05) {
+        c.save(); c.globalAlpha=m;
+        dot(c,292,285,8,black); row('Coupled oscillators',312,285,33,black,'left');
+        c.beginPath(); c.arc(656,285,9,0,2*Math.PI); c.strokeStyle=black; c.lineWidth=2.6; c.stroke();
+        row('Trained model',678,285,33,black,'left');
+        c.restore();
+      }
       atlas(t,540,315,1.37);
       for(const [id,x,name] of [[0,234,'Astronomy'],[1,538,'Cells'],[7,730,'Code']]){
         dot(c,x,798,11,window.ManifoldFormation.colours[id]);
         row(name,x+24,798,32,grey);
       }
-      const selected=t<2.7?0:t<7.7?1:t<11.2?2:3;
+      const selected=t<2.2?0:t<8.0?1:t<10.7?2:t<13.5?3:4;
       const [title,sub]=[
         ['400 sentences. Two maps.', 'On the left, each dot starts at random.'],
-        ['The oscillators settle.', 'Shared words pull sentences together.'],
-        ['Turn the map. Look at the groups.', '3D illustration of the fitted alignment.'],
+        ['Physics settles the map.', 'Shared words pull sentences into neighbourhoods.'],
+        ['One rigid rotation lines them up.', 'Zero neural nets · Zero training · CPU only'],
+        ['Slide them together — they overlap.', 'Solid dots = coupled oscillators · Open rings = OpenAI'],
         ['117 of 120 matched in the top ten.', '128 dimensions   /   280 pairs used for alignment']
       ][selected];
       text(title,917,59,teal);

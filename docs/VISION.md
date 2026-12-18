@@ -460,11 +460,11 @@ Outside, a harbour the town and a colony of oysters are still building together.
 
 In an undriven model where the oscillators share a natural frequency, both their motion and the adjustment of their links contribute to a balance called free coherence capital. Under our equations it cannot decrease. This is one precise case of Coherence Ascent. The result leaves open how well the system learns.
 
-In a separate, discrete model, a difference in the strength of a link between two histories survives any finite wait with all hands in step. Turn one hand a quarter turn under the stated conditions and its neighbour reveals the difference on the next tick. The proof uses exact arithmetic. A computer may lose the distinction. Try the numerical experiment in [After the swimmers](https://lattice.project89.org/genesis/?path=wake).
+In a separate, discrete model, a difference in the strength of a link between two histories survives any finite wait with all hands in step. Turn one hand a quarter turn under the stated conditions and its neighbour reveals the difference on the next tick. The proof uses exact arithmetic. A computer may lose the distinction. Try the numerical experiment in [After the swimmers](https://coherence.greenloom.org/genesis/?path=wake).
 
 In a model of changing scale, we can bound the error between fine and coarse descriptions when differences contract and disturbances stay bounded. A passage from minds to a larger cognitive individual would require entirely new evidence.
 
-*Sources · [Coherence Ascent](https://lattice.project89.org/docs/CoherenceAscent.lean) · [The wake](https://lattice.project89.org/data/genesis/Wake.lean) · [Genesis proof record](https://lattice.project89.org/data/genesis/proofs.json) including Foundation Module 92, local snapshot 8991bf3*
+*Sources · [Coherence Ascent](https://coherence.greenloom.org/docs/CoherenceAscent.lean) · [The wake](https://coherence.greenloom.org/data/genesis/Wake.lean) · [Genesis proof record](https://coherence.greenloom.org/data/genesis/proofs.json) including Foundation Module 92, local snapshot 8991bf3*
 
 ### What our instruments have done
 
@@ -484,12 +484,12 @@ We ask whether related physical principles explain organization across scales. F
 
 Start with one link in this chain that you doubt.
 
-Could one rule describe the way groups of oscillators act together at different scales? [Foundation](https://lattice.project89.org/physics/primitive/) develops the mathematics. [The Intelligence Conjecture](../INTELLIGENCE_CONJECTURE.md) sets out what could change our minds.
+Could one rule describe the way groups of oscillators act together at different scales? [Foundation](https://coherence.greenloom.org/physics/primitive/) develops the mathematics. [The Intelligence Conjecture](../INTELLIGENCE_CONJECTURE.md) sets out what could change our minds.
 
-Can we discover common structure in different observations? Our work with ZeroNN and the Platonic Manifolds explores [language](https://lattice.project89.org/labs/the-platonic-manifold/), [molecular shape](https://lattice.project89.org/papers/3d-molecular-resonance/) and [recordings of brain activity](https://lattice.project89.org/papers/zero-nn-neural-language-manifold/). Each comparison has its own limits.
+Can we discover common structure in different observations? Our work with ZeroNN and the Platonic Manifolds explores [language](https://coherence.greenloom.org/labs/the-platonic-manifold/), [molecular shape](https://coherence.greenloom.org/papers/3d-molecular-resonance/) and [recordings of brain activity](https://coherence.greenloom.org/papers/zero-nn-neural-language-manifold/). Each comparison has its own limits.
 
 Can a memory travel? Can a mind learn in silence? FoldCore studies how to preserve experience. Living Mind and the Developmental Organism test how it might change future action. Coherence Core studies how to [connect the parts](../RUNGS_ARCHITECTURE.md) and verify what survives.
 
-Where might a new individual begin? [The Geometry of Consciousness](https://lattice.project89.org/papers/geometry-of-consciousness/) asks what we can measure and where our interpretations must stop.
+Where might a new individual begin? [The Geometry of Consciousness](https://coherence.greenloom.org/papers/geometry-of-consciousness/) asks what we can measure and where our interpretations must stop.
 
-Visit [the laboratory](https://lattice.project89.org/genesis/), [learn with us](https://lattice.project89.org/learn/) or [bring a question](https://lattice.project89.org/contribute/). We would love to know what you see.
+Visit [the laboratory](https://coherence.greenloom.org/genesis/), [learn with us](https://coherence.greenloom.org/learn/) or [bring a question](https://coherence.greenloom.org/contribute/). We would love to know what you see.
