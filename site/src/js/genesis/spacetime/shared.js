@@ -1,5 +1,5 @@
 // The public registry and these source files share the same Foundation pin.
-const rev='91f6e86df5ab175270130a0bfad98dc1467c2a7c';
+const rev='473996dcf7bd5d5dce297b71534e5a0ba61bdc2b';
 export function proof(module,name,note,rung=2) {
   const dir=rung===2?'Rung2_Matter_3D':'Rung0_Substrate';
   return {decl:'Foundation.Rung'+rung+'.'+module+'.'+name,note,

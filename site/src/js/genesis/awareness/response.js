@@ -3,7 +3,7 @@ import {twinTheorem} from '../notation.js';
 import {filaments} from './filaments.js';
 
 export const theorem=(name,note)=>({
-  repo:'foundation',rev:'91f6e86df5ab175270130a0bfad98dc1467c2a7c',
+  repo:'foundation',rev:'473996dcf7bd5d5dce297b71534e5a0ba61bdc2b',
   file:'Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean',
   decl:'Foundation.Rung0.GoCMeasurementInvarianceAndPoise.'+name,note
 });

@@ -1207,7 +1207,7 @@
     "Foundation.Rung0.CliffordMotherPrimitive.cliffordMotherEnergy_cl02_eq_kuramoto": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "cee04f66f92b6a9dc05dd48fe0fab55a2a966717e37a353fe1c33f8071b6359c",
       "start": 848,
       "end": 852,
@@ -1225,7 +1225,7 @@
     "Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.unified_alignment_clifford_clr_survival_and_monotonicity": {
       "repo": "foundation",
       "file": "Foundation/Rung2_Matter_3D/UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "1620b05b2a7ab63b799d9dd71731749ca622951940e579c0107b3314a4ed4fba",
       "start": 488,
       "end": 509,
@@ -1243,7 +1243,7 @@
     "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_feedback_map_and_negative_feedback_stabilization": {
       "repo": "foundation",
       "file": "Foundation/Rung2_Matter_3D/Living4DCDTDynamicalCouplingsAndSpectralDimension.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "9c0292b9079fa443315944d86491fca073004db67175df4dc7588610c2979969",
       "start": 642,
       "end": 720,
@@ -1261,7 +1261,7 @@
     "Foundation.Rung2.BlackHoleEntropySakharovAreaLawAndHorizonCoherence.schwarzschild_thermodynamics_and_simplicial_route_dprime_entropy": {
       "repo": "foundation",
       "file": "Foundation/Rung2_Matter_3D/BlackHoleEntropySakharovAreaLawAndHorizonCoherence.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "059c0c49037cb8b22389a11e83d18621aa05060daba53299421d607a9e439089",
       "start": 1082,
       "end": 1125,
@@ -1279,7 +1279,7 @@
     "Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.boltzmann_hawking_reflectivity_kms_and_kerr_bounds": {
       "repo": "foundation",
       "file": "Foundation/Rung2_Matter_3D/HorizonEchoScatteringBoltzmannAndLiebRobinson.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "1a61d021251c7c07fc92cd2c01a4e122bc6b0f8926e5259989f298f4eb473993",
       "start": 697,
       "end": 727,
@@ -1297,7 +1297,7 @@
     "Foundation.Rung2.HorizonEchoScatteringBoltzmannAndLiebRobinson.horizon_echo_transfer_unitarity_and_redshift_dos_trapping": {
       "repo": "foundation",
       "file": "Foundation/Rung2_Matter_3D/HorizonEchoScatteringBoltzmannAndLiebRobinson.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "1a61d021251c7c07fc92cd2c01a4e122bc6b0f8926e5259989f298f4eb473993",
       "start": 433,
       "end": 469,
@@ -3287,7 +3287,7 @@
     "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/CLR.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "6fbb55bc2f49b3346031d7bf215599943df83824d04003c7ffbde4a56d0b67a4",
       "start": 43,
       "end": 44,
@@ -3322,7 +3322,7 @@
     "Foundation.Rung0.PhaseBellSeparation.phasor_phaseRow": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/PhaseBellSeparation.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "9d5a3d2f092e70dfacd67aa7488dac22dc38f88cd811351beb92c15d6f23db7b",
       "start": 182,
       "end": 183,
@@ -3340,7 +3340,7 @@
     "Foundation.Rung0.PhaseBellSeparation.more_separation_128": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/PhaseBellSeparation.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "9d5a3d2f092e70dfacd67aa7488dac22dc38f88cd811351beb92c15d6f23db7b",
       "start": 422,
       "end": 425,
@@ -3375,7 +3375,7 @@
     "Foundation.Rung0.FoldCoreGaugeCapitalBridge.noncommutative_affine_gauge_fold_monoid_and_parity": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "2f540cdd30024b90a53c6439b4d0c061cfe0dfad62ce83c3077d288c5c6054b5",
       "start": 514,
       "end": 542,
@@ -3408,7 +3408,7 @@
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "73d9a79d22f9c6bb80ca04720e2b47af6f6ebe5fea0f5de3b683670f25cb41c6",
       "start": 1003,
       "end": 1010,
@@ -3426,7 +3426,7 @@
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "73d9a79d22f9c6bb80ca04720e2b47af6f6ebe5fea0f5de3b683670f25cb41c6",
       "start": 818,
       "end": 823,
@@ -3444,7 +3444,7 @@
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.pcist_snr_monotone_nonincreasing_in_baseline_sd": {
       "repo": "foundation",
       "file": "Foundation/Rung0_Substrate/GoCMeasurementInvarianceAndPoiseLaws.lean",
-      "rev": "91f6e86df5ab175270130a0bfad98dc1467c2a7c",
+      "rev": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
       "sha256": "73d9a79d22f9c6bb80ca04720e2b47af6f6ebe5fea0f5de3b683670f25cb41c6",
       "start": 864,
       "end": 869,
