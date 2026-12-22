@@ -40,6 +40,12 @@ Across all programs, formal work follows one clean division of labor:
 
 The local `platonic-manifolds` report at `64f83df` lives in `experiments/molecular_2d_scaling/README.md`. The receipt manifest is stored as `results/molecular_2d_scaling/receipts.sha256` (SHA-256 `901e79ed4590a21498bc3e4cc35a4b7f33e6272eeb2aa92c3dde5c8853b1c70b`). **HYPOTHESIS** · Test a width chosen from the training spectrum on fresh scaffold families, then compare reconstructed atomic form factors with legacy 3D fields on matched rows.
 
+### Living Wave Discovery · Hidden motion after release
+
+A living ring predicted motion after a push, but its changing links did not give a reliable advantage over simpler forecasts. The simulated springs responded immediately to stretch. The predictor kept a trace of earlier stretch and often fell behind on stronger pulses. The next test should ask whether a probe can reveal which side of a slowly recovering material was stretched.
+
+**MEASURED (Audited) · R-J5a · HONEST NULL · 22 December 2026.** Local `platonic-manifolds` research branch `research/faithful-gauge-coherence-capital`, report `938d6d9` in `experiments/geometry_of_number/living_wave/README.md`. Source `b353922`, archive `173e3ad`, receipt-list SHA-256 `10fff10ef780e5263fbf6bb917dc5037ed7eb0d49159b6e4933024c8575cd9e3`. Neon independently reproduced the 128-history comparison. Only the comparison with predicting zero passed. **PRELIMINARY / EXPLORATORY** · Wider tuning lowered living-rule error on 128 fresh histories. Holding just the mean release strength gave a lower mean error still. No submodule or portal pin change.
+
 ---
 
 ## 3. Active Cross-Program Unification Bridges
