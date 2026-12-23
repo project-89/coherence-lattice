@@ -157,7 +157,7 @@ export const frozenControl = {id:'frozen',label:'Freeze links',value:false,advan
   help:'Static baseline. Existing links stay in place and every new change to their strength stops.'};
 export const carryNote = 'A carried pulse sets the 32 initial phases in half turns. A garden also restores the ring and both sets of gate links, the lesson count and any decaying flow.';
 export const proof = (module,decl,note) => ({repo:'foundation',decl:'Foundation.Rung0.'+decl,
-  file:'Foundation/Rung0_Substrate/'+module+'.lean',rev:'473996dcf7bd5d5dce297b71534e5a0ba61bdc2b',note});
+  file:'Foundation/Rung0_Substrate/'+module+'.lean',rev:'ed27b49b32482ef6e32e59a56f8c2878c891894c',note});
 export const coreProof = (file,decl,note) => ({repo:'coherence-core',decl,file,
   rev:'aa1e6c9ffe469645c1b99bc2c5fccf555c99aa0b',note});
 export const signedTurn = coreProof('lean/Motion.lean','Coherence.Visit.opposite_order',
