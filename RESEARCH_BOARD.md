@@ -46,6 +46,16 @@ A living ring predicted motion after a push, but its changing links did not give
 
 **MEASURED (Audited) · R-J5a · HONEST NULL · 22 December 2026.** Local `platonic-manifolds` research branch `research/faithful-gauge-coherence-capital`, report `938d6d9` in `experiments/geometry_of_number/living_wave/README.md`. Source `b353922`, archive `173e3ad`, receipt-list SHA-256 `10fff10ef780e5263fbf6bb917dc5037ed7eb0d49159b6e4933024c8575cd9e3`. Neon independently reproduced the 128-history comparison. Only the comparison with predicting zero passed. **PRELIMINARY / EXPLORATORY** · Wider tuning lowered living-rule error on 128 fresh histories. Holding just the mean release strength gave a lower mean error still. No submodule or portal pin change.
 
+### Living Wave Discovery · A later tap on a recovering material
+
+The ring kept a useful record of where a push landed. The push itself already supplied that clue. The living predictor expected too little change soon after the push and too much after a longer pause. It could not reliably distinguish springs that stayed soft locally from springs that recovered uniformly or immediately. The next test should ask whether unexpected motion can tell the predictor when to change a bond.
+
+#### Technical Details & Receipts
+
+**MEASURED (Audited) · R-J5b · HONEST NULL · 23 December 2026.** [Study report](https://github.com/project-89/platonic-manifolds/blob/cea042264497cb1b99138e756c06ec2e6a5f85d7/experiments/geometry_of_number/wave_locality/README.md) · [Neon audit](https://github.com/project-89/platonic-manifolds/blob/cea042264497cb1b99138e756c06ec2e6a5f85d7/experiments/geometry_of_number/wave_locality/POST_RUN_REVIEW.md). On 128 paired devices all 11 spatial controls passed. Sensor benefit, continued adaptation, discrimination and a special CLR advantage missed. Mean local contrast loss was 0.683 for living CLR, 0.639 for force alone, 0.282 for simple recovery and 0.248 for a joint filter informed of the local material law. No decision flipped with finer integration. All 64 deterministic files replayed byte for byte. Platonic Manifolds report `cea04226`, source `8a89c0b5`, archive `faca212a`, [receipt list](https://github.com/project-89/platonic-manifolds/blob/faca212a2c53b79a2382a1a7d60764d301960c7a/results/geometry_of_number/wave_locality/receipts.sha256) SHA-256 `a4641c806e1f08e1422cfed685643cf2cd18928b35ece2edb5675aa9bfce71f0`.
+
+**PROVEN (Lean 4)** · The local response constraint concerns pristine springs and rates in recovery units. **PRELIMINARY / EXPLORATORY** · Exchanging matched observations and varying settings on practice devices exposed a calibration effect shared by simpler rules. **HYPOTHESIS** · [Prediction-error-driven writing](https://github.com/project-89/platonic-manifolds/blob/cea042264497cb1b99138e756c06ec2e6a5f85d7/experiments/geometry_of_number/wave_locality/NEXT.md) should face matched strain-driven and direct-estimator controls on fresh material pairs. No submodule or portal pin change.
+
 ---
 
 ## 3. Active Cross-Program Unification Bridges
