@@ -56,6 +56,16 @@ The ring kept a useful record of where a push landed. The push itself already su
 
 **PROVEN (Lean 4)** · The local response constraint concerns pristine springs and rates in recovery units. **PRELIMINARY / EXPLORATORY** · Exchanging matched observations and varying settings on practice devices exposed a calibration effect shared by simpler rules. **HYPOTHESIS** · [Prediction-error-driven writing](https://github.com/project-89/platonic-manifolds/blob/cea042264497cb1b99138e756c06ec2e6a5f85d7/experiments/geometry_of_number/wave_locality/NEXT.md) should face matched strain-driven and direct-estimator controls on fresh material pairs. No submodule or portal pin change.
 
+### Living Wave Discovery · Can motion tell a spring when to change?
+
+The ring used unexpected motion to avoid inventing local softening on the control materials. It still struggled to forecast how much a genuinely softened ring would move, especially when lingering motion opposed the effect of the softened springs. A simpler rule given the same signal had lower mean error. The next check should isolate how much the observer needs to know about ordinary bending.
+
+#### Technical Details & Receipts
+
+**MEASURED (Audited) · R-J5c · HONEST NULL for the joint claim · 23 December 2026.** [Study report](https://github.com/project-89/platonic-manifolds/blob/e9de66306feadb7e965ca4d9ceb05e276cc70bd2/experiments/geometry_of_number/wave_innovation/README.md) · [Neon audit](https://github.com/project-89/platonic-manifolds/blob/e9de66306feadb7e965ca4d9ceb05e276cc70bd2/experiments/geometry_of_number/wave_innovation/POST_RUN_REVIEW.md) · [Replay](https://github.com/project-89/platonic-manifolds/blob/e9de66306feadb7e965ca4d9ceb05e276cc70bd2/experiments/geometry_of_number/wave_innovation/REPLAY.md). On 128 matched synthetic devices, the correct signal beat swapping only that signal in 125/128 uniform and 124/128 instant pairs. All eight material-difference checks and all four false-response checks passed. Local accuracy, edge-specific superiority, long waits and superiority to simpler or direct methods missed. Mean local loss was 0.616 for guided CLR, 0.401 for simple gated relaxation and 0.169 for a three-model estimator. The main gate uses a material-informed elastic observer. All 62 decisions survived step refinement and 91 deterministic files replayed byte for byte. PIN `0d6f7d18`, archive `80882205`, summary SHA-256 `52d6e80a49cdb814a1ab83818e8d5bd7f750e65735bd1aaaddc55b54d7fbbb25`.
+
+**PROVEN (Lean 4)** · [Continuous driven balance](https://github.com/project-89/platonic-manifolds/blob/e9de66306feadb7e965ca4d9ceb05e276cc70bd2/experiments/geometry_of_number/wave_innovation/GuidedBalance.lean) under the differential equations. **PRELIMINARY / EXPLORATORY** · [Motion restarts and practice controls](https://github.com/project-89/platonic-manifolds/blob/e9de66306feadb7e965ca4d9ceb05e276cc70bd2/experiments/geometry_of_number/wave_innovation/DIAGNOSTICS.md) found weak response to residual motion and increased control errors with a fixed sine reference. **HYPOTHESIS** · [Isolate reference force shape](https://github.com/project-89/platonic-manifolds/blob/e9de66306feadb7e965ca4d9ceb05e276cc70bd2/experiments/geometry_of_number/wave_innovation/NEXT.md).
+
 ---
 
 ## 3. Active Cross-Program Unification Bridges
