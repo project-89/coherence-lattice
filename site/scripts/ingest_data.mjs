@@ -2461,7 +2461,7 @@ function main() {
   if (submodulesOnly) {
     for (const file of ['foundation/generated/registry.yaml', 'platonic-manifolds/papers',
       'coherence-compression/papers', 'geometry-of-consciousness/GEOMETRY_OF_CONSCIOUSNESS.md']) {
-      if (!fs.existsSync(path.join(MOTHER_ROOT, file))) throw new Error(`Missing ${file}. Run make init-all before syncing.`);
+      if (!fs.existsSync(path.join(MOTHER_ROOT, file))) throw new Error(`Missing ${file}. Live re-ingest requires all four source checkouts; use npm --prefix site run sync:auto for snapshot builds.`);
     }
   }
   const lean = buildLeanBundle();

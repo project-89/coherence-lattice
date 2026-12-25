@@ -226,8 +226,8 @@
 cd coherence-lattice
 cat AGENTS.md                 # Full agent handbook &amp; repo rules
 make init-platonic            # Zero-NN manifold + Foundation Lean 4
-make init-compression         # FoldCoreArchive v0.2.2 + llama.cpp-fold
-make site-all                 # Sync submodules -&gt; build -&gt; test</code></pre>
+make site-all                 # Sync available snapshots -&gt; build -&gt; test
+# Private standalone sources are unlisted; the portal uses committed snapshots.</code></pre>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a class="btn" href="{{ROOT}}/AGENTS.md">View /AGENTS.md &rarr;</a>
@@ -313,7 +313,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
         '  git clone https://github.com/project-89/coherence-lattice.git',
         '  cd coherence-lattice',
         '  # Read INTELLIGENCE_CONJECTURE.md, AGENTS.md, RUNGS_ARCHITECTURE.md, RESEARCH_METHODOLOGY.md, RESEARCH_BOARD.md and PAPER_PUBLISHING_PROTOCOL.md first.',
-        '  # Selective checkout: make init-platonic | make init-compression | make init-theory | make site-all',
+        '  # Selective checkout: make init-platonic | make init-theory | make site-all',
       ].join('\n')
     : '';
 

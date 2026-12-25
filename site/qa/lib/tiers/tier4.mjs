@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { attachCollectors, scrollToBoot, sleep } from '../browser.mjs';
 import { decodePng, pixelDiffRatio } from '../png.mjs';
 import { archivedQuote } from '../archived_quote.mjs';
 
@@ -37,7 +36,7 @@ const T1_SAFE_STRIP_PATTERNS = [
 
 const T4_SAFE_STRIP_PATTERNS = [
   /\btrain of thought\b/gi,
-  /\btrain\s+(?:set|split|subset|items?|pairs?|anchors?|entities|objects|prompts?|labels?|drugs?|molecules?|cohort|data|domain|distribution)\b/gi,
+  /\btrain(?:ing)?\s+(?:set|split|subset|items?|pairs?|anchors?|entities|objects|prompts?|labels?|drugs?|molecules?|cohort|countries?|capitals?|examples?|samples?|data|domain|distribution|corpus|corpora|documents?|passages?|texts?|sequences?|records?)\b/gi,
   /\btrain-?fit\b/gi,
   /\btrain\s+object-centroid\b/gi,
   /\bname-bearing\s+train\b/gi,
@@ -381,6 +380,27 @@ export const GROUND_TRUTH_METRICS = [
     desc: 'Living Mind d410 Working-Context Latch 87.08% vs 48.33%',
   },
 ];
+
+function currentGroundTruthMetrics(rootDir) {
+  const leanPath = path.join(rootDir, 'data', 'lean_foundation.json');
+  if (!fs.existsSync(leanPath)) return GROUND_TRUTH_METRICS;
+  try {
+    const meta = JSON.parse(fs.readFileSync(leanPath, 'utf8')).meta || {};
+    const nodes = Number(meta.node_count);
+    const proven = Number(meta.proven);
+    if (!Number.isFinite(nodes) || !Number.isFinite(proven)) return GROUND_TRUTH_METRICS;
+    const countPattern = (n) => new RegExp(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',?'));
+    return GROUND_TRUTH_METRICS.map((m) => m.id === 'M06_LEAN_NODES'
+      ? {
+          ...m,
+          patterns: [countPattern(nodes), countPattern(proven), /(?:0\s*sorry|sorry[:=\s]+0)/i],
+          desc: `Lean 4 unified node count (${nodes.toLocaleString('en-US')} nodes, ${proven.toLocaleString('en-US')} proven, 0 sorry)`,
+        }
+      : m);
+  } catch {
+    return GROUND_TRUTH_METRICS;
+  }
+}
 
 export const HONEST_DISCLOSURES = [
   { id: 'D01_d411', scope: '/mind/', anchorRe: /\bd411\b/i, statusRe: /(?:falsified|decays?\s+to\s+chance|24\.5%|0\.75)/i },
@@ -782,6 +802,7 @@ function runGitPreservationAudit(rootWorkspaceDir) {
 // ============================================================================
 
 export async function runTier4({ site, server, page, options }) {
+  const { attachCollectors, scrollToBoot, sleep } = await import('../browser.mjs');
   const checks = [];
   const addCheck = (route, name, passed, detail = '') => {
     checks.push({ tier: 4, route, name, passed, detail });
@@ -1090,7 +1111,7 @@ export async function runTier4({ site, server, page, options }) {
   };
 
   // Check 5a: Ground-Truth Canonical Numbers & Errata Rejection
-  for (const metric of GROUND_TRUTH_METRICS) {
+  for (const metric of currentGroundTruthMetrics(site.rootDir)) {
     // Check across matching scope routes
     let foundScope = false;
     const scopeTexts = [];

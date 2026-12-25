@@ -2268,10 +2268,9 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
     'cd coherence-lattice',
     'make init-platonic      # platonic-manifolds + foundation',
-    'make init-fold          # llama.cpp-fold runtime only',
-    'make init-compression   # coherence-compression + llama.cpp-fold',
-    'make init-theory        # foundation + geometry-of-consciousness',
-    'make site-all           # sync submodules -> build static portal -> run verification tests',
+    'make init-theory        # foundation only',
+    'make site-all           # sync available snapshots -> build static portal -> run verification tests',
+    '# Private sources (coherence-compression, geometry-of-consciousness, llama.cpp-fold) are not public submodules.',
     '```',
     '',
   ], sanitizeEpistemicFeedLine);

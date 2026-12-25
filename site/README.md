@@ -75,7 +75,7 @@ To add a lesson, update [curriculum lessons](src/data/teaching_curriculum.json) 
 ## What Lives Here
 - **Interactive curriculum.** Mathematical Toolkit, Core Law, Zero-NN Manifold (`E1–E7`, `R3D`), Transformer & LoheCore, Living Mind & Holonomy, candidate lattice physics (the scalar-BKT derivation is retired), and Foundation Lean 4 Explorer.
 - **100% Color-Coded Interactive Equations:** Every display equation across all pages, the Glossary, Papers Hub, and the Lean 4 Theorem Inspector highlights on click and explains what each symbol is, how to pronounce it, and what it means.
-- **Live Submodule Sync (`scripts/ingest_data.mjs`):** Pulls directly from pinned sibling submodules (`../foundation/generated/registry.yaml`, `../foundation/OPEN_PROBLEMS.md`, `../PROGRAM_MAP.md`, `../platonic-manifolds/`, `../coherence-compression/`) into `src/data/lean_foundation.json` and `src/data/ecosystem_sync.json`.
+- **Live Source Sync (`scripts/ingest_data.mjs`):** Pulls from checked-out source repos (`foundation/generated/registry.yaml`, `foundation/OPEN_PROBLEMS.md`, `PROGRAM_MAP.md`, `platonic-manifolds/`, and—when available—the private `coherence-compression/` and `geometry-of-consciousness/` checkouts) into `src/data/lean_foundation.json`, `ecosystem_sync.json`, and `papers_discovered.json`. `npm run sync:auto` keeps committed snapshots when a source checkout is absent; `make site-sync-live` requires all four.
 - **Papers and peer review.** Follow the [publication protocol](../PAPER_PUBLISHING_PROTOCOL.md). Each owner approves a `paper.json` alongside its manuscript. Preview the changes in `site/qa/artifacts/paper-preview/`, then review the proposed reading copies for release. Paper revisions are independent of software pins. Use `content/papers/<slug>.json` for a curated guide with original visuals. [What Shape Is a Mind?](docs/WHAT_SHAPE_IS_A_MIND_REVIEW.md) shows how to pair a paper with an interactive challenge and its underlying records.
 - **Lessons and labs.** Use `src/pages/learn/` for a lesson with prerequisites and `src/labs/` for self-contained interactive assets. Add navigation in `src/data/nav_tree.json` and exercise the resulting route in browser QA.
 - **Ecosystem Map (`/ecosystem/`), Interactive Demos (`/demos/`), Contribute Frontier (`/contribute/`), and Agent-First Onboarding (`/agents/`):** Includes auto-generated `/llms.txt`, `/llms-full.txt`, `/agents.txt`, and `/.well-known/agent.json` feeds (with permissive CORS in `netlify.toml`), role-based orientation prompts, and prompts to understand, reproduce, challenge or extend a paper.
@@ -84,7 +84,8 @@ To add a lesson, update [curriculum lessons](src/data/teaching_curriculum.json) 
 ```bash
 npm ci --prefix site
 npm ci --prefix site/qa
-make site-sync     # Refresh Lean, ecosystem and discovery data with all four pinned sources
+make site-sync     # Refresh when all four source checkouts exist; otherwise keep committed snapshots
+make site-sync-live # Force live refresh (requires all four source checkouts)
 npm --prefix site run papers:preview  # Check new approvals in committed source, in a separate preview
 npm --prefix site run papers:verify   # Compare each edition to its exact source commit
 make site-build    # Build static HTML + vendored KaTeX into site/dist/

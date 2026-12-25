@@ -1,6 +1,6 @@
 # Coherence Lattice — Unified Research Program Board
 
-**Last Synced:** 2026-12-15\
+**Last Synced:** 2026-12-23 (current Foundation pin `ed27b49b3`: 3,919 nodes, 3,918 proven, 1 assumed; historical rows below retain their own dates and pins)\
 **Purpose:** Single live tally of every active research program, repository boundary, verified baseline, cross-program convergence thread, and open-source launch readiness item across `project-89/coherence-lattice`. See [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) for the master Beginning-of-Time-to-Mind scale ladder, [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) for the canonical 7-step scientific protocol, and [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) for the unified paper registry & peer-review pipeline.\
 **Guiding question · HYPOTHESIS.** Can [Coherence Ascent explain intelligence](INTELLIGENCE_CONJECTURE.md) from matter to mind? For each track, identify what can reorganize and what independent observation would show that the change helped.\
 **Core Ethos:** *No Neural Networks in the Substrate — All Physics, Math & Geometry — Always on a Living Lattice ($\dot{K}_e \neq 0$).*\
@@ -17,7 +17,9 @@ Across all programs, formal work follows one clean division of labor:
 
 ---
 
-## 2. Active Research Programs Tally (Live State — 2026-12-15)
+## 2. Active Research Programs Tally (Pinned Snapshots — see header for current Foundation pin)
+
+> The Foundation row below is a 2026-12-15 baseline (3,342 nodes). The current public pin is `ed27b49b3` with 3,919 nodes / 3,918 proven / 1 assumed (synced 2026-12-23); see `site/src/data/lean_foundation.json`.
 
 | # | Program | Canonical Repo(s) / Branch | Live Verified Baseline | Evidence Tier(s) | Current Frontier / Next Gate |
 |---|---|---|---|---|---|
@@ -81,8 +83,8 @@ To preserve both **creative empirical exploration** and **skeptical formal rigor
 Concrete gaps identified in the 2026-12-13 workspace audit before public release:
 
 - [ ] **Sync Mother-Repo Front Door & Portal (`coherence-lattice`):**
-  - Update `README.md`, `PROGRAM_MAP.md`, and `OPEN_SOURCE_PUBLISHING_PLAN.md` to reflect live reality (`foundation` `3,249` Lean nodes & 4 arXiv-ready papers `07A–07D`, `living-mind v0.34.0-dev`, `coherence-llm v0.3.0`, and newly added `coherence-core/` & `developmental-organism/`).
-  - Bump submodule pins (`foundation`, `platonic-manifolds`, `geometry-of-consciousness`), run `make site-all` + `make site-check --strict` + `make site-qa`, and commit refreshed `site/src/data/*.json`.
+  - Update `README.md`, `PROGRAM_MAP.md`, and `OPEN_SOURCE_PUBLISHING_PLAN.md` to reflect live reality (`foundation` `ed27b49b3` has 3,919 Lean nodes / 3,918 proven / 1 assumed and Papers 07A–07D, `living-mind v0.34.0-dev`, `coherence-llm v0.3.0`, and newly added `coherence-core/` & `developmental-organism/`).
+  - Bump tracked submodule pins (`foundation`, `platonic-manifolds`), update staged editions for private standalone sources, run `make site-all` + `make site-check-strict` + `make site-qa`, and commit refreshed `site/src/data/*.json`.
 - [ ] **Clean Up & Settle Active Branches / Dirty Working Trees:**
   - `foundation/`: `exp/lean-bci-k6-asymmetric-bridge` cleanly merged onto local `main @ e40a22999` (and `wt-foundation-cosmo-closure` + `14` physics branches pruned); remaining items: reconcile `voice/driven-ascent` (`43dc27a4e`, `6` commits) onto `main` for `coherence-core/foundation.rev`, triage `[OPS]`'s home-path audit (preserving original receipts cleanly), and push `main` on signoff.
   - `platonic-manifolds/`: **[CLEANUP COMPLETE — `main @ c86761d`, local-only]** `wt-platonic-bci-k6` merged & removed, `Pilot K10c` + Phase 4 `muse_studio/` + **Paper 09** committed (`6/6` tests + Paper 08 `reproduce.py` PASS); push `main` on signoff.
@@ -90,7 +92,7 @@ Concrete gaps identified in the 2026-12-13 workspace audit before public release
   - `coherence-core/`: **[DONE — CLEAN LOCAL CHECKPOINT `4072ca68`]** `5973a868` preserves `501/501` handoff blobs, `c9381095` adds `SharedResonance` to `.github/workflows/check.yml` + `README.md` + `AGENTS.md`, `4072ca68` adds `22` new checked Lean theorems (`601` theorem dependency checks PASS, `210/210` Foundation imports built cleanly, all 3 portable replays PASS, `verification.json sha256:03e2e200...`, `0` workstation path leaks). Remaining release blocker: remote fetchability of `foundation.rev` (`43dc27a4e`, currently only on local `voice/driven-ascent`) + creating a Core GitHub remote.
   - `living-mind/`: **[DONE — LOCAL CHECKPOINT `2b0f9db`]** Clean pre-Wave-35 hygiene commit landed (`0` host-path leaks across tracked tree, version metadata reconciled to `0.34.0-dev`, `living-mind/AGENTS.md` mother-repo pointer added, Wave 19 audits committed, 7 binary cartridge dirs `.gitignore`d while preserved on disk, `AST_AND_PURITY_GATE_PASS` + `PROOF_MANIFEST_PASS`); refresh `FOUNDATION_PROOF_MANIFEST.json` to `foundation/main` once branches settle, verify Layer-2 `AGPL-3.0-only` headers, and push `main` on signoff.
   - `developmental-organism/`: **[DONE — LOCAL CHECKPOINT `842f76cf`]** Standalone Layer-1 Git repo initialized (`Apache-2.0` / `CC-BY-4.0`) + **`DO-12` HONEST NULL** locked & audited (`1,061` tracked files scanned incl. compressed receipts, `0` workstation path or session-ID hits, `978` originals intact, `DO-01` `README.md` untouched); ready for remote setup on signoff.
-  - `site/` & Flagship Launch (**Next Week — `The Platonic Manifold`**): audit `site/` end-to-end (`make site-all && make site-check --strict && make site-qa`), fix `07b` raw `-1.4em` LaTeX title scrape, ingest missing `Paper 07D`, verify `The Platonic Manifold` page/interactive essay/demo assets for next week's X + short-video launch, and design domain-agent contribution lanes (`/learn/`, `/labs/`, `paper.json` v1 PR ingestion).
+  - `site/` & Flagship Launch (**Next Week — `The Platonic Manifold`**): audit `site/` end-to-end (`make site-all && make site-check-strict && make site-qa`), fix `07b` raw `-1.4em` LaTeX title scrape, ingest missing `Paper 07D`, verify `The Platonic Manifold` page/interactive essay/demo assets for next week's X + short-video launch, and design domain-agent contribution lanes (`/learn/`, `/labs/`, `paper.json` v1 PR ingestion).
   - `coherence-lattice/` root: move or archive the `17` untracked `Voice-*.zip` + `Coherence-Session-Source-2026-12-13.zip` bundles (and confirm `film*` directories) so the public mother repo root is spotless.
 - [ ] **Decide Repo Split for Fundamental Physics:** Keep `experiments/lattice_physics/` + Papers `07/07A–07D` inside `project-89/Foundation` for next week's launch, or plan a clean follow-on extraction to a dedicated physics repo (keeping Lean theorems in `Foundation`).
 - [ ] **Final Sanitization & Reproducibility Sweep:** Verify `0` absolute workstation/home-directory path leaks, `0` private session IDs, verified `LICENSE` + `CITATION.cff` + `STEWARDSHIP.md` in every public repo, and working contributor quick-starts (`OPEN_PROBLEMS.md` + `/contribute/`).

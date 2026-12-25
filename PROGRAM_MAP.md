@@ -1,5 +1,7 @@
 # Coherence Lattice Program Map
 
+> **Scope note.** This page is a curated historical index: rows carry their own commit pins and many predate the current Foundation pin. For the live registry at `ed27b49b3` (3,919 nodes: 3,918 proven, 1 assumed, 0 `sorry`), use `site/src/data/lean_foundation.json` and the portal Lean Explorer. Newer Rung-2 modules and Papers 07D/11 may not appear in the table below yet.
+
 Cross-repository index linking formal proofs, dynamical laws, empirical compression gates, and native geometric architectures. For a plain-English, non-authoritative map of how all three converging tracks fit into the 18-organ Living Mind architecture, see [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md).
 
 ## [Geometry of Number · Riemann and Euler](docs/GEOMETRY_OF_NUMBER.md)
@@ -17,8 +19,8 @@ The [Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md) is the shared **HYPOTH
 
 ## Unified Evidence Tier Vocabulary
 
-All six repositories use one shared epistemic grading scale:
-`PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `MEASURED (Opus-Audited)` · `PRELIMINARY / EXPLORATORY` · `HYPOTHESIS` · `FALSIFIED / RETIRED`.
+Tracked programs use one shared epistemic grading scale:
+`PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `MEASURED (Audited)` · `PRELIMINARY / EXPLORATORY` · `HYPOTHESIS` · `FALSIFIED / RETIRED`.
 
 ## Theorem → Dynamical Law → Empirical Gate → Code Index
 

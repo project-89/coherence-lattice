@@ -52,7 +52,7 @@
     }
   ],
   "core_equation_id": "eq-paper-knife-edge",
-  "core_equation_badge": "MEASURED REFUTATION · 0 LEAN NODES",
+  "core_equation_badge": "MEASURED REFUTATION · 1 SUPPORTING LEAN LEMMA",
   "core_equation_badge_class": "falsified",
   "core_equation_tex": "\\operatorname{Detect}_{\\text{lossy}}(\\htmlData{symbol=lossy_state}{\\htmlClass{eq-symbol state}{\\hat{c}_t}}) \\;\\not\\!\\implies\\; \\htmlData{symbol=separatrix_flip}{\\htmlClass{eq-symbol op}{\\mathbb{1}\\!\\left[\\arg\\max p_{\\text{exact}}(t) \\neq \\arg\\max p_{\\text{lossy}}(t)\\right]}} \\quad \\Longrightarrow \\quad \\htmlData{symbol=shadow_decode}{\\htmlClass{eq-symbol struct}{\\text{Detection} \\equiv \\text{Shadow Decode}}}",
   "key_findings": [

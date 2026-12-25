@@ -5,12 +5,13 @@
  * Compares committed JSON snapshot SHAs in:
  *   - site/src/data/lean_foundation.json
  *   - site/src/data/ecosystem_sync.json
+ *   - site/src/data/papers_discovered.json
  * against both:
  *   1. Live checked-out submodule HEADs (when present locally)
  *   2. Mother-repo pinned gitlinks (`git ls-tree HEAD <submodule>`)
  *
  * Exits 0 by default (warning-only for CI/local visibility).
- * Pass `--strict` to exit 1 whenever any tracked submodule is out of sync.
+ * Pass `--strict` to exit 1 whenever any tracked snapshot is out of sync.
  */
 
 import fs from 'node:fs';
@@ -73,21 +74,49 @@ function pad(str, width) {
 
 const leanPath = path.join(DATA_DIR, 'lean_foundation.json');
 const ecoPath = path.join(DATA_DIR, 'ecosystem_sync.json');
+const papersPath = path.join(DATA_DIR, 'papers_discovered.json');
 
-if (!fs.existsSync(leanPath) || !fs.existsSync(ecoPath)) {
-  console.error('[check:sync] Missing site/src/data/lean_foundation.json or ecosystem_sync.json — run `make site-all`.');
+if (!fs.existsSync(leanPath) || !fs.existsSync(ecoPath) || !fs.existsSync(papersPath)) {
+  console.error('[check:sync] Missing site/src/data snapshot (lean_foundation.json, ecosystem_sync.json, or papers_discovered.json) — run `make site-all`.');
   process.exit(strict ? 1 : 0);
 }
 
 const lean = JSON.parse(fs.readFileSync(leanPath, 'utf8'));
 const eco = JSON.parse(fs.readFileSync(ecoPath, 'utf8'));
+const papers = JSON.parse(fs.readFileSync(papersPath, 'utf8'));
 const pins = getPinnedGitlinks();
 if (strict && !pins.size) throw new Error('Cannot verify pins without mother-repository gitlinks');
 
 const ecoBySubpath = new Map();
+const ecoById = new Map();
 for (const r of eco.repos || []) {
+  ecoById.set(r.id, r);
   if (r.submodule_path) {
     ecoBySubpath.set(String(r.submodule_path).replace(/\/+$/, ''), r);
+  }
+}
+
+const paperDrift = [];
+const paperRows = papers.papers || [];
+if (papers.count !== paperRows.length) {
+  paperDrift.push(`count ${papers.count} != papers[] ${paperRows.length}`);
+}
+if (eco.papers_discovered_count !== paperRows.length) {
+  paperDrift.push(`ecosystem_sync count ${eco.papers_discovered_count} != papers[] ${paperRows.length}`);
+}
+const discoveredByRepo = {};
+for (const paper of paperRows) {
+  discoveredByRepo[paper.repo_id] = (discoveredByRepo[paper.repo_id] || 0) + 1;
+  const repo = ecoById.get(paper.repo_id);
+  if (!repo) {
+    paperDrift.push(`${paper.slug}: unknown repo ${paper.repo_id}`);
+  } else if (repo.sha && !shaMatches(paper.revision, repo.sha)) {
+    paperDrift.push(`${paper.slug}: revision ${shortSha(paper.revision)} != ${shortSha(repo.sha)}`);
+  }
+}
+for (const [repoId, count] of Object.entries(discoveredByRepo)) {
+  if ((eco.papers_by_repo || {})[repoId] !== count) {
+    paperDrift.push(`${repoId}: discovered ${count} != ecosystem_sync ${(eco.papers_by_repo || {})[repoId] ?? 'missing'}`);
   }
 }
 
@@ -154,6 +183,13 @@ for (const r of rows) {
   );
 }
 console.log('');
+if (paperDrift.length === 0) {
+  console.log(`✓ Paper metadata agrees (${paperRows.length} records, ${Object.keys(discoveredByRepo).length} source repos).`);
+} else {
+  console.log(`! ${paperDrift.length} paper metadata drift(s):`);
+  for (const item of paperDrift) console.log(`  - ${item}`);
+  driftCount += paperDrift.length;
+}
 
 if (driftCount === 0) {
   console.log('✓ All pinned submodules and site/src/data/*.json snapshots are IN SYNC.');
@@ -161,6 +197,6 @@ if (driftCount === 0) {
 }
 
 console.log(
-  `! ${driftCount} submodule(s) show sync drift (${strict ? 'strict mode: failing' : 'warning-only mode: exiting 0'}).`
+  `! ${driftCount} snapshot item(s) show sync drift (${strict ? 'strict mode: failing' : 'warning-only mode: exiting 0'}).`
 );
 process.exit(strict ? 1 : 0);

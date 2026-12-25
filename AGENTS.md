@@ -96,14 +96,14 @@ coherence-lattice/
 │                                #   active 4D/5D CliffordMotherPrimitive physics (Mods 73-75, EXP-LP-071..071E),
 │                                #   Acoustic Synthesis, GoC & BCI invariants
 ├── platonic-manifolds/          # Pinned submodule: zero_nn v0.17.0 (EXP-NEXT-12..21, pure-physics generative
-│                                #   gauge LM, 4D chiral EEG) + Papers 00-08 + the_platonic_manifold
-├── coherence-compression/       # Pinned submodule: Fold-KV M7+M8, Gate 18, FoldCoreArchive v0.2.2, knife_edge
-├── geometry-of-consciousness/   # Pinned submodule: protocols-v0.9 perturbational suite, blind EEG/ECoG + 27 Lean thms
+│                                #   gauge LM, 4D chiral EEG) + Papers 00-08, Paper 11 + the_platonic_manifold
+├── coherence-compression/       # Private standalone research repo (unlisted from .gitmodules): Fold-KV M7+M8, Gate 18, FoldCoreArchive v0.2.2, knife_edge
+├── geometry-of-consciousness/   # Private standalone research repo (unlisted from .gitmodules): protocols-v0.9 perturbational suite, blind EEG/ECoG + 27 Lean thms
 ├── living-mind/                 # Standalone private repo (v0.34.0-dev): pure-physics Living Mind production organism & waves
 ├── coherence-core/              # Standalone private repo: Lean 4 organism integration & partially verified shared runtime
 ├── developmental-organism/      # Standalone Layer-1 research repo (DO-01..DO-12+): bottom-up developmental organism
 ├── coherence-llm/               # Standalone Layer-1 toolkit (v0.3.0): Lohe Anatomy, Fold-KV, MonoidFoldCache, PortableVault
-├── llama.cpp-fold/              # Pinned GGUF Fold-KV runtime (MIT, fold-kv branch)
+├── llama.cpp-fold/              # Private standalone GGUF Fold-KV runtime (MIT, fold-kv branch; ON HOLD at df1494949)
 ├── lohecore/                    # ON HOLD (Gate 19F/20B/23A honest negative closures)
 └── site/                        # Zero-CDN portal: /learn/ (5-Act Core Journey), /mission/, 5 flagship /labs/,
                                  #   auto-synced /papers/ archive, Lean 4 Explorer & agent discovery feeds
@@ -111,19 +111,21 @@ coherence-lattice/
 
 ### Workspace Commands (`Makefile`)
 ```bash
-# Selective submodule checkout
+# Selective checkout
 make init-platonic       # platonic-manifolds + foundation
-make init-fold           # llama.cpp-fold runtime only
-make init-compression    # coherence-compression + llama.cpp-fold
-make init-theory         # foundation + geometry-of-consciousness
+make init-fold           # prints the private llama.cpp-fold notice (no public gitlink)
+make init-compression    # prints the private coherence-compression notice (no public gitlink)
+make init-theory         # foundation only
 make init-lohecore       # platonic-manifolds + foundation
-make init-all            # All pinned submodules in .gitmodules
+make init-all            # All public submodules in .gitmodules (foundation + platonic-manifolds)
 
 # Ecosystem web portal (site/)
-make site-sync           # Re-ingest foundation Lean 4 + submodule papers + PROGRAM_MAP + OPEN_PROBLEMS
+make site-sync           # Re-ingest when all four source checkouts exist; otherwise keep committed snapshots
+make site-sync-live      # Maintainer-only live re-ingest (requires all four source checkouts)
 make site-build          # Build static HTML + agent feeds into site/dist/ (zero external CDNs)
 make site-test           # Run math, Lean integrity, paper manifest, interactive equation, feed & leak tests
-make site-check          # Check submodule HEADs & gitlink pins against site/src/data/*.json (drift guard)
+make site-check          # Warning-only check of submodule pins, live checkouts, and paper metadata
+make site-check-strict   # Fail on snapshot drift (used by CI)
 make site-qa             # Run headless Chrome Tier 1 + Tier 4 QA across built routes
 make site-all            # site-sync -> site-build -> site-test
 make site-dev            # Serve no-cache local preview at http://127.0.0.1:8140/
@@ -178,11 +180,11 @@ Within `foundation/experiments/lattice_physics/`, active 4D/5D physics uses `Cli
 
 The zero-CDN static portal (`site/`) provides the **5-Act Guided Core Journey** (`/learn/`), **Mission & Values** (`/mission/`), **5 embedded zero-CDN flagship interactive labs** (`/labs/the-platonic-manifold/`, `/labs/webgpu-cosmos/`, `/labs/webgpu-universe/`, `/labs/metamaterial-viewer/`, `/labs/what-shape-is-a-mind.html`), the dynamically merged **`/papers/` archive**, live Lean 4 Explorer (`/lean/explorer.html`), and machine-readable agent feeds.
 
-### Mandatory Submodule-Update & Portal Sync Protocol
-Whenever **any** session bumps a submodule pin (`foundation`, `platonic-manifolds`, `geometry-of-consciousness`, `coherence-compression`, `llama.cpp-fold`) in `coherence-lattice/`:
-1. Run **`make site-all`** to re-ingest `foundation/generated/registry.yaml`, submodule papers, `PROGRAM_MAP.md`, and `OPEN_PROBLEMS.md`, rebuild `site/dist/`, and run the full verification suite.
-2. Run **`make site-check`** (`site/scripts/check_sync.mjs`; pass `--strict` to fail on drift) to inspect per-submodule SHA alignment across gitlink pins, live checkouts, and `site/src/data/*.json`.
-3. Commit the refreshed **`site/src/data/*.json`** (`lean_foundation.json`, `ecosystem_sync.json`, `papers_discovered.json`, etc.) **together in the same commit/PR as the submodule pin update** so Netlify and shallow CI clones always stay in sync.
+### Mandatory Source-Update & Portal Sync Protocol
+Whenever **any** session bumps a tracked submodule pin (`foundation`, `platonic-manifolds`) or a recorded standalone source revision in `site/src/data/ecosystem_sync.json` (`geometry-of-consciousness`, `coherence-compression`, `llama.cpp-fold`) in `coherence-lattice/`:
+1. Run **`make site-all`** to refresh available source data, rebuild `site/dist/`, and run the verification suite. It uses `sync:auto`, so missing private source checkouts safely preserve committed snapshots; use `make site-sync-live` only when all four source checkouts are present.
+2. Run **`make site-check-strict`** (`site/scripts/check_sync.mjs --strict`) to inspect per-submodule SHA alignment across gitlink pins, live checkouts, and `site/src/data/*.json`, plus `papers_discovered.json` revisions and counts against `ecosystem_sync.json`.
+3. Commit the refreshed **`site/src/data/*.json`** (`lean_foundation.json`, `ecosystem_sync.json`, `papers_discovered.json`, etc.) **together in the same commit/PR as any source update** so Netlify and shallow CI clones always stay in sync.
 
 ### Dynamic Build Token Contract (Never Hardcode Counts in `site/`)
 `site/scripts/ingest_data.mjs` and `site/scripts/build.mjs` expand these live tokens across all HTML pages, paper manifests, `papers_catalog.json`, `search_index.json`, and agent feeds (`llms.txt`, `llms-full.txt`, `agents.txt`, `.well-known/agent.json`). Never hardcode Lean or paper counts anywhere in `site/`:
@@ -207,7 +209,7 @@ Whenever **any** session bumps a submodule pin (`foundation`, `platonic-manifold
 
 ### Automated Sync, Drift Guard & CI Plumbing
 - **`npm run sync:auto`** (`site/scripts/sync_if_submodules.mjs`): Automatically runs `ingest_data.mjs --submodules-only` when all four paper sources are checked out, and exits `0` cleanly using committed `site/src/data/*.json` snapshots on shallow Netlify/CI clones.
-- **`make site-check`** / **`npm run check:sync`** (`site/scripts/check_sync.mjs`): Compares `lean_foundation.json` & `ecosystem_sync.json` SHAs against both live submodule HEADs and mother-repo gitlink pins (`IN SYNC`, `SUBMODULE AHEAD`, `DATA AHEAD OF PIN`). Warning-only by default; exits `1` on drift with `--strict`.
+- **`make site-check`** / **`make site-check-strict`** (`site/scripts/check_sync.mjs`): Compares `lean_foundation.json` & `ecosystem_sync.json` SHAs against both live submodule HEADs and mother-repo gitlink pins (`IN SYNC`, `SUBMODULE AHEAD`, `DATA AHEAD OF PIN`), and checks `papers_discovered.json` revisions/counts against `ecosystem_sync.json`. Warning-only by default; `site-check-strict` exits `1` on drift (same command as CI).
 - **`netlify.toml`:** Runs `npm ci && npm run sync:auto && npm run build && npm test` inside `site/` and publishes `site/dist`.
 - **`.github/workflows/site.yml`:** Runs `npm ci`, `npm run sync:auto`, `npm run build`, `npm test`, and strict `npm run check:sync -- --strict` with a separate pinned-source verification job on every push/PR to `main`.
 

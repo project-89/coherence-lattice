@@ -1,5 +1,5 @@
 .PHONY: init-platonic init-compression init-fold init-theory init-lohecore init-all \
-        site-sync site-build site-test site-check site-qa site-dev site-all \
+        site-sync site-sync-live site-build site-test site-check site-check-strict site-qa site-dev site-all \
         install-hooks hygiene-test
 
 init-platonic:
@@ -30,6 +30,9 @@ hygiene-test:
 # --- Ecosystem Web Portal (site/) ---
 
 site-sync:
+	npm --prefix site run sync:auto
+
+site-sync-live:
 	node site/scripts/ingest_data.mjs --submodules-only
 
 site-build:
@@ -40,6 +43,9 @@ site-test:
 
 site-check:
 	npm --prefix site run check:sync
+
+site-check-strict:
+	npm --prefix site run check:sync -- --strict
 
 site-qa:
 	node site/qa/run_qa.mjs --tier=1,4 --target=site/dist

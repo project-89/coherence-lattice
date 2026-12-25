@@ -11,6 +11,7 @@ import { bessel_I0_scaled, bessel_I1_scaled, R0, K_BKT } from './common.js';
 import { SYMBOL_LEXICON, EQUATION_CATALOG, resolveSymbolMap } from './equations.js';
 import { STORY_STAGES, THEOREM_META } from './lean/theorems_meta.js';
 import { parseSearchQuery, buildHighlightRegex, flattenIndex, rankSearchItems } from './search.js';
+import { lintFramingText as lintFraming, lintEpistemicClaims as lintEpistemic } from '../../qa/lib/tiers/tier4.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXPLORABLE = path.resolve(__dirname, '../..');
@@ -658,45 +659,6 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     strict: false,
     trust: (ctx) => ctx.command === '\\htmlClass' || ctx.command === '\\htmlData',
   };
-
-  // Load canonical tier4 linters if qa/ deps are installed; fall back to equivalent inline checks in minimal CI.
-  let lintFraming = null;
-  let lintEpistemic = null;
-  try {
-    const t4 = await import('../../qa/lib/tiers/tier4.mjs');
-    lintFraming = t4.lintFramingText;
-    lintEpistemic = t4.lintEpistemicClaims;
-  } catch {
-    const stageA = [
-      /\btraining\s+was\s+its\s+life\b/i,
-      /\binference\s+is\s+its\s+afterlife\b/i,
-      /\bthink\s+of\s+it\s+as\s+training\b/i,
-      /\bClaude\s*\(\s*an\s+AI\s+model/i,
-      /\b(?:brain|mind)\s*,?\s*or\s+of\s+an\s+AI\s+model\b/i,
-      /\bnot\s+a\s+verdict\s+on\s+AI\b/i,
-      /\bAI\s+model'?s\s+internal\s+activity\b/i,
-    ];
-    lintFraming = (txt, src) => {
-      const hits = [];
-      for (const re of stageA) {
-        const m = re.exec(txt);
-        if (m) hits.push({ source: src, match: m[0] });
-      }
-      return hits;
-    };
-    lintEpistemic = (txt, src) => {
-      const hits = [];
-      const re = /\b(?:zero|0|no)\s+free\s+parameters?\b|\bparameter-?free\b/gi;
-      let m;
-      while ((m = re.exec(txt)) !== null) {
-        const prefix = txt.slice(Math.max(0, m.index - 45), m.index);
-        if (!/\b(?:no\s+longer|not|never|avoid|reject|retract|without\s+claiming|do\s+not\s+claim)\b/i.test(prefix)) {
-          hits.push({ source: src, match: m[0] });
-        }
-      }
-      return hits;
-    };
-  }
 
   function stripToProse(html) {
     return String(html || '')
