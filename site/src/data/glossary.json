@@ -677,13 +677,13 @@
       "term": "Higham Nearest Correlation Matrix (NCM)",
       "track": "Manifolds & Zero-NN",
       "status_class": "measured",
-      "status_label": "MEASURED (CKA 0.9991)",
-      "intuition": "Projecting an empirical similarity matrix onto the convex cone of positive-semidefinite unit-diagonal correlation matrices—matching Nematic Lohe equilibrium to $\\mathrm{CKA} = 0.9991$ with zero gradient descent.",
+      "status_label": "MEASURED (CKA 0.9991) · AI-ASSISTED · EXTERNAL RECEIPTS NOT IN PUBLIC ARCHIVE",
+      "intuition": "Projecting an empirical similarity matrix onto the convex cone of positive-semidefinite unit-diagonal correlation matrices—matching Nematic Lohe equilibrium to $\\mathrm{CKA} = 0.9991$ with zero gradient descent. This numerical match is an internal/AI-assisted measurement whose external receipts are not in the public archive; it is not independent human peer review.",
       "formal_tex": "\\min_{\\substack{\\htmlData{symbol=NCM_X}{\\htmlClass{eq-symbol struct}{X \\succeq 0}} \\\\ \\mathrm{diag}(X)=\\mathbf{1}}} \\|\\htmlData{symbol=NCM_X}{\\htmlClass{eq-symbol struct}{X}} - \\htmlData{symbol=gram_G}{\\htmlClass{eq-symbol state}{G}}\\|_F",
       "link": "/manifold/02-nematic-lohe-equivalence.html",
       "link_label": "Manifold §02",
       "lean_decls": [],
-      "lean_note": "Measured numerical cone correspondence (CKA = 0.9991)",
+      "lean_note": "Numerical cone correspondence (CKA = 0.9991); AI-assisted measurement, external receipts not in the public archive",
       "used_in": [
         "Manifolds & Zero-NN",
         "Paper 01"
@@ -1068,15 +1068,15 @@
       "term": "Platonic Centroid (C*)",
       "track": "Manifolds & Zero-NN",
       "status_class": "measured",
-      "status_label": "MEASURED (Audited)",
-      "intuition": "$L_2$-normalized Fréchet average of $K$ independently aligned representations inside a shared orthogonal hub chart, cancelling vendor-private noise across black-box donors (Paper 06).",
+      "status_label": "MEASURED (AI-AUDITED; NOT HUMAN PEER REVIEW)",
+      "intuition": "$L_2$-normalized Fréchet average of $K$ independently aligned representations inside a shared orthogonal hub chart, cancelling vendor-private noise across black-box donors (Paper 06). The 75.56% Soft-Gated result is from an AI-audited internal study; external receipts are not in the public archive, and this is not independent human peer review.",
       "formal_tex": "C^*_i = \\htmlData{symbol=norm_op}{\\htmlClass{eq-symbol op}{\\mathrm{Norm}}}\\!\\left(\\frac{1}{K}\\sum_{m=1}^K \\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q_m^\\star}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_i^{(m)}}}\\right)",
       "link": "/manifold/01-platonic-rotation.html",
       "link_label": "Manifold §01 (Platonic Rotation)",
       "lean_decls": [
         "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
       ],
-      "lean_note": "Cross-company rival-operator cancellation reaches 75.56% Soft-Gated with 0.0 Byzantine weight",
+      "lean_note": "Cross-company rival-operator cancellation reaches 75.56% Soft-Gated with 0.0 Byzantine weight; AI-audited internal study, external receipts not in the public archive, not human peer review",
       "used_in": [
         "Manifolds & Zero-NN",
         "Paper 00",
@@ -1161,14 +1161,14 @@
       "key": "relative_write_norm",
       "term": "Relative Write Norm (M1: Δθ ≈ ‖w‖/‖x‖)",
       "track": "Compression & Memory",
-      "status_class": "measured",
-      "status_label": "MEASURED (AUC 0.75–0.90; gate2 trace)",
-      "intuition": "Geodesic angular step induced by an attention head write vector $w$ on a residual state of norm $\\|x\\|$. Achieves $0.850\\text{–}0.853$ on GPT-2, $0.900$ top-10% / $0.905$ top-1% on SmolLM2-135M (zero-ablation, 270 heads), and $0.755\\text{–}0.757$ on Qwen3-8B; the registry's $0.9187$ is a 6-of-90 unsafe-head subset, not a top-1% metric. Tangential energy share is mostly high but not $>96\\%$ across depth (Qwen3-8B min $0.689$, SmolLM2-135M min $0.550$).",
+      "status_class": "preliminary",
+      "status_label": "PRELIMINARY (AUC 0.75–0.90; M1 gate2 trace)",
+      "intuition": "Geodesic angular step induced by an attention head write vector $w$ on a residual state of norm $\\|x\\|$. Achieves $0.850\\text{–}0.853$ on GPT-2 and $0.900$ top-10% / $0.905$ top-1% on SmolLM2-135M (zero-ablation, 270 heads). On Qwen3-8B the WikiText zero-ablation top-10% measurement over a 29-unsafe-head subset gives $\\Delta\\theta = 0.7546$ and relative write norm $0.7565$; the corpus/subset scope is narrow and M1 is PRELIMINARY. The registry's $0.9187$ is a 6-of-90 unsafe-head subset, not a top-1% metric. Tangential energy share is mostly high but not $>96\\%$ across depth (Qwen3-8B min $0.689$, SmolLM2-135M min $0.550$).",
       "formal_tex": "\\htmlData{symbol=dtheta}{\\htmlClass{eq-symbol state}{\\Delta\\theta_h}} \\approx \\frac{\\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|w_h\\|_2}}}{\\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|x_\\ell\\|_2}}}",
       "link": "/lohecore/01-transformer-anatomy.html",
       "link_label": "Track 3 §01 (Transformer Anatomy)",
       "lean_decls": [],
-      "lean_note": "Measured in Gates 2 & 7 across GPT-2, SmolLM2, and Qwen3-8B; gate2_anatomy_summary gives SmolLM2 top-10% AUC 0.900 and top-1% 0.905, while 0.9187 is a 6-of-90 subset",
+      "lean_note": "Measured in Gates 2 & 7 across GPT-2 and SmolLM2; Qwen3-8B WikiText zero-ablation top-10% subset (29 unsafe heads) gives Δθ 0.7546 / relative write norm 0.7565 and is PRELIMINARY; 0.9187 is a 6-of-90 subset",
       "used_in": [
         "Compression & Memory"
       ]
@@ -1267,14 +1267,14 @@
       "track": "Compression & Memory",
       "status_class": "measured",
       "status_label": "MEASURED (Test 1 only: 198/200 = 99.0%)",
-      "intuition": "Rescaling anisotropic covariance by $\\Sigma^{-1/2}$ before Orthogonal Procrustes $Q^\\star = UV^\\top$ aligns independent architectures and tokenizers (Qwen3-8B $\\leftrightarrow$ Llama-3-8B) to $99.0\\%$ Top-1 at pre-specified $D = 128$ in Gate 18 Test 1 only. Gate 18 Test 2 (16K lazy-JIT Q→chunk) is a confirmed negative: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30 (Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms.",
+      "intuition": "Rescaling anisotropic covariance by $\\Sigma^{-1/2}$ before Orthogonal Procrustes $Q^\\star = UV^\\top$ aligns independent architectures and tokenizers (Qwen3-8B $\\leftrightarrow$ DeepSeek-R1-Distill-Llama-8B) to $99.0\\%$ Top-1 at pre-specified $D = 128$ in Gate 18 Test 1 only. Gate 18 Test 2 (16K lazy-JIT Q→chunk) is a confirmed negative: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30 (Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms.",
       "formal_tex": "\\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} = \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|\\Sigma_A^{-1/2} A Q - \\Sigma_B^{-1/2} B\\|_F}}",
       "link": "/lohecore/04-gate18-portable-memory.html",
       "link_label": "Track 3 §04 (Gate 18)",
       "lean_decls": [
         "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
       ],
-      "lean_note": "198/200 (99.0%) cross-tokenizer retrieval is Test 1 pre-specified D=128 only; post-hoc 100% is mid_hidden/whitened_sqrt (D=109/256) and mid_hidden/whitened_full (D=256) only; Test 2 is a confirmed negative",
+      "lean_note": "198/200 (99.0%) cross-tokenizer retrieval is Test 1 pre-specified D=128 only (Qwen3-8B vs DeepSeek-R1-Distill-Llama-8B); post-hoc 100% is mid_hidden/whitened_sqrt (D=109/256) and mid_hidden/whitened_full (D=256) only; Test 2 is a confirmed negative",
       "used_in": [
         "Compression & Memory",
         "FoldCoreArchive"
@@ -1329,7 +1329,7 @@
       "track": "Lattice Physics",
       "status_class": "falsified",
       "status_label": "FALSIFIED / RETIRED ARCHIVE",
-      "intuition": "Permanent public registry of every path tested and formally retired across the program: legacy scalar-BKT $1/137$ & [H-STIFF] (EXP-LP-033–035), Nov 2025 hardcoded CGAT, rigid 4D crystal gravity (EXP-LP-037/042/043), SPARC soliton EOS (EXP-LP-038), d411 v3 falsification history (superseded by v4 CONFIRMED), and the ANPHY-Sleep v0.5 curvature interpretation (rescinded). Pending or limited, not verified closures: GoC F3-passive-static remains unresolved (not formally fired), lossy KV Knife-Edge is an unresolved 26-sample limited negative (not a verified falsification), and standalone LoheCore Gates 19F/20B/23A/23B await public receipts (not a verified hold).",
+      "intuition": "Permanent public registry of every path tested and formally retired across the program: legacy scalar-BKT $1/137$ & [H-STIFF] (EXP-LP-033–035), Nov 2025 hardcoded CGAT, rigid 4D crystal gravity (EXP-LP-037/042/043), SPARC soliton EOS (EXP-LP-038), d411 v3 falsification history (study-defined v4 CONFIRMED; canonical ledger remains open; Δ=64 untested), and the ANPHY-Sleep v0.5 curvature interpretation (rescinded). Pending or limited, not verified closures: GoC F3-passive-static remains unresolved (not formally fired), lossy KV Knife-Edge is an unresolved 26-sample limited negative (not a verified falsification), and standalone LoheCore Gates 19F/20B/23A/23B await public receipts (not a verified hold).",
       "formal_tex": "\\text{Pre-registered Kill} \\;\\implies\\; \\htmlData{symbol=alpha_bkt}{\\htmlClass{eq-symbol struct}{\\text{Tier D Archive}}} \\;\\land\\; \\htmlData{symbol=shadow_decode}{\\htmlClass{eq-symbol struct}{\\text{Zero Silent Deletions}}}",
       "link": "/physics/index.html",
       "link_label": "Lattice Physics · Tier D Ledger",
@@ -1400,14 +1400,14 @@
       "track": "Living Mind & GoC",
       "status_class": "preliminary",
       "status_label": "SYNTHETIC BENCHMARK · AUROC = 1.0000 (NOT A BIOLOGICAL MOUTH GATE)",
-      "intuition": "Label-free Stuart–Landau gate $g_{\\text{speak}}$ driven by internal $\\mathrm{SO}(12)_{\\text{self}}$ coherence in synthetic GoC benchmark simulations (EXP-NEXT-21 Fam 2), not a biological mouth or voluntary gate. In simulation it opens ($\\approx 0.93$) on grounded simulated attractors and stays closed ($0.00$) on out-of-distribution queries, giving AUROC $1.0000$ and $0$ hallucinations across $600$ grounded ticks; the $0/220$ decoys share $20$ seeds across $16$ designs with wide design-level uncertainty.",
-      "formal_tex": "\\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\in (0, 1): \\quad \\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_{\\text{self}}}} \\text{ grounded} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\approx 0.93, \\quad \\text{OOD} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\to 0",
+      "intuition": "Label-free Stuart–Landau gate $g_{\\text{speak}}$ driven by internal $\\mathrm{SO}(12)_{\\text{self}}$ coherence in synthetic GoC benchmark simulations (EXP-NEXT-21 Fam 2), not a biological mouth or voluntary gate. The public receipt records $600$ grounded ticks ($600/600$), AUROC $1.0000$ and $0$ hallucinations, and contains no field supporting the earlier $\\approx 0.93$ readout; the $0/220$ decoy calibration with $20$ seeds across $16$ designs belongs to the separate protocols-v0.9 synthetic run, not this 600-tick receipt.",
+      "formal_tex": "\\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\in (0, 1): \\quad \\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_{\\text{self}}}} \\text{ grounded} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} > 0, \\quad \\text{OOD} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\to 0",
       "link": "/labs/what-shape-is-a-mind.html#recount",
       "link_label": "What Shape Is a Mind? · Synthetic Gate Calibration",
       "lean_decls": [
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.balanced_clearing_preserves_immediate_confab_suppression"
       ],
-      "lean_note": "EXP-NEXT-21 Fam 2 synthetic benchmark (AUROC = 1.0000, 0 hallucinations); not biological sleep or mouth gating; living-mind v0.5.7",
+      "lean_note": "EXP-NEXT-21 Fam 2 synthetic benchmark receipt: 600/600 grounded ticks, AUROC = 1.0000, 0 hallucinations; no ≈0.93 field; the 0/220 decoy calibration is a separate protocols-v0.9 run; not biological sleep or mouth gating; living-mind v0.5.7",
       "used_in": [
         "Living Mind v0.5.7",
         "EXP-NEXT-21"

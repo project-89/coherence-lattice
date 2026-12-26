@@ -18,12 +18,12 @@ const QUICK_STARTS = [
   { kind: 'pages', badge: 'Track 0', title: 'Advanced Math Class (13 Modules)', sub: 'Interactive physics & geometry primers from harmonographs to Lean 4', url: '/curriculum/' },
   { kind: 'pages', badge: 'Track 1', title: 'The Core Law (Foundations)', sub: 'Oscillators, Coherence Capital, CLR, Arrow of Coherence & Memory Basins', url: '/foundations/' },
   { kind: 'pages', badge: 'Track 2', title: 'Zero-NN Analytical Manifold', sub: 'Platonic Rotation, Nematic Lohe, Causal Steering & R3D Chemistry', url: '/manifold/' },
-  { kind: 'pages', badge: 'Track 3', title: 'Transformer Anatomy, FoldCore & LoheCore', sub: 'Sphere shell, M1 (tangential share not >96% across depth; AUC trace), Fold-KV M5–M8 (corrected labels; Qwen k16 unverified), Gate 18 (Test 1 only; Test 2 negative; post-hoc 100% mid_hidden whitened only), Gate 19C narrow passes confounded & LoheCore pending receipts', url: '/lohecore/' },
+  { kind: 'pages', badge: 'Track 3', title: 'Transformer Anatomy, FoldCore & LoheCore', sub: 'Sphere shell, M1 (Qwen top-10% scope; tangential share not >96% across depth; AUC trace), Fold-KV M5–M8 (corrected labels; Qwen k16 unverified), Gate 18 (Test 1 only; Test 2 negative; post-hoc 100% mid_hidden whitening: whitened_sqrt/whitened_full), Gate 19C narrow passes confounded & LoheCore pending receipts', url: '/lohecore/' },
   { kind: 'pages', badge: 'Track 4', title: 'Living Mind & Geometry of Consciousness', sub: 'Adaptive dK/dt dynamics, holonomy, C1–C5 criteria & 18-organ organism', url: '/mind/' },
   { kind: 'pages', badge: 'Track 5', title: 'Toward Gravity, Matter & Cosmology', sub: 'Candidate lattice physics framework (Tiers A–D), acoustic metamaterials & Tier-D archive', url: '/physics/' },
   { kind: 'lean', badge: 'Lean 4', title: 'Foundation Lean 4 Proof Explorer', sub: 'Interactive constellation, keystone spine & searchable kernel-checked registry', url: '/lean/explorer.html' },
   { kind: 'papers', badge: 'Papers', title: 'Papers & Preprint Archive', sub: 'Manuscripts, live figures, plain-English essays, interactive equations & BibTeX', url: '/papers/' },
-  { kind: 'pages', badge: 'Hub', title: 'Ecosystem Map & 7 Repositories', sub: 'Live submodule SHAs, GitHub links, Program Map & Two-Layer Stewardship', url: '/ecosystem/' },
+  { kind: 'pages', badge: 'Hub', title: 'Ecosystem Map & 10 Repositories', sub: 'Live submodule SHAs, GitHub links, Program Map & Two-Layer Stewardship', url: '/ecosystem/' },
   { kind: 'glossary', badge: 'Glossary', title: 'Unified Mathematical Glossary', sub: 'Plain-language intuitions, formal equations & prerequisite map', url: '/glossary.html' },
   { kind: 'pages', badge: 'Agents', title: 'For Agents (llms.txt & Prompt Builder)', sub: 'Machine-readable feeds, AGENTS.md mirror & role-based audit prompts', url: '/agents/' },
 ];
@@ -534,7 +534,7 @@ function renderResults() {
     empty.className = 'search-empty';
     empty.textContent = parsed.effectiveNorm
       ? `No matches in ${activeFacet === 'all' ? 'the lightweight index' : activeFacet} for “${rawQuery}”.`
-      : 'Type to search pages, papers, Lean 4 theorems, glossary terms, open problems, or program map entries.';
+      : 'Type to search pages, papers, Lean 4 declarations, glossary terms, open problems, or program map entries.';
     resultsEl.appendChild(empty);
     return;
   }
@@ -634,7 +634,7 @@ function buildModal() {
   inputEl.type = 'search';
   inputEl.className = 'search-modal-input';
   inputEl.id = 'coh-search-input';
-  inputEl.placeholder = 'Search pages, papers, Lean 4 theorems, glossary, FoldCore, Procrustes…';
+  inputEl.placeholder = 'Search pages, papers, Lean 4 declarations, glossary, FoldCore, Procrustes…';
   inputEl.autocomplete = 'off';
   inputEl.spellcheck = false;
   inputEl.setAttribute('aria-label', 'Search Coherence Lattice');

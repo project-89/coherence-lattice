@@ -243,7 +243,7 @@ import {
     ctx.fillText('● Boltzmann Lohe', box.x + box.w - 8, box.y + box.h - 10);
 
     if (readout) {
-      readout.textContent = `3D mean cosine ${cosMean.toFixed(3)} · 3D fitted matches ${(ret * 100).toFixed(0)}% · separate held-out test at D=128, 99.3%`;
+      readout.textContent = `3D mean cosine ${cosMean.toFixed(3)} · 3D fitted matches ${(ret * 100).toFixed(0)}% · reported separate held-out test at D=128, 99.3% (unresolved, unaudited)`;
     }
   }
 

@@ -1,6 +1,5 @@
 // These are short reading prompts and the scope of the evidence a card
 // highlights. The manuscript, review and receipt fields stay with the owner.
-const measured = 'MEASURED (Audited)';
 const exploratory = 'PRELIMINARY / EXPLORATORY';
 const proven = 'PROVEN (Lean 4)';
 const identity = 'ALGEBRAIC IDENTITY';
@@ -8,7 +7,7 @@ const hypothesis = 'HYPOTHESIS';
 const cards = {
   'the-platonic-manifold': [
     'What can simulated oscillators reconstruct from the words that appear together in English?',
-    ['Scaling and name-only steering', exploratory], ['Sentence insertion (public audit record)', measured],
+    ['Scaling and name-only steering', exploratory], ['Sentence insertion (AI-assisted audit; reviewed hash not recorded)', exploratory],
   ],
   'platonic-rotation': [
     'After we align two language models using examples, can we find the same passages in both?',
@@ -25,19 +24,19 @@ const cards = {
   ],
   'living-platonic-dynamics': [
     'Can a new observation find its place while old landmarks stay put?',
-    ['Matrix update rule', proven], ['Frozen-bath and anchor benchmarks', measured],
+    ['Matrix update rule', proven], ['Frozen-bath and anchor benchmarks (AI-assisted audit; reviewed hash not recorded)', exploratory],
   ],
   'coherence-capital-gauge-atlas': [
     'Can a map keep track of the order in which we read its words?',
-    ['Scale invariance', proven], ['Perplexity and gauge benchmarks', measured],
+    ['Scale invariance', proven], ['Perplexity and gauge benchmarks (AI-assisted audit; reviewed hash not recorded)', exploratory],
   ],
   'geometric-extraction-gauge-capital': [
     'How much of a transformation can we reconstruct from the answers a model gives us?',
-    ['Geometric identities', proven], ['Extraction and cross-company benchmarks', measured],
+    ['Geometric identities', proven], ['Extraction and cross-company benchmarks (AI-assisted audit; reviewed hash not recorded)', exploratory],
   ],
   'cross-company-stage-s3-transplant': [
     'When models disagree, can a shared geometric rule bring useful information across?',
-    ['Cancellation bounds', proven], ['Cross-company and transplant benchmarks', measured],
+    ['Cancellation bounds', proven], ['Cross-company and transplant benchmarks (AI-assisted audit; reviewed hash not recorded)', exploratory],
     ['Stage S3 pilot (unaudited)', exploratory],
   ],
   'knife-edge': [
@@ -60,7 +59,7 @@ const cards = {
   'zero-nn-neural-language-manifold': [
     'Which patterns in brain recordings line up with speech or text, and where does the comparison break down?',
     ['Signal comparisons', exploratory], ['Lean 4 brain-language theorems', proven],
-    ['Empirical brain-language benchmarks (public automated audit records)', measured],
+    ['Empirical brain-language benchmarks (AI-assisted audits; reviewed hash not recorded)', exploratory],
   ],
   'pure-physics-low-ppl-text-geometry': [
     'How well can a geometric map predict the next piece of a sentence?',
@@ -95,6 +94,10 @@ const auditRecord = (round, reviewer, verdict, path, metadata = {}) => ({
     'author-commissioned automated model review; NOT independent human peer review',
   ],
   prompt_note: promptNote,
+  // Archived audits legitimately lack a recorded hash of the reviewed bytes.
+  // Never synthesize one from the current edition; mark it not recorded so
+  // these records stay displayable but do not support MEASURED (Audited).
+  hash_status: 'not-recorded',
   revision: auditRevision,
   ...metadata,
 });
@@ -104,77 +107,101 @@ const audits = new Map([
       'Cold-start adversarial referee (AI-assisted public record)',
       'FAIL — 5 blockers, 9 majors; remediation required',
       'audits/ADVERSARIAL_AUDIT_THE_PLATONIC_MANIFOLD_2026-12-09.md', {
+        date: '2026-12-09',
         model: 'cold-start adversarial AI referee (model not named in audit file)',
-        reviewed_manuscript_sha256: '6e306f35b9f62ad2c516ac19df0435d14bd80e62bbfd087297ab61607a83acf9',
+        reviewed_artifact: 'main.pdf (25-page version; current edition is 45 pages)',
         status: 'blocking',
       }),
     auditRecord('Audit & remediation log (2026-12-10)',
       'Multi-model AI review passes (Opus 5.5 / Fable 5.2 / quantitative integrity audit)',
       'v1.1.0 remediation log recorded; findings addressed; final verification checklist PASS (reproduce.py 5/5; build/tests 79/79) — automated record, not independent human re-audit',
       'audits/AUDIT_THE_PLATONIC_MANIFOLD_V1_1_0_REMEDIATION_2026-12-10.md', {
+        date: '2026-12-10',
         model: 'Fable 5.2 cross-check + Opus 5.5 / Quantitative Integrity Auditor',
-        reviewed_manuscript_sha256: '6e306f35b9f62ad2c516ac19df0435d14bd80e62bbfd087297ab61607a83acf9',
+        reviewed_artifact: 'main.pdf v1.1.0 delivered edition and remediation log (reviewed bytes hash not recorded)',
         closure: 'remediated',
       }),
   ]],
   ['zero-nn-platonic-manifold', [
-    auditRecord('Paper 1 R1–R3 adversarial audit', 'Claude Fable 5.2 (automated model audit)',
-      'Round-3 CONDITIONAL PASS (0 P0 / 2 P1 / 12 P2; R1/R2 in record)',
+    auditRecord('Paper 1 R1–R4 adversarial audit', 'Claude Fable 5.2 (automated model audit)',
+      'Round-3 CONDITIONAL PASS (0 P0 / 2 P1 / 12 P2); Round-4 verification confirmation PASS (0 P0 / 0 P1 / 2 P2)',
       'audits/FABLE_AUDIT_PAPER1_v2_2026-11-29.md', {
+        date: '2026-11-29',
         model: 'Claude Fable 5.2',
-        reviewed_manuscript_sha256: '9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec',
+        reviewed_artifact: 'MANUSCRIPT.md v2.1.0 (reviewed bytes hash not recorded in audit file)',
+      }),
+    auditRecord('Paper 1 E6 v4 audit (2026-11-27)', 'Claude Opus 5.5 (automated model audit)',
+      'CONDITIONAL PASS (0 P0; 7 wording/scope edits required; session had no file access, so hashes, timestamps and code were not checked)',
+      'audits/OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md', {
+        date: '2026-11-27',
+        model: 'Claude Opus 5.5',
+        reviewed_artifact: 'E6 v4 pasted JSON/markdown (static-only; no manuscript or PDF bytes hash recorded)',
+      }),
+    auditRecord('Paper 1 E7 audit (2026-11-27)', 'Claude Opus 5.5 (automated model audit)',
+      'CONDITIONAL PASS (0 P0; 11 P1 items to fix before release; E7a, H-E7b.1 and H-E7c.2 not passing)',
+      'audits/OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md', {
+        date: '2026-11-27',
+        model: 'Claude Opus 5.5',
+        reviewed_artifact: 'FINDINGS_E7.md and raw E7 JSON (reviewed bytes hash not recorded)',
       }),
   ]],
   ['living-platonic-dynamics', [
     auditRecord('Paper 3 R1–R3 audit', 'Fable 5.2 (automated model audit)',
       'R3 PASS (0 P0 / 0 P1 / 3 P2; R1/R2 in record)',
       'audits/FABLE_AUDIT_PAPER3_v1_2026-11-29.md', {
+        date: '2026-11-29',
         model: 'Claude Fable 5.2',
-        reviewed_manuscript_sha256: '6f15d3f02b5f5eab3d47b21d03d7d658ef603e614d9ec8cc97252e4d9716b275',
+        reviewed_artifact: 'MANUSCRIPT.md v1.0.2 (reviewed bytes hash not recorded in audit file)',
       }),
   ]],
   ['coherence-capital-gauge-atlas', [
     auditRecord('Paper 4 R2 verification audit', 'Claude Opus 5.5 (automated model audit)',
       'R2 PASS (0 P0 / 0 P1; R1 P1s closed)',
       'audits/OPUS_AUDIT_PAPER4_v1_R2_2026-11-30.md', {
+        date: '2026-11-30',
         model: 'Claude Opus 5.5',
-        reviewed_manuscript_sha256: '794bf3a77be21b6a8af087ba3ac3feb080ab4eb8bec7b2fd53dce72313e76fdf',
+        reviewed_artifact: 'MANUSCRIPT.md v1.0.1 (reviewed bytes hash not recorded in audit file)',
       }),
   ]],
   ['geometric-extraction-gauge-capital', [
     auditRecord('Paper 5 R1→R2 audit', 'Cold Neon Xhigh (automated model audit)',
       'R2 PASS (0 P0 / 0 P1 / 0 P2)',
       'audits/NEON_XHIGH_AUDIT_PAPER5_2026-12-01.md', {
+        date: '2026-12-01',
         model: 'Cold Neon Xhigh',
-        reviewed_manuscript_sha256: '6094f6339777a4ac5a49e5fccc1f19085d13baca4b64a588f8d6464da7c85334',
+        reviewed_artifact: 'MANUSCRIPT.md v1.0.0 (reviewed bytes hash not recorded in audit file)',
       }),
   ]],
   ['cross-company-stage-s3-transplant', [
     auditRecord('Paper 6 R3 final sign-off audit', 'Claude Opus 5.5 (automated model audit)',
       'R3 PASS (0 P0 / 0 P1 / 0 P2)',
       'audits/OPUS_AUDIT_PAPER6_2026-12-01.md', {
+        date: '2026-12-01',
         model: 'Claude Opus 5.5',
-        reviewed_manuscript_sha256: 'd36daef2676e8ce420c2174ec1bab7e83a4657ab19514ae431cc0304d36e0908',
+        reviewed_artifact: 'MANUSCRIPT.md v1.2.0 (reviewed bytes hash not recorded in audit file)',
       }),
   ]],
   ['zero-nn-neural-language-manifold', [
     auditRecord('Paper 8 R3 adversarial audit', 'Claude Opus 5.5 (automated model audit)',
-      'Round-3 PASS WITH MINOR CAVEATS (conditional; no P0; 5 P1 wording/labeling fixes)',
+      'Round-3 PASS WITH MINOR CAVEATS (conditional; no P0; 5 P1 wording/labeling fixes required before external citation)',
       'experiments/zero_nn_eeg_manifold/audits/OPUS55_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md', {
+        date: '2026-12-03',
         model: 'Claude Opus 5.5',
-        reviewed_manuscript_sha256: 'f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
+        reviewed_artifact: 'earlier MANUSCRIPT.md draft reviewed 2026-12-03 (static-only; reviewed bytes hash not recorded)',
       }),
     auditRecord('Paper 8 R3 independent audit', 'Cold Neon Xhigh (automated model audit)',
-      'Round-3 PASS WITH MINOR CAVEATS (all Round-2 P0 closed; 4 P1 issues)',
+      'Round-3 PASS WITH MINOR CAVEATS (all Round-2 P0 closed; 4 P1 issues must be corrected before external/paper citation)',
       'experiments/zero_nn_eeg_manifold/audits/NEON_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md', {
+        date: '2026-12-03',
         model: 'Cold Neon Xhigh',
-        reviewed_manuscript_sha256: 'f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
+        reviewed_artifact: 'earlier MANUSCRIPT.md draft reviewed 2026-12-03 (reviewed bytes hash not recorded)',
       }),
     auditRecord('Paper 8 Pilot L2 audit', 'Cold Neon Xhigh (automated model audit)',
       'APPROVE WITH CAVEATS (0 P0 · 6 P1 · 5 P2)',
       'experiments/zero_nn_eeg_manifold/audits/NEON_ADVERSARIAL_AUDIT_PILOT_L2_2026-12-06.md', {
+        date: '2026-12-06',
         model: 'Cold Neon Xhigh',
-        reviewed_manuscript_sha256: 'f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
+        reviewed_artifact: 'Pilot L2 artifacts and earlier MANUSCRIPT.md draft (reviewed bytes hash not recorded)',
       }),
   ]],
 ]);
@@ -199,7 +226,7 @@ export function archiveNote(paper) {
 
 // Each clarification accompanies one exact historical text. A revision
 // needs a new reading. No archival wording carries over to submissions.
-export const mindV4 = 'd88b1bb4dfcaf2ec5a971eca2f7447bcf56c0fb41a82d383b4a0ecc1aa312205';
+export const mindV4 = 'c1b97fdd26f48fb5b7eba068c9d63f96593759979e52201a04a1b01dba444253';
 const sourceNotes = new Map([
   // zero-nn-platonic-manifold
   ['9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec',

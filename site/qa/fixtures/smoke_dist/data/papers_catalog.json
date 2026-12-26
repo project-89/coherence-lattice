@@ -36,28 +36,29 @@
         {
           "round": "Paper 1 R1–R3 adversarial audit",
           "reviewer": "Claude Fable 5.2 (automated model audit)",
-          "verdict": "Round-3 CONDITIONAL PASS (0 P0 / 2 P1 / 12 P2; R1/R2 in record)",
+          "verdict": "Round-4 Verification Confirmation — PASS (R1–R3 history preserved)",
+          "status": "cleared",
           "path": "audits/FABLE_AUDIT_PAPER1_v2_2026-11-29.md",
           "kind": "automated-model-audit",
           "independence": "internal/author-commissioned",
           "model": "Claude Fable 5.2",
           "prompt_note": "Reviewer prompt/context is not archived in the pinned source repository; the public audit file is the record.",
           "provenance": ["public source audit file: audits/FABLE_AUDIT_PAPER1_v2_2026-11-29.md"],
-          "reviewed_manuscript_sha256": "9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec"
+          "hash_status": "not-recorded"
         }
       ]
     },
     {
       "slug": "zero-nn-neural-language-manifold",
       "number": "Paper 08",
-      "status_label": "PROVEN (Lean 4) · MEASURED (Audited)",
-      "status_class": "proven",
-      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY", "MEASURED (Audited)"],
+      "status_label": "PROVEN (Lean 4) · PRELIMINARY / EXPLORATORY · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW; CONDITIONAL P1s OPEN)",
+      "status_class": "preliminary",
+      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY"],
       "archive": {
         "evidence": [
           { "scope": "Signal comparisons", "tier": "PRELIMINARY / EXPLORATORY" },
           { "scope": "Lean 4 brain-language theorems", "tier": "PROVEN (Lean 4)" },
-          { "scope": "Empirical brain-language benchmarks (public automated audit records)", "tier": "MEASURED (Audited)" }
+          { "scope": "Empirical brain-language benchmarks (public automated audit records; conditional P1s open)", "tier": "PRELIMINARY / EXPLORATORY" }
         ]
       },
       "audit_records_available": true,
@@ -67,13 +68,14 @@
           "round": "Paper 8 R3 adversarial audit",
           "reviewer": "Claude Opus 5.5 (automated model audit)",
           "verdict": "Round-3 PASS WITH MINOR CAVEATS (conditional; no P0; 5 P1 wording/labeling fixes)",
+          "status": "conditional",
           "path": "experiments/zero_nn_eeg_manifold/audits/OPUS55_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md",
           "kind": "automated-model-audit",
           "independence": "internal/author-commissioned",
           "model": "Claude Opus 5.5",
           "prompt_note": "Reviewer prompt/context is not archived in the pinned source repository; the public audit file is the record.",
           "provenance": ["public source audit file: experiments/zero_nn_eeg_manifold/audits/OPUS55_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md"],
-          "reviewed_manuscript_sha256": "f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c"
+          "hash_status": "not-recorded"
         }
       ]
     },

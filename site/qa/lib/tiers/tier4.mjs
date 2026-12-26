@@ -159,10 +159,10 @@ export const FRAMING_LINT_UNIT_CASES = {
     'Zero neural networks, zero backpropagation, and zero gradient descent are used to construct Z.',
     'Pretrained LLMs converge onto a shared subspace because backpropagation is iteratively approaching a pre-existing equilibrium of the co-occurrence graph.',
     '"Zero-NN" applies to Z construction only; each orthogonal Procrustes map R_m is fit in closed form on 900 train anchor pairs of the frozen recipient LLM.',
-    'On 203 name-bearing train prompts, purely 2D molecular graphs steer 5 frozen recipient LLMs at 34.68%.',
+    'On 203 name-bearing train prompts (79-pair comparison), purely 2D molecular graphs steer 5 frozen recipient LLMs at 34.68% against a 62.24% zero-LLM kNN-10 baseline.',
     '2nd-order Nematic Lohe correlates at r = 0.776 with 400-epoch SGD InfoNCE Gram matrices without training any neural network.',
-    'On Pythia-410M (a frozen dK/dt = 0 substrate), Arm B saturates between 0.3B and 4B tokens.',
-    'In d411 v3, the exponential eligibility trace decayed to 24.5% by Δ=32, trailing BPTT_Ref (96.25%); the confirmatory v4 redesign on fresh seeds 641–660 reversed this to CONFIRMED on all three rungs.',
+    'On Pythia-410M (a frozen dK/dt = 0 substrate), Arm B is underdetermined rather than a saturation claim.',
+    'In d411 v3, the exponential eligibility trace decayed to 24.5% by Δ=32 (a secondary, non-significant contrast); the study-defined v4 redesign on fresh seeds 641–660 reported CONFIRMED on all three rungs, while the canonical ledger remains open and Δ=64 is untested.',
     'A living lattice has dK/dt ≠ 0, updating online in < 1 ms with zero retraining.',
     'The neural-network-free R3D v0 engine computes exact Debye electron-density spectra with zero training.',
   ],
@@ -469,10 +469,10 @@ export function currentGroundTruthMetrics(rootDir) {
 // nav/sidebar) repeat chapter labels without making substantive claims; both
 // exemptions are applied in the route extraction below.
 export const HONEST_DISCLOSURES = [
-  { id: 'D01_d411', scope: '/mind/', anchorRe: /\bd411\b/i, statusRe: /(?:\bCONFIRMED\b)/i },
+  { id: 'D01_d411', scopes: ['/mind/', '/llms.txt', '/llms-full.txt', '/agents.txt', '/.well-known/agent.json', '/data/glossary.json', '/data/search_index.json'], anchorRe: /\bd411\b/i, statusRe: /(?=[\s\S]*(?:study[- ]defined|study[- ]status))(?=[\s\S]*(?:canonical[^.\n]{0,80}(?:open|open-negative-prior)|Δ\s*=?\s*64|delta_?64))(?=[\s\S]*\bCONFIRMED\b)/i },
   { id: 'D02_H7', scope: '/manifold/', anchorRe: /\bH7\b/, statusRe: /(?:retired|killed|0\.4624)/i },
   { id: 'D03_E7a', scope: '/manifold/', anchorRe: /\bE7a\b/, statusRe: /(?:fail|inconclusive|0\.87\s*%|underpowered)/i },
-  { id: 'D04_Gate19C', scope: '/lohecore/', anchorRe: /Gate\s*19C/i, statusRe: /(?:fail|3\/11|unsupported|retired|held|on[_ ]hold|pending[_ ]receipts|missed\s+its\s+targets)/i },
+  { id: 'D04_Gate19C', scopes: ['/lohecore/', '/llms.txt', '/llms-full.txt', '/agents.txt', '/data/glossary.json'], anchorRe: /Gate\s*19C/i, statusRe: /(?:fail|3\/11|unsupported|retired|held|on[_ ]hold|pending[_ ]receipts|missed\s+its\s+targets|confounded)/i },
   { id: 'D05_E7c2', scope: '/manifold/', anchorRe: /(?:H-?E7c\.2|classcent|41\.01\s*%)/i, statusRe: /(?:fail|inconclusive|label-informed)/i },
   { id: 'D06_E6_scope', scope: '/manifold/', anchorRe: /\b(?:answer-class|Z_quant)\b/i, statusRe: /(?:Null\s*\(c\)|24\.84\s*%|scope[sd]?|ceiling|shared)/i },
   { id: 'D07_GoC_neg', scope: '/mind/', anchorRe: /(?:GPT-2|C3''|Arm\s*B)/i, statusRe: /(?:negative|failed|struck|saturates|dK\/dt\s*=\s*0)/i },
@@ -480,7 +480,7 @@ export const HONEST_DISCLOSURES = [
   { id: 'D09_XFER', scope: '/lohecore/', anchorRe: /(?:XFER|non-reciprocal|Q\s*[≠!=]\s*K)/i, statusRe: /(?:open|not\s+transfer|0\s+Lean|boundary)/i },
   { id: 'D10_R3D_quarantine', scope: '/manifold/', anchorRe: /R3D\s*v0|legacy.*2025/i, statusRe: /(?:quarantined|6\s*P0|legacy|clean-?room|T[₁1].{0,8}T[₇7]|7\/7\s+gates|pure-?SMILES|numerical\s+checks|specifications|cannot\s+establish)/i },
   { id: 'D11_Lean_boundary', scope: '/lean/', anchorRe: /HARD\s+BOUNDARY/i, statusRe: /(?:explicit\s+premises|empirical\s+measurement|axiom_basis|propext)/i },
-  { id: 'D12_GoC_F3', scope: '/mind/', anchorRe: /F3(?:-passive-static)?\b/i, statusRe: /(?:unresolved|not\s+(?:formally\s+)?fired|hypothesis|not\s+established)/i },
+  { id: 'D12_GoC_F3', scopes: ['/mind/', '/labs/', '/llms.txt', '/llms-full.txt', '/agents.txt', '/.well-known/agent.json', '/data/glossary.json', '/data/search_index.json'], anchorRe: /F3(?:-passive-static)?\b/i, statusRe: /(?:unresolved|not\s+(?:formally\s+)?fired|hypothesis|not\s+established)/i },
 ];
 
 // ============================================================================
@@ -518,6 +518,34 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     if (!Array.isArray(d.nodes)) errs.push('missing nodes[]');
 
     if (d.meta && Array.isArray(d.nodes) && Array.isArray(d.edges)) {
+      const ci = d.meta.conditional_imports;
+      if (!isObject(ci)) {
+        errs.push('missing meta.conditional_imports');
+      } else {
+        const provenNodes = d.nodes.filter((n) => n.kind === 'proven' && Array.isArray(n.imports));
+        const countTag = (re) => provenNodes.filter((n) => n.imports.some((im) => re.test(String(im).trim()))).length;
+        const actualConditional = {
+          proven_with_imports_metadata: provenNodes.filter((n) => n.imports.length > 0).length,
+          proven_imported_tag: countTag(/^IMPORTED\b/i),
+          proven_modelling_tags: countTag(/^modelling[- ]/i),
+          proven_hypothesis_tag: countTag(/^HYPOTHESIS\b/i),
+          proven_scope_tag: countTag(/^SCOPE\b/i),
+          proven_model_tag: countTag(/^MODEL\b/i),
+          proven_conditional_union: provenNodes.filter(
+            (n) => n.imports.some((im) => /^(?:IMPORTED\b|modelling[- ]|HYPOTHESIS\b)/i.test(String(im).trim()))
+          ).length,
+          proven_any_tag_union: provenNodes.filter(
+            (n) => n.imports.some((im) => /^(?:IMPORTED\b|modelling[- ]|HYPOTHESIS\b|SCOPE\b|MODEL\b)/i.test(String(im).trim()))
+          ).length,
+        };
+        for (const [field, expected] of Object.entries(actualConditional)) {
+          if (typeof ci[field] !== 'number' || !Number.isFinite(ci[field])) {
+            errs.push(`meta.conditional_imports.${field} must be a finite number`);
+          } else if (ci[field] !== expected) {
+            errs.push(`meta.conditional_imports.${field}=${ci[field]} !== ${expected}`);
+          }
+        }
+      }
       if (!isSmoke) {
         if (d.meta.node_count < 2000) errs.push(`meta.node_count=${d.meta.node_count} < 2000`);
         if (d.meta.proven + d.meta.assumed !== d.meta.node_count) {
@@ -545,34 +573,6 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
           errs.push(`meta.total_combined_assumed=${d.meta.total_combined_assumed} !== assumed nodes=${actualAssumed}`);
         }
         if (d.meta.file_count !== d.modules.length) errs.push(`meta.file_count=${d.meta.file_count} !== modules.length=${d.modules.length}`);
-        if (isObject(d.meta.conditional_imports)) {
-          const actualWithImports = d.nodes.filter(
-            (n) => n.kind === 'proven' && Array.isArray(n.imports) && n.imports.length > 0
-          ).length;
-          if (d.meta.conditional_imports.proven_with_imports_metadata !== actualWithImports) {
-            errs.push(
-              `meta.conditional_imports.proven_with_imports_metadata=${d.meta.conditional_imports.proven_with_imports_metadata} !== ${actualWithImports}`
-            );
-          }
-          const countTagUnion = (matchers) => d.nodes.filter(
-            (n) => n.kind === 'proven' && Array.isArray(n.imports)
-              && n.imports.some((im) => matchers.some((re) => re.test(String(im).trim())))
-          ).length;
-          const condMatchers = [/^IMPORTED\b/i, /^modelling[- ]/i, /^HYPOTHESIS\b/i];
-          const allMatchers = [...condMatchers, /^SCOPE\b/i, /^MODEL\b/i];
-          if (typeof d.meta.conditional_imports.proven_conditional_union === 'number') {
-            const actualUnion = countTagUnion(condMatchers);
-            if (d.meta.conditional_imports.proven_conditional_union !== actualUnion) {
-              errs.push(`meta.conditional_imports.proven_conditional_union=${d.meta.conditional_imports.proven_conditional_union} !== ${actualUnion}`);
-            }
-          }
-          if (typeof d.meta.conditional_imports.proven_any_tag_union === 'number') {
-            const actualAny = countTagUnion(allMatchers);
-            if (d.meta.conditional_imports.proven_any_tag_union !== actualAny) {
-              errs.push(`meta.conditional_imports.proven_any_tag_union=${d.meta.conditional_imports.proven_any_tag_union} !== ${actualAny}`);
-            }
-          }
-        }
         const uniqueModulePaths = new Set(d.modules.map((m) => m && m.path)).size;
         if (uniqueModulePaths !== d.modules.length) errs.push(`modules[].path unique=${uniqueModulePaths} !== modules.length=${d.modules.length}`);
       } else {
@@ -796,6 +796,20 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     if (!Array.isArray(prereg) || !prereg.some((x) => x && x.prereg_pass === false)) {
       errs.push('lohecore_gate19.gate19c.prereg_family missing prereg_pass === false');
     }
+    if (Array.isArray(prereg)) {
+      const audited = d.mechanisms?.opus_pass4_gate19c_audited;
+      const pValues = prereg.map((x) => x?.p_holm).filter((v) => typeof v === 'number');
+      if (isObject(audited) && pValues.length) {
+        for (const key of Object.keys(audited)) {
+          const m = /m12_p_holm_0p(\d+)/.exec(key);
+          if (!m) continue;
+          const encoded = Number('0.' + m[1]);
+          if (!pValues.some((v) => Math.abs(v - encoded) < 1e-9)) {
+            errs.push(`mechanisms.opus_pass4_gate19c_audited.${key} p_holm label does not match gate19c.prereg_family p_holm`);
+          }
+        }
+      }
+    }
     const opusVerdict = d.mechanisms?.opus_pass4_gate19c_audited?.overall_verdict;
     if (typeof opusVerdict !== 'string' || !/FAIL/i.test(opusVerdict)) {
       errs.push('mechanisms.opus_pass4_gate19c_audited.overall_verdict missing FAIL');
@@ -965,7 +979,9 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
         if (!Array.isArray(d411.fresh_seeds) || d411.fresh_seeds.length !== 20 || d411.fresh_seeds[0] !== 641 || d411.fresh_seeds[19] !== 660) {
           errs.push('d411.fresh_seeds missing 641..660');
         }
-        if (typeof d411.v3_note !== 'string' || !/(?:one|single)\s+seed/i.test(d411.v3_note)) errs.push('d411.v3_note missing v3 one-seed explanation');
+        if (typeof d411.v3_note !== 'string' || !/627/.test(d411.v3_note) || !/622/.test(d411.v3_note) || !/626/.test(d411.v3_note)) {
+          errs.push('d411.v3_note must record init failure seed 627 and trained failures 622/626');
+        }
         const tc1Mean = at(d411, 'primary_family_tc1_tc5', 'TC1', 'mean');
         if (!near(tc1Mean, 0.594, 1e-9)) errs.push(`d411.primary_family_tc1_tc5.TC1.mean=${tc1Mean}`);
         const tc1MeanCompat = at(d411, 'primary_family_tc1_tc4', 'TC1', 'mean');
@@ -1017,13 +1033,38 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     add('schema-living_mind_alpha.json', errs.length === 0, errs.length === 0 ? 'Valid' : errs.join('; '));
   }
 
-  // 6. Optional paper/ecosystem metadata checks (present in full builds and fixtures)
+  // 6. Required paper/ecosystem metadata checks (present in full builds and fixtures)
   const papersRes = readJson('papers_catalog.json');
-  if (!papersRes.error) {
+  let catalogPaperCount = null;
+  if (papersRes.error) {
+    add('schema-papers_catalog.json', false, papersRes.error);
+  } else {
     const papers = Array.isArray(papersRes.data?.papers) ? papersRes.data.papers : [];
+    catalogPaperCount = papers.length;
     const paperErrs = [];
     const bySlug = new Map(papers.map((p) => [p.slug, p]));
     if (!papers.length) paperErrs.push('papers_catalog.json has no papers');
+    if (typeof papersRes.data?.count !== 'number' || papersRes.data.count !== papers.length) {
+      paperErrs.push(`papers_catalog.count=${papersRes.data?.count} !== papers.length=${papers.length}`);
+    }
+    const seenSlugs = new Set();
+    for (const p of papers) {
+      if (typeof p?.slug !== 'string' || !p.slug) paperErrs.push('paper missing slug');
+      else if (seenSlugs.has(p.slug)) paperErrs.push(`duplicate paper slug ${p.slug}`);
+      else seenSlugs.add(p.slug);
+      if (!Array.isArray(p?.evidence_tiers) || !p.evidence_tiers.length) paperErrs.push(`${p?.slug || 'paper'} missing evidence_tiers`);
+    }
+    const discoveredRes = readJson('papers_discovered.json');
+    if (!discoveredRes.error) {
+      const dCount = discoveredRes.data?.count;
+      if (typeof dCount === 'number' && dCount !== papers.length) {
+        paperErrs.push(`papers_discovered.count=${dCount} !== papers_catalog ${papers.length}`);
+      }
+      const dSlugs = new Set((discoveredRes.data?.papers || []).map((p) => p.slug).filter(Boolean));
+      if (dSlugs.size && (dSlugs.size !== seenSlugs.size || [...seenSlugs].some((s) => !dSlugs.has(s)))) {
+        paperErrs.push('papers_discovered/catalog slug parity mismatch');
+      }
+    }
     const goc = bySlug.get('geometry-of-consciousness');
     if (!goc) paperErrs.push('missing geometry-of-consciousness paper');
     else {
@@ -1034,7 +1075,6 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
       else if (passiveRows.some((r) => r.tier !== 'HYPOTHESIS' || /falsified|retired/i.test(String(r.scope || '')))) {
         paperErrs.push('GoC passive-test card row must be HYPOTHESIS/unresolved');
       }
-      if (Array.isArray(goc.evidence_tiers) && goc.evidence_tiers.includes('FALSIFIED / RETIRED')) paperErrs.push('GoC still has FALSIFIED tier');
     }
     const paper00 = bySlug.get('platonic-rotation');
     if (!paper00) paperErrs.push('missing platonic-rotation paper');
@@ -1052,17 +1092,69 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
       }
     }
     const paper08 = bySlug.get('zero-nn-neural-language-manifold');
-    if (paper08 && !paper08.audit_records_available) paperErrs.push('Paper 08 audit_records_available must be true');
+    if (paper08) {
+      if (!paper08.audit_records_available) paperErrs.push('Paper 08 audit_records_available must be true');
+      if (Array.isArray(paper08.evidence_tiers) && paper08.evidence_tiers.includes('MEASURED (Audited)')) {
+        const audits = Array.isArray(paper08.archiveAudits) ? paper08.archiveAudits : [];
+        const hasConditionalOnly = audits.length > 0 && audits.every((a) => !a?.closure && /caveat|conditional|required before|must be corrected/i.test(String(a?.verdict || '')));
+        if (hasConditionalOnly) paperErrs.push('Paper 08 claims MEASURED (Audited) from conditional caveated audits without closure');
+      }
+    }
+    const paper11 = bySlug.get('11-past-future-hankel-living-hippocampus');
+    if (paper11) {
+      if ((paper11.evidence_tiers || []).includes('MEASURED (Audited)')) paperErrs.push('Paper 11 must not claim MEASURED (Audited)');
+      const label = String(paper11.status_label || '');
+      if (!/(?:NO-GO|PREPRINT|NOT PEER REVIEWED)/i.test(label)) paperErrs.push('Paper 11 status label missing preprint/NO-GO scope');
+    }
     for (const slug of ['07b-living-4d-simplicial-gravity', '07c-living-vacuum-cosmology-axion-leptogenesis', '07d-living-gauge-unification-closure']) {
       const p = bySlug.get(slug);
       if (p && !(p.evidence_tiers || []).includes('PROVEN (Lean 4)')) paperErrs.push(`${slug} missing PROVEN (Lean 4) tier`);
     }
     for (const p of papers) {
-      for (const a of p.archiveAudits || []) {
-        for (const key of ['kind', 'independence', 'model', 'provenance', 'reviewed_manuscript_sha256']) {
+      const audits = Array.isArray(p.archiveAudits) ? p.archiveAudits : [];
+      for (const a of audits) {
+        for (const key of ['kind', 'independence', 'model', 'provenance']) {
           if (!a?.[key]) paperErrs.push(`${p.slug} archive audit missing ${key}`);
         }
-        if (!a.prompt_note && !a.prompt) paperErrs.push(`${p.slug} archive audit missing prompt_note/prompt`);
+        if (!a?.prompt_note && !a?.prompt) paperErrs.push(`${p.slug} archive audit missing prompt_note/prompt`);
+        const hash = typeof a?.reviewed_manuscript_sha256 === 'string' ? a.reviewed_manuscript_sha256.trim() : '';
+        const hashStatus = typeof a?.hash_status === 'string' ? a.hash_status.trim() : '';
+        if (!hash && hashStatus !== 'not-recorded') {
+          paperErrs.push(`${p.slug} archive audit must record a reviewed hash or hash_status "not-recorded"`);
+        }
+        if (hash && (!/^[a-f0-9]{64}$/i.test(hash) || /^0{64}$/.test(hash) || /^(.)\1{63}$/.test(hash))) {
+          paperErrs.push(`${p.slug} archive audit reviewed_manuscript_sha256 is not a valid non-trivial SHA-256`);
+        }
+        if (hash && hashStatus === 'not-recorded') {
+          paperErrs.push(`${p.slug} archive audit has both a reviewed hash and hash_status "not-recorded"`);
+        }
+        if (a?.status !== undefined && (typeof a.status !== 'string' || !a.status.trim())) {
+          paperErrs.push(`${p.slug} archive audit status must be a non-empty string when present`);
+        }
+        if (a?.verdict !== undefined && (typeof a.verdict !== 'string' || !a.verdict.trim())) {
+          paperErrs.push(`${p.slug} archive audit verdict must be a non-empty string`);
+        }
+      }
+      if (p.audit_records_support_measured === true && audits.some((a) => a?.hash_status === 'not-recorded' || !a?.reviewed_manuscript_sha256)) {
+        paperErrs.push(`${p.slug} audit_records_support_measured=true but an archive audit lacks a recorded reviewed hash`);
+      }
+      if (audits.length) {
+        const latest = audits[audits.length - 1];
+        const latestStatus = String(latest?.status || '').toLowerCase();
+        const latestVerdict = String(latest?.verdict || '');
+        const closed = Boolean(latest?.closure)
+          || /^(?:closed|cleared|remediated|resolved|superseded|pass|accepted|approved)$/.test(latestStatus);
+        const blocking = !closed && (
+          latestStatus === 'blocking' || latestStatus === 'conditional' || latestStatus === 'open'
+          || latest?.blocking === true
+          || /NO[- ]?GO|REVISE|ON\s+HOLD|HELD|\bFAIL(?:ED)?\b|\bCONDITIONAL\b|WITH CAVEATS|must be corrected|required before/i.test(latestVerdict)
+        );
+        const claimsMeasuredAudit = (p.evidence_tiers || []).some((t) => /MEASURED\s*\(Audited\)/i.test(String(t)))
+          || /MEASURED\s*\(\s*Audited\s*\)/i.test(String(p.status_label || ''))
+          || /MEASURED\s*\(\s*Audited\s*\)/i.test(String(p.status || ''));
+        if (claimsMeasuredAudit && blocking) {
+          paperErrs.push(`${p.slug} claims MEASURED/Audited but latest archive audit is blocking/conditional without closure`);
+        }
       }
     }
     add('schema-papers_catalog.json', paperErrs.length === 0,
@@ -1070,20 +1162,50 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
   }
 
   const ecoRes = readJson('ecosystem_sync.json');
-  if (!ecoRes.error) {
+  let ecosystemPaperCount = null;
+  if (ecoRes.error) {
+    add('schema-ecosystem_sync.json', false, ecoRes.error);
+  } else {
     const rows = Array.isArray(ecoRes.data?.program_map) ? ecoRes.data.program_map : [];
     const ecoErrs = [];
+    if (!rows.length) ecoErrs.push('ecosystem_sync program_map is empty');
+    for (const r of rows) {
+      if (!r || typeof r.id !== 'string' || typeof r.title !== 'string' || typeof r.summary !== 'string') {
+        ecoErrs.push(`program_map row ${r?.id || '?'} missing id/title/summary`);
+      }
+    }
+    if (typeof ecoRes.data?.program_map_count === 'number' && ecoRes.data.program_map_count !== rows.length) {
+      ecoErrs.push(`program_map_count=${ecoRes.data.program_map_count} !== rows=${rows.length}`);
+    }
     const byId = new Map(rows.map((r) => [r.id, r]));
     const pm29 = byId.get('pm-29');
-    if (pm29 && !/3\.29|65%\s*SDEC|corrected/i.test(String(pm29.summary || ''))) ecoErrs.push('pm-29 missing M5–M8 corrections');
+    if (pm29) {
+      const s = String(pm29.summary || '');
+      if (!/3\.29|65%\s*SDEC|corrected/i.test(s)) ecoErrs.push('pm-29 missing M5–M8 corrections');
+      if (/(?:43\.3\s*[×x]|100%\s*S1N)/i.test(s) && !/(?:no committed|unverified|not verified|archival|no receipt)/i.test(s)) {
+        ecoErrs.push('pm-29 repeats unqualified 43.3x hot-VRAM / 100% S1N claims');
+      }
+    }
     const pm30 = byId.get('pm-30');
-    if (pm30 && !/Test\s*2.*negative|Test-1-only/i.test(String(pm30.summary || ''))) ecoErrs.push('pm-30 missing Gate 18 Test 2 negative / Test-1-only scope');
+    if (pm30) {
+      if (!/Test\s*2.*negative|Test-1-only/i.test(String(pm30.summary || ''))) ecoErrs.push('pm-30 missing Gate 18 Test 2 negative / Test-1-only scope');
+      const modelText = `${pm30.title || ''} ${pm30.summary || ''} ${pm30.principle || ''}`;
+      if (/Qwen3-8B\s*(?:↔|<->|↔|to|vs\.?)\s*Llama-3-8B/i.test(modelText)) {
+        ecoErrs.push('pm-30 Gate 18 model identity still Llama-3-8B; expected DeepSeek-R1-Distill-Llama-8B');
+      }
+    }
     const pm32 = byId.get('pm-32');
     if (pm32 && (!/unresolved|limited negative/i.test(String(pm32.summary || '')) || (pm32.tier_tags || []).includes('FALSIFIED'))) {
       ecoErrs.push('pm-32 knife-edge must be unresolved limited negative, not FALSIFIED');
     }
     const pm34 = byId.get('pm-34');
     if (pm34 && !/pending/i.test(String(pm34.summary || ''))) ecoErrs.push('pm-34 missing pending-receipts scope');
+    if (typeof ecoRes.data?.papers_discovered_count === 'number') {
+      ecosystemPaperCount = ecoRes.data.papers_discovered_count;
+      if (catalogPaperCount !== null && ecosystemPaperCount !== catalogPaperCount) {
+        ecoErrs.push(`ecosystem_sync papers_discovered_count=${ecosystemPaperCount} !== papers_catalog ${catalogPaperCount}`);
+      }
+    }
     add('schema-ecosystem_sync.json', ecoErrs.length === 0,
       ecoErrs.length === 0 ? `Valid (${rows.length} Program Map rows)` : ecoErrs.join('; '));
   }
@@ -1599,6 +1721,27 @@ export async function runTier4({ site, server, page, options }) {
     }
   }
 
+  // Include machine-readable feeds, search index, and shared data labels in the disclosure scan.
+  const extraDisclosureFiles = [
+    ['/llms.txt', 'llms.txt'],
+    ['/llms-full.txt', 'llms-full.txt'],
+    ['/agents.txt', 'agents.txt'],
+    ['/.well-known/agent.json', '.well-known/agent.json'],
+    ['/data/search_index.json', 'data/search_index.json'],
+    ['/data/glossary.json', 'data/glossary.json'],
+    ['/data/papers_catalog.json', 'data/papers_catalog.json'],
+    ['/data/ecosystem_sync.json', 'data/ecosystem_sync.json'],
+  ];
+  for (const [urlPath, rel] of extraDisclosureFiles) {
+    const fp = path.join(site.rootDir, rel);
+    if (!fs.existsSync(fp)) continue;
+    try {
+      routeDisclosureTexts.set(urlPath, normalizeNumericProse(fs.readFileSync(fp, 'utf8')));
+    } catch {
+      /* skip unreadable optional scan source */
+    }
+  }
+
   // Helper to match routes belonging to a scope (e.g. '/manifold/' matches '/manifold/index.html', '/manifold/01.html')
   const textsForScope = (map, scope) => {
     const matched = [];
@@ -1664,12 +1807,13 @@ export async function runTier4({ site, server, page, options }) {
 
   // Check 5b: Mandatory Honest-Disclosure & Boundary Checks
   for (const disc of HONEST_DISCLOSURES) {
-    const scoped = textsForScope(routeDisclosureTexts, disc.scope);
+    const discScopes = Array.isArray(disc.scopes) ? disc.scopes : [disc.scope];
+    const scoped = discScopes.flatMap((sc) => textsForScope(routeDisclosureTexts, sc));
     let passed = false;
     let detail = '';
 
     if (scoped.length === 0) {
-      detail = `No routes matched scope ${disc.scope}`;
+      detail = `No routes matched scope ${discScopes.join(', ')}`;
     } else {
       const globalAnchorRe = new RegExp(disc.anchorRe.source, disc.anchorRe.flags.includes('g') ? disc.anchorRe.flags : disc.anchorRe.flags + 'g');
       const occurrences = [];
@@ -1693,19 +1837,70 @@ export async function runTier4({ site, server, page, options }) {
         }
       }
       if (occurrences.length === 0) {
-        detail = `Missing disclosure anchor ${disc.anchorRe} in ${disc.scope}`;
+        detail = `Missing disclosure anchor ${disc.anchorRe} in ${discScopes.join(', ')}`;
       } else if (missing.length === 0) {
         passed = true;
-        detail = `All ${occurrences.length} anchor occurrence(s) across ${scoped.length} route(s) carry honest status (${disc.statusRe}) within ±600 chars`;
+        detail = `All ${occurrences.length} anchor occurrence(s) across ${scoped.length} source(s) carry honest status (${disc.statusRe}) within ±600 chars`;
       } else {
-        detail = `Found ${missing.length}/${occurrences.length} "${disc.anchorRe}" occurrence(s) in ${disc.scope} WITHOUT honest status (${disc.statusRe}) within ±600 chars: ${missing
+        detail = `Found ${missing.length}/${occurrences.length} "${disc.anchorRe}" occurrence(s) in ${discScopes.join(', ')} WITHOUT honest status (${disc.statusRe}) within ±600 chars: ${missing
           .slice(0, 4)
           .map((x) => `${x.urlPath}@${x.index} "${x.match}" near "${x.snippet}"`)
           .join(' | ')}`;
       }
     }
 
-    addCheck(disc.scope, `honest-disclosure-${disc.id}`, passed, detail);
+    addCheck(discScopes[0], `honest-disclosure-${disc.id}`, passed, detail);
+  }
+
+  // Check 5d: Stale claim scan across feeds, search, labs, and shared data labels
+  {
+    const staleSources = [
+      'llms.txt',
+      'llms-full.txt',
+      'agents.txt',
+      '.well-known/agent.json',
+      'data/search_index.json',
+      'data/glossary.json',
+      'data/papers_catalog.json',
+      'data/ecosystem_sync.json',
+    ];
+    const labDir = path.join(site.rootDir, 'labs');
+    if (fs.existsSync(labDir)) {
+      const walkLabs = (d) => {
+        for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+          const fp = path.join(d, entry.name);
+          if (entry.isDirectory()) walkLabs(fp);
+          else if (entry.isFile() && entry.name.endsWith('.html')) {
+            staleSources.push(path.relative(site.rootDir, fp).split(path.sep).join('/'));
+          }
+        }
+      };
+      walkLabs(labDir);
+    }
+    const stalePatterns = [
+      ['bkt-bypass', /bypassed by active 4D\/5D/i],
+      ['f3-failed', /\bpassive test failed\b|\bfailed\s+`?F3-passive-static/i],
+      ['stale-bci-count', /\b51 BCI\b/],
+      ['raw-peer-reviewer', /\bpeer_reviewer\b/],
+      ['stale-jhep', /\b4 independent PRD\/JHEP\b/i],
+    ];
+    const staleHits = [];
+    for (const rel of staleSources) {
+      const fp = path.join(site.rootDir, rel);
+      if (!fs.existsSync(fp)) continue;
+      const text = fs.readFileSync(fp, 'utf8');
+      for (const [id, re] of stalePatterns) {
+        if (re.test(text)) staleHits.push(`${rel}:${id}`);
+      }
+    }
+    addCheck(
+      '/data/',
+      'stale-feed-search-lab-claims',
+      staleHits.length === 0,
+      staleHits.length === 0
+        ? `0 stale BKT/F3/count/role claims across ${staleSources.length} feed, search, lab, and data sources`
+        : `stale claims: ${staleHits.slice(0, 6).join('; ')}`
+    );
   }
 
   // Check 4b: Strict Epistemic Claim Lint across dist/**/*.html and dist/**/*.js

@@ -1,5 +1,6 @@
 {
   "mechanisms": {
+    "corrections_note": "Corrected: M7 current v12 stock/unfold 9/9; M8 Gemma 65% SDEC probe vs 90% exact_full_kv baseline, Qwen3-30B k16 missing; Gate 18 Test 1 only, Test 2 negative.",
     "opus_pass4_gate19c_audited": {
       "overall_verdict": "FAIL_ON_PREREGISTERED_PROGRAM_3_OF_11_NARROW_PASSES_1_UNTESTABLE",
       "lohecore_spinout_status": "ON_HOLD_PENDING_RECEIPTS",
@@ -9,7 +10,10 @@
   "gates_16_17": { "passed": true },
   "gate_18": {
     "gate": "gate18_platonic_portable_memory",
+    "notes": ["Gate 18 Test 1 pre-specified D=128 only; Test 2 is a confirmed negative."],
     "part_a_cross_tokenizer": {
+      "model_a": "Qwen/Qwen3-8B",
+      "model_b": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
       "n_heldout_id": 200,
       "test1_heldout_chunk_id_dstar_sweep": {
         "mid_hidden": {

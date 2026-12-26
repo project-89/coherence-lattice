@@ -6,9 +6,10 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readPaper, restricted } from './paper_manifest.mjs';
+import { readPaper, restricted, validateDisplayableAudit } from './paper_manifest.mjs';
 import { openSource, publicManifest, readEditions, sourceKey, verifyEditionSource } from './paper_editions.mjs';
 import { paperLocation, paperSources, privateFolder, paperSource } from './paper_sources.mjs';
+import { archiveAudits } from '../content/research/archive.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const data = name => JSON.parse(fs.readFileSync(path.join(root, 'site/src/data', name), 'utf8'));
@@ -116,6 +117,13 @@ for (const repoId of repoIds) {
   assert(fs.existsSync(path.join(dir, '.git')), `Initialize ${repoId} to verify paper sources`);
   assert.equal(git('-C', dir, 'rev-parse', 'HEAD'), pin, `Incorrect checkout for ${repoId}`);
   const manifests = new Set();
+  for (const record of records) {
+    for (const audit of archiveAudits(record.slug)) {
+      validateDisplayableAudit(audit);
+      assert(fs.existsSync(path.join(fs.realpathSync(dir), audit.path)),
+        `Missing archive audit file ${audit.path} for ${record.slug}`);
+    }
+  }
   for (const file of git('-C', dir, 'ls-files', '--', 'paper.json', 'papers/*/paper.json').split('\n')) {
     if (!paperLocation(source, file)) continue;
     const full = path.join(fs.realpathSync(dir), file);

@@ -1439,7 +1439,7 @@ export const GLOSSARY = {
   },
   higham_ncm: {
     term: 'Higham Nearest Correlation Matrix (NCM)',
-    definition: 'Alternating-projection cone projection onto symmetric positive semidefinite matrices with unit diagonal (CKA = 0.9991 vs Nematic Lohe).',
+    definition: 'Alternating-projection cone projection onto symmetric positive semidefinite matrices with unit diagonal (reported empirical CKA = 0.9991 vs Nematic Lohe — a measured comparison, not an algebraic identity; external receipt not in the public archive).',
     href: '/curriculum/sections/svd-procrustes.html',
   },
   causal_prefix: {
@@ -1465,7 +1465,7 @@ export const GLOSSARY = {
   },
   relative_write_norm: {
     term: 'Relative Write Norm (M1: &Delta;&theta; &approx; ||w|| / ||x||)',
-    definition: 'Geodesic angular step induced by an attention head write vector w on a residual state of norm ||x||. Achieves 0.850&ndash;0.853 on GPT-2, 0.900 top-10% / 0.905 top-1% on SmolLM2-135M (zero-ablation, 270 heads), and 0.755&ndash;0.757 on Qwen3-8B; the registry&rsquo;s 0.9187 is a 6-of-90 unsafe-head subset, not a top-1% metric. Tangential energy share is mostly high but not &gt;96% across depth (Qwen3 min 0.689, SmolLM2 min 0.550). Replaces the demoted &tau; = 0.96/&radic;d rule.',
+    definition: 'Geodesic angular step induced by an attention head write vector w on a residual state of norm ||x||. Achieves 0.850&ndash;0.853 on GPT-2, 0.900 top-10% / 0.905 top-1% on SmolLM2-135M (zero-ablation, 270 heads), and 0.755&ndash;0.757 on Qwen3-8B (WikiText zero-ablation top-10%: &Delta;&theta; 0.7546, relative write norm 0.7565; 29 unsafe heads; subset/corpus scope unstated; M1 is PRELIMINARY); the registry&rsquo;s 0.9187 is a 6-of-90 unsafe-head subset, not a top-1% metric. Tangential energy share is mostly high but not &gt;96% across depth (Qwen3 min 0.689, SmolLM2 min 0.550). Replaces the demoted &tau; = 0.96/&radic;d rule.',
     href: '/lohecore/01-transformer-anatomy.html',
   },
   rope_u1: {
@@ -1491,7 +1491,7 @@ export const GLOSSARY = {
   },
   sqrt_whitening: {
     term: 'Square-Root Whitening &amp; Orthogonal Procrustes (Gate 18)',
-    definition: 'Rescaling anisotropic covariance eigenvalues by &Sigma;<sup>&minus;1/2</sup> before solving Q* = UV<sup>&top;</sup> &isin; O(D) aligns independent models (including different tokenizers) to 198/200 = 99.0% Top-1 at pre-specified D=128 in Gate 18 Test 1 only. Gate 18 Test 2 (16K lazy-JIT Q&rarr;chunk) is a confirmed negative: exact 30/30 vs all 7 retrieval arms 0&ndash;5/30 (Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms.',
+    definition: 'Rescaling anisotropic covariance eigenvalues by &Sigma;<sup>&minus;1/2</sup> before solving Q* = UV<sup>&top;</sup> &isin; O(D) aligns independent models (Qwen3-8B 151,643 vocab &harr; DeepSeek-R1-Distill-Llama-8B 128,000 vocab) to 198/200 = 99.0% Top-1 at pre-specified D=128 in Gate 18 Test 1 only. Gate 18 Test 2 (16K lazy-JIT Q&rarr;chunk) is a confirmed negative: exact 30/30 vs all 7 retrieval arms 0&ndash;5/30 (Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms; LoheCore Gates 19F/20B/23A/23B await public receipts and are not a verified hold.',
     href: '/lohecore/04-gate18-portable-memory.html',
     linkLabel: 'Track 3 §04 (Gate 18) →',
   },

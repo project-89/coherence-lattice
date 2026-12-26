@@ -16,6 +16,7 @@ import { privateFolder } from './paper_sources.mjs';
 import { publicManifest } from './paper_editions.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -653,6 +654,7 @@ function buildLeanBundle() {
   const rung0Count = wtNodes.filter((n) => n.rung === 0).length;
   const rung1Count = wtNodes.filter((n) => n.rung === 1).length;
   const rung2Count = wtNodes.filter((n) => n.rung === 2).length;
+  const rung3Count = wtNodes.filter((n) => n.rung === 3).length;
   const rung2ModuleCount = modules.filter(
     (m) => !m.is_infra && /^Rung2_/i.test(m.rung_group || '') && m.node_count > 0
   ).length;
@@ -755,6 +757,7 @@ function buildLeanBundle() {
       rung0_count: rung0Count,
       rung1_count: rung1Count,
       rung2_count: rung2Count,
+      rung3_count: rung3Count,
       rung2_module_count: rung2ModuleCount,
       file_count: wtScan.leanFiles.length,
       edge_count: wtScan.edges.length,
@@ -1438,6 +1441,7 @@ function buildLoheCoreBundle() {
     if (item.id === 'M6') {
       return {
         ...item,
+        tier: 'INVALID',
         status: 'INVALID',
         invalid: true,
         invalid_reason:
@@ -1469,7 +1473,7 @@ function buildLoheCoreBundle() {
         },
         known_limits: [
           ...(item.known_limits || []),
-          'v12 checkpoint is invalid/corrupted; speed is single-setting with large run variance and 1M decoded at 18.55 t/s',
+          'Gemma 4 26B v12 checkpoint is invalid for weight-quantization/knowledge claims (M6); the 9/9 vs 9/9 stock needle ceiling is a retrieval-only comparison on that build; speed is single-setting with large run variance and 1M decoded at 18.55 t/s',
           'Rungs above 262,144 tokens exceed Gemma-4 native position limit',
           'Stock ceiling was 9/9, not 6/9; quality unmeasured on prose above ~31k and never compared to sinks+window or SnapKV/H2O at equal live cells',
         ],
@@ -1478,10 +1482,12 @@ function buildLoheCoreBundle() {
     if (item.id === 'M8') {
       return {
         ...item,
+        tier: 'MEASURED',
+        status: 'PARTIAL_UNVERIFIED_ARMS',
         key_metrics: {
           ...item.key_metrics,
           gemma4_26b_16k_global_k8:
-            '43.3x global hot VRAM, 100% S1N, 65% SDEC probe (exact_full_kv baseline 90% SDEC), WT ΔNLL +0.0089 (Quest & IR-box 0%)',
+            'UNVERIFIED RECEIPT: archival claim 43.3x global hot VRAM, 100% S1N, 65% SDEC probe (exact_full_kv baseline 90% SDEC), WT ΔNLL +0.0089 (Quest & IR-box 0%) has no committed receipt in this checkout; committed Gate 16B Gemma 4 26B k=8 (16K strict-1N n=50) is 50/50 S1N and 13/20 (65%) decoy vs exact baseline 18/20 (90%), Quest k=4 3/50 (6%) S1N / 1/20 decoy',
           qwen3_30b_a3b_16k_k16_kivi3:
             'MISSING/UNVERIFIED: claimed 100% S1N, 100% SDEC, WT ΔNLL +0.0223 has no receipt in checkout (Quest k4 60%/40% +0.1550 also unverified)',
           llama31_8b_16k_content_ir_box_k8:
@@ -1492,6 +1498,10 @@ function buildLoheCoreBundle() {
           'Qwen3-30B-A3B k16 arm receipt is missing/unverified; do not present as confirmed',
           'Gemma 4 SDEC 65% is the probe result; 90% is the exact_full_kv baseline',
           'Llama-3.1-8B content-IR-box WT ΔNLL is 0.10121, not +0.0133',
+          'Archival Gemma 43.3x hot-VRAM and Quest/IR-box 0% figures have no committed receipt; committed Gate 16B Quest k=4 is 3/50 S1N / 1/20 decoy',
+          'Hot KV 16.9x-82.1x narrative range is not reproducible from committed gates; committed Gate 11A ratios span 37.6x-63.0x and Gate 13 spans 56.2x-126.1x (exact=1.0x)',
+          'Gate 16B Qwen3-30B-A3B k=8 decoy (15/20) vs Quest k=4 (10/20) uses an unequal retrieval budget; at matched k=4 it is a 27/30 vs 28/30 tie (p=1.0)',
+          'NoPE dimensions: committed Gate 17A record lists 554/576 IR dims (exact absorbed KL 0.000696); the earlier 512/534 NoPE figure is inconsistent and withdrawn',
         ],
       };
     }
@@ -1511,16 +1521,77 @@ function buildLoheCoreBundle() {
     opusAudit.lohecore_spinout_status = 'ON_HOLD_PENDING_RECEIPTS';
     opusAudit.receipt_status = auditReceiptGap;
   }
+  if (Object.hasOwn(opusAudit, 'prereg_narrow_passes_m12_p_holm_0p012')) {
+    opusAudit.prereg_narrow_passes_m11_p_holm_0p011 =
+      opusAudit.prereg_narrow_passes_m12_p_holm_0p012;
+    delete opusAudit.prereg_narrow_passes_m12_p_holm_0p012;
+  }
+
+  const rawVerifiedWins = regYaml.gpu_scaleup_gates_2026_11_24?.verified_wins || [];
+  const isUnverifiedWin = (entry) =>
+    /(?:NO_COMMITTED_RECEIPT|NO_COMMITTED_GATE_RECEIPT|MISSING_UNVERIFIED)/i.test(String(entry || ''));
+  const verifiedWins = rawVerifiedWins.filter((entry) => !isUnverifiedWin(entry));
+  const pendingReceipts = rawVerifiedWins.filter(isUnverifiedWin);
+
+  const lohecoreCorrectionsNote =
+    '2026-12-26 Round-5 corrections: verified_wins excludes four no-receipt/missing-receipt claims (moved to pending_receipts); M6 tier INVALID; M7 v12 corruption caveat separated from retrieval-only 9/9 needle ceiling; M8 tier MEASURED with Qwen3-30B k16/Gemma archival receipts unverified; Gate 18 198/200 is Test 1 only and post-hoc 100% is mid_hidden/whitened_sqrt at D=109/256 plus whitened_full at D=256; Gate 19C narrow passes are confounded; Gate 19D is 7/8 faithful-copy seeds; Gate 19E step-time ratio is uncommitted. 2026-12-25 Round-4 corrections: M1 0.9187 is a 6-of-90 subset AUC, not top-1%; tangential share is not >96% across depth; M4 9.99%/0.911 conflated stage-1 Spearman (stage-2 0.438, delta_CE 0.249); M8 Gemma 65% probe vs 90% exact baseline and Qwen3-30B k16 missing; 43.3x/Quest 0% and 16.9x-82.1x hot-KV have no committed receipts; Gate 16B Qwen k8 decoy is unequal budget.';
+
+  const gate19cConfounds = {
+    E4a: 'dof_confounded_96_vs_32',
+    E5a: 'dof_confounded_96_vs_32_fin_chance',
+    E5c: 's3_lr_confound_fin_chance',
+  };
+  const gate19c = {
+    ...g19c,
+    prereg_family: Array.isArray(g19c?.prereg_family)
+      ? g19c.prereg_family.map((row) =>
+          row && row.id && gate19cConfounds[row.id]
+            ? { ...row, confound: row.confound || gate19cConfounds[row.id] }
+            : row
+        )
+      : g19c?.prereg_family,
+  };
+  const gate19d = {
+    ...g19d,
+    holm_m_fixed: g19d?.holm_m_fixed ?? 6,
+    spinout_gate_D1_and_D4_passed: g19d?.spinout_gate_D1_and_D4_passed ?? false,
+    d5_note:
+      g19d?.d5_note ||
+      'D5_prime passes 8/8 seeds >=0.90; 7/8 seeds contain a faithful A5->SO(3) copy defect <0.05 (one seed has 0 copies). This is seed-level faithfulness, not 7/8 copies per seed.',
+  };
+  const gate19e = {
+    ...g19e,
+    timing_note:
+      g19e?.timing_note ||
+      'Step-time ratio (archival 1.29-1.34x) is not committed in this public record; parameter matching does not match elapsed time. Treat E5 as parameter-matched only.',
+  };
+  const g18PartARaw = g18Raw.part_a_cross_model_platonic_block_radar || {};
+  const g18PartA = {
+    ...g18PartARaw,
+    model_a: g18PartARaw.model_a || 'Qwen/Qwen3-8B',
+    model_b:
+      !g18PartARaw.model_b || /Llama-3-8B/i.test(String(g18PartARaw.model_b))
+        ? 'deepseek-ai/DeepSeek-R1-Distill-Llama-8B'
+        : g18PartARaw.model_b,
+  };
+  const gate18Qualifications = {
+    test1:
+      'Pre-specified D=128: 198/200 (99.0%) Top-1. Post-hoc 100% occurs only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms.',
+    test2:
+      'Confirmed negative: exact full 16K 30/30 vs all 7 retrieval arms 0-5/30 (Model B native radar 0/30).',
+  };
 
   return {
     mechanisms: {
       schema_version: regYaml.schema_version,
       last_updated: regYaml.last_updated,
       visibility: 'LAYER_1_APACHE_2_0_OPEN_SCIENCE',
+      corrections_note: lohecoreCorrectionsNote,
       items: sanitizedItems,
       dead_or_bounded_paths: regYaml.dead_or_bounded_paths || [],
       opus_pass4_gate19c_audited: opusAudit,
-      verified_wins: regYaml.gpu_scaleup_gates_2026_11_24?.verified_wins || [],
+      verified_wins: verifiedWins,
+      pending_receipts: pendingReceipts,
       falsified_or_bounded: regYaml.gpu_scaleup_gates_2026_11_24?.falsified_or_bounded || [],
     },
     gates_16_17: {
@@ -1560,7 +1631,8 @@ function buildLoheCoreBundle() {
     gate_18: {
       gate: g18Raw.gate,
       timestamp: g18Raw.timestamp,
-      part_a_cross_tokenizer: g18Raw.part_a_cross_model_platonic_block_radar,
+      qualifications: gate18Qualifications,
+      part_a_cross_tokenizer: g18PartA,
       part_b_mla_base_to_chat: g18Raw.part_b_same_tokenizer_mla_latent_transport,
       notes: [
         'Part A cross-tokenizer passed 198/200 (99.0%) on Test 1 heldout chunk-ID sweep.',
@@ -1573,9 +1645,9 @@ function buildLoheCoreBundle() {
       receipt_status: auditReceiptGap,
       unresolved_note:
         'Gates 19F/20B/23A/23B have no public receipts in this checkout. Their hold/unresolved status is not verified; only Gate 19C/D/E receipts are recorded here.',
-      gate19c: g19c,
-      gate19d: g19d,
-      gate19e: g19e,
+      gate19c,
+      gate19d,
+      gate19e,
     },
     spectra_real: {
       gpt2_qk_bilinear_asvd: gpt2QkAsvd,
@@ -1649,6 +1721,36 @@ function buildLivingMindAlphaBundle() {
     (r) => String(d411PerRung[r] || '').toUpperCase() === 'CONFIRMED'
   );
   const d411V4Verdict = d411AllConfirmed ? 'CONFIRMED' : d411RawV4.verdict || 'UNRESOLVED';
+  const d411VerdictDerivation = {
+    source: 'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/audit_extract.json:per_rung_verdicts',
+    rule: 'TEMPORAL-1, TEMPORAL-2 and TEMPORAL-3 all CONFIRMED',
+    per_rung_verdicts: d411RawV4.per_rung_verdicts || {},
+    top_level_verdict_present: Object.prototype.hasOwnProperty.call(d411RawV4, 'verdict'),
+    derived_verdict: d411V4Verdict,
+  };
+  const d411SignoffPath = path.join(
+    studiesDir,
+    'd411_delayed_temporal_credit_v4',
+    'reviews',
+    'opus55_r2_signoff.md'
+  );
+  const d411SignoffText = fs.existsSync(d411SignoffPath)
+    ? fs.readFileSync(d411SignoffPath, 'utf8')
+    : '';
+  const d411SignoffSha256 = d411SignoffText
+    ? createHash('sha256').update(d411SignoffText).digest('hex')
+    : null;
+  const d411SignoffRungs = ['TEMPORAL-1', 'TEMPORAL-2', 'TEMPORAL-3'].every((r) =>
+    new RegExp('^\\|\\s*`?' + r + '`?\\s*\\|\\s*\\*\\*SIGN-OFF PASS\\*\\*', 'm').test(d411SignoffText)
+  );
+  const d411SignoffOverall = /^\|\s*Overall v4 Stage 0 closure\s*\|\s*\*\*SIGN-OFF PASS\*\*/m.test(
+    d411SignoffText
+  );
+  const d411SignoffVerdict = d411SignoffRungs && d411SignoffOverall
+    ? 'PASS'
+    : d411SignoffText
+      ? 'UNVERIFIED'
+      : 'MISSING';
   const d411FreshSeeds =
     d411RawV4.primary_family_tc1_tc5?.TC1?.used_seeds || [641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660];
 
@@ -1722,9 +1824,13 @@ function buildLivingMindAlphaBundle() {
     rungs: d411RawV4.rungs,
     per_rung_verdicts: d411RawV4.per_rung_verdicts,
     fresh_seeds: d411FreshSeeds,
-    opus_r2_signoff: 'PASS',
+    verdict_derivation: d411VerdictDerivation,
+    opus_r2_signoff: d411SignoffVerdict,
     opus_r2_signoff_source:
       'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/reviews/opus55_r2_signoff.md',
+    opus_r2_signoff_sha256: d411SignoffSha256,
+    opus_r2_signoff_scope_note:
+      'Round-2 sign-off covers the calibrated v4 claim and per-rung verdicts (TEMPORAL-1/2/3 SIGN-OFF PASS; overall v4 Stage 0 closure SIGN-OFF PASS). The sign-off flags an unsourced Q_SR_reval figure and does not cover the addendum interpretation lean.',
     temporal1_init_summary: d411RawV4.temporal1_init_summary,
     temporal1_trained_summary: d411RawV4.temporal1_trained_summary,
     bptt_gradcheck_seed641: d411RawV4.bptt_gradcheck_seed641,
@@ -1741,11 +1847,13 @@ function buildLivingMindAlphaBundle() {
       source:
         'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/audit_extract.json',
       receipt: 'archived-v4-confirmatory-audit-extract',
-      opus_r2_signoff: 'PASS',
+      opus_r2_signoff: d411SignoffVerdict,
+      opus_r2_signoff_sha256: d411SignoffSha256,
+      verdict_derivation: d411VerdictDerivation,
     },
     v3_status: d411RawV3.verdict || 'FALSIFIED',
     v3_note:
-      'v3 (seeds 621-640) is retained as FALSIFIED history: its monolithic TEMPORAL-1 gate failed on a single seed (initial 19/20; trained 18/20). Seed 627 passed cosine (0.999995) and exact 4.09x quadratic scaling but tripped v3\'s brittle single-beta=0.002 rel<=1e-3 bound due to a soft Hessian mode (lambda_min=0.066). v4 re-tested the exact O(beta^2) identity directly across beta in {0.004,0.002,0.001} on fresh seeds 641-660 and all rungs CONFIRMED.',
+      'v3 (seeds 621-640) is retained as FALSIFIED history: its monolithic TEMPORAL-1 gate required 20/20 and failed on different seeds in the two evaluations — the random-init gate failed on seed 627 only (init 19/20; max_rel_score 9.28e-3 > 1e-3 at fixed beta=0.002 despite cos=0.999995 and 4.09x quadratic scaling, due to a soft Hessian mode lambda_min=0.066), while the trained-body gate failed on seeds 622 and 626 (trained 18/20: seed 622 missed the non-stationary production probe with cos_prod=0.9845 < 0.99; seed 626 exceeded rel<=1e-3 at max_rel_score 2.00e-3 and max_rel_cost 2.13e-3). v4 re-tested the exact O(beta^2) identity directly across beta in {0.004,0.002,0.001} on fresh seeds 641-660 and all rungs CONFIRMED.',
     v3_source:
       'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit/audit_extract.json',
     v3_metrics: {
@@ -2348,11 +2456,11 @@ function extractTitleFromTex(raw) {
 
 function extractAbstractFromMarkdown(raw) {
   const body = String(raw || '').replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '');
-  const absHeader = /^##+\s+Abstract\b[^\n]*\n/im.exec(body);
+  const absHeader = /^#+\s+Abstract\b[^\n]*\n/im.exec(body);
   let pool = body;
   if (absHeader) {
     const after = body.slice(absHeader.index + absHeader[0].length);
-    const stop = after.search(/\n(?:##+\s+|---\s*(?:\n|$))/);
+    const stop = after.search(/\n(?:#+\s+|---\s*(?:\n|$))/);
     pool = stop === -1 ? after : after.slice(0, stop);
   }
   const blocks = pool
@@ -2553,12 +2661,33 @@ function discoverSubmodulePapers(lean, previous = null) {
   const carried = previous && Array.isArray(previous.papers) ? previous.papers : [];
   if (carried.length) {
     const seenSlugs = new Set(discovered.map((paper) => paper.slug));
+    let gocEditionRevision = null;
+    let gocEditionAbstract = null;
+    try {
+      const gocEditionDir = path.join(EXPLORABLE_ROOT, 'content', 'editions', 'geometry-of-consciousness');
+      const editionMeta = JSON.parse(fs.readFileSync(path.join(gocEditionDir, 'edition.json'), 'utf8'));
+      if (editionMeta?.revision) gocEditionRevision = editionMeta.revision;
+      const docFile = (editionMeta?.files || []).find((f) => f.role === 'document')?.file;
+      if (docFile) {
+        const raw = fs.readFileSync(path.join(gocEditionDir, docFile), 'utf8');
+        gocEditionAbstract = extractAbstractFromMarkdown(raw) || null;
+      }
+    } catch {}
     for (const repoId of ['coherence-compression', 'geometry-of-consciousness']) {
       if (scannedOptional.has(repoId)) continue;
       for (const paper of carried.filter((entry) => entry.repo_id === repoId)) {
-        if (seenSlugs.has(paper.slug)) throw new Error(`Duplicate paper slug ${paper.slug}`);
-        discovered.push(paper);
-        seenSlugs.add(paper.slug);
+        let entry = paper;
+        if (repoId === 'geometry-of-consciousness') {
+          entry = { ...entry };
+          if (gocEditionRevision) entry.revision = gocEditionRevision;
+          if (gocEditionAbstract) {
+            entry.abstract = gocEditionAbstract;
+            entry.plain_hook = gocEditionAbstract;
+          }
+        }
+        if (seenSlugs.has(entry.slug)) throw new Error(`Duplicate paper slug ${entry.slug}`);
+        discovered.push(entry);
+        seenSlugs.add(entry.slug);
       }
     }
   }
@@ -2831,14 +2960,16 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       return {
         ...row,
         tier_tags: ['MEASURED'],
-        summary: 'M7+M8 streaming virtual memory and Semantic IVF — corrected: M5 nominal 2.43 bits stores 3.29 (3.47 with norms; 85% nominal savings not bit-true; uniform 4-bit −0.0327 nat better than every CLR config); M6 v12 checkpoint INVALID (knowledge corruption); M7 44.58–44.73 t/s at 131k/524k, 18.55 t/s at 1M with 15.49–44.58 variance, RSS 13.19–13.26 GB; needle 9/9 vs 9/9 stock (pre-refactor 6/9 was mislabelled); M8 Gemma 43.3× hot VRAM, 100% S1N, 65% SDEC probe vs 90% exact_full_kv baseline, Llama WT ΔNLL 0.10121, Qwen3-30B k16 missing/unverified.',
+        summary: 'M7+M8 streaming virtual memory and Semantic IVF — corrected: M5 nominal 2.43 bits stores 3.29 (3.47 with norms; 85% nominal savings not bit-true; uniform 4-bit −0.0327 nat better than every CLR config); M6 v12 checkpoint INVALID (knowledge corruption); M7 44.58–44.73 t/s at 131k/524k, 18.55 t/s at 1M with 15.49–44.58 variance, RSS 13.19–13.26 GB; needle 9/9 vs 9/9 stock (retrieval-only; pre-refactor 6/9 was mislabelled); M8 Gemma 4 26B 16K k=8 committed Gate 16B 50/50 strict-1N and 65% SDEC probe vs exact_full_kv 90% baseline (archival 43.3× hot-VRAM and Quest/IR-box 0% have no committed receipt), Llama WT ΔNLL 0.10121, Qwen3-30B k16 missing/unverified.',
       };
     }
     if (row.id === 'pm-30' || /portable memory/i.test(row.title || '')) {
       return {
         ...row,
         tier_tags: ['MEASURED'],
-        summary: 'Gate 18 cross-tokenizer portable memory — Test 1 held-out chunk-ID sweep 198/200 (99.0%) Top-1; Test 2 E2E 16k lazy-JIT prefill was negative (0/30 S1N or tie; the 198/200 headline is Test-1-only); Part B Base→Chat MLA transfer 20/20.',
+        title: 'Cross-model & cross-tokenizer Platonic portable memory (Qwen3-8B ↔ DeepSeek-R1-Distill-Llama-8B, DeepSeek MLA)',
+        principle: 'Cross-model & cross-tokenizer Platonic portable memory (`Qwen3-8B ↔ DeepSeek-R1-Distill-Llama-8B`, DeepSeek MLA)',
+        summary: 'Gate 18 cross-tokenizer portable memory (Qwen3-8B ↔ DeepSeek-R1-Distill-Llama-8B) — Test 1 held-out chunk-ID sweep 198/200 (99.0%) Top-1 at pre-specified D=128; post-hoc 100% only in mid_hidden whitened_sqrt (D=109/256) and whitened_full (D=256), not m8_ir_key or unwhitened; Test 2 E2E 16k lazy-JIT prefill was negative (0/30 S1N or tie; the 198/200 headline is Test-1-only); Part B Base→Chat MLA transfer 20/20.',
       };
     }
     if (row.id === 'pm-32' || /knife-edge/i.test(row.title || '')) {
@@ -2882,6 +3013,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       rung0_count: lean.meta.rung0_count ?? 0,
       rung1_count: lean.meta.rung1_count ?? 0,
       rung2_count: lean.meta.rung2_count ?? 0,
+      rung3_count: lean.meta.rung3_count ?? 0,
       rung2_module_count: lean.meta.rung2_module_count ?? 0,
       file_count: lean.meta.file_count,
       edge_count: lean.meta.edge_count,
@@ -2898,7 +3030,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     program_map: applyProgramMapOverrides(parseProgramMapRows(path.join(MOTHER_ROOT, 'PROGRAM_MAP.md'))),
     open_problems: parseOpenProblems(path.join(REPO_FOUNDATION, 'OPEN_PROBLEMS.md')),
     data_scope: {
-      program_map: 'Historical summaries from source commits; corrected rows pm-23 (Paper 00 reported 99.3% unresolved), pm-29/30 (M5–M8 and Gate 18 Test 1 only / Test 2 negative), pm-32 (knife-edge unresolved limited negative), pm-34/35 (Gate 19/23B pending public receipts) are explicitly scoped.',
+      program_map: 'Historical summaries from source commits; corrected rows pm-23 (Paper 00 reported 99.3% unresolved), pm-29 (M5–M8 corrected; 43.3x/Quest 0% unreceipted; Qwen3-30B k16 missing), pm-30 (Gate 18 model identity Qwen3-8B ↔ DeepSeek-R1-Distill-Llama-8B; Test 1 only / Test 2 negative), pm-32 (knife-edge unresolved limited negative), pm-34/35 (Gate 19/23B pending public receipts) are explicitly scoped.',
       conditional_imports: lean.meta.conditional_imports || null,
       current_foundation: `${lean.meta.node_count} registered nodes / ${lean.meta.proven} proven / ${lean.meta.assumed} assumed / ${lean.meta.sorry} sorry in ${lean.meta.file_count} files.`,
     },

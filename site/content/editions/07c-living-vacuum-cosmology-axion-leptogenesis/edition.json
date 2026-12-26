@@ -19,13 +19,17 @@
     "notices": [
       {
         "heading": "Snapshot counts and commit pin",
-        "body": "This edition's 41-page PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow Foundation checkout. The manuscript notes that a tagged commit will be assigned on arXiv posting and cites nine Lean modules with 119 exported theorems and lemmas. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 119 theorem/lemma count follows the module convention for exported declarations and is not a registry-node count. The PDF is preserved verbatim."
+        "body": "This edition's 41-page PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow Foundation checkout. The manuscript PDF carries no separate version string; archive.version is the December 2026 manuscript label, while b107e4a45 is the historical repository pin and ed27b49b32482ef6e32e59a56f8c2878c891894c is the verified edition revision. The manuscript notes that a tagged commit will be assigned on arXiv posting and cites nine Lean modules with 119 exported theorems and lemmas. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 119 theorem/lemma count follows the module convention for exported declarations and is not a registry-node count. The PDF is preserved verbatim."
+      },
+      {
+        "heading": "Paper 07D current gauge closure",
+        "body": "Paper 07D retires the tuned Witness-B desert to baseline S0 and gives the current zero-Witness-B flat N5 = 9 gauge closure α_EM^-1(0) = 125.37–143.38 with 10.83% uniform-CODATA UV-inclusive systematics at ξ = 17.66 (10.54% local; up to 12.33% TI / 12.38% 1L at ξ = 13.39; INSIDE_SYSTEMATICS); Pure4D peels to a QCD Landau pole, Full5D/Coord5D select Cold SU(5), and 5.80 is a benchmark ρ4 input. Paper 07C's warped vacuum cosmology stands as a separate manuscript; its flat N_UV = 9 S3b UV slab is the same N5 = 9 sector now used in Paper 07D. Post-EXP-LP-090 quadrature rows are derived from raw EXP-LP-090 shifts, with no stored 7.56/10.83/10.54/12.33 fields; supplemental_audit_07d.json Part D stops at the pre-090 budget."
       }
     ]
   },
   "archive": {
     "kind": "Manuscript",
-    "version": "b107e4a45",
+    "version": "December 2026 manuscript",
     "date": "2026-12",
     "credit": "Michael Sharpe",
     "license": "CC-BY-4.0",

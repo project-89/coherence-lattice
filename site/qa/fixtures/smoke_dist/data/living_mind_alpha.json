@@ -23,8 +23,12 @@
     "verdict": "CONFIRMED",
     "version": "v4",
     "delta_32": 24.5,
+    "study_status": "CONFIRMED",
+    "canonical_status": "open-negative-prior",
+    "canonical_rungs": "open",
+    "delta_64": "untested",
     "v3_status": "FALSIFIED",
-    "v3_note": "v3 failed its monolithic gate on one seed; retained as FALSIFIED history."
+    "v3_note": "v3 failed its TEMPORAL-1 exactness gate on seed 627 at init (19/20) and 18/20 trained (failed seeds 622 and 626); not a single-seed failure."
   },
   "goc_honest": {
     "gpt2_battery_v3": { "verdict": "negative" },

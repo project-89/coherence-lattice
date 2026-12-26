@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hasBlockingAudit, legacy, manuscripts, publicSafeManifest, restricted, validatePaper } from './paper_manifest.mjs';
+import { auditHashStatus, hasBlockingAudit, isHistoricalAudit, legacy, manuscripts, publicSafeManifest, restricted, reviewedAuditHash, validatePaper } from './paper_manifest.mjs';
 import { paperLocation, paperSource } from './paper_sources.mjs';
 
 export const site = fileURLToPath(new URL('../', import.meta.url));
@@ -114,7 +114,8 @@ export function publicManifest(m) {
     receipts:m.receipts.map(r => pick(r, ['path','sha256'])),
     audits:m.audits.map(a => pick(a, ['round','reviewer','verdict','path','kind','independence',
       'model','reviewer_model','prompt','prompt_sha256','prompt_note','provenance',
-      'reviewed_manuscript_sha256','reviewed_sha256','reviewed_manuscript','date','status','closure'])),
+      'reviewed_manuscript_sha256','reviewed_sha256','reviewed_manuscript','reviewed_pdf_sha256',
+      'reviewed_artifact','reviewed_revision','hash_status','historical','date','status','closure'])),
   });
 }
 
@@ -201,7 +202,8 @@ export function validateEdition(e, dir, proven) {
       'Only the original named papers may use archival metadata');
   } else {
     assert(profile === 'submission' && !source.frozen && !e.archive && /^[a-f0-9]{64}$/.test(e.manifest_sha256));
-    const m = validatePaper(e.manifest, {repo, subpath, proven});
+    const document = files.find(f => f.role === 'document');
+    const m = validatePaper(e.manifest, {repo, subpath, proven, manuscriptSha256: document?.sha256});
     assert.deepEqual(publicManifest(m), publicManifest(e.manifest));
     assert.equal(m.slug, slug);
     assert(m.manuscript ? files[0].file === m.manuscript : manuscripts.includes(files[0].file), 'Unexpected document');
@@ -211,13 +213,19 @@ export function validateEdition(e, dir, proven) {
     ]);
     assert.deepEqual(e.checks.map(c => c.path), [m.reproducer, ...m.audits.map(a => join(subpath,a.path))]);
     assert(e.checks.every(c => /^[a-f0-9]{64}$/.test(c.sha256)));
-    const document = files.find(f => f.role === 'document');
     for (const audit of m.audits) {
-      const reviewed = audit.reviewed_manuscript_sha256 ?? audit.reviewed_sha256
-        ?? (audit.reviewed_manuscript && typeof audit.reviewed_manuscript === 'object'
-          ? audit.reviewed_manuscript.sha256 : undefined);
-      if (reviewed) assert.equal(reviewed, document?.sha256,
-        'Audit reviewed manuscript sha256 does not match the edition document');
+      const reviewed = reviewedAuditHash(audit);
+      if (auditHashStatus(audit) === 'not-recorded') {
+        assert.equal(reviewed, null, 'hash_status not-recorded cannot include a reviewed manuscript hash');
+      } else if (reviewed) {
+        // Historical/superseded records keep their old reviewed bytes hash and
+        // coexist with current records; only current governing audits must
+        // match the edition document bytes.
+        if (!isHistoricalAudit(audit)) {
+          assert.equal(reviewed, document?.sha256,
+            'Audit reviewed manuscript sha256 does not match the edition document');
+        }
+      }
     }
   }
   const statusText = [e.status_label, e.editorial?.status_label].filter(Boolean).join(' ')
@@ -225,7 +233,7 @@ export function validateEdition(e, dir, proven) {
   const claimsAccepted = ['accepted', 'published'].includes(e.manifest?.status)
     || /\b(?:accepted|published|peer[- ]reviewed)\b/i.test(statusText);
   if (claimsAccepted) {
-    assert(!hasBlockingAudit(e.manifest?.audits || []),
+    assert(!hasBlockingAudit(e.manifest?.audits || [], { manuscriptSha256: files[0]?.sha256 }),
       'Blocking NO-GO/HELD audit verdict cannot be presented as accepted/published');
   }
   const seen = new Set();
@@ -266,13 +274,54 @@ export function readEditions(proven, override) {
   return bySource;
 }
 
+const AUDIT_PROVENANCE_FIELDS = [
+  'kind', 'independence', 'model', 'reviewer_model', 'prompt', 'prompt_sha256', 'prompt_note',
+  'provenance', 'reviewed_manuscript_sha256', 'reviewed_sha256', 'reviewed_manuscript',
+  'reviewed_pdf_sha256', 'reviewed_artifact', 'reviewed_revision', 'hash_status',
+  'historical', 'date', 'status', 'closure',
+];
+
+// Portal editions may carry reviewed-hash/provenance enrichment that a pinned
+// source paper.json predates. Base audit fields must match the source; edition
+// audits may add approved provenance fields absent from the source.
+function compatibleSourceManifest(rawSource, sourceManifest, edition) {
+  if (!rawSource || !sourceManifest || !edition) return false;
+  const { audits: _sa, ...sourceRest } = sourceManifest;
+  const { audits: editionAudits, ...editionRest } = edition;
+  const stable = value => Array.isArray(value) ? value.map(stable)
+    : value && typeof value === 'object'
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])]))
+      : value;
+  if (JSON.stringify(stable(sourceRest)) !== JSON.stringify(stable(editionRest))) return false;
+  const rawAudits = Array.isArray(rawSource.audits) ? rawSource.audits : [];
+  if (!Array.isArray(editionAudits) || rawAudits.length !== editionAudits.length) return false;
+  for (let i = 0; i < rawAudits.length; i++) {
+    const raw = rawAudits[i], ed = editionAudits[i];
+    if (!raw || !ed) return false;
+    for (const key of Object.keys(raw)) {
+      if (JSON.stringify(stable(raw[key])) !== JSON.stringify(stable(ed[key]))) return false;
+    }
+    for (const key of Object.keys(ed)) {
+      if (!Object.hasOwn(raw, key) && !AUDIT_PROVENANCE_FIELDS.includes(key)) return false;
+    }
+  }
+  return true;
+}
+
 export function verifyEditionSource(e, tree, proven) {
   assert.equal(tree.revision, e.revision);
   if (e.profile === 'submission') {
     const item = submissions(paperSource(e.repo), tree, proven).find(c => c.record.slug === e.slug);
     const expected = sourceControlledEdition(e);
     if (expected.manifest) expected.manifest = publicManifest(expected.manifest);
-    assert.deepEqual(item?.record, expected, 'Source record no longer matches ' + e.slug);
+    const sourceRecord = item?.record;
+    assert.ok(sourceRecord, 'Source record no longer matches ' + e.slug);
+    const { manifest: sourceManifest, ...sourceRest } = sourceRecord;
+    const { manifest: expectedManifest, ...expectedRest } = expected;
+    assert.deepEqual(sourceRest, expectedRest, 'Source record no longer matches ' + e.slug);
+    const rawManifest = JSON.parse(tree.readBlob(join(e.subpath, 'paper.json')).toString('utf8'));
+    assert.ok(compatibleSourceManifest(rawManifest, sourceManifest, expectedManifest),
+      'Source record no longer matches ' + e.slug);
   }
   for (const f of e.files) {
     if (f.path) assert.equal(digest(tree.readBlob(f.path)), f.sha256, 'Source mismatch ' + f.path);

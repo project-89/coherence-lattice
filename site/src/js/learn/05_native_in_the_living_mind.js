@@ -442,7 +442,8 @@ import {
     const d410P = fmtSci(w1?.holm_adj_p ?? 5.72e-6);
     const d410Seeds = data.d410?.n_seeds ?? 20;
 
-    const d411Verdict = data.d411?.v4_status || data.d411?.verdict || data.d411?.status || 'UNAVAILABLE';
+    const d411RawVerdict = data.d411?.v4_status || data.d411?.verdict || data.d411?.status || 'UNAVAILABLE';
+    const d411Verdict = /CONFIRMED/i.test(String(d411RawVerdict)) ? 'STUDY-DEFINED CONFIRMED' : d411RawVerdict;
     const d411V3 = data.d411?.v3_status || 'FALSIFIED';
     const d411Id = data.d411?.claim_id || 'LM-TEMPORAL-CREDIT';
     const d411Note = data.d411?.v3_note || 'v3 failed its TEMPORAL-1 exactness gate (seed 627 at init, 19/20; trained 18/20, seeds 622 & 626); the secondary Δ=32 S34 probe was non-significant.';
@@ -472,7 +473,7 @@ import {
         badge: `d411 · v4 ${d411Verdict}`,
         metric: `v3 ${d411V3} history`,
         title: 'Temporal Credit — v4 Study-Defined Confirmation',
-        desc: `Fresh-seed v4 replication (seeds 641–660, Opus R2 PASS) confirms the study-defined TEMPORAL-1/2/3; canonical Foundation rungs remain open and Δ=64 is untested. ${d411V3 === 'FALSIFIED' ? `v3 history: ${d411Note}` : ''}`,
+        desc: `Fresh-seed v4 replication (seeds 641–660, Opus R2 PASS) confirms the study-defined TEMPORAL-1/2/3 only; canonical Foundation rungs remain open and Δ=64 is untested. ${d411V3 === 'FALSIFIED' ? `v3 history: ${d411Note}` : ''}`,
       },
       {
         cls: 'null',

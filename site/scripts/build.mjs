@@ -129,7 +129,7 @@ const FLAGSHIP_LABS = [
     route: 'labs/what-shape-is-a-mind.html',
     url: '/labs/what-shape-is-a-mind.html',
     title: 'What Shape Is a Mind? — The Geometry of Consciousness',
-    desc: 'Turn a clock in two rings, compare each with its untouched twin and reverse two signals. See why the passive test failed. Recount the later synthetic calibration.',
+    desc: 'Turn a clock in two rings, compare each with its untouched twin and reverse two signals. See why the passive test is unresolved and not formally fired. Recount the later synthetic calibration.',
     cat: 'mind',
     keywords: 'What Shape Is a Mind perturbation clocks order feedback self-model holonomy parallel transport consciousness GoC F3-passive-static protocols-v0.9',
   },
@@ -1044,7 +1044,7 @@ function loadBuildTokens(papersCount) {
   const assumptionDetail =
     assumed === 0
       ? '0 custom Lean axioms · 0 declared assumptions · 0 sorry'
-      : `0 custom Lean axioms · 0 sorry (${assumed} legacy Rung-1 def tagged assumed; bypassed by active 4D/5D physics)`;
+      : `0 custom Lean axioms · 0 sorry (${assumed} legacy Rung-1 def tagged assumed; active 4D/5D physics does not derive α from BKT, and K_BKT remains imported by four registered Rung-2 Module 42/46 nodes under [H-STIFF])`;
   const foundation = foundationCounts(lean);
   return {
     '{{INTELLIGENCE_CONJECTURE}}': escapeHtml(conjecture),
@@ -2128,8 +2128,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const assumedCount = Number(leanMeta.assumed ?? assumedDecls.length ?? 0);
   const assumedDisclosure =
     assumedDecls.length > 0
-      ? `0 custom Lean axioms and ${leanSorry} sorry (${assumedCount} legacy Rung-1 2D-XY def ${assumedDecls.join(', ')} tagged assumed; the CliffordMotherPrimitive branch does not derive α from BKT, but K_BKT remains imported in Rung-2 Module 42/46 bridge nodes under [H-STIFF])`
-      : `0 custom Lean axioms, 0 declared assumptions, and ${leanSorry} sorry (the CliffordMotherPrimitive branch does not derive α from BKT, but K_BKT remains imported in Rung-2 Module 42/46 bridge nodes under [H-STIFF])`;
+      ? `0 custom Lean axioms and ${leanSorry} sorry (${assumedCount} legacy Rung-1 2D-XY def ${assumedDecls.join(', ')} tagged assumed; active 4D/5D CliffordMotherPrimitive physics does not derive α from BKT, and K_BKT remains imported by four registered Rung-2 Module 42/46 nodes under [H-STIFF])`
+      : `0 custom Lean axioms, 0 declared assumptions, and ${leanSorry} sorry (active 4D/5D CliffordMotherPrimitive physics does not derive α from BKT, and K_BKT remains imported by four registered Rung-2 Module 42/46 nodes under [H-STIFF])`;
   const conditionalMeta = leanMeta.conditional_imports || {};
   const conditionalImportsCaveat = conditionalMeta.proven_conditional_union != null
     ? `${conditionalMeta.proven_with_imports_metadata ?? 'unknown'} registered nodes carry nonempty imports metadata; ${conditionalMeta.proven_conditional_union} carry IMPORTED/modelling/HYPOTHESIS conditional tags (${conditionalMeta.proven_any_tag_union ?? 'unknown'} across all metadata tag categories). These metadata tags do not add Lean axioms or change the kernel basis.`
@@ -2147,21 +2147,20 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const bciTheorems = foundation.bci;
   const withReproducer = papers.filter(p => p.has_reproducer).length;
   const withReceipts = papers.filter(p => p.has_receipts).length;
+  const canonicalTiers = [...TIERS.keys()];
+  const isCanonicalTier = value => canonicalTiers.some(t => t.toUpperCase() === String(value || '').trim().toUpperCase());
   const paperFeedLabel = p => {
-    const base = [...new Set(Array.isArray(p.evidence_tiers) && p.evidence_tiers.length
-      ? p.evidence_tiers : [p.status_label || ''])].filter(Boolean).join(' · ');
-    const status = p.status_label || '';
-    if (!status || status === base) return base;
-    const tierRoots = [...TIERS.keys()].map(t => t.split('(')[0].trim().toUpperCase());
-    const extras = [];
-    for (const part of status.split(/\s*·\s*/)) {
-      const clean = part.trim();
-      if (!clean || base.includes(clean)) continue;
-      const upper = clean.toUpperCase();
-      if (tierRoots.some(root => upper === root || upper.startsWith(root + ' '))) continue;
-      if (!extras.includes(clean)) extras.push(clean);
-    }
-    return [base, ...extras].filter(Boolean).join(' · ');
+    // Evidence brackets carry tier names only; status prose stays out of the list.
+    const declared = (Array.isArray(p.evidence_tiers) ? p.evidence_tiers : [])
+      .map(t => String(t || '').trim())
+      .filter(isCanonicalTier);
+    if (declared.length) return [...new Set(declared)].join(' · ');
+    const fromStatus = String(p.status_label || '')
+      .split(/\s*·\s*/)
+      .map(t => t.trim())
+      .filter(isCanonicalTier);
+    const fallback = fromStatus.length ? [...new Set(fromStatus)] : [String(p.status_label || '').split(/\s*·\s*/)[0]].filter(Boolean);
+    return fallback.join(' · ');
   };
   const paperAvailability = p => [
     p.has_reproducer === undefined ? '' : p.has_reproducer ? 'reproducer: public' : 'reproducer: none public',
@@ -2203,7 +2202,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `- **Declaration & metadata caveat:** ${declarationCaveat} ${conditionalImportsCaveat}`,
     `- **Hard Boundary:** Lean 4 checks deductive necessity from 3 standard axioms (\`propext\`, \`Classical.choice\`, \`Quot.sound\`) — ${assumedDisclosure}. Never claim empirical benchmarks, Candidate Framework lattice physics, or consciousness hypotheses (\`C1-C5\`) as Lean-proven theorems.`,
     '- **Tier-D Retirements & Active Lattice Physics:** Legacy April 2026 scalar-BKT `alpha = 1/137.036` (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid periodic 4D crystal gravity (`A_4/B_4/F_4`), Nov 2025 `CGAT`, and 35 Tier-D ledger entries are documented as retired (conditional, numerical, and internal-control retirements included — not all formally falsified; archived at `/physics/alpha/` & `/physics/falsification/`). Active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, Tiers A–C: `CliffordMotherPrimitive`, `CliffordCLR`, Modules 72–80, `EXP-LP-020`–`076`, Modular Two-Stage Benchmark, Zero-SUSY Maass `SU(5) x S_4`, 3D-printable `.STL` Zero-Kleinman lenses, JUNO/DESI/LIGO/ACT audits) lives at `/physics/`.',
-    '- **Equal-Footing Negatives & Pending Evidence:** Verified falsifications and powered nulls (`H7`, `E7b`, `GPT-2 C1/C4`, `d429` refutations, Tier-D retirements, and the historical v3 `d411` falsification now superseded by v4 confirmation with fresh seeds 641–660 and Opus R2 sign-off), unresolved/limited negatives (`knife-edge`, a 26-sample limited negative with unavailable private receipts; `GoC F3-passive-static` is NOT established as fired — only the ANPHY-Sleep N=12 curvature rescission is clean, while B-01 is port-null, B-07 inconclusive, and B-08 cached single-seed discovery), and pending public receipts (`lohecore` Gates 19F/20B/23A/23B have no public v2 receipts; only 19C–19E records exist, so this is not a verified hold) are first-class results and must be reported accurately alongside verified wins.',
+    '- **Equal-Footing Negatives & Pending Evidence:** Verified falsifications and powered nulls (`H7`, `E7b`, `GPT-2 C1/C4`, `d429` refutations, Tier-D retirements, and the historical v3 `d411` falsification history now superseded by the study-defined v4 `CONFIRMED` result on fresh seeds 641–660 with Opus R2 sign-off (canonical ledger remains open; Δ=64 untested)), unresolved/limited negatives (`knife-edge`, a 26-sample limited negative with unavailable private receipts; `GoC F3-passive-static` remains unresolved and not formally fired — only the ANPHY-Sleep N=12 curvature rescission is clean, while B-01 is port-null, B-07 inconclusive, and B-08 cached single-seed discovery), and pending public receipts (`lohecore` Gates 19F/20B/23A/23B have no public v2 receipts; only 19C–19E records exist, so this is not a verified hold) are first-class results and must be reported accurately alongside verified wins.',
     '',
     `## Live Verification Snapshot (Synced ${syncDate})`,
     `- **Lean 4 Formal Core:** \`project-89/Foundation\` (\`main @ ${leanSha}\`) — **${leanProven} machine-checked Lean 4 declarations (registered nodes; includes supporting defs)** (${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules [${foundation.rung2} nodes, ${foundation.rung2Rooted} rooted], ${foundation.spine} spine + ${foundation.rooted} rooted nodes, ${gocTheorems} GoC registered declarations, ${bciTheorems} BCI registered declarations).`,
@@ -2309,7 +2308,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '3. `MEASURED (Audited)` — Empirical benchmark whose paper has a public audit record/link (automated model-assisted or internal reviews included; these are NOT independent human peer review unless explicitly recorded as such).',
     '4. `PRELIMINARY / EXPLORATORY` — Reproducible early finding or Candidate Framework component (active Lattice Physics Tiers A–C at `/physics/`, `R3D v3.2`) not yet confirmed as completed theory.',
     '5. `HYPOTHESIS` — Falsifiable theoretical proposal with explicit kill conditions (Geometry of Consciousness `C1-C5` & perturbational `protocols-v0.9`, emergent gravity open frontiers).',
-    '6. `FALSIFIED / RETIRED` — Refuted or retired paths preserved permanently in public view: legacy `1/137.036` scalar-BKT (`EXP-LP-033/034/035`, archived at `/physics/alpha/`), `[H-STIFF]`, Nov 2025 `CGAT`, rigid 4D crystal gravity (`A_4/B_4/F_4`), `d411` v3 history (superseded by v4 `CONFIRMED`), `H7`, `E7b`, `GPT-2 C1/C4`, the `ANPHY-Sleep` v0.5 curvature interpretation (rescinded; `GoC F3-passive-static` itself remains unresolved, not fired), and `d429` refutations.',
+    '6. `FALSIFIED / RETIRED` — Refuted or retired paths preserved permanently in public view: legacy `1/137.036` scalar-BKT (`EXP-LP-033/034/035`, archived at `/physics/alpha/`), `[H-STIFF]`, Nov 2025 `CGAT`, rigid 4D crystal gravity (`A_4/B_4/F_4`), `d411` v3 history (study-defined v4 `CONFIRMED`; canonical ledger remains open; Δ=64 untested), `H7`, `E7b`, `GPT-2 C1/C4`, the `ANPHY-Sleep` v0.5 curvature interpretation (rescinded; `GoC F3-passive-static` itself remains unresolved, not formally fired), and `d429` refutations.',
     '   - **Pending / limited, not verified closure:** `lohecore` Gates 19F/20B/23A/23B have no public v2 receipts (only 19C–19E documented), so it is pending evidence, not a verified hold; `knife-edge` is an unresolved 26-sample limited negative with unavailable private receipts, not a confirmed falsification.',
     '',
     '## 3. Foundation Lean 4 Formal Bedrock',
@@ -2346,11 +2345,14 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
         ? row.repos.join(', ')
         : String(row.source_repo || '').replace(/`/g, '');
       const rawSummary = String(row.summary || row.artifact || '').replace(/[*`]/g, '');
-      const qualifier = /platonic_rotation|constructive orthogonal rotation/i.test(`${row.title || ''} ${rawSummary}`)
+      const rowText = `${row.title || ''} ${rawSummary}`;
+      const qualifier = /platonic_rotation|constructive orthogonal rotation/i.test(rowText)
         ? ' (historical row; no public audit/prereg record; not claimed as independently audited)'
-        : /knife[_ -]?edge/i.test(`${row.title || ''} ${rawSummary}`)
+        : /knife[_ -]?edge/i.test(rowText)
           ? ' (unresolved 26-sample limited negative; not a verified falsification)'
-          : '';
+          : (/voluntary mouth|organ 4 mouth|synthetic benchmark/i.test(rowText) || ['pm-10', 'pm-14'].includes(row.id))
+            ? ' (historical row; synthetic benchmark, not a biological claim)'
+            : '';
       const summary = sanitizeEpistemicFeedLine(truncateText(rawSummary, 64)) + qualifier;
       return `${idx + 1}. **${title}** [${tier} | ${repoLabel}] — ${summary}`;
     }),
@@ -2368,7 +2370,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '## 8. Guided Core Journey (`/learn/`), Embedded Labs (`/labs/`) & Local Commands',
     '- **'+core.question+'** '+core.intro,
     ...steps,
-    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (Genesis teaching rings, response to two inputs in opposite orders, the failed `F3-passive-static` approach and a `protocols-v0.9` synthetic recount).',
+    '- **Zero-CDN Interactive Labs (`/labs/`):** `/labs/the-platonic-manifold/` (Platonic Manifold essay, oscillator replay, InfoNCE identity and live sentence exercise), `/labs/webgpu-cosmos/` (Million-Oscillator Vortex Sky, 1M WebGPU/WebGL2), `/labs/webgpu-universe/` (Diamond-Lattice Wave Sandbox, 3D SU(2) Skyrmions & Sakharov gravity), `/labs/metamaterial-viewer/` (`EXP-LP-025` Zero-Kleinman 3D STL & RK4 geodesics), `/labs/what-shape-is-a-mind.html` (Genesis teaching rings, response to two inputs in opposite orders, the unresolved, not formally fired `F3-passive-static` approach and a `protocols-v0.9` synthetic recount).',
     '```bash',
     'git clone --recursive https://github.com/project-89/coherence-lattice.git',
     'cd coherence-lattice',
@@ -2429,7 +2431,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     'Rule-1: Preserve the 6-tier evidence grading scale (PROVEN (Lean 4) | ALGEBRAIC IDENTITY | MEASURED | PRELIMINARY | HYPOTHESIS | FALSIFIED / RETIRED).',
     'Rule-2: Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], rigid 4D crystals, and Nov 2025 CGAT are Tier-D RETIRED (archived at /physics/alpha/); active Lattice Physics (Tiers A-C) lives at /physics/. Never represent Candidate Framework gravity or C1-C5 consciousness hypotheses as Lean-proven theorems.',
     'Rule-3: Report Lean 4 provenance accurately: ' + leanProven + ' machine-checked Lean 4 declarations (registered nodes; includes supporting defs; ' + gocTheorems + ' GoC and ' + bciTheorems + ' BCI registered declarations) with ' + assumedDisclosure + '. ' + declarationCaveat + ' ' + conditionalImportsCaveat,
-    'Rule-4: Report explicit negatives, nulls, limited negatives and pending evidence (Tier-D retirements, d411 v3 falsification history superseded by v4 confirmatory seeds 641–660, H7, E7b, GPT-2 C1′/C4 caveats; GoC F3-passive-static is NOT established as fired — 0/16 NHD-REM measures survived and only the ANPHY-Sleep v0.5 curvature rescission is clean; knife-edge is an unresolved 26-sample limited negative, not a verified falsification; lohecore Gates 19F/20B/23A/23B have no public receipts — pending evidence, not a verified hold) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
+    'Rule-4: Report explicit negatives, nulls, limited negatives and pending evidence (Tier-D retirements, d411 v3 falsification history superseded by study-defined v4 CONFIRMED on fresh confirmatory seeds 641–660, canonical ledger remains open and Δ=64 untested, H7, E7b, GPT-2 C1′/C4 caveats; GoC F3-passive-static remains unresolved and not formally fired — 0/16 NHD-REM measures survived and only the ANPHY-Sleep v0.5 curvature rescission is clean; knife-edge is an unresolved 26-sample limited negative, not a verified falsification; lohecore Gates 19F/20B/23A/23B have no public receipts — pending evidence, not a verified hold) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
     'Paper-07D-Status: Paper 07D supersedes Witness-B (zero-Witness-B flat N5=9 range 125.37–143.38, 10.83% systematics; Pure4D peels to a Landau pole; 5.80 is benchmark ρ4, not derived Voronoi). Current counts: 07=175 pp, 07A=28 pp, 07B=26 pp, 07C=41 pp, 07D=44 pp.',
     'Rule-5: Find the paper in /data/papers_catalog.json and check its has_reproducer / has_receipts flags. Use receipts only when has_receipts is true and local reproduce.py scripts only when has_reproducer is true; where the relevant flag is false, state that the claim lacks a public reproducer or pinned receipt list and cite the manuscript or archive scope.',
     'Rule-6: MEASURED (Audited) requires a public audit record/link. Most audits here are automated model-assisted or internal reviews, not independent human peer review; preserve reviewer kind and independence.',
@@ -2591,7 +2593,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       'Prefer /AGENTS.md, /llms.txt, /llms-full.txt, and /data/*.json over scraping HTML.',
       'Strictly distinguish Lean-4-proven theorems from algebraic identities, audited measurements, exploratory hypotheses, and falsified or retired paths.',
       'Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], Nov 2025 CGAT, and 35 Tier-D ledger entries (not all formally falsified; conditional/numerical/internal controls included) are documented as retired (archived at /physics/alpha/ & /physics/falsification/); active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, CliffordMotherPrimitive, CliffordCLR, Modules 72-80, Tiers A-C) lives at /physics/.',
-      `Lean 4 core has ${assumedDisclosure}; ${declarationCaveat} ${conditionalImportsCaveat} Report negative results, limited negatives, and pending evidence (d411 v3 history superseded by v4 CONFIRMED, H7, E7b, GPT-2 null, GoC F3-passive-static 0/16 measures survived in the NHD-REM sleep reanalysis; knife-edge is an unresolved limited negative; lohecore Gates 19F/20B/23A/23B have no public receipts — pending, not a verified hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2). Paper 07D supersedes Witness-B (zero-Witness-B flat N5=9 range 125.37–143.38, 10.83% systematics; 5.80 is benchmark ρ4, not derived Voronoi).`,
+      `Lean 4 core has ${assumedDisclosure}; ${declarationCaveat} ${conditionalImportsCaveat} Report negative results, limited negatives, and pending evidence (d411 v3 history superseded by study-defined v4 CONFIRMED — canonical ledger remains open and Δ=64 untested, H7, E7b, GPT-2 null, GoC F3-passive-static remains unresolved and not formally fired (0/16 measures survived in the NHD-REM sleep reanalysis); knife-edge is an unresolved limited negative; lohecore Gates 19F/20B/23A/23B have no public receipts — pending, not a verified hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2). Paper 07D supersedes Witness-B (zero-Witness-B flat N5=9 range 125.37–143.38, 10.83% systematics; 5.80 is benchmark ρ4, not derived Voronoi).`,
       'MEASURED (Audited) requires a public audit record/link; label automated model-assisted/internal audits as not independent human peer review, and check has_reproducer/has_receipts before claiming public receipt verification.',
       'Frame analyses strictly in terms of physics, mathematics, and natural geometry.',
     ],
@@ -2608,6 +2610,19 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   ]) {
     if (/\bundefined\b/.test(content)) {
       throw new Error(`Feed sanity failure: "${name}" contains literal "undefined"`);
+    }
+    const stalePatterns = [
+      /bypassed by active 4D\/5D/i,
+      /\b51 BCI\b/,
+      /\b4 independent PRD\/JHEP\b/i,
+      /\bpeer_reviewer\b/,
+      /\bpassive test failed\b/i,
+      /\bfailed\s+`?F3-passive-static/i,
+    ];
+    for (const stale of stalePatterns) {
+      if (stale.test(content)) {
+        throw new Error(`Feed sanity failure: "${name}" contains stale claim ${stale}`);
+      }
     }
   }
   const llmsFullBytes = Buffer.byteLength(llmsFull, 'utf8');

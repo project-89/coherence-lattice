@@ -237,7 +237,7 @@
         <tr>
           <td><strong>M1 Relative Write Norm ($\Delta\theta \approx \|w\|/\|x\|$)</strong></td>
           <td><span class="status-pill preliminary">PRELIMINARY</span></td>
-          <td>GPT-2 AUC $0.850\text{–}0.853$; SmolLM2-135M AUC $0.900$ (top-10%) / $0.905$ (top-1%; zero-ablation, 27/22 of 270 unsafe heads); Qwen3-8B AUC $0.755\text{–}0.757$</td>
+          <td>GPT-2 AUC $0.850\text{–}0.853$; SmolLM2-135M AUC $0.900$ (top-10%) / $0.905$ (top-1%; zero-ablation, 27/22 of 270 unsafe heads); Qwen3-8B AUC $0.755\text{–}0.757$ (WikiText zero-ablation top-10%: $\Delta\theta$ $0.7546$, relative write norm $0.7565$; 29 unsafe heads; subset/corpus scope unstated)</td>
           <td>Tangential energy share is high but not universal: Qwen3-8B median $0.972$ (min $0.689$ at L35; $10/36$ layers $\le 0.96$), SmolLM2-135M median $0.950$ (min $0.550$ at L27; $19/30$ layers $\le 0.96$). Mean-ablation &amp; CIs in <code>gate2_anatomy_summary</code>; the registry's $0.9187$ is a 6-of-90 unsafe-head subset, not top-1%.</td>
         </tr>
         <tr>

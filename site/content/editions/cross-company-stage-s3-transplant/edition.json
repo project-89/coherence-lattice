@@ -48,7 +48,7 @@
     "notices": [
       {
         "heading": "AI-assisted audit provenance — not independent human peer review",
-        "body": "The archived manuscript's 'Independent Audit Provenance' and PASS labels refer to author-commissioned automated model audits: Claude Opus 5.5 (R3 final sign-off) and Cold Neon Xhigh (R2/R3), plus pre-run model reviews. These are automated model audits, not independent human peer review; no journal acceptance is recorded. The bridging Stage S3 pilot is preliminary/exploratory and unaudited. The archived MANUSCRIPT.md sha256 is d36daef2676e8ce420c2174ec1bab7e83a4657ab19514ae431cc0304d36e0908, matching the linked public audit record's reviewed_manuscript_sha256; its bytes are unchanged."
+        "body": "The archived manuscript's 'Independent Audit Provenance' and PASS labels refer to author-commissioned automated model audits: Claude Opus 5.5 (R3 final sign-off) and Cold Neon Xhigh (R2/R3), plus pre-run model reviews. These are automated model audits, not independent human peer review; no journal acceptance is recorded. The bridging Stage S3 pilot is preliminary/exploratory and unaudited. The source audit file does not record a reviewed manuscript hash; the public audit record is hash_status not-recorded, so it cannot support MEASURED (Audited). The archived MANUSCRIPT.md bytes are current (sha256 d36daef2676e8ce420c2174ec1bab7e83a4657ab19514ae431cc0304d36e0908) and unchanged; the archive card is downgraded to PRELIMINARY / EXPLORATORY."
       }
     ]
   },

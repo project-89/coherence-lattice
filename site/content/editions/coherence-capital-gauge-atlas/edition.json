@@ -48,7 +48,7 @@
     "notices": [
       {
         "heading": "AI-assisted audit provenance — not independent human peer review",
-        "body": "The archived manuscript's 'Independent Audit Provenance' and PASS labels refer to author-commissioned automated model audits: Claude Opus 5.5 (Track A and Paper 4 R2) and Claude Fable 5.2 (Track B and Coherence Capital Lohe), not independent human peer review; no journal acceptance is recorded. The archived MANUSCRIPT.md sha256 is 794bf3a77be21b6a8af087ba3ac3feb080ab4eb8bec7b2fd53dce72313e76fdf, matching the linked public audit record's reviewed_manuscript_sha256; its bytes are unchanged."
+        "body": "The archived manuscript's 'Independent Audit Provenance' and PASS labels refer to author-commissioned automated model audits: Claude Opus 5.5 (Track A and Paper 4 R2) and Claude Fable 5.2 (Track B and Coherence Capital Lohe), not independent human peer review; no journal acceptance is recorded. The source audit file does not record a reviewed manuscript hash; the public audit record is hash_status not-recorded, so it cannot support MEASURED (Audited). The archived MANUSCRIPT.md bytes are current (sha256 794bf3a77be21b6a8af087ba3ac3feb080ab4eb8bec7b2fd53dce72313e76fdf) and unchanged; the archive card is downgraded to PRELIMINARY / EXPLORATORY."
       },
       {
         "heading": "Post-hoc 82.14 MKN-4 reference and Track B scope caveats",

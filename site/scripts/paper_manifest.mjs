@@ -40,6 +40,10 @@ const NOT_INDEPENDENT = /\b(?:internal|author[\s_-]+compiled|automated|model|not
 const DECLARED_INDEPENDENT = /^\s*(?:independent|external)(?:\s+human(?:\s+peer)?\s+review)?\s*$/i;
 const BLOCKING_VERDICT = /\b(?:NO[- ]?GO(?![A-Za-z])|ON\s+HOLD(?![A-Za-z])|HELD(?![A-Za-z-])|REJECT(?:ED)?\b|FAIL(?:ED)?\b|REVISE(?![A-Za-z]))/i;
 const CLEARED_VERDICT = /\b(?:PASS|ACCEPT(?:ED)?|APPROVE(?:D)?|CLEAN|SIGN[- ]?OFF|RESOLVED|CLOSED)\b/i;
+// A conditional/caveated PASS is not a cleared audit for MEASURED or
+// accepted/publication purposes. Same-string "resolved/fixed/closed" wording
+// never erases a NO-GO/HELD/REVISE blocker; only a later review can clear it.
+const CONDITIONAL_VERDICT = /\b(?:conditional|with\s+(?:minor\s+)?caveats?|pending|unresolved|not\s+resolved)\b/i;
 
 export function texTitle(raw) {
   const start = /\\title(?:\[[^\]]*\])?\s*\{/.exec(raw);
@@ -100,23 +104,23 @@ export function auditClassification(a) {
   const automatedReviewer = AI_REVIEWER.test(reviewer);
   const authorCompiled = AUTHOR_COMPILED_KIND.test(explicitKind) || AUTHOR_COMPILED_KIND.test(reviewer);
   const negatedHuman = NEGATED_REVIEW_KIND.test(explicitKind) || /\bnot\s+(?:a\s+)?(?:human\s+)?peer\s+review\b/i.test(reviewer);
+  const negatedReview = negatedHuman || /\bnot[\s_-]+peer\b/i.test(explicitKind) || /\bnot\s+(?:a\s+)?peer\s+review\b/i.test(reviewer);
   const explicitAutomated = !authorCompiled && AUTOMATED_KIND.test(explicitKind);
   const kind = explicitKind || (authorCompiled ? 'author-compiled summary'
     : automatedReviewer ? 'automated model audit' : 'internal audit record');
   const automated = !authorCompiled && (explicitAutomated || automatedReviewer);
-  const human = !authorCompiled && !negatedHuman && !explicitAutomated
+  const human = !authorCompiled && !negatedReview && !explicitAutomated
     && (explicitKind ? HUMAN_AUDIT_KIND.test(explicitKind) : HUMAN_AUDIT_KIND.test(reviewer));
   const independence = explicitIndependence || 'not stated — not independent human peer review';
-  return { kind, independence, automated, human, authorCompiled };
+  return { kind, independence, automated, human, authorCompiled, negatedReview };
 }
 
-function verdictStatus(a) {
-  const verdict = String(a?.verdict || '')
-    .replace(/\b(?:NO[- ]?GO(?![A-Za-z])|ON\s+HOLD(?![A-Za-z])|HELD(?![A-Za-z-])|REJECT(?:ED)?|FAIL(?:ED)?|REVISE(?![A-Za-z]))[^.;\n]{0,80}?\b(?:closed|resolved|cleared|addressed|fixed|remediated)\b/gi, '');
-  return {
-    blocking: BLOCKING_VERDICT.test(verdict),
-    cleared: CLEARED_VERDICT.test(verdict),
-  };
+export function verdictStatus(a) {
+  const verdict = String(a?.verdict || '');
+  const blocking = BLOCKING_VERDICT.test(verdict);
+  const cleared = CLEARED_VERDICT.test(verdict);
+  const conditional = CONDITIONAL_VERDICT.test(verdict);
+  return { blocking, cleared: cleared && !blocking, conditional };
 }
 
 function chronologyKey(a, index) {
@@ -129,7 +133,7 @@ function chronologyKey(a, index) {
 // Sort by explicit date, then ISO date in round/path, then R-number, then
 // original array order. Legacy no-date records keep their declared order unless
 // another record carries a date.
-function chronologicalAudits(audits) {
+export function chronologicalAudits(audits) {
   const entries = (audits || []).map((a, index) => ({ a, index, key: chronologyKey(a, index) }));
   const anyDate = entries.some(e => e.key.date != null);
   entries.sort((x, y) => {
@@ -141,26 +145,24 @@ function chronologicalAudits(audits) {
   return entries.map(e => e.a);
 }
 
-// A later clean approval clears an earlier blocking round; a blocking round
-// always overrides approvals in the same verdict. The latest round wins.
-export function hasBlockingAudit(audits) {
-  let open = false;
-  for (const a of chronologicalAudits(audits)) {
-    const { blocking, cleared } = verdictStatus(a);
-    if (blocking) open = true;
-    else if (cleared && open) open = false;
-  }
-  return open;
+function sha256Bytes(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
 }
 
-function hasApprovalAudit(audits) {
-  return chronologicalAudits(audits).some(a => {
-    const { blocking, cleared } = verdictStatus(a);
-    return cleared && !blocking;
-  });
+// Explicit historical audit support:
+// - `historical: true` (or `status: "superseded"`) marks an audit of older
+//   manuscript bytes. Its `reviewed_manuscript_sha256` may differ from the
+//   current bytes; record the old revision in `reviewed_revision` and any
+//   reviewed PDF bytes in `reviewed_pdf_sha256`.
+// - `hash_status: "not-recorded"` + `reviewed_artifact` records an archive
+//   audit whose reviewed bytes hash was never recorded. It is listed but never
+//   counts as hash-bound support for MEASURED or accepted/published.
+// - Current governing records (not historical) must bind the current bytes.
+export function isHistoricalAudit(a) {
+  return Boolean(a && (a.historical === true || String(a.status || '').toLowerCase() === 'superseded'));
 }
 
-function reviewedAuditHash(a) {
+export function reviewedAuditHash(a) {
   if (!a || typeof a !== 'object') return null;
   if (a.reviewed_manuscript_sha256 != null) return a.reviewed_manuscript_sha256;
   if (a.reviewed_sha256 != null) return a.reviewed_sha256;
@@ -168,10 +170,58 @@ function reviewedAuditHash(a) {
   return null;
 }
 
-function validateAuditRecord(a, manuscriptBytes, { requireMetadata = false, requireHash = requireMetadata } = {}) {
-  for (const key of ['kind', 'independence', 'model', 'reviewer_model', 'prompt', 'prompt_note']) {
+export function auditHashStatus(a) {
+  if (!a || typeof a !== 'object') return 'not-recorded';
+  const declared = typeof a.hash_status === 'string' ? a.hash_status.trim().toLowerCase() : '';
+  if (declared) return declared;
+  return reviewedAuditHash(a) != null ? 'recorded' : 'not-recorded';
+}
+
+export function auditHashBoundToCurrent(a, currentSha256) {
+  if (isHistoricalAudit(a)) return false;
+  if (auditHashStatus(a) === 'not-recorded') return false;
+  const hash = reviewedAuditHash(a);
+  if (!hash || !/^[a-f0-9]{64}$/.test(String(hash))) return false;
+  return Boolean(currentSha256) && hash === currentSha256;
+}
+
+// A later clean approval can clear an earlier blocking round only when it is
+// bound to the current manuscript bytes (when a current hash is supplied). A
+// blocking verdict always overrides approvals in the same record; a late
+// NO-GO/HELD/REVISE always blocks regardless of same-string "resolved" wording.
+export function hasBlockingAudit(audits, { manuscriptBytes = null, manuscriptSha256 = null } = {}) {
+  const currentSha = manuscriptSha256 || (manuscriptBytes ? sha256Bytes(manuscriptBytes) : null);
+  let open = false;
+  for (const a of chronologicalAudits(audits)) {
+    const { blocking, cleared, conditional } = verdictStatus(a);
+    if (blocking) open = true;
+    else if (cleared && !conditional && open) {
+      if (!currentSha || auditHashBoundToCurrent(a, currentSha)) open = false;
+    }
+  }
+  return open;
+}
+
+function reviewedArtifactOk(a) {
+  return typeof a?.reviewed_artifact === 'string' && a.reviewed_artifact.trim().length > 0;
+}
+
+export function validateAuditRecord(a, manuscriptBytes, {
+  requireMetadata = false,
+  requireHash = requireMetadata,
+  allowUnboundHash = false,
+  resolvePrompt = null,
+  manuscriptSha256 = null,
+} = {}) {
+  for (const key of ['kind', 'independence', 'model', 'reviewer_model', 'prompt', 'prompt_note',
+    'reviewed_artifact', 'reviewed_revision', 'hash_status']) {
     if (a[key] != null) text(a[key], 'audit ' + key);
   }
+  if (a.reviewed_pdf_sha256 != null) {
+    check(/^[a-f0-9]{64}$/.test(text(a.reviewed_pdf_sha256, 'reviewed_pdf_sha256')), 'invalid reviewed PDF sha256');
+  }
+  const declaredHashStatus = typeof a.hash_status === 'string' ? a.hash_status.trim().toLowerCase() : '';
+  if (declaredHashStatus) check(['recorded', 'not-recorded'].includes(declaredHashStatus), 'invalid audit hash_status');
   if (a.prompt_sha256 != null) check(/^[a-f0-9]{64}$/.test(text(a.prompt_sha256, 'audit prompt_sha256')), 'invalid prompt sha256');
   if (a.provenance != null) {
     if (Array.isArray(a.provenance)) {
@@ -191,13 +241,32 @@ function validateAuditRecord(a, manuscriptBytes, { requireMetadata = false, requ
       text(a.provenance, 'audit provenance');
     }
   }
+  const currentSha = manuscriptSha256 || (manuscriptBytes ? sha256Bytes(manuscriptBytes) : null);
+  const historical = isHistoricalAudit(a);
+  const hashStatus = auditHashStatus(a);
   const hash = reviewedAuditHash(a);
+  if (declaredHashStatus === 'not-recorded') {
+    check(hash == null, 'hash_status not-recorded cannot include a reviewed manuscript hash');
+  }
+  if (reviewedArtifactOk(a) === false && declaredHashStatus === 'not-recorded') {
+    check(false, 'audit with hash_status not-recorded requires reviewed_artifact');
+  }
   if (hash != null) {
     check(/^[a-f0-9]{64}$/.test(text(hash, 'reviewed_manuscript_sha256')), 'invalid reviewed manuscript sha256');
-    if (manuscriptBytes) {
-      check(createHash('sha256').update(manuscriptBytes).digest('hex') === hash,
-        'audit reviewed manuscript hash does not match manuscript bytes');
+    if (currentSha && !historical) {
+      check(currentSha === hash, 'audit reviewed manuscript hash does not match manuscript bytes');
     }
+  }
+  if (a.prompt != null) {
+    relative(a.prompt);
+    check(a.prompt_sha256 != null, 'audit prompt requires prompt_sha256');
+    if (resolvePrompt) {
+      const bytes = resolvePrompt(a.prompt);
+      check(bytes != null, `audit prompt file not found: ${a.prompt}`);
+      check(sha256Bytes(bytes) === String(a.prompt_sha256), 'audit prompt_sha256 does not match prompt bytes');
+    }
+  } else if (a.prompt_sha256 != null) {
+    check(a.prompt_note != null, 'audit prompt_sha256 requires prompt or prompt_note');
   }
   const classification = auditClassification(a);
   const { kind, automated, human, authorCompiled } = classification;
@@ -218,7 +287,16 @@ function validateAuditRecord(a, manuscriptBytes, { requireMetadata = false, requ
     check(typeof a.kind === 'string' && a.kind.trim(), 'audit kind is required');
     check(typeof a.independence === 'string' && a.independence.trim(), 'audit independence is required');
     check(a.provenance != null, 'audit provenance is required');
-    if (requireHash) check(hash != null, 'audit reviewed_manuscript_sha256 is required');
+    if (hashStatus === 'not-recorded') {
+      if (!allowUnboundHash || declaredHashStatus === 'not-recorded') {
+        check(reviewedArtifactOk(a), 'audit with hash_status not-recorded requires reviewed_artifact');
+      }
+      if (requireHash && !allowUnboundHash) {
+        check(false, 'automated-model audit requires reviewed_manuscript_sha256');
+      }
+    } else if (requireHash) {
+      check(hash != null, 'audit reviewed_manuscript_sha256 is required');
+    }
     if (automated) {
       check((typeof a.model === 'string' && a.model.trim()) || (typeof a.reviewer_model === 'string' && a.reviewer_model.trim()),
         'automated-model audit requires model or reviewer_model');
@@ -228,35 +306,67 @@ function validateAuditRecord(a, manuscriptBytes, { requireMetadata = false, requ
         'automated-model audit with prompt requires prompt_sha256');
       check(!DECLARED_INDEPENDENT.test(explicitIndependence || ''),
         'automated-model audit cannot claim independent status');
+      if (hashStatus === 'not-recorded') {
+        check(allowUnboundHash, 'automated-model audit requires reviewed_manuscript_sha256');
+      }
     } else if (human) {
       check(DECLARED_INDEPENDENT.test(explicitIndependence || ''),
         'human/journal approval audit requires independent independence');
+      if (hashStatus === 'not-recorded') check(false, 'human/journal approval audit requires reviewed_manuscript_sha256');
     }
   }
+  return { classification, hashStatus, historical, hash };
 }
 
-function auditIsComplete(a, manuscriptBytes) {
+export function auditIsComplete(a, manuscriptBytes, options = {}) {
   try {
-    validateAuditRecord(a, manuscriptBytes, { requireMetadata: true });
+    validateAuditRecord(a, manuscriptBytes, { requireMetadata: true, ...options });
     return true;
   } catch {
     return false;
   }
 }
 
-function isHumanJournalApproval(a, manuscriptBytes) {
+export function isHumanJournalApproval(a, manuscriptBytes, options = {}) {
   const c = auditClassification(a);
-  if (!c.human || c.automated || c.authorCompiled) return false;
+  if (!c.human || c.automated || c.authorCompiled || c.negatedReview) return false;
   if (!JOURNAL_HUMAN_KIND.test(c.kind)) return false;
-  const { blocking, cleared } = verdictStatus(a);
-  if (blocking || !cleared) return false;
-  return auditIsComplete(a, manuscriptBytes);
+  if (isHistoricalAudit(a) || auditHashStatus(a) === 'not-recorded') return false;
+  const { blocking, cleared, conditional } = verdictStatus(a);
+  if (blocking || !cleared || conditional) return false;
+  const currentSha = options.manuscriptSha256
+    || (manuscriptBytes ? sha256Bytes(manuscriptBytes) : null);
+  if (currentSha ? !auditHashBoundToCurrent(a, currentSha) : !reviewedAuditHash(a)) return false;
+  return auditIsComplete(a, manuscriptBytes, { manuscriptSha256: currentSha, resolvePrompt: options.resolvePrompt, allowUnboundHash: false });
 }
 
-function supportsMeasuredAudit(a, manuscriptBytes) {
-  const { blocking, cleared } = verdictStatus(a);
-  if (blocking || !cleared) return false;
-  return auditIsComplete(a, manuscriptBytes);
+// MEASURED (Audited) requires a complete, cleared, non-conditional audit record
+// from a human or automated reviewer (never author-compiled, never a negated
+// "not peer review" record) whose reviewed hash is bound to the current
+// manuscript bytes.
+export function supportsMeasuredAudit(a, manuscriptBytes, options = {}) {
+  const c = auditClassification(a);
+  if (c.authorCompiled || c.negatedReview) return false;
+  if (!c.automated && !c.human) return false;
+  if (isHistoricalAudit(a) || auditHashStatus(a) === 'not-recorded') return false;
+  const { blocking, cleared, conditional } = verdictStatus(a);
+  if (blocking || !cleared || conditional) return false;
+  const currentSha = options.manuscriptSha256
+    || (manuscriptBytes ? sha256Bytes(manuscriptBytes) : null);
+  if (currentSha ? !auditHashBoundToCurrent(a, currentSha) : !reviewedAuditHash(a)) return false;
+  return auditIsComplete(a, manuscriptBytes, { manuscriptSha256: currentSha, resolvePrompt: options.resolvePrompt, allowUnboundHash: false });
+}
+
+// Validate an archive/model audit record that may honestly declare
+// hash_status: "not-recorded". Such a record can be displayed and validated
+// but never supports MEASURED or accepted/published.
+export function validateDisplayableAudit(a, { resolvePrompt = null } = {}) {
+  return validateAuditRecord(a, null, {
+    requireMetadata: true,
+    requireHash: false,
+    allowUnboundHash: true,
+    resolvePrompt,
+  });
 }
 
 // AI review/verification assistance must never appear under human peer-review
@@ -302,7 +412,8 @@ export function publicSafeManifest(m) {
 }
 
 // Revalidate snapshots on shallow builds. Verify bytes only in a full leaf checkout.
-export function validatePaper(m, { repo, subpath, proven, root, readBlob }) {
+export function validatePaper(m, { repo, subpath, proven, root, readBlob, manuscriptSha256: providedSha = null,
+  allowUnboundAutomated = false }) {
   check(m?.schema_version === 1, 'schema_version must be 1');
   check(!/(?:\/(?:Users|home)\/[^/]+\/|[A-Za-z]:[\\/]+Users[\\/])/i.test(JSON.stringify(m)), 'workstation path');
   check(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text(m.slug, 'slug')) && !isHeld(m.slug), 'invalid or held slug');
@@ -353,27 +464,62 @@ export function validatePaper(m, { repo, subpath, proven, root, readBlob }) {
   if (m.interactive_lab != null) check(/^\/labs\/[a-z0-9-]+(?:\/|\.html)$/.test(text(m.interactive_lab, 'interactive_lab')), 'interactive_lab');
   const measured = m.evidence_tiers.includes('MEASURED (Audited)');
   const accepted = ['accepted', 'published'].includes(m.status);
+  const currentSha = providedSha || (manuscriptBytes ? sha256Bytes(manuscriptBytes) : null);
+  const readPrompt = name => {
+    const rel = relative(name);
+    const tryRead = candidate => {
+      try {
+        if (readBlob) return readBlob(candidate);
+        if (!root) return null;
+        const full = path.join(fs.realpathSync(root), candidate);
+        if (!fs.existsSync(full) || fs.realpathSync(full) !== full || !fs.statSync(full).isFile()) return null;
+        return fs.readFileSync(full);
+      } catch {
+        return null;
+      }
+    };
+    const local = [subpath, rel].filter(Boolean).join('/');
+    const found = tryRead(local);
+    if (found != null) return found;
+    return tryRead(rel);
+  };
+  const hasFileAccess = Boolean(root || readBlob);
   const audits = array(m.audits, 'audits', measured);
   for (const a of audits) {
     check(a && typeof a === 'object' && !Array.isArray(a), 'audit record');
     for (const key of ['round','reviewer','verdict']) text(a?.[key], key);
     file(a.path, true);
-    const explicitAutomatedKind = typeof a.kind === 'string' && AUTOMATED_KIND.test(a.kind) && !AUTHOR_COMPILED_KIND.test(a.kind);
-    validateAuditRecord(a, manuscriptBytes, { requireMetadata: explicitAutomatedKind, requireHash: measured || accepted });
+    const c = auditClassification(a);
+    const explicitAutomatedKind = typeof a.kind === 'string' && a.kind.trim()
+      && AUTOMATED_KIND.test(a.kind) && !AUTHOR_COMPILED_KIND.test(a.kind);
+    const requiresMetadata = Boolean(explicitAutomatedKind || measured || accepted);
+    // Legacy records without an explicit kind are classified conservatively and
+    // cannot support measured/accepted without completed metadata. New/updated
+    // explicit automated audits and all measured/accepted manifests are strict.
+    const legacyUnbound = allowUnboundAutomated && c.automated && !measured && !accepted;
+    validateAuditRecord(a, manuscriptBytes, {
+      requireMetadata: requiresMetadata,
+      requireHash: legacyUnbound ? false : requiresMetadata,
+      allowUnboundHash: legacyUnbound,
+      resolvePrompt: hasFileAccess && a.prompt != null ? readPrompt : null,
+      manuscriptSha256: currentSha,
+    });
   }
   if (measured) {
     check(audits.length > 0, 'MEASURED (Audited) requires a public audit record');
-    check(audits.some(a => supportsMeasuredAudit(a, manuscriptBytes)),
+    check(!hasBlockingAudit(audits, { manuscriptBytes, manuscriptSha256: currentSha }),
+      'unresolved NO-GO/HELD/REVISE audit verdict blocks MEASURED (Audited)');
+    check(audits.some(a => supportsMeasuredAudit(a, manuscriptBytes, { manuscriptSha256: currentSha, resolvePrompt: hasFileAccess ? readPrompt : null })),
       'MEASURED (Audited) requires a public audit record with kind, independence, provenance, model (for automated audits) and a reviewed_manuscript_sha256 bound to the manuscript');
   }
   if (accepted) {
     check(audits.length > 0, `${m.status} status requires a recorded audit record`);
-    check(!hasBlockingAudit(audits), `unresolved NO-GO/HELD/REVISE audit verdict blocks ${m.status} status`);
-    const humanApproval = audits.some(a => isHumanJournalApproval(a, manuscriptBytes));
+    check(!hasBlockingAudit(audits, { manuscriptBytes, manuscriptSha256: currentSha }), `unresolved NO-GO/HELD/REVISE audit verdict blocks ${m.status} status`);
+    const humanApproval = audits.some(a => isHumanJournalApproval(a, manuscriptBytes, { manuscriptSha256: currentSha, resolvePrompt: hasFileAccess ? readPrompt : null }));
     const automatedOrCompiledApproval = audits.some(a => {
       const c = auditClassification(a);
       const { blocking, cleared } = verdictStatus(a);
-      return cleared && !blocking && (c.automated || c.authorCompiled);
+      return cleared && !blocking && (c.automated || c.authorCompiled || c.negatedReview);
     });
     if (!humanApproval && automatedOrCompiledApproval) {
       check(false, `${m.status} status requires a human/journal approval audit, not an automated-model or author-compiled approval`);

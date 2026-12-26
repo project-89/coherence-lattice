@@ -519,8 +519,8 @@ wireEquation('eq-anatomy-writeback');
       const bars = [
         { label: 'SmolLM2 Δθ (M1)', val: smMetrics?.dtheta?.roc_auc ?? 0.900, col: palette.green },
         { label: 'SmolLM2 ||w||/||x||', val: smMetrics?.rel_write_norm?.roc_auc ?? 0.897, col: palette.blue },
-        { label: 'Qwen3 Δθ (M1)', val: qwMetrics?.dtheta?.roc_auc ?? 0.755, col: palette.green },
-        { label: 'Qwen3 ||w||/||x||', val: qwMetrics?.rel_write_norm?.roc_auc ?? 0.757, col: palette.blue },
+        { label: 'Qwen3 Δθ (M1, top-10% WikiText)', val: qwMetrics?.dtheta?.roc_auc ?? 0.755, col: palette.green },
+        { label: 'Qwen3 ||w||/||x|| (top-10% WikiText)', val: qwMetrics?.rel_write_norm?.roc_auc ?? 0.757, col: palette.blue },
         { label: 'Qwen3 ||w|| raw', val: qwMetrics?.w_norm?.roc_auc ?? 0.706, col: palette.orange },
         { label: 'Demoted signed cos', val: qwMetrics?.signed_cos_rad?.roc_auc ?? 0.496, col: palette.burgundy },
       ];

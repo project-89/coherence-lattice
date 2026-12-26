@@ -98,7 +98,7 @@ export const labSymbols = {
     Bwhite: {
       name: 'B_white — Target Model Normalized Semantic Frame',
       pronounce: 'B whitened',
-      description: 'Even across completely different tokenizers (Qwen3 151,643 vocab vs R1-Distill-Llama-8B 128,000 vocab), anchor chunks share the same relative angles after whitening. Gate 18 Test 1 reaches 198/200 (99.0%) at pre-specified D=128 only; Test 2 (16K Q→chunk) is a confirmed negative, and post-hoc 100% is mid_hidden/whitened_sqrt only.',
+      description: 'Even across completely different tokenizers (Qwen3-8B 151,643 vocab vs DeepSeek-R1-Distill-Llama-8B 128,000 vocab), anchor chunks share the same relative angles after whitening. Gate 18 Test 1 reaches 198/200 (99.0%) at pre-specified D=128 only; Test 2 (16K Q→chunk) is a confirmed negative, and post-hoc 100% is mid_hidden whitening only (whitened_sqrt at D=109/256; whitened_full at D=256). Gates 19F/20B/23A/23B await public receipts — pending, not a verified hold.',
     },
   },
   "eq-ir-radar": {
@@ -203,7 +203,7 @@ export const labSymbols = {
     NCM: {
       name: 'Higham Nearest Correlation Matrix Cone',
       pronounce: '"N-C-M"',
-      description: 'Convex projection onto symmetric PSD matrices with unit diagonal; matches Nematic Lohe at CKA = 0.9991.',
+      description: 'Convex projection onto symmetric PSD matrices with unit diagonal; reported empirical CKA = 0.9991 vs Nematic Lohe (measured comparison, not an algebraic identity; external receipt not in the public archive).',
       link: '/curriculum/sections/svd-procrustes.html',
       linkLabel: 'Built in SVD & Procrustes →',
     },

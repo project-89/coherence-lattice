@@ -289,7 +289,7 @@ import {
 
       ctx.fillStyle = obs.textSoft;
       ctx.font = '10px "SF Mono", monospace';
-      ctx.fillText('Separate benchmark: CKA = 0.9991', rx + 16, ry + rh - 20);
+      ctx.fillText('Reported benchmark: CKA = 0.9991 (empirical; external receipt)', rx + 16, ry + rh - 20);
 
       if (readout) {
         readout.textContent = `γ_nem = ${gamma.toFixed(1)} · PR(Z) = ${m.pr.toFixed(2)} · |LHS − RHS| = ${m.absErr.toExponential(2)} (Float64 O(N²) summation roundoff; analytic identity = 0)`;

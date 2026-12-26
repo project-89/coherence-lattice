@@ -8,7 +8,7 @@
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/the_platonic_manifold/",
   "status_class": "preliminary",
-  "status_label": "Scaling and name-only steering · PRELIMINARY / EXPLORATORY · Insertion · MEASURED (Audited)",
+  "status_label": "Scaling and name-only steering · PRELIMINARY / EXPLORATORY · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW; REVIEWED HASH NOT RECORDED) · Insertion",
   "title": "The Platonic Manifold",
   "subtitle": "What does Plato’s Key open?",
   "plain_hook": "Do language models invent their shared geometry or discover it in language? We built a map from English with coupled oscillators on a CPU. After fitting an alignment, it matched 1,791 of 2,000 test tokens to their counterparts in GPT-2 on the first try.",
@@ -38,7 +38,7 @@
     {
       "label": "Frozen-key settling",
       "value": "0.171 ms",
-      "note": "MEASURED (Audited) · Settling time per new sentence averaged over a batch of 600 on a separate 128-dimensional map. All 1,400 original positions stayed fixed."
+      "note": "PRELIMINARY / EXPLORATORY · Settling time per new sentence averaged over a batch of 600 on a separate 128-dimensional map. All 1,400 original positions stayed fixed. Source audit files are author-commissioned model audits and do not record a reviewed manuscript hash; no MEASURED (Audited) claim is made."
     },
     {
       "label": "Target answer · 256 dimensions",
@@ -83,7 +83,6 @@
   "evidence_tiers": [
     "PROVEN (Lean 4)",
     "ALGEBRAIC IDENTITY",
-    "MEASURED (Audited)",
     "PRELIMINARY / EXPLORATORY",
     "FALSIFIED / RETIRED"
   ]

@@ -303,7 +303,7 @@
     "try": "Perturb token 11. Compare its change across the two runs with the largest change through token 7. Now set repulsion to zero and compare both curves.",
     "predict": "Which earlier positions must stay identical if each reads only the past and present?",
     "misconception": "Passing a future leakage check means the architecture works as a language model.",
-    "correction": "The check tests one direction of information flow. The wider Gate 19C experiment missed its targets, and the architecture remains on hold.",
+    "correction": "The check tests one direction of information flow. The wider Gate 19C experiment missed its targets, and the architecture remains pending public receipts — not a verified hold; Gates 19F/20B/23A/23B have no public receipts in this checkout.",
     "challenge": "Could a reader keep more of the early words distinct while matching the memory and time budget of a simpler reader?",
     "activity": "fig-causal-prefix"
   },

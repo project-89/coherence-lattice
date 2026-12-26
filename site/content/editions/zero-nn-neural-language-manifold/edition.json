@@ -15,12 +15,12 @@
     }
   ],
   "editorial": {
-    "status_label": "PROVEN (69 Lean) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW) · PRELIMINARY / EXPLORATORY",
+    "status_label": "PROVEN (69 Lean) · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW; REVIEWED HASH NOT RECORDED) · PRELIMINARY / EXPLORATORY",
     "status_class": "proven",
     "notices": [
       {
         "heading": "AI-assisted audit provenance — not independent human peer review",
-        "body": "The archived manuscript's '29 verbatim independent Cold Adversarial Audit reports' and 'MEASURED (Audited)' labels refer to author-commissioned automated model audits, not independent human peer review; no journal acceptance is recorded. Public portal audit records linked for Paper 8 are automated model audits by Claude Opus 5.5 (R3) and Cold Neon Xhigh (R3 and Pilot L2), and the experiments tree also contains later Codex GPT-6.3 Astra audits. The linked reviewed_manuscript_sha256 matches the archived MANUSCRIPT.md sha256 f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c; its bytes are unchanged."
+        "body": "The archived manuscript's '29 verbatim independent Cold Adversarial Audit reports' and 'MEASURED (Audited)' labels refer to author-commissioned automated model audits, not independent human peer review; no journal acceptance is recorded. Public portal audit records linked for Paper 8 are automated model audits by Claude Opus 5.5 (R3) and Cold Neon Xhigh (R3 and Pilot L2), and the experiments tree also contains later Codex GPT-6.3 Astra audits. These audits are conditional PASS WITH MINOR CAVEATS / APPROVE WITH CAVEATS with open P1 fixes and no closure audit. None of the source audit files records a reviewed manuscript hash: the linked records are hash_status not-recorded and are not hash-bound to the archived MANUSCRIPT.md sha256 f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c. They are listed for provenance only, and the empirical claims remain PRELIMINARY / EXPLORATORY (not MEASURED (Audited))."
       },
       {
         "heading": "Audit count and 13-receipt reproducer caveats",

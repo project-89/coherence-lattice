@@ -363,7 +363,7 @@ console.log('\n\x1b[1m[math test 4] Interactive color-coded equations & pronunci
   const ecoPath = path.join(EXPLORABLE, 'src/data/ecosystem_sync.json');
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : null;
   check(
-    'ecosystem_sync.json synced cleanly with lean_foundation.json, 7 repos, PROGRAM_MAP & OPEN_PROBLEMS',
+    'ecosystem_sync.json synced cleanly with lean_foundation.json, 10 repos, PROGRAM_MAP & OPEN_PROBLEMS',
     Boolean(
       eco &&
         eco.lean_summary?.node_count === leanDataForPapers.meta.node_count &&

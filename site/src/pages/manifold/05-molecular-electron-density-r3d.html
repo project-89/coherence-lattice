@@ -99,7 +99,7 @@
           <option value="r3d_gates">R3D v0 T1–T7 Physics Gates</option>
         </select>
       </div>
-      <button type="button" data-e7c-view="e7c_llms" class="primary">E7c Steering (34.68%)</button>
+      <button type="button" data-e7c-view="e7c_llms" class="primary">E7c Steering (34.68%; 143-mol kNN-10 62.24%)</button>
       <button type="button" data-e7c-view="r3d_gates">R3D Gates (T1–T7)</button>
     </div>
     <figcaption>
@@ -154,7 +154,7 @@
         <tr>
           <td><strong>E7c <code>H-E7c.1</code>: Pure-SMILES $\to$ 5 LLMs</strong></td>
           <td><span class="status-pill measured">MEASURED</span> <span class="status-pill proven">Q* PROVEN</span></td>
-          <td>$34.68\%$ vs. $2.03\%$ Haar ($+32.66\text{ pp}$, $4/5$ LLMs $p &lt; 0.0006$); 79 live pairs / 395 interventions from the 408-drug dataset</td>
+          <td>$34.68\%$ vs. $2.03\%$ Haar ($+32.66\text{ pp}$, $4/5$ LLMs $p &lt; 0.0006$); 79 live pairs / 395 interventions from the 408-drug dataset (zero-LLM 2D-physics kNN-10 baseline 62.24% on the 143-molecule no-twin test set; no matched 79-pair zero-LLM comparison)</td>
           <td>Zero-NN 2D graph features steer held-out drug classes (143 held-out test molecules: 203 train / 62 val / 143 test). <strong>Caveat:</strong> zero-LLM 2D-physics kNN-10 scores 62.24% on the 143-molecule no-twin test set; the 79 live pairs have not been compared against a matched zero-LLM baseline. Aligned via <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code> &rarr;</a></td>
         </tr>
         <tr>

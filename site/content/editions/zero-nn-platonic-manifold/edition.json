@@ -36,12 +36,12 @@
     }
   ],
   "editorial": {
-    "status_label": "PROVEN (Lean 4) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW) · PRELIMINARY / EXPLORATORY",
+    "status_label": "PROVEN (Lean 4) · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW; REVIEWED HASH NOT RECORDED) · PRELIMINARY / EXPLORATORY",
     "status_class": "proven",
     "notices": [
       {
         "heading": "AI-assisted audit provenance — not independent human peer review",
-        "body": "The archived manuscript's independent-audit claims refer to author-commissioned automated model audits: Claude Opus was used for the E6 v4 and E7a–b audits, and Claude Fable 5.2 for the five-family Pareto and spectral-duality audits. These are automated model reviews, not independent human peer review; no journal acceptance or independent human referee report is recorded. The E6 v4 Opus audit also notes that its session lacked filesystem tools, so some lock and isolation checks were author-verified. The archived MANUSCRIPT.md sha256 is 9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec, matching the linked public audit record's reviewed_manuscript_sha256; its bytes are unchanged."
+        "body": "The archived manuscript's independent-audit claims refer to author-commissioned automated model audits, not independent human peer review; no journal acceptance or independent human referee report is recorded. The Fable 5.2 audit file records Round-3 CONDITIONAL PASS and a later Round-4 verification confirmation PASS (0 P0 / 0 P1 / 2 P2). Claude Opus 5.5 produced conditional-pass E6 v4 and E7 audits whose sessions lacked filesystem tools, so hashes, timestamps and code were not checked; E7a, H-E7b.1 and H-E7c.2 did not pass. None of the source audit files records a reviewed manuscript hash. The archived MANUSCRIPT.md sha256 is 9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec, but the public audit records are hash_status not-recorded and are not hash-bound to these bytes, so they are listed for provenance only and the empirical claims remain PRELIMINARY / EXPLORATORY (not MEASURED (Audited))."
       }
     ]
   },
