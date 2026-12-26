@@ -15,8 +15,8 @@ init-theory:
 	git submodule update --init --recursive foundation
 
 init-lohecore:
-	@echo "lohecore is on hold (Gates 19F/20B/23A) and is not a git submodule; nothing to initialize."
-	@echo "Its historical architecture remains as a read-only honest-gate ledger in the portal archive."
+	@echo "lohecore is a private standalone project (not a git submodule); Gates 19F/20B/23A/23B have no public v2 receipts, so status is unresolved/pending-evidence, not a verified hold."
+	@echo "Its historical architecture remains as a read-only evidence ledger in the portal archive."
 
 init-all:
 	git submodule update --init --recursive
