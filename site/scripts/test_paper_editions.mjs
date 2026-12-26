@@ -31,7 +31,9 @@ const manifest = { schema_version:1,repo:source.repo,subpath:dir,slug,title:'A c
   lean_theorems:[proof],evidence_tiers:['PROVEN (Lean 4)','MEASURED (Audited)','FALSIFIED / RETIRED'],
   honest_negatives:['No lift above the matched control.'],reproducer:dir+'/verify.py',
   receipts:[{path:'results/negative.json',sha256:digest(raw)}],
-  audits:[{path:'audits/r1.md',round:'R1',reviewer:'C. Reviewer',verdict:'ACCEPT'}],
+  audits:[{path:'audits/r1.md',round:'R1',reviewer:'C. Reviewer',verdict:'ACCEPT',
+    kind:'human-peer-review',independence:'independent',provenance:'fixture review',
+    reviewed_manuscript_sha256:'253d574bd1dfabe2605792885a55bddafb155fc22bc1d6bda6dedfb457613219'}],
 };
 function tree(changes={},omit=[]) {
   const files = new Map([

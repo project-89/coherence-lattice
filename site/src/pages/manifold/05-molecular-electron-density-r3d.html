@@ -154,8 +154,8 @@
         <tr>
           <td><strong>E7c <code>H-E7c.1</code>: Pure-SMILES $\to$ 5 LLMs</strong></td>
           <td><span class="status-pill measured">MEASURED</span> <span class="status-pill proven">Q* PROVEN</span></td>
-          <td>$34.68\%$ vs. $2.03\%$ Haar ($+32.66\text{ pp}$, $4/5$ LLMs $p &lt; 0.0006$)</td>
-          <td>Zero-NN 2D graph features steer held-out drug classes ($n=79$); aligned via <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code> &rarr;</a></td>
+          <td>$34.68\%$ vs. $2.03\%$ Haar ($+32.66\text{ pp}$, $4/5$ LLMs $p &lt; 0.0006$); 79 live pairs / 395 interventions from the 408-drug dataset</td>
+          <td>Zero-NN 2D graph features steer held-out drug classes (143 held-out test molecules: 203 train / 62 val / 143 test). <strong>Caveat:</strong> zero-LLM 2D-physics kNN-10 scores 62.24% on the 143-molecule no-twin test set; the 79 live pairs have not been compared against a matched zero-LLM baseline. Aligned via <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"><code>orthogonal_procrustes_optimal</code> &rarr;</a></td>
         </tr>
         <tr>
           <td><strong>E7c <code>H-E7c.2</code> &amp; <code>classcent_g10</code></strong></td>
@@ -187,7 +187,7 @@
 
   <div class="flag-callout">
     <span class="flag-label">Honest Boundary</span>
-    <strong>Quarantine &amp; Label-Informed Separation:</strong> The legacy 2025 electron-density stack is formally <strong>quarantined</strong> ($6$ P0, $14$ P1 defects) and replaced from scratch by clean-room <code>R3D v0</code> (verified on $T_1\text{–}T_7$, with the 408-molecule E7c comparison benchmark tracked via <code>e7c_benchmark.status</code>). On <code>E7c</code> 2D graphs, <code>H-E7c.1</code> passes cleanly ($34.68\%$ vs. $2.03\%$), whereas <code>H-E7c.2</code> is inconclusive and <code>classcent_g10</code> ($41.01\%$) is explicitly flagged as <em>label-informed</em>. The Paper 02 archive edition is the <strong>PRELIMINARY / EXPLORATORY</strong> findings report v3.1.1; R3D v3.2 is not in the Paper 2 draft and has only a Lean formal audit, not an empirical audit, and no closure audit of the final post-audit bytes is recorded.
+    <strong>Quarantine &amp; Label-Informed Separation:</strong> The legacy 2025 electron-density stack is formally <strong>quarantined</strong> ($6$ P0, $14$ P1 defects) and replaced from scratch by clean-room <code>R3D v0</code> (verified on $T_1\text{–}T_7$, with the 408-molecule E7c comparison benchmark tracked via <code>e7c_benchmark.status</code>). On <code>E7c</code> 2D graphs, <code>H-E7c.1</code> passes $34.68\%$ vs. $2.03\%$ Haar on 79 live pairs / 395 interventions (5 recipients) drawn from the 408-drug dataset; the held-out test set has 143 molecules (203 train / 62 val / 143 test). A zero-LLM 2D-physics kNN-10 baseline scores 62.24% on the 143-molecule no-twin test set, and no matched 79-pair zero-LLM comparison is available, so the live steering advantage over a simple 2D baseline remains unresolved. <code>H-E7c.2</code> is inconclusive and <code>classcent_g10</code> ($41.01\%$) is explicitly flagged as <em>label-informed</em>. The Paper 02 archive edition is the <strong>PRELIMINARY / EXPLORATORY</strong> findings report v3.1.1; R3D v3.2 is not in the Paper 2 draft, and its Fable item is a Lean formal audit only, not an empirical v3.2 paper audit (a separate Coherence Capital Lohe benchmark evaluated the R3D v3.2 Cohort B split); no closure audit of the final post-audit bytes is recorded.
   </div>
 </section>
 

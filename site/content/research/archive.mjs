@@ -17,6 +17,7 @@ const cards = {
   'zero-nn-platonic-manifold': [
     'Why does a term in a learning rule also appear in the geometry of oscillators?',
     ['Second-order term', identity], ['Lean 4 InfoNCE–Lohe equivalence', proven],
+    ['Empirical benchmarks and live 5-LLM steering', exploratory],
   ],
   '3d-molecular-resonance': [
     'What can a cloud of electrons tell us that a drawing of a molecule might miss?',
@@ -45,7 +46,7 @@ const cards = {
   ],
   'geometry-of-consciousness': [
     'What can a small disturbance reveal about a mind that a still picture misses?',
-    ['Conscious experience', 'HYPOTHESIS'], ['Passive test', 'FALSIFIED / RETIRED'],
+    ['Conscious experience', 'HYPOTHESIS'], ['Passive test (unresolved; not formally fired)', hypothesis],
     ['Simulated responses', exploratory],
   ],
   'coherence-lattice-physics-cosmology': [
@@ -59,6 +60,7 @@ const cards = {
   'zero-nn-neural-language-manifold': [
     'Which patterns in brain recordings line up with speech or text, and where does the comparison break down?',
     ['Signal comparisons', exploratory], ['Lean 4 brain-language theorems', proven],
+    ['Empirical brain-language benchmarks (public automated audit records)', measured],
   ],
   'pure-physics-low-ppl-text-geometry': [
     'How well can a geometric map predict the next piece of a sentence?',
@@ -66,15 +68,15 @@ const cards = {
   ],
   '07b-living-4d-simplicial-gravity': [
     'Can a changing network of small geometric cells reproduce features of gravity?',
-    ['Gravity model', exploratory],
+    ['Gravity model', exploratory], ['Lean 4 theorem foundations', proven],
   ],
   '07c-living-vacuum-cosmology-axion-leptogenesis': [
     'How would a model with a changing vacuum fare across the history of the universe?',
-    ['Cosmological model', exploratory],
+    ['Cosmological model', exploratory], ['Lean 4 theorem foundations', proven],
   ],
   '07d-living-gauge-unification-closure': [
     'How far can one lattice model connect the strengths of forces at different scales?',
-    ['Unification model', exploratory],
+    ['Unification model', exploratory], ['Lean 4 theorem foundations', proven],
   ],
 };
 
@@ -82,41 +84,98 @@ const cards = {
 // Paths are relative to the pinned source repository; reviewer kind and
 // independence are explicit so automated model reviews are not mistaken for
 // independent human peer review.
-const auditRecord = (round, reviewer, verdict, path) => ({
+const promptNote = 'Reviewer prompt/context is not archived in the pinned source repository; the public audit file is the record.';
+const auditRevision = 'f9992cb00b1ab94b81915a81be7fa46c788b536b';
+const auditRecord = (round, reviewer, verdict, path, metadata = {}) => ({
   round, reviewer, verdict, path,
   kind: 'automated-model-audit',
-  independence: 'automated / internal record — NOT independent human peer review',
+  independence: 'internal/author-commissioned',
+  provenance: [
+    `public source audit file: ${path}`,
+    'author-commissioned automated model review; NOT independent human peer review',
+  ],
+  prompt_note: promptNote,
+  revision: auditRevision,
+  ...metadata,
 });
 const audits = new Map([
   ['the-platonic-manifold', [
     auditRecord('Adversarial audit (2026-12-09)',
       'Cold-start adversarial referee (AI-assisted public record)',
       'FAIL — 5 blockers, 9 majors; remediation required',
-      'audits/ADVERSARIAL_AUDIT_THE_PLATONIC_MANIFOLD_2026-12-09.md'),
+      'audits/ADVERSARIAL_AUDIT_THE_PLATONIC_MANIFOLD_2026-12-09.md', {
+        model: 'cold-start adversarial AI referee (model not named in audit file)',
+        reviewed_manuscript_sha256: '6e306f35b9f62ad2c516ac19df0435d14bd80e62bbfd087297ab61607a83acf9',
+        status: 'blocking',
+      }),
     auditRecord('Audit & remediation log (2026-12-10)',
       'Multi-model AI review passes (Opus 5.5 / Fable 5.2 / quantitative integrity audit)',
-      'v1.1.0 remediation log recorded; not independent human peer review',
-      'audits/AUDIT_THE_PLATONIC_MANIFOLD_V1_1_0_REMEDIATION_2026-12-10.md'),
+      'v1.1.0 remediation log recorded; findings addressed; final verification checklist PASS (reproduce.py 5/5; build/tests 79/79) — automated record, not independent human re-audit',
+      'audits/AUDIT_THE_PLATONIC_MANIFOLD_V1_1_0_REMEDIATION_2026-12-10.md', {
+        model: 'Fable 5.2 cross-check + Opus 5.5 / Quantitative Integrity Auditor',
+        reviewed_manuscript_sha256: '6e306f35b9f62ad2c516ac19df0435d14bd80e62bbfd087297ab61607a83acf9',
+        closure: 'remediated',
+      }),
+  ]],
+  ['zero-nn-platonic-manifold', [
+    auditRecord('Paper 1 R1–R3 adversarial audit', 'Claude Fable 5.2 (automated model audit)',
+      'Round-3 CONDITIONAL PASS (0 P0 / 2 P1 / 12 P2; R1/R2 in record)',
+      'audits/FABLE_AUDIT_PAPER1_v2_2026-11-29.md', {
+        model: 'Claude Fable 5.2',
+        reviewed_manuscript_sha256: '9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec',
+      }),
   ]],
   ['living-platonic-dynamics', [
     auditRecord('Paper 3 R1–R3 audit', 'Fable 5.2 (automated model audit)',
       'R3 PASS (0 P0 / 0 P1 / 3 P2; R1/R2 in record)',
-      'audits/FABLE_AUDIT_PAPER3_v1_2026-11-29.md'),
+      'audits/FABLE_AUDIT_PAPER3_v1_2026-11-29.md', {
+        model: 'Claude Fable 5.2',
+        reviewed_manuscript_sha256: '6f15d3f02b5f5eab3d47b21d03d7d658ef603e614d9ec8cc97252e4d9716b275',
+      }),
   ]],
   ['coherence-capital-gauge-atlas', [
     auditRecord('Paper 4 R2 verification audit', 'Claude Opus 5.5 (automated model audit)',
       'R2 PASS (0 P0 / 0 P1; R1 P1s closed)',
-      'audits/OPUS_AUDIT_PAPER4_v1_R2_2026-11-30.md'),
+      'audits/OPUS_AUDIT_PAPER4_v1_R2_2026-11-30.md', {
+        model: 'Claude Opus 5.5',
+        reviewed_manuscript_sha256: '794bf3a77be21b6a8af087ba3ac3feb080ab4eb8bec7b2fd53dce72313e76fdf',
+      }),
   ]],
   ['geometric-extraction-gauge-capital', [
     auditRecord('Paper 5 R1→R2 audit', 'Cold Neon Xhigh (automated model audit)',
       'R2 PASS (0 P0 / 0 P1 / 0 P2)',
-      'audits/NEON_XHIGH_AUDIT_PAPER5_2026-12-01.md'),
+      'audits/NEON_XHIGH_AUDIT_PAPER5_2026-12-01.md', {
+        model: 'Cold Neon Xhigh',
+        reviewed_manuscript_sha256: '6094f6339777a4ac5a49e5fccc1f19085d13baca4b64a588f8d6464da7c85334',
+      }),
   ]],
   ['cross-company-stage-s3-transplant', [
     auditRecord('Paper 6 R3 final sign-off audit', 'Claude Opus 5.5 (automated model audit)',
       'R3 PASS (0 P0 / 0 P1 / 0 P2)',
-      'audits/OPUS_AUDIT_PAPER6_2026-12-01.md'),
+      'audits/OPUS_AUDIT_PAPER6_2026-12-01.md', {
+        model: 'Claude Opus 5.5',
+        reviewed_manuscript_sha256: 'd36daef2676e8ce420c2174ec1bab7e83a4657ab19514ae431cc0304d36e0908',
+      }),
+  ]],
+  ['zero-nn-neural-language-manifold', [
+    auditRecord('Paper 8 R3 adversarial audit', 'Claude Opus 5.5 (automated model audit)',
+      'Round-3 PASS WITH MINOR CAVEATS (conditional; no P0; 5 P1 wording/labeling fixes)',
+      'experiments/zero_nn_eeg_manifold/audits/OPUS55_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md', {
+        model: 'Claude Opus 5.5',
+        reviewed_manuscript_sha256: 'f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
+      }),
+    auditRecord('Paper 8 R3 independent audit', 'Cold Neon Xhigh (automated model audit)',
+      'Round-3 PASS WITH MINOR CAVEATS (all Round-2 P0 closed; 4 P1 issues)',
+      'experiments/zero_nn_eeg_manifold/audits/NEON_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md', {
+        model: 'Cold Neon Xhigh',
+        reviewed_manuscript_sha256: 'f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
+      }),
+    auditRecord('Paper 8 Pilot L2 audit', 'Cold Neon Xhigh (automated model audit)',
+      'APPROVE WITH CAVEATS (0 P0 · 6 P1 · 5 P2)',
+      'experiments/zero_nn_eeg_manifold/audits/NEON_ADVERSARIAL_AUDIT_PILOT_L2_2026-12-06.md', {
+        model: 'Cold Neon Xhigh',
+        reviewed_manuscript_sha256: 'f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c',
+      }),
   ]],
 ]);
 
@@ -140,7 +199,7 @@ export function archiveNote(paper) {
 
 // Each clarification accompanies one exact historical text. A revision
 // needs a new reading. No archival wording carries over to submissions.
-export const mindV4 = '4c4ca18e1c446dd4234daded9128e0a467587003c507d30a65ed88e976bd722a';
+export const mindV4 = 'd88b1bb4dfcaf2ec5a971eca2f7447bcf56c0fb41a82d383b4a0ecc1aa312205';
 const sourceNotes = new Map([
   // zero-nn-platonic-manifold
   ['9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec',

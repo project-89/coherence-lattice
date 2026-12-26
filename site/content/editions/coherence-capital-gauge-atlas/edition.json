@@ -42,6 +42,20 @@
       "path": "papers/04_coherence_capital_gauge_atlas/figures/fig4_fiber_bundle_50k_and_compositional_closure.png"
     }
   ],
+  "editorial": {
+    "status_label": "PROVEN (Lean 4) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW)",
+    "status_class": "proven",
+    "notices": [
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The archived manuscript's 'Independent Audit Provenance' and PASS labels refer to author-commissioned automated model audits: Claude Opus 5.5 (Track A and Paper 4 R2) and Claude Fable 5.2 (Track B and Coherence Capital Lohe), not independent human peer review; no journal acceptance is recorded. The archived MANUSCRIPT.md sha256 is 794bf3a77be21b6a8af087ba3ac3feb080ab4eb8bec7b2fd53dce72313e76fdf, matching the linked public audit record's reviewed_manuscript_sha256; its bytes are unchanged."
+      },
+      {
+        "heading": "Post-hoc 82.14 MKN-4 reference and Track B scope caveats",
+        "body": "The manuscript labels the true recursive Chen–Goodman MKN-4 82.14 PPL reference as post-hoc, computed by Claude Opus 5.5 R1; it appears in no results JSON and no recursive MKN-4 code is archived (generate_figures.py hardcodes it). The preregistered H12 comparison is against the non-standard 4-gram MKN baseline 85.65 → 76.51 PPL. Treat 82.14 as an unreceipted post-hoc audit-computed reference. Track B's 100%/50% non-commutativity result is scoped to token-tied linear recurrences with shared linear readout; its 30.0% Depth-2 role binding has 40-way Joint 0.0% on test_d2 (0.8% on test_d1) and spans 3 banks without a span-deletion-only control, and its comparators mostly sit at or below chance."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0.1",

@@ -42,6 +42,16 @@
       "path": "papers/05_geometric_extraction_gauge_capital/figures/fig4_sharp_phase_boundaries_and_bundle_scaling.png"
     }
   ],
+  "editorial": {
+    "status_label": "PROVEN (Lean 4) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW)",
+    "status_class": "proven",
+    "notices": [
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The archived manuscript's 'independently audited PASS' provenance refers to author-commissioned automated model audits by Cold Neon Xhigh (R2), with pre-run review of EXP-NEXT-13 by Cold Neon Xhigh and Claude Opus 5.5. These are automated model audits, not independent human peer review; no journal acceptance is recorded. The archived MANUSCRIPT.md sha256 is 6094f6339777a4ac5a49e5fccc1f19085d13baca4b64a588f8d6464da7c85334, matching the linked public audit record's reviewed_manuscript_sha256; its bytes are unchanged."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0.0",

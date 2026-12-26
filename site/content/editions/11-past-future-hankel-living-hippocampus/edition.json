@@ -25,7 +25,7 @@
       },
       {
         "heading": "Automated and author-compiled audits are not independent human peer review",
-        "body": "The audit log is an author-compiled summary and the R1/R2 audits were performed by an automated review model (Codex GPT-6.3 Astra) as internal automated_review_assistance and internal_verification. This is explicitly NOT independent human peer review. Internal manuscript/PDF labels such as 'Astra R1 PASS', 'Astra R2 PASS' or 'Astra R2 GO' describe those automated-model outputs, not peer review, journal acceptance, or a closed audit."
+        "body": "The audit log is an author-compiled summary and the R1/R2 audits were performed by an automated review model (Codex GPT-6.3 Astra) as internal automated_review_assistance and internal_verification. This is explicitly NOT independent human peer review. Internal manuscript/PDF labels such as 'Astra R1 PASS', 'Astra R2 PASS' or 'Astra R2 GO', and the MANUSCRIPT.md §7 statement that every table, p-value, and figure 'can be independently verified', describe those automated-model outputs and manuscript claims, not peer review, journal acceptance, or a closed audit. The preserved MANUSCRIPT.md and main.pdf reading copies still embed these labels and statements; they are not peer-reviewed."
       },
       {
         "heading": "Corrected flagship self-citation title",
@@ -38,6 +38,10 @@
       {
         "heading": "Reproducer narrower than the manuscript's verification claim",
         "body": "reproduce.py verifies the 10 committed receipt SHA-256 hashes, checks for workstation path leaks, recomputes selected summary metrics and exact Holm p-values from receipt rows, and can optionally replay dry runs and regenerate figures. It does not rerun live GPU inference, does not retain the validation corpus, and does not independently recompute every table cell, p-value, or figure claim in the manuscript; the claim of verification of every table, p-value and figure overstates the available evidence."
+      },
+      {
+        "heading": "Offline PDF and reading copy preserve embedded audit labels",
+        "body": "This edition's preserved offline PDF (main.pdf) and reading copy (MANUSCRIPT.md) keep their original archived bytes, including embedded 'Astra R1 PASS', 'Astra R2 PASS', 'Astra R2 GO', and 'independently verified' wording. They are not peer-reviewed versions, and no R3 closure audit, raw H2/H3 rows, or validation corpus is retained. Readers encountering those embedded labels in the PDF or offline reading copy should apply the NO-GO/open-audit, byte-postdating, and reproducer-scope qualifications in these portal notices."
       }
     ]
   },
@@ -122,8 +126,8 @@
         "name": "Codex GPT-6.3 Astra",
         "github": "",
         "roles": [
-          "peer_reviewer",
-          "verifier"
+          "internal AI review assistance (NOT independent peer review)",
+          "internal AI verification assistance (NOT independent peer review)"
         ]
       }
     ],
@@ -174,19 +178,31 @@
         "round": "Pre-Lock Process Log (ZN-H1, ZN-H2, ZN-H3)",
         "reviewer": "Codex GPT-6.3 Astra (reasoningEffort=high) — author-compiled summary",
         "verdict": "Pre-lock R1/R2 code audit log; empirical receipts retain tier PRELIMINARY / EXPLORATORY",
-        "path": "audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md"
+        "path": "audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md",
+        "kind": "author-compiled summary",
+        "independence": "not stated — not independent human peer review"
       },
       {
         "round": "Paper 11 R1 (Cold-Start Manuscript & Numbers Audit)",
         "reviewer": "Codex GPT-6.3 Astra (reasoningEffort=high)",
         "verdict": "NO-GO pending 6 P1 reporting/scope corrections (0 P0; 21/21 Lean PASS; 10/10 receipts PASS)",
-        "path": "audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md"
+        "path": "audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md",
+        "kind": "automated model audit",
+        "independence": "not stated — not independent human peer review",
+        "model": "Codex GPT-6.3 Astra (reasoningEffort=high)",
+        "provenance": "source audit record: audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md",
+        "prompt_note": "Prompt not retained in archived manifest; see source audit record."
       },
       {
         "round": "Paper 11 R2 (Bounded Verification Audit)",
         "reviewer": "Codex GPT-6.3 Astra (reasoningEffort=high)",
         "verdict": "NO-GO pending final P1-2 formal normalization/witness text correction (0 P0; 11/12 R1 items verified closed; 10/10 receipts, 11/11 tests, H1/H2/H3 parity PASS; no further broad audit warranted; final P1-2 and 2 P2 fixes applied before commit)",
-        "path": "audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md"
+        "path": "audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md",
+        "kind": "automated model audit",
+        "independence": "not stated — not independent human peer review",
+        "model": "Codex GPT-6.3 Astra (reasoningEffort=high)",
+        "provenance": "source audit record: audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md",
+        "prompt_note": "Prompt not retained in archived manifest; see source audit record."
       }
     ]
   },

@@ -366,10 +366,10 @@ export const THEOREM_META = {
     ],
   },
   'Foundation.Rung0.WorkingContextDelayedCredit.forwardElig_terminal_credit_eq_reverse_sum': {
-    plain: 'Frontier delayed-credit identity: forward exponential eligibility traces sum to a backward discounted credit signal—explaining why passive decay falsifies in d411 at Δ = 32.',
+    plain: 'Frontier delayed-credit identity: forward exponential eligibility traces sum to a backward discounted credit signal. d411 v3 is FALSIFIED history (its TEMPORAL-1 exactness gate failed on seed 627 at init, 19/20, and trained 18/20, seeds 622 & 626); d411 v4 study-defined TEMPORAL-1/2/3 CONFIRMED on fresh seeds 641–660, while canonical rungs remain open and Δ = 64 is untested.',
     katex: `${h('credit_eq','op','\\sum_{t=0}^{T}')} ${h('lam_decay','param','\\lambda^{T-t}')} ${h('eligibility','state','e_t')} \\quad (\\text{decays as }${h('lam_decay','param','\\lambda^\\Delta')}\\text{ in d411})`,
     exhibits: [
-      { label: 'Living Mind Organ Flow (d411 Falsification)', href: '/mind/sections/04-living-mind-arch.html' },
+      { label: 'Living Mind Organ Flow (d411 v3 history / v4 confirmed)', href: '/mind/sections/04-living-mind-arch.html' },
     ],
   },
   'Foundation.Rung2.ValleyDiracFrobeniusSchur.valleyDiracGroup_faithful_sp2_and_so8': {

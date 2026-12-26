@@ -480,6 +480,7 @@ export const HONEST_DISCLOSURES = [
   { id: 'D09_XFER', scope: '/lohecore/', anchorRe: /(?:XFER|non-reciprocal|Q\s*[≠!=]\s*K)/i, statusRe: /(?:open|not\s+transfer|0\s+Lean|boundary)/i },
   { id: 'D10_R3D_quarantine', scope: '/manifold/', anchorRe: /R3D\s*v0|legacy.*2025/i, statusRe: /(?:quarantined|6\s*P0|legacy|clean-?room|T[₁1].{0,8}T[₇7]|7\/7\s+gates|pure-?SMILES|numerical\s+checks|specifications|cannot\s+establish)/i },
   { id: 'D11_Lean_boundary', scope: '/lean/', anchorRe: /HARD\s+BOUNDARY/i, statusRe: /(?:explicit\s+premises|empirical\s+measurement|axiom_basis|propext)/i },
+  { id: 'D12_GoC_F3', scope: '/mind/', anchorRe: /F3(?:-passive-static)?\b/i, statusRe: /(?:unresolved|not\s+(?:formally\s+)?fired|hypothesis|not\s+established)/i },
 ];
 
 // ============================================================================
@@ -553,6 +554,24 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
               `meta.conditional_imports.proven_with_imports_metadata=${d.meta.conditional_imports.proven_with_imports_metadata} !== ${actualWithImports}`
             );
           }
+          const countTagUnion = (matchers) => d.nodes.filter(
+            (n) => n.kind === 'proven' && Array.isArray(n.imports)
+              && n.imports.some((im) => matchers.some((re) => re.test(String(im).trim())))
+          ).length;
+          const condMatchers = [/^IMPORTED\b/i, /^modelling[- ]/i, /^HYPOTHESIS\b/i];
+          const allMatchers = [...condMatchers, /^SCOPE\b/i, /^MODEL\b/i];
+          if (typeof d.meta.conditional_imports.proven_conditional_union === 'number') {
+            const actualUnion = countTagUnion(condMatchers);
+            if (d.meta.conditional_imports.proven_conditional_union !== actualUnion) {
+              errs.push(`meta.conditional_imports.proven_conditional_union=${d.meta.conditional_imports.proven_conditional_union} !== ${actualUnion}`);
+            }
+          }
+          if (typeof d.meta.conditional_imports.proven_any_tag_union === 'number') {
+            const actualAny = countTagUnion(allMatchers);
+            if (d.meta.conditional_imports.proven_any_tag_union !== actualAny) {
+              errs.push(`meta.conditional_imports.proven_any_tag_union=${d.meta.conditional_imports.proven_any_tag_union} !== ${actualAny}`);
+            }
+          }
         }
         const uniqueModulePaths = new Set(d.modules.map((m) => m && m.path)).size;
         if (uniqueModulePaths !== d.modules.length) errs.push(`modules[].path unique=${uniqueModulePaths} !== modules.length=${d.modules.length}`);
@@ -608,6 +627,28 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
       if (!isSmoke || 'claims' in d) {
         if (!Array.isArray(d.claims) || d.claims.length === 0 || !d.claims.every((c) => c && typeof c.id === 'string' && typeof c.status === 'string')) {
           errs.push('invalid claims[]');
+        }
+      }
+      if (Array.isArray(d.organs)) {
+        const temporalOrgan = d.organs.find((o) => o?.id === 'TEMPORAL');
+        if (temporalOrgan) {
+          if (temporalOrgan.state !== 'open-negative-prior') {
+            errs.push(`TEMPORAL canonical state=${temporalOrgan.state} !== open-negative-prior`);
+          }
+          const so = temporalOrgan.study_override;
+          if (!isObject(so) || so.status !== 'CONFIRMED' || so.canonical_state !== 'open-negative-prior'
+              || so.canonical_rungs !== 'open' || so.delta_64 !== 'untested') {
+            errs.push('TEMPORAL study_override must record d411 v4 CONFIRMED while canonical state/rungs stay open and Δ=64 untested');
+          }
+        }
+      }
+      if (Array.isArray(d.claims)) {
+        const temporalClaim = d.claims.find((c) => c?.id === 'LM-TEMPORAL-CREDIT');
+        if (temporalClaim) {
+          if (temporalClaim.status !== 'frontier') errs.push(`LM-TEMPORAL-CREDIT canonical status=${temporalClaim.status} !== frontier`);
+          if (temporalClaim.study_status !== 'CONFIRMED' || temporalClaim.delta_64 !== 'untested') {
+            errs.push('LM-TEMPORAL-CREDIT missing study_status CONFIRMED / delta_64 untested');
+          }
         }
       }
     }
@@ -974,6 +1015,77 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     if (!near(lce, 137.035999, 1e-6)) errs.push(`alpha_tiers.tier4_lce.inv_alpha_lce=${lce}`);
     if (!near(gf, 2.002319304355, 1e-11)) errs.push(`alpha_tiers.tier4_lce.g_factor=${gf}`);
     add('schema-living_mind_alpha.json', errs.length === 0, errs.length === 0 ? 'Valid' : errs.join('; '));
+  }
+
+  // 6. Optional paper/ecosystem metadata checks (present in full builds and fixtures)
+  const papersRes = readJson('papers_catalog.json');
+  if (!papersRes.error) {
+    const papers = Array.isArray(papersRes.data?.papers) ? papersRes.data.papers : [];
+    const paperErrs = [];
+    const bySlug = new Map(papers.map((p) => [p.slug, p]));
+    if (!papers.length) paperErrs.push('papers_catalog.json has no papers');
+    const goc = bySlug.get('geometry-of-consciousness');
+    if (!goc) paperErrs.push('missing geometry-of-consciousness paper');
+    else {
+      if (!Array.isArray(goc.evidence_tiers) || !goc.evidence_tiers.includes('HYPOTHESIS')) paperErrs.push('GoC evidence_tiers missing HYPOTHESIS');
+      if (Array.isArray(goc.evidence_tiers) && goc.evidence_tiers.includes('FALSIFIED / RETIRED')) paperErrs.push('GoC evidence_tiers still claims FALSIFIED / RETIRED');
+      const passiveRows = (goc.archive?.evidence || []).filter((r) => /passive test/i.test(String(r.scope || '')));
+      if (!passiveRows.length) paperErrs.push('GoC archive card missing passive-test row');
+      else if (passiveRows.some((r) => r.tier !== 'HYPOTHESIS' || /falsified|retired/i.test(String(r.scope || '')))) {
+        paperErrs.push('GoC passive-test card row must be HYPOTHESIS/unresolved');
+      }
+      if (Array.isArray(goc.evidence_tiers) && goc.evidence_tiers.includes('FALSIFIED / RETIRED')) paperErrs.push('GoC still has FALSIFIED tier');
+    }
+    const paper00 = bySlug.get('platonic-rotation');
+    if (!paper00) paperErrs.push('missing platonic-rotation paper');
+    else {
+      if ((paper00.evidence_tiers || []).includes('MEASURED (Audited)')) paperErrs.push('Paper 00 evidence_tiers still contains MEASURED (Audited)');
+      const label = String(paper00.status_label || '');
+      if (/\bAUDITED\b|MEASURED\s*\(Audited\)/i.test(label)) paperErrs.push('Paper 00 status_label still claims audited/measured');
+      if (!/99\.3\s*%/.test(label) || !/(?:reported|unresolved)/i.test(label)) paperErrs.push('Paper 00 99.3% status label must be reported/unresolved');
+    }
+    const paper01 = bySlug.get('zero-nn-platonic-manifold');
+    if (paper01) {
+      if (!paper01.audit_records_available) paperErrs.push('Paper 01 audit_records_available must be true');
+      if (!Array.isArray(paper01.evidence_tiers) || !paper01.evidence_tiers.some((t) => /^(?:PRELIMINARY \/ EXPLORATORY|MEASURED \(Audited\))$/.test(t))) {
+        paperErrs.push('Paper 01 missing empirical evidence tier');
+      }
+    }
+    const paper08 = bySlug.get('zero-nn-neural-language-manifold');
+    if (paper08 && !paper08.audit_records_available) paperErrs.push('Paper 08 audit_records_available must be true');
+    for (const slug of ['07b-living-4d-simplicial-gravity', '07c-living-vacuum-cosmology-axion-leptogenesis', '07d-living-gauge-unification-closure']) {
+      const p = bySlug.get(slug);
+      if (p && !(p.evidence_tiers || []).includes('PROVEN (Lean 4)')) paperErrs.push(`${slug} missing PROVEN (Lean 4) tier`);
+    }
+    for (const p of papers) {
+      for (const a of p.archiveAudits || []) {
+        for (const key of ['kind', 'independence', 'model', 'provenance', 'reviewed_manuscript_sha256']) {
+          if (!a?.[key]) paperErrs.push(`${p.slug} archive audit missing ${key}`);
+        }
+        if (!a.prompt_note && !a.prompt) paperErrs.push(`${p.slug} archive audit missing prompt_note/prompt`);
+      }
+    }
+    add('schema-papers_catalog.json', paperErrs.length === 0,
+      paperErrs.length === 0 ? `Valid (${papers.length} papers)` : paperErrs.slice(0, 6).join('; '));
+  }
+
+  const ecoRes = readJson('ecosystem_sync.json');
+  if (!ecoRes.error) {
+    const rows = Array.isArray(ecoRes.data?.program_map) ? ecoRes.data.program_map : [];
+    const ecoErrs = [];
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const pm29 = byId.get('pm-29');
+    if (pm29 && !/3\.29|65%\s*SDEC|corrected/i.test(String(pm29.summary || ''))) ecoErrs.push('pm-29 missing M5–M8 corrections');
+    const pm30 = byId.get('pm-30');
+    if (pm30 && !/Test\s*2.*negative|Test-1-only/i.test(String(pm30.summary || ''))) ecoErrs.push('pm-30 missing Gate 18 Test 2 negative / Test-1-only scope');
+    const pm32 = byId.get('pm-32');
+    if (pm32 && (!/unresolved|limited negative/i.test(String(pm32.summary || '')) || (pm32.tier_tags || []).includes('FALSIFIED'))) {
+      ecoErrs.push('pm-32 knife-edge must be unresolved limited negative, not FALSIFIED');
+    }
+    const pm34 = byId.get('pm-34');
+    if (pm34 && !/pending/i.test(String(pm34.summary || ''))) ecoErrs.push('pm-34 missing pending-receipts scope');
+    add('schema-ecosystem_sync.json', ecoErrs.length === 0,
+      ecoErrs.length === 0 ? `Valid (${rows.length} Program Map rows)` : ecoErrs.join('; '));
   }
 
   return results;

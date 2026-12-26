@@ -28,7 +28,7 @@
   ],
   "visual_caption": "Schematic illustration (not a measurement) of a sharp decision boundary from the archived report; the mechanism and threshold are unverified.",
   "pdf_url": "",
-  "tldr": "An archived reported scoped negative on Gemma4-26B-A4B-it (16K) claimed that seven repair actuators and four compressed-side detectors failed to repair or detect rare knife-edge KV-summary flips, proposing one-dominant-attractor/separatrix capture and the extrapolated claim that detection is equivalent to shadow decoding. An internal 2026-09-22 compression review rates the pipeline NOT USEFUL and probably defective, notes the absence of a g=1 identity control, and recommends shelving the paper. Public evidence is limited: n=26 (20 positive / 6 negative), differential-probe AUC 0.6167 with bootstrap CI ≈[0.32, 0.89], design-declared REFUTED probability ≈27% even if true AUC=0.80, free-confidence AUC 0.742 beating the probe, degenerate G3, classifier-contingent R4/R5, only four clean resistant samples, and no completed cross-model replication. Receipts and pre-registration artifacts are private/unavailable. This is an unresolved limited negative, not a verified falsification.",
+  "tldr": "An archived reported scoped negative on Gemma4-26B-A4B-it (16K) claimed that seven repair actuators and four compressed-side detectors failed to repair or detect rare knife-edge KV-summary flips, proposing one-dominant-attractor/separatrix capture and the extrapolated claim that detection is equivalent to shadow decoding. An internal 2026-09-22 compression review rates the pipeline NOT USEFUL and probably defective, notes the absence of a g=1 identity control, and recommends shelving the paper. Public evidence is limited: n=26 (20 positive / 6 negative), differential-probe AUC 0.6167 with bootstrap CI ≈[0.32, 0.89], design-declared REFUTED probability ≈27% even if true AUC=0.80, free-confidence AUC 0.742 beating the probe, degenerate G3, classifier-contingent R4/R5, only four clean resistant samples, and no completed cross-model replication. Receipts and pre-registration artifacts are private/unavailable. This is an unresolved limited negative, not a verified falsification. The appended errata also records numerical and citation corrections: the frac@k local doubling exponent 0.64 is withdrawn (recomputed successive slopes ≈0.516/0.292/0.250, overall ≈0.44; no-knee formulation only), an s9 versus s14 annotation mismatch is flagged for verification against the private artifact, the 77% damage rate is the 20/26 full-set probe-position flip rate rather than the six-repair or four-clean denominators, and four reference citations remain unverified.",
   "metrics": [
     {
       "label": "Pre-Registered Experiments",
@@ -48,7 +48,7 @@
     {
       "label": "Design Consequence",
       "value": "M7/M8 with Caveats",
-      "note": "Reversible-memory pivot persisted; later M7/M8 receipts corrected (M6 v12 invalid; M7 stock 9/9; M8 Gemma 65% probe vs 90% baseline)"
+      "note": "Reversible-memory pivot persisted; later M7/M8 receipts corrected (M6 v12 invalid; M7 stock 9/9; M8 Gemma 65% probe vs 90% baseline; Qwen3-30B k16 missing/unverified; 43.3×/Quest 0% unreceipted)"
     }
   ],
   "core_equation_id": "eq-paper-knife-edge",
@@ -59,7 +59,8 @@
     "In one model (Gemma4-26B-A4B-it) and one summary-merge closure, the archived report described aggregate fidelity concealing rare top-1 decode flips; the internal 2026-09-22 review rates the pipeline NOT USEFUL / probably defective and recommends shelving it.",
     "The proposed one-dominant-attractor/separatrix mechanism is not established: the internal review notes no g=1 identity control, a dose equal to one of 10 global KV heads, and disagreeing margin figures.",
     "Validation scope is limited: n=26 (20 positive / 6 negative), AUC 0.6167 with bootstrap CI ≈[0.32, 0.89], design-declared REFUTED probability ≈27% even if true AUC=0.80, free-confidence AUC 0.742 beating the probe, mathematically degenerate G3, classifier-contingent R4/R5, only 4 clean resistant samples, and no completed cross-model replication (the §5.1 Qwen3-8B attempt has a dose confound).",
-    "Public claims of \"11 Refuted\" and \"Detection ≡ Shadow Decode\" are withdrawn; this is an unresolved limited negative, not a verified falsification, and the private source and out/cloud_runs receipts are unavailable."
+    "Public claims of \"11 Refuted\" and \"Detection ≡ Shadow Decode\" are withdrawn; this is an unresolved limited negative, not a verified falsification, and the private source and out/cloud_runs receipts are unavailable.",
+    "The appended errata in the archived paper records remaining C7 numerical/citation caveats: frac@k exponent 0.64 withdrawn (overall ≈0.44, no knee), s9/s14 most-damaged-sample label flagged, 77% is 20/26 full-set rate, and four reference citations (Deja Vu arXiv ID, SpectralQuant/TriAttention attribution, Turney author/year/venue) remain unresolved; s9 annotations and citation flags stay in the preserved body."
   ],
   "lean_decls": [
     "Foundation.Rung0.contraction_depth_le_log"

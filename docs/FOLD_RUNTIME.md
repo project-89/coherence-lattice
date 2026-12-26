@@ -27,7 +27,7 @@ Two focused CTests passed. The private audit reports that all 44 host comparison
 | Linear RoPE interpolation only | 9.119571 | 512 | 11,210,640 |
 | Fold + linear RoPE | 9.126188 | 208 | 5,373,456 |
 
-Adding Fold to linear RoPE reduced retained cache tensor bytes by **52.1%**. It lowered loss on only 8 of 24 passages. The one-sided paired sign test gives an **unadjusted** one-sided binomial tail P(X ≥ 8 | n = 24, p = 0.5) = **0.968043** (not Holm-adjusted); the two-sided p = **0.151590** and the opposite tail P(X ≤ 8) = **0.075795**. The test does not establish superiority in either direction. The secondary distant-repeat benefit also fell. The storage figure excludes weights, temporary workspaces and allocator overhead. No speedup or production context limit follows from this test.
+Adding Fold to linear RoPE reduced retained cache tensor bytes by **52.1%**. It lowered loss on only 8 of 24 passages. The one-sided paired sign test gives an **unadjusted** one-sided binomial tail P(X ≥ 8 | n = 24, p = 0.5) = **0.968043** (not Holm-adjusted); the two-sided p = **0.151590** and the opposite tail P(X ≤ 8) = **0.075795**. The test does not establish superiority in either direction. The secondary distant-repeat benefit also fell. The storage figure excludes weights, temporary workspaces and allocator overhead. No speedup or production context limit follows from this test. **Source caveat:** these p-values are transcribed from the private locked audit bundle and cannot be independently recomputed from public files in this checkout; cite the labels exactly (0.968043 is the unadjusted one-sided upper tail, not two-sided and not Holm-adjusted).
 
 ## Local reproduction only
 

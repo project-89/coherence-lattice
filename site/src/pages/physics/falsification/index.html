@@ -27,6 +27,11 @@
 
 <p class="lead">A short recipe can hide a long shopping list. In particle physics, one way to compare explanations is to count how many quantities we must specify before calculating anything. First count the inputs needed to describe particle families, called flavor. Then add the ingredients needed for a wider account of the universe.</p>
 
+<div class="archive-banner" role="note" aria-label="Editorial update: Paper 07D supersedes the Paper 07A gauge-unification headline">
+  <span class="archive-banner-kicker">Editorial update &middot; Paper 07D supersedes the Paper 07A gauge closure</span>
+  <p><strong>Current Paper 07D closure:</strong> Paper 07D retires the tuned Witness-B desert (retained only as baseline $S_0$), performs exact $N_f=6$ 5D Sexton&ndash;Weingarten HMC on SU(2) and native open-wall $L=3$ $A_4$ SU(5) plus 48&ndash;256-epoch $A_4\times N_5$ slab Monte Carlo (full multi-epoch coupled HMC remains open), and gives the zero-Witness-B flat $N_5=9$ range $\alpha_{\mathrm{EM}}^{-1}(0)=125.37\text{--}143.38$ with 10.83% uniform-CODATA systematics (10.54% local; INSIDE_SYSTEMATICS). Pure4D peels to a QCD Landau pole rather than surviving; only Full5D and additive-channel Coord5D select Cold SU(5), while ActionWeighted fails and Hot starts collapse. The value $5.80$ is a benchmark $\rho_4=a_4/\ell_{\mathrm{Pl}}$ input, not a derived Voronoi geometric ratio. Older $130.9\text{--}147.1$, Witness-B-desert, Pure-4D-survival and Voronoi-$5.80$ statements below are historical Paper 07A leading-order hopping results, not the current Paper 07D closure. The 35 Tier-D entries are a mixed ledger (conditional #15, numerical #23, internal controls #29/#34/#35), not 35 independent formal falsifications. <a href="{{ROOT}}/papers/07d-living-gauge-unification-closure/">Read Paper 07D &rarr;</a></p>
+</div>
+
 <figure class="interactive-panel" id="compare-falsification" data-evidence="falsification">
   <h2>Does a saving survive the full count?</h2>
   <p>Each vertical line marks the relevant reference count, 22 for flavor or 34 for the wider theory. All strips run from 0 to 45 inputs. The lower strips show ranges because the choice of other ingredients varies. The combined list includes options beyond a single model.</p>
@@ -43,7 +48,7 @@
 
 {{PEDAGOGY_BOX}}
 
-<details class="study-shelf"><summary>Technical scope and experiment references</summary><p>A unified physical framework earns scientific credibility not merely by the observables it accommodates, but by an itemized accounting of its inputs versus outputs, the sharp experiments capable of falsifying it, the hypotheses it has already forced itself to abandon, and the precision with which it names what remains unsolved. Chapter 04 audits all four dimensions candidly across Paper 07 R10-R2 (Modules <code>60&ndash;80</code>, <code>EXP-LP-058&ndash;076</code>, <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/">Paper 07 R10-R2</a>).</p></details>
+<details class="study-shelf"><summary>Technical scope and experiment references</summary><p>A unified physical framework earns scientific credibility not merely by the observables it accommodates, but by an itemized accounting of its inputs versus outputs, the sharp experiments capable of falsifying it, the hypotheses it has already forced itself to abandon, and the precision with which it names what remains unsolved. Chapter 04 audits all four dimensions candidly across Paper 07 R10-R2 (Modules <code>60&ndash;91</code>, <code>EXP-LP-058&ndash;091</code>, <a href="{{ROOT}}/papers/coherence-lattice-physics-cosmology/">Paper 07 R10-R2</a>) and Paper 07D, whose zero-Witness-B flat $N_5=9$ HMC/slab-MC closure ($125.37\text{--}143.38$, 10.83% uniform-CODATA systematics) supersedes the historic 07A leading-order gauge map (Witness-B retired; Pure4D peels to a Landau pole; Full5D/Coord5D select Cold SU(5); $5.80$ is a benchmark $\rho_4$ input, not a derived Voronoi ratio).</p></details>
 
 <p class="no-indent"><strong>Reading the technical record.</strong> The following results belong to a candidate framework. Lean checks deductions under the stated assumptions. Simulation results and comparisons with data remain separate, including when a formula and an experiment appear together.</p>
 <div class="ledger">
@@ -65,7 +70,7 @@
   <div class="ledger-cell">
     <span class="status-pill preliminary">Open Frontier</span>
     <div class="ledger-val">4 Open Frontiers</div>
-    <div class="ledger-label">$32\mathrm{k}\text{--}160\mathrm{k}$ Route #2 &amp; open target $N_4\gtrsim 10^{11}$ spin-2 (largest $\sim 2.15\times 10^5$); $\xi_{\mathrm{UV}}\ge 6.5\text{--}7.5$ &amp; $8.45\text{--}14.0\%$ staple/systematic spread ($17.8\text{--}19.9\%$ including $\Delta\beta_h$); non-SUSY $\Delta V$ stability &amp; Stage-2 A/B; ACT $n_s$, 6-vs-7 axion &amp; $\Lambda_{\mathrm{obs}}$</div>
+    <div class="ledger-label">$32\mathrm{k}\text{--}160\mathrm{k}$ Route #2 &amp; full $r\in[9,90]$ target $N_4\gtrsim 10^{11}$ ($10^9$ optimistic; 07B quartic $r\ge 9$ estimate $3\times 10^7\text{--}10^8$; largest $\sim 2.15\times 10^5$); current 07D flat $N_5=9$ $125.37\text{--}143.38$ (10.83% uniform CODATA); historical 07A bare-$K$ 8.45&ndash;11.8%, 14.0% including 073B controls ($17.8\text{--}19.9\%$ including $\Delta\beta_h$); non-SUSY $\Delta V$ stability &amp; Stage-2 A/B; ACT $n_s$, 6-vs-7 axion &amp; $\Lambda_{\mathrm{obs}}$</div>
   </div>
 </div>
 
@@ -86,7 +91,7 @@
     </div>
     $$
     \begin{aligned}
-      \underbrace{16\text{ (C2) } / 17\text{ (NH-1a) } / 18\text{ (NH-2) Flavor } (0\text{ CP})}_{\htmlData{symbol=F_FN_q}{\htmlClass{eq-symbol op}{\text{Living }SU(5)\times S_4}}\;\lt\; 22\text{ SM Maj.}} \;+\; \underbrace{19\text{--}22\text{ Active (21--26 Union) Non-Flavor}}_{\htmlData{symbol=Witness_B}{\htmlClass{eq-symbol param}{SU(5)}},\;\htmlData{symbol=T_RS}{\htmlClass{eq-symbol state}{f_H=5.99\text{--}9.25\,\mathrm{TeV}}},\;f_a,\;\lambda_P,\;\xi_K^{\mathrm{UV}},\;V_0,\;\dots} \;=\; \mathbf{35\text{--}40\text{ Active}} \;\big/\; \mathbf{37\text{--}44\text{ Union}}
+      \underbrace{16\text{ (C2) } / 17\text{ (NH-1a) } / 18\text{ (NH-2) Flavor } (0\text{ CP})}_{\htmlData{symbol=F_FN_q}{\htmlClass{eq-symbol op}{\text{Living }SU(5)\times S_4}}\;\lt\; 22\text{ SM Maj.}} \;+\; \underbrace{19\text{--}22\text{ Active (21--26 Union) Non-Flavor}}_{\htmlData{symbol=Witness_B}{\htmlClass{eq-symbol param}{SU(5)}},\;\htmlData{symbol=T_RS}{\htmlClass{eq-symbol state}{f_H=5.99\text{--}9.53\,\mathrm{TeV}}},\;f_a,\;\lambda_P,\;\xi_K^{\mathrm{UV}},\;V_0,\;\dots} \;=\; \mathbf{35\text{--}40\text{ Active}} \;\big/\; \mathbf{37\text{--}44\text{ Union}}
     \end{aligned}
     $$
     <p class="eq-prompt">Click or press Enter on any colored symbol to inspect the sector-by-sector R10-R2 3-row EFT accounting.</p>
@@ -130,11 +135,11 @@
           <td>Single active continuum trade $(M_{\mathrm{thr}}, M_U, \alpha_U)$ [+ BLKT for PDG $0.007\%$]; separate hopping-shifted $N_5=9$ map uses excluded controls $(\kappa_f, \xi_{\mathrm{UV}})$</td>
           <td><code>3&ndash;4</code></td>
           <td><code>3&ndash;4</code></td>
-          <td>$1\colon 1$ trade for $(g_1, g_2, g_3)(M_Z)$; hopping-shifted $N_5=9$ spans $130.9\text{--}147.1$ ($8.45\%$ spread at $\kappa_f=0.20$; $17.8\text{--}19.9\%$ including $\Delta\beta_h$).</td>
+          <td>$1\colon 1$ trade for $(g_1, g_2, g_3)(M_Z)$; historic 07A hopping-shifted $N_5=9$ spans $130.9\text{--}147.1$ (bare-$K$ 8.45&ndash;11.8%, 14.0% including 073B controls; $17.8\text{--}19.9\%$ including $\Delta\beta_h$); current 07D zero-Witness-B flat $N_5=9$ spans $125.37\text{--}143.38$ (10.83% uniform CODATA), with $5.80$ a benchmark $\rho_4$ input not a derived Voronoi ratio.</td>
         </tr>
         <tr>
           <td><strong>Stage-2 / EW</strong></td>
-          <td>$v_{\mathrm{EW}}, m_h$, Stage-2 UV coupling $\alpha_{\mathrm{UV}}\in[0.029, 0.063]$ (or Branch B $\kappa_{\mathrm{IR}}$), and $f_H$ (holo EDM $f_H^{\min} = 5.99\text{--}9.25\,\mathrm{TeV}$, $20.24$ anarchy)</td>
+          <td>$v_{\mathrm{EW}}, m_h$, Stage-2 UV coupling $\alpha_{\mathrm{UV}}\in[0.029, 0.063]$ (or Branch B $\kappa_{\mathrm{IR}}$), and $f_H$ (holo EDM $f_H^{\min} = 5.99\text{--}9.53\,\mathrm{TeV}$ incl. alt-$S_4$ 9.53, $20.24$ anarchy)</td>
           <td><code>4</code></td>
           <td><code>2&ndash;4</code></td>
           <td>Stage-2 Branch B ($L_2=17.81$): $T_{\mathrm{RS}}=0.0154\text{--}0.0064$, $|\delta g_{bL}|=0.131\text{--}0.055\%$ (Branch A has no RS $T$).</td>
@@ -259,13 +264,13 @@
         <tr>
           <td><strong>JILA / ACME III</strong> (2026&ndash;2032)</td>
           <td>Electron EDM $|d_e|$ (1L + 2L Barr&ndash;Zee)</td>
-          <td>Scratch-recomputed bulk $SU(5)$ $\mathbf{10}_3$ at holomorphic EDM phases (<code>075B</code>): saturates JILA 2023 ($4.1\times 10^{-30}\,e\,\mathrm{cm}$) at <strong>$f_H^{\min}=5.99\,\mathrm{TeV}$</strong> (aligned), <strong>$8.72\text{--}9.25\,\mathrm{TeV}$</strong> (misaligned holo C2/C1), and $20.24\,\mathrm{TeV}$ (anarchy, $\Lambda_{\mathrm{IR}}\ge 40.5\,\mathrm{TeV}$; <code>NH-1a</code> phases unevaluated).</td>
+          <td>Scratch-recomputed bulk $SU(5)$ $\mathbf{10}_3$ at holomorphic EDM phases (<code>075B</code>): saturates JILA 2023 ($4.1\times 10^{-30}\,e\,\mathrm{cm}$) at <strong>$f_H^{\min}=5.99\,\mathrm{TeV}$</strong> (aligned), <strong>$8.72\text{--}9.25\,\mathrm{TeV}$</strong> (misaligned holo C2/C1), <strong>$9.53\,\mathrm{TeV}$</strong> (alt-$S_4$ $[3,3'_a,3'_b]$ aligned), and $20.24\,\mathrm{TeV}$ (anarchy, $\Lambda_{\mathrm{IR}}\ge 40.5\,\mathrm{TeV}$; <code>NH-1a</code> phases unevaluated).</td>
           <td><strong>[Tier C] Non-Falsifying Constraint:</strong> Tighter $|d_e|$ raises $f_H$ (increasing EW tuning) rather than falsifying the framework.</td>
         </tr>
         <tr>
           <td><strong>LIGO O5</strong> (2027&ndash;2030)</td>
           <td>BBH ringdown echoes &amp; QNMs</td>
-          <td>Under Boltzmann damping ($\gamma_B = 1$), $|R_{\text{coh}}| = 11.8\%$ lies $1.55\times$ below 16-event O1&ndash;O4 Boltzmann $\lt 18.32\%$ (16-event flat $\lt 5.90\%$ excludes unattenuated $11.8\%$). Target-delay local $p=0.752$ is not a standalone null: receipt optimized-delay global $p_{\mathrm{global,opt}}=0.030$ at $0.675$ (1.88$\sigma$, GW250114-driven; equal-weight $p_{\mathrm{eq}}\approx 0.69$), $0.030\text{--}0.038$ across $\gamma_B$ scans, and target-window local $p=0.014\text{--}0.04$.</td>
+          <td>Under Boltzmann damping ($\gamma_B = 1$), $|R_{\text{coh}}| = 11.8\%$ lies $1.55\times$ below 16-event O1&ndash;O4 Boltzmann $\lt 18.32\%$ (16-event flat $\lt 5.90\%$ excludes unattenuated $11.8\%$). The 14-BBH Cholesky QNM stack gives $\delta f_{220}=+0.23\%\pm1.60\%$, $\delta\tau_{220}=+9.8\%\pm11.2\%$ with $p_{\mathrm{GR}}=0.718$ at $t_0=10M_f$; it is start-time/2-mode sensitive (early $t_0$ rejects single-mode Kerr: $p\approx0$ at $0M_f$, $0.008$ at $3M_f$, $0.021$ at $6M_f$; 2-mode overtone fits vary: $p\approx0.004$ at $0M_f$, $0.98$ at $3M_f$, $0.53$ at $6M_f$). Target-delay local $p=0.752$ ($\gamma_B=1$) is not a standalone null: receipt optimized-delay global $p_{\mathrm{global,opt}}=0.030$ at $0.675$ (1.88$\sigma$, GW250114-driven; equal-weight $p_{\mathrm{eq}}\approx 0.69$), $0.030\text{--}0.038$ across $\gamma_B$ scans; target-window local $p$ is $0.04$ (LHAASO wall at $\gamma_B=1$) and $0.014$ ($\gamma_B=0.5$), with $\gamma_B=2.0$ giving $0.07$; Kerr&ndash;Planck $1\log/2\log$ windows give $p=0.486\text{--}0.752$ and $0.682\text{--}0.836$. (The 44% GW250114 share is of 16-event catalog network $\mathrm{SNR}^2$, not ringdown SNR² alone: $\approx 37.5\%$ of the QNM stack and $\approx 40\%$ in the 14-event single-mode stack.)</td>
           <td><strong>[Tier B] Branch Falsifier (Horizon Core):</strong> O5 Boltzmann bound $|R_{\text{coh}}| \lt 8\%$ rules out $|R_{\text{coh}}| = 11.8\%$ (contingent on microscopic $R(\omega), \tilde{\Delta}$).</td>
         </tr>
         <tr>
@@ -283,7 +288,7 @@
         <tr>
           <td><strong>HL-LHC / FCC-ee / FCC-hh</strong> (2029&ndash;2045)</td>
           <td>Precision EWPT, $\kappa_V$, $Z \to b\bar{b}$, KK</td>
-          <td><strong>Stage-2 Branch B ($L_2=17.81$, bulk $SU(5)$ $\mathbf{10}_3$, <code>075B</code>):</strong> Aligned $f_H=5.99\,\mathrm{TeV}$: $T_{\mathrm{RS}}=0.0154, S=0.00265/0.00199, |\delta g_{bL}|=0.131\%, 1-\kappa_V=0.085\%$; aligned ref.\ $6.693$: $T=0.0123, |\delta g_{bL}|=0.105\%$; misaligned $8.72\text{--}9.25$: $T=0.0073\text{--}0.0064$ (Branch A has no RS $T$).</td>
+          <td><strong>Stage-2 Branch B ($L_2=17.81$, bulk $SU(5)$ $\mathbf{10}_3$, <code>075B</code>):</strong> Aligned $f_H=5.99\,\mathrm{TeV}$: $T_{\mathrm{RS}}=0.0154, S=0.00265/0.00199, |\delta g_{bL}|=0.131\%, 1-\kappa_V=0.085\%$; alt-$S_4$ $9.53\,\mathrm{TeV}$: $T=0.0073$, $|\delta g_{bL}|=0.062\%$; aligned ref.\ $6.693$: $T=0.0123, |\delta g_{bL}|=0.105\%$; misaligned $8.72\text{--}9.25$: $T=0.0073\text{--}0.0064$; standardized $3$-state $2\pi$ triple $S=0.00265/0.00213/0.00111$ ($3\pi/2$ bulk $0.00199/0.00159/0.00094$; Branch A has no RS $T$).</td>
           <td><strong>[Tier C] Non-Falsifying Constraint:</strong> $1-\kappa_V \le 0.085\%$ lies below FCC-ee ($0.17\%$) and $m_{\mathrm{KK}}\approx 29\text{--}45\,\mathrm{TeV}$ sits near/above FCC-hh limits.</td>
         </tr>
         <tr>
@@ -343,7 +348,7 @@
         </tr>
         <tr>
           <td><strong>3. SPARC Burkert soliton EOS &amp; $cH_0/6$</strong> (<code>EXP-LP-030/038</code>)</td>
-          <td><strong>SPARC Burkert slope on 131-galaxy well-constrained subset:</strong> $-1.10 \pm 0.09$ kills fuzzy DM ($32\text{--}41\sigma$), $P\propto\rho^3$ ($34\text{--}45\sigma$), GP-BEC ($71\text{--}75\sigma$) on that subset; full 149-galaxy fit $-0.677$, interior $N\ge 4$ $-1.025$; Burkert ceiling ($0.255\,a_0$ vs. $0.648\,a_0$). Selection tradeoff disclosed; not a 175-galaxy headline.</td>
+          <td><strong>SPARC Burkert slope on well-constrained cores — fixed vs. free M/L:</strong> fixed-M/L $N=131$ subset (OLS $-1.116 \pm 0.085$, quoted $-1.10 \pm 0.09$; BCES boot) kills fuzzy DM at $32.1\sigma$ ($34.9\sigma$ OLS), $P\propto\rho^3$ at $34.4\sigma$ ($37.7\sigma$ OLS), and GP-BEC at $75.1\sigma$; free-M/L prior $0.50\pm 0.125$, $N=132$ subset (OLS $-1.167 \pm 0.076$) gives fuzzy DM $40.6\sigma$ ($45.0\sigma$ OLS), $P\propto\rho^3$ $45.0\sigma$ ($50.3\sigma$ OLS), GP-BEC $71.0\sigma$. Full 149-galaxy fit $-0.677$, interior $N\ge 4$ $-1.025$; Burkert ceiling ($0.255\,a_0$ vs. $0.648\,a_0$). Selection tradeoff disclosed; not a 175-galaxy headline.</td>
           <td>Particle dark matter: post-inflationary $N_{\mathrm{DW}}=1$ modular PQ QCD axion ($N_5^{\mathrm{self}}=7$ at $152.2\,\mu\mathrm{eV}$, #32) + Option B 10% FIMP.</td>
         </tr>
         <tr>
@@ -369,7 +374,7 @@
         <tr>
           <td><strong>8. Lossless &amp; frequency-flat mirror cores</strong> (<code>EXP-LP-024/026/032</code>)</td>
           <td>16-BBH GWOSC O1&ndash;O4 stack bounds flat mirrors $|R_{\text{hor}}| \lt 5.90\%$ ($90\%$ CL), excluding $75\%$ lossless walls and unattenuated $11.8\%$ reflectivity by $2\times$.</td>
-          <td>3D core absorbs $98.61\%$ ($|R_{\text{coh}}| = 11.8\%$); open $1.55\times$ under Boltzmann damping ($\gamma_B=1$, O4 $\lt 18.32\%$), pending microscopic $R(\omega)$ &amp; $\tilde{\Delta}$; target-delay local $p=0.752$ not a standalone null (optimized-delay global $p_{\mathrm{global,opt}}=0.030$ at $0.675$, GW250114-driven; $0.030\text{--}0.038$ across $\gamma_B$; target-window local $p=0.014\text{--}0.04$).</td>
+          <td>3D core absorbs $98.61\%$ ($|R_{\text{coh}}| = 11.8\%$); open $1.55\times$ under Boltzmann damping ($\gamma_B=1$, O4 $\lt 18.32\%$), pending microscopic $R(\omega)$ &amp; $\tilde{\Delta}$; target-delay local $p=0.752$ not a standalone null (optimized-delay global $p_{\mathrm{global,opt}}=0.030$ at $0.675$, GW250114-driven; $0.030\text{--}0.038$ across $\gamma_B$; target-window local $p=0.014\text{--}0.04$ is the LHAASO wall at $\gamma_B=0.5/1.0$, with $0.07$ at $\gamma_B=2.0$; Kerr&ndash;Planck $1\log/2\log$ windows give $0.486\text{--}0.752$ and $0.682\text{--}0.836$).</td>
         </tr>
         <tr>
           <td><strong>9. Classical local phase-locking Bell/CHSH models</strong> (Mod 36, <code>EXP-LP-029</code>)</td>
@@ -394,7 +399,7 @@
         <tr>
           <td><strong>13. Anarchic 5D lepton CP phases &amp; un-embedded custodial bulk</strong> (Mod 64, <code>EXP-LP-061</code>)</td>
           <td>Unconstrained anarchic lepton phases fail JILA 2023 electron EDM by $10.5\times$ even at Witness B ($268\times$ at $f_H = 2.2\,\text{TeV}$); un-embedded custodial bulk drives $B \to 6.88 / 0.00$.</td>
-          <td>Living 5D $SU(5)\times S_4$ (zero-SUSY Maa&szlig; &amp; holo C2) + recomputed Stage-2 Branch-B non-custodial bulk $SU(5)$ $\mathbf{10}_3$ ($f_H^{\min} = 5.99\text{--}9.25\,\mathrm{TeV}$).</td>
+          <td>Living 5D $SU(5)\times S_4$ (zero-SUSY Maa&szlig; &amp; holo C2) + recomputed Stage-2 Branch-B non-custodial bulk $SU(5)$ $\mathbf{10}_3$ ($f_H^{\min} = 5.99\text{--}9.53\,\mathrm{TeV}$ incl. alt-$S_4$ 9.53; $S=0.00265/0.00213/0.00111$ on $2\pi$ brane).</td>
         </tr>
         <tr>
           <td><strong>14. Bare QCD-triggered supercooled percolation</strong> (Mod 64, <code>EXP-LP-061</code>)</td>
@@ -453,8 +458,8 @@
         </tr>
         <tr>
           <td><strong>25. (a) Unfixed Open-Link Coupling &amp; (b) Collapsed-$N_5=6$ $4.18\times$ ($\gamma=0.057$) Artifact</strong> (Mod 77, <code>EXP-LP-073B</code>)</td>
-          <td>(a) Gauge-orbit averaging forces unfixed open links to vanish ($\lt 10^{-16}$; gauge-invariant Mode L1 $P^{1/6}$ retained as modeling alternative). (b) Direct 5D C MC shows flat living 2-channel Mode L2 collapses at $N_5=6$ and $\xi\le 5.80$, proving <code>073</code>&rsquo;s $4.18\times$ ratio was a collapsed-layer artifact.</td>
-          <td>Linear gauge-invariant Mode L2 touching staples ($\lt 1.7\times 10^{-15}$ Haar inv.): flat $SU(5)$ survival ($N_5^{\mathrm{crit}}=9$ Pure-4D), true surviving boost $1.16\times\text{--}1.25\times$, lowered to $\xi_c^{\mathrm{living}}\sim 6.5\text{--}7.5$ with hopping fermions (<code>075</code>).</td>
+          <td>(a) Gauge-orbit averaging forces unfixed open links to vanish ($\lt 10^{-16}$; gauge-invariant Mode L1 $P^{1/6}$ retained as modeling alternative). (b) Direct 5D C MC shows flat living 2-channel Mode L2 collapses at $N_5=6$ and historic benchmark $\xi\le 5.80$, proving <code>073</code>&rsquo;s $4.18\times$ ratio was a collapsed-layer artifact.</td>
+          <td>Linear gauge-invariant Mode L2 touching staples ($\lt 1.7\times 10^{-15}$ Haar inv.): historic 07A flat $SU(5)$ survival ($N_5^{\mathrm{crit}}=9$ Pure-4D), true surviving boost $1.16\times\text{--}1.25\times$, lowered to $\xi_c^{\mathrm{living}}\sim 6.5\text{--}7.5$ with hopping fermions (<code>075</code>); Paper 07D supersedes Pure4D survival (peels to Landau pole) and executes 5D HMC.</td>
         </tr>
         <tr>
           <td><strong>26. Minimal 4D $SU(5)$ $5_H$-Only ($Y_d=Y_e^T$, Model A) &amp; Zero-GJ-Angle Texture (Model C3)</strong> (Mod 78, <code>EXP-LP-074</code>)</td>
@@ -464,7 +469,7 @@
         <tr>
           <td><strong>27. Unconstrained Warped $\mathbf{10}_1$ ($c_1 = 0.70, 0.777$) &amp; 5D Bulk $SO(11)$</strong> (Mods 76&ndash;79, <code>EXP-LP-073&ndash;075</code>)</td>
           <td>Unconstrained unified $\mathbf{10}_1$ at $c_1=0.70$ ($kL=32.66$, $\tau_p=1.64\times 10^{10}\,\mathrm{yr}$) and unconstrained C2 $c_1=0.777$ / <code>NH-1a</code> on warped $kL_1=14.84$ ($3.36\text{--}3.51\times 10^{32}\,\mathrm{yr}$) fail Super-K. Mode L2 peeling collapses 5D bulk $SO(11)$ ($0/12$ warped; $L=6$ hopping-shifted collapse).</td>
-          <td>Modular Two-Stage Living Benchmark (Table 0, Ch 02): constrained Super-K-safe Stage-1A warped $N_5^{\mathrm{self}}=6$ (#29) + Stage-2 TeV confinement with recomputed bulk $SU(5)$ $\mathbf{10}_3$ EWPO/EDM ($f_H^{\min}=5.99\text{--}9.25\,\mathrm{TeV}$ holo).</td>
+          <td>Modular Two-Stage Living Benchmark (Table 0, Ch 02): constrained Super-K-safe Stage-1A warped $N_5^{\mathrm{self}}=6$ (#29) + Stage-2 TeV confinement with recomputed bulk $SU(5)$ $\mathbf{10}_3$ EWPO/EDM ($f_H^{\min}=5.99\text{--}9.53\,\mathrm{TeV}$ incl. alt-$S_4$ 9.53).</td>
         </tr>
         <tr>
           <td><strong>28. Constrained Full RS1 $kL_5 = 32.66$ Unified $SU(5)$ Throat in No-$U(1)_B$ Ansatz</strong> (<code>EXP-LP-075B</code>)</td>
@@ -521,21 +526,21 @@
   <div class="card-grid">
     <div class="pillar-card">
       <div class="pillar-card-head">
-        <h3>Open Frontier 1 &middot; Continuum 4D Quantum Gravity ($32\mathrm{k}\text{--}160\mathrm{k}$ Route #2, open target $N_4\gtrsim 10^{11}$ Spin-2 &amp; $\mathrm{Riem}^2$ Unitarity)</h3>
+        <h3>Open Frontier 1 &middot; Continuum 4D Quantum Gravity ($32\mathrm{k}\text{--}160\mathrm{k}$ Route #2; full-window target $N_4\gtrsim 10^{11}$; 07B quartic $r\ge 9$ estimate $3\times 10^7\text{--}10^8$; open spin-2 &amp; $\mathrm{Riem}^2$ Unitarity)</h3>
         <span class="status-pill preliminary">Gravity &middot; Mods 71&ndash;75</span>
       </div>
       <p>
-        Six gravity frontiers remain open: (i) matched-path finite-size scaling of Route #2 critical exponents across $N_{41} = 32\mathrm{k}\text{--}160\mathrm{k}$ (measuring $\tilde{\alpha}(\kappa_0,\Delta)$ directly); (ii) pushing peak-slice diffusion beyond $\sigma\in[40, 200]$ to test $D_S(\infty)$ ($d_S^{\max}=3.17/2.92$ turns over past $\sigma\approx 100$) and volumes toward the open target $N_4\gtrsim 10^{11}$ (extrapolated scaling; $10^9$ optimistic; largest runs $\sim 2.15\times 10^5$) for a non-overlapping ($r\ge 9$) spin-2 window; (iii) continuum $\mathrm{Weyl}^2$ spin-2 ghost, reflection positivity, multi-droplet gauged plaquettes, and $210\mathrm{k}$ DWF volume degradation; (iv) live-CDT $\kappa_{\mathrm{LIV}}$ and chiral mirror decoupling; (v) extending living 4D CDT coupling selection (EXP-LP-077, $dK/dt \neq 0$ vs matched quenched controls) to the continuum/spin-2/Route #2 runs (currently quenched/hand-steered); and (vi) deriving the $S^1\times S^3$ causal foliation, entropic $K_4^c$, and Lorentzian unitarity.
+        Six gravity frontiers remain open: (i) matched-path finite-size scaling of Route #2 critical exponents across $N_{41} = 32\mathrm{k}\text{--}160\mathrm{k}$ (measuring $\tilde{\alpha}(\kappa_0,\Delta)$ directly); (ii) pushing peak-slice diffusion beyond $\sigma\in[40, 200]$ to test $D_S(\infty)$ ($d_S^{\max}=3.17/2.92$ turns over past $\sigma\approx 100$) and volumes toward Paper 07's full $r\in[9,90]$ decade-wide measured-scaling target $N_4\gtrsim 10^{11}$ ($10^9$ is its optimistic scenario), while Paper 07B's quartic-horizon estimate for the narrower $r\ge 9$ window is $N_4\sim 3\times 10^7\text{--}10^8$ (largest runs $\sim 2.15\times 10^5$); (iii) continuum $\mathrm{Weyl}^2$ spin-2 ghost, reflection positivity, multi-droplet gauged plaquettes, and $210\mathrm{k}$ DWF volume degradation; (iv) live-CDT $\kappa_{\mathrm{LIV}}$ and chiral mirror decoupling; (v) extending living 4D CDT coupling selection (EXP-LP-077, $dK/dt \neq 0$ vs matched quenched controls) to the continuum/spin-2/Route #2 runs (currently quenched/hand-steered; Paper 07D's 5D HMC does not make 4D CDT living); and (vi) deriving the $S^1\times S^3$ causal foliation, entropic $K_4^c$, and Lorentzian unitarity.
       </p>
     </div>
 
     <div class="pillar-card">
       <div class="pillar-card-head">
-        <h3>Open Frontier 2 &middot; UV Origin of $\xi_{\mathrm{UV}}\ge 6.5\text{--}7.5$, Dynamical Fermions, $8.45\text{--}14.0\%$ Staple/Systematic Spread ($17.8\text{--}19.9\%$ including $\Delta\beta_h$) &amp; Warped Gauge Matching</h3>
+        <h3>Open Frontier 2 &middot; UV Origin of $\xi$, Multi-Epoch HMC, Historic 07A Bare-$K$ 8.45&ndash;11.8% Spread (14.0% incl. 073B; 17.8&ndash;19.9% incl. $\Delta\beta_h$) &amp; Warped Gauge Matching</h3>
         <span class="status-pill preliminary">5D Living Slab &middot; Mods 76&ndash;79</span>
       </div>
       <p>
-        Within the Modular Two-Stage Living Benchmark, five gauge/5D frontiers remain open: (i) deriving the UV microscopic mechanism producing bare $\xi_{\mathrm{UV}}\ge 6.5\text{--}7.5$ (still above Voronoi&rsquo;s $5.80$) and replacing leading-order hopping shifts with full dynamical HMC/RHMC pseudofermions; (ii) running live 5D warped MC at $k a_5 \approx 2.97$ to replace Stage 1A&rsquo;s mean-field self-termination and its $\times 19.5$ single-layer systematic; (iii) resolving the $8.45\text{--}14.0\%$ staple/convention spread ($17.8\text{--}19.9\%$ including $\Delta\beta_h$) at $\kappa_f=0.20$ ($135.55$ Pure-4D vs.\ $147.13$ Full-Staple; $130.9\text{--}142.6$ sub-$\kappa_c^W$), evaluating $\alpha_{\mathrm{EM}}^{-1}$ directly on the warped slab without the archived Witness-B desert, and reconciling Mode L1 vs.\ L2; (iv) closing the $139\times/166\times$ gap to PDG $0.0070\%$ precision; and (v) embedding EW-charged Stage-2 hyperfermions into complete $SU(5)$ multiplets.
+        Within the Modular Two-Stage Living Benchmark, five gauge/5D frontiers remain open: (i) deriving the UV microscopic mechanism producing the required anisotropy (Paper 07D governs $\xi\in[11.50,17.66]$; $5.80$ is a benchmark $\rho_4=a_4/\ell_{\mathrm{Pl}}$ input, not a derived Voronoi ratio) and extending Paper 07D's exact $N_f=6$ 5D HMC (SU(2) $L=4$, native open-wall $L=3$ $A_4$ SU(5)) plus slab MC to full multi-epoch coupled HMC/RHMC pseudofermions; (ii) running live 5D warped MC at $k a_5 \approx 2.97$ to replace Stage 1A&rsquo;s mean-field self-termination and its $\times 19.5$ single-layer systematic; (iii) reconciling the historic 07A spread (bare-$K$ 8.45&ndash;11.8%, 14.0% including 073B controls; $17.8\text{--}19.9\%$ including $\Delta\beta_h$ at $\kappa_f=0.20$: $135.55$ Pure-4D vs.\ $147.13$ Full-Staple; $130.9\text{--}142.6$ sub-$\kappa_c^W$) with Paper 07D's current closure (Witness-B retired; zero-Witness-B flat $N_5=9$ $125.37\text{--}143.38$, 10.83% uniform CODATA; Pure4D peels to Landau pole; Full5D/Coord5D select Cold SU(5)); evaluating $\alpha_{\mathrm{EM}}^{-1}$ directly on the warped slab without the archived desert and reconciling Mode L1 vs.\ L2; (iv) closing the $139\times/166\times$ gap to PDG $0.0070\%$ precision; and (v) embedding EW-charged Stage-2 hyperfermions into complete $SU(5)$ multiplets.
       </p>
     </div>
 

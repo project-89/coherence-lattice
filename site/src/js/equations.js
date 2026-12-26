@@ -491,7 +491,7 @@ export const SYMBOL_LEXICON = {
   PAS: {
     name: "$\\mathrm{PAS}$ — Phase alignment score",
     pronounce: "\"P-A-S\" or \"phase alignment score\"",
-    description: "The length of the mean phase arrow. One means unison. Near zero can indicate either disordered phases or balanced opposing groups. The proposed poise interval is a modeling choice.",
+    description: "The length of the mean phase arrow. One means unison. Near zero can indicate either disordered phases or balanced opposing groups. The proposed (0.60, 0.90) poise interval is an uncalibrated modeling choice, not a universal Lean-proven band; a Lean 4 theorem proves only a restricted two-mode Stuart–Landau coexistence window for weights [1/5, 4/5].",
     link: "/mind/sections/01-the-edge.html",
     linkLabel: "Built in Living Mind §01 →",
   },
@@ -1147,14 +1147,14 @@ export const SYMBOL_LEXICON = {
   UV_band: {
     name: "$\\theta_m B \\ge \\pi/2$ — UV Attenuation Cutoff",
     pronounce: "\"theta sub m times B greater than or equal to pi over two\"",
-    description: "Fast RoPE frequencies average out over block size $B$ via the Dirichlet sinc kernel, leaving slow IR modes ($\\theta_m B \\lt \\pi/2$) as an illustrative reference-layout compass (≈54 B/block estimate, excluding stored history; not a measured system number).",
+    description: "Fast RoPE frequencies average out over block size $B$ via the Dirichlet sinc kernel, leaving slow IR modes ($\\theta_m B \\lt \\pi/2$) as an illustrative reference-layout compass (≈54 B/block estimate, excluding stored history; not a measured system number). M5–M8 claims carry published corrections; the M8 Qwen3-30B-A3B k=16 arm is unverified and the 43.3× hot-VRAM / Quest 0% figures have no committed receipt.",
     link: "/lohecore/03-fold-kv-and-ir-radar.html",
     linkLabel: "Built in LoheCore §03 →",
   },
   MLC: {
     name: "$\\mathcal{M}_{\\text{LC}} = S^{D/2-1} \\times \\mathrm{SU}(2)^{D/8}$ — LoheCore Product Manifold",
     pronounce: "\"manifold M sub L-C equals S to the D-over-two minus one cross S-U-two to the D-over-eight\"",
-    description: "Splits state geometry into a static semantic base sphere $S^{D/2-1}$ and isometric spinor routing fibers $\\mathrm{SU}(2)^{D/8}$. The standalone spin-out status is unresolved: only Gates 19C–19E have public records, and public receipts for Gates 19F, 20B, 23A and 23B are pending (not verified holds or closures).",
+    description: "Splits state geometry into a static semantic base sphere $S^{D/2-1}$ and isometric spinor routing fibers $\\mathrm{SU}(2)^{D/8}$. The standalone spin-out status is unresolved: only Gates 19C–19E have public records, and public receipts for Gates 19F, 20B, 23A and 23B are pending (not verified holds or closures). Gate 19C's 3/11 narrow passes are confounded (E4a/E5a dof 96 vs 32; E5c S3-LR); Gate 19D D5′ is 7/8 faithful-copy seeds; Gate 19E is parameter-matched only with no committed step-time ratio.",
     link: "/lohecore/05-lohecore-architecture.html",
     linkLabel: "Built in LoheCore §05 →",
   },
@@ -1203,7 +1203,7 @@ export const SYMBOL_LEXICON = {
   C4_crit: {
     name: "$C_4$ — Proposed phase alignment range $[0.60,0.90]$",
     pronounce: "\"Criterion C-four: Phase Alignment Score lies in zero-point-six-zero to zero-point-nine-zero\"",
-    description: "An illustrative interval for the length of a mean phase arrow. The demonstration computes it on a separate noisy grid. Landing here alone cannot establish criticality or awareness.",
+    description: "An illustrative, uncalibrated interval for the length of a mean phase arrow. The demonstration computes it on a separate noisy grid. Landing here alone cannot establish criticality or awareness; the paper calls 0.60–0.90 uncalibrated for token ensembles.",
     link: "/mind/sections/03-criteria-c1-c4.html",
     linkLabel: "Built in Living Mind §03 →",
   },
@@ -2023,9 +2023,9 @@ export const SYMBOL_LEXICON = {
   g_speak: {
     name: "$g_{\\text{speak}}$ — Simulated Voluntary Speech Gate (synthetic benchmark)",
     pronounce: "\"g sub speak\"",
-    description: "Label-free Stuart–Landau gate driven by internal $SO(12)_{\\text{self}}$ coherence in synthetic GoC benchmark simulations: opens ($\\approx 0.93$) on grounded simulated attractors and closes ($0.00$) on out-of-distribution silence. A simulated construct, not a measured physical mouth readout.",
-    link: "/mind/sections/04-living-mind-arch.html",
-    linkLabel: "Explored in Living Mind §04 →",
+    description: "Label-free Stuart–Landau gate driven by internal $SO(12)_{\\text{self}}$ coherence in synthetic GoC benchmark simulations: opens ($\\approx 0.93$) on grounded simulated attractors and closes ($0.00$) on out-of-distribution silence. A simulated construct, not a measured physical readout or biological mouth gate.",
+    link: "/labs/what-shape-is-a-mind.html#recount",
+    linkLabel: "Synthetic GoC calibration →",
   },
   gamma_PPN: {
     name: "$\\gamma_{\\text{PPN}} = +1$ — Post-Newtonian Light-Bending Ratio",
@@ -2044,7 +2044,7 @@ export const SYMBOL_LEXICON = {
   F_fold: {
     name: "$\\mathrm{FoldCore}$ — Reversible Cold-Vault Folding Operator",
     pronounce: "\"Fold-Core\"",
-    description: "Pure-physics Protocol 5 memory operator folding overflow episodes into $O(d)$-equivariant cold vaults with exact $0.0$ drift upon reversible unfold.",
+    description: "Pure-physics Protocol 5 memory operator folding overflow episodes into $O(d)$-equivariant cold vaults with exact $0.0$ drift upon reversible unfold. Its 0.9919 four-day sleep-like consolidation benchmark is synthetic, not biological sleep.",
     link: "/lohecore/03-fold-kv-and-ir-radar.html",
     linkLabel: "Explored in Compression & FoldCore →",
   },
@@ -2215,10 +2215,10 @@ export const SYMBOL_LEXICON = {
     name: "$\\mu_{\\text{gate}}$ — Simulated Voluntary Speech Gate Excitability",
     pronounce: "\"mu sub gate\"",
     role: "param",
-    description: "Stuart–Landau bifurcation excitability used in synthetic GoC benchmark simulations for simulated speech gating: opens when internal self-coherence crosses the calibrated threshold and stays silent ($0$-lit) on noise or out-of-distribution cues. These thresholds are simulated, not measured physical mouth readout.",
-    link: "/learn/05-native-in-the-living-mind.html",
+    description: "Stuart–Landau bifurcation excitability used in synthetic GoC benchmark simulations for simulated speech gating: opens when internal self-coherence crosses the calibrated threshold and stays silent ($0$-lit) on noise or out-of-distribution cues. These thresholds are simulated, not a measured physical readout or biological mouth gate.",
+    link: "/labs/what-shape-is-a-mind.html#recount",
     learnHref: "/learn/05-native-in-the-living-mind.html",
-    linkLabel: "Built in Lesson 05 · Native in the Living Mind →",
+    linkLabel: "Synthetic GoC calibration →",
   },
   base_fiber: {
     name: "$\\mathrm{Base} \\oplus \\mathrm{Fiber}$ — Invariant Base + Non-Commuting Fiber Split",

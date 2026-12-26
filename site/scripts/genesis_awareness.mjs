@@ -5,7 +5,7 @@ import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const repo=process.env.CONSCIOUSNESS_REPO||'../geometry-of-consciousness';
-const revision='0ccae2bee4d18402963c9cc826914052d37e887f';
+const revision='2bd1c7da7a4ada4a4de0e72a5289216a41d9df34';
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const sources=[];
 function source(file,digest) {

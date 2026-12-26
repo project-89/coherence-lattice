@@ -81,13 +81,13 @@
     <div class="ledger-cell">
       <span class="status-pill preliminary">PENDING RECEIPTS</span>
       <div class="ledger-val" id="stat-track3-g19">3/5 Holm (19E historical)</div>
-      <div class="ledger-label"><code>Gate 19C</code> FAIL (<code>3/11</code>); only 19C–19E have public records. Gates <code>19F/20B/23A/23B</code> receipts are not public — unresolved/pending evidence, not verified holds. <code>Gate 17C</code> <code>WITHHELD</code>; <code>XFER</code> Open</div>
+      <div class="ledger-label"><code>Gate 19C</code> FAIL (<code>3/11</code> narrow passes, all confounded: E4a/E5a dof $96$ vs $32$, E5c S3-LR); only 19C–19E have public records. Gates <code>19F/20B/23A/23B</code> receipts are not public — unresolved/pending evidence, not verified holds. <code>Gate 17C</code> <code>WITHHELD</code>; <code>XFER</code> Open</div>
     </div>
   </div>
 
   <details class="study-note">
     <summary>Measurement corrections and pending receipts (2026-12-25)</summary>
-    <p><strong>M5:</strong> CLR mixed-bit KV quantization is <strong>3.29 bits (3.47 with norms)</strong>, not 2.4 bits; uniform 4-bit beats every CLR configuration, so the 85% savings claim is withdrawn. <strong>M6:</strong> the Gemma 4 26B <strong>v12 checkpoint is corrupted</strong>; v12 size/decode/quality figures are invalid pending re-measurement. <strong>M7:</strong> the old "stock 6/9" was a pre-refactor unfold run relabeled as stock; measured v12 stock runs score <strong>9/9</strong> and current v12 unfold scores 9/9 (equal to stock); base26b ties 5/9 missing different needles; speed/RSS figures carry n=1/cell and contention caveats. <strong>M8:</strong> Gemma 4 26B 16K global k=8's <strong>90% SDEC is the exact_full_kv baseline; the folded/probe arm is 65%</strong>; Llama-3.1-8B content-IR-box k=8 WikiText NLL is <strong>0.10121</strong> (not +0.0133 from a sibling arm); the Qwen3-30B-A3B 16K k=16 KIVI arm is <strong>missing from receipts</strong>. The knife-edge report is an unresolved limited negative (internal 2026-09-22 review: NOT USEFUL/probably defective, no g=1 control; n=26, AUC 0.6167 CI ≈[0.32,0.89]; free-confidence AUC 0.742); "11 Refuted" and "Detection ≡ Shadow Decode" are withdrawn. Data JSON corrections are handled by the data registry; details on <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Chapter 3</a>.</p>
+    <p><strong>M5:</strong> CLR mixed-bit KV quantization is <strong>3.29 bits (3.47 with norms)</strong>, not 2.4 bits; uniform 4-bit beats every CLR configuration, so the 85% savings claim is withdrawn. <strong>M6:</strong> the Gemma 4 26B <strong>v12 checkpoint is corrupted</strong>; v12 size/decode/quality figures are invalid pending re-measurement. <strong>M7:</strong> the old "stock 6/9" was a pre-refactor unfold run relabeled as stock; measured v12 stock runs score <strong>9/9</strong> and current v12 unfold scores 9/9 (equal to stock); base26b ties 5/9 missing different needles; speed/RSS figures carry n=1/cell and contention caveats. <strong>M8:</strong> Gemma 4 26B 16K global k=8's <strong>90% SDEC is the exact_full_kv baseline; the folded/probe arm is 65%</strong>; Llama-3.1-8B content-IR-box k=8 WikiText NLL is <strong>0.10121</strong> (not +0.0133 from a sibling arm); the Qwen3-30B-A3B 16K k=16 KIVI arm is <strong>missing from receipts</strong>; the archival 43.3&times; hot-VRAM / Quest 0% figures have no committed receipt. Hot-KV ratios in committed gates span 37.6&times;&ndash;63.0&times; (Gate 11A) and 56.2&times;&ndash;126.1&times; (Gate 13), not the 16.9&times;&ndash;82.1&times; narrative range. Gate 16B Qwen3-30B-A3B's k=8 decoy result (15/20 vs Quest k=4 10/20) is an unequal-budget comparison. The knife-edge report is an unresolved limited negative (internal 2026-09-22 review: NOT USEFUL/probably defective, no g=1 control; n=26, AUC 0.6167 CI ≈[0.32,0.89]; free-confidence AUC 0.742); "11 Refuted" and "Detection ≡ Shadow Decode" are withdrawn. Data JSON corrections are handled by the data registry; details on <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Chapter 3</a>.</p>
   </details>
 </section>
 
@@ -121,7 +121,7 @@
     <a class="pillar-card" href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">
       <div class="pillar-card-head">
         <h3>04. Gate 18 Portable Memory</h3>
-        <span class="layer-badge evidence">198/200 = 99.0%</span>
+        <span class="layer-badge evidence">Test 1 only · 198/200 = 99.0%</span>
       </div>
       <p>Match the same passage across two tokenizers. Then ask the harder question of finding it from a clue.</p>
     </a>
@@ -149,5 +149,5 @@
   Frozen checkpoints are fixed baselines ($dK/dt = 0$). Their attention weights still change with the input. Two examples of the mathematics you can check are
   <a href="{{ROOT}}/lean/?node=Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"><code>tangentialAttention_eq_generalizedDirectedLoheField</code> &rarr;</a>
   and
-  <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>su2Flow_eq_neg_constrainedGradient</code> &rarr;</a>. The transfer experiment uses paired text anchors. Extending symmetric oscillator results to directed attention remains open (<code>XFER-OSCILLATOR-IDENTIFICATION</code>). Gate 17 Part C spectroscopy was withheld (<code>WITHHELD_OPUS_P0_2</code>). Gate 19C failed with 3/11 narrow passes; the spin-out remains <strong>unresolved / pending public receipts</strong> for Gates 19F, 20B, 23A and 23B, not a verified hold.
+  <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>su2Flow_eq_neg_constrainedGradient</code> &rarr;</a>. The transfer experiment uses paired text anchors. Extending symmetric oscillator results to directed attention remains open (<code>XFER-OSCILLATOR-IDENTIFICATION</code>). Gate 17 Part C spectroscopy was withheld   (<code>WITHHELD_OPUS_P0_2</code>). Gate 19C failed with 3/11 narrow passes, all three confounded (E4a/E5a dof 96 vs 32; E5c S3-LR); the spin-out remains <strong>unresolved / pending public receipts</strong> for Gates 19F, 20B, 23A and 23B, not a verified hold.
 </div>

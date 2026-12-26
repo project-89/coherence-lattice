@@ -104,11 +104,15 @@
     },
     {
       "heading": "Encoder-zoo in-sample versus held-out labels are unresolved",
-      "body": "The archived README labels the encoder-zoo pairwise retrieval table (top-1 0.991–0.939) in-sample, while the manuscript's Figure zoo caption presents the same values as held-out paired retrieval. The pinned source revision contains no scripts, data, or embeddings (see Reproducibility correction), so neither the encoder-zoo values nor the reported 99.3% held-out top-1 over 600 pairs can be recomputed from the archive. This portal treats the encoder-zoo values as in-sample/unresolved and records the empirical headline as reported rather than audited."
+      "body": "The archived README labels the encoder-zoo pairwise retrieval table (top-1 0.991–0.939) in-sample, while paper.tex describes the within-family BGE ladder (0.966→0.988→0.991) and centrality (0.987 top cluster, slope +0.022 per decade) as held-out. The pinned source revision contains no scripts, data, or embeddings (see Reproducibility correction), so neither the encoder-zoo values nor the reported 99.3% held-out top-1 over 600 pairs can be recomputed from the archive. The label conflict remains unresolved; record the empirical headline as reported rather than audited."
     },
     {
       "heading": "Capability-scaling claim is exploratory and limited",
-      "body": "The capability-to-convergence claim rests on only 7 text encoders. Capability is represented by nominal output dimension as a proxy, no confidence intervals or rank tests are reported for the scaling trend, and the saturation fit to PCS versus nominal dimension reaches only R² ≈ 0.04. The README's claims that convergence is 'monotone with capability' and that this is 'the most direct test of PRH-capability published on text embedders' overstate a small, single-family (BGE: 3 points) and in-sample set of trends. Treat the scaling claim as preliminary/exploratory."
+      "body": "The capability-to-convergence claim rests on only 7 text encoders. Capability is represented by nominal output dimension as a proxy, no confidence intervals or rank tests are reported for the scaling trend, and the saturation fit to PCS versus nominal dimension reaches only R² ≈ 0.04. The README's claims that convergence is 'monotone with capability' and that this is 'the most direct test of PRH-capability published on text embedders' overstate a small, single-family (BGE: 3 points) trend whose held-out versus in-sample basis is unresolved. Treat the scaling claim as preliminary/exploratory."
+    },
+    {
+      "heading": "Bundled headline_2x2 is the lohe_pas_floor=0 ablation; the PAS-floor≥0.7 Lohe row is not shipped",
+      "body": "paper.tex reports held-out top-1 0.993 for Procrustes and 0.993 for Procrustes+Lohe, saying the Lohe run used PAS-floor ≥ 0.7 and accepted zero updates. The only headline_2x2 data bundled for this portal (site/src/data/e1_e7_manifold.json) is instead the lohe_pas_floor=0 ablation: telemetry_lohe.steps_accepted = 74, held-out Procrustes top-1 = 0.993, held-out Lohe top-1 = 0.695, and in-sample Lohe top-1 = 0.807. The PAS-floor ≥ 0.7 zero-update Lohe row is not shipped, so the lawful-certification claim cannot be checked from bundled artifacts. The archived paper.pdf/paper.tex bytes are left unchanged."
     },
     {
       "heading": "No public audit record for the archived MEASURED (Audited) label",

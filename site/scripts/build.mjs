@@ -2128,8 +2128,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const assumedCount = Number(leanMeta.assumed ?? assumedDecls.length ?? 0);
   const assumedDisclosure =
     assumedDecls.length > 0
-      ? `0 custom Lean axioms and ${leanSorry} sorry (${assumedCount} legacy Rung-1 2D-XY def ${assumedDecls.join(', ')} tagged assumed; active 4D/5D physics bypassed BKT completely via CliffordMotherPrimitive)`
-      : `0 custom Lean axioms, 0 declared assumptions, and ${leanSorry} sorry (active 4D/5D physics uses CliffordMotherPrimitive with no BKT dependency)`;
+      ? `0 custom Lean axioms and ${leanSorry} sorry (${assumedCount} legacy Rung-1 2D-XY def ${assumedDecls.join(', ')} tagged assumed; the CliffordMotherPrimitive branch does not derive α from BKT, but K_BKT remains imported in Rung-2 Module 42/46 bridge nodes under [H-STIFF])`
+      : `0 custom Lean axioms, 0 declared assumptions, and ${leanSorry} sorry (the CliffordMotherPrimitive branch does not derive α from BKT, but K_BKT remains imported in Rung-2 Module 42/46 bridge nodes under [H-STIFF])`;
+  const conditionalMeta = leanMeta.conditional_imports || {};
+  const conditionalImportsCaveat = conditionalMeta.proven_conditional_union != null
+    ? `${conditionalMeta.proven_with_imports_metadata ?? 'unknown'} registered nodes carry nonempty imports metadata; ${conditionalMeta.proven_conditional_union} carry IMPORTED/modelling/HYPOTHESIS conditional tags (${conditionalMeta.proven_any_tag_union ?? 'unknown'} across all metadata tag categories). These metadata tags do not add Lean axioms or change the kernel basis.`
+    : 'Registry imports metadata includes conditional/modelling tags; these tags do not add Lean axioms or change the kernel basis.';
+  const declarationCaveat = `${leanProven} proven declarations is a registered-node count including supporting definitions, not the total public Lean theorem/lemma declaration count.`;
   const repos = eco.repos || [];
   const programMap = eco.program_map || [];
   const openProblems = eco.open_problems || [];
@@ -2143,12 +2148,20 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
   const withReproducer = papers.filter(p => p.has_reproducer).length;
   const withReceipts = papers.filter(p => p.has_receipts).length;
   const paperFeedLabel = p => {
-    const tiers = Array.isArray(p.evidence_tiers) && p.evidence_tiers.length
-      ? p.evidence_tiers.join(' · ') : (p.status_label || '');
-    const extra = p.status_label && p.status_label !== tiers
-      && /(?:NO[- ]?GO|NOT PEER|UNRESOLVED|LIMITED NEGATIVE|CANDIDATE|FRAMEWORK|PREPRINT|ARCHIVE)/i.test(p.status_label)
-      ? ' · ' + p.status_label : '';
-    return tiers + extra;
+    const base = [...new Set(Array.isArray(p.evidence_tiers) && p.evidence_tiers.length
+      ? p.evidence_tiers : [p.status_label || ''])].filter(Boolean).join(' · ');
+    const status = p.status_label || '';
+    if (!status || status === base) return base;
+    const tierRoots = [...TIERS.keys()].map(t => t.split('(')[0].trim().toUpperCase());
+    const extras = [];
+    for (const part of status.split(/\s*·\s*/)) {
+      const clean = part.trim();
+      if (!clean || base.includes(clean)) continue;
+      const upper = clean.toUpperCase();
+      if (tierRoots.some(root => upper === root || upper.startsWith(root + ' '))) continue;
+      if (!extras.includes(clean)) extras.push(clean);
+    }
+    return [base, ...extras].filter(Boolean).join(' · ');
   };
   const paperAvailability = p => [
     p.has_reproducer === undefined ? '' : p.has_reproducer ? 'reproducer: public' : 'reproducer: none public',
@@ -2187,6 +2200,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `- Every claim across all ${repoCount} repositories uses one shared 6-tier evidence scale:`,
     '  `PROVEN (Lean 4)` | `ALGEBRAIC IDENTITY` | `MEASURED (Audited)` | `PRELIMINARY / EXPLORATORY` | `HYPOTHESIS` | `FALSIFIED / RETIRED`.',
     '- **Audit disclosure:** `MEASURED (Audited)` requires a public audit record/link. Most audits in this ecosystem are automated model-assisted or internal reviews, not independent human peer review; do not describe them as peer review.',
+    `- **Declaration & metadata caveat:** ${declarationCaveat} ${conditionalImportsCaveat}`,
     `- **Hard Boundary:** Lean 4 checks deductive necessity from 3 standard axioms (\`propext\`, \`Classical.choice\`, \`Quot.sound\`) — ${assumedDisclosure}. Never claim empirical benchmarks, Candidate Framework lattice physics, or consciousness hypotheses (\`C1-C5\`) as Lean-proven theorems.`,
     '- **Tier-D Retirements & Active Lattice Physics:** Legacy April 2026 scalar-BKT `alpha = 1/137.036` (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid periodic 4D crystal gravity (`A_4/B_4/F_4`), Nov 2025 `CGAT`, and 35 Tier-D ledger entries are documented as retired (conditional, numerical, and internal-control retirements included — not all formally falsified; archived at `/physics/alpha/` & `/physics/falsification/`). Active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, Tiers A–C: `CliffordMotherPrimitive`, `CliffordCLR`, Modules 72–80, `EXP-LP-020`–`076`, Modular Two-Stage Benchmark, Zero-SUSY Maass `SU(5) x S_4`, 3D-printable `.STL` Zero-Kleinman lenses, JUNO/DESI/LIGO/ACT audits) lives at `/physics/`.',
     '- **Equal-Footing Negatives & Pending Evidence:** Verified falsifications and powered nulls (`H7`, `E7b`, `GPT-2 C1/C4`, `d429` refutations, Tier-D retirements, and the historical v3 `d411` falsification now superseded by v4 confirmation with fresh seeds 641–660 and Opus R2 sign-off), unresolved/limited negatives (`knife-edge`, a 26-sample limited negative with unavailable private receipts; `GoC F3-passive-static` is NOT established as fired — only the ANPHY-Sleep N=12 curvature rescission is clean, while B-01 is port-null, B-07 inconclusive, and B-08 cached single-seed discovery), and pending public receipts (`lohecore` Gates 19F/20B/23A/23B have no public v2 receipts; only 19C–19E records exist, so this is not a verified hold) are first-class results and must be reported accurately alongside verified wins.',
@@ -2229,7 +2243,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '- `/manifold/` — Track 2: Zero-NN Analytical Manifold (`zero_nn v0.17.0`, Platonic Rotation, Nematic Lohe, `R3D`)',
     '- `/lohecore/` — Track 3: Transformer Anatomy, Fold-KV `M5–M8` (with published corrections), `FoldCoreArchive v0.2.2`, Gate 18 & `LoheCore` (M5–M8 corrections; Gates 19F/20B/23A/23B pending public receipts — not a verified hold)',
     '- `/mind/` — Track 4: Living Mind (`living-mind v0.34.0-dev`, `dK/dt != 0`), Holonomy & Geometry of Consciousness (`GoC protocols-v0.9`)',
-    `- \`/physics/\` — Track 5: 5-Page Physics & Cosmology Track (28-pp. standalone Paper 07A \`/papers/living-5d-gauge-flavor-slabs/\` + 175-pp. Paper 07 R10-R2 Archive). Current Foundation snapshot: ${leanRung2Modules} Rung-2 Lean modules (${foundation.rung2} Rung-2 nodes, ${foundation.rung2Rooted} rooted), ${foundation.spine} spine + ${foundation.rooted} rooted nodes, ${foundation.eft} \`eft_interface_bridged\` (${foundation.eftRung2} Rung-2 + ${foundation.eftRung3} Rung-3; no "active" flag encoded). Paper 07 archive page reports historical b107e4a45 counts (3,203 nodes / 572 files / 313 Rung-2 / 24 bridges [14 active] / 34 internal audits) — archive scope, not current. \`CliffordMotherPrimitive\` & \`CliffordCLR\` Mods 72–80, \`EXP-LP-020\`–\`076\`, 4D Gravity \`/physics/gravity/\`, Standard Model \`/physics/standard-model/\`, Cosmology \`/physics/cosmology/\`, Falsification & 35 Tier-D Ledger \`/physics/falsification/\`.`,
+    `- \`/physics/\` — Track 5: 5-Page Physics & Cosmology Track (28-pp. standalone Paper 07A \`/papers/living-5d-gauge-flavor-slabs/\` + 175-pp. Paper 07 R10-R2 Archive). Current Foundation snapshot: ${leanRung2Modules} Rung-2 Lean modules (${foundation.rung2} Rung-2 nodes, ${foundation.rung2Rooted} rooted), ${foundation.spine} spine + ${foundation.rooted} rooted nodes, ${foundation.eft} \`eft_interface_bridged\` (${foundation.eftRung2} Rung-2 + ${foundation.eftRung3} Rung-3; no "active" flag encoded). Paper 07 archive page reports historical b107e4a45 counts (3,203 nodes / 572 files / 313 Rung-2 / 24 bridges [14 active] / 34 internal audits) — archive scope, not current. Paper 07D supersedes the Witness-B roadmap: the zero-Witness-B flat N5=9 range is 125.37–143.38 (10.83% systematics); Pure4D peels to a Landau pole and 5.80 is the benchmark ρ4, not a derived Voronoi value. Current paper page counts: Paper 07 175 pp, 07A 28 pp, 07B 26 pp, 07C 41 pp, 07D 44 pp. \`CliffordMotherPrimitive\` & \`CliffordCLR\` Mods 72–80, \`EXP-LP-020\`–\`076\`, 4D Gravity \`/physics/gravity/\`, Standard Model \`/physics/standard-model/\`, Cosmology \`/physics/cosmology/\`, Falsification & 35 Tier-D Ledger \`/physics/falsification/\`.`,
     '- `/physics/alpha/` — Historical Archive (Tier D · Retired April 2026 scalar-BKT `alpha = 1/137` monograph)',
     '- `/glossary.html` — Unified Interactive Mathematical Glossary & Prerequisite Map',
     '',
@@ -2286,7 +2300,8 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '- **Orthogonal Procrustes (Platonic Rotation):** `Q* = argmin_{Q in O(D)} ||A Q - B||_F = U V^T` where `A^T B = U Sigma V^T`.',
     '- **InfoNCE = Nematic Lohe Identity (Lean 4 Proven):** `(1/N^2) sum_{i,j} (1 + beta <z_i,z_j> + (beta^2/2)<z_i,z_j>^2) = 1 + beta ||z_bar||^2 + (beta^2/2) ||M_2(z)||_F^2`.',
     '- **Causal Sherman-Morrison & Log-Det Gain (Lean 4 Proven):** `(A + u u^T)^{-1} = A^{-1} - (A^{-1} u u^T A^{-1}) / (1 + u^T A^{-1} u)`, `Delta log det(A + u u^T) = log(1 + u^T A^{-1} u)`.',
-    '- **Clifford Mother Primitive & Living `CliffordCLR`:** Active 4D/5D lattice physics (Paper 07 R10-R2, Modules 72–80, `EXP-LP-070`–`076`) lifts `H_G(U)` to `CliffordMotherPrimitive` with dynamical alignment-coupled `CliffordCLR` (`dK_e/dt = eta [c_e R_G(K_e) - 2 K_e / r_e]`, universal `r_c = 4`, bypassing 2D BKT); Modular Two-Stage living slabs & zero-SUSY Maass `SU(5) x S_4` fit 19 flavor obs (0 CP phases) in 17 flat / 18 warped inputs (38–43 / 39–44 union) alongside 16-input holomorphic C2 (37–42).',
+    '- **Clifford Mother Primitive & Living `CliffordCLR`:** Active 4D/5D lattice physics (Paper 07 R10-R2, Modules 72–80, `EXP-LP-070`–`076`) lifts `H_G(U)` to `CliffordMotherPrimitive` with dynamical alignment-coupled `CliffordCLR` (`dK_e/dt = eta [c_e R_G(K_e) - 2 K_e / r_e]`, universal `r_c = 4`, whose α is not derived from 2D BKT; `K_BKT` remains imported in Rung-2 Module 42/46 bridge nodes under `[H-STIFF]`); Modular Two-Stage living slabs & zero-SUSY Maass `SU(5) x S_4` fit 19 flavor obs (0 CP phases) in 17 flat / 18 warped inputs (38–43 / 39–44 union) alongside 16-input holomorphic C2 (37–42).',
+    '- **Paper 07D supersession and current counts:** Paper 07D retires Witness-B and reports the zero-Witness-B flat `N5=9` range 125.37–143.38 (10.83% systematics); Pure4D peels to a Landau pole and 5.80 is the benchmark ρ4, not a derived Voronoi value. Current page counts: Paper 07 175 pp, 07A 28 pp, 07B 26 pp, 07C 41 pp, 07D 44 pp.',
     '',
     '## 2. Six-Tier Epistemic Standard & Tier-D Retirements',
     '1. `PROVEN (Lean 4)` — Machine-checked by the Lean 4 kernel (`0 sorry`, axioms subset of `[propext, Classical.choice, Quot.sound]`). Registered-node counts include supporting definitions; use `/data/lean_foundation.json`.',
@@ -2301,6 +2316,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     `- Repository: \`project-89/Foundation\` (\`main @ ${leanSha}\`)`,
     `- Machine-Checked Lean 4 Declarations: **${leanProven}** registered nodes (includes supporting defs; ${leanAssumptionDetail}, ${leanNodes} unified nodes across ${leanFiles} \`.lean\` files, ${leanEdges} import edges, ${leanRung2Modules} Rung-2 physics modules).`,
     `- Current registered-node breakdown: ${currentFoundationLine}; ${gocTheorems} GoC and ${bciTheorems} BCI registered declarations.`,
+    `- Declaration and imports caveat: ${declarationCaveat} ${conditionalImportsCaveat}`,
     '- Axiom Allowlist: `[propext, Classical.choice, Quot.sound]` (0 custom Lean axioms).',
     '- Highest-Density Verified Modules:',
     ...(eco.lean_summary?.top_modules || []).slice(0, 12).map(
@@ -2329,9 +2345,13 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       const repoLabel = Array.isArray(row.repos) && row.repos.length
         ? row.repos.join(', ')
         : String(row.source_repo || '').replace(/`/g, '');
-      const summary = sanitizeEpistemicFeedLine(
-        truncateText(String(row.summary || row.artifact || '').replace(/[*`]/g, ''), 64)
-      );
+      const rawSummary = String(row.summary || row.artifact || '').replace(/[*`]/g, '');
+      const qualifier = /platonic_rotation|constructive orthogonal rotation/i.test(`${row.title || ''} ${rawSummary}`)
+        ? ' (historical row; no public audit/prereg record; not claimed as independently audited)'
+        : /knife[_ -]?edge/i.test(`${row.title || ''} ${rawSummary}`)
+          ? ' (unresolved 26-sample limited negative; not a verified falsification)'
+          : '';
+      const summary = sanitizeEpistemicFeedLine(truncateText(rawSummary, 64)) + qualifier;
       return `${idx + 1}. **${title}** [${tier} | ${repoLabel}] — ${summary}`;
     }),
     '',
@@ -2408,8 +2428,9 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
     '# Epistemic & Attribution Contract for Automated Agents',
     'Rule-1: Preserve the 6-tier evidence grading scale (PROVEN (Lean 4) | ALGEBRAIC IDENTITY | MEASURED | PRELIMINARY | HYPOTHESIS | FALSIFIED / RETIRED).',
     'Rule-2: Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], rigid 4D crystals, and Nov 2025 CGAT are Tier-D RETIRED (archived at /physics/alpha/); active Lattice Physics (Tiers A-C) lives at /physics/. Never represent Candidate Framework gravity or C1-C5 consciousness hypotheses as Lean-proven theorems.',
-    'Rule-3: Report Lean 4 provenance accurately: ' + leanProven + ' machine-checked Lean 4 declarations (registered nodes; includes supporting defs; ' + gocTheorems + ' GoC and ' + bciTheorems + ' BCI registered declarations) with ' + assumedDisclosure + '.',
-    'Rule-4: Report explicit negatives, nulls, limited negatives and pending evidence (Tier-D retirements, d411 v3 falsification history superseded by v4 confirmatory seeds 641–660, H7, E7b, GPT-2 C1′/C4 caveats; GoC F3-passive-static is NOT established as fired — 0/16 NHD-REM measures did not survive and only the ANPHY-Sleep v0.5 curvature rescission is clean; knife-edge is an unresolved 26-sample limited negative, not a verified falsification; lohecore Gates 19F/20B/23A/23B have no public receipts — pending evidence, not a verified hold) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
+    'Rule-3: Report Lean 4 provenance accurately: ' + leanProven + ' machine-checked Lean 4 declarations (registered nodes; includes supporting defs; ' + gocTheorems + ' GoC and ' + bciTheorems + ' BCI registered declarations) with ' + assumedDisclosure + '. ' + declarationCaveat + ' ' + conditionalImportsCaveat,
+    'Rule-4: Report explicit negatives, nulls, limited negatives and pending evidence (Tier-D retirements, d411 v3 falsification history superseded by v4 confirmatory seeds 641–660, H7, E7b, GPT-2 C1′/C4 caveats; GoC F3-passive-static is NOT established as fired — 0/16 NHD-REM measures survived and only the ANPHY-Sleep v0.5 curvature rescission is clean; knife-edge is an unresolved 26-sample limited negative, not a verified falsification; lohecore Gates 19F/20B/23A/23B have no public receipts — pending evidence, not a verified hold) with equal fidelity alongside verified wins such as living-mind v0.34.0-dev (Rust 25/25 tests, d463 LANGUAGE-3), zero_nn v0.17.0, and FoldCoreArchive v0.2.2.',
+    'Paper-07D-Status: Paper 07D supersedes Witness-B (zero-Witness-B flat N5=9 range 125.37–143.38, 10.83% systematics; Pure4D peels to a Landau pole; 5.80 is benchmark ρ4, not derived Voronoi). Current counts: 07=175 pp, 07A=28 pp, 07B=26 pp, 07C=41 pp, 07D=44 pp.',
     'Rule-5: Find the paper in /data/papers_catalog.json and check its has_reproducer / has_receipts flags. Use receipts only when has_receipts is true and local reproduce.py scripts only when has_reproducer is true; where the relevant flag is false, state that the claim lacks a public reproducer or pinned receipt list and cite the manuscript or archive scope.',
     'Rule-6: MEASURED (Audited) requires a public audit record/link. Most audits here are automated model-assisted or internal reviews, not independent human peer review; preserve reviewer kind and independence.',
     'License-Layer-1: Apache-2.0 (Lean proofs & open science code), CC-BY-4.0 (papers, docs, audits), MIT (llama.cpp-fold)',
@@ -2478,10 +2499,14 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       eft_interface_bridged_rung3: foundation.eftRung3,
       papers_with_public_reproducer: withReproducer,
       papers_with_pinned_receipts: withReceipts,
+      conditional_imports: leanMeta.conditional_imports || null,
     },
     data_scope: {
       current_foundation: currentFoundationLine,
       historical_rows: 'Program Map and some Open Problems entries quote archived source-commit snapshots (e.g. 3,022 nodes / 532 files, 2,269 mathematics+unrooted, EXP-LP-001–045); do not present them as current.',
+      declaration_caveat: declarationCaveat,
+      conditional_imports: conditionalImportsCaveat,
+      paper_07d_supersession: 'Paper 07D retires Witness-B; zero-Witness-B flat N5=9 range 125.37–143.38 (10.83% systematics); Pure4D peels to a Landau pole and 5.80 is benchmark ρ4, not derived Voronoi.',
       audit_taxonomy: 'MEASURED (Audited) requires a public audit record/link; most audits are automated model-assisted or internal reviews, not independent human peer review.',
       reproducer_flags: `Check has_reproducer/has_receipts in /data/papers_catalog.json (${withReproducer}/${papers.length} papers with public reproducer commands, ${withReceipts}/${papers.length} with pinned receipt hashes).`,
     },
@@ -2566,7 +2591,7 @@ function emitAgentFeeds(buildTokens, papers, routesManifest, canonicalLeanExplor
       'Prefer /AGENTS.md, /llms.txt, /llms-full.txt, and /data/*.json over scraping HTML.',
       'Strictly distinguish Lean-4-proven theorems from algebraic identities, audited measurements, exploratory hypotheses, and falsified or retired paths.',
       'Legacy scalar-BKT alpha = 1/137.036 (EXP-LP-033/034/035), [H-STIFF], Nov 2025 CGAT, and 35 Tier-D ledger entries (not all formally falsified; conditional/numerical/internal controls included) are documented as retired (archived at /physics/alpha/ & /physics/falsification/); active Living-Lattice 4D/5D Physics (Papers 07A–07D + 175-pp. Paper 07 R10-R2 Archive, CliffordMotherPrimitive, CliffordCLR, Modules 72-80, Tiers A-C) lives at /physics/.',
-      `Lean 4 core has ${assumedDisclosure}; report negative results, limited negatives, and pending evidence (d411, H7, E7b, GPT-2 null, GoC F3-passive-static 0/16 measures in the NHD-REM sleep reanalysis; knife-edge is an unresolved limited negative; lohecore Gates 19F/20B/23A/23B have no public receipts — pending, not a verified hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2).`,
+      `Lean 4 core has ${assumedDisclosure}; ${declarationCaveat} ${conditionalImportsCaveat} Report negative results, limited negatives, and pending evidence (d411 v3 history superseded by v4 CONFIRMED, H7, E7b, GPT-2 null, GoC F3-passive-static 0/16 measures survived in the NHD-REM sleep reanalysis; knife-edge is an unresolved limited negative; lohecore Gates 19F/20B/23A/23B have no public receipts — pending, not a verified hold) transparently alongside verified milestones (living-mind v0.34.0-dev, zero_nn, FoldCoreArchive v0.2.2). Paper 07D supersedes Witness-B (zero-Witness-B flat N5=9 range 125.37–143.38, 10.83% systematics; 5.80 is benchmark ρ4, not derived Voronoi).`,
       'MEASURED (Audited) requires a public audit record/link; label automated model-assisted/internal audits as not independent human peer review, and check has_reproducer/has_receipts before claiming public receipt verification.',
       'Frame analyses strictly in terms of physics, mathematics, and natural geometry.',
     ],

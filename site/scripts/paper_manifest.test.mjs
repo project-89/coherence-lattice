@@ -20,7 +20,9 @@ const manifest = {
   contributors: [{ name: 'R. Reader', roles: ['verifier'] }],
   lean_theorems: ['Foundation.Example'], reproducer: 'papers/example/reproduce.py',
   receipts: [{ path: 'results.json', sha256: createHash('sha256').update(receipt).digest('hex') }],
-  audits: [{ round: 'R1', reviewer: 'Referee', verdict: 'ACCEPT', path: 'review.md' }],
+  audits: [{ round: 'R1', reviewer: 'Referee', verdict: 'ACCEPT', path: 'review.md',
+    kind: 'human-peer-review', independence: 'independent', provenance: 'fixture review',
+    reviewed_manuscript_sha256: 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d' }],
   pdf: 'main.pdf', interactive_lab: '/labs/the-platonic-manifold/', honest_negatives: ['No lift.'],
 };
 fs.mkdirSync(dir, { recursive: true });
@@ -86,7 +88,7 @@ test('published catalog keeps 07B–D stable, scopes the physics and excludes th
     const p = papers.find(item => item.slug === slug);
     assert.ok(p && !p.title.includes('-1.4em'));
     assert.equal(p.status_class, 'preliminary');
-    assert.deepEqual(p.evidence_tiers, ['PRELIMINARY / EXPLORATORY']);
+    assert.deepEqual(p.evidence_tiers, ['PROVEN (Lean 4)', 'PRELIMINARY / EXPLORATORY']);
     assert.deepEqual(p.archive.evidence.map(f => f.tier), p.evidence_tiers);
     const page = load('papers/' + slug + '/index.html');
     assert.match(page, /Candidate framework/);

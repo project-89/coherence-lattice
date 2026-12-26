@@ -8,7 +8,7 @@
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/08_zero_nn_neural_language_manifold/",
   "status_class": "proven",
-  "status_label": "PROVEN (69 Lean) · AUDITED",
+  "status_label": "PROVEN (69 Lean) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW) · PRELIMINARY / EXPLORATORY",
   "title": "Zero-NN Brain–Language Manifold & Chiral Gauge EEG",
   "subtitle": "69 machine-checked Lean 4 theorems (Edges 1–17), causal inner speech & cross-human fMRI into Living Mind, spatiotemporal brain-field lifting, and non-Abelian su(2)_L ⊕ su(2)_R scalp EEG",
   "plain_hook": "Discovering shared brain and linguistic geometry analytically—from inner speech and cross-human fMRI to 4D chiral gauge scalp EEG—with zero neural networks and explicit physical limits.",
@@ -28,7 +28,7 @@
   ],
   "visual_caption": "Coupled brain-to-language geometry: isometric cross-human transport, traveling-wave scalp-field lifting, and non-Abelian 4D chiral gauge curvature on the three-sphere.",
   "pdf_url": "",
-  "tldr": "69 Lean 4 thms (Edges 1–17) + 29 audits: 0.4889 WER speech, 75.9% fMRI, L1 lifting & L2 0.880/0.960 Muse 2 EEG.",
+  "tldr": "69 Lean 4 thms (Edges 1–17); empirical findings AI-audited (author-commissioned automated model audits, not human peer review; claimed 29 audits not reproducible from pinned tree) and PRELIMINARY / EXPLORATORY: 0.4889 WER speech, 75.9% fMRI, L1 lifting & L2 0.880/0.960 Muse 2 EEG.",
   "metrics": [
     {
       "label": "Speech",
@@ -56,10 +56,11 @@
   "core_equation_badge_class": "proven",
   "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Q_star}{\\htmlClass{eq-symbol op}{Q^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(d)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|Q\\,Z_A - Z_B\\|_F^2}}, \\qquad \\htmlData{symbol=F_curv}{\\htmlClass{eq-symbol struct}{F_{b_1 b_2}}} = [\\htmlData{symbol=Omega_skew}{\\htmlClass{eq-symbol op}{\\Omega_{b_1}}},\\, \\htmlData{symbol=Omega_skew}{\\htmlClass{eq-symbol op}{\\Omega_{b_2}}}] \\in \\mathfrak{su}(2)_L \\oplus \\mathfrak{su}(2)_R, \\\\\n\\htmlData{symbol=sherman_m}{\\htmlClass{eq-symbol struct}{I_{\\mathrm{sm}}(t)}} &= \\htmlData{symbol=rank1_u}{\\htmlClass{eq-symbol state}{u_t}}^\\top \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{(\\varepsilon_0 I + G_{t-1})^{-1}}} \\htmlData{symbol=rank1_u}{\\htmlClass{eq-symbol state}{u_t}}\n\\end{aligned}",
   "key_findings": [
-    "Formal Lean 4 spine (69 theorems across 3 modules, 0 sorry): machine-checks Berger collapse, SPD gain cancellation, dual-Gram zero-label cross-human recovery, Wiener/Schur optimality, manifold denoising crossover, traveling-wave ring observability, Data Processing Inequality, and lagged wPLI fabrication traps.",
-    "Intracortical & whole-brain semantic alignment (Pilots F3c, I2, F4c, J1, K3–K5): strictly causal zero-NN Kunz inner speech drops WER 0.629 → 0.4889 (52/100 CC50K 4-way); Tang fMRI reaches 75.86% 2-way native and 67.5%–70.0% zero-label cross-human sync; 3-human Living Mind voice reaches 71.3%–73.8% 2-way (honest K5 H1/H2 nulls & 0.025–0.029 stem5_f1 preserved).",
-    "Scalp EEG sensor geometry & spatiotemporal reconstruction (Pilots H2 v3, G4 v2, L1): 16ch/17ch earcup+arch headphones match 64ch lab caps on motor imagery (F/F 0.626/0.688 vs 0.617/0.655); traveling-wave Wiener lifts 20-human 4ch→60ch LOSO R² from 0.1253 → 0.2598 (Delta/Alpha lift) with +2.69..+9.31 dB Edge 13 denoising and 128ch within-subject R² = 0.369 → 0.858.",
-    "Non-Abelian 4D chiral gauge curvature & Causal Burg (Pilot L2): per-channel gain-invariant chiral gauge lifts live Muse 2 zero-shot AUC 0.7755 → 0.8801, causal zero-label interleaved online accuracy to 80.4%, and k=4 prior-shrunk AUC to 0.9603; Causal Burg detects unlabeled EO→EC transitions in 20/20 humans (AUROC 0.835). All nulls & 6 P1 caveats (Broderick 128ch passive speech null, Edge 16a DPI, Edge 17c wPLI=0.89 trap, +21.4% start-order asymmetry, L/R MI harm, Muse 4-word LOSO & 17-page story nulls) disclosed on equal footing."
+    "PROVEN (Lean 4) · Formal Lean 4 spine (69 theorems across 3 modules, 0 sorry): machine-checks Berger collapse, SPD gain cancellation, dual-Gram zero-label cross-human recovery, Wiener/Schur optimality, manifold denoising crossover, traveling-wave ring observability, Data Processing Inequality, and lagged wPLI fabrication traps.",
+    "MEASURED (Audited) · Intracortical & whole-brain semantic alignment (Pilots F3c, I2, F4c, J1, K3–K5): strictly causal zero-NN Kunz inner speech drops WER 0.629 → 0.4889 (52/100 CC50K 4-way); Tang fMRI reaches 75.86% 2-way native and 67.5%–70.0% zero-label cross-human sync; 3-human Living Mind voice reaches 71.3%–73.8% 2-way (honest K5 H1/H2 nulls & 0.025–0.029 stem5_f1 preserved). Public audit records are author-commissioned automated model audits, not human peer review.",
+    "MEASURED (Audited) · Scalp EEG sensor geometry & spatiotemporal reconstruction (Pilots H2 v3, G4 v2, L1): 16ch/17ch earcup+arch headphones match 64ch lab caps on motor imagery (F/F 0.626/0.688 vs 0.617/0.655); traveling-wave Wiener lifts 20-human 4ch→60ch LOSO R² from 0.1253 → 0.2598 (Delta/Alpha lift) with +2.69..+9.31 dB Edge 13 denoising and 128ch within-subject R² = 0.369 → 0.858.",
+    "MEASURED (Audited) · Non-Abelian 4D chiral gauge curvature & Causal Burg (Pilot L2): per-channel gain-invariant chiral gauge lifts live Muse 2 zero-shot AUC 0.7755 → 0.8801, causal zero-label interleaved online accuracy to 80.4%, and k=4 prior-shrunk AUC to 0.9603; Causal Burg detects unlabeled EO→EC transitions in 20/20 humans (AUROC 0.835). All nulls & 6 P1 caveats (Broderick 128ch passive speech null, Edge 16a DPI, Edge 17c wPLI=0.89 trap, +21.4% start-order asymmetry, L/R MI harm, Muse 4-word LOSO & 17-page story nulls) disclosed on equal footing.",
+    "PRELIMINARY / EXPLORATORY · Audit and reproducer scope: public audit records linked for Paper 8 are author-commissioned automated model audits (Claude Opus 5.5 R3, Cold Neon Xhigh R3/L2; reviewed_manuscript_sha256 matches the archived MANUSCRIPT.md), not independent human peer review. MANUSCRIPT.md claims 29 verbatim independent Cold Adversarial Audit reports, but the pinned paper folder contains no audits and the pinned experiments tree has 44 audit Markdown files (25 pre-cutoff reports plus 3 briefs and 16 later K6–K10/Paper09 reports). The 13-receipt reproduce.py computes and prints 16-hex SHA-256 prefixes without asserting expected digests, so it does not authenticate receipt bytes."
   ],
   "lean_decls": [
     "Foundation.Rung0.ZeroNNBCIFailureEdges.spd_congruence_cancels_sensor_gain"

@@ -66,9 +66,9 @@
     <div class="pillar-card">Loading live submodule registry from <code>data/ecosystem_sync.json</code>&hellip;</div>
   </div>
 
-  <div class="flag-callout">
-    <span class="flag-label">Data corrections and pending receipts (2026-12-25)</span>
-    <strong>LoheCore is pending evidence, not a verified hold or negative closure.</strong> Public records stop at Gates 19C–19E; the internal label <code>HELD_PENDING_GATE19F</code> and legacy “ON HOLD (Gates 19F/20B/23A)” wording are not verified receipts, and Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout. <strong>Gate 18:</strong> the 198/200 (99.0%) Top-1 result is <strong>Test 1 only</strong>; Gate 18 also includes a confirmed negative Test 2 (16K lazy-JIT Q→chunk: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30, Model B native radar 0/30). <strong>M5–M8:</strong> M5 is 3.29 bits (3.47 with norms) not 2.4 bits and uniform 4-bit beats CLR; M6's Gemma 4 26B v12 checkpoint is corrupted and its figures invalid; M7's old “stock 6/9” was a pre-refactor unfold run relabeled as stock (measured v12 stock and current v12 unfold both 9/9, with speed/RSS caveats); M8's Gemma 90% SDEC is the exact_full_kv baseline (folded/probe arm 65%), Llama WT NLL is 0.10121, and the Qwen3-30B-A3B k16 arm is missing. <strong>Knife-edge:</strong> now an unresolved limited negative with errata; the internal 2026-09-22 review rates the pipeline NOT USEFUL/probably defective with no g=1 control, n=26 AUC 0.6167 CI ≈[0.32,0.89], free-confidence AUC 0.742; “11 Refuted” and “Detection ≡ Shadow Decode” are withdrawn. Machine-readable data corrections are synchronized separately in <code>ecosystem_sync.json</code> / <code>lohecore_compression.json</code>.
+  <div class="flag-callout" id="eco-corrections">
+    <span class="flag-label">Authoritative data corrections and pending receipts (2026-12-25)</span>
+    <strong>This correction block governs wherever Program Map rows, repository summaries, or legacy tier labels below retain stale wording; known stale rows (pm-29, pm-30, pm-32, pm-34) are relabeled at render to match this block.</strong> <strong>LoheCore is pending evidence, not a verified hold or negative closure.</strong> Public records stop at Gates 19C–19E; the internal label <code>HELD_PENDING_GATE19F</code> and legacy “ON HOLD (Gates 19F/20B/23A)” wording are not verified receipts, and Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout. Gate 19C failed its program with only 3/11 narrow passes, all three confounded (E4a/E5a dof 96 vs 32; E5c S3-LR); Gate 19D D5′ is 7/8 faithful-copy seeds; Gate 19E is parameter-matched only. <strong>Gate 18:</strong> the 198/200 (99.0%) Top-1 result is <strong>Test 1 only</strong>; Gate 18 also includes a confirmed negative Test 2 (16K lazy-JIT Q→chunk: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30, Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt D=109/256; whitened_full D=256), not m8_ir_key/unwhitened. <strong>M5–M8:</strong> M5 is 3.29 bits (3.47 with norms) not 2.4 bits and uniform 4-bit beats CLR; M6's Gemma 4 26B v12 checkpoint is corrupted and its figures invalid; M7's old “stock 6/9” was a pre-refactor unfold run relabeled as stock (measured v12 stock and current v12 unfold both 9/9, with speed/RSS caveats); M8's Gemma 90% SDEC is the exact_full_kv baseline (folded/probe arm 65%), Llama WT NLL is 0.10121, the Qwen3-30B-A3B k16 arm is missing, and 43.3× hot-VRAM / Quest 0% figures have no committed receipt. Hot KV ratios reproducible from committed gates span 37.6×–63.0× (Gate 11A) and 56.2×–126.1× (Gate 13), not the 16.9×–82.1× narrative range. <strong>GoC F3-passive-static remains unresolved and is NOT formally fired</strong>; only the ANPHY-Sleep v0.5 curvature rescission is clean. <strong>Knife-edge:</strong> now an unresolved limited negative with errata; the internal 2026-09-22 review rates the pipeline NOT USEFUL/probably defective with no g=1 control, n=26 AUC 0.6167 CI ≈[0.32,0.89], free-confidence AUC 0.742; “11 Refuted” and “Detection ≡ Shadow Decode” are withdrawn. Machine-readable data corrections are synchronized separately in <code>ecosystem_sync.json</code> / <code>lohecore_compression.json</code>; no row below may be cited as a verified hold or verified falsification where this block says unresolved/pending.
   </div>
 </section>
 
@@ -81,12 +81,12 @@
     </div>
   </div>
   <p class="no-indent" style="margin-bottom:10px;">
-    Click any row to reveal full statistical receipts and artifact pointers. Filter mapped results by repository or by evidence tier (including <strong>Falsified / Retired / Pending Evidence</strong>).
+    Click any row to reveal full statistical receipts and artifact pointers. Filter mapped results by repository or by evidence tier (including <strong>Retired, Unresolved Negative, and Pending Evidence</strong>; see the authoritative correction block above for F3, LoheCore, Gate 18, M5–M8, and Knife-edge).
   </p>
 
   <div class="search-bar" style="margin-bottom:10px;">
     <label for="pm-search" class="sr-only" style="position:absolute;left:-9999px;">Filter program map</label>
-    <input id="pm-search" class="search-input" type="search" placeholder="Search {{PROGRAM_MAP_COUNT}} entries (e.g., Procrustes, FoldCore, d463, EXP-LP, F3-passive-static, retired)..." autocomplete="off">
+    <input id="pm-search" class="search-input" type="search" placeholder="Search {{PROGRAM_MAP_COUNT}} entries (e.g., Procrustes, FoldCore, d463, EXP-LP, F3-passive-static unresolved, knife-edge)" autocomplete="off">
     <span class="readout" id="pm-count">Loading rows&hellip;</span>
   </div>
 
@@ -108,7 +108,7 @@
     <button type="button" class="filter-chip" data-tier="MEASURED">Measured</button>
     <button type="button" class="filter-chip" data-tier="PRELIMINARY">Preliminary / Exploratory</button>
     <button type="button" class="filter-chip" data-tier="HYPOTHESIS">Hypothesis</button>
-    <button type="button" class="filter-chip" data-tier="NEGATIVE">Falsified / Retired / Pending Evidence</button>
+    <button type="button" class="filter-chip" data-tier="NEGATIVE">Retired / Unresolved / Pending Evidence</button>
   </div>
 
   <div id="pm-accordion" class="pm-list" aria-live="polite"></div>
@@ -186,7 +186,25 @@ async function copyText(btn, text, doneLabel) {
 const res = await fetch(`${ROOT}/data/ecosystem_sync.json`);
 const eco = await res.json();
 const repos = eco.repos || [];
-const rows = eco.program_map || [];
+const ROW_CORRECTIONS = {
+  'pm-29': {
+    tier_tags: ['MEASURED'],
+    evidence_tier: 'CORRECTED MEASURED CLAIMS (see callout): M7 v12 stock and unfold both 9/9; M8 Gemma probe 65% SDEC vs 90% exact baseline; Qwen3-30B k16 missing; 43.3×/Quest 0% unreceipted',
+  },
+  'pm-30': {
+    evidence_tier: 'MEASURED (Test 1 only: 198/200 = 99.0% at D=128; Test 2 confirmed negative; post-hoc 100% mid_hidden/whitened_sqrt only)',
+  },
+  'pm-32': {
+    tier_tags: ['HYPOTHESIS'],
+    evidence_tier: 'UNRESOLVED LIMITED NEGATIVE (not a verified falsification; internal 2026-09-22 review NOT USEFUL/probably defective; no g=1 control)',
+    summary: 'Knife-edge lossy-KV negative (unresolved limited negative with errata, not a verified falsification or retired path) and static calibration-ranked pruning specialization — 0/6 flips recovered; n=26 (20 positive / 6 negative), AUC 0.6167 CI ≈[0.32,0.89], free-confidence AUC 0.742; receipts private.',
+  },
+  'pm-34': {
+    tier_tags: ['PRELIMINARY', 'HYPOTHESIS'],
+    evidence_tier: 'PRELIMINARY / EXPLORATORY / HYPOTHESIS (pending public receipts for Gates 19F/20B/23A/23B; Gate 19C narrow passes confounded; not a verified hold)',
+  },
+};
+const rows = (eco.program_map || []).map((row) => (ROW_CORRECTIONS[row.id] ? { ...row, ...ROW_CORRECTIONS[row.id] } : row));
 
 // Dynamic counts in summary ledger & headings
 const repoTotalEl = document.getElementById('eco-repo-total');

@@ -151,7 +151,7 @@
         <label for="preln-mode-select">Right-panel empirical view</label>
         <select id="preln-mode-select">
           <option value="sphere_geometry">M1 AUC vs. Demoted Radial Cosine</option>
-          <option value="qwen3_settling">Qwen3-8B Settling Δθ_l &amp; Logit-Lens (L0..34)</option>
+          <option value="qwen3_settling">Qwen3-8B Settling Δθ_l &amp; Logit-Lens (min L26; logit lens L34)</option>
           <option value="qwen3_tangent">Qwen3-8B Measured ||x_l|| &amp; Tangential Share</option>
         </select>
       </div>
@@ -237,8 +237,8 @@
         <tr>
           <td><strong>M1 Relative Write Norm ($\Delta\theta \approx \|w\|/\|x\|$)</strong></td>
           <td><span class="status-pill preliminary">PRELIMINARY</span></td>
-          <td>GPT-2 AUC $0.850\text{–}0.853$; SmolLM2-135M AUC $0.900$ (top-10%, $0.919$ top-1%); Qwen3-8B AUC $0.755\text{–}0.757$</td>
-          <td>Tangential share $>96\%$ across depth; mean-ablation &amp; CIs reported in <code>gate2_anatomy_summary</code>.</td>
+          <td>GPT-2 AUC $0.850\text{–}0.853$; SmolLM2-135M AUC $0.900$ (top-10%) / $0.905$ (top-1%; zero-ablation, 27/22 of 270 unsafe heads); Qwen3-8B AUC $0.755\text{–}0.757$</td>
+          <td>Tangential energy share is high but not universal: Qwen3-8B median $0.972$ (min $0.689$ at L35; $10/36$ layers $\le 0.96$), SmolLM2-135M median $0.950$ (min $0.550$ at L27; $19/30$ layers $\le 0.96$). Mean-ablation &amp; CIs in <code>gate2_anatomy_summary</code>; the registry's $0.9187$ is a 6-of-90 unsafe-head subset, not top-1%.</td>
         </tr>
         <tr>
           <td><strong>Demoted Radial Cosine ($\tau = 0.96/\sqrt{d}$)</strong></td>
@@ -247,9 +247,9 @@
           <td>Unconditional BKT claim for $\tau = 0.96/\sqrt{d}$ explicitly retired in <code>dead_or_bounded_paths</code>.</td>
         </tr>
         <tr>
-          <td><strong>Opus P0-1 Attractor Settling (L0..L34)</strong></td>
+          <td><strong>Opus P0-1 Attractor Settling (L0..L34; Δθ minimum at L26)</strong></td>
           <td><span class="status-pill measured">MEASURED (Opus P0-1)</span></td>
-          <td>$\Delta\theta_l$ drops $1.238 \to 0.260$ rad while logit-lens top-1 climbs $0.000 \to 0.684$ at L34</td>
+          <td>$\Delta\theta_l$ falls $1.238 \to 0.260$ rad minimum at L26 ($0.358$ at L34), while logit-lens top-1 climbs $0.000 \to 0.684$ at L34</td>
           <td>Index 35 explicitly excluded because raw <code>hidden_states[-1]</code> includes a double-RMSNorm artifact.</td>
         </tr>
         <tr>

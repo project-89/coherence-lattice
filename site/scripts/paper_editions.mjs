@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hasBlockingAudit, legacy, manuscripts, restricted, validatePaper } from './paper_manifest.mjs';
+import { hasBlockingAudit, legacy, manuscripts, publicSafeManifest, restricted, validatePaper } from './paper_manifest.mjs';
 import { paperLocation, paperSource } from './paper_sources.mjs';
 
 export const site = fileURLToPath(new URL('../', import.meta.url));
@@ -106,15 +106,16 @@ export function openSource(dir, revision = 'HEAD') {
 export function publicManifest(m) {
   const pick = (o, keys) => Object.fromEntries(keys.filter(k => Object.hasOwn(o, k)).map(k => [k,o[k]]));
   const person = p => pick(p, ['name','github','orcid','roles']);
-  return {
+  return publicSafeManifest({
     ...pick(m, ['schema_version','slug','repo','subpath','title','version','date','status','license',
       'plain_hook','abstract','evidence_tiers','lean_theorems','reproducer','honest_negatives',
       'interactive_lab','pdf','manuscript','figures']),
     authors:m.authors.map(person), contributors:m.contributors.map(person),
     receipts:m.receipts.map(r => pick(r, ['path','sha256'])),
     audits:m.audits.map(a => pick(a, ['round','reviewer','verdict','path','kind','independence',
-      'model','reviewer_model','provenance','reviewed_manuscript_sha256','reviewed_sha256','reviewed_manuscript'])),
-  };
+      'model','reviewer_model','prompt','prompt_sha256','prompt_note','provenance',
+      'reviewed_manuscript_sha256','reviewed_sha256','reviewed_manuscript','date','status','closure'])),
+  });
 }
 
 function checkContent(file, bytes) {
@@ -201,7 +202,7 @@ export function validateEdition(e, dir, proven) {
   } else {
     assert(profile === 'submission' && !source.frozen && !e.archive && /^[a-f0-9]{64}$/.test(e.manifest_sha256));
     const m = validatePaper(e.manifest, {repo, subpath, proven});
-    assert.deepEqual(publicManifest(m), m);
+    assert.deepEqual(publicManifest(m), publicManifest(e.manifest));
     assert.equal(m.slug, slug);
     assert(m.manuscript ? files[0].file === m.manuscript : manuscripts.includes(files[0].file), 'Unexpected document');
     assert.deepEqual(files.map(f => [f.role, f.file]), [
@@ -269,7 +270,9 @@ export function verifyEditionSource(e, tree, proven) {
   assert.equal(tree.revision, e.revision);
   if (e.profile === 'submission') {
     const item = submissions(paperSource(e.repo), tree, proven).find(c => c.record.slug === e.slug);
-    assert.deepEqual(item?.record, sourceControlledEdition(e), 'Source record no longer matches ' + e.slug);
+    const expected = sourceControlledEdition(e);
+    if (expected.manifest) expected.manifest = publicManifest(expected.manifest);
+    assert.deepEqual(item?.record, expected, 'Source record no longer matches ' + e.slug);
   }
   for (const f of e.files) {
     if (f.path) assert.equal(digest(tree.readBlob(f.path)), f.sha256, 'Source mismatch ' + f.path);

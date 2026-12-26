@@ -232,20 +232,47 @@ function parseRegistryYamlFromText(rawText, sourceLabel = 'registry.yaml') {
       if (val === '[]') {
         cur.imports = [];
       } else {
-        let inner = val;
-        if (inner.startsWith('[') && inner.endsWith(']')) {
-          inner = inner.slice(1, -1);
+        let inner = val.trim();
+        if (inner.startsWith('[') && inner.endsWith(']')) inner = inner.slice(1, -1);
+        const items = [];
+        let item = '';
+        let inQuote = false;
+        let quoteChar = '';
+        for (let i = 0; i < inner.length; i++) {
+          const ch = inner[i];
+          if (inQuote && ch === '\\' && i + 1 < inner.length) {
+            item += ch + inner[i + 1];
+            i++;
+            continue;
+          }
+          if (inQuote) {
+            item += ch;
+            if (ch === quoteChar) inQuote = false;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQuote = true;
+            quoteChar = ch;
+            item += ch;
+            continue;
+          }
+          if (ch === ',') {
+            if (item.trim()) items.push(item.trim());
+            item = '';
+            continue;
+          }
+          item += ch;
         }
-        // Split on `", "` boundaries between quoted items so internal quotes stay intact
-        if (inner.startsWith('"') && inner.endsWith('"')) {
-          inner = inner.slice(1, -1);
-          cur.imports = inner.split('", "');
-        } else {
-          cur.imports = inner
-            .split(',')
-            .map((x) => unquoteOuter(x))
-            .filter(Boolean);
-        }
+        if (item.trim()) items.push(item.trim());
+        cur.imports = items.map((rawItem) => {
+          let s = rawItem.trim();
+          if (s.length >= 2 && ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")))) {
+            s = s.slice(1, -1);
+          }
+          // YAML double-quoted strings escape internal quotes as \". Unescape
+          // only those quote escapes; preserve LaTeX double backslashes.
+          return s.replace(/\\"/g, '"');
+        });
       }
     }
   }
@@ -638,6 +665,12 @@ function buildLeanBundle() {
     wtNodes.filter(
       (n) => n.kind === 'proven' && Array.isArray(n.imports) && n.imports.some((im) => re.test(String(im).trim()))
     ).length;
+  const conditionalMatchers = [/^IMPORTED\b/i, /^modelling[- ]/i, /^HYPOTHESIS\b/i];
+  const allConditionalMatchers = [...conditionalMatchers, /^SCOPE\b/i, /^MODEL\b/i];
+  const provenMatchingUnion = (matchers) => wtNodes.filter(
+    (n) => n.kind === 'proven' && Array.isArray(n.imports)
+      && n.imports.some((im) => matchers.some((re) => re.test(String(im).trim())))
+  ).length;
   const conditionalImportsMeta = {
     proven_with_imports_metadata: provenWithImports,
     proven_imported_tag: provenWithImportTag(/^IMPORTED\b/i),
@@ -645,6 +678,8 @@ function buildLeanBundle() {
     proven_hypothesis_tag: provenWithImportTag(/^HYPOTHESIS\b/i),
     proven_scope_tag: provenWithImportTag(/^SCOPE\b/i),
     proven_model_tag: provenWithImportTag(/^MODEL\b/i),
+    proven_conditional_union: provenMatchingUnion(conditionalMatchers),
+    proven_any_tag_union: provenMatchingUnion(allConditionalMatchers),
     note:
       'Registry-node metadata only: imports[] carries modelling/scope/imported annotations, not additional Lean axioms. These counts do not alter the proven/assumed kernel-basis count.',
   };
@@ -740,12 +775,42 @@ function buildLeanBundle() {
     frontier_modules: frontierModules,
     frontier_edges: frontierEdges,
     keystone_ids: Array.from(keystoneSet),
-    organs: pg.architecture?.organs || [],
+    organs: (pg.architecture?.organs || []).map((organ) => organ.id === 'TEMPORAL' ? {
+      ...organ,
+      canonical_state: organ.state,
+      study_status: 'CONFIRMED',
+      study_override: {
+        study: 'd411_delayed_temporal_credit_v4',
+        claim_id: 'LM-TEMPORAL-CREDIT',
+        status: 'CONFIRMED',
+        per_rung_verdicts: { 'TEMPORAL-1': 'CONFIRMED', 'TEMPORAL-2': 'CONFIRMED', 'TEMPORAL-3': 'CONFIRMED' },
+        cohort_role: 'CONFIRMATORY_CLOSURE_V4_PER_RUNG_VERDICTS',
+        canonical_state: organ.state,
+        canonical_rungs: 'open',
+        delta_64: 'untested',
+        note: 'd411 v4 study-defined CONFIRMED on fresh seeds 641–660; the canonical Foundation TEMPORAL organ remains open-negative-prior with canonical rungs open, and the Δ=64 promotion-gate boundary is untested.',
+      },
+    } : organ),
     capability_paths: pg.architecture?.capability_paths || [],
     capability_profiles: pg.architecture?.capability_profiles || [],
     thesis_boundaries: pg.architecture?.thesis_boundaries || [],
     coverage_frontier: pg.architecture?.coverage_frontier || [],
-    claims: pg.claims || [],
+    claims: (pg.claims || []).map((claim) => claim.id === 'LM-TEMPORAL-CREDIT' ? {
+      ...claim,
+      canonical_status: claim.status,
+      study_status: 'CONFIRMED',
+      canonical_rungs: 'open',
+      delta_64: 'untested',
+      study_override: {
+        study: 'd411_delayed_temporal_credit_v4',
+        status: 'CONFIRMED',
+        per_rung_verdicts: { 'TEMPORAL-1': 'CONFIRMED', 'TEMPORAL-2': 'CONFIRMED', 'TEMPORAL-3': 'CONFIRMED' },
+        canonical_status: claim.status,
+        canonical_rungs: 'open',
+        delta_64: 'untested',
+        note: 'Study-defined v4 CONFIRMED does not rewrite the canonical claim frontier status; canonical rungs remain open and Δ=64 is untested.',
+      },
+    } : claim),
     nodes: allNodes,
   };
 }
@@ -1648,6 +1713,10 @@ function buildLivingMindAlphaBundle() {
     schema_version: d411RawV4.schema_version,
     cohort_role: d411RawV4.cohort_role,
     claim_id: d411RawV4.claim_id,
+    canonical_ledger_state: 'open-negative-prior',
+    canonical_rungs: 'open',
+    delta_64: 'untested',
+    study_scope_note: 'v4 CONFIRMED is the study-defined result on fresh seeds 641–660; the canonical Foundation TEMPORAL ledger remains open-negative-prior with canonical rungs open and Δ=64 untested.',
     audit_source:
       'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/audit_extract.json',
     rungs: d411RawV4.rungs,
@@ -1730,7 +1799,22 @@ function buildLivingMindAlphaBundle() {
       },
       c3_prime: {
         status: 'NOT_RUN',
-        reason: 'Instrument failed development ruler (C3_RULER_DEV.md); S2 remains unmeasured.',
+        reason: 'Instrument failed development ruler (C3_RULER_DEV.md); S2 remains unmeasured in v0.3.',
+      },
+      c3pp_v04: {
+        status: 'INSTRUMENT_HORIZON_HYPOTHESIS',
+        verdict: 'NOT_SUPPORTED_INSTRUMENT_HORIZON',
+        protocol: 'protocols-v0.4',
+        result:
+          'GPT-2 small did not show curvature under the cured 2D-tangent C3″ engine: head_L11 K_hat=-0.011 (95% CI [-0.039, 0.024]), rho=-0.021, pass=false; head_L6 pass=false; both mandatory negative controls rejected.',
+        horizon_caveat:
+          'GPT-2 layer-11 participation dimension 3.5 > 2 (2D-tangent horizon); higher-dimensional protocols-v0.5 was not rerun on GPT-2.',
+        related_c5a_medium_secondary_delta_r2: 0.0331,
+        provenance: {
+          path: 'geometry-of-consciousness/CLAIM_LEDGER_v4.md T-03; GEOMETRY_OF_CONSCIOUSNESS.md Campaign D',
+          receipt: null,
+          note: 'No v0.5 rerun; recorded as an instrument-horizon hypothesis, not a confirmed negative.',
+        },
       },
       c5_self_model: {
         c5a_gpt2_delta_r2: 0.0032,
@@ -2409,8 +2493,7 @@ function discoverSubmodulePapers(lean, previous = null) {
       revision,
       pdf_rel: pdfRel,
       evidence_tiers: optionalManifest?.evidence_tiers || (
-        repoId === 'foundation' || folderName === '02_3d_molecular_resonance' ? ['PRELIMINARY / EXPLORATORY'] :
-        folderName === '07_pure_physics_low_ppl_text_geometry' ? ['MEASURED (Audited)'] : []
+        repoId === 'foundation' || folderName === '02_3d_molecular_resonance' ? ['PRELIMINARY / EXPLORATORY'] : []
       ),
       title,
       abstract: abstractText,
@@ -2729,6 +2812,60 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     .slice(0, 16)
     .map((m) => ({ id: m.id, path: m.path, rung_group: m.rung_group, node_count: m.node_count }));
 
+  const applyProgramMapOverrides = (rows) => rows.map((row) => {
+    if (row.id === 'pm-23' || /platonic_rotation|constructive orthogonal rotation/i.test(`${row.title || ''} ${row.artifact || ''}`)) {
+      return {
+        ...row,
+        tier_tags: ['PRELIMINARY'],
+        summary: 'Constructive orthogonal rotation between text embedders (7 families, reported 99.3% Gemini ↔ OpenAI) — papers/00_platonic_rotation/ (historical row; reported/unresolved, no public audit/prereg record in this checkout — not claimed as independently audited)',
+        artifact: '`papers/00_platonic_rotation/` (historical row; reported 99.3% unresolved; no public audit/prereg record — not independently audited)',
+      };
+    }
+    if (row.id === 'pm-28' || /paired dynamical anatomy/i.test(row.title || '')) {
+      return {
+        ...row,
+        summary: 'Paired dynamical anatomy (kick + mean-bias fold) — Gates 2, 7 (AUC 0.75–0.90, 2.3–18.5× over zero-ablation); automated internal model audit only',
+      };
+    }
+    if (row.id === 'pm-29' || /M7\+M8/i.test(row.title || '')) {
+      return {
+        ...row,
+        tier_tags: ['MEASURED'],
+        summary: 'M7+M8 streaming virtual memory and Semantic IVF — corrected: M5 nominal 2.43 bits stores 3.29 (3.47 with norms; 85% nominal savings not bit-true; uniform 4-bit −0.0327 nat better than every CLR config); M6 v12 checkpoint INVALID (knowledge corruption); M7 44.58–44.73 t/s at 131k/524k, 18.55 t/s at 1M with 15.49–44.58 variance, RSS 13.19–13.26 GB; needle 9/9 vs 9/9 stock (pre-refactor 6/9 was mislabelled); M8 Gemma 43.3× hot VRAM, 100% S1N, 65% SDEC probe vs 90% exact_full_kv baseline, Llama WT ΔNLL 0.10121, Qwen3-30B k16 missing/unverified.',
+      };
+    }
+    if (row.id === 'pm-30' || /portable memory/i.test(row.title || '')) {
+      return {
+        ...row,
+        tier_tags: ['MEASURED'],
+        summary: 'Gate 18 cross-tokenizer portable memory — Test 1 held-out chunk-ID sweep 198/200 (99.0%) Top-1; Test 2 E2E 16k lazy-JIT prefill was negative (0/30 S1N or tie; the 198/200 headline is Test-1-only); Part B Base→Chat MLA transfer 20/20.',
+      };
+    }
+    if (row.id === 'pm-32' || /knife-edge/i.test(row.title || '')) {
+      return {
+        ...row,
+        tier_tags: ['HYPOTHESIS'],
+        summary: 'Knife-edge lossy-KV — unresolved 26-sample limited negative, not a verified falsification; internal review alleges a defective pipeline and private receipts are unavailable; Gates 16B/17B report OOD Code/ARC regression (limited scope).',
+        artifact: '`papers/knife_edge/` (unresolved 26-sample limited negative; private receipts unavailable), `Gates 16B, 17B` (limited OOD regression)',
+      };
+    }
+    if (row.id === 'pm-34' || /Standalone .*LoheCore|Gate 23A/i.test(row.title || '')) {
+      return {
+        ...row,
+        tier_tags: ['PRELIMINARY', 'HYPOTHESIS'],
+        summary: 'Standalone LoheCore history — Gates 19F/20B/23A/23B have no public receipts in this checkout and remain pending; only Gates 19C–19E records exist (Gate 19C failed 3/11 narrow passes), so the spin-out is pending/unresolved, not a verified hold. Reported Gate 22C/23A claims are unverified here.',
+      };
+    }
+    if (row.id === 'pm-35' || /FoldCore Unified Cold-Index/i.test(row.title || '')) {
+      return {
+        ...row,
+        tier_tags: ['PROVEN', 'PRELIMINARY'],
+        summary: 'FoldCore Unified Cold-Index Coherence Capital + non-Abelian SO(d) gauge fold — Lean Modules 22–24 proven; reported Gate 23B v2 receipts are not publicly verified in this checkout and Gate 23B remains unresolved/pending public receipts.',
+      };
+    }
+    return row;
+  });
+
   return {
     synced_at: new Date().toISOString().slice(0, 10),
     mother_repo: {
@@ -2758,8 +2895,13 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     papers_discovered_count: discoveredPapers.count,
     papers_by_repo: discoveredPapers.by_repo,
     repos,
-    program_map: parseProgramMapRows(path.join(MOTHER_ROOT, 'PROGRAM_MAP.md')),
+    program_map: applyProgramMapOverrides(parseProgramMapRows(path.join(MOTHER_ROOT, 'PROGRAM_MAP.md'))),
     open_problems: parseOpenProblems(path.join(REPO_FOUNDATION, 'OPEN_PROBLEMS.md')),
+    data_scope: {
+      program_map: 'Historical summaries from source commits; corrected rows pm-23 (Paper 00 reported 99.3% unresolved), pm-29/30 (M5–M8 and Gate 18 Test 1 only / Test 2 negative), pm-32 (knife-edge unresolved limited negative), pm-34/35 (Gate 19/23B pending public receipts) are explicitly scoped.',
+      conditional_imports: lean.meta.conditional_imports || null,
+      current_foundation: `${lean.meta.node_count} registered nodes / ${lean.meta.proven} proven / ${lean.meta.assumed} assumed / ${lean.meta.sorry} sorry in ${lean.meta.file_count} files.`,
+    },
   };
 }
 

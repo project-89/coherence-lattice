@@ -8,7 +8,7 @@
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/03_living_platonic_dynamics/",
   "status_class": "proven",
-  "status_label": "PROVEN (Lean 4) · FABLE 5.2 R3 PASS",
+  "status_label": "PROVEN (Lean 4) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW)",
   "title": "Dynamics on the Platonic Sphere",
   "subtitle": "Real-time dK/dt ≠ 0 frozen-bath updating, causal Sherman–Morrison precision geometry, and D-optimal active anchor selection",
   "plain_hook": "Bringing a frozen geometric map to life so new observations expand knowledge in real time without distorting a single existing landmark.",
@@ -28,7 +28,7 @@
   ],
   "visual_caption": "Fresh geometric landmarks arriving one by one on the unit sphere, expanding the spanned volume in real time while leaving existing anchors completely undisturbed.",
   "pdf_url": "",
-  "tldr": "Extends the static Platonic manifold into living time (dK/dt ≠ 0) via 19 Lean 4 theorems (CausalBurgShermanMorrison) and pure-physics NumPy/SciPy solvers in zero_nn v0.4.0. Proves exact Matrix Determinant Lemma log-det information-gain telescoping and shows frozen-bath zero-ODE resolvent insertion achieves +7.55 pp over naive updates while LivingPlatonicManifold D-optimal active anchor selection beats all four baselines across 5/5 frozen LLMs (Spearman ρ = 0.9597 with log-det volume).",
+  "tldr": "Extends the static Platonic manifold into living time (dK/dt ≠ 0) via 19 Lean 4 theorems (CausalBurgShermanMorrison) and pure-physics NumPy/SciPy solvers in zero_nn v0.4.0. Proves exact Matrix Determinant Lemma log-det information-gain telescoping and shows frozen-bath zero-ODE resolvent insertion achieves +7.55 pp over naive updates while LivingPlatonicManifold D-optimal active anchor selection beats all four fair baselines across 5/5 frozen LLMs at N=128 (Protocol B1) and rank-correlates with log-det volume at Spearman ρ = 0.9597 (N=64; 0.8881 at N=128).",
   "metrics": [
     {
       "label": "Frozen-Bath Streaming Gain",
@@ -38,12 +38,12 @@
     {
       "label": "Active Anchor Selection",
       "value": "+5.33 pp @ N=64",
-      "note": "Beats all 4 baselines at N=128 across 5/5 LLMs"
+      "note": "At N=64 beats random_uniform, leverage_sampling_zp64, and kmeanspp_zp64 (+5.33 pp vs random); at N=128 (Protocol B1) beats all four fair baselines including farthest_point_cosine across 5/5 LLMs (p_holm20 ≤ 0.0032)"
     },
     {
       "label": "Log-Det Volume Tracking",
       "value": "ρ = 0.9597",
-      "note": "Spearman correlation with exact subset log-det"
+      "note": "Spearman correlation with exact subset log-det at N=64; 0.8881 at N=128"
     },
     {
       "label": "Lean 4 Formal Spine",
@@ -58,7 +58,7 @@
   "key_findings": [
     "19 kernel-checked Lean 4 theorems in CausalBurgShermanMorrison.lean prove strict causality, Matrix Determinant Lemma information-gain telescoping, and sign-flip chart stability.",
     "Frozen-bath zero-ODE resolvent insertion eliminates sign-flip drift behind a fixed Procrustes frame (+7.55 pp, p_holm9 ≤ 0.0009; Burg anchor drift -0.95 pp disclosed openly).",
-    "LivingPlatonicManifold D-optimal active anchor selection beats random, k-center, and centrality baselines across 5/5 frozen LLMs at N = 128 (p_holm20 ≤ 0.0032) with Spearman ρ = 0.9597 alignment to subset log-det volume.",
+    "LivingPlatonicManifold D-optimal active anchor selection beats all four fair chart-matched baselines — random_uniform, leverage_sampling_zp64, kmeanspp_zp64, and farthest_point_cosine — across 5/5 frozen LLMs at N = 128 (Protocol B1, p_holm20 ≤ 0.0032), and beats random, leverage sampling, and k-means++ at N = 64 (+5.33 pp vs random); subset log-det rank-correlates with held-out alignment at Spearman ρ = 0.9597 (N = 64) and 0.8881 (N = 128).",
     "Honest wall-clock scope: large-ridge Huber Sherman–Morrison recovers quadratic nematic behavior (80.6% vs. 81.8%) at a measured 1.3–1.4× single-thread slowdown."
   ],
   "lean_decls": [

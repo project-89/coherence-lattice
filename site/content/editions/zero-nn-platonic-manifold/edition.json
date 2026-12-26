@@ -35,6 +35,16 @@
       "path": "papers/01_zero_nn_platonic_manifold/figures/fig3_e7b_symmetry_and_waterfilling.png"
     }
   ],
+  "editorial": {
+    "status_label": "PROVEN (Lean 4) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW) · PRELIMINARY / EXPLORATORY",
+    "status_class": "proven",
+    "notices": [
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The archived manuscript's independent-audit claims refer to author-commissioned automated model audits: Claude Opus was used for the E6 v4 and E7a–b audits, and Claude Fable 5.2 for the five-family Pareto and spectral-duality audits. These are automated model reviews, not independent human peer review; no journal acceptance or independent human referee report is recorded. The E6 v4 Opus audit also notes that its session lacked filesystem tools, so some lock and isolation checks were author-verified. The archived MANUSCRIPT.md sha256 is 9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec, matching the linked public audit record's reviewed_manuscript_sha256; its bytes are unchanged."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v2.1.0",

@@ -155,8 +155,8 @@
         <tr>
           <td><strong>Reported 2-Encoder Retrieval (D=128)</strong></td>
           <td><span class="status-pill preliminary">REPORTED · UNRESOLVED</span></td>
-          <td>$99.3\%$ reported held-out top-1 (Gemini-001 &harr; OpenAI-3-large)</td>
-          <td>$1,400$ train anchors, $600$ held-out pairs in archived JSON; raw scripts, data, and embeddings are absent from the pinned source; no public audit record.</td>
+          <td>$99.3\%$ reported held-out top-1 (Procrustes; Gemini-001 &harr; OpenAI-3-large). Manuscript Lohe 99.3% row not shipped.</td>
+          <td>$1,400$ train anchors, $600$ held-out pairs. The only bundled <code>headline_2x2</code> artifact (<code>e1_e7_manifold.json</code>) is the <code>lohe_pas_floor=0</code> ablation: <code>steps_accepted=74</code>, held-out Procrustes $0.993$ vs held-out Lohe $0.695$. The manuscript's PAS-floor $\geq 0.7$ Lohe row ($0.993$, zero accepted steps) is not shipped. Raw scripts, data, and embeddings are absent from the pinned source; no public audit record.</td>
         </tr>
         <tr>
           <td><strong>Intrinsic Shared Rank $D^*$</strong></td>
@@ -166,9 +166,9 @@
         </tr>
         <tr>
           <td><strong>7-Encoder Zoo &amp; Platonic Centrality (PCS)</strong></td>
-          <td><span class="status-pill preliminary">IN-SAMPLE · UNRESOLVED</span></td>
-          <td>Top-1 $93.9\%\text{–}99.05\%$; PCS $0.9767\text{–}0.9978$</td>
-          <td>README calls the pairwise values in-sample; manuscript captions call them held-out. 7 encoders; nominal output dimension is a capability proxy; no CI or rank test for the scaling trend; saturation fit $R^2\approx0.04$; raw artifacts absent.</td>
+          <td><span class="status-pill preliminary">UNRESOLVED LABEL CONFLICT</span></td>
+          <td>Top-1 $93.9\%\text{–}99.05\%$; PCS $0.9767\text{–}0.9978$; BGE ladder $0.966\to0.988\to0.991$ (held-out per paper.tex)</td>
+          <td><code>paper.tex</code> describes the BGE ladder and centrality as held-out paired retrieval; the README's pairwise zoo table labels the same values in-sample. 7 encoders; nominal output dimension is a capability proxy; no CI or rank test for the scaling trend; saturation fit $R^2\approx0.04$; raw artifacts absent.</td>
         </tr>
         <tr>
           <td><strong>Leave-One-Domain-Out (LODO)</strong></td>
@@ -188,7 +188,7 @@
 
   <div class="flag-callout">
     <span class="flag-label">Honest Boundary</span>
-    <strong>Unresolved provenance and two different scores.</strong> The globe tests the same examples used to fit its three-dimensional map. The 99.3% figure is reported from a separate held-out test in 128 dimensions, but raw scripts, embeddings, and data are absent from the pinned source revision, so it cannot be recomputed here. The encoder-zoo pairwise values are labeled in-sample in the README and held-out in the manuscript captions; treat them as in-sample/unresolved. Capability scaling rests on 7 encoders using nominal output dimension as a proxy, with no uncertainty or rank test and saturation $R^2\approx0.04$; claims that convergence is “monotone with capability” or is the “most direct test published” overstate the evidence. Neither result says that every concept must have a unique position across all models. Try the <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">alignment primer</a> to see how the fit works.
+    <strong>Unresolved provenance, label conflict, and two different scores.</strong> The globe tests the same examples used to fit its three-dimensional map. The 99.3% figure is the reported Procrustes held-out top-1 in 128 dimensions; paper.tex also reports a Procrustes+Lohe 99.3% row with PAS-floor ≥ 0.7 and zero accepted updates, but that row is not shipped. The only bundled <code>headline_2x2</code> artifact is the <code>lohe_pas_floor=0</code> ablation: <code>steps_accepted=74</code>, held-out Procrustes $0.993$ vs held-out Lohe $0.695$. Raw scripts, embeddings, and data are absent from the pinned source revision, so neither the 99.3% headline nor the Lohe certification can be recomputed here. paper.tex describes the BGE ladder ($0.966\to0.988\to0.991$) and centrality as held-out, while the README's pairwise zoo table labels the same values in-sample; treat the basis as unresolved. Capability scaling rests on 7 encoders using nominal output dimension as a proxy, with no uncertainty or rank test and saturation $R^2\approx0.04$; claims that convergence is “monotone with capability” or is the “most direct test published” overstate the evidence. Neither result says that every concept must have a unique position across all models. Try the <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">alignment primer</a> to see how the fit works.
   </div>
 </section>
 

@@ -32,18 +32,18 @@
     },
     {
       "key": "ir_radar",
-      "term": "Analytical U(1) IR-Radar & Fold-KV (M7+M8)",
+      "term": "Analytical U(1) IR-Radar & Fold-KV (M7+M8; corrected claims)",
       "track": "Compression & Memory",
       "status_class": "measured",
-      "status_label": "MEASURED (Opus-Audited)",
-      "intuition": "Block-averaging RoPE keys over $B$ tokens attenuates fast UV frequencies via the Dirichlet sinc kernel while keeping slow IR modes as a 54-byte compass that reversibly unfolds exact 3-bit cold pages ($\\mathrm{KL} = 8.8\\times 10^{-4}$).",
-      "formal_tex": "\\htmlData{symbol=UV_band}{\\htmlClass{eq-symbol param}{\\theta_m B \\lt \\pi/2}} \\;\\text{(IR compass)}, \\qquad \\htmlData{symbol=tree_depth}{\\htmlClass{eq-symbol struct}{d \\le \\lfloor\\log_c(T)\\rfloor}}",
+      "status_label": "CORRECTED · M7 STOCK 9/9 TIE · M8 QWEN k16 UNVERIFIED",
+      "intuition": "Block-averaging RoPE keys over $B$ tokens attenuates fast UV frequencies via the Dirichlet sinc kernel while keeping slow IR modes as an illustrative reference-layout compass (about 54 B/block estimate, excluding stored history; not a measured system number) that reversibly unfolds 3-bit cold pages (Qwen3 16K KL $7.96\\times 10^{-4}$ Gate 15 and $8.78\\times 10^{-4}$ Gate 16A streaming). M7: current v12 stock and unfold both score 9/9 (the old 6/9 was a pre-refactor mislabel); speed/RSS carry n=1/cell and contention caveats. M8: Gemma 4 26B 16K k=8 folded/probe arm is 65% SDEC vs 90% exact_full_kv baseline; the Qwen3-30B-A3B k=16 arm is missing/unverified; the archival 43.3x hot-VRAM and Quest/IR-box 0% figures have no committed receipt. LoheCore Gates 19F/20B/23A/23B await public receipts — pending evidence, not a verified hold.",
+      "formal_tex": "\\htmlData{symbol=UV_band}{\\htmlClass{eq-symbol param}{\\theta_m B \\lt \\pi/2}} \\;\\text{(illustrative IR band)}, \\qquad \\htmlData{symbol=tree_depth}{\\htmlClass{eq-symbol struct}{d \\le \\lfloor\\log_c(T)\\rfloor}}",
       "link": "/lohecore/03-fold-kv-and-ir-radar.html",
       "link_label": "Track 3 §03 (Fold-KV & IR-Radar)",
       "lean_decls": [
         "Foundation.Rung0.contraction_depth_le_log"
       ],
-      "lean_note": "Logarithmic contraction depth proven in FlatFoldRuntime.lean; KL=8.8e−4 measured in Gate 16A",
+      "lean_note": "Logarithmic contraction depth proven in FlatFoldRuntime.lean; Gate 15 KL=7.96e-4 and Gate 16A streaming KL=8.78e-4; M5–M8 corrections published",
       "used_in": [
         "Compression & Memory",
         "llama.cpp-fold"
@@ -210,13 +210,13 @@
       "term": "Causal Prefix Nematic Tensor (Inclusive)",
       "track": "Manifolds & Zero-NN",
       "status_class": "measured",
-      "status_label": "MEASURED (0.0e+00 Leak)",
-      "intuition": "Running rank-one sum $C_{\\le t} = \\frac{1}{t}\\sum_{\\tau \\le t} z_\\tau z_\\tau^\\top$ inducing nematic anti-collapse repulsion across depth without ever peeking at future tokens (strict $0.0\\times 10^0$ future leak).",
+      "status_label": "SYNTHETIC DEMO · 0.0e+00 LEAK (GATES 19F/20B PENDING)",
+      "intuition": "Running rank-one sum $C_{\\le t} = \\frac{1}{t}\\sum_{\\tau \\le t} z_\\tau z_\\tau^\\top$ inducing nematic anti-collapse repulsion across depth without peeking at future tokens (strict $0.0\\times 10^0$ future leak in the LoheCore synthetic demonstration). Standalone LoheCore Gates 19F/20B/23A/23B await public receipts — pending evidence, not a verified hold.",
       "formal_tex": "\\htmlData{symbol=Clt}{\\htmlClass{eq-symbol struct}{C_{\\le t}}} = \\frac{1}{t}\\sum_{\\tau \\le t} \\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_\\tau}}\\,\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{z_\\tau^\\top}}",
       "link": "/lohecore/05-lohecore-architecture.html",
       "link_label": "Track 3 §05 (Causal Prefix)",
       "lean_decls": [],
-      "lean_note": "Inclusive prefix convention C_≤t (see strict-past C_<t for causal steering)",
+      "lean_note": "Inclusive prefix convention C_≤t (see strict-past C_<t for causal steering); 0.0e+00 leak is from the synthetic demo, not a public gate receipt",
       "used_in": [
         "Manifolds & Zero-NN",
         "Compression & Memory"
@@ -514,8 +514,8 @@
       "term": "FoldCoreArchive v0.2.2 (Protocol 5 Reversible Cold Memory)",
       "track": "Compression & Memory",
       "status_class": "proven",
-      "status_label": "PROVEN + DUAL-FAMILY PASS",
-      "intuition": "Pure-physics reversible hot/cold virtual memory (Organ 12, zero neural networks or argmax) achieving exact $0.0$ $I_{\\text{outer}}$ drift on unfold, $0.9919$ 4-day sleep retention, and bit-exact $956\\,\\text{KB}$ $O(64)$ portable vault transfer across organisms.",
+      "status_label": "PROVEN + DUAL-FAMILY PASS (SYNTHETIC SLEEP BENCHMARK)",
+      "intuition": "Pure-physics reversible hot/cold virtual memory (Organ 12, zero neural networks or argmax) achieving exact $0.0$ $I_{\\text{outer}}$ drift on unfold, $0.9919$ 4-day sleep-like consolidation retention in a synthetic GoC benchmark (not biological sleep), and bit-exact $956\\,\\text{KB}$ $O(64)$ portable vault transfer across organisms.",
       "formal_tex": "\\htmlData{symbol=F_fold}{\\htmlClass{eq-symbol op}{\\mathrm{FoldCore}}}: \\; (\\htmlData{symbol=z_state}{\\htmlClass{eq-symbol state}{Z_{\\text{hot}}}}, \\htmlData{symbol=prec_A}{\\htmlClass{eq-symbol struct}{A^{-1}}}) \\;\\longleftrightarrow\\; \\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{O(d)}}\\text{-Vault}, \\qquad \\Delta I_{\\text{outer}} = 0",
       "link": "/lohecore/03-fold-kv-and-ir-radar.html",
       "link_label": "Track 3 · FoldCore Virtual Memory",
@@ -523,7 +523,7 @@
         "Foundation.Rung0.FoldCoreGaugeCapitalBridge.foldCore_cold_index_coherence_capital_radar_law",
         "Foundation.Rung0.FoldCoreGaugeCapitalBridge.knifeEdge_twoFact_collision_error_and_nested_frontier_law"
       ],
-      "lean_note": "coherence-compression v0.2.0 (Exp 33/33B Dual-Family PASS) & Lean Module 23",
+      "lean_note": "coherence-compression v0.2.0 (Exp 33/33B Dual-Family PASS) & Lean Module 23; 4-day sleep-like retention is a synthetic benchmark, not biological sleep",
       "used_in": [
         "Compression & Memory",
         "Living Mind v0.5.7",
@@ -811,15 +811,15 @@
       "term": "LoheCore SU(2) Fiber (Pending public receipts — Gates 19F/20B/23A/23B)",
       "track": "Compression & Memory",
       "status_class": "hypothesis",
-      "status_label": "SU(2) PROVEN (Lean 4) · SPIN-OUT PENDING PUBLIC RECEIPTS",
-      "intuition": "Clean-slate product manifold $S^{D/2-1} \\times \\mathrm{SU}(2)^{D/8}$ pairing a spherical semantic base with quaternionic spinor routing fibers. Standalone spin-out status is unresolved: only Gates 19C–19E have public records, and Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout — pending evidence, not a verified hold or negative closure. Its geometric lessons are carried into FoldCoreArchive v0.2.2.",
+      "status_label": "SU(2) PROVEN (Lean 4) · GATE 19C NARROW PASSES CONFOUNDED · PENDING RECEIPTS",
+      "intuition": "Clean-slate product manifold $S^{D/2-1} \\times \\mathrm{SU}(2)^{D/8}$ pairing a spherical semantic base with quaternionic spinor routing fibers. Standalone spin-out status is unresolved: only Gates 19C–19E have public records, and Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout — pending evidence, not a verified hold or negative closure. Gate 19C failed its program (3/11 narrow passes: E4a/E5a are dof-confounded 96 vs 32 and E5c has an S3-LR confound); Gate 19D's sole pass D5' is 8/8 seeds at ≥0.90 with 7/8 seeds holding a faithful A5→SO(3) copy defect <0.05; Gate 19E is 3/5 Holm parameter-matched only (step-time ratio not committed). Its geometric lessons are carried into FoldCoreArchive v0.2.2.",
       "formal_tex": "\\htmlData{symbol=MLC}{\\htmlClass{eq-symbol struct}{\\mathcal{M}_{\\text{LC}}}} = \\htmlData{symbol=sphere_S}{\\htmlClass{eq-symbol state}{S^{D/2 - 1}}} \\times \\htmlData{symbol=SU2_grp}{\\htmlClass{eq-symbol struct}{\\mathrm{SU}(2)^{D/8}}}",
       "link": "/lohecore/05-lohecore-architecture.html",
       "link_label": "Track 3 §05 (Pending Receipts Archive)",
       "lean_decls": [
         "Foundation.Rung0.SpineSU2.su2Flow_retractionStep_mem_SU2"
       ],
-      "lean_note": "SU(2) flow invariance proven in Lean 4; standalone spin-out pending public receipts for Gates 19F/20B/23A/23B (not a verified hold)",
+      "lean_note": "SU(2) flow invariance proven in Lean 4; Gate 19C narrow passes are confounded, Gate 19D D5' is 7/8 faithful-copy seeds, and Gates 19F/20B/23A/23B remain pending public receipts (not a verified hold)",
       "used_in": [
         "Compression & Memory"
       ]
@@ -950,15 +950,15 @@
       "term": "Orthogonal Procrustes & Platonic Rotation (Q⋆, D*)",
       "track": "Manifolds & Zero-NN",
       "status_class": "proven",
-      "status_label": "OPTIMALITY PROVEN (Lean 4)",
-      "intuition": "Closed-form rigid rotation $Q^\\star = UV^\\top \\in O(D)$ minimizing $\\|AQ - B\\|_F$ between two representation frames without stretching distances. Independent embedders match at 99.3% on a shared $D^* \\approx 109\\text{–}134$ subspace.",
+      "status_label": "OPTIMALITY PROVEN (Lean 4) · 99.3% REPORTED/UNRESOLVED",
+      "intuition": "Closed-form rigid rotation $Q^\\star = UV^\\top \\in O(D)$ minimizing $\\|AQ - B\\|_F$ between two representation frames without stretching distances. The reported 99.3% cross-encoder retrieval on a shared $D^* \\approx 109\\text{–}134$ subspace is an unresolved, unaudited headline claim (no public audit records), not a measured tier.",
       "formal_tex": "\\begin{aligned} \\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|A Q - B\\|_F}} = \\htmlData{symbol=UVt}{\\htmlClass{eq-symbol struct}{U V^\\top}} \\\\ \\htmlData{symbol=AtB}{\\htmlClass{eq-symbol state}{A^\\top B}} &= \\htmlData{symbol=USVt}{\\htmlClass{eq-symbol struct}{U \\Sigma V^\\top}} \\end{aligned}",
       "link": "/curriculum/sections/svd-procrustes.html",
       "link_label": "SVD & Procrustes Primer",
       "lean_decls": [
         "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
       ],
-      "lean_note": "Exact optimality proven in Lean 4; 99.3% cross-encoder retrieval is measured (requires paired anchors)",
+      "lean_note": "Exact optimality proven in Lean 4; 99.3% cross-encoder retrieval is reported/unresolved and unaudited (requires paired anchors)",
       "used_in": [
         "Manifolds & Zero-NN",
         "Compression & Memory",
@@ -1026,17 +1026,17 @@
       "key": "pas",
       "term": "Phase Alignment Score (PAS) & Liquid-Crystal Poise",
       "track": "Living Mind & GoC",
-      "status_class": "proven",
-      "status_label": "PROVEN (Lean 4) · CGAT RETIRED",
-      "intuition": "Global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The liquid-crystal poise corridor sits in $\\mathrm{PAS} \\in (0.60, 0.90)$, regulated continuously by smooth $C^1$ Stuart–Landau differential poise without hardcoded switches (retiring legacy Nov 2025 CGAT).",
-      "formal_tex": "\\htmlData{symbol=PAS}{\\htmlClass{eq-symbol struct}{\\mathrm{PAS}}} = \\left|\\htmlData{symbol=mean_res}{\\htmlClass{eq-symbol op}{\\frac{1}{N}\\sum_{j=1}^N}} \\htmlData{symbol=exp_ith}{\\htmlClass{eq-symbol state}{e^{i\\theta_j}}}\\right| \\in (0.60, 0.90)",
+      "status_class": "preliminary",
+      "status_label": "PROPOSED CORRIDOR · RESTRICTED TWO-MODE THEOREM (Lean 4)",
+      "intuition": "Global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The liquid-crystal poise corridor in $\\mathrm{PAS} \\in (0.60, 0.90)$ is a proposed, uncalibrated modeling choice (the paper states no absolute band and calls 0.60–0.90 uncalibrated for token ensembles), regulated continuously by smooth $C^1$ Stuart–Landau differential poise without hardcoded switches (retiring legacy Nov 2025 CGAT). A Lean 4 theorem proves a restricted two-mode Stuart–Landau coexistence window for weights $[1/5, 4/5]$, not a universal PAS band.",
+      "formal_tex": "\\htmlData{symbol=PAS}{\\htmlClass{eq-symbol struct}{\\mathrm{PAS}}} = \\left|\\htmlData{symbol=mean_res}{\\htmlClass{eq-symbol op}{\\frac{1}{N}\\sum_{j=1}^N}} \\htmlData{symbol=exp_ith}{\\htmlClass{eq-symbol state}{e^{i\\theta_j}}}\\right| \\in [0, 1], \\qquad \\text{proposed corridor } (0.60, 0.90)\\ \\text{(uncalibrated)}",
       "link": "/mind/sections/01-the-edge.html",
       "link_label": "Living Mind §01 (The Edge)",
       "lean_decls": [
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.two_mode_stuart_landau_coexistence_poise_window",
         "Foundation.Rung0.UniversalCoherence.pasCapital_monotone_of_kuramotoFlow"
       ],
-      "lean_note": "Smooth C¹ poise proven in GoCMeasurementInvarianceAndPoiseLaws.lean; legacy CGAT retired",
+      "lean_note": "GoCMeasurementInvarianceAndPoiseLaws.lean proves the restricted two-mode Stuart–Landau coexistence window for weights [1/5,4/5]; the (0.60,0.90) band is proposed/uncalibrated, not universal; legacy CGAT retired",
       "used_in": [
         "Core Law",
         "Living Mind & GoC"
@@ -1162,13 +1162,13 @@
       "term": "Relative Write Norm (M1: Δθ ≈ ‖w‖/‖x‖)",
       "track": "Compression & Memory",
       "status_class": "measured",
-      "status_label": "MEASURED (AUC 0.75–0.90)",
-      "intuition": "Geodesic angular step induced by an attention head write vector $w$ on a residual state of norm $\\|x\\|$. Achieves $0.75\\text{–}0.90$ head-ablation AUC across corpora, paired with constant mean-bias folding.",
+      "status_label": "MEASURED (AUC 0.75–0.90; gate2 trace)",
+      "intuition": "Geodesic angular step induced by an attention head write vector $w$ on a residual state of norm $\\|x\\|$. Achieves $0.850\\text{–}0.853$ on GPT-2, $0.900$ top-10% / $0.905$ top-1% on SmolLM2-135M (zero-ablation, 270 heads), and $0.755\\text{–}0.757$ on Qwen3-8B; the registry's $0.9187$ is a 6-of-90 unsafe-head subset, not a top-1% metric. Tangential energy share is mostly high but not $>96\\%$ across depth (Qwen3-8B min $0.689$, SmolLM2-135M min $0.550$).",
       "formal_tex": "\\htmlData{symbol=dtheta}{\\htmlClass{eq-symbol state}{\\Delta\\theta_h}} \\approx \\frac{\\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|w_h\\|_2}}}{\\htmlData{symbol=norm_uv}{\\htmlClass{eq-symbol op}{\\|x_\\ell\\|_2}}}",
       "link": "/lohecore/01-transformer-anatomy.html",
       "link_label": "Track 3 §01 (Transformer Anatomy)",
       "lean_decls": [],
-      "lean_note": "Measured in Gates 2 & 7 across GPT-2, SmolLM2, and Qwen3-8B",
+      "lean_note": "Measured in Gates 2 & 7 across GPT-2, SmolLM2, and Qwen3-8B; gate2_anatomy_summary gives SmolLM2 top-10% AUC 0.900 and top-1% 0.905, while 0.9187 is a 6-of-90 subset",
       "used_in": [
         "Compression & Memory"
       ]
@@ -1266,15 +1266,15 @@
       "term": "Square-Root Whitening & Cross-Tokenizer Memory (Gate 18)",
       "track": "Compression & Memory",
       "status_class": "measured",
-      "status_label": "MEASURED (198/200 = 99.0%)",
-      "intuition": "Rescaling anisotropic covariance by $\\Sigma^{-1/2}$ before Orthogonal Procrustes $Q^\\star = UV^\\top$ aligns independent architectures and tokenizers (Qwen3-8B $\\leftrightarrow$ Llama-3-8B) to $99.0\\%$ Top-1 at $D = 128$.",
+      "status_label": "MEASURED (Test 1 only: 198/200 = 99.0%)",
+      "intuition": "Rescaling anisotropic covariance by $\\Sigma^{-1/2}$ before Orthogonal Procrustes $Q^\\star = UV^\\top$ aligns independent architectures and tokenizers (Qwen3-8B $\\leftrightarrow$ Llama-3-8B) to $99.0\\%$ Top-1 at pre-specified $D = 128$ in Gate 18 Test 1 only. Gate 18 Test 2 (16K lazy-JIT Q→chunk) is a confirmed negative: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30 (Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms.",
       "formal_tex": "\\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} = \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|\\Sigma_A^{-1/2} A Q - \\Sigma_B^{-1/2} B\\|_F}}",
       "link": "/lohecore/04-gate18-portable-memory.html",
       "link_label": "Track 3 §04 (Gate 18)",
       "lean_decls": [
         "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal"
       ],
-      "lean_note": "198/200 (99.0%) cross-tokenizer retrieval; Gate 18A Test 2 honest negative disclosed",
+      "lean_note": "198/200 (99.0%) cross-tokenizer retrieval is Test 1 pre-specified D=128 only; post-hoc 100% is mid_hidden/whitened_sqrt (D=109/256) and mid_hidden/whitened_full (D=256) only; Test 2 is a confirmed negative",
       "used_in": [
         "Compression & Memory",
         "FoldCoreArchive"
@@ -1396,18 +1396,18 @@
     },
     {
       "key": "voluntary_gate",
-      "term": "Voluntary Mouth Gate",
+      "term": "Voluntary Mouth Gate (Simulated Synthetic Benchmark)",
       "track": "Living Mind & GoC",
-      "status_class": "measured",
-      "status_label": "MEASURED (AUROC = 1.0000)",
-      "intuition": "Label-free Stuart–Landau gate $g_{\\text{speak}}$ driven by internal $\\mathrm{SO}(12)_{\\text{self}}$ coherence inside living-mind v0.5.7-dev. Opens ($\\approx 0.93$) on grounded familiar attractors and stays physically closed ($0.00$) on out-of-distribution queries—yielding $0$ hallucinations across $600$ grounded ticks.",
+      "status_class": "preliminary",
+      "status_label": "SYNTHETIC BENCHMARK · AUROC = 1.0000 (NOT A BIOLOGICAL MOUTH GATE)",
+      "intuition": "Label-free Stuart–Landau gate $g_{\\text{speak}}$ driven by internal $\\mathrm{SO}(12)_{\\text{self}}$ coherence in synthetic GoC benchmark simulations (EXP-NEXT-21 Fam 2), not a biological mouth or voluntary gate. In simulation it opens ($\\approx 0.93$) on grounded simulated attractors and stays closed ($0.00$) on out-of-distribution queries, giving AUROC $1.0000$ and $0$ hallucinations across $600$ grounded ticks; the $0/220$ decoys share $20$ seeds across $16$ designs with wide design-level uncertainty.",
       "formal_tex": "\\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\in (0, 1): \\quad \\htmlData{symbol=sl_amp}{\\htmlClass{eq-symbol state}{a_{\\text{self}}}} \\text{ grounded} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\approx 0.93, \\quad \\text{OOD} \\implies \\htmlData{symbol=g_speak}{\\htmlClass{eq-symbol struct}{g_{\\text{speak}}}} \\to 0",
-      "link": "/mind/sections/04-living-mind-arch.html",
-      "link_label": "Living Mind §04 (Voluntary Gate)",
+      "link": "/labs/what-shape-is-a-mind.html#recount",
+      "link_label": "What Shape Is a Mind? · Synthetic Gate Calibration",
       "lean_decls": [
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.balanced_clearing_preserves_immediate_confab_suppression"
       ],
-      "lean_note": "EXP-NEXT-21 Fam 2 (AUROC = 1.0000, 0 hallucinations) & living-mind v0.5.7",
+      "lean_note": "EXP-NEXT-21 Fam 2 synthetic benchmark (AUROC = 1.0000, 0 hallucinations); not biological sleep or mouth gating; living-mind v0.5.7",
       "used_in": [
         "Living Mind v0.5.7",
         "EXP-NEXT-21"

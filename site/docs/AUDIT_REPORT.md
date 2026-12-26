@@ -5,6 +5,8 @@
 **Clean-Room Rebuild Target:** `coherence-lattice/site/` (initially staged in `<legacy-archive>/explorable/`)  
 **Standing Principle:** *"No AI, No Neural Networks, All Physics/Math/Geometry."*
 
+> **Historical document notice (written 2026-11-27).** All counts, node IDs, evidence labels and findings below describe the pre-rebuild legacy snapshot and are retained for archival record only; they are not current portal facts. Current live values are in `site/src/data/lean_foundation.json` and the portal: Foundation registry `3,919` nodes / `626` files at `ed27b49b3` (3,918 proven, 1 assumed `K_BKT`, 0 `sorry`; frontier overlay now `0`, not `+57`), and the old `2,092` nodes / `927` edges figures are superseded. `d411` v3 `FALSIFIED` is historical; `d411_v4` reports a study-defined `TEMPORAL-1/2/3: CONFIRMED` on seeds 641–660 through Δ=16/32 while the canonical Foundation ledger (`LM-TEMPORAL-CREDIT`) remains `frontier` / `open-negative-prior` and requires Δ=64. Paper 00's reported `99.3%` is unresolved/unaudited (`PRELIMINARY / EXPLORATORY`), not `MEASURED (Audited)`. Gate 18's `198/200` is Test 1 only; Test 2 is a confirmed negative. GoC `F3-passive-static` is unresolved and not a closed negative; only the ANPHY-Sleep N=12 curvature rescission is clean, and GoC evidence tiers are `PROVEN (Lean 4)` / `PRELIMINARY / EXPLORATORY` / `HYPOTHESIS` (no public portal audit record).
+
 ---
 
 ## 1. Executive Summary & Upgrade-vs-Rebuild Decision
@@ -104,9 +106,9 @@ The existing site repeatedly frames representation geometry as *"trained neural 
 | **1. The Core Law** | `foundations/01–05` (with `03` stale ref & unpacked legality) | Clean `01–05`, unpacked 4-condition legality, Fiedler link, non-training memory basins |
 | **2. Platonic Rotation & `E1–E7`, `R3D v0`** | Only `paradigm/15-rotation.html` | 5 chapters: Platonic Rotation (`99.3%`, `D*=109/134`), Three-Way Nematic Lohe (`|err| ≤ 2.22e-16`, `CKA=0.9991`), `E1–E5` Causal (`6.9%→90.8%`, `H7` retired), `E6 v4` + `E7` Frontier (`1,626.6×`, `E7b` `K!` barrier), `E7c` (`34.68%`) + `R3D v0` (`T1–T7` gates) |
 | **3. Transformer Anatomy & `LoheCore`** | `transformers/01–05` (training framing + mock spectra) | 5 chapters: Pre-LN Sphere (`M1`, RoPE `U(1)`), Real Coupling Manifold (`gpt2_qk_bilinear_asvd`, `smollm2_360m`), Directed Fiber Transport (`XFER` boundary), `Fold-KV` + `IR-Radar` + `Gate 18` (`198/200=99.0%`), `LoheCore` `S^{D/2-1}×SU(2)^{D/8}` (`Gate 19C/D/E` wins + honest fails) |
-| **4. Living Mind & GoC** | `paradigm/05–17` + `what-shape-is-a-mind.html` | 4 chapters: Real Kuramoto/CLR Edge Sweep, Torus + Holonomy Globe, `C1–C4` + GPT-2/Pythia-410M Honest Negatives, `LM-ARCH-V3` (`d404–d410` + `d411` `FALSIFIED`) |
+| **4. Living Mind & GoC** | `paradigm/05–17` + `what-shape-is-a-mind.html` | 4 chapters: Real Kuramoto/CLR Edge Sweep, Torus + Holonomy Globe, `C1–C4` + GPT-2/Pythia-410M Honest Negatives, `LM-ARCH-V3` (`d404–d410` + historical `d411` v3 `FALSIFIED`, superseded by study-defined `d411_v4` `CONFIRMED`; canonical ledger open at Δ=64) |
 | **5. Physics: `α = 1/137` & `g`-Factor** | `alpha/01,05–17` (treated as primary site identity) | Ported into `/physics/alpha/` as one precision application of the Core Law with explicit 4-tier epistemic honesty (`137.032`, `137.035999`, `11.4` `g`-factor digits, `R0²` open-derivation flag) |
-| **6. Foundation Lean 4** | None | Intro primer + 3-view interactive explorer over `2,092` canonical nodes, `927` module edges, `program_graph.json` (`18` organs / `31` claims), Keystone Subgraph, `+57` frontier overlay, `HARD BOUNDARY` disclosures |
+| **6. Foundation Lean 4** | None | Intro primer + 3-view interactive explorer over `2,092` canonical nodes, `927` module edges, `program_graph.json` (`18` organs / `31` claims), Keystone Subgraph, `+57` frontier overlay, `HARD BOUNDARY` disclosures (historical 2026-11-27 target counts; current live registry is `3,919` nodes / `626` files with `0` frontier overlay) |
 
 ---
 

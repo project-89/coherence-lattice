@@ -4,7 +4,8 @@
   "slug": "07b-living-4d-simplicial-gravity",
   "repo": "project-89/Foundation",
   "subpath": "papers/07b_living_4d_simplicial_gravity",
-  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "revision": "ed27b49b32482ef6e32e59a56f8c2878c891894c",
+  "archive_revision": "b107e4a45491b6edac783beb133bed789a19843d",
   "files": [
     {
       "role": "document",
@@ -18,7 +19,7 @@
     "notices": [
       {
         "heading": "Snapshot counts, commit pin, and living-vs-quenched scope",
-        "body": "This edition preserves the 26-page manuscript at pinned source revision b107e4a45. The manuscript credits working-tree commit 2ba9f2229 for its primary receipts and cites later commits, while b107e4a45 is not reachable in the shallow Foundation checkout. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 288 theorem/lemma count is a public declaration count across 9 Lean modules, not a registry-node count. Substantively, Paper 07B reports genuine living 4D CDT runs (dK/dt ≠ 0) paired with matched quenched controls; quenched Route #2 continuum finite-size scaling, spin-2 tail, curved-4D fermions, bare κ4 tuning, and directional QRC remain quenched or open. The pinned revision is unchanged and the PDF is preserved verbatim."
+        "body": "This edition's 26-page PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow Foundation checkout. The manuscript credits working-tree commit 2ba9f2229 for its primary receipts and cites intervening commits. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 288 theorem/lemma count is a public declaration count across 9 Lean modules, not a registry-node count. Substantively, Paper 07B reports genuine living 4D CDT runs (dK/dt ≠ 0) paired with matched quenched controls; quenched Route #2 continuum finite-size scaling, spin-2 tail, curved-4D fermions, bare κ4 tuning, and directional QRC remain quenched or open. N4 target reconciliation: Paper 07's full r∈[9,90] decade-wide measured-scaling target requires N4≳10^11 (10^9 is its optimistic projection), while Paper 07B's quartic-horizon estimate for the narrower r≥9 window is N4∼3×10^7–10^8. The PDF is preserved verbatim."
       }
     ]
   },

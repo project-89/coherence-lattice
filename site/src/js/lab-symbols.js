@@ -58,16 +58,16 @@ export const labSymbols = {
     manifold: {
       name: 'M_LC = S^{D/2−1} × SU(2)^{D/8} — LoheCore Product Manifold',
       pronounce: 'M sub L C',
-      description: 'Factors representation geometry into a static semantic sphere S^{D/2−1} (atlas) and isometric spinor transport fibers SU(2)^{D/8}.',
+      description: 'Factors representation geometry into a static semantic sphere S^{D/2−1} (atlas) and isometric spinor transport fibers SU(2)^{D/8}. Standalone spin-out is pending public receipts for Gates 19F/20B/23A/23B; Gate 19C narrow passes are confounded and Gate 19E is parameter-matched only.',
       link: '/curriculum/sections/07-rotation-groups.html',
       linkLabel: 'Rotation Groups & SU(2) →',
     },
     clet: {
       name: 'C_{≤t}^{(s)} = (1/t) Σ_{τ≤t} z_τ^{(s)} (z_τ^{(s)})^T — Causal Prefix Tensor',
       pronounce: 'C less-or-equal t',
-      description: 'Running rank-one outer product across tokens τ ≤ t only. Computes nematic repulsion strictly causally with verified 0.0e+00 future leak.',
-      link: '/manifold/03-causal-steering-e1-e5.html',
-      linkLabel: 'Causal Prefix in Track 2 →',
+      description: 'Running rank-one outer product across tokens τ ≤ t only. Computes nematic repulsion strictly causally with 0.0e+00 future leak in the LoheCore synthetic demonstration; no public gate receipt for Gates 19F/20B.',
+      link: '/lohecore/05-lohecore-architecture.html',
+      linkLabel: 'LoheCore causal prefix →',
     },
     gammanem: {
       name: 'γ_nem — Nematic Anti-Collapse Repulsion Strength',
@@ -98,7 +98,7 @@ export const labSymbols = {
     Bwhite: {
       name: 'B_white — Target Model Normalized Semantic Frame',
       pronounce: 'B whitened',
-      description: 'Even across completely different tokenizers (Qwen3 151,643 vocab vs R1-Distill-Llama-8B 128,000 vocab), anchor chunks share the same relative angles after whitening.',
+      description: 'Even across completely different tokenizers (Qwen3 151,643 vocab vs R1-Distill-Llama-8B 128,000 vocab), anchor chunks share the same relative angles after whitening. Gate 18 Test 1 reaches 198/200 (99.0%) at pre-specified D=128 only; Test 2 (16K Q→chunk) is a confirmed negative, and post-hoc 100% is mid_hidden/whitened_sqrt only.',
     },
   },
   "eq-ir-radar": {
@@ -112,7 +112,7 @@ export const labSymbols = {
     cutoff: {
       name: 'θ_m B ≥ π / 2 — Analytical UV/IR Cutoff',
       pronounce: 'theta sub m times B at least pi over two',
-      description: 'Analytical fixed-threshold band separation (no learned weights): planes with θ_m B ≥ π/2 dephase inside a block of size B (UV), while planes with θ_m B < π/2 remain phase-coherent (IR) as a 54-byte radar index.',
+      description: 'Analytical fixed-threshold band separation (no learned weights): planes with θ_m B ≥ π/2 dephase inside a block of size B (UV), while planes with θ_m B < π/2 remain phase-coherent (IR) as an illustrative reference-layout compass (≈54 B/block estimate, excluding stored history; not a measured system number).',
     },
     thetam: {
       name: 'θ_m = θ_base^{−2m / d_h} — RoPE Frequency Ladder',
@@ -124,7 +124,7 @@ export const labSymbols = {
     Bblock: {
       name: 'B — Cold-KV Block Size',
       pronounce: 'block size B',
-      description: 'Number of contiguous history tokens summarized by one IR centroid (B = 32 in M7+M8; M5–M8 claims carry published corrections and LoheCore Gates 19F/20B/23A/23B await public receipts — pending, not a verified hold). Larger B shrinks hot radar memory while pushing more planes above the π/2 UV cutoff.',
+      description: 'Number of contiguous history tokens summarized by one IR centroid (B = 32 in M7+M8; M7 current v12 stock and unfold both 9/9, M8 Gemma 16K k=8 probe 65% SDEC vs 90% exact baseline, Qwen3-30B k=16 missing/unverified, 43.3×/Quest 0% unreceipted; Gate 19F/20B/23A/23B await public receipts — pending, not a verified hold). Larger B shrinks hot radar memory while pushing more planes above the π/2 UV cutoff.',
     },
   },
   "eq-procrustes": {

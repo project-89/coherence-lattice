@@ -83,7 +83,7 @@ const ORGAN_META = {
     tier: 2,
     clock: 'C2–C3 · Delayed Credit',
     title: 'Delayed Temporal Credit',
-    summary: 'Links a later outcome to earlier events. d411 v3 falsified the default trace at Δ=32; v4 fresh seeds confirmed TEMPORAL-1/2/3 (hybrid digital trace + oscillator body; v3 history preserved).',
+    summary: 'Links a later outcome to earlier events. d411 v3 was FALSIFIED at its TEMPORAL-1 exactness gate (seed 627 at init, 19/20; trained 18/20, seeds 622 & 626); v4 fresh seeds confirmed study-defined TEMPORAL-1/2/3 (hybrid digital trace + oscillator body), while canonical rungs remain open and Δ=64 is untested.',
   },
   ARCHIVE: {
     tier: 2,
@@ -338,8 +338,17 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
     fetch(`${root}/data/living_mind_alpha.json`).catch(() => null),
   ]);
 
-  if (leanRes?.ok) {
-    const lean = await leanRes.json();
+  const lean = leanRes?.ok ? await leanRes.json().catch(() => null) : null;
+  const lma = lmaRes?.ok ? await lmaRes.json().catch(() => null) : null;
+  const lmaD411 = lma?.d411 || {};
+  const d411V3Note = lmaD411.v3_note || 'v3 (seeds 621–640) is retained as FALSIFIED history: its monolithic TEMPORAL-1 gate failed on a single seed (initial 19/20; trained 18/20; seed 627 at init, seeds 622 & 626 trained). The secondary Δ=32 S34 probe was non-significant and is not the falsification basis.';
+  const escHtml = (s) => String(s ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+  if (lean) {
     const organs = lean.organs || [];
     const claims = lean.claims || [];
     const capPaths = lean.capability_paths || [];
@@ -375,7 +384,6 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
     }
 
     function organStatusDot(org) {
-      if (org.id === 'TEMPORAL') return 'positive';
       const cl = claims.find((c) => c.id === org.claim_id);
       if (cl?.status === 'proven' || /one-clean-positive|formal-core-closed/i.test(org.state)) {
         return 'positive';
@@ -572,14 +580,14 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
       const dotCls = organStatusDot(org);
       const statusLabel =
         org.id === 'TEMPORAL'
-          ? 'V4 CONFIRMED (v3 FALSIFIED)'
+          ? 'V4 CONFIRMED (study-defined) · CANONICAL RUNG OPEN'
           : dotCls === 'falsified'
             ? 'FALSIFIED BOUNDARY'
             : dotCls === 'positive'
               ? 'POSITIVE RESULT'
               : 'FRONTIER / OPEN';
       const pillCls =
-        org.id === 'TEMPORAL' ? 'measured' : dotCls === 'falsified' ? 'falsified' : dotCls === 'positive' ? 'proven' : 'measured';
+        org.id === 'TEMPORAL' ? 'preliminary' : dotCls === 'falsified' ? 'falsified' : dotCls === 'positive' ? 'proven' : 'measured';
 
       const leanLinksHtml = leanDecls.length
         ? `<div class="organ-detail-links">
@@ -627,7 +635,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
         </div>
         ${leanLinksHtml}
         ${bnd ? `<div class="flag-callout" style="margin:10px 0 0;padding:8px 12px;"><span class="flag-label">Thesis Boundary</span>${esc(bnd.boundary)}</div>` : ''}
-        ${org.id === 'TEMPORAL' ? `<div class="flag-callout" style="margin:10px 0 0;padding:8px 12px;"><span class="flag-label">d411 v4 Confirmed (v3 history preserved)</span>Fresh seeds 641–660 confirmed TEMPORAL-1/2/3 with Opus R2 PASS. The v3 falsification remains on record: at Δ=32 the default trace reached 24.5% against a 22.6% no-trace baseline; slower decay at γ = 0.90 reached 81.6%.</div>` : ''}
+        ${org.id === 'TEMPORAL' ? `<div class="flag-callout" style="margin:10px 0 0;padding:8px 12px;"><span class="flag-label">d411 v4 study-defined confirmation (v3 history preserved; canonical rungs open)</span>Fresh seeds 641–660 confirmed study-defined TEMPORAL-1/2/3 with Opus R2 PASS. Canonical Foundation rungs remain open and Δ=64 is untested (v4 tested through 32). ${escHtml(d411V3Note)}</div>` : ''}
       `;
 
       detailEl.querySelectorAll('[data-jump-organ]').forEach((btn) => {
@@ -732,8 +740,7 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
     renderAll();
   }
 
-  if (lmaRes?.ok) {
-    const lma = await lmaRes.json();
+  if (lma) {
     const tbody = document.getElementById('wave-ledger-tbody');
     if (tbody) {
       const es1 = lma.d404?.primary_seed_diffs?.ES1_LieAlgMatched_Sp2_vs_SO5_wit_ho_crossover;
@@ -775,9 +782,9 @@ const FROZEN_STALLED_ORGANS = new Set(['RETENTION', 'TEMPORAL', 'N2']);
         ],
         [
           'd411 · Delayed Temporal Credit (LM-TEMPORAL-CREDIT)',
-          `v4 ${d411Status}`,
-          'measured',
-          `v4 fresh seeds 641–660: TEMPORAL-1/2/3 CONFIRMED (Opus R2 PASS); same-body Δ=4 EP_Elig = ${((d411d4 ?? 0.8478) * 100).toFixed(1)}%. v3 history preserved: ${d411v3} at Δ=32 (EP_Elig ${((d411v3Elig ?? 0.2445) * 100).toFixed(1)}% vs NoElig 22.6%).`,
+          `v4 ${d411Status} (study-defined)`,
+          'preliminary',
+          `v4 fresh seeds 641–660: study-defined TEMPORAL-1/2/3 CONFIRMED (Opus R2 PASS); same-body Δ=4 EP_Elig = ${((d411d4 ?? 0.8478) * 100).toFixed(1)}%. Canonical Foundation rungs remain open; Δ=64 untested. v3 history: ${d411v3} (secondary Δ=32 S34 EP_Elig ${((d411v3Elig ?? 0.2445) * 100).toFixed(1)}% vs NoElig 22.6% was non-significant and not the falsification basis). ${escHtml(d411V3Note)}`,
         ],
       ];
 

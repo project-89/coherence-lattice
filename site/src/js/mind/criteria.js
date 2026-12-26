@@ -643,13 +643,15 @@ import {
       const c1g = g.c1_prime.gpt2;
       const c1t = g.c1_prime.gpt2_shuffled;
       const c5 = g.c5_self_model;
+      const c3p = g.c3_prime;
       const rows = [
-        ['C1′ (GPT-2 small, static dK/dt = 0)', `${c1g.subsamples_exceeding_p95} subsamples, ratio ${c1g.ratio_mean} (twin ${c1t.subsamples_exceeding_p95}, ${c1t.ratio_mean}; 0/5 is the Gaussian ruler gate)`, 'preliminary', `${c1g.verdict} (marginal twin)`],
+        ['C1′ (GPT-2 small, static dK/dt = 0)', `${c1g.subsamples_exceeding_p95} subsamples, ratio ${c1g.ratio_mean} (twin ${c1t.subsamples_exceeding_p95}, ${c1t.ratio_mean}; 0/5 is the Gaussian ruler gate)`, 'preliminary', `${c1g.verdict} (marginal twin, not clean separation)`],
         ['C1′ (GPT-2 scrambled twin control)', `${c1t.subsamples_exceeding_p95} subsamples, ratio ${c1t.ratio_mean} (marginal pass; S1 not clean discrimination)`, 'preliminary', c1t.verdict],
         ['C1′ (Sleep Torus positive control)', `${g.c1_prime.torus_sleep.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.torus_sleep.ratio_mean}`, 'measured', g.c1_prime.torus_sleep.verdict],
-        ['S2 / C3″ (v0.4 cured curvature, GPT-2 small)', 'head_L11 K=-0.011, rho=-0.021 (FAIL); layer-11 dim 3.5 > 2D-tangent horizon; v0.5 not rerun (horizon hypothesis, not confirmed negative)', 'preliminary', 'FAIL (horizon caveat)'],
-        ['C5a Self-Model (GPT-2 small)', `ΔR² = ${c5.c5a_gpt2_delta_r2} vs scrambled ${c5.c5a_gpt2_shuffled_delta_r2} (medium secondary ΔR² = ${c5.c5a_gpt2_medium_secondary_delta_r2}; below 0.01 minimum)`, 'falsified', c5.c5a_verdict],
-        ['C5b Steering (GPT-2 small & medium)', 'Steering null (C5a medium secondary ΔR² is reported on the C5a row, not C5b)', 'falsified', c5.c5b_verdict],
+        ['S2 / C3′ (v0.3, archived JSON status)', c3p ? `${c3p.status}: ${c3p.reason || 'instrument did not pass development ruler'}` : 'No C3′ status field in living_mind_alpha.json', 'preliminary', c3p?.status || 'NOT_RUN'],
+        ['S2 / C3″ (v0.4 cured curvature, GPT-2 small; transcribed from archived GoC doc — no version-stamped field in living_mind_alpha.json)', 'head_L11 K=-0.011, rho=-0.021 (FAIL); layer-11 dim 3.5 > 2D-tangent horizon; v0.5 not rerun (horizon hypothesis, not confirmed negative)', 'preliminary', 'FAIL (horizon caveat)'],
+        ['C5a Self-Model (GPT-2 small)', `GPT-2 ΔR² = ${c5.c5a_gpt2_delta_r2} (<strong>below 0.01 minimum</strong>) vs scrambled ${c5.c5a_gpt2_shuffled_delta_r2}; medium secondary ΔR² = ${c5.c5a_gpt2_medium_secondary_delta_r2} passes the 0.01 minimum but remains a secondary check, not a self-model confirmation`, 'falsified', c5.c5a_verdict],
+        ['C5b Steering (GPT-2 small & medium)', 'Steering null (the C5a medium secondary ΔR² = 0.0331 passes 0.01 but remains secondary; it is reported on the C5a row, not C5b)', 'falsified', c5.c5b_verdict],
       ];
       gpt2Body.innerHTML = rows.map(([crit, detail, cls, verdict]) => `
         <tr>

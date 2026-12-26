@@ -118,7 +118,7 @@ export const passive={
         sleep:['Deep sleep','D','Observed value in stage N3.','state'],stwin:['Deep sleep surrogate','D zero','Matched reference for the N3 condition.','struct']},
       note:'Repeat with REM in place of wake. The bars are descriptive group means. The full verdict also uses the archived tests.'}],
     method:'Historical NHD-REM aggregate replay. The ANPHY-Sleep discovery subset used twelve participants and eight channels. N1 uses phase surrogates, N2 retains the slow burst envelope and N3 uses a fitted vector autoregression. Selecting another candidate changes units and the horizontal scale. Horizontal centre is zero. Each playback step moves to a different measure.',
-    limits:'Falsified / retired · F3 passive-static. None of sixteen candidates cleared the full screen. The toy power check used one seed. No individual record or held-out cohort is included. The result has no diagnostic use.',
+    limits:'Unresolved / not formally fired · F3 passive-static. None of sixteen candidates cleared the full screen, but this historical NHD-REM reanalysis reused cached discovery data with no separate preregistration and a single-seed toy power arm, so it does not formally fire F3. No individual record or held-out cohort is included. The result has no diagnostic use.',
     challenge:'Which apparent distinctions shrink when bursts are preserved? What evidence would an active, causal test need to add?',
     proofs:[theorem('pcist_snr_monotone_nonincreasing_in_baseline_sd','A separate warning about comparison design. Increasing baseline spread can only reduce the specified signal-to-noise ratio.')],
     sources:[source],links:[{url:'/research/',label:'Follow the open research'}]

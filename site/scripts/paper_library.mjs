@@ -3,7 +3,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { readEditions, editionBytes, sourceKey } from './paper_editions.mjs';
-import { TIERS, validatePaper, applyPaperMetadata, isHeld, publicSafeManifest } from './paper_manifest.mjs';
+import { TIERS, validatePaper, applyPaperMetadata, isHeld, publicSafeManifest, auditClassification } from './paper_manifest.mjs';
 import { archiveNote, archiveAudits, sourceNote } from '../content/research/archive.mjs';
 import { paperSource } from './paper_sources.mjs';
 
@@ -41,6 +41,55 @@ function archiveCommand(p) {
   const s = p.reproduce_cmd || '';
   if (!s || s.startsWith('#') || /\bcat (?:paper|INDEX|FINDINGS)/.test(s)) return '# See the original document for methods.';
   return s.split('\n').filter(line=>!line.startsWith('git clone ') && !/^cd (?:coherence-lattice\/|geometry-of-consciousness$)/.test(line)).join('\n');
+}
+
+function normaliseAudit(a) {
+  if (!a || typeof a !== 'object') return a;
+  const c = auditClassification(a);
+  return { ...a, kind: a.kind ?? c.kind, independence: a.independence ?? c.independence };
+}
+
+function verdictCleared(a) {
+  const raw = String(a?.verdict || '')
+    .replace(/\b(?:NO[- ]?GO(?![A-Za-z])|ON\s+HOLD(?![A-Za-z])|HELD(?![A-Za-z-])|REJECT(?:ED)?|FAIL(?:ED)?|REVISE(?![A-Za-z]))[^.;\n]{0,80}?\b(?:closed|resolved|cleared|addressed|fixed|remediated)\b/gi, '');
+  return /\b(?:PASS|ACCEPT(?:ED)?|APPROVE(?:D)?|CLEAN|SIGN[- ]?OFF|RESOLVED|CLOSED)\b/i.test(raw)
+    && !/\b(?:NO[- ]?GO(?![A-Za-z])|ON\s+HOLD(?![A-Za-z])|HELD(?![A-Za-z-])|REJECT(?:ED)?|FAIL(?:ED)?|REVISE(?![A-Za-z]))/i.test(raw);
+}
+
+function auditPassLabelSupported(label, audits) {
+  const models = [...String(label).matchAll(/\b(OPUS|FABLE|NEON|COLD NEON|ASTRA)\b/gi)].map(m => m[1].toLowerCase());
+  const rounds = [...String(label).matchAll(/\bR(\d+)\b/gi)].map(m => Number(m[1]));
+  const candidates = (audits || []).filter(verdictCleared);
+  if (!candidates.length) return false;
+  if (models.length) {
+    const modelOk = candidates.some(a => models.some(model => {
+      const hay = `${a.model || ''} ${a.reviewer_model || ''} ${a.reviewer || ''}`.toLowerCase();
+      return hay.includes(model);
+    }));
+    if (!modelOk) return false;
+  }
+  if (rounds.length) {
+    const roundOk = candidates.some(a => {
+      const hay = `${a.round || ''} ${a.verdict || ''} ${a.path || ''}`;
+      return rounds.some(round => new RegExp(`\\bR${round}\\b`, 'i').test(hay));
+    });
+    if (!roundOk) return false;
+  }
+  return true;
+}
+
+function normaliseStatusLabel(label, tiers, audits, auditSupported) {
+  const base = (tiers || []).join(' · ');
+  const original = typeof label === 'string' ? label : '';
+  if (!original) return base;
+  const claimsAudited = /\bAUDITED\b/i.test(original);
+  const claimsModelPass = /\b(?:OPUS|FABLE|NEON|COLD NEON|ASTRA)\b[^·]*\bPASS\b/i.test(original);
+  if (auditSupported && /NO PUBLIC AUDIT RECORD/i.test(original)
+      && !claimsAudited && !claimsModelPass) return base;
+  if (!claimsAudited && !claimsModelPass) return original;
+  const supported = auditSupported && (!claimsAudited || audits.some(verdictCleared))
+    && (!claimsModelPass || auditPassLabelSupported(original, audits));
+  return supported ? original : base;
 }
 
 function cleanFindingText(text) {
@@ -213,7 +262,8 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
     }
     p.archive = archiveNote(p);
     if (e.archive) p.archive.kind = e.archive.kind;
-    p.archiveAudits = archiveAudits(p.slug);
+    p.audits = (p.audits || []).map(normaliseAudit);
+    p.archiveAudits = archiveAudits(p.slug).map(normaliseAudit);
     p.reading = readingLinks(e);
     p.pdf_url = p.reading.pdf || '';
     const curatedStatusLabel = p.status_label;
@@ -276,9 +326,12 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
     p.archive.evidence = evidence;
     p.evidence_tiers = [...new Set(evidence.map(row => row.tier))];
 
+    const allAudits = [...(p.audits || []), ...(p.archiveAudits || [])];
+    p.status_label = normaliseStatusLabel(curatedStatusLabel, p.evidence_tiers, allAudits, auditSupported);
     p.status_class = curatedStatusClass || TIERS.get(p.evidence_tiers[0]);
     if (p.status_class === 'measured' && !auditSupported) p.status_class = 'preliminary';
-    if (!curatedStatusLabel || (downgradedMeasured && /MEASURED/i.test(curatedStatusLabel))) {
+    if (!curatedStatusLabel || (downgradedMeasured && /MEASURED/i.test(curatedStatusLabel))
+        || (curatedStatusLabel && p.status_label === p.evidence_tiers.join(' · '))) {
       p.status_label = p.evidence_tiers.join(' · ');
     }
     p.has_reproducer = Boolean(p.reproducer ||
@@ -286,6 +339,8 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
     p.has_receipts = Array.isArray(p.receipts) && p.receipts.length > 0;
     p.audit_records_available = auditSupported;
     applyEditorial(p, e);
+    p.status_label = normaliseStatusLabel(p.status_label, p.evidence_tiers, allAudits, auditSupported);
+    if (p.status_class === 'measured' && !auditSupported) p.status_class = 'preliminary';
   }
   return {snapshots,papers:[...pages.values()]};
 }
@@ -313,7 +368,7 @@ export function writeLibrary(dist, papers, snapshots) {
     sourceRevision = sourceRevision || e.revision;
     const pdf = e.files.find(f => /\.pdf$/i.test(f.file));
     publishedPapers.push({
-      repo_id:id, repo:e.repo, revision:sourceRevision, source_revision:sourceRevision,
+      repo_id:id, repo:e.repo, revision:e.revision, source_revision:sourceRevision,
       edition_revision:e.revision, folder_name:path.basename(e.subpath) || id,
       subpath:e.subpath,slug:p.slug,title:p.title,github_url:p.github_url,abstract:p.tldr,
       plain_hook:p.plain_hook,theme:p.track,evidence_tiers:p.evidence_tiers,
@@ -355,7 +410,9 @@ export function writeLibrary(dist, papers, snapshots) {
   const leanPath = path.join(dist, 'data/lean_foundation.json');
   const lean = fs.existsSync(leanPath) ? JSON.parse(fs.readFileSync(leanPath, 'utf8')) : null;
   eco.data_scope = {
+    ...(eco.data_scope && typeof eco.data_scope === 'object' ? eco.data_scope : {}),
     program_map: 'Historical summaries from source commits (e.g. 3,022 nodes / 532 files, 2,269 mathematics+unrooted, EXP-LP-001–045); not current Foundation totals.',
+    historic_labels: 'Program Map rows retain historical tier labels; current corrections are reflected in paper evidence tiers and explicit unresolved notices.',
     open_problems: 'Some entries quote archived registry snapshots; check current_foundation below.',
     current_foundation: lean?.meta ? {
       node_count: lean.meta.node_count,
@@ -455,13 +512,20 @@ export function compactPaperFeed(intro, papers, outro, summarize) {
     p.has_receipts === undefined ? '' : p.has_receipts ? 'receipts: pinned' : 'receipts: none pinned',
   ].filter(Boolean).join(' · ');
   const tiers = p => {
-    const base = Array.isArray(p.evidence_tiers) && p.evidence_tiers.length
-      ? p.evidence_tiers.join(' · ') : (p.status_label || '');
+    const base = [...new Set(Array.isArray(p.evidence_tiers) && p.evidence_tiers.length
+      ? p.evidence_tiers : [p.status_label || ''])].filter(Boolean).join(' · ');
     const status = p.status_label || '';
-    const critical = status && status !== base
-      && /(?:NO[- ]?GO|NOT PEER|UNRESOLVED|LIMITED NEGATIVE|CANDIDATE|FRAMEWORK|PREPRINT|ARCHIVE)/i.test(status)
-      ? ' · ' + status : '';
-    return base + critical;
+    if (!status || status === base) return base;
+    const tierRoots = [...TIERS.keys()].map(t => t.split('(')[0].trim().toUpperCase());
+    const extras = [];
+    for (const part of status.split(/\s*·\s*/)) {
+      const clean = part.trim();
+      if (!clean || base.includes(clean)) continue;
+      const upper = clean.toUpperCase();
+      if (tierRoots.some(root => upper === root || upper.startsWith(root + ' '))) continue;
+      if (!extras.includes(clean)) extras.push(clean);
+    }
+    return [base, ...extras].filter(Boolean).join(' · ');
   };
   const formats = [
     p => [

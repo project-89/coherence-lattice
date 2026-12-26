@@ -8,7 +8,7 @@
 
 ## 1. Why Unify Now — The Exact Empirical Diagnosis
 
-The Coherence Lattice program currently rests on one shared mathematical foundation ([`foundation/Foundation/`](../foundation/Foundation/) — `3,215` zero-`sorry` Lean 4 nodes spanning both `Rung0_Substrate` [mind, language, agency, pacemaker, `CliffordMotherPrimitive`] and `Rung2_Matter_3D` [4D simplicial gravity, 5D living gauge slabs, chiral fermions, flavor, cosmology]), **yet its executable kernels are split**:
+The Coherence Lattice program currently rests on one shared mathematical foundation ([`foundation/Foundation/`](../foundation/Foundation/) — `3,215` zero-`sorry` Lean 4 nodes at this 2026-12-11 draft snapshot, spanning both `Rung0_Substrate` [mind, language, agency, pacemaker, `CliffordMotherPrimitive`] and `Rung2_Matter_3D` [4D simplicial gravity, 5D living gauge slabs, chiral fermions, flavor, cosmology]; the live registry is now `3,919` nodes / `626` files at `ed27b49b3`, see `site/src/data/lean_foundation.json`), **yet its executable kernels are split**:
 
 - **Physics (`foundation/experiments/lattice_physics/`):** ~94 standalone Python + inline C99 (`clang -O3`) research suites (`EXP-LP-001`–`084`), now at **Lean Module 84** and standalone Papers **07A–07D**.
 - **Living Mind (`living-mind/`):** Production Python + zero-dependency, zero-allocation pure Rust (`living_mind_rs`, `ALLOC_COUNT == 0`) running `LMBODY03` and the 14-organ `FullOrganLanguageCortex`, currently at **Waves 18–19**.
@@ -176,6 +176,6 @@ Port the **7 missing physics mechanisms (Modules 75, 78–84)** directly from `c
 
 1. **Always a Living Lattice ($\dot{K}_e \neq 0$):** Every new `coherence-core` primitive must include an explicit `living_clr = False` ($\eta = 0$) static control toggle so every claim in both physics and mind is tested head-to-head against a matched frozen baseline.
 2. **Zero Neural Networks, Zero Backprop, Zero Heavy Runtime Dependencies:** `coherence-core` depends on **zero** external crates (`Cargo.toml` pure `std` / `core`), zero `torch`/`scipy`/`transformers`, and strictly enforces `ALLOC_COUNT == 0` in hot loops.
-3. **Always Lean to Start:** No new physical law enters `coherence-core` without a zero-`sorry` Lean 4 proof in `Foundation/` (`[propext, Classical.choice, Quot.sound]` only) and an independent cold-start adversarial audit (`0B / 0M / 0m`).
+3. **Always Lean to Start:** No new physical law enters `coherence-core` without a zero-`sorry` Lean 4 proof in `Foundation/` (`[propext, Classical.choice, Quot.sound]` only) and an author-commissioned fresh-context (“cold-start”) AI-assisted adversarial audit (`0B / 0M / 0m`) — an internal review, not independent human peer review or journal acceptance (name model/role/prompt and independence limits; record `reviewed_manuscript_sha256`).
 4. **Preserve Everything:** Never delete historical physics experiments (`exp_lp001..084`), legacy JSON receipts, or prior Wave 1–19 `living-mind` receipts.
 5. **Fail-Closed Drift Detection:** If Lean 4, generated Rust, or Python ever diverge by `> 1e-14` (or if generated Rust differs from `lake exe export_coherence_core`), CI fails closed before any experiment or release is accepted.

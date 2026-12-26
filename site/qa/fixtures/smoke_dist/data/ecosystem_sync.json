@@ -1,0 +1,29 @@
+{
+  "synced_at": "2026-12-26",
+  "program_map": [
+    {
+      "id": "pm-29",
+      "title": "M7+M8 streaming virtual memory and Semantic IVF",
+      "tier_tags": ["MEASURED"],
+      "summary": "Corrected: M5 nominal 2.43 bits stores 3.29 (3.47 with norms); M6 checkpoint INVALID; M7 speed/RSS ranges; M8 Gemma 65% SDEC probe vs 90% exact_full_kv baseline."
+    },
+    {
+      "id": "pm-30",
+      "title": "Gate 18 cross-tokenizer portable memory",
+      "tier_tags": ["MEASURED"],
+      "summary": "Test 1 held-out chunk-ID sweep 198/200 (99.0%) Top-1; Test 2 E2E 16k lazy-JIT prefill was negative (0/30 S1N or tie; headline is Test-1-only)."
+    },
+    {
+      "id": "pm-32",
+      "title": "Knife-edge lossy-KV negative",
+      "tier_tags": ["HYPOTHESIS"],
+      "summary": "Unresolved 26-sample limited negative, not a verified falsification; internal review alleges a defective pipeline and private receipts are unavailable."
+    },
+    {
+      "id": "pm-34",
+      "title": "Standalone LoheCore history",
+      "tier_tags": ["PRELIMINARY", "HYPOTHESIS"],
+      "summary": "Gates 19F/20B/23A/23B have no public receipts in this checkout and remain pending; only Gates 19C–19E records exist."
+    }
+  ]
+}
