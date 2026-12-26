@@ -378,13 +378,20 @@ function publicRolesForPerson(person) {
     ...person,
     roles: person.roles.map(role => {
       const normalized = String(role).trim().toLowerCase().replace(/[\s_-]+/g, ' ');
-      if (normalized === 'peer reviewer' || normalized === 'peer review') {
+      if (
+        normalized === 'peer reviewer' || normalized === 'peer review'
+        || normalized === 'reviewer' || normalized === 'automated model audit'
+        || normalized === 'automated model reviewer' || normalized === 'model audit'
+      ) {
         return 'internal AI review assistance (NOT independent peer review)';
       }
-      if (normalized === 'verifier' || normalized === 'verification' || normalized === 'code verifier') {
+      if (
+        normalized === 'verifier' || normalized === 'verification'
+        || normalized === 'code verifier' || normalized === 'model verifier'
+        || normalized === 'automated model verifier' || normalized === 'model verification'
+      ) {
         return 'internal AI verification assistance (NOT independent peer review)';
       }
-      if (normalized === 'reviewer') return 'internal AI review assistance (NOT independent peer review)';
       return role;
     }),
   };

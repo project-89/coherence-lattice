@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { applyPaperMetadata, flagshipTotals, isHeld, paperCredits, readPaper, texTitle, validatePaper } from './paper_manifest.mjs';
+import { applyPaperMetadata, flagshipTotals, isHeld, paperCredits, publicSafeManifest, readPaper, texTitle, validatePaper } from './paper_manifest.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paper-v1-'));
 const repo = 'project-89/platonic-manifolds';
@@ -222,6 +222,19 @@ test('historical audits with old hashes coexist with current-hash audits', () =>
       }),
     ],
   }, ctx), /unresolved NO-GO\/HELD\/REVISE/);
+});
+
+test('automated model audit roles normalize away from peer-review titles', () => {
+  const safe = publicSafeManifest({
+    contributors: [{
+      name: 'Codex GPT-6.3 Astra',
+      roles: ['automated_model_audit', 'model_verifier'],
+    }],
+  });
+  assert.deepEqual(safe.contributors[0].roles, [
+    'internal AI review assistance (NOT independent peer review)',
+    'internal AI verification assistance (NOT independent peer review)',
+  ]);
 });
 
 test('accepted and published require a hash-bound human or journal approval', () => {
