@@ -1,36 +1,46 @@
 {
   "edition_schema": 1,
   "profile": "submission",
-  "status_label": "PREPRINT — R1/R2 NO-GO OPEN · NOT PEER REVIEWED",
-  "status_class": "hypothesis",
-  "contributors": [
-    {
-      "name": "Codex GPT-6.3 Astra",
-      "github": "",
-      "roles": [
-        "internal AI review assistance (NOT independent peer review)",
-        "internal AI verification assistance (NOT independent peer review)"
-      ]
-    }
-  ],
-  "notices": [
-    {
-      "heading": "Unresolved NO-GO audit verdicts — not peer reviewed",
-      "body": "Paper 11 is a preprint with two unresolved NO-GO audit verdicts: R1 (NO-GO pending 6 P1 reporting/scope corrections) and R2 (NO-GO pending final P1-2 formal normalization/witness text correction). No R3 or post-fix audit against the currently published bytes is recorded."
-    },
-    {
-      "heading": "Published bytes differ from the audited bytes",
-      "body": "The R2 audit reviewed MANUSCRIPT.md fingerprint 681e2cb2… (R1: 942387d4…), while the published edition records MANUSCRIPT.md sha256 e2637391… and main.pdf sha256 3257a320…. No audit has verified the final published bytes."
-    },
-    {
-      "heading": "Automated and author-compiled audits are not independent human peer review",
-      "body": "The audit log is an author-compiled summary and the R1/R2 audits were performed by an automated review model (Codex GPT-6.3 Astra) as internal review and verification assistance. This is explicitly NOT independent peer review."
-    },
-    {
-      "heading": "Corrected flagship self-citation title",
-      "body": "MANUSCRIPT.md:254 cites the flagship self-work under the wrong title (“The Platonic Manifold: Closed-Form Orthogonal Geometry, Coherence Capital, and Living Coupled-Oscillator Dynamics”). The actual flagship title is “The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models”. The archived MANUSCRIPT.md bytes are left unchanged."
-    }
-  ],
+  "editorial": {
+    "status_label": "PREPRINT — R1/R2 NO-GO OPEN · NO R3 CLOSURE · NOT PEER REVIEWED",
+    "status_class": "hypothesis",
+    "contributors": [
+      {
+        "name": "Codex GPT-6.3 Astra",
+        "github": "",
+        "roles": [
+          "automated_review_assistance (NOT independent peer review)",
+          "internal_verification (NOT independent peer review)"
+        ]
+      }
+    ],
+    "notices": [
+      {
+        "heading": "Unresolved NO-GO audit verdicts — not peer reviewed",
+        "body": "Paper 11 is a preprint with two unresolved NO-GO audit verdicts: R1 (NO-GO pending 6 P1 reporting/scope corrections) and R2 (NO-GO pending final P1-2 formal normalization/witness text correction). No R3 or post-fix closure audit against the currently published bytes is recorded; both NO-GO verdicts remain open."
+      },
+      {
+        "heading": "Published bytes postdate the audited bytes",
+        "body": "The R2 audit reviewed MANUSCRIPT.md fingerprint 681e2cb2… and main.pdf ea23f1cd… (R1: 942387d4…), while the published edition records MANUSCRIPT.md sha256 e2637391… and main.pdf sha256 3257a320…. The final published bytes postdate the audited bytes, and no closure audit has verified them."
+      },
+      {
+        "heading": "Automated and author-compiled audits are not independent human peer review",
+        "body": "The audit log is an author-compiled summary and the R1/R2 audits were performed by an automated review model (Codex GPT-6.3 Astra) as internal automated_review_assistance and internal_verification. This is explicitly NOT independent human peer review. Internal manuscript/PDF labels such as 'Astra R1 PASS', 'Astra R2 PASS' or 'Astra R2 GO' describe those automated-model outputs, not peer review, journal acceptance, or a closed audit."
+      },
+      {
+        "heading": "Corrected flagship self-citation title",
+        "body": "MANUSCRIPT.md:254 cites the flagship self-work under the wrong title (“The Platonic Manifold: Closed-Form Orthogonal Geometry, Coherence Capital, and Living Coupled-Oscillator Dynamics”). The actual flagship title is “The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models”. The archived MANUSCRIPT.md bytes are left unchanged."
+      },
+      {
+        "heading": "Raw H2/H3 rows and validation corpus not retained or rerun",
+        "body": "MANUSCRIPT.md §7 says every table, p-value, and figure can be independently verified from the 10 committed JSON receipts. The R1/R2 bounded reviews did not rerun live GPU inference or the original validation corpus; H2 saves only four example rows per twelve-swap suite and H3 saves aggregate collateral retention without the underlying collateral generations. The raw H2/H3 rows and validation corpus are not retained in the archive, preventing complete raw-row reconstruction of those claims."
+      },
+      {
+        "heading": "Reproducer narrower than the manuscript's verification claim",
+        "body": "reproduce.py verifies the 10 committed receipt SHA-256 hashes, checks for workstation path leaks, recomputes selected summary metrics and exact Holm p-values from receipt rows, and can optionally replay dry runs and regenerate figures. It does not rerun live GPU inference, does not retain the validation corpus, and does not independently recompute every table cell, p-value, or figure claim in the manuscript; the claim of verification of every table, p-value and figure overstates the available evidence."
+      }
+    ]
+  },
   "slug": "11-past-future-hankel-living-hippocampus",
   "repo": "project-89/platonic-manifolds",
   "subpath": "papers/11_past_future_hankel_living_hippocampus",

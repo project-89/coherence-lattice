@@ -73,5 +73,5 @@
     "href": "/manifold/05-molecular-electron-density-r3d.html"
   },
   "reproduce_cmd": "# See the report for methods.",
-  "bibtex": "@techreport{sharpe2026r3dfindings,\n  author = {Sharpe, Michael},\n  title = {R3D v3 (v3.1.1 Post-Fable-5.2 Round-2 Audit)},\n  number = {findings-r3d-v3-001},\n  institution = {Project 89},\n  year = {2026},\n  version = {3.1.1},\n  note = {Findings report on Darboux-frame molecular fields, Boltzmann ensembles and Schur fusion in the ChEMBL single-protein bioisostere benchmark},\n  url = {https://github.com/project-89/platonic-manifolds/blob/3b47d7660ab53ae518f5d77b8ca8f07566ec881c/papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md}\n}"
+  "bibtex": "@techreport{sharpe2026r3dfindings,\n  author = {Sharpe, Michael},\n  title = {R3D v3 Findings Report (v3.1.1)},\n  number = {findings-r3d-v3-001},\n  institution = {Project 89},\n  year = {2026},\n  version = {3.1.1},\n  note = {Preliminary/exploratory findings report on Darboux-frame molecular fields, Boltzmann ensembles and Schur fusion in the ChEMBL single-protein bioisostere benchmark; post-audit revision without a recorded closure audit},\n  url = {https://github.com/project-89/platonic-manifolds/blob/3b47d7660ab53ae518f5d77b8ca8f07566ec881c/papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md}\n}"
 }

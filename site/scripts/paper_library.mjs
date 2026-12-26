@@ -3,8 +3,8 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { readEditions, editionBytes, sourceKey } from './paper_editions.mjs';
-import { TIERS, validatePaper, applyPaperMetadata, isHeld } from './paper_manifest.mjs';
-import { archiveNote, sourceNote } from '../content/research/archive.mjs';
+import { TIERS, validatePaper, applyPaperMetadata, isHeld, publicSafeManifest } from './paper_manifest.mjs';
+import { archiveNote, archiveAudits, sourceNote } from '../content/research/archive.mjs';
 import { paperSource } from './paper_sources.mjs';
 
 const fileURL = (base, f) => f.public || base + 'files/' + f.file;
@@ -43,7 +43,57 @@ function archiveCommand(p) {
   return s.split('\n').filter(line=>!line.startsWith('git clone ') && !/^cd (?:coherence-lattice\/|geometry-of-consciousness$)/.test(line)).join('\n');
 }
 
-function newSubmission(e) {
+function cleanFindingText(text) {
+  return String(text || '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function executiveSummaryFindings(markdown) {
+  const section = /^##\s+Plain-English Executive Summary[^\n]*\n([\s\S]*?)(?=^##\s)/mi.exec(markdown || '');
+  if (!section) return [];
+  const items = [];
+  let current = null;
+  for (const line of section[1].split(/\r?\n/)) {
+    const start = /^(\d+)\.\s+(.+)$/.exec(line);
+    if (start) {
+      if (current) items.push(current);
+      current = start[2];
+    } else if (current && line.trim()) {
+      current += ' ' + line.trim();
+    } else if (current && !line.trim()) {
+      items.push(current);
+      current = null;
+    }
+  }
+  if (current) items.push(current);
+  return items.map(cleanFindingText).filter(Boolean);
+}
+
+// A submission's public summary should preserve positive findings alongside
+// the mandatory honest negatives. Read the archived manuscript's own summary
+// when present; fall back to an untruncated manifest abstract.
+function submissionFindings(e, dir) {
+  const m = e.manifest;
+  const document = (e.files || []).find(f => f.role === 'document' && /\.md$/i.test(f.file));
+  let text = '';
+  if (document) {
+    try { text = editionBytes(dir, document).toString('utf8'); } catch { text = ''; }
+  }
+  const positives = executiveSummaryFindings(text);
+  if (!positives.length && typeof m.abstract === 'string' && m.abstract.trim() && !m.abstract.trim().endsWith('…')) {
+    positives.push(cleanFindingText(m.abstract));
+  }
+  const findings = positives.filter(Boolean);
+  for (const negative of m.honest_negatives || []) {
+    if (!findings.includes(negative)) findings.push(negative);
+  }
+  return findings;
+}
+
+function newSubmission(e, findings) {
   const m = e.manifest;
   const {track} = paperSource(e.repo);
   const number = e.subpath.match(/\/(\d+[a-z]?)_/i)?.[1]?.toUpperCase();
@@ -57,7 +107,7 @@ function newSubmission(e) {
       {heading:'How to check it',body:'Choose one claim. Find its comparison and the observations that would change the conclusion.'},
       {heading:'Where the result stops',body:m.honest_negatives[0] || 'Check the conditions of the test before applying the result to a different system.'},
     ],
-    key_findings:m.honest_negatives,
+    key_findings:findings?.length ? findings : m.honest_negatives,
   };
 }
 
@@ -140,10 +190,10 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
   }
   // Preserve the order of earlier discoveries, then add independent repos.
   for (const key of new Set([...indexed.keys(),...snapshots.keys()])) {
-    const {record:e} = snapshots.get(key);
+    const {record:e,dir} = snapshots.get(key);
     const d = indexed.get(key);
     if (!pages.has(key)) {
-      if (e.manifest) pages.set(key,newSubmission(e));
+      if (e.manifest) pages.set(key,newSubmission(e,submissionFindings(e,dir)));
       else if (d?.slug === e.slug) pages.set(key,synthesize(d,pages.size-curated.length));
       else throw Error('Missing archive description for '+e.slug);
     }
@@ -163,13 +213,78 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
     }
     p.archive = archiveNote(p);
     if (e.archive) p.archive.kind = e.archive.kind;
+    p.archiveAudits = archiveAudits(p.slug);
     p.reading = readingLinks(e);
     p.pdf_url = p.reading.pdf || '';
-    // Every public summary quotes the *selected claim* on the human card.
-    // The detailed paper still has its own mathematical and empirical labels.
-    p.evidence_tiers = [...new Set(p.archive.evidence.map(h=>h.tier))];
-    p.status_label = p.archive.evidence.map(h=>h.scope+' · '+h.tier).join(' / ');
-    p.status_class = TIERS.get(p.evidence_tiers[0]);
+    const curatedStatusLabel = p.status_label;
+    const curatedStatusClass = p.status_class;
+
+    // Aggregate every recorded paper tier: curated/manifest/discovery tiers,
+    // key findings, and archive card evidence. The selected card rows are
+    // highlights, not the paper's complete evidence record.
+    const found = new Set();
+    const addTier = tier => { if (TIERS.has(tier)) found.add(tier); };
+    for (const tier of Array.isArray(p.evidence_tiers) ? p.evidence_tiers : []) addTier(tier);
+    for (const row of p.archive.evidence) addTier(row.tier);
+    for (const finding of p.key_findings || []) {
+      const value = String(finding || '').trim();
+      for (const tier of TIERS.keys()) {
+        if (value === tier || value.startsWith(tier + ' ·') || value.startsWith(tier + ':') || value.startsWith(tier + ' -')) {
+          addTier(tier);
+          break;
+        }
+      }
+    }
+    if (/^\s*PROVEN\b/i.test(String(p.core_equation_badge || '')) || p.core_equation_badge_class === 'proven') {
+      addTier('PROVEN (Lean 4)');
+    }
+
+    // An Audited tier needs a public audit record/link. Downgrade archive
+    // cards that lack one rather than presenting unaudited claims as audited.
+    const auditSupported = Boolean((p.audits?.length || 0) + (p.archiveAudits?.length || 0));
+    let downgradedMeasured = false;
+    let evidence = p.archive.evidence.map(row => {
+      if (row.tier === 'MEASURED (Audited)' && !auditSupported) {
+        downgradedMeasured = true;
+        return {...row, tier: 'PRELIMINARY / EXPLORATORY',
+          scope: `${row.scope.replace(/\s*\(public audit record\)\s*$/i, '')} (unaudited; downgraded)`};
+      }
+      return {...row};
+    });
+    if (found.has('MEASURED (Audited)') && !auditSupported) {
+      downgradedMeasured = true;
+      found.delete('MEASURED (Audited)');
+      addTier('PRELIMINARY / EXPLORATORY');
+    }
+    for (const row of evidence) addTier(row.tier);
+    const present = new Set(evidence.map(row => row.tier));
+    const tierScope = tier => ({
+      'PROVEN (Lean 4)': 'Lean 4 formal results',
+      'ALGEBRAIC IDENTITY': 'Algebraic identity',
+      'MEASURED (Audited)': 'Empirical measurements (public audit record)',
+      'PRELIMINARY / EXPLORATORY': 'Exploratory findings',
+      'HYPOTHESIS': 'Working hypothesis',
+      'FALSIFIED / RETIRED': 'Retired or falsified claims',
+    })[tier] || 'Paper-wide evidence';
+    for (const tier of TIERS.keys()) {
+      if (found.has(tier) && !present.has(tier)) {
+        evidence.push({scope: tierScope(tier), tier});
+        present.add(tier);
+      }
+    }
+    evidence.sort((a, b) => [...TIERS.keys()].indexOf(a.tier) - [...TIERS.keys()].indexOf(b.tier));
+    p.archive.evidence = evidence;
+    p.evidence_tiers = [...new Set(evidence.map(row => row.tier))];
+
+    p.status_class = curatedStatusClass || TIERS.get(p.evidence_tiers[0]);
+    if (p.status_class === 'measured' && !auditSupported) p.status_class = 'preliminary';
+    if (!curatedStatusLabel || (downgradedMeasured && /MEASURED/i.test(curatedStatusLabel))) {
+      p.status_label = p.evidence_tiers.join(' · ');
+    }
+    p.has_reproducer = Boolean(p.reproducer ||
+      (typeof p.reproduce_cmd === 'string' && p.reproduce_cmd.trim() && !p.reproduce_cmd.trim().startsWith('#')));
+    p.has_receipts = Array.isArray(p.receipts) && p.receipts.length > 0;
+    p.audit_records_available = auditSupported;
     applyEditorial(p, e);
   }
   return {snapshots,papers:[...pages.values()]};
@@ -202,8 +317,10 @@ export function writeLibrary(dist, papers, snapshots) {
       edition_revision:e.revision, folder_name:path.basename(e.subpath) || id,
       subpath:e.subpath,slug:p.slug,title:p.title,github_url:p.github_url,abstract:p.tldr,
       plain_hook:p.plain_hook,theme:p.track,evidence_tiers:p.evidence_tiers,
-      pdf_rel:pdf?.path || null,reading:p.reading,has_reproducer:!!p.reproducer || !p.reproduce_cmd.startsWith('#'),
-      optional_manifest:e.manifest ?? null,
+      pdf_rel:pdf?.path || null,reading:p.reading,
+      has_reproducer:Boolean(p.has_reproducer),has_receipts:Boolean(p.has_receipts),
+      audit_records_available:Boolean(p.audit_records_available),
+      optional_manifest:e.manifest ? publicSafeManifest(e.manifest) : null,
     });
     const assets = e.files.map(f => {
       const url = fileURL('/papers/'+e.slug+'/',f);
@@ -216,9 +333,13 @@ export function writeLibrary(dist, papers, snapshots) {
     });
     const published = {
       ...e,title:p.title,files:assets,reading:p.reading,question:p.archive.question,
-      evidence:p.archive.evidence,publication_status:p.archive.publication_status,
+      evidence:p.archive.evidence,evidence_tiers:p.evidence_tiers,
+      manifest:e.manifest ? publicSafeManifest(e.manifest) : e.manifest,
+      publication_status:p.archive.publication_status,
       limitations:p.honest_negatives,source:p.private_source ? null : p.github_url,
       source_revision:sourceRevision,edition_revision:e.revision,
+      has_reproducer:p.has_reproducer,has_receipts:p.has_receipts,
+      audit_records_available:p.audit_records_available,
       editorial:p.editorial || {},
       access:p.private_source
         ? 'Local reading copy of a private source repository. No public GitHub source link is provided.'
@@ -231,6 +352,22 @@ export function writeLibrary(dist, papers, snapshots) {
   eco.papers_by_repo = counts;
   eco.papers_discovered_count = papers.length;
   for (const repo of eco.repos) repo.paper_count = counts[repo.id] || 0;
+  const leanPath = path.join(dist, 'data/lean_foundation.json');
+  const lean = fs.existsSync(leanPath) ? JSON.parse(fs.readFileSync(leanPath, 'utf8')) : null;
+  eco.data_scope = {
+    program_map: 'Historical summaries from source commits (e.g. 3,022 nodes / 532 files, 2,269 mathematics+unrooted, EXP-LP-001–045); not current Foundation totals.',
+    open_problems: 'Some entries quote archived registry snapshots; check current_foundation below.',
+    current_foundation: lean?.meta ? {
+      node_count: lean.meta.node_count,
+      proven: lean.meta.proven,
+      assumed: lean.meta.assumed,
+      sorry: lean.meta.sorry,
+      file_count: lean.meta.file_count,
+      rung2_count: lean.meta.rung2_count,
+      rung2_module_count: lean.meta.rung2_module_count,
+      sha: lean.meta.sha,
+    } : null,
+  };
   fs.writeFileSync(ecosystem, JSON.stringify(eco)+'\n');
   const index = {schema_version:'papers-discovered/v1',synced_at:eco.synced_at,
     count:papers.length,by_repo:counts,papers:publishedPapers};
@@ -249,9 +386,11 @@ export function paperTasks(p) {
   const limit = p.honest_negatives?.[0];
   return [
     {task:'Understand',prompt:'Explain the question in plain language. Describe one observation that would answer it.'},
-    {task:'Reproduce',prompt:p.receipts?.length
-      ? 'Match the source revision and verify the receipt hashes. Inspect the reproducer before running it. Report the first mismatch.'
-      : 'Trace one result to its methods and inputs. Identify any missing files before attempting a repeat.'},
+    {task:'Reproduce',prompt:p.has_reproducer
+      ? (p.has_receipts
+        ? 'Match the source revision and verify the receipt hashes. Inspect the reproducer before running it. Report the first mismatch.'
+        : 'Inspect the public reproducer and source revision before running it. Confirm what inputs and outputs are available, then report the first mismatch.')
+      : 'No public reproducer or pinned receipt list is recorded in the catalog. Trace one result to its methods and inputs; identify what cannot be repeated from public records.'},
     {task:'Challenge',prompt:limit ? 'Test the boundary of this result. '+limit : 'Which simpler explanation would produce the same result? Design a control for it.'},
     {task:'Extend',prompt:'Change one condition and keep the original comparison. Specify the result that would cause you to abandon your proposal.'},
   ];
@@ -284,7 +423,7 @@ export function editionPanel(p,esc) {
     <div class="edition-links">${links.join('')}</div>
     <details class="edition-details">
       <summary>Source and permissions</summary>
-      <p>${profile?'This copy predates the submission registry. We have kept the original document and its credits. Its archive entry makes no claim of independent peer review.':'The authors supplied this status and review record. Reproduction is a separate check.'}</p>
+      <p>${profile?'This copy predates the submission registry. We have kept the original document and its credits. Its archive entry makes no claim of independent peer review.':'The authors supplied this status and audit record. Automated or internal audits are not independent human peer review; reproduction is a separate check.'}</p>
       ${r.typeset?'<p>The portal typeset the PDF from the original TeX. Its source file is preserved alongside it.</p>':''}
       <p>Read the local copy here. The owners may restrict access to their code and raw records.</p>
       ${sourceLine}
@@ -311,15 +450,28 @@ export function participation(p,esc) {
 // The compact pack travels in one request. Keep every paper at the same
 // level of detail. Never truncate a finding or quietly drop the last papers.
 export function compactPaperFeed(intro, papers, outro, summarize) {
+  const availability = p => [
+    p.has_reproducer === undefined ? '' : p.has_reproducer ? 'reproducer: public' : 'reproducer: none public',
+    p.has_receipts === undefined ? '' : p.has_receipts ? 'receipts: pinned' : 'receipts: none pinned',
+  ].filter(Boolean).join(' · ');
+  const tiers = p => {
+    const base = Array.isArray(p.evidence_tiers) && p.evidence_tiers.length
+      ? p.evidence_tiers.join(' · ') : (p.status_label || '');
+    const status = p.status_label || '';
+    const critical = status && status !== base
+      && /(?:NO[- ]?GO|NOT PEER|UNRESOLVED|LIMITED NEGATIVE|CANDIDATE|FRAMEWORK|PREPRINT|ARCHIVE)/i.test(status)
+      ? ' · ' + status : '';
+    return base + critical;
+  };
   const formats = [
     p => [
       `### ${p.number} · ${p.title}`,
-      `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.edition_revision?.slice(0,9) || p.revision?.slice(0,9) || p.version}`,
+      `- \`/papers/${p.slug}/\` · ${tiers(p)}${availability(p) ? ' · ' + availability(p) : ''} · ${p.repo} @ ${p.edition_revision?.slice(0,9) || p.revision?.slice(0,9) || p.version}`,
       `- ${summarize(p.archive?.question || p.tldr)}`,
       '',
     ].join('\n'),
-    p => `- /papers/${p.slug}/ · ${p.title} · ${p.status_label}`,
-    p => `- /papers/${p.slug}/ · ${p.evidence_tiers.join(' · ')}`,
+    p => `- /papers/${p.slug}/ · ${p.title} · ${tiers(p)}`,
+    p => `- /papers/${p.slug}/ · ${tiers(p)}${availability(p) ? ' · ' + availability(p) : ''}`,
   ];
   for (const format of formats) {
     const text = [...intro,...papers.map(format),...outro].join('\n');

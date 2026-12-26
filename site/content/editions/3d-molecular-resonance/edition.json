@@ -14,6 +14,20 @@
       "path": "papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md"
     }
   ],
+  "editorial": {
+    "status_label": "PRELIMINARY / EXPLORATORY · FINDINGS REPORT v3.1.1",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "Status corrected from program README; v3.2 is exploratory only",
+        "body": "The program README attributes R3D v3.2 to Paper 2 as 'MEASURED (Opus 5.5 + Fable 5.2 Audited)', but the Paper 2 draft and this archived findings report stop at R3D v3 (v3.1.1). No v3.2 manuscript or empirical Fable audit of v3.2 exists in the pinned source; the v3.2 Fable item is a Lean 4 formal audit only, not an empirical audit. This edition is PRELIMINARY / EXPLORATORY and must not be cited as v3.2 or as MEASURED (Audited)."
+      },
+      {
+        "heading": "No closure audit for final post-audit bytes",
+        "body": "The v3.1.1 draft header advertises 'opus_and_fable_audited_v3_1_1_zero_p0', but the adversarial audit verdict was NEEDS REVISION. Post-audit fixes appear in the archived findings report (status PROGRAMMATICALLY_GENERATED_POST_FABLE_R2_AUDIT), yet no closure audit verifying the final archived bytes is recorded. The empirical results remain PRELIMINARY / EXPLORATORY; the cited Lean 4 declarations are proven, but their theorem scope is separate from the empirical comparisons."
+      }
+    ]
+  },
   "archive": {
     "kind": "Findings report",
     "version": "v3.1.1",

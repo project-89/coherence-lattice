@@ -29,7 +29,7 @@
 <h1>Can a memory travel?<span class="subtitle">Matching a passage and finding it from a clue</span></h1>
 
 <p class="lead">
-  Give two readers the same page and ask them to recognize it in each other’s notes. Then give one reader a question and ask where the answer is hidden. These sound like similar tasks. In the Gate 18 tests they had very different outcomes.
+  Give two readers the same page and ask them to recognize it in each other’s notes. Then give one reader a question and ask where the answer is hidden. These sound like similar tasks. In the Gate 18 tests they had very different outcomes: Test 1 succeeded at 198/200, while Test 2 was a confirmed negative.
 </p>
 
 {{PEDAGOGY_BOX}}
@@ -112,8 +112,8 @@
       </div>
     </div>
     <figcaption>
-      The controls for representation and normalization apply to Test 1. At the prespecified dimension 128, whitening and alignment found 198 of 200 held-out matches in both representations.
-      <span class="readout" id="g18-data-readout">Pre-specified D=128: 198/200 (99.0%) Top-1, 100% Top-4</span>
+      The controls for representation and normalization apply to Test 1. At the prespecified dimension 128, whitening and alignment found 198 of 200 held-out matches in both representations. That 198/200 figure is <strong>Test 1 only</strong>: the same Gate 18 record includes a confirmed negative Test 2 (16K lazy-JIT Q→chunk: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30, Model B native radar 0/30).
+      <span class="readout" id="g18-data-readout">Test 1, pre-specified D=128: 198/200 (99.0%) Top-1, 100% Top-4 (Test 2 is a confirmed negative: 0–5/30)</span>
     </figcaption>
   </figure>
 </section>
@@ -165,7 +165,7 @@
           <td><strong>Part A Test 1 (Cross-Tokenizer Chunk ID)</strong></td>
           <td><span class="status-pill measured">MEASURED</span></td>
           <td>Pre-specified $D = 128$ <code>whitened_sqrt</code>: <strong><code>198/200</code> (<code>99.0%</code>) Top-1</strong>, $100\%$ Top-4, MRR $0.9942$ (<code>mid_hidden</code>) &amp; $0.9950$ (<code>m8_ir_key</code>), vs $1.0\text{–}1.5\%$ unaligned &amp; $0.0\text{–}0.5\%$ random</td>
-          <td>Post-hoc $100\%$ at $D = 109/256$ noted separately; pre-specified endpoint is $D=128$ ($198/200 = 99.0\%$).</td>
+          <td>Post-hoc $100\%$ at $D = 109/256$ noted separately; pre-specified endpoint is $D=128$ ($198/200 = 99.0\%$). <strong>Test 1 only:</strong> Gate 18 also includes Part A Test 2, a confirmed negative (exact full 16K 30/30 vs all 7 retrieval arms 0–5/30; Model B native radar 0/30).</td>
         </tr>
         <tr>
           <td><strong>Part B (DeepSeek-V2-Lite Base&rarr;Chat)</strong></td>

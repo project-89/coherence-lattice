@@ -15,6 +15,24 @@
       "public": "/papers/07-coherence-lattice-physics-cosmology.pdf"
     }
   ],
+  "editorial": {
+    "status_label": "Framework proposal · Lean 4 formal core proven for specified statements · current snapshot 3,919 nodes / 626 files / 367 Rung-2 / 40 EFT bridges",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "Snapshot counts and commit pin",
+        "body": "The archived 175-page manuscript and earlier portal text quote 3,203 Lean 4 nodes at Foundation b107e4a45 (572 files; 313 Rung-2; 24 eft_interface_bridged; 34 internal audits), while other programme records give 3,292 after Paper 07A–07D and the current verified checkout gives 3,919 nodes (3,918 proven + 1 legacy assumed K_BKT), 626 files, 367 Rung-2 nodes in 76 modules, 40 eft_interface_bridged nodes (39 Rung-2 + 1 Rung-3), 241 spine, 600 rooted, and 0 sorry. Commit b107e4a45 is not reachable in the shallow Foundation checkout; Paper 07A cites b806d6c99, Paper 07B credits 2ba9f2229, and Paper 07D modules/receipts cite later commits (e.g. 6593cd1e3, a952c2ec4, 69b7e4e90). These counts are unresolved historical snapshot labels; the pinned source revision is preserved unchanged and the PDF is preserved verbatim."
+      },
+      {
+        "heading": "Internal AI panel labels, not journal review",
+        "body": "Earlier public text described '4 independent PRD/JHEP panels'. They were four internal claude-fable-5-2 AI panel runs on the 172-page version; the published PDF is 175 pages and no panel transcripts or receipts are included in the public archive. They are not journal peer review or journal acceptance, and the R3-Accept/Fable-Audited labels used elsewhere are internal AI-review labels."
+      },
+      {
+        "heading": "Tier-D ledger scope",
+        "body": "The 35 numbered Tier-D entries include conditional retirements (#15), numerical non-theorems (#23), and internal R10 controls (#29, #34, #35), and some rows group multiple related sub-retirements. They are not 35 independent formal falsifications."
+      }
+    ]
+  },
   "archive": {
     "kind": "Technical archive",
     "version": "v1.7 (R10-R2)",

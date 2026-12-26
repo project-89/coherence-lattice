@@ -803,7 +803,7 @@ wireEquation('eq-holonomy', {
     const el = document.getElementById('pythia-armb-note');
     if (el && armB) {
       const anom = armB.c5a_diagnostics?.step143000_anomaly;
-      el.textContent = `Pythia-410M Arm B (frozen dK/dt = 0): 0/7 own-twin axes survive Holm correction. At step 143,000, ΔR² = ${anom?.T0_dR2?.toFixed(4) ?? '-0.0781'} (p = ${anom?.T0_p_perm ?? 1}).`;
+      el.textContent = `Pythia-410M Arm B (frozen dK/dt = 0): 0/7 own-twin axes survive Holm correction; pre-data live_only curve shape is underdetermined (only loop_area selects plateau, tau=1.098; onset x0=2.107/step128 with 0 left/8 right; winding ramp; index undetermined; raw values absent). At step 143,000, ΔR² = ${anom?.T0_dR2?.toFixed(4) ?? '-0.0781'} (p = ${anom?.T0_p_perm ?? 1}).`;
     }
   } catch (_) {}
 })();

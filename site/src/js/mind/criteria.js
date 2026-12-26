@@ -640,13 +640,16 @@ import {
     const gpt2Body = document.getElementById('goc-gpt2-tbody');
     if (gpt2Body && goc.gpt2_battery_v3) {
       const g = goc.gpt2_battery_v3;
+      const c1g = g.c1_prime.gpt2;
+      const c1t = g.c1_prime.gpt2_shuffled;
+      const c5 = g.c5_self_model;
       const rows = [
-        ['C1′ (GPT-2 small, static dK/dt = 0)', `${g.c1_prime.gpt2.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.gpt2.ratio_mean}`, 'falsified', g.c1_prime.gpt2.verdict],
-        ['C1′ (GPT-2 scrambled twin control)', `${g.c1_prime.gpt2_shuffled.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.gpt2_shuffled.ratio_mean}`, 'preliminary', g.c1_prime.gpt2_shuffled.verdict],
+        ['C1′ (GPT-2 small, static dK/dt = 0)', `${c1g.subsamples_exceeding_p95} subsamples, ratio ${c1g.ratio_mean} (twin ${c1t.subsamples_exceeding_p95}, ${c1t.ratio_mean}; 0/5 is the Gaussian ruler gate)`, 'preliminary', `${c1g.verdict} (marginal twin)`],
+        ['C1′ (GPT-2 scrambled twin control)', `${c1t.subsamples_exceeding_p95} subsamples, ratio ${c1t.ratio_mean} (marginal pass; S1 not clean discrimination)`, 'preliminary', c1t.verdict],
         ['C1′ (Sleep Torus positive control)', `${g.c1_prime.torus_sleep.subsamples_exceeding_p95} subsamples, ratio ${g.c1_prime.torus_sleep.ratio_mean}`, 'measured', g.c1_prime.torus_sleep.verdict],
-        ['C3′ (Curvature / Holonomy)', g.c3_prime.reason, 'preliminary', g.c3_prime.status],
-        ['C5a Self-Model (GPT-2 small)', `ΔR² = ${g.c5_self_model.c5a_gpt2_delta_r2} vs scrambled ${g.c5_self_model.c5a_gpt2_shuffled_delta_r2}`, 'falsified', g.c5_self_model.c5a_verdict],
-        ['C5b Steering (GPT-2 small & medium)', `Medium secondary ΔR² = ${g.c5_self_model.c5a_gpt2_medium_secondary_delta_r2}; steering null`, 'falsified', g.c5_self_model.c5b_verdict],
+        ['S2 / C3″ (v0.4 cured curvature, GPT-2 small)', 'head_L11 K=-0.011, rho=-0.021 (FAIL); layer-11 dim 3.5 > 2D-tangent horizon; v0.5 not rerun (horizon hypothesis, not confirmed negative)', 'preliminary', 'FAIL (horizon caveat)'],
+        ['C5a Self-Model (GPT-2 small)', `ΔR² = ${c5.c5a_gpt2_delta_r2} vs scrambled ${c5.c5a_gpt2_shuffled_delta_r2} (medium secondary ΔR² = ${c5.c5a_gpt2_medium_secondary_delta_r2}; below 0.01 minimum)`, 'falsified', c5.c5a_verdict],
+        ['C5b Steering (GPT-2 small & medium)', 'Steering null (C5a medium secondary ΔR² is reported on the C5a row, not C5b)', 'falsified', c5.c5b_verdict],
       ];
       gpt2Body.innerHTML = rows.map(([crit, detail, cls, verdict]) => `
         <tr>
@@ -666,9 +669,14 @@ import {
           <td><code>${axis}</code></td>
           <td><code>${stats.raw_p.toExponential(2)}</code></td>
           <td><code>${stats.p_holm.toFixed(4)}</code></td>
-          <td><span class="status-pill ${stats.survives_holm_05 ? 'measured' : 'falsified'}">${stats.survives_holm_05 ? 'SURVIVES' : '0/7 HOLM FAIL'}</span></td>
+          <td><span class="status-pill ${stats.survives_holm_05 ? 'measured' : 'preliminary'}">${stats.survives_holm_05 ? 'SURVIVES' : 'not sig.'}</span></td>
         </tr>
       `).join('');
+      const summary = document.getElementById('goc-pythia-summary');
+      if (summary) {
+        const nSurv = own.filter(([, stats]) => stats.survives_holm_05).length;
+        summary.textContent = `${nSurv}/${own.length} own-twin axes survive Holm correction. Pre-data live_only normalization remains underdetermined: only loop_area selects plateau (tau=1.098; onset x0=2.107/step128 with 0 left/8 right); winding ramp; index undetermined; raw per-checkpoint values absent.`;
+      }
       const bugNote = document.getElementById('goc-c3pp-bug');
       if (bugNote && py.c3pp_bug_struck) {
         bugNote.textContent = `${py.c3pp_bug_struck.status}: ${py.c3pp_bug_struck.bug_description}`;

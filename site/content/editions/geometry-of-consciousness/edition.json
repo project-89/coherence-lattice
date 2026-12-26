@@ -9,15 +9,15 @@
     {
       "role": "document",
       "file": "GEOMETRY_OF_CONSCIOUSNESS.md",
-      "bytes": 120525,
-      "sha256": "ef0c3039bac1667933b15e5d49a415712e735f116121cca04ba361d37b1a7848",
+      "bytes": 127749,
+      "sha256": "4c4ca18e1c446dd4234daded9128e0a467587003c507d30a65ed88e976bd722a",
       "path": "GEOMETRY_OF_CONSCIOUSNESS.md"
     },
     {
       "role": "ledger",
       "file": "CLAIM_LEDGER_v4.md",
-      "bytes": 30249,
-      "sha256": "0847c26c229e3b683b2fb5dc2c30e58077498048be3358130280b6ecbc18b4e7",
+      "bytes": 34219,
+      "sha256": "540bfa76a997bc07196fd8ad619630dc86fb91f5954491f0130414e79f87873a",
       "path": "audits/2026-12-04/CLAIM_LEDGER_v4.md"
     },
     {
@@ -37,26 +37,52 @@
     {
       "role": "protocol",
       "file": "perturbational-v09.md",
-      "bytes": 14897,
-      "sha256": "23880f6877b6b37dba8ba224f2676458b0b3e4685dac934848086e3e481f4661",
+      "bytes": 16583,
+      "sha256": "86d584a70fecf0025213168d2e2efffd91d7627bc303bc2a5cdce6cc20c004cf",
       "path": "protocols/perturbational-v09.md"
     }
   ],
   "editorial": {
     "private_source": true,
+    "status_class": "hypothesis",
+    "status_label": "HYPOTHESIS · PASSIVE F3 UNRESOLVED · protocols-v0.9 SYNTHETIC CALIBRATION",
     "notices": [
       {
         "heading": "Source availability",
         "body": "Original source repository project-89/geometry-of-consciousness is private; local archived copies are authoritative for this edition."
+      },
+      {
+        "heading": "Audit correction — F3-passive-static is not formally fired",
+        "body": "The only clean ruling is the ANPHY-Sleep v0.5 curvature rescission (B-06: 93–100% reproduced by matched-covariance Gaussian / linear M6). ds005620 is a v0.4 EEG-port null (B-01; not a clean biological refutation), PRIOS is INCONCLUSIVE — MANIPULATION CHECK UNMET for the paired comparison (B-07; 0/14 single-state curvature only), and NHD-REM reused cached discovery data with no separate preregistration, a single-seed toy power arm, and no established 12-subject brain power (B-08). Passive static-shape operationalization remains unresolved pending an instrument-valid preregistered independent test; preserved blind cohorts remain locked. The historical outcome string in nhd_rem_summary.json ('F3-PASSIVE-STATIC FIRED') is superseded by this editorial notice."
+      },
+      {
+        "heading": "Audit correction — GPT-2 C1′, S2/S3 caveats, and Pythia Arm B",
+        "body": "GPT-2 C1′ is 3/5 subsamples above null p95 (ratio 1.09; shuffled twin 4/5, ratio 1.11 marginal); 0/5 was the Gaussian ruler gate. GPT-2 S2 2D-tangent C3'' read K=-0.011, rho=-0.021 but is an instrument-horizon hypothesis (layer-11 participation dimension 3.5 > 2; protocols-v0.5 engine not rerun), not a confirmed negative. S3 passes only twin-relative and is non-discriminating vs torus (47.8 vs 34.5). Pythia-410M Arm B status is unresolved/underdetermined: only loop_area selects plateau (M3 tau=1.098; onset x0=2.107/step128 with 0 left/8 right), winding is a ramp, index is undetermined, and raw per-checkpoint values are absent."
+      },
+      {
+        "heading": "Audit correction — Lean and protocol scope",
+        "body": "N1-L proves strictly lower-triangular nilpotence A^d=0 (discrete finite-step feedforward DAG coupling) only; it does not imply continuous-time e^{At}=0 (polynomial flow) or zero residual responses in transformers (residual maps are not strictly lower-triangular). N3-L is algebraic congruence only. 'By theorem' zero-response claims for transformers are unsupported."
+      },
+      {
+        "heading": "Audit correction — ds005620 source description",
+        "body": "OpenNeuro ds005620 contains 20 healthy volunteers under RASS −4 deep propofol sedation with 1-min rest epochs (median 55 s); the source reports LZC lower in sedation. The archive analysed selected N=10 rest and N=8 TMS subsets with 120 s duration-matched windows and unexplained selection/short-epoch limitations; no exclusions are invented. These are port-null/subset limitations, not a clinical light-dreaming protocol."
+      },
+      {
+        "heading": "Audit correction — calibration caveats, labels, and sequence",
+        "body": "The 98/100 and 0/220 counts share 20 seeds across 16 designs; 0/220 is 0/11 decoy designs with wide design-level confidence intervals; I_path 137/160 hides SlowHighGain 8/20, 64 Hz 17/20, and 256 Hz 18/20. All calibration is synthetic, not biological. 'Sleep consolidation' and 'voluntary mouth gate' labels in companion benchmarks are sleep-like consolidation and simulated gating, not biological sleep or a biological mouth gate. The framework requirement of human waking/anesthesia calibration before harder grading was not met in sequence (GPT-2 batteries ran before human calibration data)."
+      },
+      {
+        "heading": "Version metadata reconciliation",
+        "body": "This edition is unified as v4.5 (v4.0 base 2026-12-04; appended v4.1–v4.5 addenda through 2026-12-05). protocols-v0.9 out-of-sample calibration is complete per ledger I-06 (Opus R3 0B/0M) and Appendix C has been updated accordingly."
       }
     ]
   },
   "archive": {
     "kind": "Preprint",
-    "version": "v4.0",
-    "date": "2026-12-04",
+    "version": "v4.5",
+    "date": "2026-12-05",
     "credit": "Michael Sharpe with Claude & Antigravity",
     "license": "CC-BY-4.0",
-    "limitation": "The tested passive measures failed their controls. Calibration on constructed systems leaves the question of conscious experience open."
+    "limitation": "The ANPHY-Sleep nonlinear-curvature interpretation was rescinded as covariance anisotropy; the passive F3 test remains unresolved, not formally fired, pending an instrument-valid preregistered independent test. Synthetic calibration is not biological validation; calibration on constructed systems leaves the question of conscious experience open."
   }
 }

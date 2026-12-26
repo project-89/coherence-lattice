@@ -63,7 +63,7 @@
     <a class="pillar-card" href="{{ROOT}}/manifold/01-platonic-rotation.html">
       <div class="pillar-card-head">
         <h3>1. Platonic Rotation</h3>
-        <span class="card-meta">99.3% Top-1</span>
+        <span class="card-meta">Reported 99.3% Top-1</span>
       </div>
       <p>Fit one turn to pairs you know. Hold back the next 600 pairs. Can you reunite the right sentences?</p>
     </a>
@@ -146,7 +146,7 @@
     <div class="ledger-cell">
       <span class="card-meta">Platonic Rotation</span>
       <div class="ledger-val" id="ledger-rot-val">99.3%</div>
-      <div class="ledger-label" id="ledger-rot-sub">Held-out 2-encoder top-1 (D* = 109 / 134)</div>
+      <div class="ledger-label" id="ledger-rot-sub">Reported held-out 2-encoder top-1; raw data missing</div>
     </div>
     <div class="ledger-cell">
       <span class="card-meta">Measured map similarity</span>
@@ -178,9 +178,9 @@
       <tbody>
         <tr>
           <td><strong>Platonic Rotation (7 Encoders)</strong></td>
-          <td><span class="status-pill measured">MEASURED</span> <span class="status-pill proven">Q* PROVEN</span></td>
-          <td>$99.3\%$ held-out top-1; $D^* = 109 / 134$; LODO $0.955\text{–}1.000$</td>
-          <td>The fit uses paired examples. The zero-anchor symmetry result for interchangeable blocks has additional assumptions.</td>
+          <td><span class="status-pill preliminary">REPORTED · UNRESOLVED</span> <span class="status-pill proven">Q* PROVEN</span></td>
+          <td>$99.3\%$ reported held-out top-1; $D^* = 109 / 134$; LODO $0.955\text{–}1.000$</td>
+          <td>Raw scripts, data, and embeddings are absent from the pinned source. Encoder-zoo values are in-sample in the README and called held-out in manuscript captions; capability scaling uses 7 encoders with nominal dimension as proxy, no CI/rank test, and saturation $R^2\approx0.04$. The fit uses paired examples; the zero-anchor symmetry result for interchangeable blocks has additional assumptions.</td>
         </tr>
         <tr>
           <td><strong>Nematic Lohe &harr; Higham &harr; InfoNCE</strong></td>

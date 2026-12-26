@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Shape Is a Mind? · Coherence Lattice</title>
-  <meta name="description" content="Touch a ring of coupled clocks, cut two links and reverse two signals. Explore how we study the shape of possible responses and why our first test failed.">
+  <meta name="description" content="Touch a ring of coupled clocks, cut two links and reverse two signals. Explore how we study the shape of possible responses and what our first test could and could not show.">
   <link rel="canonical" href="{{SITE_ORIGIN}}/labs/what-shape-is-a-mind.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate" type="application/json" title="Paper, research ledger and data" href="../papers/geometry-of-consciousness/edition.json">
@@ -39,7 +39,7 @@
 <nav class="mast" aria-label="Research">
   <a class="home" href="../"><img src="../favicon.svg" width="28" height="28" alt="">Coherence Lattice</a>
   <a href="../papers/">Papers</a>
-  <a class="source" href="../papers/geometry-of-consciousness/"><span class="version">Preprint v4.0</span><span class="short">Paper</span> <span aria-hidden="true">↗</span></a>
+  <a class="source" href="../papers/geometry-of-consciousness/"><span class="version">Preprint v4.5</span><span class="short">Paper</span> <span aria-hidden="true">↗</span></a>
   <button id="wsm-theme-toggle" type="button" hidden>Switch to dark</button>
 </nav>
 <script>
@@ -144,20 +144,20 @@
     </section>
 
     <section id="first-test">
-      <p class="kicker">The passive test · Falsified / retired</p>
+      <p class="kicker">The passive test · Unresolved (curvature claim rescinded)</p>
       <h2>The imitation that fooled us</h2>
       <p>Our first approach was to watch. Could we tell something about experience from the shape traced out by brain activity alone? One measure of curvature seemed to distinguish deep sleep from both waking and REM sleep.</p>
       <p>Then we made an imitation. We gave a random signal much of the same pattern of variation across the recording channels. It reproduced nearly all the separation. A second comparison that preserved simple patterns over time also explained the apparent effect.</p>
-      <p><strong>The difference was there. Our explanation for it had failed.</strong></p>
+      <p><strong>The difference was there. Our explanation for it had failed.</strong> That retracts the nonlinear-curvature interpretation in ANPHY-Sleep; it does not formally fire the whole passive approach.</p>
       <p>That failure changed the experiment. Instead of waiting for the system to show us where it happens to go, we can give it a gentle push and compare the path it takes with the path it would otherwise have taken.</p>
 
       <details class="margin" id="passive">
         <summary>Which results failed, and which stayed open?</summary>
         <p class="tag">Research ledger · B-01, B-06, B-07 and B-08</p>
-        <p><strong>Awake and sedated recordings.</strong> In the original EEG comparison of 10 people, none of the four primary measures passed the adjusted group test. The particular curvature check passed in 0 of 10 people.</p>
-        <p><strong>Sleep.</strong> In the ANPHY-Sleep discovery group, a Gaussian comparison with matching covariance recovered 93–100% of the apparent separation. The extra effect beyond a linear comparison disappeared. We withdrew the proposed nonlinear interpretation.</p>
-        <p><strong>Direct cortical recordings.</strong> In PRIOS, the paired comparison was inconclusive because a required check on the state change failed. The curvature test also found no qualifying result in either condition for any of the seven people. The 14 condition records come from those same seven people.</p>
-        <p><strong>The often quoted 0/16.</strong> A later analysis called NHD-REM reused the sleep discovery recordings. None of 16 candidate measures survived the full comparison. Sixteen counts measures. The analysis reused data from 12 people and left the reserved recordings sealed.</p>
+        <p><strong>Awake and sedated recordings.</strong> <code>ds005620</code> is a 20-volunteer study under RASS −4 deep propofol sedation with 1-min rest epochs (median 55 s), not a light-dreaming or 120 s protocol. The archive analysed selected N=10 rest / N=8 TMS subsets with 120 s duration-matched windows and unexplained selection/short-epoch limitations; the source reports LZC lower in sedation, opposite to the selected subset. None of the four primary measures passed the adjusted group test in the subset: this is an EEG <strong>port-null</strong>, not a clean biological refutation.</p>
+        <p><strong>Sleep (the one clean ruling, B-06).</strong> In the ANPHY-Sleep discovery group, a Gaussian comparison with matching covariance recovered 93–100% of the apparent separation. The extra effect beyond a linear comparison disappeared. We withdrew the proposed nonlinear curvature interpretation.</p>
+        <p><strong>Direct cortical recordings.</strong> In PRIOS, the paired comparison was <strong>inconclusive</strong> because a required check on the state change failed. The curvature test found no qualifying result in either condition for any of the seven people (0/14 single-state detections); the 14 condition records come from those same seven people.</p>
+        <p><strong>The often quoted 0/16.</strong> A later analysis called NHD-REM reused cached sleep discovery recordings with no separate preregistration before running. None of 16 candidate measures survived the full comparison, but its power arm was a single-seed toy check and 12-subject brain power was not established. Sixteen counts measures; the analysis reused data from 12 people and left the reserved recordings sealed. It does not formally fire F3.</p>
         <div id="sleep-results" hidden>
           <p>Read across one row. At least half the observed difference between waking and deep sleep had to remain after a control that preserved bursts. The effect also had to point in the expected direction for at least 10 of 12 waking comparisons and 9 of 12 REM comparisons against deep sleep. A check mark means one condition passed. No row has all three.</p>
           <div class="table-scroll" role="region" aria-label="Sleep results" tabindex="0">
@@ -177,8 +177,8 @@
       <details class="margin">
         <summary>What did the earlier language model tests find?</summary>
         <p class="tag">Research ledger · I-01 and T-01 through T-04</p>
-        <p>The first instrument for measuring curvature failed its own calibration. Its replacement could distinguish known curved and flat examples in the tested simulations. We then used it on a small language model, GPT-2. The selected layers failed the curvature check. The tests for persistent loops and a working model of its own activity also came up short.</p>
-        <p>Some trajectories did differ from those of shuffled models. For the Pythia model, none of the seven registered comparisons with a shuffled twin survived adjustment for testing several possibilities. Other comparisons gave mixed results. A model’s words alone cannot settle what it experiences.</p>
+        <p>The first instrument for measuring curvature failed its own calibration. Its replacement could distinguish known curved and flat examples in the tested simulations. We then used it on GPT-2 small: its pooled topology was 3/5 above the null (ratio 1.09; shuffled twin 4/5, ratio 1.11, so not a clean separation; the 0/5 figure was the Gaussian ruler gate). The 2D-tangent curvature check did not detect curvature, but GPT-2's layer-11 participation dimension is 3.5 (above the 2D-tangent horizon) and the v0.5 engine was not rerun, so this is an instrument-horizon hypothesis, not a confirmed negative. The self-model test also came up short (C5a ΔR² 0.0032 vs scrambled 0.0049).</p>
+        <p>Some trajectories did differ from those of shuffled models. For Pythia-410M Arm B, none of the seven own-twin comparisons survived Holm correction (0/7). The pre-data live_only normalization remains underdetermined: only loop_area selects a plateau (tau 1.098; onset x0 2.107/step128 with 0 points left and 8 right), winding is a ramp, index is undetermined, and raw per-checkpoint values are absent. Other comparisons gave mixed results. A model’s words alone cannot settle what it experiences.</p>
       </details>
     </section>
     <details class="light-lab margin detour" id="snapshot">
@@ -418,7 +418,7 @@
   </figure>
 
   <article>
-    <p>With all four checks in place, <strong>98 of 100</strong> runs built to pass did so. Across <strong>220</strong> control runs, none slipped through. Two intended cases failed in the weak, noisy setting.</p>
+    <p>With all four checks in place, <strong>98 of 100</strong> runs built to pass did so. Across <strong>220</strong> control runs, none slipped through. Two intended cases failed in the weak, noisy setting. Those 100 + 220 runs share 20 seeds across 16 designs; the 0/220 is 0/11 decoy designs with wide design-level uncertainty, and the separate I_path axis was 137/160 (hiding SlowHighGain 8/20, 64 Hz 17/20, 256 Hz 18/20).</p>
     <p>Take away the check on order and a linear feedback loop gets through. Take away the check on variety and the count stays the same. That last result gives us a good reason to design more demanding controls.</p>
     <p>Even a one-way chain carried information about the order of earlier inputs. It never passed the four checks together. That’s why we score the ability to remember an order separately from the way influence travels through a system.</p>
     <p>We knew how we had built these systems. We have no independent way of knowing whether any of them felt anything. That distance between a working instrument and an answer about experience is the central difficulty of the research.</p>
@@ -428,7 +428,7 @@
       <p>The later protocol asks four related questions about responses over time. Its order test compares two sequences of inputs after accounting for the single inputs. The globe illustrates geometric transport. It does not run that test. Even a fixed nonlinear circuit can respond differently to different orders.</p>
       <p>The one-way chain passed the separate task of carrying information about earlier inputs in all 20 of its runs. It failed the four checks together in all 20.</p>
       <p>The simulated trials share designs and seeds. A zero count here offers no guarantee on new systems. The estimate of how long activity persists can miss slow rhythms in noise.</p>
-      <p><strong>What remains open.</strong> The ledger retires the passive approach under F3. The new proposal, F3b, has passed a calibration on simulations. The ledger reports no test of the complete rule on human brains or language models. The proposed link to experience is a hypothesis.</p>
+      <p><strong>What remains open.</strong> The ledger does <strong>not</strong> formally fire the passive approach: only the ANPHY-Sleep curvature interpretation is cleanly rescinded, while F3-passive-static remains unresolved pending an instrument-valid preregistered independent test. The new proposal, F3b, has completed an out-of-sample synthetic calibration (with shared-seed/design caveats above; synthetic systems, not biological sleep or mouth gating). The ledger reports no test of the complete rule on human brains or language models. The stated human-calibration-before-harder-grading order was not met: early language-model batteries preceded human calibration data. The proposed link to experience is a hypothesis.</p>
       <p><a href="../papers/geometry-of-consciousness/files/perturbational-v09.md">Read the full test protocol</a> · <a id="synthetic-data" href="../papers/geometry-of-consciousness/files/v09_oos_calibration_v2_summary.json">Inspect each simulation run</a></p>
     </details>
 
@@ -448,10 +448,10 @@
     <footer id="sources">
       <h2>Follow the evidence</h2>
       <p>This essay draws on Michael Sharpe and Claude’s original essay and a working preprint by Michael Sharpe with Claude and Antigravity. AI collaborators helped write and revise the work. The preprint has yet to undergo journal peer review.</p>
-      <p>Read the later ledger alongside the paper. The preprint records the original argument. The ledger records corrections, failures and new experiments through the synthetic calibration.</p>
+      <p>Read the later ledger alongside the paper. The preprint records the original argument. The ledger records corrections, failures and new experiments through v4.5, including the completed out-of-sample synthetic calibration with shared-seed caveats.</p>
       <ul>
-        <li><a href="../papers/geometry-of-consciousness/read/">Preprint v4.0</a> · The original proposal</li>
-        <li><a href="../papers/geometry-of-consciousness/files/CLAIM_LEDGER_v4.md">Research ledger through v4.5</a> · See B-08 and I-06</li>
+        <li><a href="../papers/geometry-of-consciousness/read/">Preprint v4.5</a> · The original proposal plus addenda</li>
+        <li><a href="../papers/geometry-of-consciousness/files/CLAIM_LEDGER_v4.md">Research ledger through v4.5</a> · See B-06, B-08 and I-06</li>
         <li><a href="../papers/geometry-of-consciousness/edition.json">Edition and data for agents</a> · File hashes and tasks</li>
         <li><a href="../papers/geometry-of-consciousness/files/perturbational-v09.md">Perturbation protocol v0.9</a> · The current measurements</li>
         <li><a href="../mind/sections/03-criteria-c1-c4.html">Guided lesson</a> · From the early tests to the new experiments</li>

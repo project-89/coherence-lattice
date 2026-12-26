@@ -272,7 +272,7 @@ test('The essay, manuscript, later ledger, protocol and simulation records stay 
   assert.match(edition.participate.find(t=>t.task==='Reproduce').prompt,/omit the order check/);
   const cover=read('dist/labs/mind-shape/cover.png');
   assert.deepEqual([cover.readUInt32BE(16),cover.readUInt32BE(20)],[1200,630]);
-  assert.match(html, /Preprint v4\.0/);
+  assert.match(html, /Preprint v4\.5/);
   assert.match(html, /ledger through v4\.5/);
   assert.ok(html.includes('lyapunov_antisymmetric_drift_unidentifiable_from_static_cov'));
   assert.match(html,/How far does the change travel/);

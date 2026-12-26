@@ -1479,8 +1479,8 @@ export const GLOSSARY = {
     href: '/curriculum/gauge-holonomy/',
   },
   ir_radar: {
-    term: 'Analytical U(1) IR-Radar (M7+M8)',
-    definition: 'Block-averaging RoPE keys over B tokens attenuates UV frequencies (&theta;<sub>m</sub> B &ge; &pi;/2) via the Dirichlet sinc kernel while preserving slow IR modes (&theta;<sub>m</sub> B &lt; &pi;/2) as a 54-byte compass pointing to exact 3-bit cold blocks.',
+    term: 'Analytical U(1) IR-Radar (M7+M8; corrected claims)',
+    definition: 'Block-averaging RoPE keys over B tokens attenuates UV frequencies (&theta;<sub>m</sub> B &ge; &pi;/2) via the Dirichlet sinc kernel while preserving slow IR modes (&theta;<sub>m</sub> B &lt; &pi;/2) as a 54-byte compass pointing to exact 3-bit cold blocks. M5&ndash;M8 claims carry published corrections, and LoheCore Gates 19F/20B/23A/23B await public receipts &mdash; pending evidence, not a verified hold.',
     href: '/curriculum/coarse-graining/',
   },
   semantic_ivf: {
@@ -1494,8 +1494,8 @@ export const GLOSSARY = {
     href: '/curriculum/sections/svd-procrustes.html',
   },
   lohecore_su2: {
-    term: 'LoheCore Product Manifold (S<sup>D/2&minus;1</sup> &times; SU(2)<sup>D/8</sup>)',
-    definition: 'Separates a static semantic atlas on S<sup>D/2&minus;1</sup> from isometric spinor routing fibers in SU(2)<sup>D/8</sup>, tested with causal prefix repulsion C<sub>&le;t</sub> across Gate 19C/D/E.',
+    term: 'LoheCore Product Manifold (S<sup>D/2&minus;1</sup> &times; SU(2)<sup>D/8</sup>; pending gate receipts)',
+    definition: 'Separates a static semantic atlas on S<sup>D/2&minus;1</sup> from isometric spinor routing fibers in SU(2)<sup>D/8</sup>, tested with causal prefix repulsion C<sub>&le;t</sub> across Gates 19C/D/E. Gates 19F/20B/23A/23B have no public receipts — status is pending/unresolved, not a verified hold.',
     href: '/curriculum/sections/07-rotation-groups.html',
   },
 };

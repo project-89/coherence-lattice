@@ -1,6 +1,6 @@
 {
   "schema_version": "glossary/v1",
-  "updated": "2026-12-16",
+  "updated": "2026-12-25",
   "count": 76,
   "tracks": [
     "Core Law & Math",
@@ -436,7 +436,7 @@
       "term": "Emergent Sakharov Linearized Gravity (PPN γ = +1)",
       "track": "Lattice Physics",
       "status_class": "preliminary",
-      "status_label": "CANDIDATE FRAMEWORK · 11 ROOTED BRIDGES",
+      "status_label": "CANDIDATE FRAMEWORK · 40 EFT BRIDGES (39 RUNG-2 + 1 RUNG-3; CURRENT)",
       "intuition": "Fluctuating coupled oscillators on a Zero-Kleinman diamond or 600-cell lattice induce effective metric elasticity matching linearized Einstein–Hilbert gravity with $\\gamma_{\\text{PPN}} = +1$ ($2\\times$ Einstein light deflection vs. $1\\times$ Newtonian). Strictly presented as a Tier A–D candidate framework, not solved quantum gravity.",
       "formal_tex": "\\htmlData{symbol=gamma_PPN}{\\htmlClass{eq-symbol struct}{\\gamma_{\\text{PPN}}}} = +1, \\qquad M_{\\text{Pl}}^2(\\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}}) = \\htmlData{symbol=C}{\\htmlClass{eq-symbol struct}{\\mathrm{capital}}}(\\htmlData{symbol=R0}{\\htmlClass{eq-symbol state}{R_0(K)}}, \\htmlData{symbol=K}{\\htmlClass{eq-symbol param}{K}})",
       "link": "/physics/index.html",
@@ -445,7 +445,7 @@
         "Foundation.Rung2.ZeroKleinmanSymanzikElasticAndLinearizedEinstein.linearized_einstein_bianchi_ppn_gamma_one_and_4b1f_supertrace",
         "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge3_emergent_diamond_acoustic_zero_kleinman_and_sakharov_from_spine"
       ],
-      "lean_note": "11 .rooted Rung-2 bridges in Modules 46–47; strict Tier A–D separation enforced",
+      "lean_note": "Current bridge audit (3,919 nodes / 626 files): 40 eft_interface_bridged (39 Rung-2 + 1 Rung-3), 241 spine + 600 rooted nodes, 62 Rung-2 rooted of 367 Rung-2 nodes; no active flag encoded. Paper 07 archive page reports historical b107e4a45 counts (24 bridged [14 active], 313 Rung-2, 34 internal audits). Strict Tier A–D separation enforced.",
       "used_in": [
         "Lattice Physics",
         "Foundation Modules 28–47"
@@ -695,7 +695,7 @@
       "track": "Living Mind & GoC",
       "status_class": "hypothesis",
       "status_label": "27 LEAN THMS · EMPIRICAL HYPOTHESIS",
-      "intuition": "Net rotation accumulated when parallel-transporting a frame around a closed loop in curved space. GoC operationalizes reflexive shape via C1–C5 (loops, winding, curved holonomy, poise, self-modeling); human EEG/ECoG campaigns fired F3-passive-static, motivating perturbational protocols-v0.9.",
+      "intuition": "Net rotation accumulated when parallel-transporting a frame around a closed loop in curved space. GoC operationalizes reflexive shape via C1–C5 (loops, winding, curved holonomy, poise, self-modeling). The ANPHY-Sleep v0.5 curvature interpretation was rescinded; F3-passive-static remains unresolved, motivating perturbational protocols-v0.9.",
       "formal_tex": "\\begin{aligned} \\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} &= \\htmlData{symbol=Pexp}{\\htmlClass{eq-symbol op}{\\mathcal{P}\\exp}}\\!\\left(-\\htmlData{symbol=oint}{\\htmlClass{eq-symbol op}{\\oint_\\gamma}} \\htmlData{symbol=A_conn}{\\htmlClass{eq-symbol param}{A}}\\right), \\qquad \\|\\htmlData{symbol=Hol}{\\htmlClass{eq-symbol struct}{\\operatorname{Hol}(\\gamma)}} - I\\| > \\htmlData{symbol=delta_hol}{\\htmlClass{eq-symbol param}{\\delta}} \\\\ \\htmlData{symbol=C1_crit}{\\htmlClass{eq-symbol state}{C_1}} &\\land \\htmlData{symbol=C2_crit}{\\htmlClass{eq-symbol struct}{C_2}} \\land \\htmlData{symbol=C3_crit}{\\htmlClass{eq-symbol param}{C_3}} \\land \\htmlData{symbol=C4_crit}{\\htmlClass{eq-symbol op}{C_4}} \\end{aligned}",
       "link": "/mind/sections/02-holonomy-strange-loop.html",
       "link_label": "Living Mind §02–03 (Holonomy & GoC)",
@@ -703,10 +703,10 @@
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.so_k_holonomy_trace_defect_nonneg_and_basis_invariant",
         "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_sphere_exact_positive"
       ],
-      "lean_note": "27 GoC invariance & poise theorems in Lean 4; passive static EEG/ECoG falsified (F3-passive-static)",
+      "lean_note": "27 GoC invariance & poise theorems in Lean 4; passive F3 unresolved (only the ANPHY-Sleep curvature rescission is clean; EEG port-null, PRIOS inconclusive, NHD-REM cached discovery)",
       "used_in": [
         "Living Mind & GoC",
-        "Geometry of Consciousness (preprint v4.0 and later ledger)"
+        "Geometry of Consciousness (preprint v4.5, base v4.0, and ledger through v4.5)"
       ]
     },
     {
@@ -808,18 +808,18 @@
     },
     {
       "key": "lohecore_su2",
-      "term": "LoheCore SU(2) Fiber (ON HOLD — Gate 19F/20B/23A)",
+      "term": "LoheCore SU(2) Fiber (Pending public receipts — Gates 19F/20B/23A/23B)",
       "track": "Compression & Memory",
-      "status_class": "falsified",
-      "status_label": "SU(2) PROVEN · SPIN-OUT ON HOLD",
-      "intuition": "Clean-slate product manifold $S^{D/2-1} \\times \\mathrm{SU}(2)^{D/8}$ pairing a spherical semantic base with quaternionic spinor routing fibers. Standalone spin-out is permanently ON HOLD after honest negative closures in Gates 19F, 20B, and 23A; its geometric lessons unified into FoldCoreArchive v0.2.2.",
+      "status_class": "hypothesis",
+      "status_label": "SU(2) PROVEN (Lean 4) · SPIN-OUT PENDING PUBLIC RECEIPTS",
+      "intuition": "Clean-slate product manifold $S^{D/2-1} \\times \\mathrm{SU}(2)^{D/8}$ pairing a spherical semantic base with quaternionic spinor routing fibers. Standalone spin-out status is unresolved: only Gates 19C–19E have public records, and Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout — pending evidence, not a verified hold or negative closure. Its geometric lessons are carried into FoldCoreArchive v0.2.2.",
       "formal_tex": "\\htmlData{symbol=MLC}{\\htmlClass{eq-symbol struct}{\\mathcal{M}_{\\text{LC}}}} = \\htmlData{symbol=sphere_S}{\\htmlClass{eq-symbol state}{S^{D/2 - 1}}} \\times \\htmlData{symbol=SU2_grp}{\\htmlClass{eq-symbol struct}{\\mathrm{SU}(2)^{D/8}}}",
       "link": "/lohecore/05-lohecore-architecture.html",
-      "link_label": "Track 3 §05 (Honest Hold Archive)",
+      "link_label": "Track 3 §05 (Pending Receipts Archive)",
       "lean_decls": [
         "Foundation.Rung0.SpineSU2.su2Flow_retractionStep_mem_SU2"
       ],
-      "lean_note": "SU(2) flow invariance proven in Lean 4; standalone spin-out ON HOLD (Gates 19F/20B/23A)",
+      "lean_note": "SU(2) flow invariance proven in Lean 4; standalone spin-out pending public receipts for Gates 19F/20B/23A/23B (not a verified hold)",
       "used_in": [
         "Compression & Memory"
       ]
@@ -848,7 +848,7 @@
       "track": "Core Law & Math",
       "status_class": "proven",
       "status_label": "PROVEN (Lean 4)",
-      "intuition": "One universal group-covariant interaction energy over site states $U_i$ and isometric bond links $R_{ij}$ in $U(1)$, $\\mathrm{SU}(2)$, or $O(d)$. Specializing the group recovers classical Kuramoto oscillators, hypersphere Lohe manifolds, Living Mind dynamics, and 11 rooted Rung-2 lattice-physics bridges.",
+      "intuition": "One universal group-covariant interaction energy over site states $U_i$ and isometric bond links $R_{ij}$ in $U(1)$, $\\mathrm{SU}(2)$, or $O(d)$. Specializing the group recovers classical Kuramoto oscillators, hypersphere Lohe manifolds, Living Mind dynamics, and current lattice-physics bridge theorems (current bridge audit: 40 eft_interface_bridged = 39 Rung-2 + 1 Rung-3; 241 spine + 600 rooted nodes; 62 Rung-2 rooted of 367 Rung-2 nodes; archive b107e4a45 reported 11 Rung-2 bridges).",
       "formal_tex": "\\htmlData{symbol=H_mother}{\\htmlClass{eq-symbol struct}{H_G(U)}} = -\\sum_{i,j} \\htmlData{symbol=Kij}{\\htmlClass{eq-symbol param}{K_{ij}}}\\,\\operatorname{Re}\\operatorname{Tr}\\!\\left(\\htmlData{symbol=U_mat}{\\htmlClass{eq-symbol state}{U_i^\\dagger}}\\,\\htmlData{symbol=R_ij_gauge}{\\htmlClass{eq-symbol op}{R_{ij}}}\\,\\htmlData{symbol=U_mat}{\\htmlClass{eq-symbol state}{U_j}}\\right)",
       "link": "/lean/explorer.html?node=Foundation.Rung0.motherEnergy_u1_eq_kuramoto",
       "link_label": "Foundation Lean 4 Spine",
@@ -856,7 +856,7 @@
         "Foundation.Rung0.motherEnergy_u1_eq_kuramoto",
         "Foundation.Rung2.MotherPrimitivePhysicsBridges.bridge3_emergent_diamond_acoustic_zero_kleinman_and_sakharov_from_spine"
       ],
-      "lean_note": "144 spine + 440 rooted nodes descend from MotherPrimitive.lean (Modules 46–47 add 11 Rung-2 bridges)",
+      "lean_note": "Current registry: 241 spine + 600 rooted nodes (62 Rung-2 rooted across 367 Rung-2 nodes) descend through the spine; current bridge audit: 40 eft_interface_bridged (39 Rung-2 + 1 Rung-3). Archive b107e4a45 reported 144 spine + 440 rooted (11 Rung-2 bridges).",
       "used_in": [
         "Core Law",
         "Manifolds & Zero-NN",
@@ -1008,7 +1008,7 @@
       "track": "Living Mind & GoC",
       "status_class": "hypothesis",
       "status_label": "HYPOTHESIS · SYNTHETIC CALIBRATION ONLY",
-      "intuition": "A still picture can miss the direction of motion. Give a system two pushes in one order, then reverse them. Subtract the effects of the individual pushes before comparing the responses. This is one of four checks in the new protocol. Its calibration used simulations. The earlier passive approach failed its controls in sleep recordings.",
+      "intuition": "A still picture can miss the direction of motion. Give a system two pushes in one order, then reverse them. Subtract the effects of the individual pushes before comparing the responses. This is one of four checks in the new protocol. Its calibration used simulations. The earlier passive F3 test is unresolved: only the ANPHY-Sleep v0.5 curvature interpretation was rescinded; EEG port-null, PRIOS inconclusive, and NHD-REM reused cached discovery data.",
       "formal_tex": "\\htmlData{symbol=order_gap}{\\htmlClass{eq-symbol struct}{C_{AB}(t)}} = \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol state}{\\Delta_{AB}(t)}} - \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol param}{\\Delta_{BA}(t)}}",
       "link": "/labs/what-shape-is-a-mind.html#recount",
       "link_label": "What Shape Is a Mind? · Recount the trials",
@@ -1329,7 +1329,7 @@
       "track": "Lattice Physics",
       "status_class": "falsified",
       "status_label": "FALSIFIED / RETIRED ARCHIVE",
-      "intuition": "Permanent public registry of every path tested and formally retired across the program: legacy scalar-BKT $1/137$ & [H-STIFF] (EXP-LP-033–035), Nov 2025 hardcoded CGAT, rigid 4D crystal gravity (EXP-LP-037/042/043), SPARC soliton EOS (EXP-LP-038), passive static EEG/ECoG GoC (F3-passive-static), lossy KV Knife-Edge, d411, and standalone LoheCore (Gates 19F/20B/23A).",
+      "intuition": "Permanent public registry of every path tested and formally retired across the program: legacy scalar-BKT $1/137$ & [H-STIFF] (EXP-LP-033–035), Nov 2025 hardcoded CGAT, rigid 4D crystal gravity (EXP-LP-037/042/043), SPARC soliton EOS (EXP-LP-038), d411 v3 falsification history (superseded by v4 CONFIRMED), and the ANPHY-Sleep v0.5 curvature interpretation (rescinded). Pending or limited, not verified closures: GoC F3-passive-static remains unresolved (not formally fired), lossy KV Knife-Edge is an unresolved 26-sample limited negative (not a verified falsification), and standalone LoheCore Gates 19F/20B/23A/23B await public receipts (not a verified hold).",
       "formal_tex": "\\text{Pre-registered Kill} \\;\\implies\\; \\htmlData{symbol=alpha_bkt}{\\htmlClass{eq-symbol struct}{\\text{Tier D Archive}}} \\;\\land\\; \\htmlData{symbol=shadow_decode}{\\htmlClass{eq-symbol struct}{\\text{Zero Silent Deletions}}}",
       "link": "/physics/index.html",
       "link_label": "Lattice Physics · Tier D Ledger",

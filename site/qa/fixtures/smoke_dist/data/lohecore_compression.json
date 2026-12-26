@@ -2,7 +2,8 @@
   "mechanisms": {
     "opus_pass4_gate19c_audited": {
       "overall_verdict": "FAIL_ON_PREREGISTERED_PROGRAM_3_OF_11_NARROW_PASSES_1_UNTESTABLE",
-      "lohecore_spinout_status": "HELD_PENDING_GATE19D_P0_CONTROLS"
+      "lohecore_spinout_status": "ON_HOLD_PENDING_RECEIPTS",
+      "receipt_status": "NO_PUBLIC_RECEIPTS_IN_CHECKOUT"
     }
   },
   "gates_16_17": { "passed": true },
@@ -24,7 +25,10 @@
     }
   },
   "lohecore_gate19": {
-    "spinout_status": "HELD_PENDING_GATE19F",
+    "spinout_status": "ON_HOLD_PENDING_RECEIPTS",
+    "unresolved_gates": ["19F", "20B", "23A", "23B"],
+    "receipt_status": "NO_PUBLIC_RECEIPTS_IN_CHECKOUT",
+    "unresolved_note": "Gates 19F/20B/23A/23B have no public receipts in this checkout; only Gate 19C/D/E receipts are recorded.",
     "gate19c": {
       "prereg_family": [
         { "id": "E2", "status": "tested", "prereg_pass": false },

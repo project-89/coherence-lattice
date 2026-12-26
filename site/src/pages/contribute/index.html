@@ -44,9 +44,10 @@
       <p>Find a missing step between two results. Can you show exactly which assumptions a proof needs, or find a case where one fails? <a href="{{ROOT}}/lean/">Try a first proof together.</a></p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <code>make init-theory</code> &middot;
-        <a href="{{ROOT}}/lean/explorer.html">Inspect {{LEAN_PROVEN}} Lean 4 theorems &rarr;</a> &middot;
+        <a href="{{ROOT}}/lean/explorer.html">Inspect {{LEAN_PROVEN}} registered Lean 4 declarations &rarr;</a> &middot;
         <a href="https://github.com/project-89/Foundation" target="_blank" rel="noopener">GitHub &#8599;</a>
       </p>
+      <p style="font-size:0.78em;color:var(--text-soft);margin-bottom:0;">At this pin: {{LEAN_NODES}} registry nodes ({{LEAN_PROVEN}} proven). Registry-node count, not total public theorem/lemma declarations; nodes carrying <code>imports</code> and conditional/modelling metadata are included (see <code>/data/lean_foundation.json</code>). Historical Foundation snapshots are archive-only, not current.</p>
     </div>
 
     <div class="pillar-card">
@@ -54,7 +55,7 @@
         <h3>Dynamical-Systems &amp; Living Mind Builders</h3>
         <span class="status-pill measured">living-mind</span>
       </div>
-      <p>Does quiet time improve the next decision? Wave 34C found no clear improvement in predicting prose. Follow the controls or propose a sharper test on the <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a>.</p>
+      <p>Does quiet time improve the next decision? Wave 34C found no clear improvement in predicting prose. Follow the controls or propose a sharper test on the <a href="{{ROOT}}/RESEARCH_BOARD.md">research board</a>. In <code>d411</code> delayed temporal credit, v3 <code>FALSIFIED</code> is preserved as history; <code>d411_v4</code> reports <code>TEMPORAL-1/2/3: CONFIRMED</code> on fresh seeds 641–660 with Opus R2 sign-off.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <a href="{{ROOT}}/mind/sections/04-living-mind-arch.html">Organ Architecture &rarr;</a> &middot;
         <a href="https://github.com/project-89/living-mind" target="_blank" rel="noopener">GitHub &#8599;</a>
@@ -79,7 +80,7 @@
         <h3>Systems, Rust, Metal &amp; CUDA Engineers</h3>
         <span class="status-pill measured">FoldCore / fold</span>
       </div>
-      <p>What survives when you move a memory between machines? Study the format in the frozen <code>coherence-compression</code> reference. Active FoldCore work lives in <a href="https://github.com/project-89/coherence-llm">coherence-llm</a>. The separate <code>lohecore</code> project remains on hold.</p>
+      <p>What survives when you move a memory between machines? Study the format in the frozen <code>coherence-compression</code> reference. Active FoldCore work lives in <a href="https://github.com/project-89/coherence-llm">coherence-llm</a>. The separate <code>lohecore</code> project remains on hold pending public gate receipts: only Gates 19C–19E have documented receipts here, while 19F/20B/23A/23B are unresolved/on-hold-pending-receipts (not verified holds).</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Inspect M7+M8 Specs &rarr;</a> &middot;
         <a href="https://github.com/project-89/coherence-compression" target="_blank" rel="noopener">GitHub &#8599;</a>
@@ -89,9 +90,9 @@
     <div class="pillar-card">
       <div class="pillar-card-head">
         <h3>Neuroscience &amp; Perturbational EEG/ECoG Labs</h3>
-        <span class="status-pill falsified">GoC &middot; F3 Fired</span>
+        <span class="status-pill preliminary">GoC &middot; F3 Unresolved</span>
       </div>
-      <p>Our test on passive brain recordings failed. The remaining passive cohorts stay sealed. Review the <code>F3-passive-static</code> result and ask how to tell competing explanations apart when a system responds to a disturbance.</p>
+      <p>The passive brain-recording test is <strong>not established as fired</strong>: only a clean ANPHY-Sleep N=12 finding remains (sleep curvature rescinded), while the clinical port was a port-null/F3-diagnostic, the manipulation check was inconclusive, a cached single-seed discovery does not close it, and the remaining passive cohorts stay sealed/unresolved. Review the <code>F3-passive-static</code> status and ask how to tell competing explanations apart when a system responds to a disturbance.</p>
       <p style="font-size:0.84em;margin-bottom:0;">
         <a href="https://github.com/project-89/geometry-of-consciousness/tree/2bd1c7da7a4ada4a4de0e72a5289216a41d9df34/protocols" target="_blank" rel="noopener">protocols-v0.9 on GitHub &#8599;</a> &middot;
         <a href="{{ROOT}}/papers/geometry-of-consciousness/">Read the preprint and research ledger &rarr;</a>
@@ -139,7 +140,7 @@
     <ol style="margin:0;padding-left:1.3em;">
       <li><strong>Update a submodule pin (e.g. new Lean 4 wave):</strong> run <code>make site-sync &amp;&amp; make site-build &amp;&amp; make site-test</code>. All node counts, module graphs, and registry tables update automatically from <code>foundation/generated/registry.yaml</code>.</li>
       <li>To share a new paper, follow the <a href="{{ROOT}}/PAPER_PUBLISHING_PROTOCOL.md">publishing protocol</a> and include a <code>paper.json</code> manifest beside the manuscript. A custom interactive page can follow.</li>
-      <li><strong>Standards before merge:</strong> every empirical claim declares its evidence tier and preregistration/audit status, every display equation includes color-coded clickable symbols with pronunciations, and all CI tests (<code>npm test</code> + Tier 1/4 QA) must pass with zero leaks.</li>
+      <li><strong>Standards before merge:</strong> every empirical claim declares its evidence tier and preregistration/audit status — including reviewer kind and independence (independent human peer review vs internal/author-commissioned AI-assisted audit; an AI pass is not journal acceptance) — every display equation includes color-coded clickable symbols with pronunciations, and all CI tests (<code>npm test</code> + Tier 1/4 QA) must pass with zero leaks.</li>
     </ol>
   </div>
 </section>

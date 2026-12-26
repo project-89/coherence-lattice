@@ -631,6 +631,23 @@ function buildLeanBundle() {
   ).length;
   const totalCombinedProven = allNodes.filter((n) => n.kind === 'proven').length;
   const totalCombinedAssumed = allNodes.filter((n) => n.kind !== 'proven').length;
+  const provenWithImports = wtNodes.filter(
+    (n) => n.kind === 'proven' && Array.isArray(n.imports) && n.imports.length > 0
+  ).length;
+  const provenWithImportTag = (re) =>
+    wtNodes.filter(
+      (n) => n.kind === 'proven' && Array.isArray(n.imports) && n.imports.some((im) => re.test(String(im).trim()))
+    ).length;
+  const conditionalImportsMeta = {
+    proven_with_imports_metadata: provenWithImports,
+    proven_imported_tag: provenWithImportTag(/^IMPORTED\b/i),
+    proven_modelling_tags: provenWithImportTag(/^modelling[- ]/i),
+    proven_hypothesis_tag: provenWithImportTag(/^HYPOTHESIS\b/i),
+    proven_scope_tag: provenWithImportTag(/^SCOPE\b/i),
+    proven_model_tag: provenWithImportTag(/^MODEL\b/i),
+    note:
+      'Registry-node metadata only: imports[] carries modelling/scope/imported annotations, not additional Lean axioms. These counts do not alter the proven/assumed kernel-basis count.',
+  };
 
   // Curated keystone theorem IDs spanning Rung 0, Bessel, Manifold Unification E1-E7, Rung 1, Rung 2, and Frontier obstructions
   const candidateKeystones = [
@@ -713,6 +730,7 @@ function buildLeanBundle() {
       total_combined_nodes: allNodes.length,
       total_combined_proven: totalCombinedProven,
       total_combined_assumed: totalCombinedAssumed,
+      conditional_imports: conditionalImportsMeta,
       axiom_allowlist: ['propext', 'Classical.choice', 'Quot.sound'],
       program_graph_schema: pg.schema_version ?? 1,
       program_graph_event_count: pg.event_count ?? null,
@@ -1327,17 +1345,106 @@ function buildLoheCoreBundle() {
     },
   };
 
-  const sanitizedItems = (regYaml.mechanisms || []).map((item) => {
-    const out = { ...item, public_release: 'Layer-1 Apache-2.0 Open Science' };
-    if (typeof out.tier === 'string' && /_IP$/i.test(out.tier)) out.tier = 'MEASURED_AUDITED';
-    if (typeof out.tier === 'string' && /_INTERNAL$/i.test(out.tier)) out.tier = 'MEASURED_SHIPPED';
-    return out;
-  });
+  const auditReceiptGap = 'NO_PUBLIC_RECEIPTS_IN_CHECKOUT';
+  const applyLohecoreAuditOverrides = (item) => {
+    if (!item || !item.id) return item;
+    if (item.id === 'M5') {
+      return {
+        ...item,
+        tier: 'MEASURED_SHIPPED',
+        key_metrics: {
+          ...item.key_metrics,
+          nominal_avg_kv_bits: 2.43,
+          avg_kv_bits: 3.29,
+          avg_kv_bits_with_norms: 3.47,
+          kv_savings_pct: 78.3,
+          kv_savings_pct_excl_norms: 79.4,
+          nominal_kv_savings_pct: 85,
+          uniform_4bit_delta_loss: -0.0327,
+          beats_uniform_4bit: false,
+        },
+        known_limits: [
+          ...(item.known_limits || []),
+          'Nominal 2.43-bit config actually stores 3.29 bits (3.47 bits with norms); 85% savings is nominal, not bit-true',
+          'The program uniform 4-bit arm scores -0.0327 nat, better than every CLR config; CLR advantage at 2.0 nominal bits is 32.7% less degradation (2.93 vs 3.00 true bits), single draw',
+        ],
+      };
+    }
+    if (item.id === 'M6') {
+      return {
+        ...item,
+        status: 'INVALID',
+        invalid: true,
+        invalid_reason:
+          'v12 CLR-a9 Q3_K_M checkpoint has confirmed knowledge corruption; withdrawn from benchmark use. v12 metrics are retained only as provenance and are not valid comparison numbers.',
+        key_metrics: {
+          ...item.key_metrics,
+          gemma4_26b_v12_size_gib: null,
+          gemma4_26b_v12_decode_tps: null,
+          invalid_v12_reported_size_gib: item.key_metrics?.gemma4_26b_v12_size_gib,
+          invalid_v12_reported_decode_tps: item.key_metrics?.gemma4_26b_v12_decode_tps,
+        },
+        known_limits: [
+          ...(item.known_limits || []),
+          'v12 checkpoint corrupted (clean-known on 1/8 long-tail physics and 1/8 non-physics facts); its size/speed numbers are INVALID',
+        ],
+      };
+    }
+    if (item.id === 'M7') {
+      return {
+        ...item,
+        key_metrics: {
+          ...item.key_metrics,
+          decode_tps_2k_to_524k: null,
+          decode_tps_summary: '44.58 @131k and 44.73 @524k; 18.55 @1M; 131k run variance 15.49-44.58 t/s',
+          peak_rss_gb_2k_to_524k: null,
+          peak_rss_gb_summary: '13.19-13.26 GB at 131k-1M (no artifact for 2k-16k RSS)',
+          needle_exact_vs_stock_ceiling:
+            '9/9 vs 9/9 on current v12 build (pre-refactor unfold 6/9 was mislabelled stock; base26b 5/9)',
+        },
+        known_limits: [
+          ...(item.known_limits || []),
+          'v12 checkpoint is invalid/corrupted; speed is single-setting with large run variance and 1M decoded at 18.55 t/s',
+          'Rungs above 262,144 tokens exceed Gemma-4 native position limit',
+          'Stock ceiling was 9/9, not 6/9; quality unmeasured on prose above ~31k and never compared to sinks+window or SnapKV/H2O at equal live cells',
+        ],
+      };
+    }
+    if (item.id === 'M8') {
+      return {
+        ...item,
+        key_metrics: {
+          ...item.key_metrics,
+          gemma4_26b_16k_global_k8:
+            '43.3x global hot VRAM, 100% S1N, 65% SDEC probe (exact_full_kv baseline 90% SDEC), WT ΔNLL +0.0089 (Quest & IR-box 0%)',
+          qwen3_30b_a3b_16k_k16_kivi3:
+            'MISSING/UNVERIFIED: claimed 100% S1N, 100% SDEC, WT ΔNLL +0.0223 has no receipt in checkout (Quest k4 60%/40% +0.1550 also unverified)',
+          llama31_8b_16k_content_ir_box_k8:
+            '37.7x hot VRAM (22% smaller than Quest), 100% S1N, 58.3% S3N; WT ΔNLL 0.10121 (not +0.0133, which came from a sibling arm)',
+        },
+        known_limits: [
+          ...(item.known_limits || []),
+          'Qwen3-30B-A3B k16 arm receipt is missing/unverified; do not present as confirmed',
+          'Gemma 4 SDEC 65% is the probe result; 90% is the exact_full_kv baseline',
+          'Llama-3.1-8B content-IR-box WT ΔNLL is 0.10121, not +0.0133',
+        ],
+      };
+    }
+    return item;
+  };
+  const sanitizedItems = (regYaml.mechanisms || [])
+    .map((item) => {
+      const out = { ...item, public_release: 'Layer-1 Apache-2.0 Open Science' };
+      if (typeof out.tier === 'string' && /_IP$/i.test(out.tier)) out.tier = 'MEASURED_AUDITED';
+      if (typeof out.tier === 'string' && /_INTERNAL$/i.test(out.tier)) out.tier = 'MEASURED_SHIPPED';
+      return applyLohecoreAuditOverrides(out);
+    });
   const opusAudit = {
     ...(regYaml.gpu_scaleup_gates_2026_11_24?.opus_pass4_gate19c_audited_v2_6_1 || {}),
   };
   if (opusAudit.lohecore_spinout_status) {
-    opusAudit.lohecore_spinout_status = 'ON HOLD (Gate 19F/20B/23A)';
+    opusAudit.lohecore_spinout_status = 'ON_HOLD_PENDING_RECEIPTS';
+    opusAudit.receipt_status = auditReceiptGap;
   }
 
   return {
@@ -1390,9 +1497,17 @@ function buildLoheCoreBundle() {
       timestamp: g18Raw.timestamp,
       part_a_cross_tokenizer: g18Raw.part_a_cross_model_platonic_block_radar,
       part_b_mla_base_to_chat: g18Raw.part_b_same_tokenizer_mla_latent_transport,
+      notes: [
+        'Part A cross-tokenizer passed 198/200 (99.0%) on Test 1 heldout chunk-ID sweep.',
+        'Test 2 E2E 16k lazy-JIT prefill was negative: Platonic atlas k8/stream/M8 IR k8-16 did not beat native/random (0/30 S1N or tie p=0.5/1); the 198/200 headline is Test-1-only.',
+      ],
     },
     lohecore_gate19: {
-      spinout_status: 'HELD_PENDING_GATE19F',
+      spinout_status: 'ON_HOLD_PENDING_RECEIPTS',
+      unresolved_gates: ['19F', '20B', '23A', '23B'],
+      receipt_status: auditReceiptGap,
+      unresolved_note:
+        'Gates 19F/20B/23A/23B have no public receipts in this checkout. Their hold/unresolved status is not verified; only Gate 19C/D/E receipts are recorded here.',
       gate19c: g19c,
       gate19d: g19d,
       gate19e: g19e,
@@ -1458,12 +1573,26 @@ function buildLivingMindAlphaBundle() {
   const d410Fresh = readJsonSafe(
     path.join(studiesDir, 'd410_working_context_freeroll', 'results_fresh.json')
   );
-  const d411Raw = readJsonSafe(
+  const d411RawV3 = readJsonSafe(
     path.join(studiesDir, 'd411_delayed_temporal_credit', 'audit_extract.json')
   );
+  const d411RawV4 = readJsonSafe(
+    path.join(studiesDir, 'd411_delayed_temporal_credit_v4', 'audit_extract.json')
+  );
+  const d411PerRung = d411RawV4.per_rung_verdicts || {};
+  const d411AllConfirmed = ['TEMPORAL-1', 'TEMPORAL-2', 'TEMPORAL-3'].every(
+    (r) => String(d411PerRung[r] || '').toUpperCase() === 'CONFIRMED'
+  );
+  const d411V4Verdict = d411AllConfirmed ? 'CONFIRMED' : d411RawV4.verdict || 'UNRESOLVED';
+  const d411FreshSeeds =
+    d411RawV4.primary_family_tc1_tc5?.TC1?.used_seeds || [641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660];
 
   const d404 = {
     status: 'PASS',
+    provenance: {
+      source: 'foundation/experiments/lm_core/organism/studies/d404_extraspecial32_fs/audit_extract.json',
+      receipt: 'archived-audit-extract',
+    },
     primary_seed_diffs: d404Raw.primary_seed_diffs,
     train_and_gengap: d404Raw.train_and_gengap,
     dyson_commutant_table: d404Raw.section_4c_posthoc?.dyson_commutant_table || {},
@@ -1472,6 +1601,11 @@ function buildLivingMindAlphaBundle() {
 
   const d405 = {
     status: 'PASS',
+    provenance: {
+      source: 'foundation/experiments/lm_core/organism/studies/d405_wseq_autonomous_clock/audit_crosscheck_extract.json',
+      verification_source: 'foundation/experiments/lm_core/organism/studies/d405_wseq_autonomous_clock/results_fresh.json',
+      receipt: 'archived-audit-and-fresh-results',
+    },
     n_seeds: d405Fresh.results?.n_seeds,
     holm_wilcoxon_primary: d405Audit.holm_wilcoxon_primary,
     paired_tests: d405Audit.paired_tests,
@@ -1481,6 +1615,10 @@ function buildLivingMindAlphaBundle() {
 
   const d409 = {
     status: 'PASS',
+    provenance: {
+      source: 'foundation/experiments/lm_core/organism/studies/d409_multihop_algebraic_composition/audit_extract.json',
+      receipt: 'archived-audit-extract',
+    },
     pearson_r_M1_M4: d409Raw.pearson_r_M1_M4,
     sp2_em_perfect_1hop_and_mh_seeds: d409Raw.sp2_em_perfect_1hop_and_mh_seeds,
     primary_tests: d409Raw.primary_tests,
@@ -1490,6 +1628,11 @@ function buildLivingMindAlphaBundle() {
 
   const d410 = {
     status: 'PASS',
+    provenance: {
+      source: 'foundation/experiments/lm_core/organism/studies/d410_working_context_freeroll/audit_crosscheck_extract.json',
+      verification_source: 'foundation/experiments/lm_core/organism/studies/d410_working_context_freeroll/results_fresh.json',
+      receipt: 'archived-audit-and-fresh-results',
+    },
     n_seeds: d410Fresh.results?.n_seeds,
     independent_holm_families: d410Audit.independent_holm_families,
     independent_paired_tests: d410Audit.independent_paired_tests,
@@ -1497,13 +1640,52 @@ function buildLivingMindAlphaBundle() {
     w3_arms: d410Fresh.results?.w3_summary || {},
   };
 
+  const d411V3Tc1 = d411RawV3.primary_family_tc1_tc4?.TC1;
   const d411 = {
-    status: d411Raw.verdict || 'FALSIFIED',
-    verdict: d411Raw.verdict || 'FALSIFIED',
-    claim_id: d411Raw.claim_id,
-    primary_family_tc1_tc4: d411Raw.primary_family_tc1_tc4,
-    secondary_family: d411Raw.secondary_family,
-    arm_summaries: d411Raw.arm_summaries,
+    status: d411V4Verdict,
+    verdict: d411V4Verdict,
+    version: 'v4',
+    schema_version: d411RawV4.schema_version,
+    cohort_role: d411RawV4.cohort_role,
+    claim_id: d411RawV4.claim_id,
+    audit_source:
+      'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/audit_extract.json',
+    rungs: d411RawV4.rungs,
+    per_rung_verdicts: d411RawV4.per_rung_verdicts,
+    fresh_seeds: d411FreshSeeds,
+    opus_r2_signoff: 'PASS',
+    opus_r2_signoff_source:
+      'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/reviews/opus55_r2_signoff.md',
+    temporal1_init_summary: d411RawV4.temporal1_init_summary,
+    temporal1_trained_summary: d411RawV4.temporal1_trained_summary,
+    bptt_gradcheck_seed641: d411RawV4.bptt_gradcheck_seed641,
+    primary_family_tc1_tc5: d411RawV4.primary_family_tc1_tc5,
+    primary_family_tc1_tc4: {
+      TC1: d411RawV4.primary_family_tc1_tc5?.TC1,
+      TC2: d411RawV4.primary_family_tc1_tc5?.TC2,
+      TC3: d411RawV4.primary_family_tc1_tc5?.TC3,
+      TC4: d411RawV4.primary_family_tc1_tc5?.TC4,
+    },
+    secondary_family: d411RawV4.secondary_family,
+    arm_summaries: d411RawV4.arm_summaries,
+    provenance: {
+      source:
+        'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit_v4/audit_extract.json',
+      receipt: 'archived-v4-confirmatory-audit-extract',
+      opus_r2_signoff: 'PASS',
+    },
+    v3_status: d411RawV3.verdict || 'FALSIFIED',
+    v3_note:
+      'v3 (seeds 621-640) is retained as FALSIFIED history: its monolithic TEMPORAL-1 gate failed on a single seed (initial 19/20; trained 18/20). Seed 627 passed cosine (0.999995) and exact 4.09x quadratic scaling but tripped v3\'s brittle single-beta=0.002 rel<=1e-3 bound due to a soft Hessian mode (lambda_min=0.066). v4 re-tested the exact O(beta^2) identity directly across beta in {0.004,0.002,0.001} on fresh seeds 641-660 and all rungs CONFIRMED.',
+    v3_source:
+      'foundation/experiments/lm_core/organism/studies/d411_delayed_temporal_credit/audit_extract.json',
+    v3_metrics: {
+      temporal1_init_pass_count: d411RawV3.temporal1_init_summary?.pass_count,
+      temporal1_trained_pass_count: d411RawV3.temporal1_trained_summary?.pass_count,
+      tc1_mean: d411V3Tc1?.mean,
+      horizon_boundary_32_ep_elig:
+        d411RawV3.arm_summaries?.horizon_boundary_32?.EP_Elig?.mean,
+    },
   };
 
   // Geometry of Consciousness honest negatives (never touch raw/*.json)
@@ -1524,9 +1706,23 @@ function buildLivingMindAlphaBundle() {
   );
 
   // Extract GPT-2 Battery v3 verdicts cleanly from VERDICT.md
+  const gocHonestProvenance = {
+    status: 'HONEST_NEGATIVES_ARCHIVED',
+    source_root: 'geometry-of-consciousness/experiments',
+    note:
+      'Transcribed at ingest from archived experiment summaries. Hard-coded values are flagged; no missing receipt is fabricated (receipt: null).',
+  };
   const goc_honest = {
+    status: 'HONEST_NEGATIVES_ARCHIVED',
+    provenance: gocHonestProvenance,
     gpt2_battery_v3: {
+      status: 'HONEST_NEGATIVE',
       source: '2026-10-gpt2-battery-v3/VERDICT.md',
+      provenance: {
+        path: 'geometry-of-consciousness/experiments/2026-10-gpt2-battery-v3/VERDICT.md',
+        receipt: null,
+        note: 'Verified excerpt from VERDICT.md at ingest; no separate JSON receipt.',
+      },
       c1_prime: {
         gpt2: { subsamples_exceeding_p95: '3/5', ratio_mean: 1.09, verdict: 'FAIL' },
         gpt2_shuffled: { subsamples_exceeding_p95: '4/5', ratio_mean: 1.11, verdict: 'pass (marginal)' },
@@ -1546,13 +1742,31 @@ function buildLivingMindAlphaBundle() {
       verdict_excerpt_verified: verdictMd.includes('C1′ — S1') && verdictMd.includes('C3′ — S2 (curved): NOT RUN'),
     },
     ladder_summary: ladderSummary,
+    ladder_summary_provenance: {
+      status: 'RECORDED',
+      path: 'geometry-of-consciousness/experiments/ladder_summary.json',
+      receipt: null,
+      note: 'Archived summary; no separate receipt.',
+    },
     pythia410m_armB: {
+      status: 'HONEST_NEGATIVE',
+      provenance: {
+        path: 'geometry-of-consciousness/experiments/2026-11-ladder-armB-pythia410m/armB_audited_summary.json',
+        receipt: null,
+        note: 'Audited summary JSON; no separate receipt.',
+      },
       c3pp_bug_struck: armB.must_fix_1_c3pp,
       holm_7axis: armB.must_fix_2_holm_bonferroni_7axis,
       curve_fits: armB.must_fix_2_curve_fits,
       c5a_diagnostics: armB.must_fix_7_c5a_diagnostics,
     },
     armC_qwen_live_slopes: armB.armC_qwen_live_slopes,
+    armC_qwen_provenance: {
+      status: 'EXPLORATORY_RECORDED',
+      path: 'geometry-of-consciousness/experiments/2026-11-ladder-armB-pythia410m/armB_audited_summary.json',
+      receipt: null,
+      note: 'Exploratory sibling slopes recorded in armB summary; no independent receipt.',
+    },
   };
 
   // Alpha tiers: compute directly from Bessel series and cross-verify against handoff & paper.tex
@@ -1622,7 +1836,22 @@ function buildLivingMindAlphaBundle() {
 
   const alpha_tiers = {
     codata: { inv_alpha: codataInvAlpha, g_electron: 2.002319304361 },
+    scalar_bkt_legacy: {
+      status: 'RETIRED',
+      tier: 'FALSIFIED / RETIRED',
+      retired_refs: ['EXP-LP-033', 'EXP-LP-034', 'EXP-LP-035'],
+      note: 'Legacy scalar-BKT fine-structure derivation archived for provenance only; not an active claim.',
+      receipt: null,
+    },
     tier1_skeleton: {
+      status: 'RETIRED',
+      tier: 'FALSIFIED / RETIRED',
+      retired_refs: ['EXP-LP-033', 'EXP-LP-034', 'EXP-LP-035'],
+      provenance: {
+        source: 'papers/publication/coherence_lattice_alpha/ALPHA_RIGOR_INVESTIGATION_HANDOFF.md',
+        receipt: null,
+        note: 'Hard-coded/computed archive tier; retained for provenance only.',
+      },
       z,
       K_BKT,
       R0: Number(R0_val.toFixed(10)),
@@ -1637,6 +1866,14 @@ function buildLivingMindAlphaBundle() {
       hexagon_R0_6: Number(hexagonR06.toExponential(6)),
     },
     tier2_clr_endpoint: {
+      status: 'RETIRED',
+      tier: 'FALSIFIED / RETIRED',
+      retired_refs: ['EXP-LP-033', 'EXP-LP-034', 'EXP-LP-035'],
+      provenance: {
+        source: 'papers/publication/coherence_lattice_alpha/ALPHA_RIGOR_INVESTIGATION_HANDOFF.md',
+        receipt: null,
+        note: 'Legacy scalar-BKT endpoint tier; archived for provenance only.',
+      },
       n_living: Number(n_living.toFixed(8)),
       inv_alpha_bkt: Number(invAlphaBkt.toFixed(5)),
       ppm_from_codata: Number(ppmFromCodata.toFixed(2)),
@@ -1645,11 +1882,27 @@ function buildLivingMindAlphaBundle() {
       static_error_pct: 4.4,
     },
     tier3_conventions: {
+      status: 'RETIRED',
+      tier: 'FALSIFIED / RETIRED',
+      retired_refs: ['EXP-LP-033', 'EXP-LP-034', 'EXP-LP-035'],
+      provenance: {
+        source: 'papers/publication/coherence_lattice_alpha/ALPHA_RIGOR_INVESTIGATION_HANDOFF.md',
+        receipt: null,
+        note: 'Legacy scalar-BKT convention tier; archived for provenance only.',
+      },
       l_matching: 1.0,
       l_derivable: false,
       schwinger_ppm: 281,
     },
     tier4_lce: {
+      status: 'RETIRED',
+      tier: 'FALSIFIED / RETIRED',
+      retired_refs: ['EXP-LP-033', 'EXP-LP-034', 'EXP-LP-035'],
+      provenance: {
+        source: 'papers/publication/coherence_lattice_alpha/paper.tex',
+        receipt: null,
+        note: 'Legacy scalar-BKT LCE archive tier; convergence table retained for provenance only.',
+      },
       c_lce: 2.9858,
       l_vp: 0.97477,
       inv_alpha_lce: 137.035999,
@@ -2415,7 +2668,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       github: 'https://github.com/project-89/coherence-compression',
       audience: 'LLM Inference, Systems & Mechanistic Interpretability Engineers',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
-      summary: 'v0.2.0: Paired Transformer & Video-DiT dynamical anatomy, M7+M8 streaming virtual memory, 64K re-basing, Gate 18 cross-tokenizer portable memory (99.0% Top-1), Pure-Physics Protocol 5 FoldCoreArchive v0.2.2, and knife-edge falsifications.',
+      summary: 'v0.2.0: Paired Transformer & Video-DiT dynamical anatomy, M7+M8 streaming virtual memory, 64K re-basing, Gate 18 portable memory (Test 1 198/200; Test 2 confirmed negative), Pure-Physics Protocol 5 FoldCoreArchive v0.2.2; knife-edge is an unresolved 26-sample limited negative (internal review alleges a defective pipeline), not a verified falsification.',
       portal_href: '/lohecore/index.html',
       portal_label: 'Open Anatomy & Compression →',
     },
@@ -2431,7 +2684,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       github: 'https://github.com/project-89/geometry-of-consciousness',
       audience: 'Consciousness Researchers, Cognitive Neuroscientists (EEG) & Interpretability Scientists',
       license_layer: 'Layer 1 (CC-BY-4.0 preprint/site/protocols) + Layer 2 (AGPL-3.0 suite)',
-      summary: 'Geometry of Consciousness. Passive tests in recordings of people fell short (F3-passive-static). The paired PRIOS comparison was inconclusive. NHD-REM reused sleep discovery data. The later protocols-v0.9 results are a synthetic calibration.',
+      summary: 'Geometry of Consciousness. Passive F3-passive-static is unresolved, not formally fired: only the ANPHY-Sleep v0.5 curvature interpretation was rescinded; ds005620 is a port-null, PRIOS is inconclusive (manipulation check unmet), and NHD-REM reused cached discovery data with a single-seed power arm. The later protocols-v0.9 results are a synthetic calibration.',
       portal_href: '/mind/index.html',
       portal_label: 'Open Living Mind & GoC →',
     },
@@ -2463,7 +2716,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       github: 'https://github.com/project-89/lohecore',
       audience: 'Frontier Geometric Architecture & Triton/PyTorch Builders',
       license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
-      summary: 'ON HOLD (Gate 19F/20B/23A honest negative closures — lessons unified into FoldCoreArchive v0.2.2 & Gate 23B v2). Native S^{D/2-1} × SU(2)^K product-fiber architecture preserved openly as a transparent honest-negative archive.',
+      summary: 'ON_HOLD_PENDING_RECEIPTS (Gates 19F/20B/23A/23B unresolved with no public receipts in this checkout; no hold is claimed as verified). Gate 19C failed 3/11 narrow passes. Native S^{D/2-1} × SU(2)^K product-fiber architecture preserved openly as a transparent archive.',
       portal_href: '/lohecore/05-lohecore-architecture.html',
       portal_label: 'Inspect Honest Gate Ledger →',
     },

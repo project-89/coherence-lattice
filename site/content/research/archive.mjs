@@ -3,42 +3,45 @@
 const measured = 'MEASURED (Audited)';
 const exploratory = 'PRELIMINARY / EXPLORATORY';
 const proven = 'PROVEN (Lean 4)';
+const identity = 'ALGEBRAIC IDENTITY';
+const hypothesis = 'HYPOTHESIS';
 const cards = {
   'the-platonic-manifold': [
     'What can simulated oscillators reconstruct from the words that appear together in English?',
-    ['Scaling and name-only steering', exploratory], ['Sentence insertion', measured],
+    ['Scaling and name-only steering', exploratory], ['Sentence insertion (public audit record)', measured],
   ],
   'platonic-rotation': [
     'After we align two language models using examples, can we find the same passages in both?',
-    ['Passage matching', measured],
+    ['Passage matching', exploratory], ['Closed-form Procrustes optimality', proven],
   ],
   'zero-nn-platonic-manifold': [
     'Why does a term in a learning rule also appear in the geometry of oscillators?',
-    ['Second-order term', 'ALGEBRAIC IDENTITY'],
+    ['Second-order term', identity], ['Lean 4 InfoNCE–Lohe equivalence', proven],
   ],
   '3d-molecular-resonance': [
     'What can a cloud of electrons tell us that a drawing of a molecule might miss?',
-    ['Molecular comparisons', exploratory],
+    ['Molecular comparisons', exploratory], ['Mirror-image distance theorem', proven],
   ],
   'living-platonic-dynamics': [
     'Can a new observation find its place while old landmarks stay put?',
-    ['Matrix update rule', proven],
+    ['Matrix update rule', proven], ['Frozen-bath and anchor benchmarks', measured],
   ],
   'coherence-capital-gauge-atlas': [
     'Can a map keep track of the order in which we read its words?',
-    ['Scale invariance', proven],
+    ['Scale invariance', proven], ['Perplexity and gauge benchmarks', measured],
   ],
   'geometric-extraction-gauge-capital': [
     'How much of a transformation can we reconstruct from the answers a model gives us?',
-    ['Geometric identities', proven],
+    ['Geometric identities', proven], ['Extraction and cross-company benchmarks', measured],
   ],
   'cross-company-stage-s3-transplant': [
     'When models disagree, can a shared geometric rule bring useful information across?',
-    ['Cancellation bounds', proven],
+    ['Cancellation bounds', proven], ['Cross-company and transplant benchmarks', measured],
+    ['Stage S3 pilot (unaudited)', exploratory],
   ],
   'knife-edge': [
     'Can compressing a memory change a rare decision without leaving a warning in the compressed copy?',
-    ['Universal alarm', 'FALSIFIED / RETIRED'],
+    ['Universal alarm (unresolved limited negative)', hypothesis],
   ],
   'geometry-of-consciousness': [
     'What can a small disturbance reveal about a mind that a still picture misses?',
@@ -51,15 +54,15 @@ const cards = {
   ],
   'living-5d-gauge-flavor-slabs': [
     'What changes when the links in a simulated five-dimensional lattice can adjust their own strength?',
-    ['Physics model', exploratory],
+    ['Physics model', exploratory], ['Lean 4 theorem foundations', proven],
   ],
   'zero-nn-neural-language-manifold': [
     'Which patterns in brain recordings line up with speech or text, and where does the comparison break down?',
-    ['Signal comparisons', exploratory],
+    ['Signal comparisons', exploratory], ['Lean 4 brain-language theorems', proven],
   ],
   'pure-physics-low-ppl-text-geometry': [
     'How well can a geometric map predict the next piece of a sentence?',
-    ['Text prediction', measured],
+    ['Text prediction', exploratory],
   ],
   '07b-living-4d-simplicial-gravity': [
     'Can a changing network of small geometric cells reproduce features of gravity?',
@@ -74,6 +77,52 @@ const cards = {
     ['Unification model', exploratory],
   ],
 };
+
+// Public audit records that justify an Audited label for archived papers.
+// Paths are relative to the pinned source repository; reviewer kind and
+// independence are explicit so automated model reviews are not mistaken for
+// independent human peer review.
+const auditRecord = (round, reviewer, verdict, path) => ({
+  round, reviewer, verdict, path,
+  kind: 'automated-model-audit',
+  independence: 'automated / internal record — NOT independent human peer review',
+});
+const audits = new Map([
+  ['the-platonic-manifold', [
+    auditRecord('Adversarial audit (2026-12-09)',
+      'Cold-start adversarial referee (AI-assisted public record)',
+      'FAIL — 5 blockers, 9 majors; remediation required',
+      'audits/ADVERSARIAL_AUDIT_THE_PLATONIC_MANIFOLD_2026-12-09.md'),
+    auditRecord('Audit & remediation log (2026-12-10)',
+      'Multi-model AI review passes (Opus 5.5 / Fable 5.2 / quantitative integrity audit)',
+      'v1.1.0 remediation log recorded; not independent human peer review',
+      'audits/AUDIT_THE_PLATONIC_MANIFOLD_V1_1_0_REMEDIATION_2026-12-10.md'),
+  ]],
+  ['living-platonic-dynamics', [
+    auditRecord('Paper 3 R1–R3 audit', 'Fable 5.2 (automated model audit)',
+      'R3 PASS (0 P0 / 0 P1 / 3 P2; R1/R2 in record)',
+      'audits/FABLE_AUDIT_PAPER3_v1_2026-11-29.md'),
+  ]],
+  ['coherence-capital-gauge-atlas', [
+    auditRecord('Paper 4 R2 verification audit', 'Claude Opus 5.5 (automated model audit)',
+      'R2 PASS (0 P0 / 0 P1; R1 P1s closed)',
+      'audits/OPUS_AUDIT_PAPER4_v1_R2_2026-11-30.md'),
+  ]],
+  ['geometric-extraction-gauge-capital', [
+    auditRecord('Paper 5 R1→R2 audit', 'Cold Neon Xhigh (automated model audit)',
+      'R2 PASS (0 P0 / 0 P1 / 0 P2)',
+      'audits/NEON_XHIGH_AUDIT_PAPER5_2026-12-01.md'),
+  ]],
+  ['cross-company-stage-s3-transplant', [
+    auditRecord('Paper 6 R3 final sign-off audit', 'Claude Opus 5.5 (automated model audit)',
+      'R3 PASS (0 P0 / 0 P1 / 0 P2)',
+      'audits/OPUS_AUDIT_PAPER6_2026-12-01.md'),
+  ]],
+]);
+
+export function archiveAudits(paper) {
+  return audits.get(typeof paper === 'string' ? paper : paper?.slug) || [];
+}
 
 export function archiveNote(paper) {
   const [question, ...highlights] = cards[paper.slug] ?? [paper.plain_hook || paper.title];
@@ -91,7 +140,7 @@ export function archiveNote(paper) {
 
 // Each clarification accompanies one exact historical text. A revision
 // needs a new reading. No archival wording carries over to submissions.
-export const mindV4 = 'ef0c3039bac1667933b15e5d49a415712e735f116121cca04ba361d37b1a7848';
+export const mindV4 = '4c4ca18e1c446dd4234daded9128e0a467587003c507d30a65ed88e976bd722a';
 const sourceNotes = new Map([
   // zero-nn-platonic-manifold
   ['9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec',
@@ -111,9 +160,11 @@ const sourceNotes = new Map([
   // cross-company-stage-s3-transplant
   ['d36daef2676e8ce420c2174ec1bab7e83a4657ab19514ae431cc0304d36e0908',
     'The authors use existing language models as donors. Whether their mistakes cancel depends on how often the donors make the same mistake. The proof gives conditions for cancellation.'],
-  // knife-edge
+  // knife-edge (archived paper.md plus dated errata; old pre-errata hash)
   ['7066ea8410f95c8ec2754bc4109218ae8286c629581c334ce24f217d0f28c8eb',
     'The alarm has access to the compressed memory. Look for the two cases that look the same to that alarm and still lead to different decisions.'],
+  ['4709e980580f9cbf87143124ffa70567e8b73bc56ac3a37cd391e16f2f865468',
+    'This archived report is a limited negative from a 26-sample test and is not an established falsification; see the dated errata appended to the document.'],
   // geometry-of-consciousness
   [mindV4,
     'The preprint asks what we can learn from the shape of activity in brain recordings and language models. The later protocol studies responses to interventions. Its calibration used simulations. Neither approach establishes what a system experiences.'],

@@ -458,7 +458,7 @@ wireEquation('eq-lohecore-manifold');
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19E: E1 PASS (p_holm=0.0080), E4 Z_math PASS (113.86 vs 123.30, p_holm=0.0013), E5 12L PASS (45.62 vs 46.29, p_holm=0.0349) · E2 & E3 (R_s dropped) FAIL · historical hold · still on hold';
+        readout.textContent = 'Gate 19E (historical record through 19E): E1 PASS (p_holm=0.0080), E4 Z_math PASS (113.86 vs 123.30, p_holm=0.0013), E5 12L PASS (45.62 vs 46.29, p_holm=0.0349) · E2 & E3 (R_s dropped) FAIL · Gates 19F/20B/23A/23B receipts not public; status unresolved, not a verified hold';
       }
     } else if (gateKey === 'gate19d') {
       const fam = g19.gate19d.prereg_family;
@@ -482,7 +482,7 @@ wireEquation('eq-lohecore-manifold');
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19D: D5′ PASS (8/8 = 100% A₅ OOD128, p_holm=0 / exact 0.0039, 7/8 faithful SO(3) copies) · D1–D4 & D6′ FAIL · historical hold · still on hold';
+        readout.textContent = 'Gate 19D (historical record through 19E): D5′ PASS (8/8 = 100% A₅ OOD128, p_holm=0 / exact 0.0039, 7/8 faithful SO(3) copies) · D1–D4 & D6′ FAIL · Gates 19F/20B/23A/23B receipts not public; status unresolved, not a verified hold';
       }
     } else {
       // Gate 19C Opus Pass 4 Fail Breakdown

@@ -47,9 +47,9 @@ Exact live theorem, file, module, and paper counts are ingested dynamically into
 | [`INTELLIGENCE_CONJECTURE.md`](INTELLIGENCE_CONJECTURE.md) | Core hypothesis, mathematical definitions, Lean companion and tests that could refute a proposed mechanism |
 | [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md) | Master multiscale architecture (Rung 0 → Rung 2 → Rung 2.1–2.5 → Rung 3 → Mind) spanning all repos |
 | [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md) | Canonical 7-step reproducible research protocol, Lean-first + living-lattice standards, & human+agent onboarding |
-| [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) | Live cross-program tally of all active tracks, repo boundaries, commit pins, & launch readiness |
-| [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) | Unified ecosystem paper registry, `paper.json` v1 schema, peer-review PR pipeline, & `site/` contribution lanes |
-| [`PROGRAM_MAP.md`](PROGRAM_MAP.md) | Exact theorem-to-law-to-empirical-gate lookup table across all repositories |
+| [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md) | Pinned cross-program tally of all active tracks, repo boundaries, commit pins, & launch readiness (historical rows labeled; current counts in `site/src/data/`) |
+| [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) | Unified ecosystem paper registry, `paper.json` v1 schema, review/audit PR pipeline, & `site/` contribution lanes |
+| [`PROGRAM_MAP.md`](PROGRAM_MAP.md) | Historical theorem-to-law-to-empirical-gate lookup table across all repositories (row snapshots labeled; current counts in `site/src/data/`) |
 | [`STEWARDSHIP.md`](STEWARDSHIP.md) | Two-layer licensing, Green Loom stewardship, and ethical observability rules |
 | [`foundation/AGENTS.md`](foundation/AGENTS.md) | 1-page quick-start for Lean 4 (`Foundation/`), Resonant Organism, and Lattice Physics |
 | [`foundation/OPEN_PROBLEMS.md`](foundation/OPEN_PROBLEMS.md) | Concrete falsifiable research frontiers across Resonant Organism, Lean spine, hardware, and emergent gravity |
@@ -79,9 +79,9 @@ coherence-lattice/
 ├── AGENTS.md / CLAUDE.md        # This handbook & thin harness pointer
 ├── RUNGS_ARCHITECTURE.md        # Master Rung 0 -> Rung 4/Mind multiscale map across all repos
 ├── RESEARCH_METHODOLOGY.md      # Canonical 7-step research & collaborator onboarding contract
-├── RESEARCH_BOARD.md            # Live unified tally across all active research programs
-├── PAPER_PUBLISHING_PROTOCOL.md # Unified paper registry, paper.json v1 schema & peer-review pipeline
-├── PROGRAM_MAP.md               # Theorem -> Law -> Gate traceability
+├── RESEARCH_BOARD.md            # Unified tally across all active research programs (pinned snapshots)
+├── PAPER_PUBLISHING_PROTOCOL.md # Unified paper registry, paper.json v1 schema & review/audit pipeline
+├── PROGRAM_MAP.md               # Historical Theorem -> Law -> Gate traceability (pinned row snapshots)
 ├── RESONANT_MIND_LADDER.md      # 18-organ plain-English capability ladder
 ├── CONVERGENCE_LEDGER.md        # Chronological CONV-001..027+ cross-track log
 ├── CONTINUOUS_LANGUAGE_PLAN.md  # Working master plan for pure-physics continuous language
@@ -98,13 +98,13 @@ coherence-lattice/
 ├── platonic-manifolds/          # Pinned submodule: zero_nn v0.17.0 (EXP-NEXT-12..21, pure-physics generative
 │                                #   gauge LM, 4D chiral EEG) + Papers 00-08, Paper 11 (preprint; R1/R2 NO-GO open) + the_platonic_manifold (Paper 09 held)
 ├── coherence-compression/       # Private standalone research repo (unlisted from .gitmodules): Fold-KV M7+M8, Gate 18, FoldCoreArchive v0.2.2, knife_edge
-├── geometry-of-consciousness/   # Private standalone research repo (unlisted from .gitmodules): protocols-v0.9 perturbational suite, blind EEG/ECoG + 27 Lean thms
+├── geometry-of-consciousness/   # Private standalone research repo (unlisted from .gitmodules): protocols-v0.9 perturbational suite, blind EEG/ECoG (F3 passive unresolved; only clean ANPHY N=12 finding) + 27 Lean thms
 ├── living-mind/                 # Standalone private repo (v0.34.0-dev): pure-physics Living Mind production organism & waves
 ├── coherence-core/              # Standalone private repo: Lean 4 organism integration & partially verified shared runtime
 ├── developmental-organism/      # Standalone Layer-1 research repo (DO-01..DO-12+): bottom-up developmental organism
 ├── coherence-llm/               # Standalone Layer-1 toolkit (v0.3.0): Lohe Anatomy, Fold-KV, MonoidFoldCache, PortableVault
 ├── llama.cpp-fold/              # Private standalone GGUF Fold-KV runtime (MIT, fold-kv branch; ON HOLD at df1494949)
-├── lohecore/                    # Private standalone repo (unlisted from .gitmodules; ON HOLD, Gate 19F/20B/23A honest negative closures)
+├── lohecore/                    # Private standalone repo (unlisted from .gitmodules; ON HOLD pending public gate receipts — only Gates 19C–19E documented; 19F/20B/23A/23B unresolved, not verified holds)
 └── site/                        # Zero-CDN portal: /learn/ (5-Act Core Journey), /mission/, 5 flagship /labs/,
                                  #   auto-synced /papers/ archive, Lean 4 Explorer & agent discovery feeds
 ```
@@ -139,7 +139,7 @@ make site-dev            # Serve no-cache local preview at http://127.0.0.1:8140
 Every claim, paper card, table row, and summary MUST declare and preserve one of six explicit tiers:
 1. **`PROVEN (Lean 4)`** — Deductively verified by the Lean 4 kernel (`0 sorry`, axioms $\subseteq$ `[propext, Classical.choice, Quot.sound]`). Proves its theorem under stated premises, not software runtime conformance.
 2. **`ALGEBRAIC IDENTITY`** — Exact closed-form mathematical identity (analytic residual $= 0$, e.g. `InfoNCE ≡ Nematic Lohe` up to Float64 roundoff $\le 2.22 \times 10^{-16}$).
-3. **`MEASURED (Audited)`** — Reproducible empirical measurement with pre-registered endpoints, raw JSON receipts, and verbatim independent adversarial audits (Opus 5.5 / Fable 5.2 / Neon).
+3. **`MEASURED (Audited)`** — Reproducible empirical measurement with pre-registered endpoints, raw JSON receipts, and verbatim audit records bound to the reviewed bytes. Distinguish independent human peer review from internal/author-commissioned AI-assisted audits (e.g., Opus 5.5, Fable 5.2, Neon; name model, role, prompt/context and independence limits). An AI pass is not human peer review or journal acceptance; a paper without a public audit record must not claim `MEASURED (Audited)`.
 4. **`PRELIMINARY / EXPLORATORY`** — Reproducible early finding or Candidate Framework component (e.g., emergent gravity simulations in `foundation/experiments/lattice_physics/`, `R3D v3.2`) not yet confirmed as completed theory.
 5. **`HYPOTHESIS`** — Falsifiable theoretical proposal with explicit kill conditions (e.g., Geometry of Consciousness `C1–C5` & `protocols-v0.9`, emergent gravity open frontiers in `foundation/OPEN_PROBLEMS.md` §4).
 6. **`FALSIFIED / RETIRED`** — Refuted, null, or held paths preserved permanently in public view.
@@ -153,12 +153,13 @@ Within `foundation/experiments/lattice_physics/`, active 4D/5D physics uses `Cli
 
 ### Lean 4 Hard Boundary
 - Exact live theorem, file, edge, and Rung-2 module counts live in [`site/src/data/lean_foundation.json`](site/src/data/lean_foundation.json) (`0 sorry`, `0` custom Lean axioms; allowlist `[propext, Classical.choice, Quot.sound]`).
+- **Registry-count semantics (L4/L7):** At `ed27b49b3` the registry contains **3,919 nodes** across 626 files (3,918 proven, 1 assumed, 0 `sorry`; 367 Rung-2 nodes across 76 Rung-2 modules). The 3,918 proven figure is a **registered-node count**, not the total number of public Lean theorem/lemma declarations in source; it includes **907 nodes with nonempty `imports` metadata** and **420 nodes carrying explicit conditional/modelling/imported/hypothesis tags**. Do not describe the registry count as “all machine-checked proofs.” The historical Foundation `3,022` nodes / `532` files count (`9106e0eb4`) is an archive snapshot only, not a current worklist or total.
 - Check `lean_foundation.json` `meta.assumed_decls` dynamically rather than assuming a fixed list: any legacy Rung-1 2D-XY declaration tagged `assumed` is bypassed by active 4D/5D `CliffordMotherPrimitive` physics, and when `assumed === 0` the site reports `0 declared assumptions` automatically.
 - Never introduce `sorry`, `admit`, or custom Lean axioms outside `AXIOM_ALLOWLIST.txt`.
 - Never represent empirical benchmarks, Candidate Framework gravity tests, or consciousness hypotheses as Lean-proven theorems.
 
 ### Equal-Footing Negatives & Data Preservation
-- **Always report honest negatives, rejections, and holds:** `d411` early falsification, `d440–d443, d445–d447, d451, d453–d462` (`0`-credit negative custody), `d429` (`FV2/FV3/FV6`), `H7` DM detector (`RETIRED`), `E7b` $K!$ swap barrier, knife-edge lossy-KV refutation, `GPT-2 C1/C4` & Pythia `own_twin` nulls, `GoC F3-passive-static` (`0/16` candidate measures survived the cached NHD-REM reanalysis), `Gate 17C`, `lohecore` (`ON HOLD` after `Gate 19F/20B/23A`), and all Tier-D lattice physics retirements above.
+- **Always report honest negatives, rejections, and holds:** `d411` v3 `FALSIFIED` is preserved as history and superseded by `d411_v4` (`TEMPORAL-1/2/3: CONFIRMED` on fresh seeds 641–660 with Opus R2 sign-off; cite v4 for current status, never v3 alone), `d440–d443, d445–d447, d451, d453–d462` (`0`-credit negative custody), `d429` (`FV2/FV3/FV6`), `H7` DM detector (`RETIRED`), `E7b` $K!$ swap barrier, knife-edge is an unresolved 26-sample limited negative (NOT a verified falsification; internal review alleges a defective pipeline), GoC `GPT-2 C1′/C4` caveats & Pythia `own_twin` null, **`GoC F3-passive-static` is NOT established as fired** — only a clean ANPHY-Sleep N=12 finding (B-06; sleep curvature rescinded) remains, while B-01 is `PORT-NULL / F3-DIAGNOSTIC`, B-07 is inconclusive, B-08 is cached single-seed discovery, and remaining passive cohorts stay unresolved/locked — `Gate 17C`, `lohecore` (`ON HOLD` pending public gate receipts; only Gates 19C–19E have documented receipts, while 19F/20B/23A/23B remain unresolved/on-hold-pending-receipts, not verified holds), and all Tier-D lattice physics retirements above.
 - **Never delete experimental scripts, raw JSON/NPZ/HDF5/STL receipts, figures, worktrees, or audit logs.** All empirical artifacts remain permanently preserved for auditability.
 - **Zero local-path leaks:** Never commit absolute workstation or home-directory paths into tracked source, JSON bundles, or documentation; always use repository-relative paths.
 - **Mother-repo root hygiene:** Keep the `coherence-lattice/` root strictly for ecosystem entry-point docs, submodules, and `site/`. Never place `git worktree` checkouts (`wt-*`) inside `coherence-lattice/` (creating `../wt-*` from inside a nested leaf repo lands it inside the mother repo root — put manual worktrees in a sibling directory *outside* `coherence-lattice/`, e.g. `../coherence-worktrees/<name>`, or use isolated harness worktrees). Never drop backup `.zip` archives, launch media folders (`film*`), or ad-hoc experiment directories (`research/`) into the mother repo root — place experiments inside their owning leaf repository and local backups outside the repo.
@@ -166,13 +167,14 @@ Within `foundation/experiments/lattice_physics/`, active 4D/5D physics uses `Cli
 ### Reporting Research Results: Lead with the Story & Delegate Freely
 - **Narrative before raw tables:** Whenever reporting experimental, formal, or audit results to a human collaborator, lead with a concise plain-English **"Story Emerging from the Data"** — what the physics/geometry is actually telling us, why a mechanism worked or failed, what surprised us, and how it updates our conceptual picture — *then* follow with the exact metrics, controls, commit SHAs, SHA-256 receipts, and epistemic tiers underneath.
 - **Peer & subagent handoffs:** When a specialist peer thread or subagent delivers finished research work back to a coordinator/desk, include a 3–5 sentence high-level conceptual takeaway alongside the raw receipts so rich domain intuition is never lost during cross-program synthesis.
-- **Autonomous subagent & delegate fan-out:** Every peer/domain agent is encouraged to spin up its own native subagents and/or cross-provider delegates (`delegate_task`) whenever helpful for cleanup, paper drafting, LaTeX/PDF audits, parallel ablations, or fresh cold-start adversarial reviews — while strictly respecting repository and Git worktree write boundaries.
+- **Autonomous subagent & delegate fan-out:** Every peer/domain agent is encouraged to spin up its own native subagents and/or cross-provider delegates (`delegate_task`) whenever helpful for cleanup, paper drafting, LaTeX/PDF audits, parallel ablations, or fresh cold-start adversarial reviews (author-commissioned AI-assisted internal reviews, not independent human peer review or journal acceptance) — while strictly respecting repository and Git worktree write boundaries.
 
-### Bounded Scientific Red-Teaming & Anti-Scope-Creep (Authors & Referees)
+### Bounded Scientific Red-Teaming & Anti-Scope-Creep (Authors & AI-Assisted Reviewers)
+- **Review provenance:** Pre-run and post-run checks in this section are author-commissioned AI-assisted reviews unless explicitly documented as independent human peer review. Name the model/role/prompt and independence limits; an AI pass is not human peer review or journal acceptance.
 - **Threat model = real physics/math bugs, broken causal controls, split leakage, Lean proof gaps, and statistical errors — NOT anti-forgery against hand-edited JSON receipts.** Provenance is already enforced by clean Git `HEAD` verification, `pre_run_bundle_sha256` / `.sha256` sidecars, recomputing primary summaries and multiple-testing $p$-values from raw per-world/per-trial rows, and bit-exact deterministic replay from the locked commit.
 - **Authors — keep validators minimal:** Never bloat verdict evaluators or preregistration specs with algebraic "physical realizability" solvers or Gram/SVD anti-forgery validators for serialized JSON. Validate schema, finiteness, split disjointness, SHA-256 digests, and exact summary recomputation — then stop.
-- **Referees — audit reachable science only:** Do NOT raise `P0`/`P1` blockers from impossible hand-edited JSON counterexamples (`1e-200` synthetic underflow, hand-forged asymmetric Grams, impossible inner products) that cannot be produced by running the locked code. Every `P0`/`P1` blocker must be reachable from actual execution of the physics/math/Lean proof, causal controls, split seals, or summary math; defensive receipt-validator edge cases are non-blocking `P2` notes at most.
-- **Hard round cap & stop-spinning circuit breaker:** Cap pre-run adversarial reviews at **2 rounds** (R1 audit → R2 fix verification; **3 rounds hard ceiling** only if R2 reveals a genuinely new defect in core physics/math/Lean/leakage). If core physics/math/Lean code has **not changed across 2 consecutive rounds** and remaining findings live solely in receipt-validator/serialization/harness code, **STOP red-teaming immediately**, record minor notes, lock the commit, and run the experiment (or escalate to the human).
+- **AI-assisted reviewers — audit reachable science only:** Do NOT raise `P0`/`P1` blockers from impossible hand-edited JSON counterexamples (`1e-200` synthetic underflow, hand-forged asymmetric Grams, impossible inner products) that cannot be produced by running the locked code. Every `P0`/`P1` blocker must be reachable from actual execution of the physics/math/Lean proof, causal controls, split seals, or summary math; defensive receipt-validator edge cases are non-blocking `P2` notes at most.
+- **Hard round cap & stop-spinning circuit breaker:** Cap pre-run AI-assisted adversarial reviews at **2 rounds** (R1 audit → R2 fix verification; **3 rounds hard ceiling** only if R2 reveals a genuinely new defect in core physics/math/Lean/leakage). If core physics/math/Lean code has **not changed across 2 consecutive rounds** and remaining findings live solely in receipt-validator/serialization/harness code, **STOP red-teaming immediately**, record minor notes, lock the commit, and run the experiment (or escalate to the human).
 
 ---
 

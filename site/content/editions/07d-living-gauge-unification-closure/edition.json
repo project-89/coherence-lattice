@@ -14,6 +14,18 @@
       "path": "papers/07d_living_coupling_5d_hmc_anisotropy_unification/main.pdf"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "Snapshot counts and commit pin",
+        "body": "This edition preserves the 44-page manuscript at pinned source revision b107e4a45. Paper 07D cites Module 84 and EXP-LP-083/084 at 6593cd1e3, the 121-run audit at a952c2ec4, Module 85/EXP-LP-085 at 69b7e4e90, Module 87/EXP-LP-087 at 756f7bf69, Modules 88–89 at 82b637056, and later Modules 90–91 receipts; these modules and receipts postdate b107e4a45, which is not reachable in the shallow Foundation checkout. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The pinned revision is unchanged and the PDF is preserved verbatim."
+      },
+      {
+        "heading": "Module 90 declaration-count convention",
+        "body": "Paper 07D states that Module 90 reports 4 exported theorem declarations; the same Lean source contains 28 public theorem/lemma declarations (4 theorem + 24 lemma) and 3 registered Rung-2 registry nodes. Counts follow the module convention (exported theorems vs. all public theorem/lemma declarations) and do not alter registry node counts."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "b107e4a45",

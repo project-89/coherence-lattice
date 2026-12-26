@@ -18,7 +18,7 @@ const QUICK_STARTS = [
   { kind: 'pages', badge: 'Track 0', title: 'Advanced Math Class (13 Modules)', sub: 'Interactive physics & geometry primers from harmonographs to Lean 4', url: '/curriculum/' },
   { kind: 'pages', badge: 'Track 1', title: 'The Core Law (Foundations)', sub: 'Oscillators, Coherence Capital, CLR, Arrow of Coherence & Memory Basins', url: '/foundations/' },
   { kind: 'pages', badge: 'Track 2', title: 'Zero-NN Analytical Manifold', sub: 'Platonic Rotation, Nematic Lohe, Causal Steering & R3D Chemistry', url: '/manifold/' },
-  { kind: 'pages', badge: 'Track 3', title: 'Transformer Anatomy, FoldCore & LoheCore', sub: 'Sphere shell, Fold-KV M7+M8, Gate 18 portable memory & LoheCore ledger', url: '/lohecore/' },
+  { kind: 'pages', badge: 'Track 3', title: 'Transformer Anatomy, FoldCore & LoheCore', sub: 'Sphere shell, Fold-KV M5–M8 (corrected labels), Gate 18 portable memory (Test 1 only; Test 2 negative) & LoheCore pending receipts', url: '/lohecore/' },
   { kind: 'pages', badge: 'Track 4', title: 'Living Mind & Geometry of Consciousness', sub: 'Adaptive dK/dt dynamics, holonomy, C1–C5 criteria & 18-organ organism', url: '/mind/' },
   { kind: 'pages', badge: 'Track 5', title: 'Toward Gravity, Matter & Cosmology', sub: 'Candidate lattice physics framework (Tiers A–D), acoustic metamaterials & Tier-D archive', url: '/physics/' },
   { kind: 'lean', badge: 'Lean 4', title: 'Foundation Lean 4 Proof Explorer', sub: 'Interactive constellation, keystone spine & searchable kernel-checked registry', url: '/lean/explorer.html' },

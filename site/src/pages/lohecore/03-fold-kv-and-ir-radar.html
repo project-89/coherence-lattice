@@ -4,7 +4,7 @@
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
   "subtitle": "Which clock hands survive an average?",
-  "description": "Change the block size to see the exact boxcar response. Compare indexing strategies and check recorded long-context results.",
+  "description": "Change the block size to see the exact boxcar response. Compare indexing strategies and check recorded long-context results, with corrections for M5–M8 and knife-edge scope.",
   "wide": false,
   "prev": { "label": "Ch 02: Spectral Collapse & Bundle", "href": "/lohecore/02-spectral-collapse-and-bundle.html" },
   "next": { "label": "Ch 04: Gate 18 Portable Memory", "href": "/lohecore/04-gate18-portable-memory.html" },
@@ -215,9 +215,22 @@
           <td><strong>Anderson-IPR Rare-Fact Locking</strong></td>
           <td><span class="status-pill falsified">FALSIFIED (RETIRED)</span></td>
           <td>Qwen3-8B energy-matched low-IPR mask $+4.498$ $\Delta$CE vs high-IPR $+0.463$ $\Delta$CE</td>
-          <td>Permanently retired across Gates 2 &amp; 3; knife-edge lossy KV phase boundary also refuted ($0/6$ flips, G4 AUC $0.6167$).</td>
+          <td>Permanently retired across Gates 2 &amp; 3. The knife-edge report is an <strong>unresolved limited negative</strong>, not a verified refutation: the internal 2026-09-22 review rates its pipeline <code>NOT USEFUL</code>/probably defective and recommends shelving it; validation is $n=26$ (20 positive / 6 negative), G4 AUC $0.6167$ (bootstrap CI ≈$[0.32,0.89]$), free-confidence AUC $0.742$ beats the probe, G3 is degenerate, R4/R5 are classifier-contingent, only 4 resistant samples are clean, and there is no $g=1$ identity control.</td>
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Measurement corrections · M5–M8 and knife-edge scope (2026-12-25)</span>
+    <strong>The LoheCore measurement registry is being corrected against receipts and the internal 2026-09-22 review. Do not cite the superseded summaries.</strong>
+    <ul>
+      <li><strong>M5 (CLR mixed-bit KV quantization):</strong> the claimed 2.4 bits / 85% KV savings is corrected to <strong>3.29 bits (3.47 with norms)</strong>; the project's own uniform 4-bit baseline scores better than every CLR configuration on the ablation table (the 32.7% degradation reduction survives only at 2.0 bits).</li>
+      <li><strong>M6 (weight quantization):</strong> the Gemma 4 26B <strong>v12 checkpoint is corrupted</strong>; v12 size (11.33 GiB), decode speed (49 tps), and weight-quantization quality claims are invalid pending re-measurement on a valid build.</li>
+      <li><strong>M7 (O(log T) Fold-KV):</strong> the old "stock ceiling 6/9" was a <strong>pre-refactor unfold run relabeled as stock</strong>; every measured v12 stock run scores <strong>9/9</strong>, and the current v12 unfold also scores 9/9 (equal to stock). base26b ties at 5/9 but misses different needles. Decode speed and peak-RSS figures carry n=1-per-cell and contention caveats; Gemma 4 hybrid folds only 5/30 global layers, and contiguous B=256 trees dilute short needles.</li>
+      <li><strong>M8 (architecture-aware IR-Radar + KIVI unfold):</strong> for Gemma 4 26B 16K global k=8, the reported <strong>90% SDEC is the exact_full_kv baseline; the folded/probe arm is 65% SDEC</strong>. Llama-3.1-8B 16K content-IR-box k=8 has WikiText NLL <strong>0.10121</strong>, not the quoted +0.0133 (that number belongs to a sibling arm). The Qwen3-30B-A3B 16K k=16 KIVI arm is <strong>absent from the receipts</strong> and cannot be cited as measured (the separate Gate 16B Qwen3-30B-A3B retrieval tie remains its own record).</li>
+      <li><strong>Knife-edge report:</strong> "11 Refuted" and "Detection ≡ Shadow Decode" are withdrawn. The archived report is an unresolved limited negative with errata; public receipts and pre-registration files are unavailable.</li>
+    </ul>
+    <p class="no-indent" style="margin-bottom:0;font-size:0.9em;">Gate 18's 198/200 (99.0%) Top-1 result is <strong>Test 1 only</strong>; Gate 18 also contains a confirmed negative Test 2 (16K lazy-JIT Q→chunk: exact 16K 30/30 vs all 7 retrieval arms 0–5/30, Model B native radar 0/30). See Chapter 4.</p>
   </div>
 </section>

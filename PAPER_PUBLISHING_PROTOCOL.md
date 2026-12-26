@@ -21,11 +21,15 @@ The current registry is the directory `site/content/editions/` in the portal rep
 | `project-89/coherence-llm` | `main` | `papers/<name>/` including new FoldCore work |
 | `project-89/llama.cpp-fold` | `fold-kv` | `papers/<name>/` |
 
-The original `coherence-compression` material stays frozen. Archived manuscripts predate this process. Their records identify a source document, credit, scope and copy hash, with a null formal publication status. Peer review and release dates cannot be inferred from their place in the archive. A findings report can be shared while a longer article remains private.
+The original `coherence-compression` material stays frozen. Archived manuscripts predate this process. Their records identify a source document, credit, scope and copy hash, with a null formal publication status. Independent human peer review and release dates cannot be inferred from their place in the archive. Retained model-audit labels (for example “Cold Adversarial Referee” or a model `PASS`) are author-commissioned AI-assisted reviews when no independent human review record exists, and editorial notices must disclose that fact. A findings report can be shared while a longer article remains private.
 
 ### What approval means
 
 The owner reviews scope, consent, credit, release rights and evidence in the source repository. An approved manuscript can be a preprint. Journal acceptance, mathematical proof, an audited measurement and an informative failure are different statements. Each finding carries the appropriate evidence label. Include the most important negative result in ordinary language.
+
+**Review kinds and independence.** Independent human peer review is external, not commissioned or controlled by the authors, and must not be simulated by a language model. An AI-assisted audit — including a model panel or an author-compiled summary — is internal/author-commissioned unless proven otherwise; it must name the model and version, role, prompt/context and independence limits. A model `PASS`, `R3-Accept`, `Fable-Audited`, or “four independent panels” label is an AI-review label, never journal acceptance or human peer review. Journal acceptance requires the external journal/editor decision (venue, date, decision reference/DOI) and may not be inferred from an AI pass. A `NO-GO` or `HELD` review cannot count toward `status: accepted` or `published`, nor support a `MEASURED (Audited)` claim.
+
+**Archived editions.** Retained source wording such as “Cold Adversarial Referee” or model `PASS` labels must be qualified in editorial notices as author-commissioned AI-assisted review unless a public independent human review record exists. Papers with no public audit record — including `platonic-rotation` and `pure-physics-low-ppl-text-geometry` — must not be described as independently audited or promoted to `MEASURED (Audited)`.
 
 Only put **public material** in an eligible record. Files outside its declared document, PDF and figures stay with the owner. File paths, names, review summaries, reference hashes and the public text of the manifest are visible. Use `status: "draft"`, `"held"`, `"embargoed"`, `"private"`, `"unverified"` or `publish: false` for work awaiting release. The scanner skips held directories and rejects files marked as drafts in an approved reading copy. Keep sensitive drafts outside public repositories too. A private portal preview cannot undo an upstream disclosure.
 
@@ -51,7 +55,8 @@ For a new submission, commit the manuscript, `paper.json`, the reproduction inst
     { "name": "Michael Sharpe", "github": "project-89", "orcid": "", "roles": ["author"] }
   ],
   "contributors": [
-    { "name": "Contributor Name", "github": "handle", "roles": ["peer_reviewer", "verifier"] }
+    { "name": "Contributor Name", "github": "handle", "roles": ["verifier"] },
+    { "name": "Claude Fable 5.2", "roles": ["ai_auditor"] }
   ],
   "lean_theorems": [
     "Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint"
@@ -61,7 +66,20 @@ For a new submission, commit the manuscript, `paper.json`, the reproduction inst
     { "path": "results/example_receipt.json", "sha256": "..." }
   ],
   "audits": [
-    { "round": "R1", "reviewer": "Independent Cold Referee", "verdict": "ACCEPT", "path": "audits/r1.md" }
+    {
+      "round": "R1",
+      "reviewer": "Claude Fable 5.2 (effort=high)",
+      "kind": "automated-model-audit",
+      "independence": "automated / internal record — NOT independent human peer review",
+      "model": "claude-fable-5-2",
+      "reviewer_model": "claude-fable-5-2 (effort=high)",
+      "prompt": "audits/prompts/r1_panel.md",
+      "prompt_sha256": "<64-hex SHA-256 of prompt bytes>",
+      "provenance": ["prompt: audits/prompts/r1_panel.md", "prompt_sha256: <64-hex>", "claude-fable-5-2 --effort high"],
+      "reviewed_manuscript_sha256": "<64-hex SHA-256 of the exact manuscript bytes reviewed>",
+      "verdict": "PASS",
+      "path": "audits/r1.md"
+    }
   ],
   "pdf": "main.pdf",
   "interactive_lab": "/labs/the-platonic-manifold/",
@@ -71,28 +89,51 @@ For a new submission, commit the manuscript, `paper.json`, the reproduction inst
 }
 ```
 
+### Review provenance fields and enforcement
+
+Every new or updated `audits[]` entry must identify who reviewed what bytes and under what independence. Missing or malformed metadata makes the entry invalid, and an invalid entry cannot support `accepted`, `published`, or `MEASURED (Audited)`. Legacy records without explicit metadata are classified conservatively as internal/automated records — never independent human peer review — and cannot support those labels unless the metadata is completed.
+
+- `kind` (reviewer kind) — `human-peer-review` (a person, independent external), `automated-model-audit` / `ai-model-audit` (single model run or named panel), or `author-compiled-summary` (provenance only, never an approval). Legacy records may use a descriptive `reviewer` string, but new submissions must set `kind` explicitly.
+- `independence` — `independent` or `external` (not commissioned or controlled by the authors; normally human peer review) or `author-commissioned / internal — NOT independent human peer review` (including AI-assisted audits and model panels). Do not call an author-commissioned model audit an “independent referee”.
+- `model` / `reviewer_model` — exact model name/version/effort and panel composition for AI reviews; `null` or empty only for human reviews. Required for automated/model audits.
+- `prompt` — repository-relative path to the exact prompt/context file, or an explicit description when no file is committed; required for AI-assisted reviews.
+- `prompt_sha256` — SHA-256 of the prompt bytes when `prompt` is a committed file; required for AI-assisted reviews. It may also be echoed in `provenance`.
+- `provenance` — string or array of strings recording the prompt/context source, role, model invocation and independence limits (recommended for every automated audit).
+- `reviewed_manuscript_sha256` (alias `reviewed_sha256`) — SHA-256 of the exact manuscript bytes reviewed. It must equal the SHA-256 of the current `manuscript` file recorded for that edition/revision; a review of older bytes does not cover later bytes. If a PDF is the reviewed artifact, record its SHA-256 alongside the manuscript binding.
+- `verdict` — begins with `PASS`, `REVISE`, `NO-GO`, `HELD`, `HONEST_NULL`, or `FALSIFIED / RETIRED` (additional detail may follow).
+- `path` — committed verbatim review file under the paper directory.
+
+Enforcement rules:
+
+1. **Hash binding.** `status: "accepted"` or `"published"` requires at least one completed review whose `reviewed_manuscript_sha256` matches the current manuscript bytes. If the manuscript changes after review, keep the old audit under its old hash and add a new review; the old review cannot be reused for the new bytes.
+2. **NO-GO / HELD / unresolved REVISE.** If any review bound to the current bytes is `NO-GO`, `HELD`, or an unresolved `REVISE`, the record must remain `preprint`, `held`, or `unverified`; it cannot be `accepted` or `published`. A `NO-GO`/`HELD` audit never counts as acceptance or publication.
+3. **Journal acceptance vs AI pass.** A journal/conference acceptance or publication claim requires the external editor decision (venue, date, decision reference/DOI) and may never be inferred from an AI-assisted `PASS`, `R3-Accept`, `Fable-Audited`, or model-panel label. Only an owner-approved record may use `accepted`/`published`, and never when a `NO-GO`/`HELD` review is bound to the current bytes.
+4. **Roles.** Reserve `peer_reviewer` for independent human peer review; use `ai_auditor` / `ai_panel` for model reviews, `author_summary` for author-compiled notes, and `verifier` for reproducible replication/counterexample checks. Do not assign `peer_reviewer` to a language model.
+5. **Audited tier.** `MEASURED (Audited)` requires a public audit record with the metadata above bound to the reviewed bytes. Papers without a public audit record — including `platonic-rotation` and `pure-physics-low-ppl-text-geometry` — must not be labeled `MEASURED (Audited)` or described as independently audited.
+
 ### Validation and publication
 
-Use a stable lowercase kebab-case slug, an ISO date and the exact case of the registered repository. Use `preprint`, `accepted` or `published` only after owner approval. The same source directory keeps the same URL across revisions. Unrelated software commits leave the paper revision intact.
+Use a stable lowercase kebab-case slug, an ISO date and the exact case of the registered repository. Use `preprint`, `accepted` or `published` only after owner approval and after the review-provenance/hash checks above; `preprint` is the default for an owner-approved public manuscript without external acceptance. The same source directory keeps the same URL across revisions. Unrelated software commits leave the paper revision intact.
 
 - The default source is `MANUSCRIPT.md`, `main.tex`, `paper.md`, `GEOMETRY_OF_CONSCIOUSNESS.md` or `paper.tex` in that order. Set `manuscript` explicitly if filenames differ. Submit a ready-to-read PDF with TeX when available. The portal never compiles submitted TeX.
 - `manuscript` and `pdf` are filenames in the paper directory. `audits[].path` and an optional `figures` array (for example `["figures/curve.png"]`) resolve relative to that same directory. Local PNG, JPEG and WebP files can appear in the reader. Remote images stay unloaded. `interactive_lab` must resolve to an existing portal lab.
-- `reproducer` and `receipts[].path` resolve from the repository root. Include at least one receipt with the SHA-256 of the original file. Paths must be regular committed files. Include named authors with roles, review details for measured results and proven declaration names for Lean claims. Use empty arrays for fields without entries. The portal reads files as data. It never runs a submitted reproducer or treats a matching hash as replication.
+- `reproducer` and `receipts[].path` resolve from the repository root. Include at least one receipt with the SHA-256 of the original file. Paths must be regular committed files. Include named authors with roles, complete audit metadata with current-bytes hash binding for measured results, and proven declaration names for Lean claims. Use empty arrays for fields without entries. The portal reads files as data. It never runs a submitted reproducer or treats a matching hash as replication.
 - Preserve negative results, failed runs, corrections and competing explanations. A reviewer can request a correction or explicit withdrawal. A missing source, branch change or subsequent private draft cannot silently remove a public record.
 
 ---
 
-## 3. Collaborative Peer Review & GitHub Branch/PR Ingestion Pipeline
+## 3. Collaborative Review, Audit & GitHub Branch/PR Ingestion Pipeline
 
 Send a paper change, replication or review directly to the repository that owns the paper. Submit site changes to `coherence-lattice/site/`. The research maintainers review the evidence. You can contribute with or without an agent or a Green Loom mission.
 
 If you want a question to work on, browse the [Green Loom mission board](https://github.com/orgs/project-89/projects/6). A short source check can stay in one issue comment. If it leads to a public PR, link the two in both directions. Keep the evidence and formal contributor roles with the paper. Use [Green Loom’s review guide](https://github.com/project-89/green-loom/blob/main/CONTRIBUTING.md) to record the outcome, agreed credit and next question on the mission issue. Never link private material from a public issue.
 
 ### Contribution Types Supported
-1. **Open Peer Review / Audit PR:** Add a verbatim review file under `papers/<slug>/audits/`, append an entry to `audits[]` and `contributors[]` (`role: "peer_reviewer"`) in `paper.json`, and open a PR.
-2. **Independent Replication / Counterexample PR:** Add a clean reproduction script + JSON receipt (with SHA-256) and update `receipts[]` + `contributors[]` (`role: "verifier"`). Reproducible falsifications receive equal prominence and credit.
-3. **New Paper Submission PR:** Create `papers/<slug>/` with `paper.json`, `MANUSCRIPT.md` / `main.tex`, runnable `reproduce.py`, raw receipts, and honest-negative section following [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md).
-4. **Explorable Explanation / Visual / Curriculum PR (`coherence-lattice/site/`):** Add a Tier-2 curated page (`site/content/papers/<slug>.json`), interactive visual component, or `/learn/` module without modifying core scientific manuscripts.
+1. **Open Human Peer Review PR:** Add a verbatim independent human review file under `papers/<slug>/audits/`, append an entry to `audits[]` with `kind: "human-peer-review"` and `independence: "independent"`, add the reviewer to `contributors[]` with `role: "peer_reviewer"`, and open a PR.
+2. **AI-Assisted Audit PR:** Add a verbatim model/panel review under `papers/<slug>/audits/`, append an entry to `audits[]` with `kind: "automated-model-audit"`, `independence` marked internal/NOT independent human peer review, `model`/`reviewer_model`, `prompt`, `prompt_sha256`, `provenance` and `reviewed_manuscript_sha256`, and record the model in `contributors[]` with `role: "ai_auditor"` (never `peer_reviewer`). A model `PASS` is not journal acceptance.
+3. **Independent Replication / Counterexample PR:** Add a clean reproduction script + JSON receipt (with SHA-256) and update `receipts[]` + `contributors[]` (`role: "verifier"`). Reproducible falsifications receive equal prominence and credit.
+4. **New Paper Submission PR:** Create `papers/<slug>/` with `paper.json`, `MANUSCRIPT.md` / `main.tex`, runnable `reproduce.py`, raw receipts, audit metadata and honest-negative section following [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md).
+5. **Explorable Explanation / Visual / Curriculum PR (`coherence-lattice/site/`):** Add a Tier-2 curated page (`site/content/papers/<slug>.json`), interactive visual component, or `/learn/` module without modifying core scientific manuscripts.
 
 ### From an approved commit to a review copy
 
@@ -121,9 +162,9 @@ npm --prefix site run build
 npm --prefix site test
 ```
 
-Staging writes proposed files in `site/content/editions/`. Review them on a portal PR. The central build validates local hashes even on a shallow checkout. The source verification command also compares the edition against the original commit, including declared receipts, when available. Use `npm --prefix site run papers:verify` with all sources to check the entire archive. Run `npm --prefix site run qa:papers` against the built portal with the QA dependencies installed to check the reading links and agent prompts. The interactive essay and major-discovery slot are editorial choices requiring a separate review.
+Staging writes proposed files in `site/content/editions/`. Review them on a portal PR. Check that every `audits[]` entry carries `kind`, `independence`, `model`/`reviewer_model`, `prompt`, `prompt_sha256`, `provenance` and `reviewed_manuscript_sha256` as applicable; verify `reviewed_manuscript_sha256` matches the current manuscript bytes; and verify `accepted`/`published` is refused whenever a current-bytes review is `NO-GO`, `HELD`, or unresolved `REVISE`. The central build validates local hashes even on a shallow checkout. The source verification command also compares the edition against the original commit, including declared receipts, when available. Use `npm --prefix site run papers:verify` with all sources to check the entire archive. Run `npm --prefix site run qa:papers` against the built portal with the QA dependencies installed to check the reading links and agent prompts. The interactive essay and major-discovery slot are editorial choices requiring a separate review.
 
-The older manuscripts keep their original wording, even when later work changed our interpretation. In a reading copy, put editorial qualifications above the source and link to later corrections. The page checks count terminology and claim matches in an annotated historical quotation separately from the portal’s own words. This requires a matching original document hash, exact rendered text and a visible reading note. Current submissions, introductions, captions and evidence summaries go through the standard editorial checks.
+The older manuscripts keep their original wording, even when later work changed our interpretation. In a reading copy, put editorial qualifications above the source and link to later corrections. Where an archived manuscript or manifest calls a model audit an “independent”/“Cold Adversarial Referee” or prints model `PASS` labels with no public human peer-review record, the editorial notice must disclose that it was an author-commissioned AI-assisted review (name the model/role if known), not independent human peer review or journal acceptance. Do not promote an archival paper with no public audit record to `MEASURED (Audited)` or “independently audited”. The page checks count terminology and claim matches in an annotated historical quotation separately from the portal’s own words. This requires a matching original document hash, exact rendered text and a visible reading note. Current submissions, introductions, captions and evidence summaries go through the standard editorial checks.
 
 Keep software pin changes separate when possible. For a gitlink update use `make site-all` with the exact pinned checkouts, `make site-check`, `node site/scripts/verify_paper_sources.mjs` and `make site-qa`. Preserve the new gitlinks and generated bundles together.
 

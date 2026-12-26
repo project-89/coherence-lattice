@@ -15,6 +15,24 @@
       "public": "/papers/07a-living-5d-gauge-flavor-slabs.pdf"
     }
   ],
+  "editorial": {
+    "status_label": "Preliminary physics proposal · 287 public theorem/lemma declarations across 9 modules (38 registered registry nodes) · 0 sorry · 28 pp.",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "Snapshot counts and commit pins",
+        "body": "This edition pins source revision b107e4a45, while the manuscript cites commit b806d6c99 and describes 287 theorems embedded inside a 3,203-declaration corpus at Foundation b107e4a45. Those counts conflict across records (3,203, 3,292 after Paper 07A–07D, and the current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 eft_interface_bridged nodes; 3,918 proven + 1 legacy assumed K_BKT, 0 sorry), and the cited commits are not reachable in the shallow checkout. The 287 figure counts public theorem/lemma declarations across 9 direct modules, not registry nodes: those modules carry 38 registered registry nodes, e.g. CliffordMotherPrimitive has 117 public declarations but 6 registered nodes. The pinned source revision is preserved and the PDF is preserved verbatim."
+      },
+      {
+        "heading": "Internal AI review labels, not journal acceptance",
+        "body": "The labels 'R3-Accept' and 'Fable-Audited 0B/0M/0m' denote internal AI-review runs (four internal claude-fable-5-2 panel runs were on the 172-page companion version; the published Paper 07 PDF is 175 pages; no panel transcripts or receipts are included in the public archive). They are not journal acceptance or independent human peer review."
+      },
+      {
+        "heading": "Alpha_EM inverse systematic spread",
+        "body": "The headline 8.45–14.0% systematic spread for hopping-shifted α_EM^-1(0) excludes Δβ_h screening; including Δβ_h gives 17.8–19.9%."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0 (R3-Accept)",

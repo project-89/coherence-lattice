@@ -162,7 +162,7 @@ export const FRAMING_LINT_UNIT_CASES = {
     'On 203 name-bearing train prompts, purely 2D molecular graphs steer 5 frozen recipient LLMs at 34.68%.',
     '2nd-order Nematic Lohe correlates at r = 0.776 with 400-epoch SGD InfoNCE Gram matrices without training any neural network.',
     'On Pythia-410M (a frozen dK/dt = 0 substrate), Arm B saturates between 0.3B and 4B tokens.',
-    'In d411, the exponential eligibility trace decays to 24.5% by Δ=32, trailing BPTT_Ref (96.25%) — confirming falsification.',
+    'In d411 v3, the exponential eligibility trace decayed to 24.5% by Δ=32, trailing BPTT_Ref (96.25%); the confirmatory v4 redesign on fresh seeds 641–660 reversed this to CONFIRMED on all three rungs.',
     'A living lattice has dK/dt ≠ 0, updating online in < 1 ms with zero retraining.',
     'The neural-network-free R3D v0 engine computes exact Debye electron-density spectra with zero training.',
   ],
@@ -469,10 +469,10 @@ export function currentGroundTruthMetrics(rootDir) {
 // nav/sidebar) repeat chapter labels without making substantive claims; both
 // exemptions are applied in the route extraction below.
 export const HONEST_DISCLOSURES = [
-  { id: 'D01_d411', scope: '/mind/', anchorRe: /\bd411\b/i, statusRe: /(?:falsified|decays?\s+to\s+chance|24\.5%|0\.75)/i },
+  { id: 'D01_d411', scope: '/mind/', anchorRe: /\bd411\b/i, statusRe: /(?:\bCONFIRMED\b)/i },
   { id: 'D02_H7', scope: '/manifold/', anchorRe: /\bH7\b/, statusRe: /(?:retired|killed|0\.4624)/i },
   { id: 'D03_E7a', scope: '/manifold/', anchorRe: /\bE7a\b/, statusRe: /(?:fail|inconclusive|0\.87\s*%|underpowered)/i },
-  { id: 'D04_Gate19C', scope: '/lohecore/', anchorRe: /Gate\s*19C/i, statusRe: /(?:fail|3\/11|unsupported|retired|held|on\s+hold|missed\s+its\s+targets)/i },
+  { id: 'D04_Gate19C', scope: '/lohecore/', anchorRe: /Gate\s*19C/i, statusRe: /(?:fail|3\/11|unsupported|retired|held|on[_ ]hold|pending[_ ]receipts|missed\s+its\s+targets)/i },
   { id: 'D05_E7c2', scope: '/manifold/', anchorRe: /(?:H-?E7c\.2|classcent|41\.01\s*%)/i, statusRe: /(?:fail|inconclusive|label-informed)/i },
   { id: 'D06_E6_scope', scope: '/manifold/', anchorRe: /\b(?:answer-class|Z_quant)\b/i, statusRe: /(?:Null\s*\(c\)|24\.84\s*%|scope[sd]?|ceiling|shared)/i },
   { id: 'D07_GoC_neg', scope: '/mind/', anchorRe: /(?:GPT-2|C3''|Arm\s*B)/i, statusRe: /(?:negative|failed|struck|saturates|dK\/dt\s*=\s*0)/i },
@@ -544,6 +544,16 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
           errs.push(`meta.total_combined_assumed=${d.meta.total_combined_assumed} !== assumed nodes=${actualAssumed}`);
         }
         if (d.meta.file_count !== d.modules.length) errs.push(`meta.file_count=${d.meta.file_count} !== modules.length=${d.modules.length}`);
+        if (isObject(d.meta.conditional_imports)) {
+          const actualWithImports = d.nodes.filter(
+            (n) => n.kind === 'proven' && Array.isArray(n.imports) && n.imports.length > 0
+          ).length;
+          if (d.meta.conditional_imports.proven_with_imports_metadata !== actualWithImports) {
+            errs.push(
+              `meta.conditional_imports.proven_with_imports_metadata=${d.meta.conditional_imports.proven_with_imports_metadata} !== ${actualWithImports}`
+            );
+          }
+        }
         const uniqueModulePaths = new Set(d.modules.map((m) => m && m.path)).size;
         if (uniqueModulePaths !== d.modules.length) errs.push(`modules[].path unique=${uniqueModulePaths} !== modules.length=${d.modules.length}`);
       } else {
@@ -695,8 +705,51 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     }
 
     const lg19 = d.lohecore_gate19;
-    if (!lg19 || lg19.spinout_status !== 'HELD_PENDING_GATE19F') {
-      errs.push(`lohecore_gate19.spinout_status=${lg19?.spinout_status} !== HELD_PENDING_GATE19F`);
+    if (!lg19 || lg19.spinout_status !== 'ON_HOLD_PENDING_RECEIPTS') {
+      errs.push(`lohecore_gate19.spinout_status=${lg19?.spinout_status} !== ON_HOLD_PENDING_RECEIPTS`);
+    }
+    if (!isSmoke) {
+      if (lg19?.receipt_status !== 'NO_PUBLIC_RECEIPTS_IN_CHECKOUT') {
+        errs.push(`lohecore_gate19.receipt_status=${lg19?.receipt_status}`);
+      }
+      const unresolved = Array.isArray(lg19?.unresolved_gates) ? lg19.unresolved_gates.join(',') : '';
+      for (const g of ['19F', '20B', '23A', '23B']) {
+        if (!unresolved.split(',').includes(g)) errs.push(`lohecore_gate19.unresolved_gates missing ${g}`);
+      }
+      if (typeof lg19?.unresolved_note !== 'string' || !/no public receipts/i.test(lg19.unresolved_note)) {
+        errs.push('lohecore_gate19.unresolved_note missing no-public-receipts disclosure');
+      }
+      const opusAudit = d.mechanisms?.opus_pass4_gate19c_audited;
+      if (opusAudit?.lohecore_spinout_status !== 'ON_HOLD_PENDING_RECEIPTS') {
+        errs.push(`mechanisms.opus_pass4_gate19c_audited.lohecore_spinout_status=${opusAudit?.lohecore_spinout_status}`);
+      }
+      if (opusAudit?.receipt_status !== 'NO_PUBLIC_RECEIPTS_IN_CHECKOUT') {
+        errs.push(`mechanisms.opus_pass4_gate19c_audited.receipt_status=${opusAudit?.receipt_status}`);
+      }
+      if (!Array.isArray(d.gate_18?.notes) || !d.gate_18.notes.some((n) => /Test 2/i.test(String(n)) && /negative/i.test(String(n)))) {
+        errs.push('gate_18.notes missing Test-2 negative disclosure');
+      }
+      const byId = Object.fromEntries((d.mechanisms?.items || []).filter((x) => x && x.id).map((x) => [x.id, x]));
+      const m5 = byId.M5?.key_metrics;
+      if (!near(m5?.avg_kv_bits, 3.29, 1e-9)) errs.push(`mechanisms.M5.avg_kv_bits=${m5?.avg_kv_bits}`);
+      if (!near(m5?.avg_kv_bits_with_norms, 3.47, 1e-9)) errs.push(`mechanisms.M5.avg_kv_bits_with_norms=${m5?.avg_kv_bits_with_norms}`);
+      if (m5?.beats_uniform_4bit !== false) errs.push(`mechanisms.M5.beats_uniform_4bit=${m5?.beats_uniform_4bit}`);
+      if (byId.M6?.invalid !== true || byId.M6?.status !== 'INVALID') {
+        errs.push(`mechanisms.M6 invalid status=${byId.M6?.status}/${byId.M6?.invalid}`);
+      }
+      if (byId.M7?.key_metrics?.needle_exact_vs_stock_ceiling !== '9/9 vs 9/9 on current v12 build (pre-refactor unfold 6/9 was mislabelled stock; base26b 5/9)') {
+        errs.push(`mechanisms.M7.needle_exact_vs_stock_ceiling=${byId.M7?.key_metrics?.needle_exact_vs_stock_ceiling}`);
+      }
+      const m8 = byId.M8?.key_metrics || {};
+      if (!/65% SDEC probe/i.test(String(m8.gemma4_26b_16k_global_k8)) || !/exact_full_kv baseline 90% SDEC/i.test(String(m8.gemma4_26b_16k_global_k8))) {
+        errs.push('mechanisms.M8.gemma4_26b_16k_global_k8 missing 65% probe / 90% exact-baseline split');
+      }
+      if (!/0\.10121/.test(String(m8.llama31_8b_16k_content_ir_box_k8)) || !/not \+0\.0133/.test(String(m8.llama31_8b_16k_content_ir_box_k8))) {
+        errs.push('mechanisms.M8.llama31_8b_16k_content_ir_box_k8 missing 0.10121 correction');
+      }
+      if (!/MISSING\/UNVERIFIED/.test(String(m8.qwen3_30b_a3b_16k_k16_kivi3))) {
+        errs.push('mechanisms.M8.qwen3_30b_a3b_16k_k16_kivi3 not marked MISSING/UNVERIFIED');
+      }
     }
     const prereg = lg19?.gate19c?.prereg_family;
     if (!Array.isArray(prereg) || !prereg.some((x) => x && x.prereg_pass === false)) {
@@ -855,11 +908,29 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     if (!isObject(d411)) {
       errs.push('d411 missing or not an object');
     } else {
-      if (typeof d411.status !== 'string' || !/^FALSIFIED$/i.test(d411.status)) errs.push(`d411.status=${d411.status}`);
+      if (typeof d411.status !== 'string' || !/^CONFIRMED$/i.test(d411.status)) errs.push(`d411.status=${d411.status}`);
+      if (typeof d411.verdict !== 'string' || !/^CONFIRMED$/i.test(d411.verdict)) errs.push(`d411.verdict=${d411.verdict}`);
+      if (typeof d411.v3_status !== 'string' || !/^FALSIFIED$/i.test(d411.v3_status)) errs.push(`d411.v3_status=${d411.v3_status}`);
       if (!isSmoke) {
-        if (typeof d411.verdict !== 'string' || !/^FALSIFIED$/i.test(d411.verdict)) errs.push(`d411.verdict=${d411.verdict}`);
-        const tc1Mean = at(d411, 'primary_family_tc1_tc4', 'TC1', 'mean');
-        if (!near(tc1Mean, 0.56725, 1e-9)) errs.push(`d411.primary_family_tc1_tc4.TC1.mean=${tc1Mean}`);
+        if (d411.version !== 'v4') errs.push(`d411.version=${d411.version}`);
+        if (typeof d411.audit_source !== 'string' || !d411.audit_source.includes('d411_delayed_temporal_credit_v4/audit_extract.json')) {
+          errs.push(`d411.audit_source=${d411.audit_source}`);
+        }
+        if (d411.opus_r2_signoff !== 'PASS') errs.push(`d411.opus_r2_signoff=${d411.opus_r2_signoff}`);
+        const rungVerdicts = d411.per_rung_verdicts || {};
+        for (const r of ['TEMPORAL-1', 'TEMPORAL-2', 'TEMPORAL-3']) {
+          if (rungVerdicts[r] !== 'CONFIRMED') errs.push(`d411.per_rung_verdicts.${r}=${rungVerdicts[r]}`);
+        }
+        if (!Array.isArray(d411.fresh_seeds) || d411.fresh_seeds.length !== 20 || d411.fresh_seeds[0] !== 641 || d411.fresh_seeds[19] !== 660) {
+          errs.push('d411.fresh_seeds missing 641..660');
+        }
+        if (typeof d411.v3_note !== 'string' || !/(?:one|single)\s+seed/i.test(d411.v3_note)) errs.push('d411.v3_note missing v3 one-seed explanation');
+        const tc1Mean = at(d411, 'primary_family_tc1_tc5', 'TC1', 'mean');
+        if (!near(tc1Mean, 0.594, 1e-9)) errs.push(`d411.primary_family_tc1_tc5.TC1.mean=${tc1Mean}`);
+        const tc1MeanCompat = at(d411, 'primary_family_tc1_tc4', 'TC1', 'mean');
+        if (!near(tc1MeanCompat, 0.594, 1e-9)) errs.push(`d411.primary_family_tc1_tc4.TC1.mean=${tc1MeanCompat}`);
+        const tc5Mean = at(d411, 'primary_family_tc1_tc5', 'TC5', 'mean');
+        if (!near(tc5Mean, 0.854, 1e-9)) errs.push(`d411.primary_family_tc1_tc5.TC5.mean=${tc5Mean}`);
       }
     }
     if (!isObject(d.goc_honest) || !isObject(d.goc_honest.pythia410m_armB) || !isObject(d.goc_honest.gpt2_battery_v3)) {
@@ -872,8 +943,26 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
       if (typeof struckStatus !== 'string' || !/struck|discarded/i.test(struckStatus)) {
         errs.push(`goc_honest.pythia410m_armB.c3pp_bug_struck.status=${struckStatus}`);
       }
+      if (!isSmoke) {
+        if (d.goc_honest.status !== 'HONEST_NEGATIVES_ARCHIVED') errs.push(`goc_honest.status=${d.goc_honest.status}`);
+        if (d.goc_honest.gpt2_battery_v3.status !== 'HONEST_NEGATIVE') errs.push(`goc_honest.gpt2_battery_v3.status=${d.goc_honest.gpt2_battery_v3.status}`);
+        if (d.goc_honest.pythia410m_armB.status !== 'HONEST_NEGATIVE') errs.push(`goc_honest.pythia410m_armB.status=${d.goc_honest.pythia410m_armB.status}`);
+        if (!isObject(d.goc_honest.gpt2_battery_v3.provenance) || d.goc_honest.gpt2_battery_v3.provenance.receipt !== null) {
+          errs.push('goc_honest.gpt2_battery_v3.provenance receipt must be null (no fabricated receipt)');
+        }
+      }
     }
     const alphaTiers = d.alpha_tiers || {};
+    if (!isSmoke) {
+      if (alphaTiers.scalar_bkt_legacy?.status !== 'RETIRED') {
+        errs.push(`alpha_tiers.scalar_bkt_legacy.status=${alphaTiers.scalar_bkt_legacy?.status}`);
+      }
+      for (const k of ['tier1_skeleton', 'tier2_clr_endpoint', 'tier3_conventions', 'tier4_lce']) {
+        if (alphaTiers[k]?.status !== 'RETIRED' || alphaTiers[k]?.tier !== 'FALSIFIED / RETIRED') {
+          errs.push(`alpha_tiers.${k} not marked RETIRED / FALSIFIED / RETIRED`);
+        }
+      }
+    }
     const r0 = alphaTiers.tier1_skeleton?.R0;
     const bkt = alphaTiers.tier2_clr_endpoint?.inv_alpha_bkt;
     const stat = alphaTiers.tier2_clr_endpoint?.inv_alpha_static;

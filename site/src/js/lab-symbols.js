@@ -124,7 +124,7 @@ export const labSymbols = {
     Bblock: {
       name: 'B — Cold-KV Block Size',
       pronounce: 'block size B',
-      description: 'Number of contiguous history tokens summarized by one IR centroid (B = 32 in M7+M8). Larger B shrinks hot radar memory while pushing more planes above the π/2 UV cutoff.',
+      description: 'Number of contiguous history tokens summarized by one IR centroid (B = 32 in M7+M8; M5–M8 claims carry published corrections and LoheCore Gates 19F/20B/23A/23B await public receipts — pending, not a verified hold). Larger B shrinks hot radar memory while pushing more planes above the π/2 UV cutoff.',
     },
   },
   "eq-procrustes": {

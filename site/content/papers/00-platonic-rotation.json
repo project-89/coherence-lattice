@@ -7,8 +7,8 @@
   "track": "Manifold & Zero-NN",
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/00_platonic_rotation/",
-  "status_class": "measured",
-  "status_label": "MEASURED · 99.3% TOP-1",
+  "status_class": "preliminary",
+  "status_label": "PRELIMINARY / EXPLORATORY · REPORTED 99.3% TOP-1 (UNRESOLVED)",
   "title": "The Platonic Rotation",
   "subtitle": "Constructive orthogonal alignment between independent frozen text encoders on the unit hypersphere",
   "plain_hook": "Take two models that have read the same sentences. Learn how to turn one map using some of the pairs. Can we find the matching sentences we kept aside?",
@@ -19,7 +19,7 @@
     },
     {
       "heading": "The Geometric Discovery",
-      "body": "For a pair of Google and OpenAI models, a fitted transformation found the matching sentence on the first try in 99.3% of held-out cases. Different models can share a useful part of their geometry and still disagree elsewhere."
+      "body": "For a pair of Google and OpenAI models, a fitted transformation reportedly found the matching sentence on the first try in 99.3% of 600 held-out cases. Raw scripts, embeddings, and data are absent from the pinned source revision, so the reported figures are unresolved. Different models can share a useful part of their geometry and still disagree elsewhere."
     },
     {
       "heading": "Why It Matters",
@@ -28,27 +28,27 @@
   ],
   "visual_caption": "Two independently oriented 3D constellations of meaning rotating smoothly until one rigid orthogonal turn snaps every paired landmark into alignment.",
   "pdf_url": "",
-  "tldr": "On the tested corpus, independent text encoders shared a subspace in which many paired sentences could be retrieved after alignment. A single closed-form orthogonal rotation Q* ∈ O(D) aligns Gemini-001 (768d) and OpenAI text-embedding-3-large (3072d) to 99.3% held-out top-1 retrieval inside a shared D* ≈ 109–134 subspace.",
+  "tldr": "On the tested corpus, independent text encoders reportedly shared a subspace in which many paired sentences could be retrieved after alignment. A single closed-form orthogonal rotation Q* ∈ O(D) reportedly aligns Gemini-001 (768d) and OpenAI text-embedding-3-large (3072d) to 99.3% held-out top-1 retrieval inside a shared D* ≈ 109–134 subspace. Raw scripts, embeddings, and data are absent from the pinned source revision, leaving the empirical claims unresolved; the orthogonal Procrustes optimality result is Lean-proved.",
   "metrics": [
     {
-      "label": "Held-Out Top-1 Retrieval",
-      "value": "99.3%",
-      "note": "Gemini-001 (768d) ↔ OpenAI-3-large (3072d)"
+      "label": "Reported Held-Out Top-1",
+      "value": "99.3% (unresolved)",
+      "note": "Gemini-001 (768d) ↔ OpenAI-3-large (3072d), 600 reported held-out pairs. Raw scripts, data, and embeddings are absent from the pinned source revision."
     },
     {
       "label": "Shared Intrinsic Rank D*",
       "value": "109 – 134",
-      "note": "Remaining axes carry encoder-specific noise"
+      "note": "Remaining axes carry encoder-specific noise; raw artifacts absent from the pinned source."
     },
     {
       "label": "Encoder Family Tested",
       "value": "7 Encoders",
-      "note": "Monotone centrality scaling (+0.022/decade)"
+      "note": "Nominal output dimension used as capability proxy; no CI or rank test for the scaling trend; saturation fit R²≈0.04. Pairwise zoo values are in-sample in the README and called held-out in manuscript captions — unresolved."
     },
     {
       "label": "New Metric Introduced",
       "value": "PCS",
-      "note": "Label-free Platonic Centroid Score ∈ [0, 1]"
+      "note": "Label-free Platonic Centroid Score ∈ [0, 1]; saturation extrapolation R²≈0.04."
     }
   ],
   "core_equation_id": "eq-paper-platonic-rotation",
@@ -56,10 +56,10 @@
   "core_equation_badge_class": "proven",
   "core_equation_tex": "\\begin{aligned}\n\\htmlData{symbol=Qstar}{\\htmlClass{eq-symbol op}{Q^\\star}} &= \\htmlData{symbol=argminO}{\\htmlClass{eq-symbol op}{\\arg\\min_{Q \\in O(D)}}} \\htmlData{symbol=frob_AB}{\\htmlClass{eq-symbol struct}{\\|A Q - B\\|_F}} = \\htmlData{symbol=UVt}{\\htmlClass{eq-symbol struct}{U V^\\top}}, \\\\\n\\htmlData{symbol=AtB}{\\htmlClass{eq-symbol state}{A^\\top B}} &= \\htmlData{symbol=USVt}{\\htmlClass{eq-symbol struct}{U \\Sigma V^\\top}}\n\\end{aligned}",
   "key_findings": [
-    "Single closed-form Orthogonal Procrustes rotation maps Gemini-001 to OpenAI-3-large at 99.3% held-out top-1 accuracy over 600 unseen test pairs spanning 10 domains.",
-    "Within-family scaling across BGE (small 384d → base 768d → large 1024d) climbs monotonically (0.966 → 0.988 → 0.991) toward a shared external reference.",
-    "Higher-capacity encoders are more central in the pairwise alignment graph (0.987 mean centrality) and carry lower triangle-closure residual (-0.039 per decade).",
-    "Honest scope: closed-form rotation requires paired anchors across frames; unanchored zero-shot domain swaps hit the provable K! automorphism barrier explored in Paper 01."
+    "PRELIMINARY / EXPLORATORY · A single closed-form Orthogonal Procrustes rotation reportedly maps Gemini-001 to OpenAI-3-large at 99.3% held-out top-1 over 600 test pairs spanning 10 domains. Raw scripts, embeddings, and data are absent from the pinned source revision, so the reported figure is unresolved and has no public audit record.",
+    "PRELIMINARY / EXPLORATORY · In-sample within-family encoder-zoo retrieval across BGE (small 384d → base 768d → large 1024d) rises from 0.966 to 0.988 to 0.991 toward a shared external reference. This is a three-point single-family check with no reported uncertainty, and README versus manuscript captions disagree on whether the zoo values are in-sample or held-out.",
+    "PRELIMINARY / EXPLORATORY · Encoder-zoo centrality is higher for larger nominal-dimension encoders (0.987 mean centrality) with lower triangle-closure residual (-0.039 per decade) in-sample. Nominal output dimension is only a proxy for capability, no confidence intervals or rank test are reported, and the saturation fit has R²≈0.04.",
+    "PROVEN (Lean 4) · The closed-form orthogonal Procrustes optimality result. Honest scope: the rotation requires paired anchors across frames; unanchored zero-shot domain swaps hit the provable K! automorphism barrier explored in Paper 01."
   ],
   "lean_decls": [
     "Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal",
@@ -69,6 +69,6 @@
     "label": "Open 3D Platonic Rotation Interactive Lab →",
     "href": "/manifold/01-platonic-rotation.html"
   },
-  "reproduce_cmd": "git clone --recursive https://github.com/project-89/coherence-lattice.git\ncd coherence-lattice && make init-platonic\ncd platonic-manifolds/papers/00_platonic_rotation && cat INDEX.md",
+  "reproduce_cmd": "# The pinned source revision contains paper.tex, figures, bibliography, NOTICE, INDEX and README only; scripts, data, embeddings and cached artifacts are absent.\ngit clone --recursive https://github.com/project-89/coherence-lattice.git\ncd coherence-lattice && make init-platonic\ncd platonic-manifolds/papers/00_platonic_rotation && cat INDEX.md",
   "bibtex": "@misc{sharpe2026platonic_rotation,\n  author = {Sharpe, Michael},\n  title  = {The Platonic Rotation: Constructive Alignment Between Text Embedding Models via Lohe Dynamics on the Hypersphere},\n  year   = {2026},\n  month  = {may},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/00\\_platonic\\_rotation)}\n}"
 }

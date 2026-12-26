@@ -91,16 +91,30 @@
     }
   ],
   "editorial": {
+    "status_label": "PRELIMINARY / EXPLORATORY · REPORTED 99.3% TOP-1 (UNRESOLVED)",
+    "status_class": "preliminary",
     "notices": [
       {
         "heading": "License and reuse correction",
         "body": "This archived edition is third-party work released under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/), not CC-BY-4.0. It is free for research, education, and other noncommercial use only; commercial reuse or redistribution requires a separate license from the rights holder. The archived NOTICE must be preserved with any copy: Required Notice: Copyright Imaginal Media Inc. (https://github.com/project-89/coherence-guided-dead-head-identification). Patent Pending: U.S. Provisional Application No. 64/031,983, Universal Identification of Redundant Neural-Network Components Using Phase Transition Geometry on the Unit Hypersphere, filed April 7, 2026, inventor Michael Ronald Pace Sharpe. Michael Sharpe is credited as the author; the third-party required notice and patent-pending statement are those of Imaginal Media Inc. and remain in force."
       },
       {
-        "heading": "Reproducibility correction",
-        "body": "The archived paper.tex describes a self-contained publication bundle and references scripts/crt.py, scripts/plot_all.py, scripts/reproduce_all.py, embeddings/, and data/headline_2x2.json. Those claims are not backed by the pinned source revision 3b47d7660ab53ae518f5d77b8ca8f07566ec881c of project-89/platonic-manifolds at papers/00_platonic_rotation, which contains only paper.tex, figures/, references.bib, NOTICE, INDEX.md, and README.md. The missing scripts, data, and embeddings are not available in this edition either. All source bytes in this archive are preserved verbatim; this notice records the discrepancy without altering the archived manuscript."
-      }
-    ]
+      "heading": "Reproducibility correction",
+      "body": "The archived paper.tex describes a self-contained publication bundle and references scripts/crt.py, scripts/plot_all.py, scripts/reproduce_all.py, embeddings/, and data/headline_2x2.json. Those claims are not backed by the pinned source revision 3b47d7660ab53ae518f5d77b8ca8f07566ec881c of project-89/platonic-manifolds at papers/00_platonic_rotation, which contains only paper.tex, figures/, references.bib, NOTICE, INDEX.md, and README.md. The missing scripts, data, and embeddings are not available in this edition either. All source bytes in this archive are preserved verbatim; this notice records the discrepancy without altering the archived manuscript."
+    },
+    {
+      "heading": "Encoder-zoo in-sample versus held-out labels are unresolved",
+      "body": "The archived README labels the encoder-zoo pairwise retrieval table (top-1 0.991–0.939) in-sample, while the manuscript's Figure zoo caption presents the same values as held-out paired retrieval. The pinned source revision contains no scripts, data, or embeddings (see Reproducibility correction), so neither the encoder-zoo values nor the reported 99.3% held-out top-1 over 600 pairs can be recomputed from the archive. This portal treats the encoder-zoo values as in-sample/unresolved and records the empirical headline as reported rather than audited."
+    },
+    {
+      "heading": "Capability-scaling claim is exploratory and limited",
+      "body": "The capability-to-convergence claim rests on only 7 text encoders. Capability is represented by nominal output dimension as a proxy, no confidence intervals or rank tests are reported for the scaling trend, and the saturation fit to PCS versus nominal dimension reaches only R² ≈ 0.04. The README's claims that convergence is 'monotone with capability' and that this is 'the most direct test of PRH-capability published on text embedders' overstate a small, single-family (BGE: 3 points) and in-sample set of trends. Treat the scaling claim as preliminary/exploratory."
+    },
+    {
+      "heading": "No public audit record for the archived MEASURED (Audited) label",
+      "body": "The archive card previously applied the label MEASURED (Audited), but no public audit report, preregistration, or independent verification record for this paper is available in the public archive. The card is downgraded to PRELIMINARY / EXPLORATORY with the reported 99.3% top-1 marked unresolved."
+    }
+  ]
   },
   "archive": {
     "kind": "Manuscript",

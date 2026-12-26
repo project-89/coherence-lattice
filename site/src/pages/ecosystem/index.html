@@ -65,6 +65,11 @@
   <div id="eco-repo-grid" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;" aria-live="polite">
     <div class="pillar-card">Loading live submodule registry from <code>data/ecosystem_sync.json</code>&hellip;</div>
   </div>
+
+  <div class="flag-callout">
+    <span class="flag-label">Data corrections and pending receipts (2026-12-25)</span>
+    <strong>LoheCore is pending evidence, not a verified hold or negative closure.</strong> Public records stop at Gates 19C–19E; the internal label <code>HELD_PENDING_GATE19F</code> and legacy “ON HOLD (Gates 19F/20B/23A)” wording are not verified receipts, and Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout. <strong>Gate 18:</strong> the 198/200 (99.0%) Top-1 result is <strong>Test 1 only</strong>; Gate 18 also includes a confirmed negative Test 2 (16K lazy-JIT Q→chunk: exact full 16K 30/30 vs all 7 retrieval arms 0–5/30, Model B native radar 0/30). <strong>M5–M8:</strong> M5 is 3.29 bits (3.47 with norms) not 2.4 bits and uniform 4-bit beats CLR; M6's Gemma 4 26B v12 checkpoint is corrupted and its figures invalid; M7's old “stock 6/9” was a pre-refactor unfold run relabeled as stock (measured v12 stock and current v12 unfold both 9/9, with speed/RSS caveats); M8's Gemma 90% SDEC is the exact_full_kv baseline (folded/probe arm 65%), Llama WT NLL is 0.10121, and the Qwen3-30B-A3B k16 arm is missing. <strong>Knife-edge:</strong> now an unresolved limited negative with errata; the internal 2026-09-22 review rates the pipeline NOT USEFUL/probably defective with no g=1 control, n=26 AUC 0.6167 CI ≈[0.32,0.89], free-confidence AUC 0.742; “11 Refuted” and “Detection ≡ Shadow Decode” are withdrawn. Machine-readable data corrections are synchronized separately in <code>ecosystem_sync.json</code> / <code>lohecore_compression.json</code>.
+  </div>
 </section>
 
 <section aria-labelledby="eco-map-heading" style="margin-top:2.2em;">
@@ -76,7 +81,7 @@
     </div>
   </div>
   <p class="no-indent" style="margin-bottom:10px;">
-    Click any row to reveal full statistical receipts and artifact pointers. Filter mapped results by repository or by evidence tier (including <strong>Falsified / Retired / Held</strong>).
+    Click any row to reveal full statistical receipts and artifact pointers. Filter mapped results by repository or by evidence tier (including <strong>Falsified / Retired / Pending Evidence</strong>).
   </p>
 
   <div class="search-bar" style="margin-bottom:10px;">
@@ -103,7 +108,7 @@
     <button type="button" class="filter-chip" data-tier="MEASURED">Measured</button>
     <button type="button" class="filter-chip" data-tier="PRELIMINARY">Preliminary / Exploratory</button>
     <button type="button" class="filter-chip" data-tier="HYPOTHESIS">Hypothesis</button>
-    <button type="button" class="filter-chip" data-tier="NEGATIVE">Falsified / Retired / Held</button>
+    <button type="button" class="filter-chip" data-tier="NEGATIVE">Falsified / Retired / Pending Evidence</button>
   </div>
 
   <div id="pm-accordion" class="pm-list" aria-live="polite"></div>
@@ -139,7 +144,7 @@ const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt
 function statusMeta(st) {
   if (st === 'pinned') return { cls: 'proven', label: 'PINNED SUBMODULE' };
   if (st === 'standalone') return { cls: 'measured', label: 'STANDALONE · PRIVATE' };
-  if (st === 'on-hold') return { cls: 'falsified', label: 'ON HOLD (GATES 19F/20B/23A)' };
+  if (st === 'on-hold') return { cls: 'preliminary', label: 'PENDING EVIDENCE (GATES 19F/20B/23A/23B RECEIPTS OUTSTANDING)' };
   return { cls: 'preliminary', label: 'COMPANION FORK' };
 }
 
@@ -197,7 +202,7 @@ const counts = { pinned: 0, standalone: 0, planned: 0, 'on-hold': 0 };
 for (const r of repos) counts[r.status] = (counts[r.status] || 0) + 1;
 const breakdownEl = document.getElementById('eco-repo-breakdown');
 if (breakdownEl) {
-  breakdownEl.textContent = `${counts.pinned} pinned · ${counts.standalone} standalone · ${counts.planned} companion · ${counts['on-hold']} on hold`;
+  breakdownEl.textContent = `${counts.pinned} pinned · ${counts.standalone} standalone · ${counts.planned} companion · ${counts['on-hold']} pending evidence`;
 }
 
 // Render compact repo cards with direct GitHub links + Copy clone/make buttons
@@ -208,7 +213,7 @@ if (repoGrid && repos.length) {
       const sm = statusMeta(r.status);
       const shaBadge = r.sha
         ? `<span class="card-meta"><code>${esc(r.branch || 'main')} @ ${esc(r.sha)}</code></span>`
-        : `<span class="card-meta"><code>${r.status === 'on-hold' ? 'on hold' : 'companion'}</code></span>`;
+        : `<span class="card-meta"><code>${r.status === 'on-hold' ? 'pending evidence' : 'companion'}</code></span>`;
       const isMake = r.status !== 'on-hold' && String(r.make_target || '').startsWith('make ');
       const cloneCmd = r.github ? `git clone ${r.github}.git` : '';
       const copyCmd = isMake ? r.make_target : cloneCmd;
@@ -263,7 +268,7 @@ let allExpanded = false;
 function matchesNegative(row) {
   const tags = Array.isArray(row.tier_tags) ? row.tier_tags : [];
   if (tags.includes('FALSIFIED')) return true;
-  return /\b(?:falsified|retired|on\s*hold|held|withheld|null|negative|killed)\b/i.test(
+  return /\b(?:falsified|retired|on\s*hold|held|withheld|null|negative|killed|pending|unresolved)\b/i.test(
     `${row.evidence_tier || ''} ${row.title || ''} ${row.summary || ''}`
   );
 }

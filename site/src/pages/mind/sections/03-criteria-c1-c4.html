@@ -112,7 +112,7 @@
     <div class="math-block" id="eq-criteria-c1-c4">
       <div class="eq-status-row">
         <span class="status-pill preliminary">HYPOTHESIS</span>
-        <span class="status-pill falsified">F3-passive-static Fired</span>
+        <span class="status-pill preliminary">F3-passive-static Unresolved</span>
       </div>
       $$
   \begin{aligned}
@@ -130,15 +130,16 @@
   </details>
 
   <div class="flag-callout">
-    <span class="flag-label">FALSIFIED / RETIRED · F3-passive-static</span>
-    <p>The passive tests did not reliably separate the states under study. The program included propofol and awake EEG (<code>ds005620</code>). In <code>ANPHY-Sleep</code> the curvature interpretation was withdrawn after an audit attributed 93–100% of the effect to covariance anisotropy.</p>
-    <p>Direct cortical recordings (<code>PRIOS ds004370</code>) gave <strong>0/14</strong> intrinsic passive curvature detections under corrected <code>C3''</code> in <code>protocols-v0.8</code>. Those records cover two conditions in the same seven people. A failed check on the state change left the paired comparison inconclusive. The <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#passive">NHD-REM reanalysis</a> found <strong>0/16</strong> candidate measures passed all three checks in previously examined sleep recordings. The remaining blind cohorts (<code>EPCTL13–29</code>, <code>ds004541</code>) stay locked.</p>
+    <span class="flag-label">UNRESOLVED · F3-passive-static (not formally fired)</span>
+    <p><strong>The only clean ruling is the ANPHY-Sleep v0.5 curvature rescission (B-06):</strong> a Gaussian comparison with matching covariance and a linear phase surrogate reproduced 93–100% of the apparent separation, so the nonlinear manifold-curvature interpretation was withdrawn.</p>
+    <p><strong>Other passive evidence does not cleanly fire F3.</strong> <code>ds005620</code> is a 20-volunteer RASS −4 deep-propofol study with 1-min rest epochs (median 55 s); the archive analysed selected N=10 rest / N=8 TMS subsets with 120 s duration-matched windows and unexplained selection/short-epoch limitations, yielding a <code>v0.4</code> EEG <strong>port-null</strong> (not a clean biological refutation; the source reports LZC lower in sedation, opposite to the selected subset). Direct cortical recordings (<code>PRIOS ds004370</code>) gave <strong>0/14</strong> intrinsic passive curvature detections under corrected <code>C3''</code> in <code>protocols-v0.8</code>, but a failed state-change check left the paired comparison <strong>inconclusive</strong>. The <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#passive">NHD-REM reanalysis</a> found <strong>0/16</strong> candidate measures passed all three checks, but it reused cached discovery data with no separate preregistration, a single-seed toy power arm, and unestablished 12-subject brain power.</p>
+    <p>Passive macroscopic static-shape operationalization therefore remains <strong>unresolved pending an instrument-valid preregistered independent test</strong>. The remaining blind cohorts (<code>EPCTL13–29</code>, <code>ds004541</code>) stay locked.</p>
   </div>
 
   <h3>From watching to intervening</h3>
   <p><strong>Hypothesis.</strong> A shape traced by past activity leaves out all the directions a system could have gone. What if we change one thing and compare the paths that follow? In <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#touch">the ring experiment</a>, you can make precisely the same touch, cut two links and check how far its influence travels.</p>
   <p>Protocol v0.9 asks whether a response lasts and fades, whether distinct patterns remain, whether a <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#return">monitor can steer the system and hear back</a>, and whether <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#new-test">one input changes the effect of the next</a>. We keep the ability to encode the order of previous inputs as a separate question.</p>
-  <p><strong>Preliminary / exploratory.</strong> The combined rule rejected the imitations in a synthetic calibration. A linear feedback loop gets through if you skip the order check. <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#recount">Recount the original runs</a> and try removing a different check. What could this tell you about the design of the simulation? What would you still need to know about experience?</p>
+  <p><strong>Preliminary / exploratory.</strong> The combined rule rejected the imitations in a synthetic calibration: 98/100 intended cases and 0/220 decoys, but those counts share 20 seeds across 16 designs (0/220 is 0/11 decoy designs with wide design-level uncertainty) and the orthogonal <code>I_path</code> axis was 137/160 (hiding SlowHighGain 8/20, 64 Hz 17/20, 256 Hz 18/20). A linear feedback loop gets through if you skip the order check. These are synthetic systems; labels such as sleep-like consolidation or simulated gating are not biological sleep or a biological mouth gate. <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#recount">Recount the original runs</a> and try removing a different check. What could this tell you about the design of the simulation? What would you still need to know about experience?</p>
 </section>
 
 <section aria-labelledby="c14-ledger">
@@ -162,6 +163,7 @@
   </div>
 
   <h3>Pythia-410M Arm B &amp; Qwen2.5 Arm C Slopes</h3>
+  <p class="no-indent" id="goc-pythia-summary">0/7 own-twin axes survive Holm correction. Pre-data live_only normalization remains underdetermined: only loop_area selects plateau (tau=1.098; onset x0=2.107/step128 with 0 left/8 right); winding ramp; index undetermined; raw per-checkpoint values absent.</p>
   <div class="table-scroll">
     <table class="evidence-table">
       <thead>

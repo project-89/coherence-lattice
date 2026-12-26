@@ -66,7 +66,7 @@
     <div class="ledger-cell">
       <span class="card-meta">Gate 18 &middot; Measured</span>
       <div class="ledger-val" id="stat-track3-g18">198/200 (99.0%)</div>
-      <div class="ledger-label">Cross-tokenizer Top-1 at $D=128$ (<code>Qwen3-8B &harr; R1-Llama-8B</code>)</div>
+      <div class="ledger-label"><strong>Test 1 only</strong>: cross-tokenizer Top-1 at $D=128$ (<code>Qwen3-8B &harr; R1-Llama-8B</code>). Gate 18 also includes a confirmed negative Test 2 (16K lazy-JIT Q→chunk: exact 16K 30/30 vs all 7 retrieval arms 0–5/30, native radar 0/30).</div>
     </div>
     <div class="ledger-cell">
       <span class="card-meta">Gate 16A &middot; Measured</span>
@@ -79,11 +79,16 @@
       <div class="ledger-label">64K content-rebased streaming attending to <code>0.39%</code> history</div>
     </div>
     <div class="ledger-cell">
-      <span class="status-pill falsified">MIXED / HELD</span>
-      <div class="ledger-val" id="stat-track3-g19">3/5 Holm (19F Hold)</div>
-      <div class="ledger-label"><code>Gate 19C</code> FAIL (<code>3/11</code>); <code>Gate 17C</code> <code>WITHHELD</code>; <code>XFER</code> Open</div>
+      <span class="status-pill preliminary">PENDING RECEIPTS</span>
+      <div class="ledger-val" id="stat-track3-g19">3/5 Holm (19E historical)</div>
+      <div class="ledger-label"><code>Gate 19C</code> FAIL (<code>3/11</code>); only 19C–19E have public records. Gates <code>19F/20B/23A/23B</code> receipts are not public — unresolved/pending evidence, not verified holds. <code>Gate 17C</code> <code>WITHHELD</code>; <code>XFER</code> Open</div>
     </div>
   </div>
+
+  <details class="study-note">
+    <summary>Measurement corrections and pending receipts (2026-12-25)</summary>
+    <p><strong>M5:</strong> CLR mixed-bit KV quantization is <strong>3.29 bits (3.47 with norms)</strong>, not 2.4 bits; uniform 4-bit beats every CLR configuration, so the 85% savings claim is withdrawn. <strong>M6:</strong> the Gemma 4 26B <strong>v12 checkpoint is corrupted</strong>; v12 size/decode/quality figures are invalid pending re-measurement. <strong>M7:</strong> the old "stock 6/9" was a pre-refactor unfold run relabeled as stock; measured v12 stock runs score <strong>9/9</strong> and current v12 unfold scores 9/9 (equal to stock); base26b ties 5/9 missing different needles; speed/RSS figures carry n=1/cell and contention caveats. <strong>M8:</strong> Gemma 4 26B 16K global k=8's <strong>90% SDEC is the exact_full_kv baseline; the folded/probe arm is 65%</strong>; Llama-3.1-8B content-IR-box k=8 WikiText NLL is <strong>0.10121</strong> (not +0.0133 from a sibling arm); the Qwen3-30B-A3B 16K k=16 KIVI arm is <strong>missing from receipts</strong>. The knife-edge report is an unresolved limited negative (internal 2026-09-22 review: NOT USEFUL/probably defective, no g=1 control; n=26, AUC 0.6167 CI ≈[0.32,0.89]; free-confidence AUC 0.742); "11 Refuted" and "Detection ≡ Shadow Decode" are withdrawn. Data JSON corrections are handled by the data registry; details on <a href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">Chapter 3</a>.</p>
+  </details>
 </section>
 
 <section aria-labelledby="t3-chapters">
@@ -108,9 +113,9 @@
     <a class="pillar-card" href="{{ROOT}}/lohecore/03-fold-kv-and-ir-radar.html">
       <div class="pillar-card-head">
         <h3>03. Fold-KV &amp; IR-Radar</h3>
-        <span class="layer-badge interactive">M7+M8 Live</span>
+        <span class="layer-badge boundary">M7/M8 · Caveats</span>
       </div>
-      <p>Average a handful of spinning arrows. Which of them leave a useful trace in the index to a long passage?</p>
+      <p>Average a handful of spinning arrows. Which leave a useful trace in the index? Includes corrections for M5–M8 and knife-edge scope.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lohecore/04-gate18-portable-memory.html">
@@ -126,7 +131,7 @@
         <h3>05. LoheCore Architecture</h3>
         <span class="layer-badge boundary">Gate 19C–E</span>
       </div>
-      <p>Rewrite a later word. Can you detect a change earlier in the sentence? Try two ways of routing information and read why the project is on hold.</p>
+      <p>Rewrite a later word. Can you detect a change earlier in the sentence? Try two ways of routing information and read why the spin-out is unresolved pending receipts for Gates 19F/20B/23A/23B.</p>
     </a>
 
     <a class="pillar-card" href="{{ROOT}}/lean/">
@@ -144,5 +149,5 @@
   Frozen checkpoints are fixed baselines ($dK/dt = 0$). Their attention weights still change with the input. Two examples of the mathematics you can check are
   <a href="{{ROOT}}/lean/?node=Foundation.Rung0.tangentialAttention_eq_generalizedDirectedLoheField"><code>tangentialAttention_eq_generalizedDirectedLoheField</code> &rarr;</a>
   and
-  <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>su2Flow_eq_neg_constrainedGradient</code> &rarr;</a>. The transfer experiment uses paired text anchors. Extending symmetric oscillator results to directed attention remains open (<code>XFER-OSCILLATOR-IDENTIFICATION</code>). Gate 17 Part C spectroscopy was withheld (<code>WITHHELD_OPUS_P0_2</code>). Gate 19C failed with 3/11 narrow passes and the project remains on hold.
+  <a href="{{ROOT}}/lean/?node=Foundation.Rung0.SpineSU2.su2Flow_eq_neg_constrainedGradient"><code>su2Flow_eq_neg_constrainedGradient</code> &rarr;</a>. The transfer experiment uses paired text anchors. Extending symmetric oscillator results to directed attention remains open (<code>XFER-OSCILLATOR-IDENTIFICATION</code>). Gate 17 Part C spectroscopy was withheld (<code>WITHHELD_OPUS_P0_2</code>). Gate 19C failed with 3/11 narrow passes; the spin-out remains <strong>unresolved / pending public receipts</strong> for Gates 19F, 20B, 23A and 23B, not a verified hold.
 </div>

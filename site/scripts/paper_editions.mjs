@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { legacy, manuscripts, restricted, validatePaper } from './paper_manifest.mjs';
+import { hasBlockingAudit, legacy, manuscripts, restricted, validatePaper } from './paper_manifest.mjs';
 import { paperLocation, paperSource } from './paper_sources.mjs';
 
 export const site = fileURLToPath(new URL('../', import.meta.url));
@@ -112,7 +112,8 @@ export function publicManifest(m) {
       'interactive_lab','pdf','manuscript','figures']),
     authors:m.authors.map(person), contributors:m.contributors.map(person),
     receipts:m.receipts.map(r => pick(r, ['path','sha256'])),
-    audits:m.audits.map(a => pick(a, ['round','reviewer','verdict','path'])),
+    audits:m.audits.map(a => pick(a, ['round','reviewer','verdict','path','kind','independence',
+      'model','reviewer_model','provenance','reviewed_manuscript_sha256','reviewed_sha256','reviewed_manuscript'])),
   };
 }
 
@@ -209,6 +210,22 @@ export function validateEdition(e, dir, proven) {
     ]);
     assert.deepEqual(e.checks.map(c => c.path), [m.reproducer, ...m.audits.map(a => join(subpath,a.path))]);
     assert(e.checks.every(c => /^[a-f0-9]{64}$/.test(c.sha256)));
+    const document = files.find(f => f.role === 'document');
+    for (const audit of m.audits) {
+      const reviewed = audit.reviewed_manuscript_sha256 ?? audit.reviewed_sha256
+        ?? (audit.reviewed_manuscript && typeof audit.reviewed_manuscript === 'object'
+          ? audit.reviewed_manuscript.sha256 : undefined);
+      if (reviewed) assert.equal(reviewed, document?.sha256,
+        'Audit reviewed manuscript sha256 does not match the edition document');
+    }
+  }
+  const statusText = [e.status_label, e.editorial?.status_label].filter(Boolean).join(' ')
+    .replace(/NOT\s+PEER[- ]REVIEWED/ig, '');
+  const claimsAccepted = ['accepted', 'published'].includes(e.manifest?.status)
+    || /\b(?:accepted|published|peer[- ]reviewed)\b/i.test(statusText);
+  if (claimsAccepted) {
+    assert(!hasBlockingAudit(e.manifest?.audits || []),
+      'Blocking NO-GO/HELD audit verdict cannot be presented as accepted/published');
   }
   const seen = new Set();
   for (const f of files) {

@@ -18,7 +18,14 @@
       }
     }
   },
-  "d411": { "status": "FALSIFIED", "delta_32": 24.5 },
+  "d411": {
+    "status": "CONFIRMED",
+    "verdict": "CONFIRMED",
+    "version": "v4",
+    "delta_32": 24.5,
+    "v3_status": "FALSIFIED",
+    "v3_note": "v3 failed its monolithic gate on one seed; retained as FALSIFIED history."
+  },
   "goc_honest": {
     "gpt2_battery_v3": { "verdict": "negative" },
     "pythia410m_armB": { "c3pp_bug_struck": { "status": "struck" }, "arm_b": "saturates_dK_dt_0" }

@@ -99,7 +99,7 @@
       </div>
     </div>
     <figcaption>
-      These charts show recorded measurements from <a href="{{ROOT}}/data/e1_e7_manifold.json">the experiment data</a>. The number of anchors and the held-out sample depend on the selected test.
+      These charts show recorded measurements from <a href="{{ROOT}}/data/e1_e7_manifold.json">the experiment data</a>. The number of anchors and the held-out sample depend on the selected test. The encoder-zoo pairwise values are labeled in-sample in the README but held-out in the manuscript captions; raw scripts, data, and embeddings are absent from the pinned source revision, so those values are unresolved.
       <span class="readout" id="rot-zoo-readout">Loading zoo metrics…</span>
     </figcaption>
   </figure>
@@ -153,28 +153,28 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>Headline 2-Encoder Retrieval (D=128)</strong></td>
-          <td><span class="status-pill measured">MEASURED</span></td>
-          <td>$99.3\%$ held-out top-1 (Gemini-001 &harr; OpenAI-3-large)</td>
-          <td>$1,400$ train anchors, $600$ held-out pairs; closed-form $Q^\star$ &amp; Lohe chart</td>
+          <td><strong>Reported 2-Encoder Retrieval (D=128)</strong></td>
+          <td><span class="status-pill preliminary">REPORTED · UNRESOLVED</span></td>
+          <td>$99.3\%$ reported held-out top-1 (Gemini-001 &harr; OpenAI-3-large)</td>
+          <td>$1,400$ train anchors, $600$ held-out pairs in archived JSON; raw scripts, data, and embeddings are absent from the pinned source; no public audit record.</td>
         </tr>
         <tr>
           <td><strong>Intrinsic Shared Rank $D^*$</strong></td>
-          <td><span class="status-pill measured">MEASURED</span></td>
+          <td><span class="status-pill preliminary">REPORTED · UNRESOLVED</span></td>
           <td><span style="white-space:nowrap;">$D^* = 109$ ($\text{tol}=0.005$)</span> / <span style="white-space:nowrap;">$D^* = 134$ ($\text{tol}=0.002$)</span></td>
-          <td>The score at $D=768$ is $0.9957$. Changing the tolerance changes the reported dimension.</td>
+          <td>The score at $D=768$ is $0.9957$. Changing the tolerance changes the reported dimension; raw artifacts are absent from the pinned source.</td>
         </tr>
         <tr>
           <td><strong>7-Encoder Zoo &amp; Platonic Centrality (PCS)</strong></td>
-          <td><span class="status-pill measured">MEASURED</span></td>
+          <td><span class="status-pill preliminary">IN-SAMPLE · UNRESOLVED</span></td>
           <td>Top-1 $93.9\%\text{–}99.05\%$; PCS $0.9767\text{–}0.9978$</td>
-          <td>35 triangle holonomy residuals average $\sim 38.5^\circ$ closure angle</td>
+          <td>README calls the pairwise values in-sample; manuscript captions call them held-out. 7 encoders; nominal output dimension is a capability proxy; no CI or rank test for the scaling trend; saturation fit $R^2\approx0.04$; raw artifacts absent.</td>
         </tr>
         <tr>
           <td><strong>Leave-One-Domain-Out (LODO)</strong></td>
-          <td><span class="status-pill measured">MEASURED</span></td>
-          <td>$0.955\text{–}1.000$ held-out top-1 across 10 unseen domains</td>
-          <td>Holding out a domain tests whether alignment transfers beyond the topics used to fit it.</td>
+          <td><span class="status-pill preliminary">REPORTED · UNRESOLVED</span></td>
+          <td>$0.955\text{–}1.000$ reported held-out top-1 across 10 unseen domains</td>
+          <td>Holding out a domain tests whether alignment transfers beyond the topics used to fit it; raw data are absent from the pinned source.</td>
         </tr>
         <tr>
           <td><strong>Negative Noise Sweep ($\varepsilon$)</strong></td>
@@ -188,7 +188,7 @@
 
   <div class="flag-callout">
     <span class="flag-label">Honest Boundary</span>
-    <strong>Two different scores.</strong> The globe tests the same examples used to fit its three-dimensional map. The 99.3% figure comes from a separate held-out test in 128 dimensions. Neither result says that every concept must have a unique position across all models. Try the <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">alignment primer</a> to see how the fit works.
+    <strong>Unresolved provenance and two different scores.</strong> The globe tests the same examples used to fit its three-dimensional map. The 99.3% figure is reported from a separate held-out test in 128 dimensions, but raw scripts, embeddings, and data are absent from the pinned source revision, so it cannot be recomputed here. The encoder-zoo pairwise values are labeled in-sample in the README and held-out in the manuscript captions; treat them as in-sample/unresolved. Capability scaling rests on 7 encoders using nominal output dimension as a proxy, with no uncertainty or rank test and saturation $R^2\approx0.04$; claims that convergence is “monotone with capability” or is the “most direct test published” overstate the evidence. Neither result says that every concept must have a unique position across all models. Try the <a href="{{ROOT}}/curriculum/sections/svd-procrustes.html">alignment primer</a> to see how the fit works.
   </div>
 </section>
 

@@ -14,6 +14,14 @@
       "path": "papers/07c_living_vacuum_cosmology_axion_leptogenesis/main.pdf"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "Snapshot counts and commit pin",
+        "body": "This edition preserves the 41-page manuscript at pinned source revision b107e4a45. The manuscript notes that a tagged commit will be assigned on arXiv posting and cites nine Lean modules with 119 exported theorems and lemmas; b107e4a45 is not reachable in the shallow Foundation checkout. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 119 theorem/lemma count follows the module convention for exported declarations and is not a registry-node count. The pinned revision is unchanged and the PDF is preserved verbatim."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "b107e4a45",
