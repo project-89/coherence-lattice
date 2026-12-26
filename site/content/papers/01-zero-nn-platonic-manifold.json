@@ -8,7 +8,7 @@
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/01_zero_nn_platonic_manifold/",
   "status_class": "proven",
-  "status_label": "PROVEN (Lean 4) · FABLE R4 PASS",
+  "status_label": "PROVEN (Lean 4) · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW; REVIEWED HASH NOT RECORDED) · PRELIMINARY / EXPLORATORY",
   "title": "The Analytical Shape of Shared Representations",
   "subtitle": "InfoNCE ≡ Nematic Lohe physics, spectral water-filling ceilings, live 5-LLM steering (E6 v4), and the E7b K! symmetry barrier",
   "plain_hook": "The shared geometry of language emerges analytically from coupled oscillators on a sphere—no neural networks or gradient descent required.",
@@ -28,7 +28,7 @@
   ],
   "visual_caption": "Coupled unit vectors relaxing across a sphere under Nematic Lohe physics, settling naturally onto a balanced invariant ring without a single learned weight.",
   "pdf_url": "",
-  "tldr": "Proves algebraically and in Lean 4 that second-order InfoNCE contrastive geometry is identical to Nematic Lohe coupled-oscillator physics on the hypersphere S^{D-1} (analytic error = 0; Float64 roundoff ≤ 2.22e-16). Constructs zero-NN analytical manifolds matching five independent frozen LLMs (66.55%–68.61% plateau) and causally steering all five recipients (E6 v4: 24.61% vs. 2.92% null) while proving the exact K! unanchored domain-swap barrier.",
+  "tldr": "Proves algebraically and in Lean 4 that second-order InfoNCE contrastive geometry is identical to Nematic Lohe coupled-oscillator physics on the hypersphere S^{D-1} (analytic error = 0; Float64 roundoff ≤ 2.22e-16). Constructs zero-NN analytical manifolds matching five independent frozen LLMs (66.55%–68.61% plateau) and causally steering all five recipients (E6 v4: 24.61% vs. 2.92% null) while proving the exact K! unanchored domain-swap barrier. Empirical live-LLM benchmarks were reviewed by author-commissioned Claude Opus/Fable model audits (not independent human peer review); those source audit files do not record a reviewed manuscript hash, so the empirical claims remain PRELIMINARY / EXPLORATORY.",
   "metrics": [
     {
       "label": "InfoNCE ≡ Nematic Lohe",
@@ -43,7 +43,7 @@
     {
       "label": "E6 v4 Live 5-LLM Steering",
       "value": "24.61% vs 2.92%",
-      "note": "Replicated across 5/5 frozen recipient LLMs"
+      "note": "Replicated across 5/5 frozen recipient LLMs (author-commissioned Claude Opus AI audit, conditional; reviewed hash not recorded; not independent human peer review)"
     },
     {
       "label": "CPU Verifier Runtime",
@@ -56,10 +56,15 @@
   "core_equation_badge_class": "proven",
   "core_equation_tex": "\\htmlData{symbol=InfoNCE2}{\\htmlClass{eq-symbol op}{\\frac{1}{N^2}\\sum_{i,j=1}^N \\left(1 + \\beta\\langle z_i, z_j\\rangle + \\frac{\\beta^2}{2}\\langle z_i, z_j\\rangle^2\\right)}} = 1 + \\htmlData{symbol=beta_invT}{\\htmlClass{eq-symbol param}{\\beta}}\\|\\htmlData{symbol=z_bar}{\\htmlClass{eq-symbol state}{\\bar{z}}}\\|^2 + \\frac{\\htmlData{symbol=beta_invT}{\\htmlClass{eq-symbol param}{\\beta}}^2}{2}\\htmlData{symbol=M2_norm}{\\htmlClass{eq-symbol struct}{\\|M_2(z)\\|_F^2}}",
   "key_findings": [
-    "Exact Lean 4 equivalence: second-order pairwise InfoNCE equals mean collapse plus quadratic nematic Frobenius energy ‖M₂(z)‖_F², placing representation collapse and isotropy on one exact spherical potential.",
-    "Five distinct analytical zero-NN solvers converge onto a tight 66.55%–68.61% Top-10 plateau across five frozen recipient LLMs without a single neural weight or gradient descent loop.",
-    "E6 v4 causal steering lifts five frozen LLMs to 24.61% vs. 2.92% matched null (explicitly scoped to shared answer-class geometry; Null (c) ceiling 24.84% disclosed openly).",
-    "Honest barriers: E7b proves K! ≤ |Aut(G)| blocks unanchored alignment (3.84% vs. 4.11%), and fixed-γ Nematic Lohe exhibits a water-filling rank ceiling cured by full-rank Heat Kernel / Burg Resolvent geometry."
+    "PROVEN (Lean 4) · Exact Lean 4 equivalence: second-order pairwise InfoNCE equals mean collapse plus quadratic nematic Frobenius energy ‖M₂(z)‖_F², placing representation collapse and isotropy on one exact spherical potential.",
+    "PRELIMINARY / EXPLORATORY · Five distinct analytical zero-NN solvers converge onto a tight 66.55%–68.61% Top-10 plateau across five frozen recipient LLMs without a single neural weight or gradient descent loop; the Pareto suite is an exploratory CPU benchmark (author-commissioned Claude Fable 5.2 AI audit, not independent human peer review).",
+    "PRELIMINARY / EXPLORATORY · E6 v4 causal steering lifts five frozen LLMs to 24.61% vs. 2.92% matched null (explicitly scoped to shared answer-class geometry; Null (c) ceiling 24.84% disclosed openly; author-commissioned Claude Opus AI audit, conditional pass, not independent human peer review; source audit records no reviewed manuscript hash, so no MEASURED (Audited) claim is made).",
+    "PROVEN (Lean 4) · Honest barriers: E7b proves K! ≤ |Aut(G)| blocks unanchored alignment (3.84% vs. 4.11%), and fixed-γ Nematic Lohe exhibits a water-filling rank ceiling cured by full-rank Heat Kernel / Burg Resolvent geometry."
+  ],
+  "evidence_tiers": [
+    "PROVEN (Lean 4)",
+    "ALGEBRAIC IDENTITY",
+    "PRELIMINARY / EXPLORATORY"
   ],
   "lean_decls": [
     "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic",

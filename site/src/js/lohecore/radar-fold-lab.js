@@ -346,23 +346,23 @@ wireEquation('eq-ir-radar');
       title = 'Gate 16B Part A: Gemma 4 26B MoE (16K strict-1N, n=50)';
       bars = [
         { label: 'Exact Full KV', val: arms.exact_full_kv.strict_1n_n50.acc, sub: '50/50', col: palette.textFaint },
-        { label: 'IR-Radar k=8', val: arms.ir_centroid_clean_k8_kivi3.strict_1n_n50.acc, sub: '50/50 (13/20 dec)', col: palette.green },
+        { label: 'IR-Radar k=8', val: arms.ir_centroid_clean_k8_kivi3.strict_1n_n50.acc, sub: '50/50 (13/20=65% dec vs 90% exact)', col: palette.green },
         { label: 'IR-Radar k=4', val: arms.ir_centroid_clean_k4_kivi3.strict_1n_n50.acc, sub: '50/50 (p=1.42e-14)', col: palette.green },
         { label: 'Quest Box k=4', val: arms.quest_box_k4_kivi3.strict_1n_n50.acc, sub: '3/50', col: palette.orange },
         { label: 'Window-only k=0', val: arms.window_only_k0.strict_1n_n50.acc, sub: '0/50', col: palette.burgundy },
       ];
-      summary = 'Gemma 4 26B: IR-Radar k=4 achieves 50/50 (100%) vs Quest k=4 3/50 (McNemar p = 1.42e-14)';
+      summary = 'Gemma 4 26B: IR-Radar k=4 achieves 50/50 (100%) vs Quest k=4 3/50 (McNemar p=1.42e-14); k=8 decoy is 13/20 (65%) vs exact_full_kv 18/20 (90%). Archival 43.3x hot-VRAM / Quest 0% figures have no committed receipt.';
     } else if (fam === 'gate16b_qwen30b') {
       const arms = g.gate16b.part_b_qwen3_30b_a3b.clean_radar_16k_n30.arms;
-      title = 'Gate 16B Part B: Qwen3-30B-A3B MoE (Honest Tie at k=4, p=1.0)';
+      title = 'Gate 16B Part B: Qwen3-30B-A3B MoE (Honest Tie at k=4; k=8 vs Quest k=4 unequal budget)';
       bars = [
         { label: 'Exact Full KV', val: arms.exact_full_kv.strict_1n_n30.acc, sub: '30/30', col: palette.textFaint },
-        { label: 'IR-Radar k=8', val: arms.ir_centroid_clean_k8_kivi3.strict_1n_n30.acc, sub: '28/30 (15/20 dec)', col: palette.green },
+        { label: 'IR-Radar k=8 (unequal budget)', val: arms.ir_centroid_clean_k8_kivi3.strict_1n_n30.acc, sub: '28/30 (15/20 dec vs Quest k=4)', col: palette.green },
         { label: 'Quest Box k=4', val: arms.quest_box_k4_kivi3.strict_1n_n30.acc, sub: '28/30 (10/20 dec)', col: palette.blue },
         { label: 'IR-Radar k=4', val: arms.ir_centroid_clean_k4_kivi3.strict_1n_n30.acc, sub: '27/30 (tie p=1.0)', col: palette.orange },
         { label: 'Window-only k=0', val: arms.window_only_k0.strict_1n_n30.acc, sub: '0/30', col: palette.burgundy },
       ];
-      summary = 'Qwen3-30B-A3B: Honest statistical tie at k=4 (27/30 vs Quest 28/30, p=1.0); k=8 reaches 75% decoy';
+      summary = 'Qwen3-30B-A3B: Honest statistical tie at k=4 (27/30 vs Quest 28/30, p=1.0); k=8 decoy 15/20 (75%) is vs Quest k=4 10/20 (50%) at unequal budget';
     } else if (fam === 'gate17a_mla') {
       const arms = g.gate17.part_a_mla.arms;
       title = 'Gate 17A: DeepSeek-V2-Lite MLA (554/576 IR dims, exact absorbed KL=0.0007)';
@@ -373,7 +373,7 @@ wireEquation('eq-ir-radar');
         { label: 'Quest Box k=8', val: arms.quest_latent_box_k8_kivi3.strict_1n_n30.acc, sub: '2/30', col: palette.orange },
         { label: 'Quest Box k=4', val: arms.quest_latent_box_k4_kivi3.strict_1n_n30.acc, sub: '1/30', col: palette.burgundy },
       ];
-      summary = 'DeepSeek-V2-Lite MLA: 23/30 at k=4 (vs Quest 1/30, p=4.77e-7) and 28/30 (93.3%) at k=16; note 512/534 NoPE dominance';
+      summary = 'DeepSeek-V2-Lite MLA: 23/30 at k=4 (vs Quest 1/30, p=4.77e-7) and 28/30 (93.3%) at k=16; committed record lists 554/576 IR dims (NoPE content dominates; earlier 512/534 figure withdrawn)';
     } else if (fam === 'gate17d_64k') {
       const arms = g.gate17.part_d_64k_rebasing.arms;
       title = 'Gate 17D: 64K Content-Rebased Streaming (beyond 40K native window, 0.39% history)';

@@ -35,6 +35,16 @@
       "path": "papers/03_living_platonic_dynamics/figures/fig3_active_anchor_doptimal_and_logdet.png"
     }
   ],
+  "editorial": {
+    "status_label": "PROVEN (Lean 4) · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW)",
+    "status_class": "proven",
+    "notices": [
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The archived manuscript's 3-round Claude Fable 5.2 'PASS' audit and other 'independent' audit references are author-commissioned automated model audits, not independent human peer review; no journal acceptance is recorded. The source audit file does not record a reviewed manuscript hash; the public audit record is hash_status not-recorded, so it cannot support MEASURED (Audited). The archived MANUSCRIPT.md bytes are current (sha256 6f15d3f02b5f5eab3d47b21d03d7d658ef603e614d9ec8cc97252e4d9716b275) and unchanged; the archive card is downgraded to PRELIMINARY / EXPLORATORY."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0.2",

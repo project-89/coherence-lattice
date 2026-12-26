@@ -1,0 +1,127 @@
+{
+  "count": 7,
+  "papers": [
+    {
+      "slug": "platonic-rotation",
+      "number": "Paper 00",
+      "status_label": "PRELIMINARY / EXPLORATORY · REPORTED 99.3% TOP-1 (UNRESOLVED)",
+      "status_class": "preliminary",
+      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY"],
+      "archive": {
+        "evidence": [
+          { "scope": "Passage matching", "tier": "PRELIMINARY / EXPLORATORY" },
+          { "scope": "Closed-form Procrustes optimality", "tier": "PROVEN (Lean 4)" }
+        ]
+      },
+      "audit_records_available": false,
+      "audits": [],
+      "archiveAudits": []
+    },
+    {
+      "slug": "zero-nn-platonic-manifold",
+      "number": "Paper 01",
+      "status_label": "PROVEN (Lean 4) · ALGEBRAIC IDENTITY · PRELIMINARY / EXPLORATORY",
+      "status_class": "proven",
+      "evidence_tiers": ["PROVEN (Lean 4)", "ALGEBRAIC IDENTITY", "PRELIMINARY / EXPLORATORY"],
+      "archive": {
+        "evidence": [
+          { "scope": "Second-order term", "tier": "ALGEBRAIC IDENTITY" },
+          { "scope": "Lean 4 InfoNCE–Lohe equivalence", "tier": "PROVEN (Lean 4)" },
+          { "scope": "Empirical benchmarks and live 5-LLM steering", "tier": "PRELIMINARY / EXPLORATORY" }
+        ]
+      },
+      "audit_records_available": true,
+      "audits": [],
+      "archiveAudits": [
+        {
+          "round": "Paper 1 R1–R3 adversarial audit",
+          "reviewer": "Claude Fable 5.2 (automated model audit)",
+          "verdict": "Round-4 Verification Confirmation — PASS (R1–R3 history preserved)",
+          "status": "cleared",
+          "path": "audits/FABLE_AUDIT_PAPER1_v2_2026-11-29.md",
+          "kind": "automated-model-audit",
+          "independence": "internal/author-commissioned",
+          "model": "Claude Fable 5.2",
+          "prompt_note": "Reviewer prompt/context is not archived in the pinned source repository; the public audit file is the record.",
+          "provenance": ["public source audit file: audits/FABLE_AUDIT_PAPER1_v2_2026-11-29.md"],
+          "hash_status": "not-recorded"
+        }
+      ]
+    },
+    {
+      "slug": "zero-nn-neural-language-manifold",
+      "number": "Paper 08",
+      "status_label": "PROVEN (Lean 4) · PRELIMINARY / EXPLORATORY · AI-AUDITED EMPIRICAL BENCHMARKS (NOT HUMAN PEER REVIEW; CONDITIONAL P1s OPEN)",
+      "status_class": "preliminary",
+      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY"],
+      "archive": {
+        "evidence": [
+          { "scope": "Signal comparisons", "tier": "PRELIMINARY / EXPLORATORY" },
+          { "scope": "Lean 4 brain-language theorems", "tier": "PROVEN (Lean 4)" },
+          { "scope": "Empirical brain-language benchmarks (public automated audit records; conditional P1s open)", "tier": "PRELIMINARY / EXPLORATORY" }
+        ]
+      },
+      "audit_records_available": true,
+      "audits": [],
+      "archiveAudits": [
+        {
+          "round": "Paper 8 R3 adversarial audit",
+          "reviewer": "Claude Opus 5.5 (automated model audit)",
+          "verdict": "Round-3 PASS WITH MINOR CAVEATS (conditional; no P0; 5 P1 wording/labeling fixes)",
+          "status": "conditional",
+          "path": "experiments/zero_nn_eeg_manifold/audits/OPUS55_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md",
+          "kind": "automated-model-audit",
+          "independence": "internal/author-commissioned",
+          "model": "Claude Opus 5.5",
+          "prompt_note": "Reviewer prompt/context is not archived in the pinned source repository; the public audit file is the record.",
+          "provenance": ["public source audit file: experiments/zero_nn_eeg_manifold/audits/OPUS55_ADVERSARIAL_AUDIT_ROUND3_2026-12-03.md"],
+          "hash_status": "not-recorded"
+        }
+      ]
+    },
+    {
+      "slug": "geometry-of-consciousness",
+      "number": "Geometry of Consciousness",
+      "status_label": "HYPOTHESIS · PASSIVE F3 UNRESOLVED · protocols-v0.9 SYNTHETIC CALIBRATION",
+      "status_class": "hypothesis",
+      "evidence_tiers": ["HYPOTHESIS", "PRELIMINARY / EXPLORATORY"],
+      "archive": {
+        "evidence": [
+          { "scope": "Conscious experience", "tier": "HYPOTHESIS" },
+          { "scope": "Passive test (unresolved; not formally fired)", "tier": "HYPOTHESIS" },
+          { "scope": "Simulated responses", "tier": "PRELIMINARY / EXPLORATORY" }
+        ]
+      },
+      "audit_records_available": false,
+      "audits": [],
+      "archiveAudits": []
+    },
+    {
+      "slug": "07b-living-4d-simplicial-gravity",
+      "number": "Paper 07B",
+      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY"],
+      "archive": { "evidence": [] },
+      "audit_records_available": false,
+      "audits": [],
+      "archiveAudits": []
+    },
+    {
+      "slug": "07c-living-vacuum-cosmology-axion-leptogenesis",
+      "number": "Paper 07C",
+      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY"],
+      "archive": { "evidence": [] },
+      "audit_records_available": false,
+      "audits": [],
+      "archiveAudits": []
+    },
+    {
+      "slug": "07d-living-gauge-unification-closure",
+      "number": "Paper 07D",
+      "evidence_tiers": ["PROVEN (Lean 4)", "PRELIMINARY / EXPLORATORY"],
+      "archive": { "evidence": [] },
+      "audit_records_available": false,
+      "audits": [],
+      "archiveAudits": []
+    }
+  ]
+}

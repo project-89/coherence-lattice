@@ -1,14 +1,19 @@
 {
   "mechanisms": {
+    "corrections_note": "Corrected: M7 current v12 stock/unfold 9/9; M8 Gemma 65% SDEC probe vs 90% exact_full_kv baseline, Qwen3-30B k16 missing; Gate 18 Test 1 only, Test 2 negative.",
     "opus_pass4_gate19c_audited": {
       "overall_verdict": "FAIL_ON_PREREGISTERED_PROGRAM_3_OF_11_NARROW_PASSES_1_UNTESTABLE",
-      "lohecore_spinout_status": "HELD_PENDING_GATE19D_P0_CONTROLS"
+      "lohecore_spinout_status": "ON_HOLD_PENDING_RECEIPTS",
+      "receipt_status": "NO_PUBLIC_RECEIPTS_IN_CHECKOUT"
     }
   },
   "gates_16_17": { "passed": true },
   "gate_18": {
     "gate": "gate18_platonic_portable_memory",
+    "notes": ["Gate 18 Test 1 pre-specified D=128 only; Test 2 is a confirmed negative."],
     "part_a_cross_tokenizer": {
+      "model_a": "Qwen/Qwen3-8B",
+      "model_b": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
       "n_heldout_id": 200,
       "test1_heldout_chunk_id_dstar_sweep": {
         "mid_hidden": {
@@ -24,7 +29,10 @@
     }
   },
   "lohecore_gate19": {
-    "spinout_status": "HELD_PENDING_GATE19F",
+    "spinout_status": "ON_HOLD_PENDING_RECEIPTS",
+    "unresolved_gates": ["19F", "20B", "23A", "23B"],
+    "receipt_status": "NO_PUBLIC_RECEIPTS_IN_CHECKOUT",
+    "unresolved_note": "Gates 19F/20B/23A/23B have no public receipts in this checkout; only Gate 19C/D/E receipts are recorded.",
     "gate19c": {
       "prereg_family": [
         { "id": "E2", "status": "tested", "prereg_pass": false },

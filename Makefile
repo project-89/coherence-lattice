@@ -1,5 +1,5 @@
 .PHONY: init-platonic init-compression init-fold init-theory init-lohecore init-all \
-        site-sync site-build site-test site-check site-qa site-dev site-all \
+        site-sync site-sync-live site-build site-test site-check site-check-strict site-qa site-dev site-all \
         install-hooks hygiene-test
 
 init-platonic:
@@ -15,7 +15,8 @@ init-theory:
 	git submodule update --init --recursive foundation
 
 init-lohecore:
-	git submodule update --init --recursive platonic-manifolds foundation
+	@echo "lohecore is a private standalone project (not a git submodule); Gates 19F/20B/23A/23B have no public v2 receipts, so status is unresolved/pending-evidence, not a verified hold."
+	@echo "Its historical architecture remains as a read-only evidence ledger in the portal archive."
 
 init-all:
 	git submodule update --init --recursive
@@ -30,6 +31,9 @@ hygiene-test:
 # --- Ecosystem Web Portal (site/) ---
 
 site-sync:
+	npm --prefix site run sync:auto
+
+site-sync-live:
 	node site/scripts/ingest_data.mjs --submodules-only
 
 site-build:
@@ -41,8 +45,11 @@ site-test:
 site-check:
 	npm --prefix site run check:sync
 
+site-check-strict:
+	npm --prefix site run check:sync -- --strict
+
 site-qa:
-	node site/qa/run_qa.mjs --tier=1,4 --target=site/dist
+	node site/qa/run_qa.mjs --tier=all --self-test --target=site/dist
 
 site-all: site-sync site-build site-test
 

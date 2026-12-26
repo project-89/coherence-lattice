@@ -442,8 +442,11 @@ import {
     const d410P = fmtSci(w1?.holm_adj_p ?? 5.72e-6);
     const d410Seeds = data.d410?.n_seeds ?? 20;
 
-    const d411Verdict = data.d411?.verdict || data.d411?.status || 'FALSIFIED';
+    const d411RawVerdict = data.d411?.v4_status || data.d411?.verdict || data.d411?.status || 'UNAVAILABLE';
+    const d411Verdict = /CONFIRMED/i.test(String(d411RawVerdict)) ? 'STUDY-DEFINED CONFIRMED' : d411RawVerdict;
+    const d411V3 = data.d411?.v3_status || 'FALSIFIED';
     const d411Id = data.d411?.claim_id || 'LM-TEMPORAL-CREDIT';
+    const d411Note = data.d411?.v3_note || 'v3 failed its TEMPORAL-1 exactness gate (seed 627 at init, 19/20; trained 18/20, seeds 622 & 626); the secondary Δ=32 S34 probe was non-significant.';
 
     const gpt2 = data.goc_honest?.gpt2_battery_v3;
     const c1Gpt = gpt2?.c1_prime?.gpt2?.ratio_mean ?? 1.09;
@@ -466,18 +469,18 @@ import {
         desc: `Closed-loop living dynamics beat passive replay across ${d410Seeds} seeds on silent-delay & distractor checks.`,
       },
       {
-        cls: 'falsified',
-        badge: `d411 · ${d411Verdict}`,
-        metric: 'Falsified',
-        title: 'Temporal Credit Boundary',
-        desc: `Pre-registered delayed-credit claim (${d411Id}) fired a falsification boundary — preserved openly as a hard negative.`,
+        cls: 'pass',
+        badge: `d411 · v4 ${d411Verdict}`,
+        metric: `v3 ${d411V3} history`,
+        title: 'Temporal Credit — v4 Study-Defined Confirmation',
+        desc: `Fresh-seed v4 replication (seeds 641–660, Opus R2 PASS) confirms the study-defined TEMPORAL-1/2/3 only; canonical Foundation rungs remain open and Δ=64 is untested. ${d411V3 === 'FALSIFIED' ? `v3 history: ${d411Note}` : ''}`,
       },
       {
         cls: 'null',
         badge: 'GoC · Honest Nulls',
         metric: `\u0394R\u00b2 = ${Number(c5Dr2).toFixed(4)}`,
         title: 'GPT-2 & Passive EEG',
-        desc: `Frozen GPT-2 C1\u2032 (${Number(c1Gpt).toFixed(2)}\u00d7 vs torus ${Number(c1Torus).toFixed(1)}\u00d7) and blind passive EEG fired F3-passive-static, focusing work on protocols-v0.9.`,
+        desc: `Frozen GPT-2 C1\u2032 is 3/5 above null p95 (twin 4/5, not clean separation); its 2D-tangent S2 is horizon-limited. Passive F3-passive-static remains unresolved — only the ANPHY-Sleep curvature rescission is clean — focusing work on protocols-v0.9.`,
       },
     ]);
   } catch (err) {

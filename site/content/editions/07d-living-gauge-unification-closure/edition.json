@@ -4,7 +4,8 @@
   "slug": "07d-living-gauge-unification-closure",
   "repo": "project-89/Foundation",
   "subpath": "papers/07d_living_coupling_5d_hmc_anisotropy_unification",
-  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "revision": "ed27b49b32482ef6e32e59a56f8c2878c891894c",
+  "archive_revision": "b107e4a45491b6edac783beb133bed789a19843d",
   "files": [
     {
       "role": "document",
@@ -14,9 +15,25 @@
       "path": "papers/07d_living_coupling_5d_hmc_anisotropy_unification/main.pdf"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "Snapshot counts and commit pin",
+        "body": "This edition's 44-page PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow Foundation checkout. The manuscript PDF carries no separate version string; archive.version is the December 2026 manuscript label, while b107e4a45 is the historical repository pin and ed27b49b32482ef6e32e59a56f8c2878c891894c is the verified edition revision. Paper 07D cites Module 84 and EXP-LP-083/084 at 6593cd1e3, the 121-run audit at a952c2ec4, Module 85/EXP-LP-085 at 69b7e4e90, Module 87/EXP-LP-087 at 756f7bf69, Modules 88–89 at 82b637056, and later Modules 90–91 receipts; these modules and receipts postdate b107e4a45 and are present in the current ed27b49b tree. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The paper's exact N_f = 6 5D HMC is performed while full multi-epoch coupled HMC remains open; Witness-B is retired to baseline S0; Pure4D peels to a QCD Landau pole; 5.80 is a benchmark ρ4 input, not a derived Voronoi ratio. The PDF is preserved verbatim."
+      },
+      {
+        "heading": "Module 90 declaration-count convention",
+        "body": "Paper 07D states that Module 90 reports 4 exported theorem declarations; the same Lean source contains 28 public theorem/lemma declarations (4 theorem + 24 lemma) and 3 registered Rung-2 registry nodes. Counts follow the module convention (exported theorems vs. all public theorem/lemma declarations) and do not alter registry node counts."
+      },
+      {
+        "heading": "Post-EXP-LP-090 systematics scope and receipt provenance",
+        "body": "The paper's 10.83% figure is the uniform-CODATA UV-inclusive quadrature at ξ = 17.66 (10.23% slab-level; 10.54% local UV-inclusive / 9.93% local slab-level). At ξ = 13.39 the same construction gives 11.82% slab-level / 12.33% UV-inclusive (TI) and 11.86% / 12.38% (1L), so the worst tested point is 12.38%, not 10.83%. The systematics table's caption and column header state the budget is stored verbatim (100% native) in supplemental_audit_07d.json Part D, but that file stops at the pre-EXP-LP-090 budget; exp_lp090_results.json stores the raw shifts (interior alignment 9.65785%/7.14210% at ξ = 13.39/17.66, finite-volume 0.34535% α_EM^-1, tadpole 0.0906%) rather than named 7.56/10.83/10.54/12.33 fields. Recombining those raw shifts by quadrature reproduces 10.825%/10.536%, so this is a provenance and labeling gap, not an arithmetic error. The exact N_f = 6 5D HMC is performed; full multi-epoch coupled HMC remains open."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
-    "version": "b107e4a45",
+    "version": "December 2026 manuscript",
     "date": "2026-12",
     "credit": "Michael Sharpe",
     "license": "CC-BY-4.0",

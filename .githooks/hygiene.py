@@ -12,6 +12,15 @@ FIXTURES = {
     b"tests/fixtures/hygiene/synthetic.txt": b"/Users/" + b"fixture/sample.txt\n",
 }
 
+_ENV_READ = (
+    rb"""(?:process(?:\?\.|\.)env(?:(?:\?\.|\.)[a-z0-9_$]+|\[[^\]\n]*\])+"""
+    rb"""|os\.environ(?:(?:\.[a-z0-9_]+|\[[^\]\n]*\])+(?:\([^)\n]*\))?)?"""
+    rb"""|os\.getenv\([^,)\n]*\))"""
+)
+_FALLBACK_OP = rb"""(?:\|\||\?\?|\bor\b)"""
+_ENV_DEFAULT = rb"""os\.(?:getenv|environ\.get)\([^,)\n]*,[ \t]*"""
+_SECRET_LITERAL = rb"""(?:["'][^"'\s$<>{}]{8,}["']|[a-z0-9_+./=-]{8,}(?=[\s,;]|$))"""
+
 RULES = {
     "workstation path": re.compile(
         rb"/(?:Users|home)/[a-zA-Z0-9_.@+ \x80-\xff-]+/|(?i:[a-z]:[\\/]+users[\\/])"
@@ -31,9 +40,13 @@ RULES = {
     "secret assignment": re.compile(
         rb"""(?i)(?<![a-z0-9])(?:api[_-]?key|(?:api|auth|access|refresh|private)?[_-]?token"""
         rb"""|(?:client[_-]?)?secret(?:[_-]?(?:access[_-]?)?key)?"""
-        rb"""|password|passwd)["']?[ \t]*[:=][ \t]*"""
-        rb"""(?!process\.env\.|os\.environ|os\.getenv)"""
-        rb"""(?:["'][^"'\s$<>{}]{8,}["']|[a-z0-9_+./=-]{8,}(?=[\s,;]|$))"""
+        rb"""|password|passwd)["']?[ \t]*[:=][ \t]*(?:"""
+        rb"""(?:(?:""" + _ENV_READ + rb""")[ \t]*""" + _FALLBACK_OP + rb"""[ \t]*)+"""
+        + _SECRET_LITERAL
+        + rb"""|""" + _ENV_DEFAULT + rb"""["'][^"'\s$<>{}]{8,}["']"""
+        + rb"""|(?!process\.env\.|os\.environ|os\.getenv)"""
+        + _SECRET_LITERAL
+        + rb""")"""
     ),
 }
 SENSITIVE_FILE = re.compile(

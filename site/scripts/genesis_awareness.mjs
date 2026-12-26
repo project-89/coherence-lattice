@@ -5,7 +5,7 @@ import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const repo=process.env.CONSCIOUSNESS_REPO||'../geometry-of-consciousness';
-const revision='0ccae2bee4d18402963c9cc826914052d37e887f';
+const revision='2bd1c7da7a4ada4a4de0e72a5289216a41d9df34';
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const sources=[];
 function source(file,digest) {
@@ -14,7 +14,30 @@ function source(file,digest) {
   sources.push({file,sha256:digest});
   return JSON.parse(bytes);
 }
-const passive=source('experiments/2026-12-nhd-rem/results/nhd_rem_summary.json','95d98d8e5a0fb5b12a1eee75c08cb639388f195122367f4725277bde0b151f98');
+// The archived portal edition adds a caveat field to the raw NHD-REM summary so
+// the downloaded JSON cannot be read as a formal F3 firing. The upstream blob
+// hash is verified first, then the deterministic caveat transform is applied.
+const NHD_SOURCE_SHA256='95d98d8e5a0fb5b12a1eee75c08cb639388f195122367f4725277bde0b151f98';
+const NHD_ARCHIVE_SHA256='f6e53a584d411dcac6fe041ff94fe12c373b4634486d62b91e0f2bae723b1929';
+const NHD_ARCHIVE_CAVEAT={
+  added:'2026-12-26',
+  status:'F3-passive-static is NOT formally fired; historical outcome string superseded',
+  body:"The historical outcome string below ('F3-PASSIVE-STATIC FIRED') is superseded by the v4.5 audit ruling (CLAIM_LEDGER_v4.md B-08; edition notice). The only clean ruling is the ANPHY-Sleep v0.5 curvature rescission (B-06: 93-100% reproduced by matched-covariance Gaussian / linear M6). NHD-REM reused cached discovery data with no separate preregistration, a single-seed toy power arm, and no established 12-subject brain power. Passive static-shape operationalization remains unresolved pending an instrument-valid preregistered independent test; preserved blind cohorts remain locked.",
+  upstream_source_sha256:NHD_SOURCE_SHA256
+};
+function withArchiveCaveat(raw) {
+  const text=raw.toString('utf8');
+  assert.ok(text.startsWith('{\n  "experiment":'),'Unexpected NHD-REM summary layout');
+  const block='  "archive_caveat": '+JSON.stringify(NHD_ARCHIVE_CAVEAT,null,2).split('\n').join('\n  ')+',\n';
+  return Buffer.from(text.replace('{\n  "experiment":','{\n'+block+'  "experiment":'));
+}
+const passiveFile='experiments/2026-12-nhd-rem/results/nhd_rem_summary.json';
+const passiveRaw=execFileSync('git',['-C',repo,'show',revision+':'+passiveFile]);
+assert.equal(sha(passiveRaw),NHD_SOURCE_SHA256);
+const passiveBytes=withArchiveCaveat(passiveRaw);
+assert.equal(sha(passiveBytes),NHD_ARCHIVE_SHA256);
+sources.push({file:passiveFile,sha256:NHD_ARCHIVE_SHA256,upstream_source_sha256:NHD_SOURCE_SHA256,archive_caveat:true});
+const passive=JSON.parse(passiveBytes.toString('utf8'));
 const runs=source('experiments/2026-12-protocols-v09-calibration/results/v09_oos_calibration_v2_summary.json','d1f2df6f967585df47e694000953961b4f599875fe06e15da90c545b414568c5');
 const human=Object.entries(passive.brain_arm_anphy_clean8).map(([name,v])=>({
   name, wake:v.raw_w_mean, rem:v.raw_r_mean,deep:v.raw_n3_mean,raw:v.raw_wn_diff,
@@ -44,7 +67,7 @@ for(const [k,condition] of Object.entries({L:1,late_C:2,S:4,F:8,core3:7,full4:15
 }
 const out={
   attribution:'Geometry of Consciousness, Michael Sharpe / Project 89 and contributors, 2026. CC BY 4.0. Aggregate selection and bit packing for Genesis.',
-  revision,sources,scope:'Historical NHD-REM discovery aggregates and synthetic v0.9 calibration. No clinical significance or inference of experience.',
+  revision,sources,scope:'Historical NHD-REM discovery aggregates (with an added archive caveat: F3-passive-static is not formally fired) and synthetic v0.9 calibration. No clinical significance or inference of experience.',
   bits:['L','late_C','S','F','I_path'],seeds:runs.seeds,human,synthetic
 };
 const txt=JSON.stringify(out,null,2)+'\n';

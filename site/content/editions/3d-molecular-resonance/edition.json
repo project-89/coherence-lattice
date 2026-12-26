@@ -14,6 +14,24 @@
       "path": "papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md"
     }
   ],
+  "editorial": {
+    "status_label": "PRELIMINARY / EXPLORATORY · FINDINGS REPORT v3.1.1 · AI-ASSISTED AUDITS (NOT HUMAN PEER REVIEW)",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "Status corrected from program README; v3.2 is exploratory only",
+        "body": "The program README attributes R3D v3.2 to Paper 2 as 'MEASURED (Opus 5.5 + Fable 5.2 Audited E7c + R3D v1.1 + v2 + v3 + v3.2)', but the Paper 2 draft and this archived findings report stop at R3D v3 (v3.1.1). No v3.2 manuscript or empirical Fable/Opus audit of the Paper 2 v3.2 findings exists in the pinned source; the v3.2 Fable item is a Lean 4 formal audit only, not an empirical audit. A separate empirical Coherence Capital Lohe benchmark (results/FINDINGS_COHERENCE_CAPITAL_LOHE_2026-11-29.md) evaluated an R3D v3.2 Cohort B split, and an exploratory spectral-duality validation exists; those benchmark the Lohe/Nyström solver and do not constitute a Paper 02 v3.2 findings report or audit. This edition is PRELIMINARY / EXPLORATORY and must not be cited as v3.2 or as MEASURED (Audited)."
+      },
+      {
+        "heading": "No closure audit for final post-audit bytes",
+        "body": "The v3.1.1 draft header advertises 'opus_and_fable_audited_v3_1_1_zero_p0', but the adversarial audit verdict was NEEDS REVISION. Post-audit fixes appear in the archived findings report (status PROGRAMMATICALLY_GENERATED_POST_FABLE_R2_AUDIT), yet no closure audit verifying the final archived bytes is recorded. The empirical results remain PRELIMINARY / EXPLORATORY; the cited Lean 4 declarations are proven, but their theorem scope is separate from the empirical comparisons."
+      },
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The audits cited for R3D v3 (Claude Fable 5.2 adversarial and verification audits) and the README's 'Opus 5.5 + Fable 5.2' attribution refer to author-commissioned automated model audits, not independent human peer review; no journal acceptance is recorded. The archived FINDINGS_R3D_v3.md sha256 is 7eb8db11f75f603d39644b4e3fc1e5fe6ffbf2f55d1fb7e29bb3fc158243a695; its bytes are unchanged."
+      }
+    ]
+  },
   "archive": {
     "kind": "Findings report",
     "version": "v3.1.1",

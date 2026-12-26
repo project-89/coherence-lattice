@@ -4,7 +4,8 @@
   "slug": "pure-physics-low-ppl-text-geometry",
   "repo": "project-89/platonic-manifolds",
   "subpath": "papers/07_pure_physics_low_ppl_text_geometry",
-  "revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
+  "revision": "f9992cb00b1ab94b81915a81be7fa46c788b536b",
+  "archive_revision": "3b47d7660ab53ae518f5d77b8ca8f07566ec881c",
   "files": [
     {
       "role": "document",
@@ -42,6 +43,36 @@
       "path": "papers/07_pure_physics_low_ppl_text_geometry/figures/fig4_autopsy_and_tracks_fusion.png"
     }
   ],
+  "editorial": {
+    "status_label": "PRELIMINARY / EXPLORATORY · SEALED TEST NOT INDEPENDENTLY AUDITED",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "N-gram comparison claim overstated; Cache-Free CI overlaps all n-gram PPLs",
+        "body": "The manuscript and README claim that Cache-Free Local (112.30 PPL) 'beats every empirical n-gram' (3-gram 124.42, 4-gram 124.93, 5-gram 130.43). All three n-gram point estimates lie inside Cache-Free's 95% chunk-bootstrap CI [88.2, 138.4], and no paired chunk bootstrap or paired test is reported. The supported comparison is the Full Grand stack at 73.81 PPL with 95% CI [58.3, 90.8], which stays below the n-gram values. Treat 'Cache-Free beats every empirical n-gram' as unsupported until a paired test is provided."
+      },
+      {
+        "heading": "Sealed WT-103 data/2 certification is not independently verifiable as one-shot",
+        "body": "EXP-10 is described as a one-shot sealed certification on untouched WT-103 data/2 locked bit-for-bit from data/1. No pre-run commit/code/data hash lock, preregistration record, or provider-independent audit is published, and the experiment script loads external data and atlas paths that are absent from the repository. 'Sealed' therefore records the authors' process claim, not an independently enforced lock."
+      },
+      {
+        "heading": "EXP-10 sealed certification is transductive: local clique/cusp feature support uses data/2 test prefixes",
+        "body": "In EXP-10, local clique and 2-/3-step holonomy-cusp features are extracted with query tokens/prefixes that occur in the sealed data/2 test split: the extraction functions consume test query tokens/prefixes to choose which features are scored, while the frequency tables themselves are fit on data/0. This is not label leakage (test labels are not used and the fit tables are data/0), but it is transductive: feature support depends on test prefixes, so the protocol is neither data/1-locked nor 'zero peeking'. The earlier notices above remain in force. Treat the one-shot sealed claim as requiring a rerun with feature support defined only from data/0 + data/1 and full disclosure of this test-prefix conditioning."
+      },
+      {
+        "heading": "Reproducer scope narrower than a receipt auditor; one artifact omitted",
+        "body": "reproduce.py is described as a frozen-JSON SHA-256 receipt auditor, but it only prints truncated 16-character SHA-256 prefixes and never compares them to pinned full digests. It reads 14 of the 15 EXP JSON artifacts, omitting exp06_sub100_bipartite_quantum_geometry.json, and its numeric assertions are mainly broad inequalities for EXP-09/EXP-10 rather than per-table checks. It does not verify every table, p-value, or figure claim."
+      },
+      {
+        "heading": "No public audit record for the archived MEASURED (Audited) label",
+        "body": "The archive card previously applied the label MEASURED (Audited), but no public audit report, preregistration, or independent verification record for this paper is available in the public archive. This edition is downgraded to PRELIMINARY / EXPLORATORY."
+      },
+      {
+        "heading": "Revision pin",
+        "body": "This edition's five files match platonic-manifolds revision f9992cb00b1ab94b81915a81be7fa46c788b536b; the historical pin 3b47d7660ab53ae518f5d77b8ca8f07566ec881c is retained as archive_revision and is not reachable in the shallow checkout. The preserved source manuscript bytes are unchanged."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "3b47d7660",

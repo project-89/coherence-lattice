@@ -4,7 +4,8 @@
   "slug": "07b-living-4d-simplicial-gravity",
   "repo": "project-89/Foundation",
   "subpath": "papers/07b_living_4d_simplicial_gravity",
-  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "revision": "ed27b49b32482ef6e32e59a56f8c2878c891894c",
+  "archive_revision": "b107e4a45491b6edac783beb133bed789a19843d",
   "files": [
     {
       "role": "document",
@@ -14,9 +15,21 @@
       "path": "papers/07b_living_4d_simplicial_gravity/main.pdf"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "Snapshot counts, commit pin, and living-vs-quenched scope",
+        "body": "This edition's 26-page PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow Foundation checkout. The manuscript PDF carries no separate version string; archive.version is the December 2026 manuscript label, while b107e4a45 is the historical repository pin and ed27b49b32482ef6e32e59a56f8c2878c891894c is the verified edition revision. The manuscript credits working-tree commit 2ba9f2229 for its primary receipts and cites intervening commits. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 288 theorem/lemma count is a public declaration count across 9 Lean modules, not a registry-node count. Substantively, Paper 07B reports genuine living 4D CDT runs (dK/dt ≠ 0) paired with matched quenched controls; quenched Route #2 continuum finite-size scaling, spin-2 tail, curved-4D fermions, bare κ4 tuning, and directional QRC remain quenched or open. N4 target reconciliation: Paper 07's full r∈[9,90] decade-wide measured-scaling target requires N4≳10^11, while Paper 07B's quartic-horizon estimate for the narrower r≥9 window is N4∼3×10^7–10^8. The PDF is preserved verbatim."
+      },
+      {
+        "heading": "Paper 07D current gauge closure",
+        "body": "Paper 07D retires the tuned Witness-B desert to baseline S0 and supersedes the Paper 07A gauge-unification headline with the zero-Witness-B flat N5 = 9 range α_EM^-1(0) = 125.37–143.38 (−8.51% to +4.63%, ξ ∈ [11.50, 17.66]) and 10.83% uniform-CODATA UV-inclusive systematics at ξ = 17.66 (10.54% local; up to 12.33% TI / 12.38% 1L at ξ = 13.39; INSIDE_SYSTEMATICS; 10.23% slab-level). Pure4D peels to a QCD Landau pole; Full5D/Coord5D select Cold SU(5); 5.80 is a benchmark ρ4 input. Paper 07B's living 4D CDT results are independent of this 5D gauge closure and do not make the Route #2 continuum or spin-2 runs living. Post-EXP-LP-090 quadrature rows are derived from raw EXP-LP-090 shifts (interior alignment 7.142%/9.658%, finite-volume 0.345%, tadpole 0.0906%; arithmetic reproduces 10.825%/10.536%), with no stored 7.56/10.83/10.54/12.33 fields; supplemental_audit_07d.json Part D stops at the pre-090 budget."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
-    "version": "b107e4a45",
+    "version": "December 2026 manuscript",
     "date": "2026-12",
     "credit": "Michael Sharpe",
     "license": "CC-BY-4.0",

@@ -212,7 +212,7 @@ registerTrack3Glossary();
     }
     const el19 = document.getElementById('stat-track3-g19');
     if (el19 && g19e) {
-      el19.textContent = `${g19e.n_pass}/${g19e.holm_m_fixed} Holm (19F Hold)`;
+      el19.textContent = `${g19e.n_pass}/${g19e.holm_m_fixed} Holm (19E historical)`;
     }
   } catch (err) {
     console.warn('[overview-lab] json hydration warning:', err);

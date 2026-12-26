@@ -2143,13 +2143,28 @@ function phaseRgbNorm(angle, isLight, out) {
       const declList = assumedDecls.length
         ? ` (${assumedDecls.map((d) => `<code>${String(d).split('.').pop()}</code>`).join(', ')})`
         : '';
+      const cond = lean.meta.conditional_imports || {};
+      const nodesArr = Array.isArray(lean.nodes) ? lean.nodes : [];
+      const modulesArr = Array.isArray(lean.modules) ? lean.modules : [];
+      const nodeBearing = modulesArr.filter((m) => Number(m.node_count || 0) > 0).length;
+      const rungCount = (r) => nodesArr.filter((n) => Number(n.rung) === r).length;
+      const rung3Count = rungCount(3);
+      const statsBits = [
+        `${lean.meta.file_count} .lean module files (${nodeBearing} node-bearing)`,
+        `${lean.meta.edge_count.toLocaleString()} edges`,
+        cond.proven_with_imports_metadata != null
+          ? `${cond.proven_with_imports_metadata} with nonempty imports metadata (${cond.proven_conditional_union} conditional union; ${cond.proven_scope_tag} scope, ${cond.proven_model_tag} model, ${cond.proven_any_tag_union} any tag)`
+          : null,
+        rung3Count > 0 ? `Rung 0/1/2/3 = ${rungCount(0).toLocaleString()}/${rungCount(1)}/${rungCount(2)}/${rung3Count}` : null,
+      ].filter(Boolean).join(' &middot; ');
       const assumptionClause =
         assumedCount > 0
-          ? `0 custom Lean axioms &middot; <span class="nowrap">${lean.meta.sorry} <code>sorry</code></span> (${assumedCount} legacy Rung-1 def${assumedCount === 1 ? '' : 's'} tagged assumed${declList}; bypassed by active 4D/5D physics)`
+          ? `0 custom Lean axioms &middot; <span class="nowrap">${lean.meta.sorry} <code>sorry</code></span> (${assumedCount} legacy Rung-1 def${assumedCount === 1 ? '' : 's'} tagged assumed${declList}: the active 4D/5D frontier does not derive &alpha; from BKT, but <code>K_BKT</code> remains imported by four Rung-2 Module 42/46 nodes under <code>[H-STIFF]</code>)`
           : `0 custom Lean axioms &middot; 0 declared assumptions &middot; <span class="nowrap">${lean.meta.sorry} <code>sorry</code></span>`;
+      const nodesPhrase = `${lean.meta.proven.toLocaleString()} proven of ${(lean.meta.node_count ?? (lean.meta.proven + assumedCount)).toLocaleString()} registered Lean 4 nodes (theorem-kind declarations; registry-node count, not total public theorem/lemma declarations)`;
       rowLean.innerHTML = fCount > 0
-        ? `${lean.meta.proven.toLocaleString()} canonical + ${fCount} frontier = ${totalProven.toLocaleString()} machine-checked Lean 4 theorems &middot; ${assumptionClause} across ${lean.meta.file_count} modules (<code>${lean.meta.branch}</code>)`
-        : `${lean.meta.proven.toLocaleString()} machine-checked Lean 4 theorems &middot; ${assumptionClause} across ${lean.meta.file_count} files &amp; ${lean.meta.edge_count.toLocaleString()} edges (<code>project-89/Foundation ${lean.meta.branch}${shaShort}</code>)`;
+        ? `${lean.meta.proven.toLocaleString()} canonical + ${fCount} frontier = ${totalProven.toLocaleString()} proven registered Lean 4 nodes &middot; ${assumptionClause} &middot; ${statsBits} (<code>${lean.meta.branch}</code>)`
+        : `${nodesPhrase} &middot; ${assumptionClause} &middot; ${statsBits} (<code>project-89/Foundation ${lean.meta.branch}${shaShort}</code>)`;
     }
 
     const r3d = man.r3d_t1_t7;
@@ -2161,7 +2176,7 @@ function phaseRgbNorm(angle, isLight, out) {
         benchStatus === 'available'
           ? `408-mol benchmark available${combAcc != null ? `: 2D+R3D ATC kNN-10 ${(combAcc * 100).toFixed(1)}%` : ''}, H-E7c.2 inconclusive`
           : `benchmark: ${benchStatus}`;
-      rowFrontier.textContent = `Causal prefix 6.9% → 90.8%; E6 v4 24.61% vs 2.92% (online retraction 1,626.6×); E7c 34.68% vs 2.03%; R3D T1–T7 passed=${r3d.all_passed} (${benchDesc})`;
+      rowFrontier.textContent = `Causal prefix 6.9% → 90.8%; E6 v4 24.61% vs 2.92% (online retraction 1,626.6×); E7c 34.68% vs 2.03% (79 live pairs / 395 interventions; zero-LLM 2D-physics kNN-10 baseline 62.24% on the 143-molecule no-twin test set; no matched 79-pair zero-LLM baseline; H-E7c.2 inconclusive); R3D T1–T7 passed=${r3d.all_passed} (${benchDesc})`;
     }
 
     const rowAlpha = document.getElementById('row-alpha');

@@ -92,7 +92,7 @@
   <div class="ledger-cell">
     <span class="status-pill proven">PROVEN (Lean 4)</span>
     <div class="ledger-val">{{LEAN_PROVEN}}</div>
-    <div class="ledger-label">Machine-checked theorems &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
+    <div class="ledger-label">{{LEAN_PROVEN}} of {{LEAN_NODES}} registered Lean 4 nodes (registry count, not total public theorem/lemma declarations) &middot; {{LEAN_ASSUMPTION_SHORT}} &middot; <span class="nowrap">0 sorry</span> &middot; {{LEAN_SHA}}</div>
   </div>
   <div class="ledger-cell">
     <span class="status-pill identity">STANDARD FEEDS</span>
@@ -205,8 +205,8 @@
       <h3 style="margin:10px 0 8px;">Non-Negotiable Rules for Automated Agents</h3>
       <ol style="margin:0;padding-left:1.3em;font-size:0.92em;line-height:1.6;">
         <li><strong>Preserve all 6 evidence tiers:</strong> <code>PROVEN (Lean 4)</code>, <code>ALGEBRAIC IDENTITY</code>, <code>MEASURED (Audited)</code>, <code>PRELIMINARY / EXPLORATORY</code>, <code>HYPOTHESIS</code>, and <code>FALSIFIED / RETIRED</code>.</li>
-        <li><strong>Respect the Lean 4 hard boundary:</strong> <code>{{LEAN_PROVEN}}</code> machine-checked Lean 4 declarations ({{LEAN_ASSUMPTION_DETAIL}}), axioms <code>[propext, Classical.choice, Quot.sound]</code>. Active 4D/5D lattice physics (Rung-0 <code>CliffordMotherPrimitive</code> &amp; {{LEAN_RUNG2_MODULES}} Rung-2 modules) bypassed BKT completely. Never label empirical benchmarks or active Rung-2 candidate physics as settled quantum gravity.</li>
-        <li><strong>Disclose Tier-D retirements &amp; honest negatives on equal footing:</strong> Always report that legacy April 2026 scalar-BKT $\alpha = 1/137.036$ &amp; <code>[H-STIFF]</code> are <strong>Tier D Retired</strong> (<code>EXP-LP-033/034/035</code>). Blind EEG and ECoG comparisons plus a <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#passive">sleep reanalysis</a> led to <strong><code>F3-passive-static</code></strong> (remaining cohorts locked). The <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#recount"><code>protocols-v0.9</code> perturbation results</a> here are a synthetic calibration. Also report that <code>lohecore</code> is <strong>ON HOLD</strong> (<code>Gate 19F/20B/23A</code>), alongside <code>d411</code>, <code>H7</code>, <code>E7b</code>, <code>knife-edge</code>, and <code>Gate 17C</code>.</li>
+        <li><strong>Respect the Lean 4 hard boundary:</strong> <code>{{LEAN_PROVEN}}</code> proven of <code>{{LEAN_NODES}}</code> registered Lean 4 nodes ({{LEAN_ASSUMPTION_DETAIL}}), axioms <code>[propext, Classical.choice, Quot.sound]</code>. This is a registry-node count, not total public Lean theorem/lemma declarations (626 module files, 555 node-bearing; 907 carry nonempty <code>imports</code> metadata: 359 conditional union, 411 scope, 268 model, 628 any-tag; 5 Rung-3 nodes); nodes with nonempty <code>imports</code> metadata and conditional/modelling tags are included (see <code>/data/lean_foundation.json</code>). Active 4D/5D lattice physics (Rung-0 <code>CliffordMotherPrimitive</code> &amp; {{LEAN_RUNG2_MODULES}} Rung-2 modules) does not derive α from BKT, but registered Rung-2 proofs still import the assumed <code>K_BKT</code> node and <code>[H-STIFF]</code> metadata (four Rung-2 Module 42/46 nodes), so the K_BKT import dependency remains on the registered frontier. Never label empirical benchmarks or active Rung-2 candidate physics as settled quantum gravity.</li>
+        <li><strong>Disclose Tier-D retirements &amp; honest negatives on equal footing:</strong> Always report that legacy April 2026 scalar-BKT $\alpha = 1/137.036$ &amp; <code>[H-STIFF]</code> are <strong>Tier D Retired</strong> (<code>EXP-LP-033/034/035</code>). Blind EEG and ECoG comparisons plus a <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#passive">sleep reanalysis</a> do <strong>not</strong> establish <strong><code>F3-passive-static</code> as fired</strong>: the only clean ruling is the ANPHY-Sleep v0.5 curvature rescission (N=12; not a positive F3 finding), while B-01 is port-null/F3-diagnostic, B-07 is inconclusive, B-08 is cached single-seed discovery, and passive cohorts stay unresolved/locked. The <a href="{{ROOT}}/labs/what-shape-is-a-mind.html#recount"><code>protocols-v0.9</code> perturbation results</a> here are a synthetic calibration. Also report that <code>lohecore</code> is <strong>pending public gate receipts</strong> (only Gates 19C–19E documented; <code>19F/20B/23A/23B</code> pending receipts; not a verified hold), alongside <code>d411</code> (v3 FALSIFIED history from its TEMPORAL-1 exactness gate: seed 627 at init, trained 18/20 seeds 622 &amp; 626, not the secondary Δ=32 probe; <code>d411_v4</code> reports study-defined TEMPORAL-1/2/3 CONFIRMED on fresh seeds 641–660 with Opus R2 sign-off, canonical rungs remain open and Δ=64 untested), <code>H7</code>, <code>E7b</code>, <code>knife-edge</code>, and <code>Gate 17C</code>. Paper 01 and Paper 08 empirical blocks are author-commissioned AI-audited only — Paper 08's three linked audits are conditional with open P1s and no closure audit exists — so both stay PRELIMINARY / EXPLORATORY, not human peer review or MEASURED (Audited). Gate 18's 198/200 Top-1 is Test 1 only (Test 2 is a confirmed negative; post-hoc 100% appears only for mid_hidden with whitening: whitened_sqrt D=109/256, whitened_full D=256; committed model identity Qwen3-8B ↔ DeepSeek-R1-Distill-Llama-8B); M7 v12 stock and current unfold both 9/9, M8 Gemma probe 65% SDEC vs 90% exact_full_kv baseline with Qwen3-30B k16 missing and 43.3×/Quest 0% unreceipted. Internal/author-commissioned AI-assisted audits are not independent human peer review or journal acceptance; name model and independence limits.</li>
         <li><strong>Honor the standing philosophy:</strong> Frame every mechanism strictly as discovering pre-existing natural geometry via coupled-oscillator physics &mdash; zero neural networks and zero backpropagation, even when analyzing frozen pretrained encoders ($dK/dt = 0$).</li>
       </ol>
     </div>
@@ -226,8 +226,8 @@
 cd coherence-lattice
 cat AGENTS.md                 # Full agent handbook &amp; repo rules
 make init-platonic            # Zero-NN manifold + Foundation Lean 4
-make init-compression         # FoldCoreArchive v0.2.2 + llama.cpp-fold
-make site-all                 # Sync submodules -&gt; build -&gt; test</code></pre>
+make site-all                 # Sync available snapshots -&gt; build -&gt; test
+# Private standalone sources are unlisted; the portal uses committed snapshots.</code></pre>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a class="btn" href="{{ROOT}}/AGENTS.md">View /AGENTS.md &rarr;</a>
@@ -248,13 +248,18 @@ const origin =
     ? window.location.origin
     : 'https://coherence.greenloom.org';
 
-const [ecoRes, papersRes] = await Promise.all([
+const [ecoRes, papersRes, leanDataRes] = await Promise.all([
   fetch(`${ROOT}/data/ecosystem_sync.json`).catch(() => null),
   fetch(`${ROOT}/data/papers_catalog.json`).catch(() => null),
+  fetch(`${ROOT}/data/lean_foundation.json`).catch(() => null),
 ]);
 const eco = ecoRes && ecoRes.ok ? await ecoRes.json() : { repos: [], program_map: [], open_problems: [], lean_summary: {} };
 const papersData = papersRes && papersRes.ok ? await papersRes.json() : { papers: [] };
+const leanData = leanDataRes && leanDataRes.ok ? await leanDataRes.json() : null;
 const papers = papersData.papers || [];
+const importsMetaCount = Array.isArray(leanData?.nodes)
+  ? leanData.nodes.filter((n) => Array.isArray(n.imports) && n.imports.length > 0).length
+  : null;
 
 const lean = eco.lean_summary || {};
 const leanNodes = lean.node_count ?? Number('{{LEAN_NODES}}'.replaceAll(',', ''));
@@ -284,9 +289,10 @@ if (paperSelect) {
 
 const leanProvenStr = leanProven.toLocaleString('en-US');
 const leanAssumptionClause = leanAssumed > 0
-  ? `0 custom Lean axioms, 0 sorry (${leanAssumed} legacy Rung-1 def tagged assumed; bypassed by active 4D/5D physics)`
+  ? `0 custom Lean axioms, 0 sorry (${leanAssumed} legacy Rung-1 def tagged assumed: K_BKT — the active 4D/5D frontier does not derive α from BKT, but K_BKT remains imported by four Rung-2 Module 42/46 nodes under [H-STIFF])`
   : '0 custom Lean axioms, 0 declared assumptions, 0 sorry';
-const leanSummaryPhrase = `${leanProvenStr} machine-checked Lean 4 theorems (${leanAssumptionClause})`;
+const leanNodesStr = leanNodes.toLocaleString('en-US');
+const leanSummaryPhrase = `${leanProvenStr} of ${leanNodesStr} registered Lean 4 nodes proven (registry-node count, not total public theorem/lemma declarations${importsMetaCount != null ? `; ${importsMetaCount} carry nonempty imports metadata` : ''}; ${leanAssumptionClause})`;
 
 const CORE_VISION_BLOCK = [
   `Read our manifesto (${origin}/manifesto/) and vision (${origin}/vision/) for the purpose of this research. Distinguish the imagined future from the evidence.`,
@@ -294,14 +300,14 @@ const CORE_VISION_BLOCK = [
   '- Test coherence ascent as a scale-invariant, substrate-agnostic principle. Identify the actual capital functional, the evolving bonds, external work and an independent criterion for benefit. Read ' + origin + '/INTELLIGENCE_CONJECTURE.md',
   '- Investigate how far coherence ascent on coupled Phase U(1) and Frame Sector SO(3)/SU(2) manifolds can explain physical order. Treat language as a removable interface.',
   '- Mission & Philosophy: No neural networks in the substrate — all physics, math & geometry, discovering pre-existing natural geometry analytically without neural networks or backpropagation — paired with warm human-AI coevolution and the proposed Green Loom partnership (' + origin + '/mission/). Frozen pretrained encoders (dK/dt = 0) are analyzed strictly as static coupling topologies sampling an invariant manifold.',
-  `- Research board (${repoCount} repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.34.0-dev (Wave 34C prose null), coherence-core (partially verified shared runtime), coherence-llm v0.3.0 (GPU qualification pending), developmental-organism (standalone research), platonic-manifolds (zero_nn, programme and reading list at ${origin}/data/platonic-manifold-research.json), coherence-compression v0.2.0 (archived reference for FoldCoreArchive v0.2.2, active FoldCore work in coherence-llm), geometry-of-consciousness v0.6.0+ (F3-passive-static fired, protocols-v0.9), llama.cpp-fold, and lohecore (ON HOLD).`,
+  `- Research board (${repoCount} repos, https://github.com/project-89/coherence-lattice): project-89/Foundation (${leanSummaryPhrase} @ ${leanSha}, Rung-2 Lattice Physics Tiers A-D, FrameGaugeNegative.lean), living-mind v0.34.0-dev (Wave 34C prose null), coherence-core (partially verified shared runtime), coherence-llm v0.3.0 (GPU qualification pending), developmental-organism (standalone research), platonic-manifolds (zero_nn, programme and reading list at ${origin}/data/platonic-manifold-research.json), coherence-compression v0.2.0 (archived reference for FoldCoreArchive v0.2.2, active FoldCore work in coherence-llm), geometry-of-consciousness v0.6.0+ (F3-passive-static unresolved; only clean ruling is the ANPHY-Sleep v0.5 curvature rescission, protocols-v0.9), llama.cpp-fold, and lohecore (pending public gate receipts; only Gates 19C–19E documented; 19F/20B/23A/23B pending receipts, unverified, not a verified hold).`,
 ].join('\n');
 
 const EPISTEMIC_CONTRACT_BLOCK = [
   'EPISTEMIC & VERIFICATION CONTRACT (MANDATORY):',
   '1. Preserve all 6 evidence tiers verbatim: PROVEN (Lean 4) | ALGEBRAIC IDENTITY | MEASURED (Audited) | PRELIMINARY / EXPLORATORY | HYPOTHESIS | FALSIFIED / RETIRED.',
   `2. Lean 4 hard boundary (Foundation snapshot @ ${leanSha}): ${leanSummaryPhrase} across ${leanFiles} files and ${leanEdges} import edges (axiom allowlist = [propext, Classical.choice, Quot.sound]). Never claim Rung-2 candidate emergent gravity as "solved quantum gravity".`,
-  '3. Tier-D retirements & equal-footing negatives: Legacy April 2026 scalar-BKT alpha = 1/137.036 and [H-STIFF] are FORMALLY RETIRED (Tier D, EXP-LP-033/034/035); rigid 4D crystals & SPARC soliton EOS are retired; blind EEG and ECoG comparisons plus reanalysis of previously examined sleep recordings led to F3-passive-static (remaining passive cohorts EPCTL13-29 & ds004541 are LOCKED). Treat the protocols-v0.9 perturbation results as synthetic calibration only; lohecore is ON HOLD (Gate 19F/20B/23A); preserve d411, H7, E7b, knife-edge, GPT-2 C1/C4 null, and Gate 17C.',
+  '3. Tier-D retirements & equal-footing negatives: Legacy April 2026 scalar-BKT alpha = 1/137.036 and [H-STIFF] are FORMALLY RETIRED (Tier D, EXP-LP-033/034/035); rigid 4D crystals & SPARC soliton EOS are retired; blind EEG/ECoG comparisons and the NHD-REM sleep reanalysis do NOT establish F3-passive-static as fired: the only clean ruling is the ANPHY-Sleep v0.5 curvature rescission (N=12; not a positive F3 finding), while B-01 is port-null/F3-diagnostic, B-07 inconclusive, B-08 cached single-seed, and remaining passive cohorts EPCTL13-29 & ds004541 stay unresolved/locked. Treat the protocols-v0.9 perturbation results as synthetic calibration only; lohecore is pending public gate receipts (only Gates 19C–19E documented; Gate 19F/20B/23A/23B pending receipts, not verified holds); preserve d411 v3 FALSIFIED history from its TEMPORAL-1 exactness gate (seed 627 at init; trained 18/20 seeds 622 & 626; secondary Δ=32 probe non-significant) and d411 v4 study-defined CONFIRMED (seeds 641–660, Opus R2 sign-off; canonical rungs open, Δ=64 untested), H7, E7b, knife-edge, GoC GPT-2 C1′/C4 caveats & Pythia own_twin null, and Gate 17C. `platonic-rotation` and `pure-physics-low-ppl-text-geometry` have no public audit record and must not be labeled MEASURED (Audited) or independently audited. `zero-nn-platonic-manifold` (Paper 01) and `zero-nn-neural-language-manifold` (Paper 08) carry author-commissioned AI audits only; Paper 08’s linked audits are conditional with open P1s and no closure audit, so both stay PRELIMINARY / EXPLORATORY — not human peer review or MEASURED (Audited). Gate 18 is Test 1 only (Test 2 negative; post-hoc 100% mid_hidden whitening: whitened_sqrt D=109/256, whitened_full D=256; model Qwen3-8B ↔ DeepSeek-R1-Distill-Llama-8B); Fold-KV M7 v12 stock/unfold 9/9, M8 Gemma probe 65% SDEC vs 90% exact baseline, Qwen3-30B k16 missing, 43.3×/Quest 0% unreceipted; Paper 11 roles are normalized but its R1/R2 automated audit records are author-commissioned AI-assisted (not human peer review) and lack full reviewed-manuscript hashes. AI-assisted model audits are internal/author-commissioned, not independent human peer review or journal acceptance.',
   '4. Verify every numerical claim against raw /data/*.json receipts or local reproduce.py scripts before quoting.',
 ].join('\n');
 
@@ -313,7 +319,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
         '  git clone https://github.com/project-89/coherence-lattice.git',
         '  cd coherence-lattice',
         '  # Read INTELLIGENCE_CONJECTURE.md, AGENTS.md, RUNGS_ARCHITECTURE.md, RESEARCH_METHODOLOGY.md, RESEARCH_BOARD.md and PAPER_PUBLISHING_PROTOCOL.md first.',
-        '  # Selective checkout: make init-platonic | make init-compression | make init-theory | make site-all',
+        '  # Selective checkout: make init-platonic | make init-theory | make site-all',
       ].join('\n')
     : '';
 
@@ -337,7 +343,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       `- Research ecosystem (${repoCount} repos): https://github.com/project-89/coherence-lattice`,
       '',
       'Check the evidence before making claims',
-      `- Check Foundation's ${leanSummaryPhrase} @ ${leanSha} at ${origin}/data/lean_foundation.json alongside the 6-tier epistemic contract (including FrameGaugeNegative.lean, Tier-D retired 1/137 scalar-BKT, F3-passive-static on blind human EEG/ECoG, d411 decay, and standalone LoheCore ON HOLD).`,
+      `- Check Foundation's ${leanSummaryPhrase} @ ${leanSha} at ${origin}/data/lean_foundation.json alongside the 6-tier epistemic contract (including FrameGaugeNegative.lean, Tier-D retired 1/137 scalar-BKT, unresolved F3-passive-static with only the clean ANPHY-Sleep v0.5 curvature rescission (N=12; not a positive F3 finding), d411 v4 study-defined CONFIRMED with v3 FALSIFIED history (TEMPORAL-1 exactness gate; canonical rungs open, Δ=64 untested), and standalone LoheCore pending public gate receipts (not a verified hold); only Gates 19C–19E documented, 19F/20B/23A/23B pending).`,
       '',
       EPISTEMIC_CONTRACT_BLOCK,
       localBlock,
@@ -430,7 +436,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
         ].join('\n');
 
     return [
-      'You are performing an independent technical audit of manuscript claims inside Coherence Lattice (project-89/coherence-lattice).',
+      'You are performing an AI-assisted technical audit of manuscript claims inside Coherence Lattice (project-89/coherence-lattice). This is an author-commissioned internal AI-assisted review, not independent human peer review or journal acceptance; record the model, role, prompt, reviewed manuscript SHA-256 and independence limits in any output.',
       '',
       CORE_VISION_BLOCK,
       '',
@@ -466,7 +472,7 @@ function buildPrompt(role, includeLocal, selectedSlug) {
       `- Canonical Lean Explorer: ${origin}/lean/explorer.html`,
       '',
       'FORMALIZATION CONSTRAINTS:',
-      `1. Baseline: ${leanSummaryPhrase} across ${leanFiles} .lean files and ${leanEdges} import edges (Rung-0 CliffordMotherPrimitive & {{LEAN_RUNG2_MODULES}} Rung-2 modules bypassing BKT).`,
+      `1. Baseline: ${leanSummaryPhrase} across ${leanFiles} .lean files and ${leanEdges} import edges (Rung-0 CliffordMotherPrimitive & {{LEAN_RUNG2_MODULES}} Rung-2 modules; the frontier does not derive α from BKT (the retired scalar-BKT 1/137 route is unused), but registered Rung-2 proofs still import the assumed K_BKT node and [H-STIFF] metadata (four Module 42/46 nodes)).`,
       '2. Axiom allowlist: ONLY [propext, Classical.choice, Quot.sound]. Zero custom Lean axioms, zero sorry, zero admit.',
       '3. When adding new theorems, wire them into MotherSpine where appropriate, regenerate foundation/generated/registry.yaml, and re-sync the portal via `make site-sync && make site-build && make site-test`.',
       '',
@@ -524,9 +530,9 @@ function buildPrompt(role, includeLocal, selectedSlug) {
     ].filter(Boolean).join('\n');
   }
 
-  // review (Adversarial Peer Review)
+  // review (AI-assisted adversarial review)
   return [
-    'You are acting as an independent adversarial referee (steelman + red-team) auditing Coherence Lattice (project-89/coherence-lattice).',
+    'You are acting as an author-commissioned AI-assisted adversarial reviewer (steelman + red-team) auditing Coherence Lattice (project-89/coherence-lattice). This is not independent human peer review or journal acceptance; name the model, role, prompt and reviewed bytes SHA-256, and mark findings as AI-assisted internal review.',
     '',
     CORE_VISION_BLOCK,
     '',
@@ -542,9 +548,9 @@ function buildPrompt(role, includeLocal, selectedSlug) {
     EPISTEMIC_CONTRACT_BLOCK,
     localBlock,
     '',
-    'ADVERSARIAL REFEREE RUBRIC:',
-    '1. Steelman the strongest verified pillars (Lean 4 theorems, exact algebraic identities, Dual-Family audited benchmarks, FoldCoreArchive v0.2.2, living-mind v0.34.0-dev, Tier A/B lattice physics).',
-    '2. Red-team the active frontier bridges (Rung-2 Emergent Gravity Tiers A-C vs Tier-D retired 1/137 & rigid 4D crystals, perturbational GoC protocols-v0.9 after F3-passive-static fired, living-mind Wave 34C prose null and Wave 35 research, lohecore Gate 19F/20B/23A hold).',
+    'AI-ASSISTED ADVERSARIAL REVIEW RUBRIC:',
+    '1. Steelman the strongest verified pillars (Lean 4 declarations, exact algebraic identities, internally AI-audited Dual-Family benchmarks, FoldCoreArchive v0.2.2, living-mind v0.34.0-dev, Tier A/B lattice physics).',
+    '2. Red-team the active frontier bridges (Rung-2 Emergent Gravity Tiers A-C vs Tier-D retired 1/137 & rigid 4D crystals, perturbational GoC protocols-v0.9 with F3-passive-static unresolved — only clean ruling is the ANPHY-Sleep v0.5 curvature rescission (N=12), living-mind Wave 34C prose null and Wave 35 research, lohecore pending public gate receipts (not a verified hold) — only Gates 19C–19E documented; 19F/20B/23A/23B pending receipts).',
     '3. Check for any hidden confounds, causal leaks, missing null controls, or places where prose overreaches its evidence tier.',
     '4. Output concrete, falsifiable P0/P1 audit findings with exact file/theorem/metric citations.',
   ].filter(Boolean).join('\n');

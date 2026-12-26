@@ -217,7 +217,7 @@
             { "route": "lohecore/02-spectral-collapse-and-bundle.html", "label": "02 · Spectral Collapse & Bundle" },
             { "route": "lohecore/03-fold-kv-and-ir-radar.html", "label": "03 · Fold-KV & IR-Radar" },
             { "route": "lohecore/04-gate18-portable-memory.html", "label": "04 · Gate 18 Portable Memory" },
-            { "route": "lohecore/05-lohecore-architecture.html", "label": "05 · LoheCore Ledger (On Hold)" }
+            { "route": "lohecore/05-lohecore-architecture.html", "label": "05 · LoheCore Ledger (Pending Public Receipts)" }
           ]
         },
         {
@@ -391,6 +391,7 @@
     "mission/index.html",
     "manifesto/index.html",
     "vision/index.html",
+    "privacy/index.html",
     "404.html"
   ],
   "sidebarHeadOverrides": {
@@ -419,6 +420,7 @@
     "agents/index.html",
     "glossary.html",
     "papers/index.html",
+    "privacy/index.html",
     "404.html"
   ],
   "hubSuppressPedagogy": [

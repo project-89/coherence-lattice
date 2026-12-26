@@ -14,6 +14,20 @@
       "path": "papers/08_zero_nn_neural_language_manifold/MANUSCRIPT.md"
     }
   ],
+  "editorial": {
+    "status_label": "PROVEN (69 Lean) · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW; REVIEWED HASH NOT RECORDED) · PRELIMINARY / EXPLORATORY",
+    "status_class": "proven",
+    "notices": [
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The archived manuscript's '29 verbatim independent Cold Adversarial Audit reports' and 'MEASURED (Audited)' labels refer to author-commissioned automated model audits, not independent human peer review; no journal acceptance is recorded. Public portal audit records linked for Paper 8 are automated model audits by Claude Opus 5.5 (R3) and Cold Neon Xhigh (R3 and Pilot L2), and the experiments tree also contains later Codex GPT-6.3 Astra audits. These audits are conditional PASS WITH MINOR CAVEATS / APPROVE WITH CAVEATS with open P1 fixes and no closure audit. None of the source audit files records a reviewed manuscript hash: the linked records are hash_status not-recorded and are not hash-bound to the archived MANUSCRIPT.md sha256 f873831c6bbb7e0ae33481da181911cd74fc9065d069cd2e19546606f9cbc74c. They are listed for provenance only, and the empirical claims remain PRELIMINARY / EXPLORATORY (not MEASURED (Audited))."
+      },
+      {
+        "heading": "Audit count and 13-receipt reproducer caveats",
+        "body": "MANUSCRIPT.md says 29 independent Cold Adversarial Audit reports are preserved under experiments/zero_nn_eeg_manifold/audits/. The pinned tree contains 44 audit Markdown files (25 pre-cutoff reports plus 3 audit briefs and 16 later K6–K10/Paper09 reports), and the pinned paper directory contains no audits, so the 29-report claim is not reproducible from the pinned tree. reproduce.py loads 13 frozen JSON receipts, computes 16-hex SHA-256 prefixes into a dictionary, and prints 'Verified 13/13 pinned JSON receipts (SHA-256 prefix)' without asserting any expected digest; it does not authenticate receipt bytes or check full SHA-256 values."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0.0",

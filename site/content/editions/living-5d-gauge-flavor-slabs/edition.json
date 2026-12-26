@@ -4,7 +4,8 @@
   "slug": "living-5d-gauge-flavor-slabs",
   "repo": "project-89/Foundation",
   "subpath": "papers/07a_living_5d_gauge_flavor_slabs",
-  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "revision": "ed27b49b32482ef6e32e59a56f8c2878c891894c",
+  "archive_revision": "b107e4a45491b6edac783beb133bed789a19843d",
   "files": [
     {
       "role": "document",
@@ -15,6 +16,32 @@
       "public": "/papers/07a-living-5d-gauge-flavor-slabs.pdf"
     }
   ],
+  "editorial": {
+    "status_label": "Preliminary physics proposal · 287 public theorem/lemma declarations across 9 modules (38 registered registry nodes: 33 NodeMeta in nine files + 5 in JointCoherenceAscentExtensions.lean) · 0 sorry · 28 pp.",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "Editorial update: Paper 07D supersedes the Paper 07A gauge-unification headline",
+        "body": "Paper 07D retires the tuned Witness-B desert as a closure (Witness-B is retained only as a numerical baseline control S0), performs exact N_f = 6 Sexton–Weingarten HMC on SU(2) and native open-wall L = 3 A4 SU(5) plus 48–256-epoch A4×N5 slab Monte Carlo (full multi-epoch coupled HMC remains open), and gives the zero-Witness-B flat N5 = 9 range α_EM^-1(0) = 125.37–143.38 (−8.51% to +4.63%, ξ ∈ [11.50, 17.66]) with 10.83% uniform-CODATA UV-inclusive systematics at ξ = 17.66 (10.54% local; up to 12.33% TI / 12.38% 1L at ξ = 13.39; INSIDE_SYSTEMATICS; 10.23% slab-level at ξ = 17.66). Pure4D (w_v = 0) peels to a QCD Landau pole rather than surviving; only the interior Full5D and additive-channel Coord5D prescriptions select Cold SU(5), while ActionWeighted fails and Hot starts collapse. The value 5.80 is a benchmark ρ4 = a4/ℓ_Pl blocking input (2.83 bare clearance), not a derived Voronoi geometric ratio, and the earlier attribution b_phys = 1,132 = 5.80^4 mixed reduced and unreduced Planck units. All older 130.9–147.1, Witness-B-desert, Pure-4D-survival and Voronoi-5.80 statements in this archived Paper 07A PDF are historical 07A leading-order hopping results, not the current Paper 07D closure. Post-EXP-LP-090 provenance: the 10.83%/12.33% systematics rows are recomputed by quadrature from raw EXP-LP-090 shifts (interior alignment 7.142%/9.658%, finite-volume 0.345%, tadpole 0.0906%; arithmetic reproduces 10.825%/10.536%), with no stored 7.56/10.83/10.54/12.33 fields; supplemental_audit_07d.json Part D stops at the pre-090 budget. The archived PDF is preserved verbatim."
+      },
+      {
+        "heading": "Historical quenched-CDT and '35 formally falsified' wording in the archived PDF",
+        "body": "The archived 28-page PDF predates Paper 07B and the R10 mixed Tier-D ledger. Its statements that 4D CDT couplings remain quenched/hand-steered and its '35 formally falsified'/'formally retired' Tier-D wording are historical: Paper 07B (EXP-LP-077) reports genuine living (dK/dt ≠ 0) 4D CDT coupling-selection runs versus matched quenched controls, while Route #2 continuum scaling, spin-2 tail, and bare κ4 tuning remain quenched/open. The 35 uniquely numbered Tier-D entries are a mixed ledger including conditional retirements (#15), numerical non-theorems (#23), and internal R10 controls (#29, #34, #35), not 35 independent formal falsifications."
+      },
+      {
+        "heading": "Snapshot counts and commit pins",
+        "body": "This edition's PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow checkout. The manuscript version label v1.0 (R3-Accept) is distinct from the current edition revision ed27b49b32482ef6e32e59a56f8c2878c891894c and from that historical archive pin. The manuscript cites commit b806d6c99 and describes 287 theorems embedded inside a 3,203-declaration corpus at b107e4a45. Those counts conflict across records (3,203, 3,292 after Paper 07A–07D, and the current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 eft_interface_bridged nodes; 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The 287 figure counts public theorem/lemma declarations across 9 direct modules, not registry nodes: the 38 registered registry nodes comprise 33 NodeMeta definitions in nine files plus 5 in JointCoherenceAscentExtensions.lean (e.g. CliffordMotherPrimitive has 117 public declarations but 6 registered nodes). The PDF is preserved verbatim."
+      },
+      {
+        "heading": "Internal AI review labels, not journal acceptance",
+        "body": "The labels 'R3-Accept' and 'Fable-Audited 0B/0M/0m' denote internal AI-review runs (four internal claude-fable-5-2 panel runs were on the 172-page companion version; the published Paper 07 PDF is 175 pages; no panel transcripts or receipts are included in the public archive). They are not journal acceptance or independent human peer review."
+      },
+      {
+        "heading": "Alpha_EM inverse systematic spread",
+        "body": "The bare-K systematic spread for historic 07A hopping-shifted α_EM^-1(0) is 8.45–11.8% (8.45% for Pure-4D vs. Full-Staple at fixed κ_f = 0.20; 11.8% across the 075 κ_f ∈ [0.12, 0.20] sweep), widening to 14.0% across all 073B/075 bare-K schedules (127.99–147.13) and 17.8–19.9% including Δβ_h screening. These are historical 07A leading-order results superseded by Paper 07D."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0 (R3-Accept)",

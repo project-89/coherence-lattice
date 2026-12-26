@@ -90,12 +90,42 @@
       "sha256": "c24f73f5d06b8a94164dc33586cf7fcc5fcef1bda10bb8fdf004c6fe68b57ea8"
     }
   ],
+  "editorial": {
+    "status_label": "PRELIMINARY / EXPLORATORY · REPORTED 99.3% TOP-1 (UNRESOLVED)",
+    "status_class": "preliminary",
+    "notices": [
+      {
+        "heading": "License and reuse correction",
+        "body": "This archived edition is third-party work released under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/), not CC-BY-4.0. It is free for research, education, and other noncommercial use only; commercial reuse or redistribution requires a separate license from the rights holder. The archived NOTICE must be preserved with any copy: Required Notice: Copyright Imaginal Media Inc. (https://github.com/project-89/coherence-guided-dead-head-identification). Patent Pending: U.S. Provisional Application No. 64/031,983, Universal Identification of Redundant Neural-Network Components Using Phase Transition Geometry on the Unit Hypersphere, filed April 7, 2026, inventor Michael Ronald Pace Sharpe. Michael Sharpe is credited as the author; the third-party required notice and patent-pending statement are those of Imaginal Media Inc. and remain in force."
+      },
+      {
+      "heading": "Reproducibility correction",
+      "body": "The archived paper.tex describes a self-contained publication bundle and references scripts/crt.py, scripts/plot_all.py, scripts/reproduce_all.py, embeddings/, and data/headline_2x2.json. Those claims are not backed by the pinned source revision 3b47d7660ab53ae518f5d77b8ca8f07566ec881c of project-89/platonic-manifolds at papers/00_platonic_rotation, which contains only paper.tex, figures/, references.bib, NOTICE, INDEX.md, and README.md. The missing scripts, data, and embeddings are not available in this edition either. All source bytes in this archive are preserved verbatim; this notice records the discrepancy without altering the archived manuscript."
+    },
+      {
+        "heading": "Encoder-zoo in-sample versus held-out labels are unresolved (two separate tables)",
+        "body": "The archived README contains two separate retrieval tables with different references. Its pairwise zoo table (Gemini reference, top-1 0.991–0.939) is explicitly labeled in-sample, while paper.tex describes the encoder zoo as held-out. Separately, the README's within-family BGE ladder (small→base→large at 0.966→0.988→0.991 toward OpenAI-3-large) carries no in-sample/held-out label, while paper.tex describes that ladder and the centrality slope (+0.022 per decade, 0.987 top cluster) as held-out. The pinned source revision contains no scripts, data, or embeddings (see Reproducibility correction), so neither table nor the reported 99.3% held-out top-1 over 600 pairs can be recomputed from the archive. Both label conflicts remain unresolved; record the empirical values as reported rather than audited."
+      },
+    {
+      "heading": "Capability-scaling claim is exploratory and limited",
+      "body": "The capability-to-convergence claim rests on only 7 text encoders. Capability is represented by nominal output dimension as a proxy, no confidence intervals or rank tests are reported for the scaling trend, and the saturation fit to PCS versus nominal dimension reaches only R² ≈ 0.04. The README's claims that convergence is 'monotone with capability' and that this is 'the most direct test of PRH-capability published on text embedders' overstate a small, single-family (BGE: 3 points) trend whose held-out versus in-sample basis is unresolved. Treat the scaling claim as preliminary/exploratory."
+    },
+      {
+        "heading": "Bundled headline_2x2 is the lohe_pas_floor=0 ablation; anchor_scaling has PAS-floor≥0.7 zero-update rows, but the exact headline_2x2 PAS-floor≥0.7 row is missing",
+        "body": "paper.tex reports held-out top-1 0.993 for Procrustes and 0.993 for Procrustes+Lohe, saying the Lohe run used PAS-floor ≥ 0.7 and accepted zero updates. The bundled headline_2x2 artifact (site/src/data/e1_e7_manifold.json) is instead the lohe_pas_floor=0 ablation: telemetry_lohe.steps_accepted = 74, held-out Procrustes top-1 = 0.993, held-out Lohe top-1 = 0.695, and in-sample Lohe top-1 = 0.807. Separately, the bundled anchor_scaling artifact is configured with lohe_pas_floor = 0.7 and lohe_steps = 300, and every N row (20, 50, 100, 200, 400, 800, 1400) reports steps_accepted = 0; at N=1400 held-out Procrustes and held-out Lohe both score top-1 0.9933. However anchor_scaling uses its own held-out index/config and does not supply the exact headline_2x2 split/config, so the manuscript's PAS-floor ≥ 0.7 headline_2x2 row cannot be checked from bundled artifacts. The archived paper.pdf/paper.tex bytes are left unchanged."
+      },
+    {
+      "heading": "No public audit record for the archived MEASURED (Audited) label",
+      "body": "The archive card previously applied the label MEASURED (Audited), but no public audit report, preregistration, or independent verification record for this paper is available in the public archive. The card is downgraded to PRELIMINARY / EXPLORATORY with the reported 99.3% top-1 marked unresolved."
+    }
+  ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0",
     "date": "2026-05",
-    "credit": "Michael Sharpe",
-    "license": "CC-BY-4.0",
+    "credit": "Michael Sharpe; Required Notice: Imaginal Media Inc.",
+    "license": "PolyForm-Noncommercial-1.0.0",
     "limitation": "The retrieval test supplied paired examples to orient the two maps. It leaves unanchored alignment open."
   }
 }

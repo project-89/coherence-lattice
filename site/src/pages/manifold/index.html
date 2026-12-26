@@ -63,7 +63,7 @@
     <a class="pillar-card" href="{{ROOT}}/manifold/01-platonic-rotation.html">
       <div class="pillar-card-head">
         <h3>1. Platonic Rotation</h3>
-        <span class="card-meta">99.3% Top-1</span>
+        <span class="card-meta">Reported 99.3% Top-1</span>
       </div>
       <p>Fit one turn to pairs you know. Hold back the next 600 pairs. Can you reunite the right sentences?</p>
     </a>
@@ -71,7 +71,7 @@
     <a class="pillar-card" href="{{ROOT}}/manifold/02-nematic-lohe-equivalence.html">
       <div class="pillar-card-head">
         <h3>2. Nematic Lohe and crowding</h3>
-        <span class="card-meta">CKA 0.9991</span>
+        <span class="card-meta">Empirical CKA 0.9991 (external receipt)</span>
       </div>
       <p>Keep related points together without squeezing the whole map into one spot. Try it with 24 beads.</p>
     </a>
@@ -95,7 +95,7 @@
     <a class="pillar-card" href="{{ROOT}}/manifold/05-molecular-electron-density-r3d.html">
       <div class="pillar-card-head">
         <h3>5. Chemistry &amp; R3D v0</h3>
-        <span class="card-meta">E7c 34.68%</span>
+        <span class="card-meta">E7c 34.68% (143-mol kNN-10 62.24%)</span>
       </div>
       <p>Turn a molecule and watch its scattering curve. Then replace one atom. What did the curve keep, and what did it miss?</p>
     </a>
@@ -146,12 +146,12 @@
     <div class="ledger-cell">
       <span class="card-meta">Platonic Rotation</span>
       <div class="ledger-val" id="ledger-rot-val">99.3%</div>
-      <div class="ledger-label" id="ledger-rot-sub">Held-out 2-encoder top-1 (D* = 109 / 134)</div>
+      <div class="ledger-label" id="ledger-rot-sub">Reported held-out 2-encoder top-1; raw data missing</div>
     </div>
     <div class="ledger-cell">
-      <span class="card-meta">Measured map similarity</span>
-      <div class="ledger-val">CKA 0.9991</div>
-      <div class="ledger-label">Nematic Lohe compared with a nearest-correlation-matrix solver</div>
+      <span class="card-meta">Empirical map similarity (not algebraic; external receipt)</span>
+      <div class="ledger-val">CKA 0.9991 (empirical)</div>
+      <div class="ledger-label">Nematic Lohe compared with a nearest-correlation-matrix solver; measured comparison, not an algebraic identity; external receipt not in the public archive</div>
     </div>
     <div class="ledger-cell">
       <span class="card-meta">E6 v4 &amp; Online</span>
@@ -161,7 +161,7 @@
     <div class="ledger-cell">
       <span class="card-meta">E7c &amp; R3D v0</span>
       <div class="ledger-val" id="ledger-e7c-val">34.68%</div>
-      <div class="ledger-label" id="ledger-e7c-sub">vs 2.03% null; <span id="ledger-r3d-val">7/7 Gates</span></div>
+      <div class="ledger-label" id="ledger-e7c-sub">vs 2.03% null; zero-LLM 2D kNN-10 baseline 62.24% (143-molecule no-twin set; no matched 79-pair baseline); <span id="ledger-r3d-val">7/7 Gates</span></div>
     </div>
   </div>
 
@@ -178,14 +178,14 @@
       <tbody>
         <tr>
           <td><strong>Platonic Rotation (7 Encoders)</strong></td>
-          <td><span class="status-pill measured">MEASURED</span> <span class="status-pill proven">Q* PROVEN</span></td>
-          <td>$99.3\%$ held-out top-1; $D^* = 109 / 134$; LODO $0.955\text{–}1.000$</td>
-          <td>The fit uses paired examples. The zero-anchor symmetry result for interchangeable blocks has additional assumptions.</td>
+          <td><span class="status-pill preliminary">REPORTED · UNRESOLVED</span> <span class="status-pill proven">Q* PROVEN</span></td>
+          <td>$99.3\%$ reported held-out top-1; $D^* = 109 / 134$; LODO $0.955\text{–}1.000$</td>
+          <td>Raw scripts, data, and embeddings are absent from the pinned source. The README labels the Gemini-ref pairwise zoo table in-sample while manuscript captions call that pairwise set held-out; the BGE ladder (OpenAI-3-large) is held-out per paper.tex with no in-sample README label. Capability scaling uses 7 encoders with nominal dimension as proxy, no CI/rank test, and saturation $R^2\approx0.04$; the saturation threshold conflicts (README N≈200–400 / indistinguishable by N=800 vs paper N≳400; bundled anchor_scaling N=400 98.17%, N=800 98.5%, N=1400 99.33%, no uncertainty test). The fit uses paired examples; the zero-anchor symmetry result for interchangeable blocks has additional assumptions.</td>
         </tr>
         <tr>
           <td><strong>Nematic Lohe &harr; Higham &harr; InfoNCE</strong></td>
           <td><span class="status-pill proven">QUADRATIC IDENTITY PROVEN</span> <span class="status-pill measured">NCM MEASURED</span></td>
-          <td>The quadratic identity is exact. Float64 spacing at 1 is about 2.22e-16. The separate comparison with Higham NCM measured $\text{CKA} = 0.9991$; Top-10 $59.9\%$</td>
+          <td>The quadratic identity is exact. Float64 spacing at 1 is about 2.22e-16. The separate comparison with Higham NCM reports empirical $\text{CKA} = 0.9991$ (measured comparison, not an algebraic identity; external receipt not in the public archive); Top-10 $59.9\%$</td>
           <td>Static graph trails $94.79\%$ model-pair reference on fine-grained tail (<a href="{{ROOT}}/lean/?node=Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"><code>infonce_second_order_eq_mean_plus_nematic</code> &rarr;</a>)</td>
         </tr>
         <tr>
@@ -203,7 +203,7 @@
         <tr>
           <td><strong>E7a, E7b &amp; E7c + R3D v0</strong></td>
           <td><span class="status-pill falsified">MIXED / BOUNDARY</span></td>
-          <td><code>E7c</code> $34.68\%$ vs. $2.03\%$; <code>R3D v0</code> $T_1\text{–}T_7$ $7/7$ PASS</td>
+          <td><code>E7c</code> $34.68\%$ vs. $2.03\%$ (79 live pairs; zero-LLM 2D kNN-10 baseline 62.24% on 143-molecule no-twin set; no matched 79-pair baseline); <code>R3D v0</code> $T_1\text{–}T_7$ $7/7$ PASS</td>
           <td><code>E7b</code> $N=0$ barrier $3.84\%$ vs. $4.11\%$; <strong><code>H-E7b.1: FAIL</code></strong> ($N=32$ tie, $p_{\text{holm}}=0.784$); <code>E7a</code> INCONCLUSIVE ($0.87\%$); <code>H-E7c.2</code> INCONCLUSIVE; legacy 2025 quarantined ($6$ P0)</td>
         </tr>
       </tbody>

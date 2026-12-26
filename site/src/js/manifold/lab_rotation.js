@@ -255,7 +255,7 @@ import {
 
       ctx.fillStyle = obs.textSoft;
       ctx.font = '10.5px "SF Mono", monospace';
-      ctx.fillText('Held-out (D=128): 99.3%', mx + mw / 2, my + mh + 22);
+      ctx.fillText('Reported held-out (D=128): 99.3% (unresolved, unaudited)', mx + mw / 2, my + mh + 22);
       ctx.fillStyle = obs.textFaint;
       ctx.fillText(
         `σ = (${proc.sv.map((s) => s.toFixed(1)).join(', ')})`,
@@ -270,7 +270,7 @@ import {
 
       if (readout) {
         readout.textContent =
-          `3D mean cosine = ${cosMean.toFixed(3)} · ‖A − Q(t)B‖_F = ${resFrob.toFixed(2)} · 3D in-sample top-1 = ${(ret * 100).toFixed(0)}% · θ* = ${((proc.angleRad * 180) / Math.PI).toFixed(1)}° · held-out D=128 = 99.3%`;
+          `3D mean cosine = ${cosMean.toFixed(3)} · ‖A − Q(t)B‖_F = ${resFrob.toFixed(2)} · 3D in-sample top-1 = ${(ret * 100).toFixed(0)}% · θ* = ${((proc.angleRad * 180) / Math.PI).toFixed(1)}° · reported held-out D=128 = 99.3% (unresolved, unaudited)`;
       }
     }
 
@@ -514,7 +514,7 @@ import {
         plot((r) => r.lohe_held.xspace_top1, obs.gold);
         const last = visible[visible.length - 1];
         if (readout2 && last) {
-          readout2.textContent = `N_anchors=${last.n_anchors}: Procrustes ${(last.procrustes_held.xspace_top1 * 100).toFixed(2)}% · Lohe ${(last.lohe_held.xspace_top1 * 100).toFixed(2)}%`;
+          readout2.textContent = `N_anchors=${last.n_anchors}: Procrustes ${(last.procrustes_held.xspace_top1 * 100).toFixed(2)}% · Lohe ${(last.lohe_held.xspace_top1 * 100).toFixed(2)}% · zero accepted steps (PAS floor 0.7); no uncertainty test; saturation threshold disputed (README N≈200–400 vs paper N≳400; bundled N=400 98.17%, N=800 98.5%, N=1400 99.33%)`;
         }
       } else if (mode === 'noise') {
         const sweep = plat.negative_control?.noise_sweep || [];

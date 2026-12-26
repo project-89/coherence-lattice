@@ -11,6 +11,12 @@ import { bessel_I0_scaled, bessel_I1_scaled, R0, K_BKT } from './common.js';
 import { SYMBOL_LEXICON, EQUATION_CATALOG, resolveSymbolMap } from './equations.js';
 import { STORY_STAGES, THEOREM_META } from './lean/theorems_meta.js';
 import { parseSearchQuery, buildHighlightRegex, flattenIndex, rankSearchItems } from './search.js';
+import {
+  lintFramingText as lintFraming,
+  lintEpistemicClaims as lintEpistemic,
+  FRAMING_LINT_UNIT_CASES,
+  EPISTEMIC_CLAIM_UNIT_CASES,
+} from '../../qa/lib/tiers/tier4.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXPLORABLE = path.resolve(__dirname, '../..');
@@ -357,7 +363,7 @@ console.log('\n\x1b[1m[math test 4] Interactive color-coded equations & pronunci
   const ecoPath = path.join(EXPLORABLE, 'src/data/ecosystem_sync.json');
   const eco = fs.existsSync(ecoPath) ? JSON.parse(fs.readFileSync(ecoPath, 'utf8')) : null;
   check(
-    'ecosystem_sync.json synced cleanly with lean_foundation.json, 7 repos, PROGRAM_MAP & OPEN_PROBLEMS',
+    'ecosystem_sync.json synced cleanly with lean_foundation.json, 10 repos, PROGRAM_MAP & OPEN_PROBLEMS',
     Boolean(
       eco &&
         eco.lean_summary?.node_count === leanDataForPapers.meta.node_count &&
@@ -645,6 +651,51 @@ console.log('\n\x1b[1m[math test 4] Interactive color-coded equations & pronunci
   check('Root AGENTS.md handbook exists with core thesis, 0 sorry ledger & 0 leaks', agentsMdOk);
 }
 
+console.log('\n\x1b[1m[math test 4b] Canonical Stage-A/B framing triggers, allowlists & epistemic unit cases\x1b[0m');
+{
+  const missedFraming = [];
+  const stageBRuleIds = new Set();
+  FRAMING_LINT_UNIT_CASES.mustFail.forEach((txt, i) => {
+    const violations = lintFraming(txt, `framing-fail-${i + 1}`);
+    if (violations.length === 0) missedFraming.push(`mustFail-${i + 1}`);
+    for (const v of violations) {
+      if (v.stage === 'B') {
+        for (const id of String(v.ruleId).split('+')) stageBRuleIds.add(id);
+      }
+    }
+  });
+  check(
+    `All ${FRAMING_LINT_UNIT_CASES.mustFail.length} framing mustFail cases caught, including Stage-B triggers [${[...stageBRuleIds].sort().join(', ')}]`,
+    missedFraming.length === 0 && ['T1', 'T2', 'T3', 'T4'].every((id) => stageBRuleIds.has(id)),
+    missedFraming.length ? `missed: ${missedFraming.join(', ')}` : `Stage-B ruleIds=${[...stageBRuleIds].sort().join(', ')}`
+  );
+
+  const falsePositiveFraming = [];
+  FRAMING_LINT_UNIT_CASES.mustPass.forEach((txt, i) => {
+    const violations = lintFraming(txt, `framing-pass-${i + 1}`);
+    if (violations.length > 0) falsePositiveFraming.push(`mustPass-${i + 1}:${violations[0].ruleId}`);
+  });
+  check(
+    `All ${FRAMING_LINT_UNIT_CASES.mustPass.length} framing allowlist/context cases pass cleanly`,
+    falsePositiveFraming.length === 0,
+    falsePositiveFraming.join(', ')
+  );
+
+  const missedEpistemic = EPISTEMIC_CLAIM_UNIT_CASES.mustFail
+    .map((txt, i) => ({ i, violations: lintEpistemic(txt, `epistemic-fail-${i + 1}`) }))
+    .filter((x) => x.violations.length === 0)
+    .map((x) => `mustFail-${x.i + 1}`);
+  const falsePositiveEpistemic = EPISTEMIC_CLAIM_UNIT_CASES.mustPass
+    .map((txt, i) => ({ i, violations: lintEpistemic(txt, `epistemic-pass-${i + 1}`) }))
+    .filter((x) => x.violations.length > 0)
+    .map((x) => `mustPass-${x.i + 1}:${x.violations[0].match}`);
+  check(
+    `Canonical epistemic unit cases: ${EPISTEMIC_CLAIM_UNIT_CASES.mustFail.length} mustFail caught & ${EPISTEMIC_CLAIM_UNIT_CASES.mustPass.length} mustPass exempt`,
+    missedEpistemic.length === 0 && falsePositiveEpistemic.length === 0,
+    [...missedEpistemic, ...falsePositiveEpistemic].join(', ')
+  );
+}
+
 console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Papers, Smart Search & Design Review Invariants\x1b[0m');
 {
   const distDir = path.join(EXPLORABLE, 'dist');
@@ -658,45 +709,6 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     strict: false,
     trust: (ctx) => ctx.command === '\\htmlClass' || ctx.command === '\\htmlData',
   };
-
-  // Load canonical tier4 linters if qa/ deps are installed; fall back to equivalent inline checks in minimal CI.
-  let lintFraming = null;
-  let lintEpistemic = null;
-  try {
-    const t4 = await import('../../qa/lib/tiers/tier4.mjs');
-    lintFraming = t4.lintFramingText;
-    lintEpistemic = t4.lintEpistemicClaims;
-  } catch {
-    const stageA = [
-      /\btraining\s+was\s+its\s+life\b/i,
-      /\binference\s+is\s+its\s+afterlife\b/i,
-      /\bthink\s+of\s+it\s+as\s+training\b/i,
-      /\bClaude\s*\(\s*an\s+AI\s+model/i,
-      /\b(?:brain|mind)\s*,?\s*or\s+of\s+an\s+AI\s+model\b/i,
-      /\bnot\s+a\s+verdict\s+on\s+AI\b/i,
-      /\bAI\s+model'?s\s+internal\s+activity\b/i,
-    ];
-    lintFraming = (txt, src) => {
-      const hits = [];
-      for (const re of stageA) {
-        const m = re.exec(txt);
-        if (m) hits.push({ source: src, match: m[0] });
-      }
-      return hits;
-    };
-    lintEpistemic = (txt, src) => {
-      const hits = [];
-      const re = /\b(?:zero|0|no)\s+free\s+parameters?\b|\bparameter-?free\b/gi;
-      let m;
-      while ((m = re.exec(txt)) !== null) {
-        const prefix = txt.slice(Math.max(0, m.index - 45), m.index);
-        if (!/\b(?:no\s+longer|not|never|avoid|reject|retract|without\s+claiming|do\s+not\s+claim)\b/i.test(prefix)) {
-          hits.push({ source: src, match: m[0] });
-        }
-      }
-      return hits;
-    };
-  }
 
   function stripToProse(html) {
     return String(html || '')
@@ -1087,8 +1099,8 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
     if (/Paper\s+06\b/i.test(wsmHtml)) {
       iaPolishErrs.push('labs/what-shape-is-a-mind.html still labels GoC as "Paper 06"');
     }
-    if (!wsmHtml.includes('Preprint v4.0') || !wsmHtml.includes('ledger through v4.5')) {
-      iaPolishErrs.push('labs/what-shape-is-a-mind.html missing the distinct preprint and ledger versions');
+    if (!wsmHtml.includes('Preprint v4.5') || !wsmHtml.includes('ledger through v4.5')) {
+      iaPolishErrs.push('labs/what-shape-is-a-mind.html missing the unified preprint/ledger v4.5 labels');
     }
     if (!wsmHtml.includes('id="wsm-theme-toggle"') || !wsmHtml.includes('Switch to light') || !wsmHtml.includes('Switch to dark')) {
       iaPolishErrs.push('labs/what-shape-is-a-mind.html missing unambiguous Switch to light/dark theme toggle');
@@ -1287,10 +1299,10 @@ console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Pa
   if (papersHubRawForSidebar) {
     if (!papersHubRawForSidebar.includes('<span class="nav-num">★</span>') ||
         !papersHubRawForSidebar.includes('<span class="nav-num">00</span>') ||
-        !papersHubRawForSidebar.includes('<span class="nav-num">F</span>') ||
-        !papersHubRawForSidebar.includes('<span class="nav-num">v4.0</span>') ||
+        !papersHubRawForSidebar.includes('<span class="nav-num">·</span>') ||
+        !papersHubRawForSidebar.includes('<span class="nav-num">v4.5</span>') ||
         !['07B', '07C', '07D'].every(n => papersHubRawForSidebar.includes(`<span class="nav-num">${n}</span>`))) {
-      sidebarErrs.push('papers/index.html missing compact paper rail badges (★, 00, F, v4.0, 07B–07D)');
+      sidebarErrs.push('papers/index.html missing compact paper rail badges (★, 00, · unresolved, v4.5, 07B–07D)');
     }
     if (papersHubRawForSidebar.includes('<span class="nav-title">Paper 00 · ')) {
       sidebarErrs.push('papers/index.html still has redundant "Paper 00 · " inside .nav-title');

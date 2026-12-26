@@ -26,6 +26,10 @@
   No equation is allowed to pull rank on the reader. Every entry below pairs plain-English physical intuition with an expandable clickable KaTeX equation, exact epistemic status, and direct links to its origin lesson and machine-checked Lean 4 declarations.
 </p>
 
+<p class="no-indent" style="font-size:0.9rem;color:var(--text-soft);">
+  <strong>Evidence scope:</strong> current Foundation totals are {{LEAN_NODES}} registered nodes across {{LEAN_FILES}} files ({{LEAN_RUNG2_NODES}} Rung-2; {{BRIDGE_RUNG2_ROOTED}} Rung-2 rooted), {{BRIDGE_SPINE_COUNT}} spine + {{BRIDGE_ROOTED_COUNT}} rooted nodes, and {{BRIDGE_EFT_COUNT}} <code>eft_interface_bridged</code> declarations ({{BRIDGE_EFT_RUNG2}} Rung-2 + {{BRIDGE_EFT_RUNG3}} Rung-3; no active flag encoded). Archive counts tied to a pinned Foundation revision (for example Paper 07's b107e4a45 snapshot: 3,203 nodes / 572 files / 313 Rung-2) are labeled historical and are not current. <strong>Evidence caution:</strong> entries labeled MEASURED or audited may rely on automated model-assisted or internal review rather than independent human peer review; where external receipts are not in the public archive, the claim is reported/unresolved, not independently verified. {{LEAN_ASSUMPTION_DETAIL}}.
+</p>
+
 {{PEDAGOGY_BOX}}
 
 <section aria-label="Glossary search, track filters, and A to Z jump bar">
@@ -53,6 +57,17 @@ import { renderMath, wireEquation } from './js/common.js';
 const ROOT = window.__COH_ROOT__ || '.';
 const resolve = (u) => (!u ? `${ROOT}/index.html` : (u === '/' ? `${ROOT}/index.html` : (u.startsWith('/') ? `${ROOT}${u}` : u)));
 const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+// A malformed percent-escape (for example "#%") is an unknown fragment, not a
+// glossary data-load failure. Fall back to the raw fragment instead of throwing.
+function decodeHashFragment() {
+  const raw = (window.location.hash || '').replace(/^#/, '');
+  try {
+    return decodeURIComponent(raw).trim();
+  } catch {
+    return raw.trim();
+  }
+}
 
 function letterOf(term) {
   const ch = String(term || '').trim().charAt(0).toUpperCase();
@@ -205,7 +220,7 @@ function render(targetHashKey = '') {
 }
 
 function focusHashTerm() {
-  const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
+  const raw = decodeHashFragment();
   if (!raw) return;
   const match = TERMS.find((t) => (t.key || '').toLowerCase() === raw.toLowerCase());
   if (match) {
@@ -218,6 +233,7 @@ function focusHashTerm() {
   }
 }
 
+let loaded = false;
 try {
   const res = await fetch(`${ROOT}/data/glossary.json`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -226,12 +242,15 @@ try {
   TRACKS = Array.isArray(data.tracks) && data.tracks.length
     ? data.tracks
     : [...new Set(TERMS.map((t) => t.track).filter(Boolean))];
-  buildTrackChips();
-  const initialHash = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
-  render(initialHash);
+  loaded = true;
 } catch (err) {
   if (countEl) countEl.textContent = 'Error loading glossary';
   listEl.innerHTML = `<div class="glossary-entry">Could not load <code>data/glossary.json</code> (${esc(err.message)}).</div>`;
+}
+
+if (loaded) {
+  buildTrackChips();
+  render(decodeHashFragment());
 }
 
 searchEl?.addEventListener('input', (e) => {

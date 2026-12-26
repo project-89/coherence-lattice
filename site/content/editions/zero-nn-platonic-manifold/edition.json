@@ -35,6 +35,16 @@
       "path": "papers/01_zero_nn_platonic_manifold/figures/fig3_e7b_symmetry_and_waterfilling.png"
     }
   ],
+  "editorial": {
+    "status_label": "PROVEN (Lean 4) · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW; REVIEWED HASH NOT RECORDED) · PRELIMINARY / EXPLORATORY",
+    "status_class": "proven",
+    "notices": [
+      {
+        "heading": "AI-assisted audit provenance — not independent human peer review",
+        "body": "The archived manuscript's independent-audit claims refer to author-commissioned automated model audits, not independent human peer review; no journal acceptance or independent human referee report is recorded. The Fable 5.2 audit file records Round-3 CONDITIONAL PASS and a later Round-4 verification confirmation PASS (0 P0 / 0 P1 / 2 P2). Claude Opus 5.5 produced conditional-pass E6 v4 and E7 audits whose sessions lacked filesystem tools, so hashes, timestamps and code were not checked; E7a, H-E7b.1 and H-E7c.2 did not pass. None of the source audit files records a reviewed manuscript hash. The archived MANUSCRIPT.md sha256 is 9d7c51c68040b1d919b975dccd01084d97cb4bce61da0143fb3a91cf0c0a22ec, but the public audit records are hash_status not-recorded and are not hash-bound to these bytes, so they are listed for provenance only and the empirical claims remain PRELIMINARY / EXPLORATORY (not MEASURED (Audited))."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v2.1.0",

@@ -31,6 +31,25 @@ function decode(s) {
     return { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' }[key.toLowerCase()];
   });
 }
+function parseAttributes(source) {
+  const attrs = new Map();
+  for (const a of source.matchAll(/\s([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+)))?/g)) {
+    attrs.set(a[1].toLowerCase(), decode(a[2] ?? a[3] ?? a[4] ?? ''));
+  }
+  return attrs;
+}
+function collectIds(markup) {
+  const ids = new Set();
+  const tags = /<!--[\s\S]*?-->|<([a-z][\w:-]*)\b((?:"[^"]*"|'[^']*'|[^"'>])*)>/gi;
+  for (let m; (m = tags.exec(markup)); ) {
+    if (!m[1]) continue;
+    const tag = m[1].toLowerCase();
+    const attrs = parseAttributes(m[2]);
+    if (attrs.get('id')) ids.add(attrs.get('id'));
+    if (tag === 'a' && attrs.get('name')) ids.add(attrs.get('name'));
+  }
+  return ids;
+}
 for (const {route} of site.routes) {
   const html = read(route);
   const ids = new Set();
@@ -39,10 +58,7 @@ for (const {route} of site.routes) {
   for (let m; (m = tags.exec(html)); ) {
     if (!m[1]) continue;
     const tag = m[1].toLowerCase();
-    const attrs = new Map();
-    for (const a of m[2].matchAll(/\s([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+)))?/g)) {
-      attrs.set(a[1].toLowerCase(), decode(a[2] ?? a[3] ?? a[4] ?? ''));
-    }
+    const attrs = parseAttributes(m[2]);
     if (['script','style','textarea','template'].includes(tag)) {
       const end = html.indexOf('</'+tag+'>', tags.lastIndex);
       if (end >= 0) tags.lastIndex = end + tag.length + 3;
@@ -67,19 +83,114 @@ for (const {route} of site.routes) {
   }
 }
 
-// A generated identifier is valid only if the corresponding page still
-// renders that identifier and handles fragment navigation after its fetch.
-function dynamic(route, template, keys) {
+// Dynamic pages render their entries after fetching JSON. Execute the built
+// inline module in a minimal DOM with the real data files and collect the
+// identifiers it actually produces. A template substring alone cannot prove
+// that a fragment target exists.
+function stubElement() {
+  return {
+    id: '', _html: '', textContent: '', value: '', open: false, dataset: {}, style: {},
+    classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+    addEventListener(){}, removeEventListener(){}, focus(){}, blur(){}, scrollIntoView(){},
+    matches(){ return false; }, contains(){ return false; }, closest(){ return null; },
+    querySelector(){ return stubElement(); },
+    querySelectorAll(){ return []; },
+    getBoundingClientRect(){ return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }; },
+    get innerHTML(){ return this._html; },
+    set innerHTML(value){ this._html = String(value); },
+  };
+}
+function inlineModule(html) {
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const script = scripts.find(([, attrs, body]) =>
+    /\btype\s*=\s*["']module["']/i.test(attrs) && !/\bsrc\s*=/i.test(attrs) && body.trim());
+  if (!script) throw Error('missing inline module script');
+  const imports = [];
+  const source = script[2].replace(/^\s*import\s+([\s\S]*?)\s+from\s+['"][^'"]+['"];?\s*$/gm, (_, names) => {
+    for (const part of names.replace(/[{}]/g, '').split(',')) {
+      const name = part.trim().split(/\s+as\s+/).pop().trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) imports.push(name);
+    }
+    return '';
+  });
+  if (/^\s*import\b/m.test(source)) throw Error('unsupported module import');
+  return { source, imports };
+}
+async function renderDynamicPage(route, page, hash = '') {
+  const { source, imports } = inlineModule(page.html);
+  const moduleStub = new Proxy(function(){}, { get: () => moduleStub, apply: () => undefined });
+  const stubSource = imports.map(name => `const ${name} = __moduleStub;`).join('\n');
+  const elements = new Map();
+  for (const id of page.ids) {
+    const el = stubElement();
+    el.id = id;
+    elements.set(id, el);
+  }
+  const document = {
+    getElementById: id => elements.get(id) ?? null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    createElement: () => stubElement(),
+    addEventListener(){},
+  };
+  const location = { hash };
+  const listeners = new Map();
+  const window = {
+    location,
+    addEventListener(type, handler) {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(handler);
+    },
+    removeEventListener(){},
+    __COH_ROOT__: undefined,
+  };
+  const mockFetch = async input => {
+    const url = new URL(input, 'http://site' + route);
+    if (url.origin !== 'http://site') throw Error('unexpected external fetch ' + input);
+    const body = data.get(decodeURIComponent(url.pathname));
+    return {
+      ok: body !== undefined,
+      status: body === undefined ? 404 : 200,
+      json: async () => {
+        if (body === undefined) throw Error('missing data ' + url.pathname);
+        return body;
+      },
+    };
+  };
+  const CSS = { escape: value => String(value).replace(/[^a-zA-Z0-9_-]/g, ch => '\\' + ch) };
+  const navigator = { clipboard: { writeText: async () => {} } };
+  const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+  const run = new AsyncFunction('window', 'document', 'location', 'fetch', 'CSS', 'navigator', '__moduleStub',
+    stubSource + '\n' + source);
+  await run(window, document, location, mockFetch, CSS, navigator, moduleStub);
+  const ids = new Set();
+  for (const element of elements.values()) for (const id of collectIds(element._html)) ids.add(id);
+  return { ids, hashchange: listeners.has('hashchange') };
+}
+const terms = data.get('/data/glossary.json')?.terms ?? [];
+const ecosystem = data.get('/data/ecosystem_sync.json');
+const expectedGenerated = new Map([
+  ['/glossary.html', terms.map(term => term.key)],
+  ['/contribute/index.html', ecosystem?.open_problems?.map(item => item.id) ?? []],
+  ['/ecosystem/index.html', ecosystem?.program_map?.map(item => item.id) ?? []],
+]);
+for (const route of ['/glossary.html', '/contribute/index.html', '/ecosystem/index.html']) {
   const page = pages.get(route);
-  if (page?.html.includes(template) && page.html.includes('hashchange')) {
-    for (const k of keys) if (k) page.generated.add(k);
+  if (!page) continue;
+  try {
+    const generated = await renderDynamicPage(route, page);
+    for (const id of generated.ids) page.generated.add(id);
+    const missing = (expectedGenerated.get(route) ?? []).find(id => id && !page.generated.has(id));
+    if (missing) errors.push({ from: route, url: '#' + missing, reason: 'dynamic page did not render expected destination' });
+    if (!generated.hashchange) errors.push({ from: route, url: '', reason: 'dynamic page does not handle hashchange' });
+    const malformed = await renderDynamicPage(route, page, '#%');
+    if (generated.ids.size && [...generated.ids].some(id => !malformed.ids.has(id))) {
+      errors.push({ from: route, url: '#%', reason: 'malformed fragment prevented rendered destinations' });
+    }
+  } catch (error) {
+    errors.push({ from: route, url: '', reason: 'dynamic page failed to render: ' + error.message });
   }
 }
-const eco = data.get('/data/ecosystem_sync.json');
-const terms = data.get('/data/glossary.json')?.terms ?? [];
-dynamic('/glossary.html', 'id="${esc(slug)}"', terms.map(t => t.key));
-dynamic('/contribute/index.html', 'id="${esc(it.id)}"', eco?.open_problems?.map(t => t.id) ?? []);
-dynamic('/ecosystem/index.html', 'id="${esc(row.id)}"', eco?.program_map?.map(t => t.id) ?? []);
 
 // Search, study plans, lesson files, paper pages and agent feeds publish
 // root-relative URLs, some of which have no static anchor in the HTML.
@@ -130,12 +241,22 @@ for (const file of files) {
 
 // Literal destinations in tooltips, lab symbols, menus and theorem cards.
 // Skip partial strings that are followed by concatenation or interpolated.
+// Lab scripts are emitted under /labs/**/*.js and can fetch data relative to
+// their own page; JS modules may also call root-relative data endpoints.
+const destinations = /\b(?:link|href|url)\s*[:=]\s*(["'`])(\/[^"'`$\s]*)\1(?!\s*\+)/g;
+const fetchTargets = /\bfetch\(\s*(["'`])([^"'`$\s]+)\1/g;
 for (const file of files) {
-  if (!file.startsWith('/js/') || !file.endsWith('.js')) continue;
-  const destinations = /\b(?:link|href|url)\s*[:=]\s*(["'`])(\/[^"'`$\s]*)\1(?!\s*\+)/g;
-  for (const [, ,url] of read(file).matchAll(destinations)) {
+  if (!file.endsWith('.js') || !(file.startsWith('/js/') || file.startsWith('/labs/'))) continue;
+  const text = read(file);
+  for (const [, ,url] of text.matchAll(destinations)) {
     links.push([file,decode(url)]);
     counts.scriptLinks++;
+  }
+  for (const [, ,url] of text.matchAll(fetchTargets)) {
+    if (url.startsWith('/') || (file.startsWith('/labs/') && !/^[a-z][\w+.-]*:/i.test(url) && !url.startsWith('//'))) {
+      links.push([file,decode(url)]);
+      counts.scriptLinks++;
+    }
   }
 }
 function check(from, raw) {

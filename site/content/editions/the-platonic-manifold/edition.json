@@ -15,6 +15,30 @@
       "public": "/papers/the-platonic-manifold.pdf"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "Receipt claim corrected: 48-bit prefixes, 16 receipts, 59 assertions",
+        "body": "The flagship README states '43 direct headline manuscript table & ledger numeric assertions across all 15 bundled frozen JSON receipts' and describes SHA-256 checksums. The bundled reproduce.py actually checks 16 receipts and 59 numeric assertions, and pins only 12-hex (48-bit) SHA-256 prefixes via sha256_prefix(..., 12), not full 64-hex SHA-256 digests. Prefix checks are not full-digest authentication; verify full SHA-256 values separately before relying on them."
+      },
+      {
+        "heading": "E6 v4 / E7 headline raw receipts are externally archived",
+        "body": "Headline E6 v4 and E7a-b claims (and the CKA 0.9991 comparison) rely on raw receipts archived outside this repository; the 16 bundled receipts verified by reproduce.py do not cover them. The README discloses these externally archived GPU suites in results/FINDINGS_E6_v4.md and audits/FINDINGS_E7.md, but the disclosure sits away from the headline claims; treat the E6/E7 headline numbers as externally supported, not covered by the bundled receipt check."
+      },
+      {
+        "heading": "Lean algebraic unification is not the empirical plateau",
+        "body": "The README overview merges Lean-proven algebraic unification (second-order InfoNCE/Nematic Lohe identity, spectral duality and related results under stated hypotheses) with the empirical five-LLM Pareto plateau (66.55%-68.61% Top-10). The Lean results prove algebraic/spectral statements, not that the empirical solvers converge to the same measured plateau. The plateau and the second-order kernel identity should be cited separately, with the full logarithmic loss outside the proven identity."
+      },
+      {
+        "heading": "Stale Foundation node count in README",
+        "body": "The flagship README reports 3,197 total unified Lean 4 nodes across 572 files. The current Foundation registry synced to this portal records 3,919 nodes (3,918 proven, 1 assumed), 626 files, 0 sorry, at commit ed27b49b3. The flagship's own formal spine remains 209 registered nodes / 300 theorems/lemmas across 15 modules; 3,197/572 is a stale total."
+      },
+      {
+        "heading": "Audit sequence is AI-assisted and not independent human peer review",
+        "body": "The public audit records attached to this archive are an initial cold-start adversarial audit (2026-12-09) with verdict FAIL (5 blockers, 9 majors) and a 2026-12-10 remediation log whose final verification checklist PASS is an automated record, not an independent re-audit; no independent human peer review or journal acceptance is recorded. The records are AI-assisted/automated model audits (Claude Opus 5.5, Claude Fable 5.2, and a quantitative integrity audit), not independent human peer review. The source audit files do not record a reviewed manuscript hash; the public audit records are hash_status not-recorded, so they cannot support MEASURED (Audited). The archived main.pdf bytes are current (sha256 6e306f35b9f62ad2c516ac19df0435d14bd80e62bbfd087297ab61607a83acf9) and unchanged; the archive card is downgraded to PRELIMINARY / EXPLORATORY. See the notices above for the 48-bit prefix/receipt-count, externally archived E6/E7/CKA receipt, Lean-versus-empirical scope, and stale node-count caveats."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.1.0",

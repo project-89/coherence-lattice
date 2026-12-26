@@ -1439,7 +1439,7 @@ export const GLOSSARY = {
   },
   higham_ncm: {
     term: 'Higham Nearest Correlation Matrix (NCM)',
-    definition: 'Alternating-projection cone projection onto symmetric positive semidefinite matrices with unit diagonal (CKA = 0.9991 vs Nematic Lohe).',
+    definition: 'Alternating-projection cone projection onto symmetric positive semidefinite matrices with unit diagonal (reported empirical CKA = 0.9991 vs Nematic Lohe — a measured comparison, not an algebraic identity; external receipt not in the public archive).',
     href: '/curriculum/sections/svd-procrustes.html',
   },
   causal_prefix: {
@@ -1449,7 +1449,7 @@ export const GLOSSARY = {
   },
   pas: {
     term: 'Phase Alignment Score (PAS) & Liquid-Crystal Poise',
-    definition: 'Global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The liquid-crystal poise corridor sits in $\\mathrm{PAS} \\in (0.60, 0.90)$, regulated continuously by smooth $C^1$ differential poise.',
+    definition: 'Global phase coherence magnitude $|\\frac{1}{N}\\sum_{j=1}^N e^{i\\theta_j}| \\in [0, 1]$. The proposed liquid-crystal corridor $\\mathrm{PAS} \\in (0.60, 0.90)$ is an uncalibrated modeling choice (the paper states no absolute band and calls it uncalibrated for token ensembles), regulated by smooth $C^1$ differential poise. A Lean 4 theorem proves a restricted two-mode Stuart–Landau coexistence window for weights [1/5,4/5], not a universal PAS band.',
     href: '/mind/sections/01-the-edge.html',
     linkLabel: 'Living Mind §01 (The Edge) →',
   },
@@ -1465,7 +1465,7 @@ export const GLOSSARY = {
   },
   relative_write_norm: {
     term: 'Relative Write Norm (M1: &Delta;&theta; &approx; ||w|| / ||x||)',
-    definition: 'Geodesic angular step induced by an attention head write vector w on a residual state of norm ||x||. Achieves 0.850&ndash;0.919 head-ablation AUC on GPT-2/SmolLM2, replacing the demoted &tau; = 0.96/&radic;d rule.',
+    definition: 'Geodesic angular step induced by an attention head write vector w on a residual state of norm ||x||. Achieves 0.850&ndash;0.853 on GPT-2, 0.900 top-10% / 0.905 top-1% on SmolLM2-135M (zero-ablation, 270 heads), and 0.755&ndash;0.757 on Qwen3-8B (WikiText zero-ablation top-10%: &Delta;&theta; 0.7546, relative write norm 0.7565; 29 unsafe heads; subset/corpus scope unstated; M1 is PRELIMINARY); the registry&rsquo;s 0.9187 is a 6-of-90 unsafe-head subset, not a top-1% metric. Tangential energy share is mostly high but not &gt;96% across depth (Qwen3 min 0.689, SmolLM2 min 0.550). Replaces the demoted &tau; = 0.96/&radic;d rule.',
     href: '/lohecore/01-transformer-anatomy.html',
   },
   rope_u1: {
@@ -1479,9 +1479,10 @@ export const GLOSSARY = {
     href: '/curriculum/gauge-holonomy/',
   },
   ir_radar: {
-    term: 'Analytical U(1) IR-Radar (M7+M8)',
-    definition: 'Block-averaging RoPE keys over B tokens attenuates UV frequencies (&theta;<sub>m</sub> B &ge; &pi;/2) via the Dirichlet sinc kernel while preserving slow IR modes (&theta;<sub>m</sub> B &lt; &pi;/2) as a 54-byte compass pointing to exact 3-bit cold blocks.',
-    href: '/curriculum/coarse-graining/',
+    term: 'Analytical U(1) IR-Radar (M7+M8; corrected claims)',
+    definition: 'Block-averaging RoPE keys over B tokens attenuates UV frequencies (&theta;<sub>m</sub> B &ge; &pi;/2) via the Dirichlet sinc kernel while preserving slow IR modes (&theta;<sub>m</sub> B &lt; &pi;/2) as an illustrative reference-layout compass (&asymp;54 B/block estimate, excluding stored history; not a measured system number) pointing to 3-bit cold blocks. M7: current v12 stock and unfold both score 9/9 (old 6/9 was a pre-refactor mislabel); speed/RSS carry n=1/cell and contention caveats. M8: Gemma 4 26B 16K k=8 folded/probe is 65% SDEC vs 90% exact_full_kv baseline; Qwen3-30B-A3B k=16 is missing/unverified; 43.3x hot-VRAM and Quest/IR-box 0% have no committed receipt. LoheCore Gates 19F/20B/23A/23B await public receipts &mdash; pending evidence, not a verified hold.',
+    href: '/lohecore/03-fold-kv-and-ir-radar.html',
+    linkLabel: 'Track 3 §03 (Fold-KV & IR-Radar) →',
   },
   semantic_ivf: {
     term: 'RG Semantic IVF (4.74&times; Scan Reduction)',
@@ -1489,14 +1490,22 @@ export const GLOSSARY = {
     href: '/lohecore/03-fold-kv-and-ir-radar.html',
   },
   sqrt_whitening: {
-    term: 'Square-Root Whitening &amp; Orthogonal Procrustes',
-    definition: 'Rescaling anisotropic covariance eigenvalues by &Sigma;<sup>&minus;1/2</sup> before solving Q* = UV<sup>&top;</sup> &isin; O(D) aligns independent models (including different tokenizers) to 198/200 = 99.0% Top-1 at D=128.',
-    href: '/curriculum/sections/svd-procrustes.html',
+    term: 'Square-Root Whitening &amp; Orthogonal Procrustes (Gate 18)',
+    definition: 'Rescaling anisotropic covariance eigenvalues by &Sigma;<sup>&minus;1/2</sup> before solving Q* = UV<sup>&top;</sup> &isin; O(D) aligns independent models (Qwen3-8B 151,643 vocab &harr; DeepSeek-R1-Distill-Llama-8B 128,000 vocab) to 198/200 = 99.0% Top-1 at pre-specified D=128 in Gate 18 Test 1 only. Gate 18 Test 2 (16K lazy-JIT Q&rarr;chunk) is a confirmed negative: exact 30/30 vs all 7 retrieval arms 0&ndash;5/30 (Model B native radar 0/30). Post-hoc 100% appears only in mid_hidden with whitening (whitened_sqrt at D=109/256; whitened_full at D=256), not in m8_ir_key or unwhitened arms; LoheCore Gates 19F/20B/23A/23B await public receipts and are not a verified hold.',
+    href: '/lohecore/04-gate18-portable-memory.html',
+    linkLabel: 'Track 3 §04 (Gate 18) →',
   },
   lohecore_su2: {
-    term: 'LoheCore Product Manifold (S<sup>D/2&minus;1</sup> &times; SU(2)<sup>D/8</sup>)',
-    definition: 'Separates a static semantic atlas on S<sup>D/2&minus;1</sup> from isometric spinor routing fibers in SU(2)<sup>D/8</sup>, tested with causal prefix repulsion C<sub>&le;t</sub> across Gate 19C/D/E.',
-    href: '/curriculum/sections/07-rotation-groups.html',
+    term: 'LoheCore Product Manifold (S<sup>D/2&minus;1</sup> &times; SU(2)<sup>D/8</sup>; pending gate receipts)',
+    definition: 'Separates a static semantic atlas on S<sup>D/2&minus;1</sup> from isometric spinor routing fibers in SU(2)<sup>D/8</sup>, tested with causal prefix repulsion C<sub>&le;t</sub> across Gates 19C/D/E. Gate 19C failed its program (3/11 narrow passes: E4a/E5a dof-confounded 96 vs 32, E5c S3-LR confound); Gate 19D D5&prime; is 8/8 seeds at &ge;0.90 with 7/8 seeds holding a faithful A5&rarr;SO(3) copy defect &lt;0.05; Gate 19E is 3/5 Holm parameter-matched only (step-time ratio not committed). Gates 19F/20B/23A/23B have no public receipts — status is pending/unresolved, not a verified hold.',
+    href: '/lohecore/05-lohecore-architecture.html',
+    linkLabel: 'Track 3 §05 (Pending Receipts Archive) →',
+  },
+  knife_edge: {
+    term: 'Knife-Edge KV-Cache Negative (Unresolved Limited Negative)',
+    definition: 'Archived scoped negative on Gemma4-26B-A4B-it (16K); the internal 2026-09-22 review rates the pipeline NOT USEFUL/probably defective with no g=1 control. Validation n=26 (20 positive / 6 negative), differential-probe AUC 0.6167 CI &asymp;[0.32,0.89], free-confidence AUC 0.742, degenerate G3, classifier-contingent R4/R5, four clean resistant samples, incomplete cross-model replication. "11 Refuted" and "Detection &equiv; Shadow Decode" are withdrawn; private receipts unavailable.',
+    href: '/papers/knife-edge/',
+    linkLabel: 'Knife-Edge Report (with errata) →',
   },
 };
 

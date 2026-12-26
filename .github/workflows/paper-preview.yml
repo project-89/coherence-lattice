@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
           cache: npm
@@ -47,7 +47,7 @@ jobs:
             'repo='+source.repo+'\nbranch='+source.branch+'\nrevision='+process.env.REVISION+'\n');
           NODE
       - name: Read the approved branch without running its code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: ${{ steps.owner.outputs.repo }}
           ref: refs/heads/${{ steps.owner.outputs.branch }}
@@ -82,7 +82,7 @@ jobs:
           git add -N -- site/content/editions
           git diff --binary -- site/content/editions > site/qa/artifacts/paper-preview/edition.patch
           test -s site/qa/artifacts/paper-preview/edition.patch
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.stage.outputs.count != '0'
         with:
           name: review-edition-${{ steps.owner.outputs.revision }}

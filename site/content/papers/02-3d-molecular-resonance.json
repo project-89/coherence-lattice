@@ -23,12 +23,12 @@
     },
     {
       "heading": "What the comparison found",
-      "body": "On the main comparisons, three-dimensional fields alone failed to beat the simpler bond diagrams. Two narrower tests succeeded. One concerned how to compare shapes. The other concerned how to turn a combined map into predictions."
+      "body": "On the main comparisons, three-dimensional fields alone failed to beat the simpler bond diagrams. Two narrower tests succeeded. One compared ways to aggregate local 3D shape information (a composite change). The other compared two solvers (regularized Nyström vs Nematic Lohe) on the same fused kernel."
     }
   ],
   "visual_caption": "Illustration · Rotate a molecular structure. The distances between atom pairs stay fixed. The rings illustrate the idea of a radial measurement.",
   "pdf_url": "",
-  "tldr": "The public findings report covers two molecular collections. Only two of seven planned comparisons passed after correction. On unfamiliar chemical frameworks, the extra three-dimensional detail alone failed to establish an advantage over bond graphs.",
+  "tldr": "The public findings report covers two molecular collections. Only two of seven planned comparisons passed after correction. On unfamiliar chemical frameworks, the extra three-dimensional detail alone trailed two-dimensional graphs: 2D_E7c beat R3D_v3_full by 4.55 pp on ATC-2 and 11.19 pp on Cohort B single-protein. V3-H1 is a composite aggregation change and V3-H7 switches the solver from Nematic Lohe to regularized Nyström on the same fused kernel; neither establishes that 3D fields alone beat bond graphs.",
   "metrics": [
     {
       "label": "Planned comparisons",
@@ -38,7 +38,7 @@
     {
       "label": "Shape comparison",
       "value": "+4.07 points",
-      "note": "Improvement over an older method in V3-H1. Several parts changed together."
+      "note": "V3-H1 composite change. A de-confounded ablation attributes +2.72 pp to the non-pose v3 bundle and a non-significant +1.35 pp to local triangles on ATC-2; on Cohort B local triangles help under max (+2.80 pp) but harm under PSD sum-convolution (-5.26 pp)."
     },
     {
       "label": "Combined vs graph only",
@@ -46,9 +46,9 @@
       "note": "V3-H5. The interval included zero. A gain remains unconfirmed."
     },
     {
-      "label": "Same combined map",
+      "label": "Same fused kernel · solver change",
       "value": "+7.08 points",
-      "note": "V3-H7. Changing the readout improved balanced accuracy on this task. Both methods used the same inputs."
+      "note": "V3-H7. Regularized Nyström vs Nematic Lohe on the same fused kernel (Cohort B, p_holm7 ≤ 0.0007). Not a test that 3D fields beat a 2D graph."
     }
   ],
   "core_equation_id": "eq-paper-r3d-molecular",
@@ -56,8 +56,8 @@
   "core_equation_badge_class": "measured",
   "core_equation_tex": "\\htmlData{symbol=Prho}{\\htmlClass{eq-symbol struct}{P_\\rho(k)}} = \\frac{\\sum_{i=1}^N \\htmlData{symbol=fik}{\\htmlClass{eq-symbol state}{f_i(k)^2}} + 2\\sum_{i \\lt j} \\htmlData{symbol=fik}{\\htmlClass{eq-symbol state}{f_i(k)f_j(k)}}\\,\\htmlData{symbol=sinc_op}{\\htmlClass{eq-symbol op}{\\operatorname{sinc}}}(\\htmlData{symbol=k_wave}{\\htmlClass{eq-symbol param}{k}}\\, \\htmlData{symbol=rij_dist}{\\htmlClass{eq-symbol struct}{r_{ij}}})}{\\left(\\sum_{i=1}^N f_i(0)\\right)^2}",
   "key_findings": [
-    "PRELIMINARY / EXPLORATORY · On held-out chemical frameworks, the three-dimensional fields alone trailed the two-dimensional graph baseline. Adding them to the graph failed to clear the planned comparison in V3-H5.",
-    "PRELIMINARY / EXPLORATORY · The shape comparison V3-H1 changed several ingredients together. V3-H7 compares ways to read a combined map. Neither establishes that three-dimensional fields alone beat a bond graph.",
+    "PRELIMINARY / EXPLORATORY · On held-out chemical frameworks, the three-dimensional fields alone trailed the two-dimensional graph baseline: R3D_v3_full lost to 2D_E7c by 4.55 pp on ATC-2 and 11.19 pp on Cohort B single-protein. Adding them to the graph failed to clear the planned comparison in V3-H5.",
+    "PRELIMINARY / EXPLORATORY · The shape comparison V3-H1 changed several ingredients together; its de-confounded ablation attributes most of the ATC-2 gain to the non-pose v3 bundle (+2.72 pp) and a non-significant +1.35 pp to local triangles, while on Cohort B local triangles help under max (+2.80 pp) but harm under PSD sum-convolution (-5.26 pp). V3-H7 switches the solver from Nematic Lohe to regularized Nyström on the same fused kernel. Neither establishes that three-dimensional fields alone beat a bond graph.",
     "PRELIMINARY / EXPLORATORY · Renumbering atoms exposed a limit of an inherited method. It keeps only the first 28 features on large molecules, so their order can change the result. See section 6 of the report.",
     "PROVEN (Lean 4) · Pair distances can fail to distinguish mirror images. The proofs also specify what local coordinates preserve under rotations. The accuracy figures come from the experiments."
   ],
@@ -73,5 +73,5 @@
     "href": "/manifold/05-molecular-electron-density-r3d.html"
   },
   "reproduce_cmd": "# See the report for methods.",
-  "bibtex": "@techreport{sharpe2026r3dfindings,\n  author = {Sharpe, Michael},\n  title = {R3D v3 (v3.1.1 Post-Fable-5.2 Round-2 Audit)},\n  number = {findings-r3d-v3-001},\n  institution = {Project 89},\n  year = {2026},\n  version = {3.1.1},\n  note = {Findings report on Darboux-frame molecular fields, Boltzmann ensembles and Schur fusion in the ChEMBL single-protein bioisostere benchmark. Short title},\n  url = {https://github.com/project-89/platonic-manifolds/blob/3b47d7660ab53ae518f5d77b8ca8f07566ec881c/papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md}\n}"
+  "bibtex": "@techreport{sharpe2026r3dfindings,\n  author = {Sharpe, Michael},\n  title = {R3D v3 Findings Report (v3.1.1)},\n  number = {findings-r3d-v3-001},\n  institution = {Project 89},\n  year = {2026},\n  version = {3.1.1},\n  note = {Preliminary/exploratory findings report on Darboux-frame molecular fields, Boltzmann ensembles and Schur fusion in the ChEMBL single-protein bioisostere benchmark; post-audit revision without a recorded closure audit},\n  url = {https://github.com/project-89/platonic-manifolds/blob/3b47d7660ab53ae518f5d77b8ca8f07566ec881c/papers/02_3d_molecular_resonance/FINDINGS_R3D_v3.md}\n}"
 }
