@@ -69,7 +69,9 @@ test('interpolate the logged injection curves and compare the same amplitude at 
   near(data.coreAmplitude**2,data.coreEnergyFraction,.00005);
   near(data.comparison,data.coreAmplitude,.0005);
 });
-test('checked-in public data matches archived Foundation files', {skip:!data.sources.every(({path})=>existsSync(new URL('../../'+path,import.meta.url)))}, ()=>{
+test('checked-in public data matches archived Foundation files',()=>{
+  const missing=data.sources.map(({path})=>path).filter(path=>!existsSync(new URL('../../'+path,import.meta.url)));
+  assert.ok(missing.length===0,'Missing pinned Foundation source files: '+missing.join(', ')+'. Run "make init-all" (or "make init-platonic") from the repository root to initialize the foundation submodule, then rerun this test.');
   assert.deepEqual(extract(),data);
 });
 

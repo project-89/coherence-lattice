@@ -2,7 +2,7 @@
 
 *Authoritative orientation handbook for coding, formal-methods, and research agents operating in the Coherence Lattice mother repository.*
 
-> **Start here for every collaborator (human + agent):** All collaborators begin in `project-89/coherence-lattice` — read [the Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md), [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md), [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md), [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md), and [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) together to choose which research paths and open problems best fit both human and agent, then pull only the needed leaf repositories (`make init-*`). Individual leaf repos' `AGENTS.md` files must point back here and instruct agents to clone/pull `project-89/coherence-lattice` if it is not yet present locally.
+> **Start here for every collaborator (human + agent):** All collaborators begin in `project-89/coherence-lattice` — read [the Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md), [`RUNGS_ARCHITECTURE.md`](RUNGS_ARCHITECTURE.md), [`RESEARCH_METHODOLOGY.md`](RESEARCH_METHODOLOGY.md), [`RESEARCH_BOARD.md`](RESEARCH_BOARD.md), and [`PAPER_PUBLISHING_PROTOCOL.md`](PAPER_PUBLISHING_PROTOCOL.md) together to choose which research paths and open problems best fit both human and agent, then pull the public submodules you need (`make init-platonic` or `make init-theory`); private leaf repositories remain standalone checkouts. Individual leaf repos' `AGENTS.md` files must point back here and instruct agents to clone/pull `project-89/coherence-lattice` if it is not yet present locally.
 >
 > **Working inside `foundation/` specifically?** Also read [`foundation/AGENTS.md`](foundation/AGENTS.md) (1-page quick-start) and [`foundation/AGENT.md`](foundation/AGENT.md) (Directive #0 & full control-plane governance).
 
@@ -57,8 +57,8 @@ Exact live theorem, file, module, and paper counts are ingested dynamically into
 | [`foundation/docs/INDEX.md`](foundation/docs/INDEX.md) | Categorized index of `foundation/docs/` (pinning the canonical blueprint/paradigm/review/hardware docs) |
 | [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md) | Non-authoritative plain-English capability map across the 18 `LM-ARCH-V3` organs |
 | [`site/src/data/lean_foundation.json`](site/src/data/lean_foundation.json) | Live synced Lean 4 bundle (proven/assumed counts, `assumed_decls`, `rung2_module_count`, signatures, import DAG) |
-| [`site/src/data/ecosystem_sync.json`](site/src/data/ecosystem_sync.json) | Live synced submodule SHAs, repo paper counts, `PROGRAM_MAP.md`, and `OPEN_PROBLEMS.md` |
-| [`site/src/data/papers_discovered.json`](site/src/data/papers_discovered.json) | Pinned submodule discovery input. Public editions and independent releases come from `site/content/editions/` |
+| [`site/src/data/ecosystem_sync.json`](site/src/data/ecosystem_sync.json) | Live synced submodule and recorded standalone-source SHAs, repo paper counts, `PROGRAM_MAP.md`, and `OPEN_PROBLEMS.md` |
+| [`site/src/data/papers_discovered.json`](site/src/data/papers_discovered.json) | Auto-discovered paper metadata from pinned and recorded sources. Public editions and independent releases come from `site/content/editions/` |
 
 ### Static Web Portal Machine-Readable Endpoints (`site/dist/`)
 When operating over HTTP against a deployed or local portal (`http://127.0.0.1:8140/`), prefer these endpoints instead of scraping HTML:
@@ -89,14 +89,14 @@ coherence-lattice/
 ├── OPEN_SOURCE_PUBLISHING_PLAN.md # Multi-repo open-source architecture plan
 ├── STEWARDSHIP.md               # Two-layer licensing & observability policy
 ├── Makefile                     # Selective submodule init + site sync/build/test/check/qa
-├── netlify.toml                 # Zero-CDN Netlify deploy config (sync:auto + build + test + CORS)
+├── netlify.toml                 # Repo-root Netlify deploy config (mirrors site/netlify.toml; sync:auto + build + test + CORS)
 ├── .github/workflows/site.yml   # CI workflow: npm ci -> sync:auto -> build -> test -> check:sync
 ├── foundation/                  # Pinned submodule: live Lean 4 core (exact counts in lean_foundation.json;
 │                                #   0 sorry, 0 custom axioms), Resonant Organism (d264-d463+),
 │                                #   active 4D/5D CliffordMotherPrimitive physics (Mods 73-75, EXP-LP-071..071E),
 │                                #   Acoustic Synthesis, GoC & BCI invariants
 ├── platonic-manifolds/          # Pinned submodule: zero_nn v0.17.0 (EXP-NEXT-12..21, pure-physics generative
-│                                #   gauge LM, 4D chiral EEG) + Papers 00-08, Paper 11 + the_platonic_manifold
+│                                #   gauge LM, 4D chiral EEG) + Papers 00-08, Paper 11 (preprint; R1/R2 NO-GO open) + the_platonic_manifold (Paper 09 held)
 ├── coherence-compression/       # Private standalone research repo (unlisted from .gitmodules): Fold-KV M7+M8, Gate 18, FoldCoreArchive v0.2.2, knife_edge
 ├── geometry-of-consciousness/   # Private standalone research repo (unlisted from .gitmodules): protocols-v0.9 perturbational suite, blind EEG/ECoG + 27 Lean thms
 ├── living-mind/                 # Standalone private repo (v0.34.0-dev): pure-physics Living Mind production organism & waves
@@ -104,7 +104,7 @@ coherence-lattice/
 ├── developmental-organism/      # Standalone Layer-1 research repo (DO-01..DO-12+): bottom-up developmental organism
 ├── coherence-llm/               # Standalone Layer-1 toolkit (v0.3.0): Lohe Anatomy, Fold-KV, MonoidFoldCache, PortableVault
 ├── llama.cpp-fold/              # Private standalone GGUF Fold-KV runtime (MIT, fold-kv branch; ON HOLD at df1494949)
-├── lohecore/                    # ON HOLD (Gate 19F/20B/23A honest negative closures)
+├── lohecore/                    # Private standalone repo (unlisted from .gitmodules; ON HOLD, Gate 19F/20B/23A honest negative closures)
 └── site/                        # Zero-CDN portal: /learn/ (5-Act Core Journey), /mission/, 5 flagship /labs/,
                                  #   auto-synced /papers/ archive, Lean 4 Explorer & agent discovery feeds
 ```
@@ -116,17 +116,17 @@ make init-platonic       # platonic-manifolds + foundation
 make init-fold           # prints the private llama.cpp-fold notice (no public gitlink)
 make init-compression    # prints the private coherence-compression notice (no public gitlink)
 make init-theory         # foundation only
-make init-lohecore       # platonic-manifolds + foundation
+make init-lohecore       # prints the on-hold private lohecore notice (no public gitlink)
 make init-all            # All public submodules in .gitmodules (foundation + platonic-manifolds)
 
 # Ecosystem web portal (site/)
-make site-sync           # Re-ingest when all four source checkouts exist; otherwise keep committed snapshots
+make site-sync           # Refresh available public checkouts; keep committed snapshots for absent sources
 make site-sync-live      # Maintainer-only live re-ingest (requires all four source checkouts)
 make site-build          # Build static HTML + agent feeds into site/dist/ (zero external CDNs)
 make site-test           # Run math, Lean integrity, paper manifest, interactive equation, feed & leak tests
 make site-check          # Warning-only check of submodule pins, live checkouts, and paper metadata
 make site-check-strict   # Fail on snapshot drift (used by CI)
-make site-qa             # Run headless Chrome Tier 1 + Tier 4 QA across built routes
+make site-qa             # Run all QA tiers in headless Chrome with self-tests across built routes
 make site-all            # site-sync -> site-build -> site-test
 make site-dev            # Serve no-cache local preview at http://127.0.0.1:8140/
 ```
@@ -181,8 +181,8 @@ Within `foundation/experiments/lattice_physics/`, active 4D/5D physics uses `Cli
 The zero-CDN static portal (`site/`) provides the **5-Act Guided Core Journey** (`/learn/`), **Mission & Values** (`/mission/`), **5 embedded zero-CDN flagship interactive labs** (`/labs/the-platonic-manifold/`, `/labs/webgpu-cosmos/`, `/labs/webgpu-universe/`, `/labs/metamaterial-viewer/`, `/labs/what-shape-is-a-mind.html`), the dynamically merged **`/papers/` archive**, live Lean 4 Explorer (`/lean/explorer.html`), and machine-readable agent feeds.
 
 ### Mandatory Source-Update & Portal Sync Protocol
-Whenever **any** session bumps a tracked submodule pin (`foundation`, `platonic-manifolds`) or a recorded standalone source revision in `site/src/data/ecosystem_sync.json` (`geometry-of-consciousness`, `coherence-compression`, `llama.cpp-fold`) in `coherence-lattice/`:
-1. Run **`make site-all`** to refresh available source data, rebuild `site/dist/`, and run the verification suite. It uses `sync:auto`, so missing private source checkouts safely preserve committed snapshots; use `make site-sync-live` only when all four source checkouts are present.
+Whenever **any** session bumps a tracked submodule pin (`foundation`, `platonic-manifolds`) or a recorded standalone source revision in `site/src/data/ecosystem_sync.json` (`geometry-of-consciousness`, `coherence-compression`, `llama-cpp-fold`) in `coherence-lattice/`:
+1. Run **`make site-all`** to refresh available source data, rebuild `site/dist/`, and run the verification suite. It uses `sync:auto`, which refreshes available public checkouts and preserves committed snapshots for absent sources; use `make site-sync-live` only when all four source checkouts are present.
 2. Run **`make site-check-strict`** (`site/scripts/check_sync.mjs --strict`) to inspect per-submodule SHA alignment across gitlink pins, live checkouts, and `site/src/data/*.json`, plus `papers_discovered.json` revisions and counts against `ecosystem_sync.json`.
 3. Commit the refreshed **`site/src/data/*.json`** (`lean_foundation.json`, `ecosystem_sync.json`, `papers_discovered.json`, etc.) **together in the same commit/PR as any source update** so Netlify and shallow CI clones always stay in sync.
 
@@ -208,9 +208,9 @@ Whenever **any** session bumps a tracked submodule pin (`foundation`, `platonic-
 2. **Tier 2 — Rich Curated Override:** Adding `site/content/papers/<slug>.json` (following existing manifests such as `04-coherence-capital-gauge-atlas.json`) automatically supersedes the auto-discovered entry (matched by canonical source, preserving validated credit and evidence) to add bespoke interactive visuals (`paper_visuals.js`), custom clickable KaTeX equations, plain-English concepts, and verified Lean 4 theorem pills.
 
 ### Automated Sync, Drift Guard & CI Plumbing
-- **`npm run sync:auto`** (`site/scripts/sync_if_submodules.mjs`): Automatically runs `ingest_data.mjs --submodules-only` when all four paper sources are checked out, and exits `0` cleanly using committed `site/src/data/*.json` snapshots on shallow Netlify/CI clones.
+- **`npm run sync:auto`** (`site/scripts/sync_if_submodules.mjs`): Refreshes available public source data when its public submodule checkouts are present and exits `0` cleanly using committed `site/src/data/*.json` snapshots for absent sources on shallow Netlify/CI clones. Full live re-ingest via `make site-sync-live` requires all four source checkouts.
 - **`make site-check`** / **`make site-check-strict`** (`site/scripts/check_sync.mjs`): Compares `lean_foundation.json` & `ecosystem_sync.json` SHAs against both live submodule HEADs and mother-repo gitlink pins (`IN SYNC`, `SUBMODULE AHEAD`, `DATA AHEAD OF PIN`), and checks `papers_discovered.json` revisions/counts against `ecosystem_sync.json`. Warning-only by default; `site-check-strict` exits `1` on drift (same command as CI).
-- **`netlify.toml`:** Runs `npm ci && npm run sync:auto && npm run build && npm test` inside `site/` and publishes `site/dist`.
+- **`site/netlify.toml`** (mirrored by root `netlify.toml`): Runs `npm ci && npm run sync:auto && npm run build && npm test` inside `site/` and publishes `site/dist`; Node 22 matches CI.
 - **`.github/workflows/site.yml`:** Runs `npm ci`, `npm run sync:auto`, `npm run build`, `npm test`, and strict `npm run check:sync -- --strict` with a separate pinned-source verification job on every push/PR to `main`.
 
 ### Interactive Equation & Framing Rules for `site/`

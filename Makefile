@@ -15,7 +15,8 @@ init-theory:
 	git submodule update --init --recursive foundation
 
 init-lohecore:
-	git submodule update --init --recursive platonic-manifolds foundation
+	@echo "lohecore is on hold (Gates 19F/20B/23A) and is not a git submodule; nothing to initialize."
+	@echo "Its historical architecture remains as a read-only honest-gate ledger in the portal archive."
 
 init-all:
 	git submodule update --init --recursive
@@ -48,7 +49,7 @@ site-check-strict:
 	npm --prefix site run check:sync -- --strict
 
 site-qa:
-	node site/qa/run_qa.mjs --tier=1,4 --target=site/dist
+	node site/qa/run_qa.mjs --tier=all --self-test --target=site/dist
 
 site-all: site-sync site-build site-test
 

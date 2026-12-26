@@ -47,8 +47,10 @@ function newSubmission(e) {
   const m = e.manifest;
   const {track} = paperSource(e.repo);
   const number = e.subpath.match(/\/(\d+[a-z]?)_/i)?.[1]?.toUpperCase();
+  const label = number === '07' && e.repo === 'project-89/platonic-manifolds'
+    ? 'Paper 07 (Manifold)' : number ? 'Paper '+number : 'Research';
   return {
-    slug:e.slug,repo:e.repo,number:number ? 'Paper '+number : 'Research',track,order:999,
+    slug:e.slug,repo:e.repo,number:label,track,order:999,
     auto_discovered:true,subtitle:'',visual_caption:'An illustration of coupled oscillators. See the paper for the experiment.',
     plain_concepts:[
       {heading:'What the researchers asked',body:m.plain_hook},
@@ -57,6 +59,60 @@ function newSubmission(e) {
     ],
     key_findings:m.honest_negatives,
   };
+}
+
+// Editorial metadata lives on the edition record, never in the preserved source
+// bytes. Top-level fields override the archive record; nested `editorial` is
+// accepted for editions staged before the schema was flattened.
+function applyEditorial(p, e) {
+  const nested = e.editorial && typeof e.editorial === 'object' && !Array.isArray(e.editorial)
+    ? e.editorial : {};
+  const source = { ...nested };
+  for (const key of ['status_label','status_class','license','credit']) {
+    if (e[key] != null) source[key] = e[key];
+  }
+  if (Array.isArray(e.contributors)) source.contributors = e.contributors;
+  if (Array.isArray(e.notices)) source.notices = e.notices;
+  if (typeof e.private_source === 'boolean') source.private_source = e.private_source;
+
+  const editorial = {};
+  if (typeof source.status_label === 'string') {
+    editorial.status_label = source.status_label;
+    p.status_label = source.status_label;
+  }
+  if (typeof source.status_class === 'string') {
+    editorial.status_class = source.status_class;
+    p.status_class = source.status_class;
+  }
+  if (typeof source.license === 'string') {
+    editorial.license = source.license;
+    p.license = source.license;
+  }
+  if (typeof source.credit === 'string') {
+    editorial.credit = source.credit;
+    p.credit = source.credit;
+  }
+  if (Array.isArray(source.contributors)) {
+    editorial.contributors = source.contributors;
+    p.contributors = source.contributors;
+  }
+  if (Array.isArray(source.notices)) {
+    const notices = source.notices
+      .filter(n => n && typeof n.heading === 'string' && typeof n.body === 'string')
+      .map(({heading, body}) => ({ heading, body }));
+    if (notices.length) {
+      editorial.notices = notices;
+      p.notices = notices;
+    }
+  }
+  if (source.private_source === true) {
+    editorial.private_source = true;
+    p.private_source = true;
+    // Never publish or infer a GitHub link for a private source repository.
+    p.github_url = null;
+    if (typeof p.bibtex === 'string') p.bibtex = p.bibtex.replace(/https?:\/\/github\.com\/[^\s}]+/g, '');
+  }
+  p.editorial = editorial;
 }
 
 export function collectLibrary({curated, discoveries, proven, overlay, synthesize}) {
@@ -92,6 +148,11 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
       else throw Error('Missing archive description for '+e.slug);
     }
     const p = pages.get(key);
+    // `revision` remains the edition revision used by page and source links.
+    // The software pin discovered for the repo is recorded separately.
+    const sourceRevision = d?.revision || p.source_revision || p.revision || e.revision;
+    p.source_revision = sourceRevision;
+    p.edition_revision = e.revision;
     p.github_url = ['https://github.com',e.repo,'tree',e.revision,e.subpath].filter(Boolean).join('/');
     p.revision = e.revision;
     if (e.manifest) applyPaperMetadata(p,e.manifest,e.revision);
@@ -109,6 +170,7 @@ export function collectLibrary({curated, discoveries, proven, overlay, synthesiz
     p.evidence_tiers = [...new Set(p.archive.evidence.map(h=>h.tier))];
     p.status_label = p.archive.evidence.map(h=>h.scope+' · '+h.tier).join(' / ');
     p.status_class = TIERS.get(p.evidence_tiers[0]);
+    applyEditorial(p, e);
   }
   return {snapshots,papers:[...pages.values()]};
 }
@@ -118,15 +180,26 @@ export function writeLibrary(dist, papers, snapshots) {
   // counts must also include editions from independent paper releases.
   const ecosystem = path.join(dist,'data/ecosystem_sync.json');
   const eco = JSON.parse(fs.readFileSync(ecosystem,'utf8'));
+  const ecoRepos = new Map();
+  for (const repo of eco.repos || []) {
+    if (repo.id) ecoRepos.set(repo.id, repo);
+    if (repo.name) ecoRepos.set(repo.name, repo);
+  }
   const counts = {}, publishedPapers = [];
   for (const p of papers) {
     const {record:e,dir} = snapshots.get(identity(p));
     const owner = paperSource(e.repo);
     const id = owner.id === 'llama.cpp-fold' ? 'llama-cpp-fold' : owner.id;
     counts[id] = (counts[id] || 0) + 1;
+    const ecoRepo = ecoRepos.get(id) || ecoRepos.get(e.repo);
+    const ecoSha = ecoRepo?.sha || null;
+    let sourceRevision = p.source_revision || null;
+    if (ecoSha) sourceRevision = sourceRevision && sourceRevision.startsWith(ecoSha) ? sourceRevision : ecoSha;
+    sourceRevision = sourceRevision || e.revision;
     const pdf = e.files.find(f => /\.pdf$/i.test(f.file));
     publishedPapers.push({
-      repo_id:id, repo:e.repo, revision:e.revision, folder_name:path.basename(e.subpath) || id,
+      repo_id:id, repo:e.repo, revision:sourceRevision, source_revision:sourceRevision,
+      edition_revision:e.revision, folder_name:path.basename(e.subpath) || id,
       subpath:e.subpath,slug:p.slug,title:p.title,github_url:p.github_url,abstract:p.tldr,
       plain_hook:p.plain_hook,theme:p.track,evidence_tiers:p.evidence_tiers,
       pdf_rel:pdf?.path || null,reading:p.reading,has_reproducer:!!p.reproducer || !p.reproduce_cmd.startsWith('#'),
@@ -144,8 +217,12 @@ export function writeLibrary(dist, papers, snapshots) {
     const published = {
       ...e,title:p.title,files:assets,reading:p.reading,question:p.archive.question,
       evidence:p.archive.evidence,publication_status:p.archive.publication_status,
-      limitations:p.honest_negatives,source:p.github_url,
-      access:'Local reading copy. Access to code, reviews and raw data in the source repository may vary.',
+      limitations:p.honest_negatives,source:p.private_source ? null : p.github_url,
+      source_revision:sourceRevision,edition_revision:e.revision,
+      editorial:p.editorial || {},
+      access:p.private_source
+        ? 'Local reading copy of a private source repository. No public GitHub source link is provided.'
+        : 'Local reading copy. Access to code, reviews and raw data in the source repository may vary.',
       exhibit:p.interactive_exhibit?.href || null,participate:paperTasks(p),
     };
     fs.mkdirSync(path.dirname(path.join(dist,p.reading.record)),{recursive:true});
@@ -192,10 +269,17 @@ export function editionPanel(p,esc) {
     href(r.record,'Edition JSON'),
   ];
   const credit=profile ? esc(p.credit) : esc(p.authors.map(a=>a.name).join(', '));
+  const notices = (p.notices || []).map(n => `<div class="edition-notice" role="note"><strong>${esc(n.heading)}</strong><p>${esc(n.body)}</p></div>`).join('');
+  const sourceLine = p.private_source
+    ? `<p>Source repository <code>${esc(p.repo)}</code> is private. This local archived copy is the authoritative public edition; no public GitHub blob or tree link is provided.</p>`
+    : p.github_url
+      ? `<p><a href="${esc(p.github_url)}">${esc(p.repo)} at ${esc(p.revision.slice(0,10))} ↗</a>${p.license==='CC-BY-4.0'?' · <a href="https://creativecommons.org/licenses/by/4.0/">Attribution 4.0 ↗</a>':''}</p>`
+      : '';
   return `<section class="edition-panel" aria-labelledby="edition-heading">
     <p class="edition-overline">${profile?'Archive copy':'Author submission'} · ${esc(p.archive.kind)}</p>
     <h2 id="edition-heading">Read the evidence</h2>
     <p class="edition-credit">${credit} · ${esc(p.license)} · ${esc(p.version)}</p>
+    ${notices ? `<div class="edition-notices" aria-label="Editorial notices">${notices}</div>` : ''}
     ${p.honest_negatives?.length ? `<p class="edition-boundary">${esc(p.honest_negatives[0])}</p>` : ''}
     <div class="edition-links">${links.join('')}</div>
     <details class="edition-details">
@@ -203,7 +287,7 @@ export function editionPanel(p,esc) {
       <p>${profile?'This copy predates the submission registry. We have kept the original document and its credits. Its archive entry makes no claim of independent peer review.':'The authors supplied this status and review record. Reproduction is a separate check.'}</p>
       ${r.typeset?'<p>The portal typeset the PDF from the original TeX. Its source file is preserved alongside it.</p>':''}
       <p>Read the local copy here. The owners may restrict access to their code and raw records.</p>
-      <p><a href="${esc(p.github_url)}">${esc(p.repo)} at ${esc(p.revision.slice(0,10))} ↗</a>${p.license==='CC-BY-4.0'?' · <a href="https://creativecommons.org/licenses/by/4.0/">Attribution 4.0 ↗</a>':''}</p>
+      ${sourceLine}
       <p>Original document SHA-256 <code>${esc(r.source_sha256)}</code></p>
     </details>
   </section>`;
@@ -230,7 +314,7 @@ export function compactPaperFeed(intro, papers, outro, summarize) {
   const formats = [
     p => [
       `### ${p.number} · ${p.title}`,
-      `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.revision?.slice(0,9) || p.version}`,
+      `- \`/papers/${p.slug}/\` · ${p.status_label} · ${p.repo} @ ${p.edition_revision?.slice(0,9) || p.revision?.slice(0,9) || p.version}`,
       `- ${summarize(p.archive?.question || p.tldr)}`,
       '',
     ].join('\n'),

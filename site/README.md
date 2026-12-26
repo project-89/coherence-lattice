@@ -2,7 +2,7 @@
 
 **Is there a law of intelligence?** We study how physical systems might learn from experience. Our models use coupled oscillators and geometry without neural networks.
 
-Static, offline-ready, zero-CDN web portal living directly inside `project-89/coherence-lattice/site/`. Builds directly to Netlify via root [`../netlify.toml`](../netlify.toml).
+Static, offline-ready, zero-CDN web portal living directly inside `project-89/coherence-lattice/site/`. Builds directly to Netlify via [`netlify.toml`](netlify.toml) (the effective config; root [`../netlify.toml`](../netlify.toml) mirrors it and adds `base = "site"`).
 
 ## Mission and essays
 The homepage sky and the unfolded field at `/research/` share a deterministic numerical model in [sky-physics.js](src/js/sky-physics.js). A pulse branches the field into two copies with matching phases and adaptive connections. Blue light marks divergence from the unpulsed copy. The sky projects the field onto decorative orbits over a static landscape. The research page starts a fresh trial with a timeline for replay. The comparison illustrates propagation. A test of memory would also need a later task. The spherical coupling demonstration farther down the homepage has separate controls.
@@ -75,7 +75,7 @@ To add a lesson, update [curriculum lessons](src/data/teaching_curriculum.json) 
 ## What Lives Here
 - **Interactive curriculum.** Mathematical Toolkit, Core Law, Zero-NN Manifold (`E1–E7`, `R3D`), Transformer & LoheCore, Living Mind & Holonomy, candidate lattice physics (the scalar-BKT derivation is retired), and Foundation Lean 4 Explorer.
 - **100% Color-Coded Interactive Equations:** Every display equation across all pages, the Glossary, Papers Hub, and the Lean 4 Theorem Inspector highlights on click and explains what each symbol is, how to pronounce it, and what it means.
-- **Live Source Sync (`scripts/ingest_data.mjs`):** Pulls from checked-out source repos (`foundation/generated/registry.yaml`, `foundation/OPEN_PROBLEMS.md`, `PROGRAM_MAP.md`, `platonic-manifolds/`, and—when available—the private `coherence-compression/` and `geometry-of-consciousness/` checkouts) into `src/data/lean_foundation.json`, `ecosystem_sync.json`, and `papers_discovered.json`. `npm run sync:auto` keeps committed snapshots when a source checkout is absent; `make site-sync-live` requires all four.
+- **Live Source Sync (`scripts/ingest_data.mjs`):** Pulls from checked-out source repos (`foundation/generated/registry.yaml`, `foundation/OPEN_PROBLEMS.md`, `PROGRAM_MAP.md`, `platonic-manifolds/`, plus the standalone private `coherence-compression/` and `geometry-of-consciousness/` checkouts when present) into `src/data/lean_foundation.json`, `ecosystem_sync.json`, and `papers_discovered.json`. `npm run sync:auto` refreshes available public checkouts and keeps committed snapshots for absent sources; full live re-ingest (`make site-sync-live`) requires all four source checkouts.
 - **Papers and peer review.** Follow the [publication protocol](../PAPER_PUBLISHING_PROTOCOL.md). Each owner approves a `paper.json` alongside its manuscript. Preview the changes in `site/qa/artifacts/paper-preview/`, then review the proposed reading copies for release. Paper revisions are independent of software pins. Use `content/papers/<slug>.json` for a curated guide with original visuals. [What Shape Is a Mind?](docs/WHAT_SHAPE_IS_A_MIND_REVIEW.md) shows how to pair a paper with an interactive challenge and its underlying records.
 - **Lessons and labs.** Use `src/pages/learn/` for a lesson with prerequisites and `src/labs/` for self-contained interactive assets. Add navigation in `src/data/nav_tree.json` and exercise the resulting route in browser QA.
 - **Ecosystem Map (`/ecosystem/`), Interactive Demos (`/demos/`), Contribute Frontier (`/contribute/`), and Agent-First Onboarding (`/agents/`):** Includes auto-generated `/llms.txt`, `/llms-full.txt`, `/agents.txt`, and `/.well-known/agent.json` feeds (with permissive CORS in `netlify.toml`), role-based orientation prompts, and prompts to understand, reproduce, challenge or extend a paper.
@@ -84,13 +84,13 @@ To add a lesson, update [curriculum lessons](src/data/teaching_curriculum.json) 
 ```bash
 npm ci --prefix site
 npm ci --prefix site/qa
-make site-sync     # Refresh when all four source checkouts exist; otherwise keep committed snapshots
-make site-sync-live # Force live refresh (requires all four source checkouts)
+make site-sync     # Refresh available public checkouts; keep committed snapshots for absent sources
+make site-sync-live # Full live refresh (requires all four source checkouts)
 npm --prefix site run papers:preview  # Check new approvals in committed source, in a separate preview
 npm --prefix site run papers:verify   # Compare each edition to its exact source commit
 make site-build    # Build static HTML + vendored KaTeX into site/dist/
 make site-test     # Run Fiedler, Bessel, Lean integrity, paper manifest, equation & leak tests
-make site-qa       # Run Tier 1 + Tier 4 in Chrome with Poppler pdfinfo for PDF links
+make site-qa       # Run all QA tiers in Chrome with self-tests and Poppler pdfinfo for PDF links
 npm --prefix site run qa:papers       # Check phone layout, reading links and copyable agent prompts
 npm --prefix site run qa:mind         # Check the geometry demos, controls and recounts
 node site/qa/journey.mjs  # Try the learning path and replay controls at phone and desktop sizes
@@ -98,7 +98,7 @@ make site-dev      # Serve no-cache local preview at http://127.0.0.1:8140/
 ```
 
 ## Deploying to Netlify
-Connect `project-89/coherence-lattice` in Netlify — root [`../netlify.toml`](../netlify.toml) automatically sets:
-- Base directory: `site`
+Connect `project-89/coherence-lattice` in Netlify with base directory `site` — the effective [`netlify.toml`](netlify.toml) (mirrored by root [`../netlify.toml`](../netlify.toml), which adds `base = "site"`) automatically sets:
+- Base directory: `site` (root config)
 - Build command: `npm ci && npm run sync:auto && npm run build && npm test`
 - Publish directory: `dist`

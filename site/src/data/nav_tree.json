@@ -391,6 +391,7 @@
     "mission/index.html",
     "manifesto/index.html",
     "vision/index.html",
+    "privacy/index.html",
     "404.html"
   ],
   "sidebarHeadOverrides": {
@@ -419,6 +420,7 @@
     "agents/index.html",
     "glossary.html",
     "papers/index.html",
+    "privacy/index.html",
     "404.html"
   ],
   "hubSuppressPedagogy": [

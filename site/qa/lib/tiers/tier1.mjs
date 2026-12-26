@@ -3,6 +3,16 @@ import { attachCollectors, scrollToBoot, sleep } from '../browser.mjs';
 import { inspectPageDom } from '../discover.mjs';
 import { decodePng, distinctColors, nonBlankRatio } from '../png.mjs';
 
+async function openAllDetails(page) {
+  await page.evaluate(async () => {
+    const all = [...document.querySelectorAll('details')];
+    for (const d of all) d.open = true;
+    if (all.length) {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+  });
+}
+
 function checkFiniteJson(val, path = '$') {
   if (typeof val === 'number') {
     if (!Number.isFinite(val)) return `Non-finite number at ${path}: ${val}`;
@@ -92,6 +102,7 @@ export async function runTier1({ site, server, page, options }) {
       navStatus === 200 ? 'HTTP 200' : `Expected HTTP 200, got ${navStatus}`
     );
 
+    await openAllDetails(page);
     await scrollToBoot(page);
 
     // Runtime & asset errors
@@ -125,7 +136,16 @@ export async function runTier1({ site, server, page, options }) {
       const SKIP_TAGS = new Set([
         'SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'KBD', 'SAMP', 'TEXTAREA', 'SVG',
       ]);
+      const inClosedDetails = (node) => {
+        let cur = node.parentElement;
+        while (cur) {
+          if (cur.tagName === 'DETAILS' && !cur.open) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      };
       const isSkipped = (node) => {
+        const allowCollapsed = inClosedDetails(node);
         let cur = node.parentElement;
         while (cur) {
           if (SKIP_TAGS.has(cur.tagName)) return true;
@@ -139,7 +159,7 @@ export async function runTier1({ site, server, page, options }) {
           }
           if (cur.tagName.toLowerCase() === 'annotation') return true;
           const cs = window.getComputedStyle(cur);
-          if (cs.display === 'none' || cs.visibility === 'hidden') return true;
+          if (!allowCollapsed && (cs.display === 'none' || cs.visibility === 'hidden')) return true;
           cur = cur.parentElement;
         }
         return false;
@@ -227,13 +247,9 @@ export async function runTier1({ site, server, page, options }) {
 
     // Canvas non-blank check (supports both 2D & WebGL via elementHandle.screenshot + zlib PNG)
     const canvasMeta = await page.evaluate(async () => {
-      // Chromium can report layout boxes for the contents of a closed
-      // disclosure. Open the workshops before measuring or capturing them.
-      const labs = document.querySelectorAll('details.light-lab');
-      if (labs.length) {
-        for (const lab of labs) lab.open = true;
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      }
+      // All <details> disclosures were opened before measurement; Chromium can
+      // report layout boxes for closed disclosure contents, but captures and
+      // interactions require them to be open.
       const isDisplayed = (el) => {
         let cur = el;
         while (cur && cur.nodeType === 1) {

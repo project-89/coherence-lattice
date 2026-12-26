@@ -309,9 +309,11 @@ export const GROUND_TRUTH_METRICS = [
   },
   {
     id: 'M06_LEAN_NODES',
-    scopes: ['/lean/', '/'],
-    patterns: [/2,?[0-9]{3}/, /(?:0\s*sorry|sorry[:=\s]+0)/i],
-    desc: 'Lean 4 unified node count (>= 2,000 proven, 1 assumed, 0 sorry)',
+    // `/physics/` carries the unified node total (3,919) alongside proven/file counts.
+    scopes: ['/lean/', '/', '/physics/'],
+    // Populated dynamically from lean_foundation.json by currentGroundTruthMetrics().
+    patterns: [],
+    desc: 'Lean 4 unified node/proven/file counts derived dynamically from lean_foundation.json (0 sorry)',
   },
   {
     id: 'M07_LEAN_AXIOMS',
@@ -381,38 +383,102 @@ export const GROUND_TRUTH_METRICS = [
   },
 ];
 
-function currentGroundTruthMetrics(rootDir) {
-  const leanPath = path.join(rootDir, 'data', 'lean_foundation.json');
-  if (!fs.existsSync(leanPath)) return GROUND_TRUTH_METRICS;
+function leanCountPattern(n) {
+  const digits = String(n);
+  if (!/^[0-9]+$/.test(digits)) throw new Error(`Invalid Lean count: ${n}`);
+  const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',?');
+  return new RegExp(`(?<![0-9,])${formatted}(?![0-9]|[.,][0-9])`);
+}
+
+function m06FromMeta(meta) {
+  if (!meta || typeof meta !== 'object') return null;
+  const nodes = Number(meta.node_count);
+  const proven = Number(meta.proven);
+  const files = Number(meta.file_count);
+  if (![nodes, proven, files].every((n) => Number.isInteger(n) && n > 0)) return null;
+  return {
+    patterns: [
+      leanCountPattern(nodes),
+      leanCountPattern(proven),
+      leanCountPattern(files),
+      /(?:0\s*sorry|sorry[:=\s]+0)/i,
+    ],
+    desc: `Lean 4 unified registry (${nodes.toLocaleString('en-US')} nodes, ${proven.toLocaleString('en-US')} proven, ${files.toLocaleString('en-US')} files, 0 sorry)`,
+  };
+}
+
+// Seed M06 from the canonical source registry at module load so direct
+// GROUND_TRUTH_METRICS consumers never see an old loose three-digit pattern.
+{
+  const sourceLeanUrl = new URL('../../../src/data/lean_foundation.json', import.meta.url);
+  let sourceMeta = null;
   try {
-    const meta = JSON.parse(fs.readFileSync(leanPath, 'utf8')).meta || {};
-    const nodes = Number(meta.node_count);
-    const proven = Number(meta.proven);
-    if (!Number.isFinite(nodes) || !Number.isFinite(proven)) return GROUND_TRUTH_METRICS;
-    const countPattern = (n) => new RegExp(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',?'));
-    return GROUND_TRUTH_METRICS.map((m) => m.id === 'M06_LEAN_NODES'
-      ? {
-          ...m,
-          patterns: [countPattern(nodes), countPattern(proven), /(?:0\s*sorry|sorry[:=\s]+0)/i],
-          desc: `Lean 4 unified node count (${nodes.toLocaleString('en-US')} nodes, ${proven.toLocaleString('en-US')} proven, 0 sorry)`,
-        }
-      : m);
+    if (fs.existsSync(sourceLeanUrl)) {
+      sourceMeta = JSON.parse(fs.readFileSync(sourceLeanUrl, 'utf8')).meta || {};
+    }
   } catch {
-    return GROUND_TRUTH_METRICS;
+    sourceMeta = null;
+  }
+  const m06 = m06FromMeta(sourceMeta);
+  if (m06) {
+    const idx = GROUND_TRUTH_METRICS.findIndex((m) => m.id === 'M06_LEAN_NODES');
+    if (idx >= 0) GROUND_TRUTH_METRICS[idx] = { ...GROUND_TRUTH_METRICS[idx], ...m06 };
   }
 }
 
+export function currentGroundTruthMetrics(rootDir) {
+  const leanCandidates = [
+    path.join(rootDir, 'src', 'data', 'lean_foundation.json'),
+    path.join(rootDir, '..', 'src', 'data', 'lean_foundation.json'),
+    path.join(rootDir, 'data', 'lean_foundation.json'),
+  ];
+  const leanPath = leanCandidates.find((p) => fs.existsSync(p));
+  const withM06 = (m06) => GROUND_TRUTH_METRICS.map((m) => (m.id === 'M06_LEAN_NODES' ? { ...m, ...m06 } : m));
+  if (!leanPath) {
+    return withM06({
+      patterns: [/(?!)/],
+      error: `missing lean_foundation.json under ${rootDir}`,
+      desc: 'Lean counts unavailable: lean_foundation.json not found',
+    });
+  }
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(leanPath, 'utf8'));
+  } catch (err) {
+    return withM06({
+      patterns: [/(?!)/],
+      error: `failed to parse ${leanPath}: ${err.message}`,
+      desc: 'Lean counts unavailable: lean_foundation.json parse error',
+    });
+  }
+  const meta = data && typeof data === 'object' ? data.meta || {} : {};
+  const valid = m06FromMeta(meta);
+  if (!valid) {
+    return withM06({
+      patterns: [/(?!)/],
+      error: `invalid Lean counts in ${leanPath}: node_count=${meta.node_count}, proven=${meta.proven}, file_count=${meta.file_count}`,
+      desc: 'Lean counts unavailable: invalid meta counts',
+    });
+  }
+  return withM06(valid);
+}
+
+// Honest-disclosure checks scan substantive prose. Archived quotations are
+// already separated by archivedQuote() / .reading-quotation during extraction,
+// and navigation or table-of-contents cards (.toc, .pillar-card, .card-grid,
+// nav/sidebar) repeat chapter labels without making substantive claims; both
+// exemptions are applied in the route extraction below.
 export const HONEST_DISCLOSURES = [
   { id: 'D01_d411', scope: '/mind/', anchorRe: /\bd411\b/i, statusRe: /(?:falsified|decays?\s+to\s+chance|24\.5%|0\.75)/i },
   { id: 'D02_H7', scope: '/manifold/', anchorRe: /\bH7\b/, statusRe: /(?:retired|killed|0\.4624)/i },
   { id: 'D03_E7a', scope: '/manifold/', anchorRe: /\bE7a\b/, statusRe: /(?:fail|inconclusive|0\.87\s*%|underpowered)/i },
-  { id: 'D04_Gate19C', scope: '/lohecore/', anchorRe: /Gate\s*19C/i, statusRe: /(?:fail|3\/11|unsupported|retired|held)/i },
+  { id: 'D04_Gate19C', scope: '/lohecore/', anchorRe: /Gate\s*19C/i, statusRe: /(?:fail|3\/11|unsupported|retired|held|on\s+hold|missed\s+its\s+targets)/i },
   { id: 'D05_E7c2', scope: '/manifold/', anchorRe: /(?:H-?E7c\.2|classcent|41\.01\s*%)/i, statusRe: /(?:fail|inconclusive|label-informed)/i },
   { id: 'D06_E6_scope', scope: '/manifold/', anchorRe: /\b(?:answer-class|Z_quant)\b/i, statusRe: /(?:Null\s*\(c\)|24\.84\s*%|scope[sd]?|ceiling|shared)/i },
   { id: 'D07_GoC_neg', scope: '/mind/', anchorRe: /(?:GPT-2|C3''|Arm\s*B)/i, statusRe: /(?:negative|failed|struck|saturates|dK\/dt\s*=\s*0)/i },
   { id: 'D08_alpha_l1', scope: '/physics/alpha/', anchorRe: /(?:l\s*=\s*1|matching\s+scale)/i, statusRe: /(?:convention|not\s+derivable|no-go|within-scheme)/i },
   { id: 'D09_XFER', scope: '/lohecore/', anchorRe: /(?:XFER|non-reciprocal|Q\s*[≠!=]\s*K)/i, statusRe: /(?:open|not\s+transfer|0\s+Lean|boundary)/i },
-  { id: 'D10_R3D_quarantine', scope: '/manifold/', anchorRe: /R3D\s*v0|legacy.*2025/i, statusRe: /(?:quarantined|6\s*P0|legacy|T1.{0,5}T7)/i },
+  { id: 'D10_R3D_quarantine', scope: '/manifold/', anchorRe: /R3D\s*v0|legacy.*2025/i, statusRe: /(?:quarantined|6\s*P0|legacy|clean-?room|T[₁1].{0,8}T[₇7]|7\/7\s+gates|pure-?SMILES|numerical\s+checks|specifications|cannot\s+establish)/i },
   { id: 'D11_Lean_boundary', scope: '/lean/', anchorRe: /HARD\s+BOUNDARY/i, statusRe: /(?:explicit\s+premises|empirical\s+measurement|axiom_basis|propext)/i },
 ];
 
@@ -423,6 +489,9 @@ export const HONEST_DISCLOSURES = [
 export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
   const results = [];
   const add = (name, passed, detail) => results.push({ name, passed, detail });
+  const isObject = (val) => val !== null && typeof val === 'object' && !Array.isArray(val);
+  const near = (val, target, tol) => typeof val === 'number' && Number.isFinite(val) && Math.abs(val - target) <= tol;
+  const at = (obj, ...keys) => keys.reduce((cur, key) => (cur !== null && typeof cur === 'object' ? cur[key] : undefined), obj);
 
   const readJson = (filename) => {
     const fp = path.join(dataDir, filename);
@@ -460,6 +529,23 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
         if (d.keystone_ids.length < 20) errs.push(`keystone_ids.length=${d.keystone_ids.length} < 20`);
         const baseNodes = d.nodes.filter((n) => !n.frontier_only);
         if (baseNodes.length !== d.meta.node_count) errs.push(`base nodes.length=${baseNodes.length} !== meta.node_count=${d.meta.node_count}`);
+        const actualProven = d.nodes.filter((n) => n.kind === 'proven').length;
+        const actualAssumed = d.nodes.filter((n) => n.kind === 'assumed').length;
+        const actualSorry = d.nodes.filter((n) => n.sorry).length;
+        const combinedTotal = Number.isFinite(d.meta.total_combined_nodes) ? d.meta.total_combined_nodes : d.meta.node_count;
+        if (d.nodes.length !== combinedTotal) errs.push(`nodes.length=${d.nodes.length} !== total_combined_nodes=${combinedTotal}`);
+        if (d.meta.proven !== actualProven) errs.push(`meta.proven=${d.meta.proven} !== proven nodes=${actualProven}`);
+        if (d.meta.assumed !== actualAssumed) errs.push(`meta.assumed=${d.meta.assumed} !== assumed nodes=${actualAssumed}`);
+        if (d.meta.sorry !== actualSorry) errs.push(`meta.sorry=${d.meta.sorry} !== sorry nodes=${actualSorry}`);
+        if (Number.isFinite(d.meta.total_combined_proven) && d.meta.total_combined_proven !== actualProven) {
+          errs.push(`meta.total_combined_proven=${d.meta.total_combined_proven} !== proven nodes=${actualProven}`);
+        }
+        if (Number.isFinite(d.meta.total_combined_assumed) && d.meta.total_combined_assumed !== actualAssumed) {
+          errs.push(`meta.total_combined_assumed=${d.meta.total_combined_assumed} !== assumed nodes=${actualAssumed}`);
+        }
+        if (d.meta.file_count !== d.modules.length) errs.push(`meta.file_count=${d.meta.file_count} !== modules.length=${d.modules.length}`);
+        const uniqueModulePaths = new Set(d.modules.map((m) => m && m.path)).size;
+        if (uniqueModulePaths !== d.modules.length) errs.push(`modules[].path unique=${uniqueModulePaths} !== modules.length=${d.modules.length}`);
       } else {
         if (typeof d.meta.node_count !== 'number' || d.nodes.length === 0) errs.push('empty smoke lean nodes');
       }
@@ -484,7 +570,7 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
         if (
           typeof n.decl !== 'string' ||
           !n.decl ||
-          ![0, 1, 2].includes(n.rung) ||
+          ![0, 1, 2, 3].includes(n.rung) ||
           !['proven', 'assumed'].includes(n.kind) ||
           typeof n.root !== 'string' ||
           !n.root ||
@@ -528,11 +614,50 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     for (const k of ['platonic_rotation', 'rotation_real', 'e1_e5_causal', 'e6_v4', 'e7_frontier', 'r3d_t1_t7']) {
       if (!(k in d)) errs.push(`missing key ${k}`);
     }
-    const raw = JSON.stringify(d);
-    if (!/24\.61|0\.2461/.test(raw) || !/0\.9991/.test(raw)) errs.push('missing E6 v4 24.61% or CKA 0.9991');
-    if (!/34\.68|0\.3468/.test(raw) || !/3\.84|0\.0384/.test(raw)) errs.push('missing E7c 34.68% or E7b 3.84%');
+    if (isSmoke) {
+      const smokeE6 = d.e6_v4;
+      if (
+        !isObject(smokeE6) ||
+        !near(smokeE6.primary_acc, 24.61, 1e-9) ||
+        !near(smokeE6.null_b_acc, 2.92, 1e-9) ||
+        !near(smokeE6.cka_higham, 0.9991, 1e-12)
+      ) {
+        errs.push('e6_v4 fixture missing typed 24.61/2.92/0.9991 values');
+      }
+      const smokeE7 = d.e7_frontier;
+      if (!isObject(smokeE7) || !near(smokeE7.e7c, 34.68, 1e-9) || !near(smokeE7.e7b, 3.84, 1e-9)) {
+        errs.push('e7_frontier fixture missing typed 34.68/3.84 values');
+      }
+    } else {
+      const e6 = at(d, 'e6_v4', 'E1_primary_vs_same_domain_null_b');
+      if (!isObject(e6)) {
+        errs.push('missing e6_v4.E1_primary_vs_same_domain_null_b');
+      } else {
+        if (!near(e6.mean_a, 0.2461, 1e-6)) errs.push(`e6_v4.E1_primary_vs_same_domain_null_b.mean_a=${e6.mean_a}`);
+        if (!near(e6.mean_b, 0.0292, 1e-6)) errs.push(`e6_v4.E1_primary_vs_same_domain_null_b.mean_b=${e6.mean_b}`);
+        if (!near(e6.diff, 0.2169, 1e-6)) errs.push(`e6_v4.E1_primary_vs_same_domain_null_b.diff=${e6.diff}`);
+      }
+      const e7c = at(d, 'e7_frontier', 'e7c_summary', 'H_E7c_1');
+      if (!isObject(e7c)) {
+        errs.push('missing e7_frontier.e7c_summary.H_E7c_1');
+      } else {
+        if (!near(e7c.mean_a, 0.3468, 1e-6)) errs.push(`e7_frontier.e7c_summary.H_E7c_1.mean_a=${e7c.mean_a}`);
+        if (!near(e7c.mean_b, 0.0203, 1e-6)) errs.push(`e7_frontier.e7c_summary.H_E7c_1.mean_b=${e7c.mean_b}`);
+        if (!near(e7c.diff, 0.3266, 1e-6)) errs.push(`e7_frontier.e7c_summary.H_E7c_1.diff=${e7c.diff}`);
+      }
+      const e7b = at(d, 'e7_frontier', 'e7b_summary', 'curves_vs_null_b', 'N0_gw_zero');
+      if (!isObject(e7b)) {
+        errs.push('missing e7_frontier.e7b_summary.curves_vs_null_b.N0_gw_zero');
+      } else {
+        if (!near(e7b.mean_a, 0.0384, 1e-6)) errs.push(`e7_frontier.e7b_summary.curves_vs_null_b.N0_gw_zero.mean_a=${e7b.mean_a}`);
+        if (!near(e7b.mean_b, 0.0411, 1e-6)) errs.push(`e7_frontier.e7b_summary.curves_vs_null_b.N0_gw_zero.mean_b=${e7b.mean_b}`);
+        if (!near(e7b.diff, -0.0027, 1e-6)) errs.push(`e7_frontier.e7b_summary.curves_vs_null_b.N0_gw_zero.diff=${e7b.diff}`);
+      }
+    }
     if (!d.r3d_t1_t7 || d.r3d_t1_t7.all_passed !== true || !Array.isArray(d.r3d_t1_t7.gates) || d.r3d_t1_t7.gates.length !== 7) {
       errs.push('invalid r3d_t1_t7 (expected all_passed:true and 7 gates)');
+    } else if (!isSmoke && !d.r3d_t1_t7.gates.every((g) => isObject(g) && g.passed === true)) {
+      errs.push('r3d_t1_t7 gates not all passed:true');
     }
     add('schema-e1_e7_manifold.json', errs.length === 0, errs.length === 0 ? 'Valid' : errs.join('; '));
   }
@@ -581,8 +706,127 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     if (typeof opusVerdict !== 'string' || !/FAIL/i.test(opusVerdict)) {
       errs.push('mechanisms.opus_pass4_gate19c_audited.overall_verdict missing FAIL');
     }
-    const specVals = JSON.stringify(d.spectra_real || {});
-    if (!/\d/.test(specVals)) errs.push('spectra_real missing numeric measurements');
+    if (isSmoke) {
+      const sv = d.spectra_real?.singular_values;
+      if (!Array.isArray(sv) || sv.length < 5 || !sv.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+        errs.push('spectra_real.singular_values fixture missing finite numeric spectrum');
+      }
+    } else {
+      const s = d.spectra_real;
+      const requiredSpectra = [
+        'gate2_anatomy_summary',
+        'gate9_uvir_svd',
+        'gemma4_spectral_rope_summary',
+        'gpt2_coupling_manifold',
+        'gpt2_qk_bilinear_asvd',
+        'smollm2_360m_asvd_phase3',
+        'smollm2_qk_stack_asvd',
+      ];
+      if (!isObject(s)) {
+        errs.push('spectra_real missing or not an object');
+      } else {
+        for (const k of requiredSpectra) {
+          if (!isObject(s[k])) errs.push(`spectra_real.${k} missing or not an object`);
+        }
+        const qk = s.gpt2_qk_bilinear_asvd;
+        if (isObject(qk)) {
+          if (qk.model !== 'gpt2' || qk.method !== 'asvd') errs.push(`spectra_real.gpt2_qk_bilinear_asvd model/method=${qk.model}/${qk.method}`);
+          if (!near(qk.baseline_ce, 4.287174671888351, 1e-9)) errs.push(`spectra_real.gpt2_qk_bilinear_asvd.baseline_ce=${qk.baseline_ce}`);
+          if (!Array.isArray(qk.results) || qk.results.length !== 9) {
+            errs.push(`spectra_real.gpt2_qk_bilinear_asvd.results.length=${qk.results?.length}`);
+          } else {
+            const r0 = qk.results[0];
+            if (!isObject(r0) || r0.rank !== 64 || r0.head_dim_orig !== 64 || !near(r0.spearman_mean, 1, 1e-9)) {
+              errs.push(`spectra_real.gpt2_qk_bilinear_asvd.results[0] invalid (rank=${r0?.rank}, head_dim=${r0?.head_dim_orig}, spearman=${r0?.spearman_mean})`);
+            }
+          }
+          const gs = at(qk, 'spectrum', 'global_summary');
+          if (!isObject(gs) || gs.n_heads_measured !== 144 || gs.head_dim !== 64 || gs['mean_rank_for_0.9_energy'] !== 3 || gs['mean_rank_for_0.99_energy'] !== 33) {
+            errs.push(`spectra_real.gpt2_qk_bilinear_asvd.spectrum.global_summary invalid (${JSON.stringify(gs)})`);
+          } else {
+            if (!near(at(gs, 'mean_cumulative_at_k', '1'), 0.6912443749606609, 1e-9)) {
+              errs.push(`...gpt2_qk_bilinear_asvd mean_cumulative_at_k.1=${at(gs, 'mean_cumulative_at_k', '1')}`);
+            }
+            if (!near(at(gs, 'mean_cumulative_at_k', '32'), 0.9899116099360736, 1e-9)) {
+              errs.push(`...gpt2_qk_bilinear_asvd mean_cumulative_at_k.32=${at(gs, 'mean_cumulative_at_k', '32')}`);
+            }
+          }
+          const pl = at(qk, 'spectrum', 'per_layer');
+          if (!Array.isArray(pl) || pl.length !== 12) {
+            errs.push(`spectra_real.gpt2_qk_bilinear_asvd.spectrum.per_layer.length=${pl?.length}`);
+          } else if (!near(at(pl, '0', 'median_condition'), 74.37951278686523, 1e-6)) {
+            errs.push(`...gpt2_qk_bilinear_asvd per_layer[0].median_condition=${at(pl, '0', 'median_condition')}`);
+          }
+        }
+        const coupling = s.gpt2_coupling_manifold;
+        if (isObject(coupling)) {
+          if (coupling.model !== 'gpt2' || coupling.n_heads !== 12 || coupling.head_dim !== 64 || coupling.n_layers !== 12) {
+            errs.push(`spectra_real.gpt2_coupling_manifold shape invalid (${coupling.model}, ${coupling.n_heads}, ${coupling.head_dim}, ${coupling.n_layers})`);
+          }
+          if (!isObject(coupling.layers) || Object.keys(coupling.layers).length !== 12) {
+            errs.push(`spectra_real.gpt2_coupling_manifold.layers count=${coupling.layers ? Object.keys(coupling.layers).length : coupling.layers}`);
+          }
+          if (!near(at(coupling, 'layers', '0', 'full_dof'), 768, 0) || !near(at(coupling, 'layers', '0', 'd_eff'), 3.75, 1e-9)) {
+            errs.push(`spectra_real.gpt2_coupling_manifold.layers.0 invalid (dof=${at(coupling, 'layers', '0', 'full_dof')}, d_eff=${at(coupling, 'layers', '0', 'd_eff')})`);
+          }
+          if (!near(at(coupling, 'summary', 'mean_d_eff'), 8.75, 1e-9) || !near(at(coupling, 'summary', 'mean_compression'), 87.8, 1e-9)) {
+            errs.push(`spectra_real.gpt2_coupling_manifold.summary invalid (mean_d_eff=${at(coupling, 'summary', 'mean_d_eff')}, mean_compression=${at(coupling, 'summary', 'mean_compression')})`);
+          }
+        }
+        const smollm = s.smollm2_qk_stack_asvd;
+        if (isObject(smollm)) {
+          if (smollm.model !== 'HuggingFaceTB/SmolLM2-360M') errs.push(`spectra_real.smollm2_qk_stack_asvd.model=${smollm.model}`);
+          if (!near(smollm.baseline_ce, 3.366842359304428, 1e-9)) errs.push(`spectra_real.smollm2_qk_stack_asvd.baseline_ce=${smollm.baseline_ce}`);
+          if (smollm.asvd_q_rank !== 140 || smollm.asvd_o_rank !== 232) {
+            errs.push(`spectra_real.smollm2_qk_stack_asvd ranks q=${smollm.asvd_q_rank}, o=${smollm.asvd_o_rank}`);
+          }
+          if (!near(smollm.param_savings_frac, 0.09984690777586447, 1e-9)) {
+            errs.push(`spectra_real.smollm2_qk_stack_asvd.param_savings_frac=${smollm.param_savings_frac}`);
+          }
+          if (at(smollm, 'stage1_stats', 'layers_updated') !== 32) {
+            errs.push(`spectra_real.smollm2_qk_stack_asvd.stage1_stats.layers_updated=${at(smollm, 'stage1_stats', 'layers_updated')}`);
+          }
+        }
+        const gemma = s.gemma4_spectral_rope_summary;
+        if (isObject(gemma)) {
+          if (!near(gemma.extension_factor, 2, 0) || !near(gemma.swa_mean_d_eff, 93.95, 1e-9) || !near(gemma.full_mean_d_eff, 44.94, 1e-9)) {
+            errs.push(`spectra_real.gemma4_spectral_rope_summary invalid (factor=${gemma.extension_factor}, swa=${gemma.swa_mean_d_eff}, full=${gemma.full_mean_d_eff})`);
+          }
+        }
+        const g2 = s.gate2_anatomy_summary;
+        if (isObject(g2)) {
+          const stock = at(g2, 'smollm2_135m_stock', 'hodge_depth_atlas');
+          if (
+            !isObject(stock) ||
+            !near(stock.spearman_depth_vs_antisym_r, -0.6974, 1e-9) ||
+            !near(stock.last_layer_antisym, 0.2843, 1e-9) ||
+            !Array.isArray(stock.layers) ||
+            stock.layers.length !== 30
+          ) {
+            errs.push('spectra_real.gate2_anatomy_summary.smollm2_135m_stock.hodge_depth_atlas invalid');
+          }
+          if (!isObject(g2.qwen3_8b)) errs.push('spectra_real.gate2_anatomy_summary.qwen3_8b missing');
+        }
+        const g9 = s.gate9_uvir_svd;
+        if (isObject(g9)) {
+          if (g9.model_id !== 'Qwen/Qwen3-8B' || !near(g9.elapsed_sec, 560.7, 1e-9)) {
+            errs.push(`spectra_real.gate9_uvir_svd header invalid (${g9.model_id}, ${g9.elapsed_sec}s)`);
+          }
+          if (!near(at(g9, 'exp_b1_broad_pruning_sweep', 'pristine', 'arc500_acc'), 0.56, 1e-9)) {
+            errs.push(`spectra_real.gate9_uvir_svd pristine.arc500_acc=${at(g9, 'exp_b1_broad_pruning_sweep', 'pristine', 'arc500_acc')}`);
+          }
+        }
+        const phase3 = s.smollm2_360m_asvd_phase3;
+        if (isObject(phase3)) {
+          if (phase3.model !== 'HuggingFaceTB/SmolLM2-360M' || phase3.d_model !== 960 || phase3.n_layers !== 32 || phase3.break_even_rank !== 480) {
+            errs.push(`spectra_real.smollm2_360m_asvd_phase3 shape invalid (${phase3.model}, ${phase3.d_model}, ${phase3.n_layers}, ${phase3.break_even_rank})`);
+          }
+          if (!Array.isArray(phase3.rank_grid_q) || phase3.rank_grid_q.length < 8) {
+            errs.push(`spectra_real.smollm2_360m_asvd_phase3.rank_grid_q.length=${phase3.rank_grid_q?.length}`);
+          }
+        }
+      }
+    }
     add('schema-lohecore_compression.json', errs.length === 0, errs.length === 0 ? 'Valid' : errs.join('; '));
   }
 
@@ -596,24 +840,45 @@ export function validateDataBundles(dataDir, { isSmoke = false } = {}) {
     for (const k of ['d404', 'd405', 'd409', 'd410', 'd411', 'goc_honest', 'alpha_tiers']) {
       if (!(k in d)) errs.push(`missing key ${k}`);
     }
-    if (!/0\.8708\d*|87\.08/.test(JSON.stringify(d.d410 || ''))) errs.push('d410 missing 0.8708* / 87.08');
-    if (
-      d.d410?.w1_w2_arms?.W1_active_wc?.distractor_delay?.joint_acc?.mean !== undefined &&
-      Math.abs(d.d410.w1_w2_arms.W1_active_wc.distractor_delay.joint_acc.mean - 0.870833) > 0.001
-    ) {
-      errs.push(`d410.W1_active_wc mean=${d.d410.w1_w2_arms.W1_active_wc.distractor_delay.joint_acc.mean}`);
+    const d410 = d.d410;
+    if (!isObject(d410)) {
+      errs.push('d410 missing or not an object');
+    } else {
+      if (d410.status !== 'PASS') errs.push(`d410.status=${d410.status}`);
+      if (d410.n_seeds !== 20) errs.push(`d410.n_seeds=${d410.n_seeds}`);
+      const activeMean = at(d410, 'w1_w2_arms', 'W1_active_wc', 'distractor_delay', 'joint_acc', 'mean');
+      const passiveMean = at(d410, 'w1_w2_arms', 'W1_passive_carry', 'distractor_delay', 'joint_acc', 'mean');
+      if (!near(activeMean, 0.870833, 1e-6)) errs.push(`d410.w1_w2_arms.W1_active_wc.distractor_delay.joint_acc.mean=${activeMean}`);
+      if (!near(passiveMean, 0.483333, 1e-6)) errs.push(`d410.w1_w2_arms.W1_passive_carry.distractor_delay.joint_acc.mean=${passiveMean}`);
     }
-    if (!/falsified/i.test(JSON.stringify(d.d411 || ''))) errs.push('d411 missing FALSIFIED status');
-    if (!d.goc_honest?.pythia410m_armB || !d.goc_honest?.gpt2_battery_v3) {
+    const d411 = d.d411;
+    if (!isObject(d411)) {
+      errs.push('d411 missing or not an object');
+    } else {
+      if (typeof d411.status !== 'string' || !/^FALSIFIED$/i.test(d411.status)) errs.push(`d411.status=${d411.status}`);
+      if (!isSmoke) {
+        if (typeof d411.verdict !== 'string' || !/^FALSIFIED$/i.test(d411.verdict)) errs.push(`d411.verdict=${d411.verdict}`);
+        const tc1Mean = at(d411, 'primary_family_tc1_tc4', 'TC1', 'mean');
+        if (!near(tc1Mean, 0.56725, 1e-9)) errs.push(`d411.primary_family_tc1_tc4.TC1.mean=${tc1Mean}`);
+      }
+    }
+    if (!isObject(d.goc_honest) || !isObject(d.goc_honest.pythia410m_armB) || !isObject(d.goc_honest.gpt2_battery_v3)) {
       errs.push('goc_honest missing pythia410m_armB or gpt2_battery_v3');
+    } else {
+      if (!isSmoke && d.goc_honest.gpt2_battery_v3.verdict_excerpt_verified !== true) {
+        errs.push('goc_honest.gpt2_battery_v3.verdict_excerpt_verified !== true');
+      }
+      const struckStatus = at(d.goc_honest, 'pythia410m_armB', 'c3pp_bug_struck', 'status');
+      if (typeof struckStatus !== 'string' || !/struck|discarded/i.test(struckStatus)) {
+        errs.push(`goc_honest.pythia410m_armB.c3pp_bug_struck.status=${struckStatus}`);
+      }
     }
-    const at = d.alpha_tiers || {};
-    const near = (val, target, tol) => typeof val === 'number' && Math.abs(val - target) <= tol;
-    const r0 = at.tier1_skeleton?.R0;
-    const bkt = at.tier2_clr_endpoint?.inv_alpha_bkt;
-    const stat = at.tier2_clr_endpoint?.inv_alpha_static;
-    const lce = at.tier4_lce?.inv_alpha_lce;
-    const gf = at.tier4_lce?.g_factor;
+    const alphaTiers = d.alpha_tiers || {};
+    const r0 = alphaTiers.tier1_skeleton?.R0;
+    const bkt = alphaTiers.tier2_clr_endpoint?.inv_alpha_bkt;
+    const stat = alphaTiers.tier2_clr_endpoint?.inv_alpha_static;
+    const lce = alphaTiers.tier4_lce?.inv_alpha_lce;
+    const gf = alphaTiers.tier4_lce?.g_factor;
     if (!near(r0, 0.30320246, 1e-6)) errs.push(`alpha_tiers.tier1_skeleton.R0=${r0}`);
     if (!near(bkt, 137.032, 1e-3)) errs.push(`alpha_tiers.tier2_clr_endpoint.inv_alpha_bkt=${bkt}`);
     if (!near(stat, 143.134, 1e-2)) errs.push(`alpha_tiers.tier2_clr_endpoint.inv_alpha_static=${stat}`);
@@ -815,6 +1080,7 @@ export async function runTier4({ site, server, page, options }) {
   const reviewedQuotes = new Map();
   const routeTexts = new Map();
   const staticRouteTexts = new Map();
+  const routeDisclosureTexts = new Map();
   const discoveredDeepLinks = new Map(); // decl -> { decl, url, source }
   const LEAN_PATH_DEEPLINK_RE =
     /(?:^|(?<=["'\s(,]))(?:(?:\.\.?\/)+|\/)?lean\/(?:02-explorer\.html|index\.html)?[?#](?:[^"'\s<>]*&)?node=([^"'\s&#<>${}]+)/g;
@@ -918,6 +1184,24 @@ export async function runTier4({ site, server, page, options }) {
         }
         return document.body || document.documentElement;
       };
+      // Navigation, sidebar and track-card tables of contents repeat chapter
+      // labels, and `.eq-provenance` holds Lean declaration citation labels.
+      // Both are metadata, not substantive claims, so they are excluded from
+      // the honest-disclosure scan. Archived quotations are separately
+      // excluded via the `.reading-quotation` branch below.
+      const isTocContext = (el) => {
+        let cur = el;
+        while (cur && cur.nodeType === 1 && cur !== document.body) {
+          if (
+            cur.matches &&
+            cur.matches('nav, [role="navigation"], .toc, .table-of-contents, .card-grid, .pillar-card, .sidebar, .sidebar-group, .nav-links, .eq-provenance')
+          ) {
+            return true;
+          }
+          cur = cur.parentElement;
+        }
+        return false;
+      };
 
       const note = document.querySelector('#reading-scope .reading-annotation');
       const article = reviewed && document.querySelector('.reading-quotation');
@@ -926,9 +1210,12 @@ export async function runTier4({ site, server, page, options }) {
       const lines = [];
       const quotedLines = [];
       const staticLines = [];
+      const disclosureLines = [];
       let curOwner = null;
       let buf = '';
       let staticBuf = '';
+      let disclosureBuf = '';
+      let ownerIsToc = false;
       const root = document.body || document.documentElement;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let tn;
@@ -945,18 +1232,26 @@ export async function runTier4({ site, server, page, options }) {
         if (owner !== curOwner) {
           if (buf.trim()) lines.push(buf.trim());
           if (staticBuf.trim()) staticLines.push(staticBuf.trim());
+          if (disclosureBuf.trim()) disclosureLines.push(disclosureBuf.trim());
           curOwner = owner;
+          ownerIsToc = isTocContext(owner);
           buf = val;
           staticBuf = mc ? '' : val;
+          disclosureBuf = ownerIsToc ? '' : val;
         } else {
           buf += (buf && !/\s$/.test(buf) && !/^\s/.test(val) ? ' ' : '') + val;
           if (!mc) staticBuf += (staticBuf && !/\s$/.test(staticBuf) && !/^\s/.test(val) ? ' ' : '') + val;
+          if (!ownerIsToc) {
+            disclosureBuf += (disclosureBuf && !/\s$/.test(disclosureBuf) && !/^\s/.test(val) ? ' ' : '') + val;
+          }
         }
       }
       if (buf.trim()) lines.push(buf.trim());
       if (staticBuf.trim()) staticLines.push(staticBuf.trim());
+      if (disclosureBuf.trim()) disclosureLines.push(disclosureBuf.trim());
       const bodyText = lines.join('\n');
       const staticBodyText = staticLines.join('\n');
+      const disclosureBodyText = disclosureLines.join('\n');
 
       const controlLabels = [
         ...document.querySelectorAll('button, input, select, textarea, img, [aria-label], [title], [placeholder], [alt], figcaption, label'),
@@ -1014,6 +1309,7 @@ export async function runTier4({ site, server, page, options }) {
         metaDesc,
         bodyText,
         staticBodyText,
+        disclosureBodyText,
         controlLabels: controlLabels.filter(Boolean),
         svgTexts: svgTexts.filter(Boolean),
         domHrefs,
@@ -1066,8 +1362,13 @@ export async function runTier4({ site, server, page, options }) {
       ...extracted.controlLabels,
       ...extracted.svgTexts,
     ].join('\n');
+    // Title/meta are document labels; honest-disclosure coverage is measured
+    // over substantive body prose (TOC/navigation/citation metadata and
+    // archived quotations are already excluded during extraction).
+    const disclosureCombinedText = extracted.disclosureBodyText;
     routeTexts.set(r.urlPath, normalizeNumericProse(combinedText));
     staticRouteTexts.set(r.urlPath, normalizeNumericProse(staticCombinedText));
+    routeDisclosureTexts.set(r.urlPath, normalizeNumericProse(disclosureCombinedText));
 
     // Check 4: Framing Lint (unless --skip-framing)
     if (!options.skipFraming) {
@@ -1098,9 +1399,9 @@ export async function runTier4({ site, server, page, options }) {
   }
 
   // Helper to match routes belonging to a scope (e.g. '/manifold/' matches '/manifold/index.html', '/manifold/01.html')
-  const textsForScope = (scope) => {
+  const textsForScope = (map, scope) => {
     const matched = [];
-    for (const [urlPath, txt] of routeTexts.entries()) {
+    for (const [urlPath, txt] of map.entries()) {
       if (scope === '/') {
         if (urlPath === '/' || urlPath === '/index.html') matched.push({ urlPath, txt });
       } else if (urlPath.startsWith(scope)) {
@@ -1116,7 +1417,7 @@ export async function runTier4({ site, server, page, options }) {
     let foundScope = false;
     const scopeTexts = [];
     for (const sc of metric.scopes) {
-      for (const item of textsForScope(sc)) {
+      for (const item of textsForScope(routeTexts, sc)) {
         foundScope = true;
         scopeTexts.push(item);
       }
@@ -1150,7 +1451,9 @@ export async function runTier4({ site, server, page, options }) {
         : !foundScope
           ? `No routes matched scope ${metric.scopes.join(', ')}`
           : [
-              missingPats.length > 0 ? `missing patterns: ${missingPats.map(String).join(', ')}` : '',
+              missingPats.length > 0
+                ? `missing patterns: ${missingPats.map(String).join(', ')}${metric.error ? ` (${metric.error})` : ''}`
+                : '',
               errataHits.length > 0 ? `erratum detected: ${errataHits.join('; ')}` : '',
             ]
               .filter(Boolean)
@@ -1160,8 +1463,7 @@ export async function runTier4({ site, server, page, options }) {
 
   // Check 5b: Mandatory Honest-Disclosure & Boundary Checks
   for (const disc of HONEST_DISCLOSURES) {
-    const scoped = textsForScope(disc.scope);
-    const combined = scoped.map((x) => x.txt).join('\n');
+    const scoped = textsForScope(routeDisclosureTexts, disc.scope);
     let passed = false;
     let detail = '';
 
@@ -1169,21 +1471,36 @@ export async function runTier4({ site, server, page, options }) {
       detail = `No routes matched scope ${disc.scope}`;
     } else {
       const globalAnchorRe = new RegExp(disc.anchorRe.source, disc.anchorRe.flags.includes('g') ? disc.anchorRe.flags : disc.anchorRe.flags + 'g');
-      let m;
-      let anyAnchor = false;
-      while ((m = globalAnchorRe.exec(combined)) !== null) {
-        anyAnchor = true;
-        const win = combined.slice(Math.max(0, m.index - 600), Math.min(combined.length, m.index + m[0].length + 600));
-        if (disc.statusRe.test(win)) {
-          passed = true;
-          detail = `Matched "${m[0]}" with honest status disclosure`;
-          break;
+      const occurrences = [];
+      const missing = [];
+      for (const { urlPath, txt } of scoped) {
+        globalAnchorRe.lastIndex = 0;
+        let m;
+        while ((m = globalAnchorRe.exec(txt)) !== null) {
+          const start = Math.max(0, m.index - 600);
+          const end = Math.min(txt.length, m.index + m[0].length + 600);
+          const win = txt.slice(start, end);
+          occurrences.push({ urlPath, match: m[0] });
+          if (!disc.statusRe.test(win)) {
+            const snippet = txt
+              .slice(Math.max(0, m.index - 55), Math.min(txt.length, m.index + m[0].length + 55))
+              .replace(/\s+/g, ' ')
+              .trim();
+            missing.push({ urlPath, match: m[0], index: m.index, snippet });
+          }
+          if (m.index === globalAnchorRe.lastIndex) globalAnchorRe.lastIndex++;
         }
       }
-      if (!passed) {
-        detail = anyAnchor
-          ? `Found "${disc.anchorRe}" in ${disc.scope} WITHOUT honest status (${disc.statusRe}) within ±600 chars`
-          : `Missing disclosure anchor ${disc.anchorRe} in ${disc.scope}`;
+      if (occurrences.length === 0) {
+        detail = `Missing disclosure anchor ${disc.anchorRe} in ${disc.scope}`;
+      } else if (missing.length === 0) {
+        passed = true;
+        detail = `All ${occurrences.length} anchor occurrence(s) across ${scoped.length} route(s) carry honest status (${disc.statusRe}) within ±600 chars`;
+      } else {
+        detail = `Found ${missing.length}/${occurrences.length} "${disc.anchorRe}" occurrence(s) in ${disc.scope} WITHOUT honest status (${disc.statusRe}) within ±600 chars: ${missing
+          .slice(0, 4)
+          .map((x) => `${x.urlPath}@${x.index} "${x.match}" near "${x.snippet}"`)
+          .join(' | ')}`;
       }
     }
 

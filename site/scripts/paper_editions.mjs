@@ -22,6 +22,62 @@ const revisionFormat = /^[\da-f]{40}$/;
 const cleanPath = /^[\w-][\w.-]*(?:\/[\w-][\w.-]*)*$/;
 const slugFormat = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const maxSize = 96 * 1024 * 1024;
+const editorialKeys = new Set([
+  'status_label', 'status_class', 'license', 'credit', 'contributors', 'notices', 'private_source',
+]);
+const contributorKeys = new Set(['name', 'github', 'orcid', 'roles']);
+const noticeKeys = new Set(['heading', 'body']);
+
+function validateEditorialObject(editorial, label) {
+  assert(editorial && typeof editorial === 'object' && !Array.isArray(editorial), 'Invalid ' + label);
+  for (const key of Object.keys(editorial)) {
+    assert(editorialKeys.has(key), 'Unexpected ' + label + ' field ' + key);
+  }
+  for (const key of ['status_label', 'status_class', 'license', 'credit']) {
+    if (Object.hasOwn(editorial, key)) assert(typeof editorial[key] === 'string', 'Invalid ' + label + '.' + key);
+  }
+  if (Object.hasOwn(editorial, 'private_source')) {
+    assert(typeof editorial.private_source === 'boolean', 'Invalid ' + label + '.private_source');
+  }
+  if (Object.hasOwn(editorial, 'contributors')) {
+    assert(Array.isArray(editorial.contributors), 'Invalid ' + label + '.contributors');
+    for (const person of editorial.contributors) {
+      assert(person && typeof person === 'object' && !Array.isArray(person), 'Invalid ' + label + ' contributor');
+      for (const key of Object.keys(person)) {
+        assert(contributorKeys.has(key), 'Unexpected ' + label + ' contributor field ' + key);
+      }
+      assert(typeof person.name === 'string' && person.name.trim().length > 0, 'Invalid ' + label + ' contributor name');
+      if (Object.hasOwn(person, 'github')) assert(typeof person.github === 'string', 'Invalid ' + label + ' contributor github');
+      if (Object.hasOwn(person, 'orcid')) assert(typeof person.orcid === 'string', 'Invalid ' + label + ' contributor orcid');
+      assert(Array.isArray(person.roles) && person.roles.every(role => typeof role === 'string'),
+        'Invalid ' + label + ' contributor roles');
+    }
+  }
+  if (Object.hasOwn(editorial, 'notices')) {
+    assert(Array.isArray(editorial.notices), 'Invalid ' + label + '.notices');
+    for (const notice of editorial.notices) {
+      assert(notice && typeof notice === 'object' && !Array.isArray(notice), 'Invalid ' + label + ' notice');
+      for (const key of Object.keys(notice)) assert(noticeKeys.has(key), 'Unexpected ' + label + ' notice field ' + key);
+      assert(typeof notice.heading === 'string' && typeof notice.body === 'string', 'Invalid ' + label + ' notice');
+    }
+  }
+}
+
+// Editorial annotations belong to the portal record, never to preserved source
+// bytes. Accept both a nested `editorial` object and the flattened top-level
+// fields staged by earlier portal editions.
+function validateEditorial(e) {
+  if (Object.hasOwn(e, 'editorial')) validateEditorialObject(e.editorial, 'editorial');
+  const topLevel = {};
+  for (const key of editorialKeys) if (Object.hasOwn(e, key)) topLevel[key] = e[key];
+  if (Object.keys(topLevel).length) validateEditorialObject(topLevel, 'editorial');
+}
+
+function sourceControlledEdition(e) {
+  const { editorial, ...rest } = e;
+  for (const key of editorialKeys) delete rest[key];
+  return rest;
+}
 
 // Never check out a candidate, follow a symlink, compile TeX, import the
 // reproducer or inspect uncommitted changes. A release always names Git bytes.
@@ -135,6 +191,7 @@ export function validateEdition(e, dir, proven) {
   const source = paperSource(repo);
   const where = paperLocation(source, join(subpath,'paper.json'));
   assert(source.repo === repo && where && where.subpath === subpath && revisionFormat.test(revision), 'Invalid source');
+  validateEditorial(e);
   assert(!restricted(e) && !restricted(e.manifest), 'Held edition');
   assert(files?.length && files[0].role === 'document', 'Missing document');
   if (profile === 'archive') {
@@ -195,7 +252,7 @@ export function verifyEditionSource(e, tree, proven) {
   assert.equal(tree.revision, e.revision);
   if (e.profile === 'submission') {
     const item = submissions(paperSource(e.repo), tree, proven).find(c => c.record.slug === e.slug);
-    assert.deepEqual(item?.record, e, 'Source record no longer matches ' + e.slug);
+    assert.deepEqual(item?.record, sourceControlledEdition(e), 'Source record no longer matches ' + e.slug);
   }
   for (const f of e.files) {
     if (f.path) assert.equal(digest(tree.readBlob(f.path)), f.sha256, 'Source mismatch ' + f.path);

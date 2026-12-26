@@ -68,6 +68,6 @@
     "label": "Open Fold-KV & IR-Radar Interactive Lab →",
     "href": "/lohecore/03-fold-kv-and-ir-radar.html"
   },
-  "reproduce_cmd": "cd coherence-lattice/coherence-compression/papers/knife_edge\ncat paper.md",
-  "bibtex": "@misc{sharpe2026knife_edge,\n  author = {Sharpe, Michael},\n  title  = {Knife-Edge States in Lossy KV-Cache Compression: A Negative Result With a Mechanism},\n  year   = {2026},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/coherence-compression (papers/knife\\_edge)}\n}"
+  "reproduce_cmd": "# Local public archive only; the source project-89/coherence-compression repository and out/cloud_runs receipts are private and unavailable.\ncat site/content/editions/knife-edge/paper.md",
+  "bibtex": "@misc{sharpe2026knife_edge,\n  author = {Sharpe, Michael},\n  title  = {Knife-Edge States in Lossy KV-Cache Compression: A Negative Result With a Mechanism},\n  year   = {2026},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {Local public archive: site/content/editions/knife-edge/paper.md},\n  note = {Provenance: project-89/coherence-compression (papers/knife\\_edge); private source repository and out/cloud_runs receipts unavailable; archived paper.md only}\n}"
 }

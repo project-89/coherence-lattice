@@ -5,6 +5,21 @@
   "repo": "project-89/coherence-compression",
   "subpath": "papers/knife_edge",
   "revision": "7360afc65d4c542310e21cf5a8397f338065b765",
+  "private_source": true,
+  "notices": [
+    {
+      "heading": "Archived figure captions remain TODO placeholders",
+      "body": "The archived paper.md retains four Figure captions marked (TODO), each referencing private out/cloud_runs/... receipt artifacts. No figure images or raw receipts are included in the public archive."
+    },
+    {
+      "heading": "Only paper.md is in the public archive",
+      "body": "This edition exposes only paper.md. The source repository project-89/coherence-compression is private, so figures, experimental receipts, and reproduction artifacts are unavailable to the public."
+    },
+    {
+      "heading": "Lean-support badge corrected",
+      "body": "The core-equation badge now reads “1 SUPPORTING LEAN LEMMA” in curated paper 05, matching lean_decls; that declaration (Foundation.Rung0.contraction_depth_le_log) is an external supporting lemma, not a paper-specific Lean proof (0 paper-specific Lean nodes)."
+    }
+  ],
   "files": [
     {
       "role": "document",

@@ -208,8 +208,8 @@ if (repoGrid && repos.length) {
       const sm = statusMeta(r.status);
       const shaBadge = r.sha
         ? `<span class="card-meta"><code>${esc(r.branch || 'main')} @ ${esc(r.sha)}</code></span>`
-        : `<span class="card-meta"><code>companion</code></span>`;
-      const isMake = String(r.make_target || '').startsWith('make ');
+        : `<span class="card-meta"><code>${r.status === 'on-hold' ? 'on hold' : 'companion'}</code></span>`;
+      const isMake = r.status !== 'on-hold' && String(r.make_target || '').startsWith('make ');
       const cloneCmd = r.github ? `git clone ${r.github}.git` : '';
       const copyCmd = isMake ? r.make_target : cloneCmd;
       const copyLabel = isMake ? `Copy ${r.make_target}` : 'Copy git clone';

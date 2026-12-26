@@ -90,12 +90,24 @@
       "sha256": "c24f73f5d06b8a94164dc33586cf7fcc5fcef1bda10bb8fdf004c6fe68b57ea8"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "License and reuse correction",
+        "body": "This archived edition is third-party work released under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/), not CC-BY-4.0. It is free for research, education, and other noncommercial use only; commercial reuse or redistribution requires a separate license from the rights holder. The archived NOTICE must be preserved with any copy: Required Notice: Copyright Imaginal Media Inc. (https://github.com/project-89/coherence-guided-dead-head-identification). Patent Pending: U.S. Provisional Application No. 64/031,983, Universal Identification of Redundant Neural-Network Components Using Phase Transition Geometry on the Unit Hypersphere, filed April 7, 2026, inventor Michael Ronald Pace Sharpe. Michael Sharpe is credited as the author; the third-party required notice and patent-pending statement are those of Imaginal Media Inc. and remain in force."
+      },
+      {
+        "heading": "Reproducibility correction",
+        "body": "The archived paper.tex describes a self-contained publication bundle and references scripts/crt.py, scripts/plot_all.py, scripts/reproduce_all.py, embeddings/, and data/headline_2x2.json. Those claims are not backed by the pinned source revision 3b47d7660ab53ae518f5d77b8ca8f07566ec881c of project-89/platonic-manifolds at papers/00_platonic_rotation, which contains only paper.tex, figures/, references.bib, NOTICE, INDEX.md, and README.md. The missing scripts, data, and embeddings are not available in this edition either. All source bytes in this archive are preserved verbatim; this notice records the discrepancy without altering the archived manuscript."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
     "version": "v1.0",
     "date": "2026-05",
-    "credit": "Michael Sharpe",
-    "license": "CC-BY-4.0",
+    "credit": "Michael Sharpe; Required Notice: Imaginal Media Inc.",
+    "license": "PolyForm-Noncommercial-1.0.0",
     "limitation": "The retrieval test supplied paired examples to orient the two maps. It leaves unanchored alignment open."
   }
 }

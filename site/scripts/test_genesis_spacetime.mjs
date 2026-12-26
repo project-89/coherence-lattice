@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import katex from 'katex';
 import instruments from '../src/js/genesis/spacetime/index.js';
 import {Trial,defaults,series} from '../src/js/genesis/engine.js';
@@ -367,11 +368,65 @@ test('Echo recovery limits use measured injections and stay separate from the wa
 
 for(const [name,source,doc,inputs] of [
   ['CDT',cdtSource,cdt,cdt.sources],
-  ['DESI',desiSource,desi,[...desi.sources,desi.inputs[1]]],
   ['GWOSC',echoSource,archive,[archive.source]]
 ]){
-  const available=inputs.every(({path})=>existsSync(new URL('../../'+path,import.meta.url)));
-  test(name+' public extract reproduces from the local pinned inputs',{skip:available?false:'Local source receipts unavailable'},()=>{
+  test(name+' public extract reproduces from the local pinned inputs',()=>{
+    const missing=inputs.map(({path})=>path).filter(path=>!existsSync(new URL('../../'+path,import.meta.url)));
+    assert.ok(missing.length===0,name+': missing pinned Foundation source files: '+missing.join(', ')+'. Run "make init-all" (or "make init-platonic") from the repository root to initialize the foundation submodule, then rerun this test.');
     assert.deepEqual(source.extract(),doc);
   });
 }
+
+test('DESI public extract reproduces from the local pinned inputs',t=>{
+  const fileUrl=path=>new URL('../../'+path,import.meta.url);
+  const digest=url=>createHash('sha256').update(readFileSync(url)).digest('hex');
+  const missingReceipts=desi.sources.map(({path})=>path).filter(path=>!existsSync(fileUrl(path)));
+  assert.ok(missingReceipts.length===0,'DESI: missing pinned Foundation receipt files: '+missingReceipts.join(', ')+'. Run "make init-all" (or "make init-platonic") from the repository root to initialize the foundation submodule, then rerun this test.');
+  const covInput=desi.inputs.find(({path})=>path.endsWith('desi_dr2_bao_cov.txt'));
+  assert.ok(covInput,'DESI: published extract does not record desi_dr2_bao_cov.txt');
+  if(existsSync(fileUrl(covInput.path))){
+    assert.deepEqual(desiSource.extract(),desi);
+  }else{
+    const receipts=desi.sources.map(({path,sha256})=>{
+      const bytes=readFileSync(fileUrl(path));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),sha256,'DESI: pinned receipt hash mismatch: '+path);
+      return JSON.parse(bytes);
+    });
+    const [audit,provenance]=receipts;
+    const data=audit.datasets.desi_dr2_bao;
+    const hashes=provenance.datasets_and_sha256_provenance.file_sha256_hashes;
+    const base='foundation/experiments/lattice_physics/';
+    const expectedInputs=[
+      {path:base+data.file_mean,sha256:hashes['desi_dr2_bao_mean.txt']},
+      {path:base+data.file_cov,sha256:hashes['desi_dr2_bao_cov.txt']}
+    ];
+    assert.deepEqual(desi.inputs,expectedInputs,'DESI: published extract does not record the pinned input paths/hashes');
+    const missingInputs=[];
+    for(const {path,sha256} of desi.inputs){
+      const url=fileUrl(path);
+      if(existsSync(url))assert.equal(digest(url),sha256,'DESI: pinned input hash mismatch: '+path);
+      else missingInputs.push(path);
+    }
+    assert.ok(missingInputs.includes(covInput.path),'DESI: expected covariance input to be missing: '+covInput.path);
+    assert.equal(desi.foundation,'b107e4a45491b6edac783beb133bed789a19843d');
+    assert.deepEqual(desi.columns,['effective_redshift','distance','value_in_drag_radii']);
+    assert.equal(desi.rows.length,data.n_points);
+    assert.equal(desi.rows.length,13);
+    const C=desi.covariance;
+    assert.equal(C.length,desi.rows.length);
+    for(let i=0;i<C.length;i++){
+      assert.equal(C[i].length,C.length);
+      const [redshift,distance,value]=desi.rows[i];
+      assert.equal(redshift,data.redshifts[i]);
+      assert.equal(distance,data.quantities[i].slice(0,2));
+      assert.equal(value,data.values[i]);
+      assert.ok(Number.isFinite(C[i][i])&&C[i][i]>0,'DESI: covariance diagonal must be finite and positive at '+i);
+      near(Math.sqrt(C[i][i]),data.errors[i]);
+      for(let j=0;j<C.length;j++){
+        assert.ok(Number.isFinite(C[i][j]),'DESI: covariance entry must be finite at '+i+','+j);
+        assert.equal(C[i][j],C[j][i],'DESI: covariance must be symmetric at '+i+','+j);
+      }
+    }
+    t.diagnostic('DESI byte-level covariance reproduction is unavailable at pinned Foundation revision '+desi.foundation+': '+missingInputs.join(', ')+' are absent upstream. Verified the pinned receipt and input hashes, receipt means, and the published '+C.length+'x'+C.length+' covariance structure instead.');
+  }
+});

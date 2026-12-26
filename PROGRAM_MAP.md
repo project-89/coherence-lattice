@@ -1,6 +1,6 @@
 # Coherence Lattice Program Map
 
-> **Scope note.** This page is a curated historical index: rows carry their own commit pins and many predate the current Foundation pin. For the live registry at `ed27b49b3` (3,919 nodes: 3,918 proven, 1 assumed, 0 `sorry`), use `site/src/data/lean_foundation.json` and the portal Lean Explorer. Newer Rung-2 modules and Papers 07D/11 may not appear in the table below yet.
+> **Scope note.** This page is a curated historical index: each row records its result at its own commit pin, and many rows predate the current Foundation pin. Counts and per-run tier qualifiers in the table are historical, not live totals. For the live registry at `ed27b49b3` (3,919 nodes: 3,918 proven, 1 assumed, 0 `sorry`), use `site/src/data/lean_foundation.json` and the portal Lean Explorer. Newer results — including Paper 07D (`Foundation/papers/07d_living_coupling_5d_hmc_anisotropy_unification`) and Paper 11 (`platonic-manifolds/papers/11_past_future_hankel_living_hippocampus`) — are not yet reflected in the table below.
 
 Cross-repository index linking formal proofs, dynamical laws, empirical compression gates, and native geometric architectures. For a plain-English, non-authoritative map of how all three converging tracks fit into the 18-organ Living Mind architecture, see [`RESONANT_MIND_LADDER.md`](RESONANT_MIND_LADDER.md).
 
@@ -21,6 +21,8 @@ The [Intelligence Conjecture](INTELLIGENCE_CONJECTURE.md) is the shared **HYPOTH
 
 Tracked programs use one shared epistemic grading scale:
 `PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `MEASURED (Audited)` · `PRELIMINARY / EXPLORATORY` · `HYPOTHESIS` · `FALSIFIED / RETIRED`.
+
+Bare `MEASURED` and older per-run qualifiers (for example `MEASURED (Opus-Audited)` or `MEASURED (Cold ...)`) appear only as historical row labels in the table below; the canonical current label for audited empirical results is `MEASURED (Audited)`.
 
 ## Theorem → Dynamical Law → Empirical Gate → Code Index
 

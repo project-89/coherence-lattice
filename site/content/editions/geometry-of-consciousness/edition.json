@@ -42,6 +42,15 @@
       "path": "protocols/perturbational-v09.md"
     }
   ],
+  "editorial": {
+    "private_source": true,
+    "notices": [
+      {
+        "heading": "Source availability",
+        "body": "Original source repository project-89/geometry-of-consciousness is private; local archived copies are authoritative for this edition."
+      }
+    ]
+  },
   "archive": {
     "kind": "Preprint",
     "version": "v4.0",

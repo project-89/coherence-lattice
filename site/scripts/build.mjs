@@ -1088,12 +1088,14 @@ function synthesizeDiscoveredManifest(d, index) {
   const tiers = d.evidence_tiers?.length ? d.evidence_tiers : ['PRELIMINARY / EXPLORATORY'];
   const physics = d.repo_id === 'foundation';
   const number = d.folder_name.match(/^(\d+[a-z]?)_/i)?.[1]?.toUpperCase();
+  const label = number === '07' && d.repo_id === 'platonic-manifolds'
+    ? 'Paper 07 (Manifold)' : number ? `Paper ${number}` : 'Manuscript';
   const scope = physics
     ? 'Candidate framework. Lean verifies specific mathematical statements under their premises. The proposed physical interpretation remains exploratory.'
     : 'Use the manuscript and its controls to judge the scope of each finding.';
   return {
     slug, repo, repo_path: subpath, github_url: url, revision,
-    order: 8.5 + index * 0.1, number: number ? `Paper ${number}` : 'Manuscript',
+    order: 8.5 + index * 0.1, number: label,
     version: revision.slice(0, 9),
     title: title.split(': ')[0], subtitle: title.split(': ').slice(1).join(': ') || hook,
     track: themeToPaperTrack(d.theme),
@@ -1137,6 +1139,7 @@ function loadPaperManifests() {
 
 
 function inferPaperGithubUrl(p) {
+  if (p.private_source) return '';
   if (p.github_url) return p.github_url;
   const repo = String(p.repo || 'project-89/coherence-lattice').trim();
   const baseUrl = repo.startsWith('http') ? repo.replace(/\/$/, '') : `https://github.com/${repo}`;
@@ -1182,6 +1185,28 @@ function paperDotClass(statusClass) {
 function evidenceHighlights(p) {
   return p.archive.evidence.map(({scope, tier}) =>
     `<span class="archive-evidence"><span>${escapeHtml(scope)}</span><span class="evidence-line ${TIERS.get(tier)}">${escapeHtml(tier)}</span></span>`).join('');
+}
+
+function editorialNoticesHtml(p, esc) {
+  const notices = Array.isArray(p.notices) ? p.notices : [];
+  if (!notices.length) return '';
+  return `<div class="paper-editorial-notices" role="note" aria-label="Editorial notices">\n` +
+    notices.map(n => `  <div class="paper-editorial-notice"><strong>${esc(n.heading)}</strong><p>${esc(n.body)}</p></div>`).join('\n') +
+    `\n</div>`;
+}
+
+// Keep private source repositories out of paperCredits' GitHub blob links
+// without changing the preserved source manifest.
+function paperCreditsFor(p, esc) {
+  const notices = editorialNoticesHtml(p, esc);
+  const outage = p.private_source
+    ? '<p><strong>Source availability</strong> · The original source repository is private; no GitHub blob or tree links are published.</p>'
+    : '';
+  const credits = p.private_source
+    ? paperCredits({ ...p, audits: [], receipts: [], reproducer: '',
+        slug: p.slug === 'the-platonic-manifold' ? '' : p.slug }, esc)
+    : paperCredits(p, esc);
+  return [notices, credits, outage].filter(Boolean).join('\n');
 }
 
 function buildPaperPages(papers, canonicalLeanExplorerPath) {
@@ -1234,8 +1259,12 @@ ${feature(DIST_DIR, lead)}
       const badge = String(p.number || '').toLowerCase().includes(p.archive.kind.toLowerCase())
         ? p.number : [p.number, p.archive.kind].filter(Boolean).join(' · ');
       const scope = p.archive.evidence.map(h => h.scope + ' ' + h.tier).join(' ');
+      const firstNotice = Array.isArray(p.notices) && p.notices.length ? p.notices[0] : null;
+      const noticeHtml = firstNotice
+        ? `<div class="paper-card-notice" role="note"><strong>${escapeHtml(firstNotice.heading)}</strong><span>${escapeHtml(firstNotice.body)}</span></div>`
+        : '';
       const searchBlob = escapeHtml(
-        `${p.number || ''} ${p.version || ''} ${p.title || ''} ${p.subtitle || ''} ${hook} ${p.tldr || ''} ${cat} ${p.track || ''} ${p.repo || ''} ${p.archive.kind} ${scope} ${p.plain_hook || ''}`
+        `${p.number || ''} ${p.version || ''} ${p.title || ''} ${p.subtitle || ''} ${hook} ${p.tldr || ''} ${cat} ${p.track || ''} ${p.repo || ''} ${p.archive.kind} ${scope} ${p.plain_hook || ''} ${(p.notices || []).map(n => n.heading + ' ' + n.body).join(' ')}`
       ).toLowerCase();
       return `
   <a class="paper-showcase-card" href="{{ROOT}}/papers/${escapeHtml(p.slug)}/" data-category="${escapeHtml(cat)}" data-search="${searchBlob}">
@@ -1245,10 +1274,11 @@ ${feature(DIST_DIR, lead)}
     <div class="paper-card-body">
       <div class="paper-card-kicker">
         <span>${escapeHtml(badge)}</span>
-        <span>${p.reading.pdf ? 'PDF on site' : p.reading.reader ? 'Read online' : 'Source on site'}</span>
+        <span>${p.private_source ? 'Private source · local copy' : p.reading.pdf ? 'PDF on site' : p.reading.reader ? 'Read online' : 'Source on site'}</span>
       </div>
       <h3>${formatInlineMathHtml(p.title)}</h3>
       <p class="paper-card-hook">${escapeHtml(hook)}</p>
+      ${noticeHtml}
       <span class="paper-evidence">${evidenceHighlights(p)}</span>
       <span class="paper-card-cta"><span>Explore paper</span><span aria-hidden="true">&rarr;</span></span>
     </div>
@@ -1294,7 +1324,7 @@ ${feature(DIST_DIR, lead)}
     const featured = p.slug === flagship;
     const hasCommand = !p.reproduce_cmd.startsWith('#');
     const manifold = p.repo === 'project-89/platonic-manifolds';
-    const ghUrl = inferPaperGithubUrl(p);
+    const ghUrl = p.private_source ? '' : inferPaperGithubUrl(p);
     const pdfUrl = String(p.pdf_url || '').trim();
     const readHref = '{{ROOT}}' + p.reading.read;
     const readLabel = pdfUrl ? 'Read PDF &#8599;' : p.reading.reader ? 'Read online →' : 'Read TeX source';
@@ -1386,7 +1416,7 @@ ${conceptsHtml}
 
 ${editionPanel(p, escapeHtml)}
 <details class="receipt-drawer"><summary>Credits, reviews and evidence</summary>
-${paperCredits(p, escapeHtml)}
+${paperCreditsFor(p, escapeHtml)}
 </details>
 ${p.core_equation_tex ? `<section aria-labelledby="paper-eq-heading">
   <h2 id="paper-eq-heading">Interactive Core Equation</h2>
@@ -1433,12 +1463,12 @@ ${findingsHtml}
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
       <strong>${hasCommand ? 'Local reproduction' : 'Source and methods'}</strong>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="copy-code-btn" data-copy-target="repro-code">${hasCommand ? 'Copy command' : 'Copy source link'}</button>
+        ${hasCommand ? `<button type="button" class="copy-code-btn" data-copy-target="repro-code">Copy command</button>` : ghUrl ? `<button type="button" class="copy-code-btn" data-copy-target="repro-code">Copy source link</button>` : ''}
         <button type="button" class="btn" id="copy-paper-agent-btn">Copy Agent Audit Prompt</button>
-        <a class="btn" href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener">Repository on GitHub &#8599;</a>
+        ${ghUrl ? `<a class="btn" href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener">Repository on GitHub &#8599;</a>` : '<span class="btn" aria-disabled="true">Source repository private</span>'}
       </div>
     </div>
-    <pre id="repro-code" style="overflow-x:auto;font-size:0.84em;"><code>${escapeHtml(hasCommand ? p.reproduce_cmd : ghUrl)}</code></pre>
+    ${hasCommand ? `<pre id="repro-code" style="overflow-x:auto;font-size:0.84em;"><code>${escapeHtml(p.reproduce_cmd)}</code></pre>` : ghUrl ? `<pre id="repro-code" style="overflow-x:auto;font-size:0.84em;"><code>${escapeHtml(ghUrl)}</code></pre>` : '<p>The original source repository is private; consult the local reading copy and editorial notices.</p>'}
   </details>
 
   <details class="receipt-drawer">
@@ -1465,6 +1495,7 @@ const PAPER_META = ${JSON.stringify({
   repo: p.repo,
   repo_path: p.repo_path,
   github_url: ghUrl,
+  private_source: !!p.private_source,
   pdf_url: pdfUrl,
   edition: p.reading.record,
   document: p.reading.source,
@@ -1542,7 +1573,7 @@ document.getElementById('copy-paper-agent-btn')?.addEventListener('click', async
     '2. Target Paper: ' + PAPER_META.number + verSuffix + ' — ' + PAPER_META.title,
     '   - Repo path: ' + PAPER_META.repo + ' :: ' + PAPER_META.repo_path,
     '   - Edition and original bytes: ' + origin + PAPER_META.edition + ' · ' + origin + PAPER_META.document,
-    '   - GitHub: ' + PAPER_META.github_url,
+    '   - GitHub: ' + (PAPER_META.github_url || 'private (no public GitHub link)'),
     '   - Selected findings and their evidence: ' + PAPER_META.evidence,
     '   - Summary: ' + PAPER_META.tldr,
     '   - Cited Lean 4 declarations: ' + leanList,
@@ -2488,6 +2519,20 @@ function bundlePosthog() {
   const projectKey = process.env.POSTHOG_PROJECT_TOKEN || '';
   const host = process.env.POSTHOG_HOST || '';
   const outfile = path.join(DIST_DIR, 'js', 'posthog.js');
+  if (projectKey && !/^phc_[A-Za-z0-9]+$/.test(projectKey)) {
+    throw new Error('POSTHOG_PROJECT_TOKEN is malformed; expected ^phc_[A-Za-z0-9]+$');
+  }
+  if (host) {
+    let parsed;
+    try {
+      parsed = new URL(host);
+    } catch {
+      throw new Error('POSTHOG_HOST must be an https origin');
+    }
+    if (parsed.protocol !== 'https:' || parsed.origin !== host.replace(/\/$/, '')) {
+      throw new Error('POSTHOG_HOST must be an https origin');
+    }
+  }
   if (!projectKey || !host) {
     fs.writeFileSync(outfile, '/* PostHog analytics disabled: POSTHOG_PROJECT_TOKEN or POSTHOG_HOST unset. */\n');
     return;

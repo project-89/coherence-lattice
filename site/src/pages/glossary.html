@@ -54,6 +54,17 @@ const ROOT = window.__COH_ROOT__ || '.';
 const resolve = (u) => (!u ? `${ROOT}/index.html` : (u === '/' ? `${ROOT}/index.html` : (u.startsWith('/') ? `${ROOT}${u}` : u)));
 const esc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
+// A malformed percent-escape (for example "#%") is an unknown fragment, not a
+// glossary data-load failure. Fall back to the raw fragment instead of throwing.
+function decodeHashFragment() {
+  const raw = (window.location.hash || '').replace(/^#/, '');
+  try {
+    return decodeURIComponent(raw).trim();
+  } catch {
+    return raw.trim();
+  }
+}
+
 function letterOf(term) {
   const ch = String(term || '').trim().charAt(0).toUpperCase();
   return /^[A-Z]$/.test(ch) ? ch : '#';
@@ -205,7 +216,7 @@ function render(targetHashKey = '') {
 }
 
 function focusHashTerm() {
-  const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
+  const raw = decodeHashFragment();
   if (!raw) return;
   const match = TERMS.find((t) => (t.key || '').toLowerCase() === raw.toLowerCase());
   if (match) {
@@ -218,6 +229,7 @@ function focusHashTerm() {
   }
 }
 
+let loaded = false;
 try {
   const res = await fetch(`${ROOT}/data/glossary.json`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -226,12 +238,15 @@ try {
   TRACKS = Array.isArray(data.tracks) && data.tracks.length
     ? data.tracks
     : [...new Set(TERMS.map((t) => t.track).filter(Boolean))];
-  buildTrackChips();
-  const initialHash = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
-  render(initialHash);
+  loaded = true;
 } catch (err) {
   if (countEl) countEl.textContent = 'Error loading glossary';
   listEl.innerHTML = `<div class="glossary-entry">Could not load <code>data/glossary.json</code> (${esc(err.message)}).</div>`;
+}
+
+if (loaded) {
+  buildTrackChips();
+  render(decodeHashFragment());
 }
 
 searchEl?.addEventListener('input', (e) => {

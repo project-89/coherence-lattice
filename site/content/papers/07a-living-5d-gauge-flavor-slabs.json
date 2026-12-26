@@ -24,7 +24,7 @@
     },
     {
       "heading": "Equal-Footing Limitations & Companion Archive",
-      "body": "Every limitation stays upfront alongside the 175-page Paper 07 Master Archive ({{LEAN_NODES}} Lean nodes, 35 Tier-D retirements): living relaxation raises the bare anisotropy floor to ξ_lat ≥ 6.5–7.5 (above Voronoi 5.80), hopping-shifted α_EM^-1(0) carries an 8.45–14.0% systematic spread, the non-SUSY modular barrier (ΔV ≈ 5.7×10^-8) needs radiative stability analysis, 4D gravity remains quenched with continuum/spin-2 open, ACT DR6 n_s has a 3.1–3.3σ tension, and full combined union inputs (38–44) remain above 34."
+      "body": "Every limitation stays upfront alongside the 175-page Paper 07 Master Archive (3,203 Lean 4 archive nodes at Foundation b107e4a45, 35 Tier-D retirements): living relaxation raises the bare anisotropy floor to ξ_lat ≥ 6.5–7.5 (above Voronoi 5.80), hopping-shifted α_EM^-1(0) carries an 8.45–14.0% systematic spread, the non-SUSY modular barrier (ΔV ≈ 5.7×10^-8) needs radiative stability analysis, 4D gravity remains quenched with continuum/spin-2 open, ACT DR6 n_s has a 3.1–3.3σ tension, and full combined union inputs (38–44) remain above 34."
     }
   ],
   "visual_caption": "Open-boundary living 5D A_4 root-lattice slab: boundary-softened CliffordCLR couplings separate minimal-thickness SU(5) survival from SO(10)/SO(11) collapse while sharpening domain-wall fermion zero modes and zero-SUSY modular flavor.",
@@ -34,7 +34,7 @@
     {
       "label": "Standalone Scope",
       "value": "28 pp. · 5 Figs · 83 Refs",
-      "note": "Fable-audited 0B/0M/0m, 0 LaTeX warnings, 0 overfull; 142/142 automated assert gates; companion to the 175-page Paper 07 Master Archive"
+      "note": "Fable-audited 0B/0M/0m, 0 LaTeX warnings, 0 overfull; 142/142 automated assert gates; companion to the 175-page Paper 07 Master Archive (3,203 Lean 4 archive nodes at Foundation b107e4a45)"
     },
     {
       "label": "Lean 4 Core",
@@ -60,7 +60,7 @@
     "Machine-Checked Algebraic Foundations (287 Lean 4 Theorems, 0 Sorry): Proves deterministic joint phase–coupling Lyapunov descent (JointCoherenceAscent), CliffordMotherPrimitive U(1)/SU(2) specialization and universal r_c = 4, constructive Kirchhoff matrix-tree invariance for warped 1D chains (Mod 76), and finite-group Elitzur open-link orbit vanishing across U(1), SU(N), and SO(N) alongside gauge-invariant Mode L2 staples (Mod 77).",
     "Minimal-Thickness SU(5) Survival vs. Frozen Controls (Mods 74, 76–77, 79; EXP-LP-071D–075): Under Mode L2 boundary-softening feedback, SO(10) and SO(11) collapse at their frozen reference thicknesses (7 and 8 layers) and require 14–15 and 17–18 layers to survive, whereas SU(5) survives from 8–9 layers. Hopping-shifted 5D MC (exact 4×4 Clifford traces: -8 vertical square vs. -125/4 A_4 hexagons) lowers ξ_c^living to 6.5–7.5 (still > Voronoi 5.80) and spans α_EM^-1(0) = 130.92–147.13 (8.45–14.0% systematic spread, conditional on Route A and the Witness-B desert).",
     "Living Domain-Wall Localization & Zero-SUSY Non-Holomorphic Maaß Flavor (Mods 78, 80; EXP-LP-074, 076): Softened living SU(5) profiles amplify 5D Shamir DWF Yukawa hierarchies >200× at matched bulk masses (221× map, 972× live MC, 213× warped N_5^self = 6), equivalently contracting the bulk-mass span 31–36% (0.67–0.73 vs. 1.05 frozen; 86% bulk excess / 90% span contraction, rescaling-degenerate with free bulk masses). Paired with weight-(-2) polyharmonic Maaß modular forms, the CP-breaking coupling-ratio band widens 3.09× at matched y = 1.378 (11.38% vs. 0.370% = 30.76× raw) and fits 19 flavor observables (χ² = 1.97, 0 SUSY, 0 CP phases, Σm_ν = 59.65 meV, m_{ββ} = 3.07 meV) in 17 flat (NH-1a) or 18 warped (NH-2, 4π ceiling 2.85e36 yr) inputs.",
-    "Companion 175-Page Paper 07 Master Archive & Honest Open Frontiers: Links directly to the 175-page companion archive (/papers/coherence-lattice-physics-cosmology/) housing 4D CDT gravity, early-to-late cosmology, the full {{LEAN_NODES}}-declaration Lean 4 corpus, and all 35 Tier-D retired hypotheses, while stating all open tensions upfront (4D gravity continuum & spin-2 tail, UV origin of ξ_lat ≥ 6.5–7.5, non-SUSY ΔV ≈ 5.7e-8 radiative stability, N_5^self = 6 vs. 7 axion wall tension, 3.1–3.3σ ACT DR6 n_s tension, and full union inputs 38–44 > 34)."
+    "Companion 175-Page Paper 07 Master Archive & Honest Open Frontiers: Links directly to the 175-page companion archive (/papers/coherence-lattice-physics-cosmology/) housing 4D CDT gravity, early-to-late cosmology, the full 3,203-declaration Lean 4 archive corpus at Foundation b107e4a45, and all 35 Tier-D retired hypotheses, while stating all open tensions upfront (4D gravity continuum & spin-2 tail, UV origin of ξ_lat ≥ 6.5–7.5, non-SUSY ΔV ≈ 5.7e-8 radiative stability, N_5^self = 6 vs. 7 axion wall tension, 3.1–3.3σ ACT DR6 n_s tension, and full union inputs 38–44 > 34)."
   ],
   "lean_decls": [
     "Foundation.Rung0.JointCoherenceAscent.joint_coherence_ascent",

@@ -156,7 +156,8 @@ test('an evaluation bar or a code literal never costs a table its final conditio
 });
 test('the five definitions use only their edition’s symbols and distinguish the two letters I',()=>{
   const r=readJSON(output('/papers/geometry-of-consciousness/edition.json')).reading;
-  if (r.source_sha256!==mindV4) return;
+  assert.equal(r.source_sha256,mindV4,
+    'geometry-of-consciousness edition must read the archived mind v4 source; review the edition before changing its source');
   const page=read(r.reader);
   const displays=[...page.matchAll(/class="math-block reading-equation" id="([^"]+)">([\s\S]+?)<a href="#reading-scope"/g)];
   assert.deepEqual(displays.map(d=>d[1]),['shape','motion','coupling','flux','capacity']);

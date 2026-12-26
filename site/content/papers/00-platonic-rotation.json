@@ -3,7 +3,7 @@
   "slug": "platonic-rotation",
   "number": "Paper 00",
   "version": "v1.0",
-  "date": "2026-11",
+  "date": "2026-05",
   "track": "Manifold & Zero-NN",
   "repo": "project-89/platonic-manifolds",
   "repo_path": "platonic-manifolds/papers/00_platonic_rotation/",
@@ -70,5 +70,5 @@
     "href": "/manifold/01-platonic-rotation.html"
   },
   "reproduce_cmd": "git clone --recursive https://github.com/project-89/coherence-lattice.git\ncd coherence-lattice && make init-platonic\ncd platonic-manifolds/papers/00_platonic_rotation && cat INDEX.md",
-  "bibtex": "@misc{sharpe2026platonic_rotation,\n  author = {Sharpe, Michael},\n  title  = {The Platonic Rotation: Constructive Orthogonal Alignment Between Frozen Text Encoders},\n  year   = {2026},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/00\\_platonic\\_rotation)}\n}"
+  "bibtex": "@misc{sharpe2026platonic_rotation,\n  author = {Sharpe, Michael},\n  title  = {The Platonic Rotation: Constructive Alignment Between Text Embedding Models via Lohe Dynamics on the Hypersphere},\n  year   = {2026},\n  month  = {may},\n  publisher = {Project 89 / Green Loom Association},\n  howpublished = {project-89/platonic-manifolds (papers/00\\_platonic\\_rotation)}\n}"
 }

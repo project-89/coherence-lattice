@@ -11,7 +11,12 @@ import { bessel_I0_scaled, bessel_I1_scaled, R0, K_BKT } from './common.js';
 import { SYMBOL_LEXICON, EQUATION_CATALOG, resolveSymbolMap } from './equations.js';
 import { STORY_STAGES, THEOREM_META } from './lean/theorems_meta.js';
 import { parseSearchQuery, buildHighlightRegex, flattenIndex, rankSearchItems } from './search.js';
-import { lintFramingText as lintFraming, lintEpistemicClaims as lintEpistemic } from '../../qa/lib/tiers/tier4.mjs';
+import {
+  lintFramingText as lintFraming,
+  lintEpistemicClaims as lintEpistemic,
+  FRAMING_LINT_UNIT_CASES,
+  EPISTEMIC_CLAIM_UNIT_CASES,
+} from '../../qa/lib/tiers/tier4.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXPLORABLE = path.resolve(__dirname, '../..');
@@ -644,6 +649,51 @@ console.log('\n\x1b[1m[math test 4] Interactive color-coded equations & pronunci
       );
     })();
   check('Root AGENTS.md handbook exists with core thesis, 0 sorry ledger & 0 leaks', agentsMdOk);
+}
+
+console.log('\n\x1b[1m[math test 4b] Canonical Stage-A/B framing triggers, allowlists & epistemic unit cases\x1b[0m');
+{
+  const missedFraming = [];
+  const stageBRuleIds = new Set();
+  FRAMING_LINT_UNIT_CASES.mustFail.forEach((txt, i) => {
+    const violations = lintFraming(txt, `framing-fail-${i + 1}`);
+    if (violations.length === 0) missedFraming.push(`mustFail-${i + 1}`);
+    for (const v of violations) {
+      if (v.stage === 'B') {
+        for (const id of String(v.ruleId).split('+')) stageBRuleIds.add(id);
+      }
+    }
+  });
+  check(
+    `All ${FRAMING_LINT_UNIT_CASES.mustFail.length} framing mustFail cases caught, including Stage-B triggers [${[...stageBRuleIds].sort().join(', ')}]`,
+    missedFraming.length === 0 && ['T1', 'T2', 'T3', 'T4'].every((id) => stageBRuleIds.has(id)),
+    missedFraming.length ? `missed: ${missedFraming.join(', ')}` : `Stage-B ruleIds=${[...stageBRuleIds].sort().join(', ')}`
+  );
+
+  const falsePositiveFraming = [];
+  FRAMING_LINT_UNIT_CASES.mustPass.forEach((txt, i) => {
+    const violations = lintFraming(txt, `framing-pass-${i + 1}`);
+    if (violations.length > 0) falsePositiveFraming.push(`mustPass-${i + 1}:${violations[0].ruleId}`);
+  });
+  check(
+    `All ${FRAMING_LINT_UNIT_CASES.mustPass.length} framing allowlist/context cases pass cleanly`,
+    falsePositiveFraming.length === 0,
+    falsePositiveFraming.join(', ')
+  );
+
+  const missedEpistemic = EPISTEMIC_CLAIM_UNIT_CASES.mustFail
+    .map((txt, i) => ({ i, violations: lintEpistemic(txt, `epistemic-fail-${i + 1}`) }))
+    .filter((x) => x.violations.length === 0)
+    .map((x) => `mustFail-${x.i + 1}`);
+  const falsePositiveEpistemic = EPISTEMIC_CLAIM_UNIT_CASES.mustPass
+    .map((txt, i) => ({ i, violations: lintEpistemic(txt, `epistemic-pass-${i + 1}`) }))
+    .filter((x) => x.violations.length > 0)
+    .map((x) => `mustPass-${x.i + 1}:${x.violations[0].match}`);
+  check(
+    `Canonical epistemic unit cases: ${EPISTEMIC_CLAIM_UNIT_CASES.mustFail.length} mustFail caught & ${EPISTEMIC_CLAIM_UNIT_CASES.mustPass.length} mustPass exempt`,
+    missedEpistemic.length === 0 && falsePositiveEpistemic.length === 0,
+    [...missedEpistemic, ...falsePositiveEpistemic].join(', ')
+  );
 }
 
 console.log('\n\x1b[1m[math test 5] Core Journey, /labs/ Zero-CDN Bundles, 12 Papers, Smart Search & Design Review Invariants\x1b[0m');

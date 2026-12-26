@@ -14,8 +14,17 @@ Modern AI infrastructure has concentrated around closed, capital-intensive monop
 
 | Layer | License | Scope Across `project-89/` | Strategic Purpose |
 |---|---|---|---|
-| **Layer 1: Open Science, Proofs & Universal Standards** | **`Apache-2.0`** (code & Lean proofs) · **`CC-BY-4.0`** (papers, docs, audits) · **`MIT`** (`llama.cpp-fold`) | `coherence-lattice`, `Foundation` Lean 4 library, `geometry-of-consciousness` prose/site, `coherence-compression` (`Gates 1–18`, `clr_optimize`, `clr_runtime`, `clr_runtime_rs`, `video_dit`, Platonic memory spec), and `llama.cpp-fold` | **Universal adoption & public prior art.** Any scientist, student, or local-AI builder can inspect, verify, cite, and build on the math and open memory format with zero friction — and no closed actor can patent the geometry out from under the commons. |
+| **Layer 1: Open Science, Proofs & Universal Standards** | **`Apache-2.0`** (code & Lean proofs) · **`CC-BY-4.0`** (papers, docs, audits) · **`MIT`** (`llama.cpp-fold`) · third-party exceptions per [`LICENSING.md`](LICENSING.md) | `coherence-lattice`, `Foundation` Lean 4 library, `geometry-of-consciousness` prose/site, `coherence-compression` (`Gates 1–18`, `clr_optimize`, `clr_runtime`, `clr_runtime_rs`, `video_dit`, Platonic memory spec), and `llama.cpp-fold` | **Universal adoption & public prior art.** Any scientist, student, or local-AI builder can inspect, verify, cite, and build on the math and open memory format with zero friction — and no closed actor can patent the geometry out from under the commons. |
 | **Layer 2: Anti-Enclosure Production Engines & Next-Gen Core** | **`AGPL-3.0-only` + Commercial Dual License** | `Foundation` `Living Mind` executable organism, `geometry-of-consciousness` executable suite, `lohecore` production engine, and future multi-tenant Virtual-Memory / Portable-Vault servers & dedicated accelerator runtimes | **Free forever for open-source, research, and transparent services** (under AGPL-3.0 §13, networked deployments share their Corresponding Source). Closed-wall enterprise/cloud deployments require a commercial dual license that funds continued open research and stewardship. |
+
+**Path-scoped licensing.** This repository's exact scopes are defined in
+[`LICENSING.md`](LICENSING.md): Apache-2.0 for code, scripts, configuration and
+Lean proofs; CC-BY-4.0 (see [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)) for
+repo-owned papers, docs, audits and portal content. Third-party archived editions
+retain their own terms: in particular, the `platonic-rotation` edition under
+`site/content/editions/platonic-rotation/` is **PolyForm Noncommercial 1.0.0**
+(not CC-BY-4.0) and carries the upstream `Required Notice: Imaginal Media Inc.`
+and patent-pending statement, which must be preserved with any copy.
 
 ---
 

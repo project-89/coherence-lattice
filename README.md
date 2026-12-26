@@ -41,7 +41,7 @@ Can a map built from word counts help steer a frozen language model? The [flagsh
 
 **Deployment hold on `df1494949`.** The [Fold-KV audit](docs/FOLD_RUNTIME.md) found three runtime defects affecting position scaling, rollback and model support. Keep extended context and rollback-sensitive workloads off this pin. In a separate exploratory test, adding Fold to linear RoPE saved cache space but failed to improve prediction loss over RoPE alone.
 
-For local reproduction, read the [CPU instructions and limitations](docs/FOLD_RUNTIME.md#local-reproduction-only) (the private `llama.cpp-fold` fork is unlisted from `.gitmodules` while pending public release).
+For local reproduction, read the [CPU instructions and limitations](docs/FOLD_RUNTIME.md#local-reproduction-only) (the private `llama.cpp-fold` fork is a standalone checkout unlisted from `.gitmodules`, pending public release).
 
 ## Contribute to the research
 
@@ -56,10 +56,10 @@ If you know what to change, open an issue or pull request in the repository that
 | **Runtime verification** | [coherence-core](https://github.com/project-89/coherence-core) *(private · coming soon)* | Partially verified shared runtime. The [integration track](RESEARCH_BOARD.md) records the Foundation dependency and CI gate. | Shared runtime |
 | **Transformer tooling** | `coherence-llm v0.3.0` *(private · coming soon)* | Standalone Lohe Anatomy, Fold-KV, MonoidFoldCache and PortableVault toolkit. [Toolkit status](RESEARCH_BOARD.md) | Layer 1 |
 | **Developmental dynamics** | [developmental-organism](https://github.com/project-89/developmental-organism) *(private · coming soon)* | Standalone research repository. DO-12 missed its registered primary endpoint. [Results and controls](RESEARCH_BOARD.md) | Layer 1 |
-| **ZeroNN, Representation Geometry, Chemistry & BCI Physicists** | **[`platonic-manifolds/`](platonic-manifolds/)** *(public · `project-89/platonic-manifolds`)* · [ZeroNN overview](docs/ZERONN.md) | Reusable **`zero_nn v0.17.0`** library (`InfoNCE ≡ Nematic Lohe`, `50K` Coherence Capital & Procrustes gauge transport, historical count-hybrid gauge LM `73.81` sealed WT-103 PPL, `EXP-NEXT-12`–`21`), **Papers `00`–`08`, Paper 11, and `the_platonic_manifold`** (Paper 09 held), newer **Living ZeroNN** perturbation sensing & table-free blank-slate research (`PRELIMINARY / EXPLORATORY` on local `research/living-zeronn`), and the audited **Zero-NN Brain ↔ Language Manifold & 4D Chiral Gauge EEG suite** ([`experiments/zero_nn_eeg_manifold/README.md`](platonic-manifolds/experiments/zero_nn_eeg_manifold/README.md), [`papers/08_zero_nn_neural_language_manifold/`](platonic-manifolds/papers/08_zero_nn_neural_language_manifold/MANUSCRIPT.md): `Pilots A–L2`, `45` JSON receipts, `29` Cold Audits, backed by Lean 4 theorems in `foundation/Foundation/Rung0_Substrate/`). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
-| **LLM Inference, Compression & `FoldCoreArchive` Engineers** | **`coherence-compression`** (`v0.2.0` · *private, coming soon*) | Paired Transformer & Video-DiT dynamical anatomy, `M7+M8` 100%-compressed streaming virtual memory, `64K` re-basing, `Gate 18` cross-tokenizer portable memory (`99%`), `knife_edge` falsification report, and **Pure-Physics Protocol 5 `FoldCoreArchive v0.2.2`** (`Exp 33`/`33B` locked 20-seed Dual-Family PASS). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
-| **Neuroscience & Consciousness Researchers** | **`geometry-of-consciousness`** (`v0.6.0+` · *private, coming soon*) | Falsifiable closed/curved/poised/self-modeling framework (`C1–C5`), active perturbational **`protocols-v0.9`**, blind `ds005620` EEG/TMS-EEG, blind `ANPHY-Sleep` double dissociation, blind `PRIOS` direct-cortex ECoG, NHD-REM (`F3-passive-static` fired `0/16` passive survivors), Opus-audited `Pythia-410M` Arm B, and **27 Lean 4 theorems** (`GoCMeasurementInvarianceAndPoiseLaws.lean`). | `CC-BY-4.0` (papers/site/protocols) · `AGPL-3.0-only` (code) |
-| **Local-Inference & Frontier Hardware Builders** | **[llama.cpp-fold](docs/FOLD_RUNTIME.md)** *(private, coming soon)* · **`project-89/lohecore`** *(ON HOLD · private)* | `llama.cpp-fold`: experimental GGUF runtime. Extended context and token rollback are **on hold**. `lohecore`: **ON HOLD** (`Gate 19F`/`20B`/`23A` honest negative closures kept permanently visible; lessons unified into `Gate 23B v2` FoldCore). | `MIT` (`llama.cpp-fold`) · `AGPL-3.0-only` + Dual License (`lohecore`) |
+| **ZeroNN, Representation Geometry, Chemistry & BCI Physicists** | **[`platonic-manifolds/`](platonic-manifolds/)** *(public · `project-89/platonic-manifolds`)* · [ZeroNN overview](docs/ZERONN.md) | Reusable **`zero_nn v0.17.0`** library (`InfoNCE ≡ Nematic Lohe`, `50K` Coherence Capital & Procrustes gauge transport, historical count-hybrid gauge LM `73.81` sealed WT-103 PPL, `EXP-NEXT-12`–`21`), **Papers `00`–`08`, Paper 11 (preprint; R1/R2 NO-GO open), and `the_platonic_manifold`** (Paper 09 held), newer **Living ZeroNN** perturbation sensing & table-free blank-slate research (`PRELIMINARY / EXPLORATORY` on local `research/living-zeronn`), and the audited **Zero-NN Brain ↔ Language Manifold & 4D Chiral Gauge EEG suite** ([`experiments/zero_nn_eeg_manifold/README.md`](platonic-manifolds/experiments/zero_nn_eeg_manifold/README.md), [`papers/08_zero_nn_neural_language_manifold/`](platonic-manifolds/papers/08_zero_nn_neural_language_manifold/MANUSCRIPT.md): `Pilots A–L2`, `45` JSON receipts, `29` Cold Audits, backed by Lean 4 theorems in `foundation/Foundation/Rung0_Substrate/`). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
+| **LLM Inference, Compression & `FoldCoreArchive` Engineers** | **`coherence-compression`** (`v0.2.0` · *private standalone, coming soon*) | Paired Transformer & Video-DiT dynamical anatomy, `M7+M8` 100%-compressed streaming virtual memory, `64K` re-basing, `Gate 18` cross-tokenizer portable memory (`99%`), `knife_edge` falsification report, and **Pure-Physics Protocol 5 `FoldCoreArchive v0.2.2`** (`Exp 33`/`33B` locked 20-seed Dual-Family PASS). | `Apache-2.0` (code) · `CC-BY-4.0` (papers/audits) |
+| **Neuroscience & Consciousness Researchers** | **`geometry-of-consciousness`** (`v0.6.0+` · *private standalone, coming soon*) | Falsifiable closed/curved/poised/self-modeling framework (`C1–C5`), active perturbational **`protocols-v0.9`**, blind `ds005620` EEG/TMS-EEG, blind `ANPHY-Sleep` double dissociation, blind `PRIOS` direct-cortex ECoG, NHD-REM (`F3-passive-static` fired `0/16` passive survivors), Opus-audited `Pythia-410M` Arm B, and **27 Lean 4 theorems** (`GoCMeasurementInvarianceAndPoiseLaws.lean`). | `CC-BY-4.0` (papers/site/protocols) · `AGPL-3.0-only` (code) |
+| **Local-Inference & Frontier Hardware Builders** | **[llama.cpp-fold](docs/FOLD_RUNTIME.md)** *(private standalone, coming soon)* · **`project-89/lohecore`** *(ON HOLD · private standalone)* | `llama.cpp-fold`: experimental GGUF runtime. Extended context and token rollback are **on hold**. `lohecore`: **ON HOLD** (`Gate 19F`/`20B`/`23A` honest negative closures kept permanently visible; lessons unified into `Gate 23B v2` FoldCore). | `MIT` (`llama.cpp-fold`) · `AGPL-3.0-only` + Dual License (`lohecore`) |
 
 > **Honest epistemic boundaries:** Emergent gravity in `foundation/experiments/lattice_physics/` is a **Candidate Framework** — NOT "Solved Quantum Gravity" — keeping **Tier A** (classical acoustic/wave metamaterials), **Tier B** (real astrophysical data), **Tier C** (speculative vacuum nulls), and **Tier D** (retired ledger, including legacy `1/137.036` scalar-BKT and rigid periodic 4D crystals) strictly separated. See [`foundation/OPEN_PROBLEMS.md`](foundation/OPEN_PROBLEMS.md) for all open theoretical and empirical frontiers.
 
@@ -89,7 +89,7 @@ The [study guide](docs/README.md) groups the material by question. Use the direc
 
 ## Ecosystem Portal & Selective Workspace Checkout
 
-Build, sync, check drift, or preview the static web portal directly from the pinned submodules (deploys on Netlify via [`netlify.toml`](netlify.toml) and CI via [`.github/workflows/site.yml`](.github/workflows/site.yml), both running `npm run sync:auto`):
+Build, sync, check drift, or preview the static web portal from the public submodule checkouts and committed source snapshots (deploys on Netlify via [`site/netlify.toml`](site/netlify.toml), mirrored by root [`netlify.toml`](netlify.toml), and CI via [`.github/workflows/site.yml`](.github/workflows/site.yml), both running `npm run sync:auto`):
 
 ```bash
 make install-hooks      # Enable staged path and credential checks in this clone
@@ -97,14 +97,14 @@ make hygiene-test       # Exercise the release checks in isolated repositories
 npm ci --prefix site
 npm ci --prefix site/qa
 make init-platonic      # Public repos available now (platonic-manifolds + foundation). Snapshot builds can skip full init.
-make site-sync          # Re-ingest when all four source checkouts exist; otherwise keep committed site/src/data/*.json snapshots
-make site-sync-live     # Maintainer-only: force live re-ingest (requires all four source checkouts)
+make site-sync          # Refresh available public checkouts; keep committed site/src/data/*.json snapshots for absent sources
+make site-sync-live     # Maintainer-only: full live re-ingest (requires all four source checkouts)
 make site-build         # Compile static portal + agent feeds into site/dist/ (zero external CDNs)
 make site-test          # Run math, Lean integrity, paper-manifest, interactive-equation & leak tests
 make site-check         # Warning-only check of submodule pins, live HEADs, and paper metadata
 make site-check-strict  # Fail on snapshot drift (same strict check used by CI)
 make site-all           # site-sync -> site-build -> site-test
-make site-qa            # Check the portal in Chrome with Poppler pdfinfo for PDF links
+make site-qa            # Run all QA tiers in Chrome with self-tests (incl. Poppler pdfinfo PDF checks)
 make site-dev           # Serve no-cache local preview at http://127.0.0.1:8140/
 ```
 
@@ -116,5 +116,7 @@ Use the `Makefile` targets to fetch the public submodules cleanly (`git clone --
 make init-all           # All public pinned submodules (foundation + platonic-manifolds)
 make init-platonic      # platonic-manifolds + foundation
 make init-theory        # foundation only
-make init-lohecore      # platonic-manifolds + foundation
+make init-fold          # prints the private llama.cpp-fold notice (no public gitlink)
+make init-compression   # prints the private coherence-compression + llama.cpp-fold notice (no public gitlink)
+make init-lohecore      # prints the on-hold private lohecore notice (no public gitlink)
 ```

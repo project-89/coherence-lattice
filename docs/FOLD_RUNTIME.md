@@ -1,6 +1,6 @@
 # Fold-KV runtime and release decision
 
-**PRELIMINARY / EXPLORATORY** · [Study guide](README.md) · [Private runtime checkout](../llama.cpp-fold/) *(unlisted from `.gitmodules`)*
+**PRELIMINARY / EXPLORATORY** · [Study guide](README.md) · [Private standalone fork](../llama.cpp-fold/) *(private, unlisted from `.gitmodules`; no public gitlink)*
 
 > **HOLD · 15 December 2026** — Do not deploy `llama.cpp-fold` at `df1494949` for extended context or workloads that roll back tokens. The CPU audit found incorrect key rotation, stale cache rows and a model that accepted Fold without recording state. In a separate Python experiment, Fold saved cache space but failed the preregistered test for better predictions.
 
@@ -34,8 +34,8 @@ Adding Fold to linear RoPE reduced retained cache tensor bytes by **52.1%**. It 
 Use a fresh process for each comparison and stay within the original context window. The audit's Apple Silicon CPU build hit a bundled HTTP library error with OpenSSL 4.1. The commands below disable HTTPS and Metal. You need access to the private fork, CMake, a C++ compiler and a local GGUF model.
 
 ```sh
-# Obtain the private fork from the owner and place it beside this repository.
-# `make init-fold` only prints the private-repository notice; there is no public gitlink.
+# Obtain the private standalone fork from the owner and place it beside this repository.
+# `make init-fold` only prints the private-repository notice; llama.cpp-fold is not a submodule and there is no public gitlink.
 test "$(git -C llama.cpp-fold rev-parse HEAD)" = "df149494900e079290f35e21cbe4f35c902a9ebb"
 cmake -S llama.cpp-fold -B llama.cpp-fold/build -DCMAKE_BUILD_TYPE=Release \
   -DGGML_METAL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF
@@ -43,7 +43,7 @@ cmake --build llama.cpp-fold/build --target llama-cli --parallel 3
 llama.cpp-fold/build/bin/llama-cli --help | grep -- '--fold'
 ```
 
-`make init-compression` also only prints a notice. The audit revision is the explicit commit `df149494900e079290f35e21cbe4f35c902a9ebb`; the mother repository currently records no public gitlink for it.
+`make init-compression` also only prints the same private-repository notice; neither target clones anything. The audit revision is the explicit commit `df149494900e079290f35e21cbe4f35c902a9ebb`, and the mother repository currently records no public gitlink for it.
 
 ### Compare the same prompt with folding off and on
 

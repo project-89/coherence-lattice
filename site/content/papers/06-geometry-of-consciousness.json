@@ -7,7 +7,7 @@
   "track": "Living Mind & GoC",
   "repo": "project-89/geometry-of-consciousness",
   "repo_path": "geometry-of-consciousness/",
-  "github_url": "https://github.com/project-89/geometry-of-consciousness",
+  "github_url": "/papers/geometry-of-consciousness/",
   "status_class": "hypothesis",
   "status_label": "HYPOTHESIS · FALSIFIED / RETIRED passive test",
   "title": "The Geometry of Consciousness",
@@ -77,6 +77,6 @@
     "label": "Touch the rings in What Shape Is a Mind? →",
     "href": "/labs/what-shape-is-a-mind.html"
   },
-  "reproduce_cmd": "cd experiments && python -m pytest -q tests/test_protocols_v09_rulers.py",
-  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title = {The Geometry of Consciousness},\n  year = {2026},\n  version = {4.0},\n  note = {Working preprint with Claude and Antigravity},\n  url = {https://github.com/project-89/geometry-of-consciousness/blob/2bd1c7da7a4ada4a4de0e72a5289216a41d9df34/GEOMETRY_OF_CONSCIOUSNESS.md}\n}"
+  "reproduce_cmd": "# Code unavailable: the source repository project-89/geometry-of-consciousness is private. Use the local archived edition at /papers/geometry-of-consciousness/.",
+  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title = {The Geometry of Consciousness},\n  year = {2026},\n  version = {4.0},\n  note = {Working preprint with Claude and Antigravity. Local archive: /papers/geometry-of-consciousness/},\n  url = {https://coherence.greenloom.org/papers/geometry-of-consciousness/}\n}"
 }

@@ -1,0 +1,104 @@
+name: Browser E2E QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout portal
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            site/package-lock.json
+            site/qa/package-lock.json
+
+      - name: Install poppler-utils and verify Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -z "$chrome" ]; then
+            for candidate in /usr/bin/google-chrome /usr/bin/google-chrome-stable /opt/google/chrome/google-chrome; do
+              if [ -x "$candidate" ]; then
+                chrome="$candidate"
+                break
+              fi
+            done
+          fi
+          if [ -z "$chrome" ]; then
+            echo "Google Chrome not found; cannot run browser QA." >&2
+            exit 1
+          fi
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+          "$chrome" --version
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci
+
+      - name: Install QA dependencies
+        working-directory: site/qa
+        run: npm ci
+
+      - name: Build static portal
+        working-directory: site
+        run: npm run build
+
+      - name: Run full browser QA tiers
+        working-directory: site
+        shell: bash
+        run: |
+          set -euo pipefail
+          node qa/run_qa.mjs --tier=all --target=dist --json=qa/artifacts/qa-report.json
+
+      - name: Run browser QA self-test
+        working-directory: site
+        shell: bash
+        run: |
+          set -euo pipefail
+          node qa/run_qa.mjs --smoke --self-test --tier=all --json=qa/artifacts/qa-self-test.json
+
+      - name: Run feature QA suites
+        working-directory: site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t suites < <(node --input-type=module -e 'import fs from "node:fs"; const scripts = JSON.parse(fs.readFileSync("package.json", "utf8")).scripts || {}; for (const name of Object.keys(scripts).filter((key) => key.startsWith("qa:")).sort()) console.log(name);')
+          if [ "${#suites[@]}" -eq 0 ]; then
+            echo "No qa:* scripts found in site/package.json" >&2
+            exit 1
+          fi
+          for suite in "${suites[@]}"; do
+            echo "::group::npm run $suite"
+            npm run "$suite"
+            echo "::endgroup::"
+          done
+
+      - name: Upload QA reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: browser-qa-artifacts
+          path: |
+            site/qa/artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

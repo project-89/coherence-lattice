@@ -50,6 +50,17 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+function optionalSourceAvailable(repoId) {
+  if (repoId === 'coherence-compression') return fs.existsSync(path.join(REPO_COMPRESSION, 'papers'));
+  if (repoId === 'geometry-of-consciousness') {
+    return fs.existsSync(path.join(REPO_GOC, 'GEOMETRY_OF_CONSCIOUSNESS.md'))
+      || fs.existsSync(path.join(REPO_GOC, 'ESSAY.md'))
+      || fs.existsSync(path.join(REPO_GOC, 'paper.json'))
+      || fs.existsSync(path.join(REPO_GOC, 'papers'));
+  }
+  return false;
+}
+
 /**
  * Safely parse JSON files that may contain Python-emitted bare NaN / Infinity tokens
  * outside string literals. Never touches string contents.
@@ -2051,7 +2062,7 @@ function inferPaperTheme(repoId, folderName, title) {
   return 'manifold';
 }
 
-function discoverSubmodulePapers(lean) {
+function discoverSubmodulePapers(lean, previous = null) {
   const proven = new Set(lean.nodes.filter(n => n.kind === 'proven').map(n => n.decl));
   const discovered = [];
   const byRepo = {};
@@ -2155,14 +2166,13 @@ function discoverSubmodulePapers(lean) {
       has_reproducer: entrySet.has('reproduce.py'),
       optional_manifest: optionalManifest ? publicManifest(optionalManifest) : null,
     });
-    byRepo[repoId] = (byRepo[repoId] || 0) + 1;
   };
 
   const paperRoots = [
     { repo: 'project-89/platonic-manifolds', repoId: 'platonic-manifolds', rootDir: REPO_PLATONIC, papersDir: 'papers' },
     { repo: 'project-89/Foundation', repoId: 'foundation', rootDir: REPO_FOUNDATION, papersDir: 'papers' },
-    { repo: 'project-89/coherence-compression', repoId: 'coherence-compression', rootDir: REPO_COMPRESSION, papersDir: 'papers' },
-    { repo: 'project-89/geometry-of-consciousness', repoId: 'geometry-of-consciousness', rootDir: REPO_GOC, papersDir: 'papers' },
+    { repo: 'project-89/coherence-compression', repoId: 'coherence-compression', rootDir: REPO_COMPRESSION, papersDir: 'papers', optional: true },
+    { repo: 'project-89/geometry-of-consciousness', repoId: 'geometry-of-consciousness', rootDir: REPO_GOC, papersDir: 'papers', optional: true },
   ];
 
   for (const cfg of paperRoots) {
@@ -2201,6 +2211,23 @@ function discoverSubmodulePapers(lean) {
     });
   }
 
+  const scannedOptional = new Set(
+    paperRoots.filter((cfg) => cfg.optional && optionalSourceAvailable(cfg.repoId)).map((cfg) => cfg.repoId)
+  );
+  const carried = previous && Array.isArray(previous.papers) ? previous.papers : [];
+  if (carried.length) {
+    const seenSlugs = new Set(discovered.map((paper) => paper.slug));
+    for (const repoId of ['coherence-compression', 'geometry-of-consciousness']) {
+      if (scannedOptional.has(repoId)) continue;
+      for (const paper of carried.filter((entry) => entry.repo_id === repoId)) {
+        if (seenSlugs.has(paper.slug)) throw new Error(`Duplicate paper slug ${paper.slug}`);
+        discovered.push(paper);
+        seenSlugs.add(paper.slug);
+      }
+    }
+  }
+  for (const paper of discovered) byRepo[paper.repo_id] = (byRepo[paper.repo_id] || 0) + 1;
+
   return {
     schema_version: 'papers-discovered/v1',
     synced_at: new Date().toISOString().slice(0, 10),
@@ -2210,17 +2237,38 @@ function discoverSubmodulePapers(lean) {
   };
 }
 
-function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, papers: [] }) {
-  const motherGit = gitInfo(MOTHER_ROOT, 'HEAD');
+function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, papers: [] }, previous = null) {
+  const fullShaOf = (value) => (typeof value === 'string' && /^[0-9a-f]{40}$/i.test(value) ? value.toLowerCase() : null);
   const subInfo = (dir) => {
-    if (!dir || !fs.existsSync(dir)) return { present: false, branch: null, sha: null };
+    if (!dir || !fs.existsSync(dir)) return { present: false, branch: null, sha: null, full_sha: null };
     const gi = gitInfo(dir, 'HEAD');
     return {
       present: true,
       branch: gi.branch,
       sha: gi.sha && gi.sha !== 'unknown' ? gi.sha.slice(0, 9) : null,
-      full_sha: gi.sha && gi.sha !== 'unknown' ? gi.sha : null,
+      full_sha: fullShaOf(gi.sha),
     };
+  };
+  // Discovered paper revisions are full 40-char SHAs, including records carried
+  // from the committed snapshot when an optional private source is absent.
+  const discoveredFullSha = new Map();
+  for (const paper of discoveredPapers.papers || []) {
+    const revision = fullShaOf(paper?.revision);
+    if (!paper?.repo_id || !revision) continue;
+    if (!discoveredFullSha.has(paper.repo_id)) discoveredFullSha.set(paper.repo_id, revision);
+  }
+  const knownAuditFullSha = (pin) => {
+    const direct = fullShaOf(pin);
+    if (direct) return direct;
+    const prefix = typeof pin === 'string' ? pin.trim().toLowerCase() : '';
+    if (!/^[0-9a-f]{7,40}$/.test(prefix)) return null;
+    const auditPath = path.join(MOTHER_ROOT, 'docs', 'FOLD_RUNTIME.md');
+    if (!fs.existsSync(auditPath)) return null;
+    const raw = fs.readFileSync(auditPath, 'utf8');
+    for (const match of raw.matchAll(/\b([0-9a-f]{40})\b/g)) {
+      if (match[1].startsWith(prefix)) return match[1];
+    }
+    return null;
   };
 
   const pinnedGitlinks = new Set(
@@ -2229,6 +2277,20 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       .map((line) => /^160000 [0-9a-f]{40} 0\t(.+)$/.exec(line)?.[1]?.trim())
       .filter(Boolean)
   );
+  const previousRepos = new Map();
+  for (const repo of previous?.repos || []) if (repo?.id) previousRepos.set(repo.id, repo);
+  const fallbackState = (info, id) => info.present
+    ? { sha: info.sha, branch: info.branch, full_sha: info.full_sha }
+    : {
+      sha: previousRepos.get(id)?.sha ?? null,
+      branch: previousRepos.get(id)?.branch ?? null,
+      full_sha: previousRepos.get(id)?.full_sha ?? null,
+    };
+  const resolveFullSha = (id, state) =>
+    discoveredFullSha.get(id) || fullShaOf(state.full_sha) || null;
+  const fndPinned = pinnedGitlinks.has('foundation');
+  const platPinned = pinnedGitlinks.has('platonic-manifolds');
+  const lohePinned = pinnedGitlinks.has('lohecore');
   const fnd = subInfo(REPO_FOUNDATION);
   const plat = subInfo(REPO_PLATONIC);
   const comp = subInfo(REPO_COMPRESSION);
@@ -2238,13 +2300,26 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
   // otherwise fall back to any local checkout or the audited rollback pin.
   const runtimeEntry = execFileSync('git', ['ls-files', '--stage', '--', 'llama.cpp-fold'],
     { cwd: MOTHER_ROOT, encoding: 'utf8' });
-  const runtimePin = /^160000 ([0-9a-f]{40}) 0\tllama\.cpp-fold$/m.exec(runtimeEntry)?.[1]
-    || subInfo(path.join(MOTHER_ROOT, 'llama.cpp-fold')).sha
-    || 'df1494949';
+  const runtimeDir = path.join(MOTHER_ROOT, 'llama.cpp-fold');
+  const runtimeInfo = fs.existsSync(path.join(runtimeDir, '.git'))
+    ? subInfo(runtimeDir)
+    : { present: false, branch: null, sha: null, full_sha: null };
+  const runtimeGitlink = /^160000 ([0-9a-f]{40}) 0\tllama\.cpp-fold$/m.exec(runtimeEntry)?.[1] || null;
+  const runtimePin = runtimeGitlink || runtimeInfo.sha || 'df1494949';
+  const previousRuntimeFullSha = fullShaOf(previousRepos.get('llama-cpp-fold')?.full_sha);
+  const runtimeFullSha = fullShaOf(runtimeGitlink)
+    || fullShaOf(runtimeInfo.full_sha)
+    || (previousRuntimeFullSha && previousRuntimeFullSha.startsWith(runtimePin) ? previousRuntimeFullSha : null)
+    || knownAuditFullSha(runtimePin);
   const runtimePinned = pinnedGitlinks.has('llama.cpp-fold');
   const compPinned = pinnedGitlinks.has('coherence-compression');
   const gocPinned = pinnedGitlinks.has('geometry-of-consciousness');
   const lohe = subInfo(REPO_LOHECORE);
+  const fndState = fallbackState(fnd, 'foundation');
+  const platState = fallbackState(plat, 'platonic-manifolds');
+  const compState = fallbackState(comp, 'coherence-compression');
+  const gocState = fallbackState(goc, 'geometry-of-consciousness');
+  const loheState = fallbackState(lohe, 'lohecore');
   const paperCountOf = (id) => discoveredPapers.by_repo?.[id] || 0;
   const fndAssumptionClause =
     lean.meta.assumed === 0
@@ -2257,13 +2332,13 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'foundation',
       name: 'project-89/Foundation',
-      submodule_path: 'foundation',
-      status: fnd.present ? 'pinned' : 'planned',
-      sha: fnd.sha,
-      branch: fnd.branch,
+      ...(fndPinned ? { submodule_path: 'foundation', make_target: 'make init-theory' } : {}),
+      status: fnd.present ? (fndPinned ? 'pinned' : 'standalone') : 'planned',
+      sha: fndState.sha,
+      full_sha: resolveFullSha('foundation', fndState),
+      branch: fndState.branch,
       paper_count: fndPaperCount,
       github: 'https://github.com/project-89/Foundation',
-      make_target: 'make init-theory',
       audience: 'Mathematicians, Formal-Methods & Dynamical-Systems Researchers',
       license_layer: 'Layer 1 (Apache-2.0 Lean · CC-BY-4.0 prose) + Layer 2 (AGPL-3.0 Living Mind)',
       summary: `${lean.meta.node_count.toLocaleString('en-US')} registered nodes, ${lean.meta.proven.toLocaleString('en-US')} proven (${fndAssumptionClause}) in ${lean.meta.file_count} files. Papers 07A–07D separate the Lean results from candidate physics.`,
@@ -2275,6 +2350,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       name: 'project-89/living-mind',
       status: 'standalone',
       sha: null,
+      full_sha: null,
       branch: null,
       paper_count: paperCountOf('living-mind'),
       github: 'https://github.com/project-89/living-mind',
@@ -2286,6 +2362,8 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     },
     {
       id: 'coherence-core', name: 'project-89/coherence-core', status: 'standalone',
+      sha: null,
+      full_sha: null,
       github: 'https://github.com/project-89/coherence-core',
       summary: 'Shared runtime with a partially verified Lean integration. Private-repository CI must also be able to read the pinned Foundation revision.',
       license_layer: 'Shared runtime · release pending', audience: 'Lean and runtime engineers',
@@ -2293,6 +2371,8 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     },
     {
       id: 'coherence-llm', name: 'project-89/coherence-llm', status: 'standalone',
+      sha: null,
+      full_sha: null,
       github: 'https://github.com/project-89/coherence-llm',
       summary: 'coherence-llm v0.3.0. Lohe Anatomy, Fold-KV, MonoidFoldCache and PortableVault for inspecting frozen transformers.',
       license_layer: 'Layer 1 · standalone toolkit', audience: 'Inference engineers',
@@ -2300,6 +2380,8 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     },
     {
       id: 'developmental-organism', name: 'project-89/developmental-organism', status: 'standalone',
+      sha: null,
+      full_sha: null,
       github: 'https://github.com/project-89/developmental-organism',
       summary: 'Standalone bottom-up development experiments. DO-12 missed its registered dose and score criteria.',
       license_layer: 'Layer 1 · standalone research', audience: 'Developmental dynamics researchers',
@@ -2308,13 +2390,13 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'platonic-manifolds',
       name: 'project-89/platonic-manifolds',
-      submodule_path: 'platonic-manifolds',
-      status: plat.present ? 'pinned' : 'planned',
-      sha: plat.sha,
-      branch: plat.branch,
+      ...(platPinned ? { submodule_path: 'platonic-manifolds', make_target: 'make init-platonic' } : {}),
+      status: plat.present ? (platPinned ? 'pinned' : 'standalone') : 'planned',
+      sha: platState.sha,
+      full_sha: resolveFullSha('platonic-manifolds', platState),
+      branch: platState.branch,
       paper_count: platPaperCount,
       github: 'https://github.com/project-89/platonic-manifolds',
-      make_target: 'make init-platonic',
       audience: 'Representation-Learning Theorists, Spectral Geometers & Computational Chemists',
       license_layer: 'Layer 1 Open Science (Apache-2.0 code · CC-BY-4.0 papers & audits)',
       summary: `zero_nn v0.17.0 analytical library (InfoNCE ≡ Nematic Lohe, 50K Coherence Capital & Procrustes gauge, pure-physics generative text geometry, 10K organogenesis & brain–language manifolds) + ${platPaperCount} manuscripts with CPU reproducers.`,
@@ -2326,8 +2408,9 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       name: 'project-89/coherence-compression',
       ...(compPinned ? { submodule_path: 'coherence-compression', make_target: 'make init-compression' } : {}),
       status: compPinned && comp.present ? 'pinned' : 'standalone',
-      sha: comp.sha,
-      branch: comp.branch,
+      sha: compState.sha,
+      full_sha: resolveFullSha('coherence-compression', compState),
+      branch: compState.branch,
       paper_count: paperCountOf('coherence-compression'),
       github: 'https://github.com/project-89/coherence-compression',
       audience: 'LLM Inference, Systems & Mechanistic Interpretability Engineers',
@@ -2341,8 +2424,9 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       name: 'project-89/geometry-of-consciousness',
       ...(gocPinned ? { submodule_path: 'geometry-of-consciousness', make_target: 'make init-theory' } : {}),
       status: gocPinned && goc.present ? 'pinned' : 'standalone',
-      sha: goc.sha,
-      branch: goc.branch,
+      sha: gocState.sha,
+      full_sha: resolveFullSha('geometry-of-consciousness', gocState),
+      branch: gocState.branch,
       paper_count: paperCountOf('geometry-of-consciousness'),
       github: 'https://github.com/project-89/geometry-of-consciousness',
       audience: 'Consciousness Researchers, Cognitive Neuroscientists (EEG) & Interpretability Scientists',
@@ -2357,6 +2441,7 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
       ...(runtimePinned ? { submodule_path: 'llama.cpp-fold', make_target: 'make init-fold' } : {}),
       status: runtimePinned ? 'pinned' : 'standalone',
       sha: runtimePin.slice(0, 9),
+      full_sha: runtimeFullSha,
       branch: 'fold-kv',
       paper_count: paperCountOf('llama-cpp-fold'),
       github: 'https://github.com/project-89/llama.cpp-fold',
@@ -2369,13 +2454,13 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     {
       id: 'lohecore',
       name: 'project-89/lohecore',
-      submodule_path: 'lohecore',
-      status: lohe.present ? 'pinned' : 'on-hold',
-      sha: lohe.sha,
-      branch: lohe.branch,
+      ...(lohePinned ? { submodule_path: 'lohecore', make_target: 'make init-lohecore' } : {}),
+      status: lohePinned && lohe.present ? 'pinned' : 'on-hold',
+      sha: loheState.sha,
+      full_sha: loheState.full_sha,
+      branch: loheState.branch,
       paper_count: paperCountOf('lohecore'),
       github: 'https://github.com/project-89/lohecore',
-      make_target: 'make init-lohecore',
       audience: 'Frontier Geometric Architecture & Triton/PyTorch Builders',
       license_layer: 'Layer 2 Anti-Enclosure (AGPL-3.0-only + Commercial Dual License)',
       summary: 'ON HOLD (Gate 19F/20B/23A honest negative closures — lessons unified into FoldCoreArchive v0.2.2 & Gate 23B v2). Native S^{D/2-1} × SU(2)^K product-fiber architecture preserved openly as a transparent honest-negative archive.',
@@ -2395,8 +2480,8 @@ function buildEcosystemBundle(lean, discoveredPapers = { count: 0, by_repo: {}, 
     synced_at: new Date().toISOString().slice(0, 10),
     mother_repo: {
       name: 'project-89/coherence-lattice',
-      branch: motherGit.branch,
-      sha: motherGit.sha && motherGit.sha !== 'unknown' ? motherGit.sha.slice(0, 9) : null,
+      branch: null,
+      sha: null,
     },
     lean_summary: {
       node_count: lean.meta.node_count,
@@ -2446,6 +2531,16 @@ function sanitizeLocalPaths(val) {
   return val;
 }
 
+function readExistingBundle(name) {
+  const filePath = path.join(OUT_DIR, name);
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function writeBundle(name, data) {
   const outPath = path.join(OUT_DIR, name);
   fs.writeFileSync(outPath, JSON.stringify(sanitizeLocalPaths(data)) + '\n', 'utf8');
@@ -2458,15 +2553,23 @@ function main() {
   const args = new Set(process.argv.slice(2));
   const submodulesOnly = args.has('--submodules-only');
   console.log('Ingesting verified ground-truth bundles into site/src/data/ ...');
+  const previousPapers = readExistingBundle('papers_discovered.json');
+  const previousEcosystem = readExistingBundle('ecosystem_sync.json');
   if (submodulesOnly) {
-    for (const file of ['foundation/generated/registry.yaml', 'platonic-manifolds/papers',
-      'coherence-compression/papers', 'geometry-of-consciousness/GEOMETRY_OF_CONSCIOUSNESS.md']) {
-      if (!fs.existsSync(path.join(MOTHER_ROOT, file))) throw new Error(`Missing ${file}. Live re-ingest requires all four source checkouts; use npm --prefix site run sync:auto for snapshot builds.`);
+    for (const file of ['foundation/generated/registry.yaml', 'platonic-manifolds/papers']) {
+      if (!fs.existsSync(path.join(MOTHER_ROOT, file))) {
+        throw new Error(`Missing required public input ${file}. Run make init-theory init-platonic before syncing; optional private sources are not required.`);
+      }
+    }
+    const missingPrivate = ['coherence-compression', 'geometry-of-consciousness']
+      .filter((id) => !optionalSourceAvailable(id));
+    if (missingPrivate.length) {
+      console.log(`  optional private source(s) absent: ${missingPrivate.join(', ')}; preserving committed snapshot records.`);
     }
   }
   const lean = buildLeanBundle();
-  const discoveredPapers = discoverSubmodulePapers(lean);
-  const ecosystem = buildEcosystemBundle(lean, discoveredPapers);
+  const discoveredPapers = discoverSubmodulePapers(lean, previousPapers);
+  const ecosystem = buildEcosystemBundle(lean, discoveredPapers, previousEcosystem);
   writeBundle('lean_foundation.json', lean);
   writeBundle('papers_discovered.json', discoveredPapers);
   writeBundle('ecosystem_sync.json', ecosystem);

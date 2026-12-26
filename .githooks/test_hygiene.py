@@ -102,6 +102,28 @@ class HygieneTest(unittest.TestCase):
         self.assertIn(rb"archived\nspace.bin", errors)
         self.assertIn(b"provider token", errors)
 
+    def test_secret_assignment_rejects_env_fallback_literals(self):
+        clean = [
+            b'API_KEY = os.getenv("API_KEY")',
+            b"const apiKey = process.env.API_KEY;",
+            b"TOKEN = os.environ['TOKEN']",
+            b'token = process.env.API_TOKEN or os.getenv("FALLBACK_TOKEN")',
+        ]
+        self.stage("clean_env.py", b"\n".join(clean))
+        self.scan("--staged")
+        fallbacks = [
+            b'const token = process.env.API_TOKEN || "abcdefgh12345678";',
+            b'const token = process.env.API_TOKEN ?? "abcdefgh12345678";',
+            b'password = os.getenv("PASSWORD") or "abcdefgh12345678"',
+            b'secret = os.environ.get("SECRET", "abcdefgh12345678")',
+            b"apiKey = process.env.API_KEY || abcdefgh12345678",
+        ]
+        self.stage("fallbacks.js", b"\n".join(fallbacks))
+        errors = self.scan("--staged", code=1)
+        self.assertNotIn(b"clean_env.py", errors)
+        for i in range(1, len(fallbacks) + 1):
+            self.assertIn(f"fallbacks.js':{i} secret assignment".encode(), errors)
+
     def test_history_rejects_transient_leaks_and_checks_messages(self):
         self.stage("archive", SAMPLE_PATH + b"\n")
         self.git("commit", "-qm", "grandfathered archive")
