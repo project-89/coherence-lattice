@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
  * Graceful submodule data sync wrapper for Netlify / CI / local builds.
- * Runs `ingest_data.mjs --submodules-only` when the full set of paper sources
- * is present; otherwise exits 0 cleanly using committed `site/src/data/*.json` snapshots.
+ * Runs `ingest_data.mjs --submodules-only` when the required public submodules
+ * (`foundation`, `platonic-manifolds`) are present. Optional private standalone
+ * sources (`coherence-compression`, `geometry-of-consciousness`) are not
+ * required; ingest preserves their committed snapshot records when absent.
+ * Otherwise exits 0 cleanly using committed `site/src/data/*.json` snapshots.
  */
 
 import fs from 'node:fs';
@@ -13,18 +16,29 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
-const REGISTRY_PATH = path.join(REPO_ROOT, 'foundation', 'generated', 'registry.yaml');
 const INGEST_SCRIPT = path.join(__dirname, 'ingest_data.mjs');
 
-const sources = [REGISTRY_PATH, ...['platonic-manifolds/papers', 'coherence-compression/papers',
-  'geometry-of-consciousness/GEOMETRY_OF_CONSCIOUSNESS.md'].map(rel => path.join(REPO_ROOT, rel))];
+const requiredSources = [
+  ['foundation/generated/registry.yaml', path.join(REPO_ROOT, 'foundation', 'generated', 'registry.yaml')],
+  ['platonic-manifolds/papers', path.join(REPO_ROOT, 'platonic-manifolds', 'papers')],
+];
+const optionalSources = [
+  ['coherence-compression/papers', path.join(REPO_ROOT, 'coherence-compression', 'papers')],
+  ['geometry-of-consciousness/GEOMETRY_OF_CONSCIOUSNESS.md', path.join(REPO_ROOT, 'geometry-of-consciousness', 'GEOMETRY_OF_CONSCIOUSNESS.md')],
+];
+const missingRequired = requiredSources.filter(([, file]) => !fs.existsSync(file)).map(([label]) => label);
 
-if (sources.every(file => fs.existsSync(file))) {
-  console.log('[sync:auto] Submodules detected (foundation/generated/registry.yaml); syncing live data...');
+if (missingRequired.length === 0) {
+  console.log('[sync:auto] Public submodules detected (foundation + platonic-manifolds); syncing live data...');
+  for (const [label, file] of optionalSources) {
+    if (!fs.existsSync(file)) {
+      console.log(`[sync:auto] Optional private source absent (${label}); preserving its committed snapshot records.`);
+    }
+  }
   execFileSync(process.execPath, [INGEST_SCRIPT, '--submodules-only'], {
     cwd: REPO_ROOT,
     stdio: 'inherit',
   });
 } else {
-  console.log('[sync:auto] Incomplete or missing submodule checkout; using committed site/src/data/*.json snapshots.');
+  console.log(`[sync:auto] Missing required public input(s): ${missingRequired.join(', ')}; using committed site/src/data/*.json snapshots.`);
 }

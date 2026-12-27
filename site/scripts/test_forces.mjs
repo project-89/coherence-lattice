@@ -48,6 +48,8 @@ test('three reported gaps recompute and both curves end at their smallest sample
   close(spread(data.alternative.endpoint),data.alternative.spread);
   assert.deepEqual([data.standard,data.extended,data.alternative].map(s=>s.spread.toFixed(2)),['3.14','0.62','2.01']);
 });
-test('archived inputs match the published data',{skip:!data.sources.every(s=>existsSync(new URL('../../'+s.path,import.meta.url)))},()=>{
+test('archived inputs match the published data',()=>{
+  const missing=data.sources.map(s=>s.path).filter(path=>!existsSync(new URL('../../'+path,import.meta.url)));
+  assert.ok(missing.length===0,'Missing pinned Foundation source files: '+missing.join(', ')+'. Run "make init-all" (or "make init-platonic") from the repository root to initialize the foundation submodule, then rerun this test.');
   assert.deepEqual(extract(),data);
 });

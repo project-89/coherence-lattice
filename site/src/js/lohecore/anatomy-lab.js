@@ -510,7 +510,7 @@ wireEquation('eq-anatomy-writeback');
       ctx.font = '10px "SF Mono", monospace';
       ctx.fillText(`Bars: mean ||x_l|| (${rows[0].mean_x_norm.toFixed(1)} → ${rows[rows.length - 1].mean_x_norm.toFixed(1)})`, px + 12, py + 18);
       ctx.fillStyle = palette.purple;
-      ctx.fillText('Dots: tangential share (>96% across depth)', px + 12, py + 34);
+      ctx.fillText('Dots: tangential share (median 0.972; min 0.689 at L35; 10/36 <=0.96; not >96%)', px + 12, py + 34);
     } else {
       // Sphere geometry AUC comparison bars (M1 vs demoted radial cosine)
       ctx.fillText('M1 AUC: Relative Norm vs. Demoted Radial Cosine', px + 8, py - 10);
@@ -519,8 +519,8 @@ wireEquation('eq-anatomy-writeback');
       const bars = [
         { label: 'SmolLM2 Δθ (M1)', val: smMetrics?.dtheta?.roc_auc ?? 0.900, col: palette.green },
         { label: 'SmolLM2 ||w||/||x||', val: smMetrics?.rel_write_norm?.roc_auc ?? 0.897, col: palette.blue },
-        { label: 'Qwen3 Δθ (M1)', val: qwMetrics?.dtheta?.roc_auc ?? 0.755, col: palette.green },
-        { label: 'Qwen3 ||w||/||x||', val: qwMetrics?.rel_write_norm?.roc_auc ?? 0.757, col: palette.blue },
+        { label: 'Qwen3 Δθ (M1, top-10% WikiText)', val: qwMetrics?.dtheta?.roc_auc ?? 0.755, col: palette.green },
+        { label: 'Qwen3 ||w||/||x|| (top-10% WikiText)', val: qwMetrics?.rel_write_norm?.roc_auc ?? 0.757, col: palette.blue },
         { label: 'Qwen3 ||w|| raw', val: qwMetrics?.w_norm?.roc_auc ?? 0.706, col: palette.orange },
         { label: 'Demoted signed cos', val: qwMetrics?.signed_cos_rad?.roc_auc ?? 0.496, col: palette.burgundy },
       ];

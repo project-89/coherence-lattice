@@ -24,6 +24,18 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -43,6 +55,10 @@
       cursor: grab;
     }
     #viewport:active { cursor: grabbing; }
+    #viewport:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
 
     /* Top Header Pill */
     .topbar {
@@ -374,6 +390,10 @@
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(56, 189, 248, 0.25));
       border-color: var(--accent);
     }
+    .action-btn:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     /* Bottom Legend / Camera HUD */
     .bottom-hud {
@@ -472,12 +492,18 @@
   </style>
 </head>
 <body>
-  <canvas id="viewport"></canvas>
+<main id="main">
+  <p id="viewerHelp" class="sr-only">Interactive 3D metamaterial viewer. Use Arrow keys to orbit, Shift plus Arrow keys to pan, plus and minus to zoom, and Home or R to reset the view. Other controls for models, shaders, geodesic rays, slicing, and STL export are in the inspector panel.</p>
+  <div id="viewerStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <canvas id="viewport" tabindex="0" role="application" aria-label="Interactive 3D metamaterial viewer" aria-describedby="viewerHelp">
+    Interactive 3D viewer of the Zero-Kleinman Diamond Analog-GR metamaterial. Use Arrow keys to orbit, Shift plus Arrow keys to pan, plus and minus to zoom, and Home or R to reset the view.
+  </canvas>
 
   <div class="topbar">
     <div class="brand">
       <a class="portal-back-link" href="../../learn/04-native-in-the-universe.html" aria-label="Return to Coherence Lattice Lesson 04">&larr; Coherence Lattice</a>
-      <div class="brand-badge">◇GR</div>
+      <div class="brand-badge" aria-hidden="true">◇GR</div>
       <div style="min-width:0">
         <h1>Zero-Kleinman Diamond Analog-GR Metamaterial</h1>
         <div class="sub">EXP-LP-025 · 4 NN + 6 NNN (50/50) · Module 37 · Watertight 2-Manifold STL</div>
@@ -495,7 +521,7 @@
       <div class="section">
         <div class="section-title">
           <span>1. STL Hardware Kit (4 Parts)</span>
-          <button class="mini-close" id="collapseBtn" title="Hide panel">Hide ▸</button>
+          <button type="button" class="mini-close" id="collapseBtn" title="Hide panel" aria-label="Hide inspector panel" aria-controls="sidebar" aria-expanded="true">Hide ▸</button>
         </div>
         <div class="model-grid" id="modelList"></div>
       </div>
@@ -506,21 +532,21 @@
           <span style="color:var(--muted);font-weight:400">WebGL2</span>
         </div>
         <div class="btn-row" id="shaderButtons">
-          <button class="chip-btn active" data-shader="metric">Metric n(r)</button>
-          <button class="chip-btn" data-shader="pa12">SLS PA12</button>
-          <button class="chip-btn" data-shader="resin">SLA Resin</button>
-          <button class="chip-btn" data-shader="titanium">Titanium</button>
-          <button class="chip-btn" data-shader="xray">X-Ray</button>
-          <button class="chip-btn" data-shader="normal">Normals</button>
+          <button type="button" class="chip-btn active" data-shader="metric" aria-pressed="true">Metric n(r)</button>
+          <button type="button" class="chip-btn" data-shader="pa12" aria-pressed="false">SLS PA12</button>
+          <button type="button" class="chip-btn" data-shader="resin" aria-pressed="false">SLA Resin</button>
+          <button type="button" class="chip-btn" data-shader="titanium" aria-pressed="false">Titanium</button>
+          <button type="button" class="chip-btn" data-shader="xray" aria-pressed="false">X-Ray</button>
+          <button type="button" class="chip-btn" data-shader="normal" aria-pressed="false">Normals</button>
         </div>
-        <div class="toggle-line" style="margin-top:8px">
+        <label class="toggle-line" for="chkSpin" style="margin-top:8px">
           <span>Auto-Rotate Specimen</span>
           <input type="checkbox" id="chkSpin" checked />
-        </div>
-        <div class="toggle-line">
-          <span>Show 3D Coordinate Axes & Box</span>
+        </label>
+        <label class="toggle-line" for="chkBox">
+          <span>Show 3D Coordinate Axes &amp; Box</span>
           <input type="checkbox" id="chkBox" checked />
-        </div>
+        </label>
       </div>
 
       <div class="section">
@@ -528,22 +554,22 @@
           <span>3. Live RK4 Analog-GR Geodesics</span>
           <span style="color:var(--accent2)" id="peakDeflTag">44.3° peak</span>
         </div>
-        <div class="toggle-line">
+        <label class="toggle-line" for="chkRaysGR">
           <span>Einstein GR Rays (γ = +1, n = e²Φ)</span>
           <input type="checkbox" id="chkRaysGR" checked />
-        </div>
-        <div class="toggle-line">
+        </label>
+        <label class="toggle-line" for="chkRaysNewt">
           <span>Newtonian Rays (γ = 0, n = eΦ)</span>
           <input type="checkbox" id="chkRaysNewt" checked />
-        </div>
-        <div class="toggle-line">
+        </label>
+        <label class="toggle-line" for="chkRaysWeyl">
           <span>Weyl Conformal (γ = −1, 0° stealth)</span>
           <input type="checkbox" id="chkRaysWeyl" />
-        </div>
-        <div class="toggle-line">
+        </label>
+        <label class="toggle-line" for="chkPulses">
           <span>Animate Wavepacket Pulses</span>
           <input type="checkbox" id="chkPulses" checked />
-        </div>
+        </label>
       </div>
 
       <div class="section">
@@ -552,15 +578,16 @@
           <span id="sliceVal" style="color:var(--text)">100%</span>
         </div>
         <div class="btn-row">
-          <button class="chip-btn active" data-axis="2">Z-Slice</button>
-          <button class="chip-btn" data-axis="1">Y-Slice</button>
-          <button class="chip-btn" data-axis="0">X-Slice</button>
+          <button type="button" class="chip-btn active" data-axis="2" aria-pressed="true">Z-Slice</button>
+          <button type="button" class="chip-btn" data-axis="1" aria-pressed="false">Y-Slice</button>
+          <button type="button" class="chip-btn" data-axis="0" aria-pressed="false">X-Slice</button>
         </div>
-        <input type="range" id="sliceRange" min="0" max="100" value="100" step="0.5" />
+        <label class="sr-only" for="sliceRange">Cross-section slice position (percent)</label>
+        <input type="range" id="sliceRange" min="0" max="100" value="100" step="0.5" aria-valuetext="100%" />
         <div class="btn-row" style="margin-top:8px">
-          <button class="chip-btn" id="viewIso">Iso</button>
-          <button class="chip-btn" id="view111">[111] Axis</button>
-          <button class="chip-btn" id="viewCore">Core Cut</button>
+          <button type="button" class="chip-btn" id="viewIso">Iso</button>
+          <button type="button" class="chip-btn" id="view111">[111] Axis</button>
+          <button type="button" class="chip-btn" id="viewCore">Core Cut</button>
         </div>
       </div>
 
@@ -580,24 +607,25 @@
         <button type="button" class="action-btn" id="downloadBtn">⬇ Download Active Binary .STL</button>
         <label class="action-btn" style="margin-top:7px;border-color:rgba(148,163,184,0.3);background:rgba(15,23,42,0.72);color:var(--muted)">
           📂 Load Local .STL File
-          <input type="file" id="fileInput" accept=".stl" style="display:none" />
+          <input class="sr-only" type="file" id="fileInput" accept=".stl" aria-label="Load local STL file" />
         </label>
       </div>
     </div>
   </aside>
-  <button id="toggleSidebarBtn">◂ Inspector</button>
+  <button type="button" id="toggleSidebarBtn" aria-label="Show inspector panel" aria-controls="sidebar" aria-expanded="false">◂ Inspector</button>
 
   <div class="bottom-hud">
-    <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>Einstein GR (γ=+1 · 44.3° · +11.0 mm)</span>
-    <span class="legend-item"><span class="dot" style="background:#38bdf8"></span>Newtonian (γ=0 · 23.9° · +5.9 mm)</span>
-    <span class="legend-item"><span class="dot" style="background:#34d399"></span>Weyl (γ=−1 · 0.0°)</span>
-    <span style="margin-left:auto;font-family:var(--mono);font-size:10.5px">Drag: Orbit · Shift+Drag / Right: Pan · Scroll: Zoom</span>
+    <span class="legend-item"><span class="dot" style="background:#f59e0b" aria-hidden="true"></span>Einstein GR (γ=+1 · 44.3° · +11.0 mm)</span>
+    <span class="legend-item"><span class="dot" style="background:#38bdf8" aria-hidden="true"></span>Newtonian (γ=0 · 23.9° · +5.9 mm)</span>
+    <span class="legend-item"><span class="dot" style="background:#34d399" aria-hidden="true"></span>Weyl (γ=−1 · 0.0°)</span>
+    <span style="margin-left:auto;font-family:var(--mono);font-size:10.5px">Drag: Orbit · Shift+Drag / Right: Pan · Scroll: Zoom · Arrows: Orbit · Shift+Arrows: Pan · +/−: Zoom · Home: Reset</span>
   </div>
 
-  <div id="loader">
-    <div class="spinner"></div>
+  <div id="loader" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
     <div id="loaderText">Loading binary STL mesh…</div>
   </div>
+</main>
 
 <script>
 (() => {
@@ -1528,10 +1556,12 @@
     if (state.meshCache.has(model.id)) {
       uploadMesh(state.meshCache.get(model.id));
       loader.classList.add('hidden');
+      loader.setAttribute('aria-hidden', 'true');
       return;
     }
 
     loader.classList.remove('hidden');
+    loader.removeAttribute('aria-hidden');
     loaderText.textContent = `Synthesizing ${model.short} (EXP-LP-025 2-manifold geometry)…`;
     await new Promise(r => requestAnimationFrame(r));
     try {
@@ -1539,6 +1569,7 @@
       state.meshCache.set(model.id, mesh);
       uploadMesh(mesh);
       loader.classList.add('hidden');
+      loader.setAttribute('aria-hidden', 'true');
     } catch (err) {
       loaderText.textContent = `Could not generate ${model.file} (${err.message}). Use "Load Local .STL File" in the right panel.`;
     }
@@ -1546,7 +1577,9 @@
 
   function renderUIForModel(model) {
     document.querySelectorAll('.model-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.id === model.id);
+      const on = b.dataset.id === model.id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
     });
     document.getElementById('badgeMetric').textContent = model.tag;
     document.getElementById('peakDeflTag').textContent = model.isLens ? '44.3° peak' : '0.0° flat';
@@ -1570,8 +1603,10 @@
   const modelListEl = document.getElementById('modelList');
   MODELS.forEach(m => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'model-btn';
     btn.dataset.id = m.id;
+    btn.setAttribute('aria-pressed', 'false');
     btn.innerHTML = `
       <div class="m-top"><span>${m.short}</span><span class="m-tag">${m.tag}</span></div>
       <div class="m-desc">${m.desc}</div>
@@ -1584,8 +1619,11 @@
   const SHADER_MAP = { metric: 0, pa12: 1, resin: 2, titanium: 3, xray: 4, normal: 5 };
   document.querySelectorAll('#shaderButtons .chip-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('#shaderButtons .chip-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('#shaderButtons .chip-btn').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       state.shaderMode = SHADER_MAP[btn.dataset.shader];
     });
   });
@@ -1599,25 +1637,36 @@
 
   document.querySelectorAll('[data-axis]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-axis]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('[data-axis]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       state.clipAxis = parseInt(btn.dataset.axis, 10);
     });
   });
 
   const sliceRange = document.getElementById('sliceRange');
   const sliceVal = document.getElementById('sliceVal');
-  sliceRange.addEventListener('input', () => {
-    const pct = parseFloat(sliceRange.value);
+  function updateSlice(pct) {
     state.clipFrac = pct / 100.0;
+    sliceRange.value = pct;
     sliceVal.textContent = `${pct.toFixed(0)}%`;
+    sliceRange.setAttribute('aria-valuetext', `${pct.toFixed(0)}%`);
+  }
+  sliceRange.addEventListener('input', () => {
+    updateSlice(parseFloat(sliceRange.value));
   });
 
-  document.getElementById('viewIso').addEventListener('click', () => {
+  function resetCameraView() {
     state.yaw = 0.62; state.pitch = 0.42; state.spinAngle = 0.25;
-    state.clipFrac = 1.0; sliceRange.value = 100; sliceVal.textContent = '100%';
+    updateSlice(100);
     if (state.mesh) state.dist = state.mesh.span * 2.28;
     state.target = [0, 0, 0];
+  }
+
+  document.getElementById('viewIso').addEventListener('click', () => {
+    resetCameraView();
   });
   document.getElementById('view111').addEventListener('click', () => {
     state.yaw = Math.PI / 4; state.pitch = Math.atan(1 / Math.SQRT2); state.spinAngle = 0;
@@ -1625,16 +1674,29 @@
   });
   document.getElementById('viewCore').addEventListener('click', () => {
     state.clipAxis = 2;
-    document.querySelectorAll('[data-axis]').forEach(b => b.classList.toggle('active', b.dataset.axis === '2'));
-    state.clipFrac = 0.52; sliceRange.value = 52; sliceVal.textContent = '52%';
+    document.querySelectorAll('[data-axis]').forEach(b => {
+      const on = b.dataset.axis === '2';
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    updateSlice(52);
     state.yaw = 0.35; state.pitch = 0.85; state.spinAngle = 0;
     state.autoSpin = false; document.getElementById('chkSpin').checked = false;
     if (state.mesh) state.dist = state.mesh.span * 1.48;
   });
 
   const sidebar = document.getElementById('sidebar');
-  document.getElementById('collapseBtn').addEventListener('click', () => sidebar.classList.add('collapsed'));
-  document.getElementById('toggleSidebarBtn').addEventListener('click', () => sidebar.classList.remove('collapsed'));
+  const collapseBtn = document.getElementById('collapseBtn');
+  const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+  function setSidebarCollapsed(collapsed) {
+    sidebar.classList.toggle('collapsed', collapsed);
+    sidebar.inert = collapsed;
+    collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    toggleSidebarBtn.setAttribute('aria-expanded', String(!collapsed));
+    (collapsed ? toggleSidebarBtn : collapseBtn).focus();
+  }
+  collapseBtn.addEventListener('click', () => setSidebarCollapsed(true));
+  toggleSidebarBtn.addEventListener('click', () => setSidebarCollapsed(false));
 
   document.getElementById('downloadBtn').addEventListener('click', e => {
     if (!state.mesh) { e.preventDefault(); return; }
@@ -1667,13 +1729,16 @@
     };
     renderUIForModel(state.activeModel);
     uploadMesh(mesh);
-    document.getElementById('loader').classList.add('hidden');
+    const loaderEl = document.getElementById('loader');
+    loaderEl.classList.add('hidden');
+    loaderEl.setAttribute('aria-hidden', 'true');
   });
 
   // --- Pointer Orbit / Pan / Zoom ---
   let dragging = false, panMode = false, lastX = 0, lastY = 0;
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('pointerdown', e => {
+    canvas.focus({ preventScroll: true });
     dragging = true;
     panMode = (e.button === 2) || e.shiftKey;
     lastX = e.clientX; lastY = e.clientY;
@@ -1703,6 +1768,58 @@
     const f = Math.exp(e.deltaY * 0.0012);
     state.dist = Math.max(18, Math.min(480, state.dist * f));
   }, { passive: false });
+
+  // --- Keyboard Orbit / Pan / Zoom ---
+  const viewerStatus = document.getElementById('viewerStatus');
+  function announceView() {
+    if (!viewerStatus) return;
+    const yawDeg = Math.round(state.yaw * 180 / Math.PI);
+    const pitchDeg = Math.round(state.pitch * 180 / Math.PI);
+    viewerStatus.textContent = `View yaw ${yawDeg} degrees, pitch ${pitchDeg} degrees, distance ${Math.round(state.dist)}.`;
+  }
+  canvas.addEventListener('keydown', e => {
+    const orbitStep = 0.08;
+    const panStep = Math.max(2, state.dist * 0.04);
+    const rightX = Math.cos(state.yaw);
+    const rightZ = -Math.sin(state.yaw);
+    let handled = true;
+    switch (e.key) {
+      case 'ArrowLeft':
+        if (e.shiftKey) { state.target[0] -= rightX * panStep; state.target[2] -= rightZ * panStep; }
+        else { state.yaw -= orbitStep; }
+        break;
+      case 'ArrowRight':
+        if (e.shiftKey) { state.target[0] += rightX * panStep; state.target[2] += rightZ * panStep; }
+        else { state.yaw += orbitStep; }
+        break;
+      case 'ArrowUp':
+        if (e.shiftKey) { state.target[1] += panStep; }
+        else { state.pitch = Math.max(-1.48, Math.min(1.48, state.pitch + orbitStep)); }
+        break;
+      case 'ArrowDown':
+        if (e.shiftKey) { state.target[1] -= panStep; }
+        else { state.pitch = Math.max(-1.48, Math.min(1.48, state.pitch - orbitStep)); }
+        break;
+      case '+':
+      case '=':
+        state.dist = Math.max(18, state.dist * 0.9);
+        break;
+      case '-':
+      case '_':
+        state.dist = Math.min(480, state.dist * 1.1);
+        break;
+      case 'Home':
+      case 'r':
+      case 'R':
+        resetCameraView();
+        break;
+      default:
+        handled = false;
+    }
+    if (!handled) return;
+    e.preventDefault();
+    announceView();
+  });
 
   // --- Render Loop ---
   function resize() {

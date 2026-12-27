@@ -19,6 +19,9 @@ import {
   EPISTEMIC_CLAIM_UNIT_CASES,
   GROUND_TRUTH_METRICS,
   HONEST_DISCLOSURES,
+  findStaleClaimHits,
+  auditClosureState,
+  archiveAuditIssues,
 } from './lib/tiers/tier4.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -260,6 +263,40 @@ function runFramingUnitChecks() {
     });
   });
 
+  // Stale-claim and archive-closure regression units. The first string is the
+  // exact Paper 07 historical-correction notice; the second is a live claim.
+  const jhepNotice = "Earlier public text described '4 independent PRD/JHEP panels'. They were four internal claude-fable-5-2 AI panel runs on the 172-page version; the published PDF is 175 pages and no panel transcripts or receipts are included in the public archive. They are not journal peer review or journal acceptance.";
+  const liveJhep = 'The manuscript claims 4 independent PRD/JHEP panels reviewed the result.';
+  checks.push({
+    name: 'stale-claim-jhep-honest-correction-exemption',
+    passed: findStaleClaimHits(jhepNotice, 'notice').length === 0
+      && findStaleClaimHits(liveJhep, 'live').includes('live:stale-jhep'),
+    detail: `honest=${JSON.stringify(findStaleClaimHits(jhepNotice, 'notice'))}, live=${JSON.stringify(findStaleClaimHits(liveJhep, 'live'))}`,
+  });
+
+  const closureOpen = auditClosureState({ closure: 'open' });
+  const closureRemediated = auditClosureState({ closure: 'remediated' });
+  checks.push({
+    name: 'archive-closure-explicit-value-validation',
+    passed: closureOpen.present && !closureOpen.valid && !closureOpen.closed
+      && closureRemediated.present && closureRemediated.valid && closureRemediated.closed,
+    detail: `open=${JSON.stringify(closureOpen)}, remediated=${JSON.stringify(closureRemediated)}`,
+  });
+
+  const outOfOrder = archiveAuditIssues({
+    slug: 'unit-out-of-order',
+    evidence_tiers: ['PRELIMINARY / EXPLORATORY'],
+    archiveAudits: [
+      { date: '2026-12-09', verdict: 'NO-GO — blockers', status: 'blocking', kind: 'automated-model-audit', independence: 'internal', model: 'fixture', provenance: 'fixture', prompt_note: 'fixture', hash_status: 'not-recorded' },
+      { date: '2026-11-27', verdict: 'PASS', status: 'cleared', kind: 'automated-model-audit', independence: 'internal', model: 'fixture', provenance: 'fixture', prompt_note: 'fixture', hash_status: 'not-recorded' },
+    ],
+  });
+  checks.push({
+    name: 'archive-audit-chronological-out-of-order-blocker',
+    passed: outOfOrder.some((e) => e.includes('unresolved blocking audit after chronological ordering')),
+    detail: JSON.stringify(outOfOrder),
+  });
+
   return checks;
 }
 
@@ -389,7 +426,7 @@ async function main() {
           ...options,
           tiers: [1, 2, 3, 4],
           smoke: true,
-          skipData: true,
+          skipData: false,
           skipGit: true,
           allowExternal: false,
           skipFraming: false,
@@ -414,6 +451,30 @@ async function main() {
           name: 'ground-truth-M01_R0_BKT',
           detailIncludes: 'erratum detected',
           desc: 'R0 = 0.2975 erratum detected directly',
+        },
+        {
+          tier: 4,
+          name: 'schema-papers_catalog.json',
+          detailIncludes: 'archive-out-of-order',
+          desc: 'out-of-order archive dates caught with chronological latest blocker',
+        },
+        {
+          tier: 4,
+          name: 'schema-papers_catalog.json',
+          detailIncludes: 'archive-closure-open',
+          desc: 'archive audit closure:"open" rejected',
+        },
+        {
+          tier: 4,
+          name: 'schema-papers_catalog.json',
+          detailIncludes: 'archive-unresolved-blocker',
+          desc: 'unresolved blocking archive audit caught',
+        },
+        {
+          tier: 4,
+          name: 'schema-lohecore_compression.json',
+          detailIncludes: 'p_holm label does not match',
+          desc: 'Gate 19C mismatched p_holm label caught',
         },
       ];
 

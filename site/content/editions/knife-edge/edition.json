@@ -9,17 +9,44 @@
     {
       "role": "document",
       "file": "paper.md",
-      "bytes": 36497,
-      "sha256": "7066ea8410f95c8ec2754bc4109218ae8286c629581c334ce24f217d0f28c8eb",
+      "bytes": 39821,
+      "sha256": "4709e980580f9cbf87143124ffa70567e8b73bc56ac3a37cd391e16f2f865468",
       "path": "papers/knife_edge/paper.md"
     }
   ],
+  "editorial": {
+    "status_label": "UNRESOLVED / LIMITED NEGATIVE — INTERNAL REVIEW ALLEGES DEFECTIVE PIPELINE; NOT INDEPENDENTLY PEER REVIEWED",
+    "status_class": "hypothesis",
+    "private_source": true,
+    "notices": [
+      {
+        "heading": "Errata: internal review rates the knife-edge pipeline NOT USEFUL / probably defective",
+        "body": "The internal review dated 2026-09-22 (foundation/docs/reviews/external_review_2026-09-22/compression/VALUE_INVENTORY.md:451-453 and COMPRESSION_REVIEW.md claim C18) rates the knife-edge pipeline NOT USEFUL and \"probably defective\", notes there is no g=1 identity control, reports that the dose was one of 10 global KV heads with disagreeing margin figures, and recommends shelving the paper. Public validation evidence is limited: n=26 (20 positive / 6 negative), differential-probe AUC 0.6167 with bootstrap CI about [0.32, 0.89], design-declared REFUTED probability about 27% even if true AUC=0.80, free-confidence AUC 0.742 beating the probe, mathematically degenerate G3, classifier-contingent R4/R5, only four clean resistant samples, and no completed cross-model replication (the §5.1 Qwen3-8B attempt has a dose confound). The public archive exposes only paper.md; out/cloud_runs receipts and pre-registration files are private and unavailable. Claims of \"11 Refuted\" and \"Detection ≡ Shadow Decode\" are withdrawn; this edition is an unresolved limited negative, not a verified falsification. paper.md is preserved with an appended Errata section and its extraction wrapper residue removed; files[0].bytes and files[0].sha256 reflect these editorial bytes."
+      },
+      {
+        "heading": "Numerical and citation errata in the preserved archived body (C7)",
+        "body": "The archived paper.md retains its original body, including s9/s14 annotations and citation flags, and discloses them in its appended Errata: (a) the claimed frac@k local doubling exponent 0.64 is not derivable from the quoted four points (recomputed successive slopes about 0.516/0.292/0.250, overall ≈0.44; use the no-knee formulation only); (b) the internal audit flags an s9 versus s14 mislabel in the G4/Figure 2 most-damaged-sample annotation, to be verified against the private artifact; (c) the 77% damage rate is the full 26-sample probe-position flip rate (20/26), not the six-repair set (6/6) or the four clean knife-edge samples; (d) citation flags in the References remain unresolved: Deja Vu arXiv ID, SpectralQuant and TriAttention repository attributions, and Turney author/year/venue. These caveats do not change the unresolved limited-negative status; paper.md bytes and its edition sha256 are unchanged."
+      },
+      {
+        "heading": "Archived figure captions remain TODO placeholders",
+        "body": "The archived paper.md retains four Figure captions marked (TODO), each referencing private out/cloud_runs/... receipt artifacts. No figure images or raw receipts are included in the public archive."
+      },
+      {
+        "heading": "Only paper.md is in the public archive",
+        "body": "This edition exposes only paper.md. The source repository project-89/coherence-compression is private, so figures, experimental receipts, and reproduction artifacts are unavailable to the public."
+      },
+      {
+        "heading": "Lean-support badge corrected",
+        "body": "The core-equation badge now reads “1 SUPPORTING LEAN LEMMA” in curated paper 05, matching lean_decls; that declaration (Foundation.Rung0.contraction_depth_le_log) is an external supporting lemma, not a paper-specific Lean proof (0 paper-specific Lean nodes)."
+      }
+    ]
+  },
   "archive": {
-    "kind": "Falsification report",
+    "kind": "Reported negative (unresolved)",
     "version": "v1.0",
     "date": "2026-11",
     "credit": "Project 89",
     "license": "CC-BY-4.0",
-    "limitation": "An apparently faithful average can conceal a changed decision. The report tests one model and a particular family of compression rules."
+    "limitation": "A reported scoped negative on one model and one compression family; an internal review rates the pipeline NOT USEFUL and probably defective, with no g=1 identity control."
   }
 }

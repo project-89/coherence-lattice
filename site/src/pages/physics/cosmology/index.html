@@ -27,6 +27,11 @@
 
 <p class="lead">Picture two teams drawing on the same mass scale. One marks where a proposed particle could account for the dark matter and the calculation stays reliable. The other marks what a detector could have missed. We need a place where the marks overlap.</p>
 
+<div class="archive-banner" role="note" aria-label="Editorial update: Paper 07D supersedes the Paper 07A gauge-unification headline">
+  <span class="archive-banner-kicker">Editorial update &middot; Paper 07D supersedes the Paper 07A gauge closure</span>
+  <p><strong>Current gauge sector &mdash; Paper 07D closure:</strong> Paper 07D retires the tuned Witness-B desert to baseline $S_0$ and gives the initial zero-Witness-B flat $N_5=9$ $S_{3b}$ range $\alpha_{\mathrm{EM}}^{-1}(0)=125.37\text{--}143.38$ with 10.83% uniform-CODATA UV-inclusive systematics at $\xi=17.66$ (10.23% slab-level; 10.54% local UV-inclusive / 9.93% local slab-level; at $\xi=13.39$ up to 12.33% TI / 12.38% 1L, worst tested point 12.38%; INSIDE_SYSTEMATICS). Later EXP-LP-087–091 closes this $S_{3b}$ $1.74\%$ triangle / $\sim2\%$ $\sin^2\theta_W$ offset at zero tuned scales: two-component fixed point $M_{\mathrm{PQ}}^{\mathrm{cont}}=1.112\times10^{12}\,\mathrm{GeV}$ (continuum FP $\alpha_{\mathrm{EM}}^{-1}=136.47$ [$-0.41\%$], $\alpha_s=0.1231$, $\tau_p=7.62\times10^{36}\,\mathrm{yr}$), $S_{3c}$ (LiveHN spread $0.164\%$, $\tau_p^{\mathrm{live}}=1.29\times10^{35}\,\mathrm{yr}$ in Hyper-K reach) and $S_{3d}$ (NoOrb $0.151\%$) hitting the top-down crossing $\alpha_{\mathrm{EM}}^{-1}(0)=137.036$ ($S_{3c}$: $\sin^2\theta_W=0.23110$, $\alpha_s=0.1176$; $S_{3d}$: $0.23062$, $0.1171$). Pure4D hits a QCD Landau pole at $\xi=13.39$ and drifts through $\xi=17.66$; Full5D/Coord5D select Cold SU(5); $5.80$ is a benchmark $\rho_4=a_4/\ell_{\mathrm{Pl}}$ input, not a derived Voronoi ratio; exact $N_f=6$ 5D HMC is performed. Older $130.9\text{--}147.1$ / Witness-B-desert / Pure-4D-survival statements are historical Paper 07A leading-order results. Post-EXP-LP-090 quadrature rows are derived from raw EXP-LP-090 shifts, with no stored 7.56/10.83/10.54/12.33 fields (arithmetic reproduces 10.825%/10.536%); supplemental_audit_07d.json Part D ends pre-090. <a href="{{ROOT}}/papers/07d-living-gauge-unification-closure/">Read Paper 07D &rarr;</a></p>
+</div>
+
 <figure class="interactive-panel" id="compare-cosmology" data-evidence="cosmology">
   <h2>Can you find a mass that works for both?</h2>
   <p>Move the vertical marker along the same 0–40 TeV scale on both strips. TeV is a unit of energy used here to express particle mass. The second strip continues beyond the right edge. Its starting point is a limit for this particular model.</p>
@@ -73,12 +78,12 @@
   <h2 id="cosmo-genesis">1. What could set off the early expansion?</h2>
   <p>The first part proposes an initial shape. The second asks what kind of expansion could leave the small variations seen in the oldest light. Matching those variations would still leave several possible beginnings.</p>
   <p>
-    Replacing the classical FRW initial singularity with a smooth Euclidean $4$-hemisphere $S^4_+$ ($a_E(\tau) = R\sin(\tau/R)$, $a_E(0) = 0, a_E'(0) = 1, a_E''(0) = 0$) glues with exact $C^1$ continuity at the equator onto Lorentzian de Sitter expansion $a_L(t) = R\cosh(t/R)$ (Module <code>57</code>, <code>EXP-LP-055</code>). Combining Gibbons&ndash;Hawking horizon entropy $S_{\text{dS}} = 8\pi^2 \bar{M}_{\text{Pl}}^2/H^2$ with the tensor spectrum yields the exact universal law $S_{\text{dS}} \cdot A_s \cdot r = 16$ ($S_{\text{dS}} = 2.175\times 10^{12}$ on the plateau). Note that the late-time dark-energy scalar $K_{\mathrm{DE}}$ is kept explicitly distinct from the early-universe inflaton $K$, with their UV relation left open.
+    Replacing the classical FRW initial singularity with a smooth Euclidean $4$-hemisphere $S^4_+$ ($a_E(\tau) = R\sin(\tau/R)$, $a_E(0) = 0, a_E'(0) = 1, a_E''(0) = 0$) glues with exact $C^1$ continuity at the equator onto Lorentzian de Sitter expansion $a_L(t) = R\cosh(t/R)$ (Module <code>57</code>, <code>EXP-LP-055</code>). Combining Gibbons&ndash;Hawking horizon entropy $S_{\text{dS}} = 8\pi^2 \bar{M}_{\text{Pl}}^2/H^2$ with the tensor spectrum yields the exact universal law $S_{\text{dS}} \cdot A_s \cdot r = 16$ (the historic Witness-B $N_*=55$ reference $r=0.003504$ gives $S_{\text{dS}} = 2.175\times 10^{12}$, while the current $r=0.00377\text{--}0.00388$ range gives $\approx1.96\text{--}2.02\times 10^{12}$). Note that the late-time dark-energy scalar $K_{\mathrm{DE}}$ is kept explicitly distinct from the early-universe inflaton $K$, with their UV relation left open.
   </p>
 
   <div class="equation-block" id="eq-cosmo-inflation">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Modules 57, 61 &amp; 64</span>
+      <span class="status-pill proven">LEAN 4 CONDITIONAL THEOREM (formal only) · Physical framework: open proposal &middot; Modules 57, 61 &amp; 64</span>
     </div>
     $$
     \begin{aligned}
@@ -89,7 +94,7 @@
     <div class="eq-detail"></div>
     <div class="eq-howitworks">
       <span class="label">Honest Sakharov $R^2$ No-Go &amp; Metric Unitarity</span>
-      Module <code>61</code> first rules out minimal 1-loop Sakharov induced $R^2$ inflation directly (matching Planck $A_s$ requires $N_{\text{eff}} = 1.106\times 10^{12}$, Module 61 floor $\gt 9.87\times 10^{11}$, exceeding Witness B&rsquo;s $\sim 838$ bulk species by $\gt 5\times 10^8\times$). Instead, a posited conformal-kinetic coupling $\Omega(K) = 1 + \xi_K^{\mathrm{UV}} F_{\text{Bessel}}(K)$ clears the conservative Metric unitarity boundary (with $\xi_K^{\mathrm{UV}} \in [10, 30]$ delivering $10\times\text{--}30\times$ Metric margin vs. $1.445\times$ at the earlier $\xi_K = 212.83$ benchmark). Post-inflation reheating reaches $T_{\text{reh}}^{\text{inf}} = 2.93\times 10^9\text{--}1.06\times 10^{10}\,\text{GeV} \gg T_c' \approx 5.02\,\text{TeV}$, ensuring an initially melted $K = 0$ $\mathrm{AdS}_5$ black-brane phase.
+      Module <code>61</code> first rules out minimal 1-loop Sakharov induced $R^2$ inflation directly (matching Planck $A_s$ at the consistent horizon-exit log $\ln(\bar{M}_{\mathrm{Pl}}^2/H_*^2)\approx24.0$ requires $N_{\text{eff}}\approx5.3\times 10^{11}$; earlier Module 61 / EXP-LP-059 certificates evaluated the log at $\ln 10^5=11.513$, giving $9.87\times 10^{11}$ and $1.106\times 10^{12}$, a factor $\sim2$ high; even the consistent floor exceeds the archived Witness-B baseline&rsquo;s $\sim 838$ bulk species (retired to baseline $S_0$ in Paper 07D) by $\gt 6\times 10^8\times$). Instead, a posited conformal-kinetic coupling $\Omega(K) = 1 + \xi_K^{\mathrm{UV}} F_{\text{Bessel}}(K)$ clears the conservative Metric unitarity boundary (with $\xi_K^{\mathrm{UV}} \in [10, 30]$ delivering $10\times\text{--}30\times$ Metric margin vs. $1.445\times$ at the earlier $\xi_K = 212.83$ benchmark). Post-inflation reheating reaches $T_{\text{reh}}^{\text{inf}} = 2.93\times 10^9\text{--}1.06\times 10^{10}\,\text{GeV} \gg T_c' \approx 5.02\,\text{TeV}$, ensuring an initially melted $K = 0$ $\mathrm{AdS}_5$ black-brane phase.
     </div>
     <div class="eq-provenance">
       <span>Lean 4:</span>
@@ -127,7 +132,7 @@
 
   <div class="equation-block" id="eq-cosmo-rg-corridor">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 69 (Conditional EFT Interface)</span>
+      <span class="status-pill proven">LEAN 4 CONDITIONAL THEOREM (formal only) · Physical framework: open proposal &middot; Module 69 (Conditional EFT Interface)</span>
     </div>
     $$
     \begin{aligned}
@@ -187,18 +192,18 @@
   <div class="flag-callout">
     <span class="flag-label">TIER-D RETIREMENT #19 (R6, EXP-LP-067 PART 2) &middot; OFFICIAL HEPDATA LZ 2024 RETIRES HEAVY 3.45&ndash;19.96 TeV SINGLET DM</span>
     <p style="margin:0;">
-      In R1&ndash;R5 (<code>EXP-LP-056</code>, Fig.&nbsp;64), an outdated LZ 2022 curve left an apparent perturbative heavy thermal singlet window at $3.45\text{--}19.96\,\text{TeV}$ on the plateau $\sigma_{\mathrm{SI}}^{\mathrm{plateau}} = 8.34\text{--}8.76\times 10^{-46}\,\text{cm}^2$. Checking directly against the <strong>official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) dataset (<code>10.17182/hepdata.155182</code>)</strong> in <code>EXP-LP-067</code> Part 2 (<a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75B</a>)&mdash;whose bound reaches <strong>$3.056\times 10^{-47}\,\text{cm}^2$ at $1\,\text{TeV}$ ($7.92\times$ stronger than LZ 2022)</strong>&mdash;pushes the heavy-singlet reopening threshold all the way up to <strong>$m_S^{\min} = 30.22\,\text{TeV}$</strong> ($f_N = 0.30$; $22.47\,\text{TeV}$ at $f_N = 0.26$), excluding $19.96\,\text{TeV}$ ($\lambda_{HS} = 2\pi$) by $1.49\times$ and $\lambda_{HS} = 4\pi/3$ by $2.20\times$. <strong>The entire $3.45\text{--}19.96\,\text{TeV}$ heavy thermal Higgs-portal singlet DM window is therefore permanently RETIRED (Tier-D #19)</strong>, leaving <strong>only</strong> two viable singlet regimes: the narrow <strong>$m_h/2 \approx 62.6\,\text{GeV}$ Higgs-resonance funnel ($[59.15, 62.63]\,\text{GeV}$)</strong> and <strong>FIMP freeze-in ($\lambda_{HS} = 2.38\times 10^{-11}$ at $100\,\text{GeV}$)</strong>.
+      In R1&ndash;R5 (<code>EXP-LP-056</code>, Fig.&nbsp;64), an outdated LZ 2022 curve left an apparent perturbative heavy thermal singlet window at $3.45\text{--}19.96\,\text{TeV}$ on the plateau $\sigma_{\mathrm{SI}}^{\mathrm{plateau}} = 8.34\text{--}8.76\times 10^{-46}\,\text{cm}^2$. Checking directly against the <strong>official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) dataset (<code>10.17182/hepdata.155182</code>)</strong> in <code>EXP-LP-067</code> Part 2 (<a href="{{ROOT}}/physics/falsification/#fals-retired">Fig.&nbsp;75B</a>)&mdash;whose bound reaches <strong>$3.056\times 10^{-47}\,\text{cm}^2$ at $1\,\text{TeV}$ ($7.92\times$ stronger than LZ 2022)</strong>&mdash;pushes the heavy-singlet reopening threshold all the way up to <strong>$m_S^{\min} = 30.22\,\text{TeV}$</strong> ($f_N = 0.30$; $22.47\,\text{TeV}$ at $f_N = 0.26$), excluding $19.96\,\text{TeV}$ ($\lambda_{HS} = 2\pi$) by $1.49\times$ and $\lambda_{HS} = 4\pi/3$ by $2.20\times$. <strong>The entire $3.45\text{--}19.96\,\text{TeV}$ heavy thermal Higgs-portal singlet DM window is therefore permanently RETIRED (Tier-D #19)</strong>, leaving <strong>only</strong> two viable singlet regimes: the narrow <strong>$m_h/2 \approx 62.6\,\text{GeV}$ Higgs-resonance funnel ($[59.15, 62.63]\,\text{GeV}$)</strong> and <strong>FIMP freeze-in ($\lambda_{HS} = 7.51\times 10^{-12}$ at $100\,\text{GeV}$)</strong>.
     </p>
   </div>
 
   <p>
-    Witness B&rsquo;s unique $n_1 = 1$ real $\mathbb{Z}_2$-odd scalar singlet $S$ couples through the Higgs portal $-\frac{1}{2}\lambda_{HS} S^2 |H|^2$. While the mass-independent heavy-singlet cancellation $\sigma_{\text{SI}}^{\text{plateau}} = 8.34\text{--}8.76\times 10^{-46}\,\text{cm}^2$ remains a verified algebraic identity (Module <code>58</code>), official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) now excludes the entire perturbative heavy branch below $30.22\,\text{TeV}$:
+    The archived Witness-B baseline ($S_0$; retired as a gauge closure by Paper 07D) has a unique $n_1 = 1$ real $\mathbb{Z}_2$-odd scalar singlet $S$ that couples through the Higgs portal $-\frac{1}{2}\lambda_{HS} S^2 |H|^2$. While the mass-independent heavy-singlet cancellation $\sigma_{\text{SI}}^{\text{plateau}} = 8.34\text{--}8.76\times 10^{-46}\,\text{cm}^2$ remains a verified algebraic identity (Module <code>58</code>), official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) now excludes the entire perturbative heavy branch below $30.22\,\text{TeV}$:
   </p>
 
   <div class="equation-block" id="eq-cosmo-dm-lepto">
     <div class="eq-status-row">
       <span class="status-pill falsified">Heavy Plateau Retired (LZ 2024 #19)</span>
-      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Modules 58&ndash;60</span>
+      <span class="status-pill proven">LEAN 4 CONDITIONAL THEOREM (formal only) · Physical framework: open proposal &middot; Modules 58&ndash;60</span>
     </div>
     $$
     \begin{aligned}
@@ -216,7 +221,7 @@
   </div>
 
   <ul>
-    <li><strong>Post-Inflationary $N_{\mathrm{DW}} = 1$ Modular PQ Axion Audit (6-Layer Overproduction vs.\ 7-Layer $152.2\,\mu\mathrm{eV}$) &amp; $1\%\text{--}10\%$ Singlet Kill (<code>EXP-LP-075 &amp; 075B</code>, <a href="{{ROOT}}/physics/standard-model/#sm-two-stage-hopping">Figs.&nbsp;83 &amp; 83b</a>; Tier-D #32 &amp; #33):</strong> Because Stage-2 TeV confinement precedes QCD axion oscillation ($T_c' \gg T_{\mathrm{osc}}$), there is zero axion dilution. On literal Stage 1A $N_5^{\mathrm{self}} = 6$, $f_a = M_{\mathrm{PQ}} = 7.29\times 10^{11}\,\mathrm{GeV}$ overproduces post-inflationary $N_{\mathrm{DW}} = 1$ axion DM by <strong>$10.5\times\text{--}105.3\times$ (Tier-D #32</strong>; post-hoc $M_{\mathrm{PQ}}/(2\pi)$ still overproduces at $R_{\mathrm{top}} \ge 1$). Stepping to unquenched <strong>$N_5^{\mathrm{self}} = 7$ hits $f_a = 3.75\times 10^{10}\,\mathrm{GeV}$ ($m_a = 152.2\,\mu\mathrm{eV}, R_{\mathrm{top}} = 3.03, d_{\min} = 12$)</strong> cleanly inside the $40\text{--}450\,\mu\mathrm{eV}$ MADMAX/ALPHA/BREAD simulation union ($d_{\min} = 11\text{--}13$), leaving the $19.5\times$ $N_5^{\mathrm{self}} = 6$ vs.\ $7$ Stage-1 wall tension explicitly open. Simultaneously, official LZ 2024 excludes perturbative $1\%\text{--}10\%$ subdominant heavy thermal singlets by $4.9\times\text{--}35.6\times$ (<strong>Tier-D #33</strong>), leaving zero-overcounting 100% DM partitions <strong>Option A</strong> ($100\%$ PQ axion) and <strong>Option B</strong> ($90\%$ PQ axion $+ 10\%$ FIMP freeze-in $\lambda_{HS} = 2.38\times 10^{-11}$; Binder cBE $m_h/2$ funnel $[60.0, 62.625]\,\mathrm{GeV}$ alt.).</li>
+    <li><strong>Post-Inflationary $N_{\mathrm{DW}} = 1$ Modular PQ Axion Audit (6-Layer Overproduction vs.\ 7-Layer $152.2\,\mu\mathrm{eV}$) &amp; $1\%\text{--}10\%$ Singlet Kill (<code>EXP-LP-075 &amp; 075B</code>, <a href="{{ROOT}}/physics/standard-model/#sm-two-stage-hopping">Figs.&nbsp;83 &amp; 83b</a>; Tier-D #32 &amp; #33):</strong> Because Stage-2 TeV confinement precedes QCD axion oscillation ($T_c' \gg T_{\mathrm{osc}}$), there is zero axion dilution. On literal Stage 1A $N_5^{\mathrm{self}} = 6$, $f_a = M_{\mathrm{PQ}} = 7.29\times 10^{11}\,\mathrm{GeV}$ overproduces post-inflationary $N_{\mathrm{DW}} = 1$ axion DM by <strong>$10.5\times\text{--}105.3\times$ (Tier-D #32</strong>; post-hoc $M_{\mathrm{PQ}}/(2\pi)$ still overproduces at $R_{\mathrm{top}} \ge 1$). Stepping to unquenched <strong>$N_5^{\mathrm{self}} = 7$ hits $f_a = 3.75\times 10^{10}\,\mathrm{GeV}$ ($m_a = 152.2\,\mu\mathrm{eV}, R_{\mathrm{top}} = 3.03, d_{\min} = 12$)</strong> cleanly inside the $40\text{--}450\,\mu\mathrm{eV}$ MADMAX/ALPHA/BREAD simulation union ($d_{\min} = 11\text{--}13$), leaving the $19.5\times$ $N_5^{\mathrm{self}} = 6$ vs.\ $7$ Stage-1 wall tension explicitly open. Simultaneously, official LZ 2024 excludes perturbative $1\%\text{--}10\%$ subdominant heavy thermal singlets by $4.9\times\text{--}35.6\times$ (<strong>Tier-D #33</strong>), leaving zero-overcounting 100% DM partitions <strong>Option A</strong> ($100\%$ PQ axion) and <strong>Option B</strong> ($90\%$ PQ axion $+ 10\%$ FIMP freeze-in $\lambda_{HS} = 7.51\times 10^{-12}$; Binder cBE $m_h/2$ funnel $[60.0, 62.625]\,\mathrm{GeV}$ alt.).</li>
     <li><strong>Honest $\Sigma_3$ Re-Thermalization Cliff &amp; PBH Microlensing:</strong> Any stable $22.27\,\text{TeV}$ triplet $\Sigma_3$ hits a sharp re-thermalization cliff above $T_{\text{rh}}^{\text{cliff}} = 0.817\,\text{TeV}$ and overcloses by $72.7\times$ (forcing $\Sigma_3$ and $\Sigma_8$ to decay promptly before BBN). Supercooled PBHs form at $M_H(4.85\,\text{TeV}) = 2.02\times 10^{-9}\,M_\odot$ with $f_{\text{PBH}} = 1.24\times 10^{-5} \ll 1.20\times 10^{-2}$ at $\delta_c = 0.50$ (clearing Subaru HSC while noting exponential sensitivity to $\delta_c$).</li>
   </ul>
 
@@ -255,7 +260,7 @@
 
   <div class="equation-block" id="eq-cosmo-void">
     <div class="eq-status-row">
-      <span class="status-pill proven">PROVEN (Lean 4) · Conditional statements &middot; Module 61</span>
+      <span class="status-pill proven">LEAN 4 CONDITIONAL THEOREM (formal only) · Physical framework: open proposal &middot; Module 61</span>
       <span class="status-pill preliminary">PRELIMINARY / EXPLORATORY · EXP-LP-023e/059</span>
     </div>
     $$

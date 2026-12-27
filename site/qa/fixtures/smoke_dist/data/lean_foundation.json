@@ -8,7 +8,17 @@
     "sorry": 0,
     "file_count": 427,
     "edge_count": 927,
-    "frontier_overlay_count": 57
+    "frontier_overlay_count": 57,
+    "conditional_imports": {
+      "proven_with_imports_metadata": 0,
+      "proven_imported_tag": 0,
+      "proven_modelling_tags": 0,
+      "proven_hypothesis_tag": 0,
+      "proven_scope_tag": 0,
+      "proven_model_tag": 0,
+      "proven_conditional_union": 0,
+      "proven_any_tag_union": 0
+    }
   },
   "modules": [
     { "id": "Foundation.Rung0_Substrate.AnswerBalance", "rung": 0, "count": 42 },
@@ -25,10 +35,37 @@
     "Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic"
   ],
   "organs": [
-    { "id": "WORLD", "state": "frontier-explicit-boundary", "claim_id": "LM-WORLD-ACTION-LOOP", "depends_on": [] }
+    { "id": "WORLD", "state": "frontier-explicit-boundary", "claim_id": "LM-WORLD-ACTION-LOOP", "depends_on": [] },
+    {
+      "id": "TEMPORAL",
+      "state": "open-negative-prior",
+      "canonical_state": "open-negative-prior",
+      "study_status": "CONFIRMED",
+      "claim_id": "LM-TEMPORAL-CREDIT",
+      "depends_on": ["LEARNING", "RETENTION"],
+      "study_override": {
+        "study": "d411_delayed_temporal_credit_v4",
+        "status": "CONFIRMED",
+        "per_rung_verdicts": { "TEMPORAL-1": "CONFIRMED", "TEMPORAL-2": "CONFIRMED", "TEMPORAL-3": "CONFIRMED" },
+        "canonical_state": "open-negative-prior",
+        "canonical_rungs": "open",
+        "delta_64": "untested"
+      }
+    }
   ],
   "claims": [
-    { "id": "FND-SCALE-SUBSTRATE-INVARIANCE", "lane": "foundation", "status": "frontier", "priority": "P0", "lean_decls": [] }
+    { "id": "FND-SCALE-SUBSTRATE-INVARIANCE", "lane": "foundation", "status": "frontier", "priority": "P0", "lean_decls": [] },
+    {
+      "id": "LM-TEMPORAL-CREDIT",
+      "lane": "living_mind",
+      "status": "frontier",
+      "canonical_status": "frontier",
+      "study_status": "CONFIRMED",
+      "canonical_rungs": "open",
+      "delta_64": "untested",
+      "priority": "P0",
+      "lean_decls": ["Foundation.Rung0.finiteTempEP"]
+    }
   ],
   "nodes": [
     {

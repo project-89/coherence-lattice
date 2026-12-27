@@ -10,9 +10,9 @@ import { paperSources, paperLocation, paperSource } from './paper_sources.mjs';
 import { renderDocument } from './paper_reader.mjs';
 import { archivedQuote } from '../qa/lib/archived_quote.mjs';
 import { SYMBOL_LEXICON } from '../src/js/equations.js';
-import { mindV4 } from '../content/research/archive.mjs';
+import { archiveAudits, mindV4 } from '../content/research/archive.mjs';
 import { collectLibrary, compactPaperFeed } from './paper_library.mjs';
-import { TIERS } from './paper_manifest.mjs';
+import { TIERS, supportsMeasuredAudit, validateDisplayableAudit } from './paper_manifest.mjs';
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(),'publication-'));
 after(()=>fs.rmSync(temp,{recursive:true,force:true}));
@@ -31,7 +31,9 @@ const manifest = { schema_version:1,repo:source.repo,subpath:dir,slug,title:'A c
   lean_theorems:[proof],evidence_tiers:['PROVEN (Lean 4)','MEASURED (Audited)','FALSIFIED / RETIRED'],
   honest_negatives:['No lift above the matched control.'],reproducer:dir+'/verify.py',
   receipts:[{path:'results/negative.json',sha256:digest(raw)}],
-  audits:[{path:'audits/r1.md',round:'R1',reviewer:'C. Reviewer',verdict:'ACCEPT'}],
+  audits:[{path:'audits/r1.md',round:'R1',reviewer:'C. Reviewer',verdict:'ACCEPT',
+    kind:'human-peer-review',independence:'independent',provenance:'fixture review',
+    reviewed_manuscript_sha256:'253d574bd1dfabe2605792885a55bddafb155fc22bc1d6bda6dedfb457613219'}],
 };
 function tree(changes={},omit=[]) {
   const files = new Map([
@@ -55,9 +57,21 @@ const collect = (...args) => submissions(source,tree(...args),known);
 const save = (root,item) => {
   const dir=path.join(root,item.record.slug);
   fs.mkdirSync(dir,{recursive:true});
-  for(const [name,bytes] of item.assets) fs.writeFileSync(path.join(dir,name),bytes);
+  for(const [name,bytes] of item.assets) {
+    const target=path.join(dir,name);
+    fs.mkdirSync(path.dirname(target),{recursive:true});
+    fs.writeFileSync(target,bytes);
+  }
   fs.writeFileSync(path.join(dir,'edition.json'),JSON.stringify(item.record));
   return dir;
+};
+const copyDir = (src,dest) => {
+  fs.mkdirSync(dest,{recursive:true});
+  for (const entry of fs.readdirSync(src,{withFileTypes:true})) {
+    const from=path.join(src,entry.name), to=path.join(dest,entry.name);
+    if (entry.isDirectory()) copyDir(from,to);
+    else fs.copyFileSync(from,to);
+  }
 };
 
 test('every active repository can propose a paper without changing a software pin',()=>{
@@ -90,6 +104,50 @@ test('preprint, accepted and published states keep credit and exact negative evi
     fs.writeFileSync(path.join(stage,'MANUSCRIPT.md'),'changed');
     assert.throws(()=>validateEdition(item.record,stage,known),/mismatch/);
   }
+});
+test('edition validation allows historical audit records while current records bind current bytes',()=>{
+  const currentHash=digest(Buffer.from('# A counterexample\n\nThe effect disappeared.'));
+  const historical={round:'R1',date:'2026-12-01',reviewer:'C. Reviewer',verdict:'PASS',path:'audits/r1.md',
+    kind:'human-peer-review',independence:'independent',provenance:'fixture review',
+    reviewed_manuscript_sha256:'a'.repeat(64),reviewed_revision:'R1 old bytes',historical:true};
+  const current={round:'R2',date:'2026-12-02',reviewer:'C. Reviewer',verdict:'ACCEPT',path:'audits/r1.md',
+    kind:'human-peer-review',independence:'independent',provenance:'fixture review',
+    reviewed_manuscript_sha256:currentHash};
+  const [item]=collect({status:'preprint',evidence_tiers:['PROVEN (Lean 4)','MEASURED (Audited)'],
+    audits:[historical,current]});
+  const overlay=fs.mkdtempSync(path.join(temp,'historical-'));
+  const stage=save(overlay,item);
+  validateEdition(item.record,stage,known);
+  assert.throws(()=>collect({status:'preprint',evidence_tiers:['PROVEN (Lean 4)','MEASURED (Audited)'],
+    audits:[{...historical,historical:undefined,reviewed_revision:undefined}]}),/does not match manuscript bytes/);
+});
+test('archive audit records keep honest hash-not-recorded metadata and never claim measured support',()=>{
+  const slugs=['the-platonic-manifold','zero-nn-platonic-manifold','living-platonic-dynamics',
+    'coherence-capital-gauge-atlas','geometric-extraction-gauge-capital',
+    'cross-company-stage-s3-transplant','zero-nn-neural-language-manifold','3d-molecular-resonance'];
+  for(const slug of slugs){
+    const audits=archiveAudits(slug);
+    assert.ok(audits.length,slug);
+    const edition=readJSON(path.join(site,'content/editions',slug,'edition.json'));
+    const documentSha=edition.files.find(f=>f.role==='document').sha256;
+    for(const audit of audits){
+      assert.equal(audit.reviewed_manuscript_sha256,undefined,slug);
+      assert.equal(audit.hash_status,'not-recorded',slug);
+      assert.ok(audit.reviewed_artifact,slug);
+      validateDisplayableAudit(audit);
+      assert.equal(supportsMeasuredAudit(audit,null,{manuscriptSha256:documentSha}),false,slug);
+    }
+  }
+  const paper1=archiveAudits('zero-nn-platonic-manifold');
+  assert.match(paper1[0].verdict,/Round-4.*PASS/);
+  assert.ok(paper1.some(a=>a.path==='audits/OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md'));
+  assert.ok(paper1.some(a=>a.path==='audits/OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md'));
+  assert.ok(archiveAudits('the-platonic-manifold').some(a=>/25-page/.test(a.reviewed_artifact)));
+  const paper2=archiveAudits('3d-molecular-resonance');
+  assert.ok(paper2.some(a=>a.path==='audits/FABLE_ADVERSARIAL_AUDIT_R3D_v3_2026-11-28.md'));
+  assert.ok(paper2.some(a=>/NEEDS REVISION/.test(a.verdict)));
+  assert.ok(paper2.some(a=>a.path==='audits/FABLE_VERIFICATION_AUDIT_R3D_v3_1_2026-11-28.md'));
+  assert.ok(paper2.every(a=>a.revision==='f9992cb00b1ab94b81915a81be7fa46c788b536b'));
 });
 test('the release boundary excludes private work, misattribution and incomplete evidence',()=>{
   for (const status of ['draft','private','held','embargoed','unverified']) assert.equal(collect({status}).length,0);
@@ -156,7 +214,8 @@ test('an evaluation bar or a code literal never costs a table its final conditio
 });
 test('the five definitions use only their edition’s symbols and distinguish the two letters I',()=>{
   const r=readJSON(output('/papers/geometry-of-consciousness/edition.json')).reading;
-  if (r.source_sha256!==mindV4) return;
+  assert.equal(r.source_sha256,mindV4,
+    'geometry-of-consciousness edition must read the archived mind v4 source; review the edition before changing its source');
   const page=read(r.reader);
   const displays=[...page.matchAll(/class="math-block reading-equation" id="([^"]+)">([\s\S]+?)<a href="#reading-scope"/g)];
   assert.deepEqual(displays.map(d=>d[1]),['shape','motion','coupling','flux','capacity']);
@@ -217,6 +276,16 @@ test('every public copy, card, agent record and source byte agrees',()=>{
     for (const f of e.files) assert.equal(digest(fs.readFileSync(output(f.url))),f.sha256);
     assert.equal(digest(fs.readFileSync(output(p.reading.source))),p.reading.source_sha256);
   }
+  for(const slug of ['the-platonic-manifold','zero-nn-platonic-manifold','living-platonic-dynamics',
+    'coherence-capital-gauge-atlas','geometric-extraction-gauge-capital',
+    'cross-company-stage-s3-transplant','zero-nn-neural-language-manifold']){
+    const p=papers.find(item=>item.slug===slug);
+    assert.ok(p,slug);
+    assert.ok(!p.evidence_tiers.includes('MEASURED (Audited)'),slug);
+    assert.ok((p.archiveAudits?.length||0)>0,slug);
+    assert.equal(p.audit_records_available,true,slug);
+    assert.equal(p.audit_records_support_measured,false,slug);
+  }
   const chemistry=papers.find(p=>p.slug==='3d-molecular-resonance');
   if(chemistry.reading.profile==='archive') {
     assert(chemistry.reading.source.endsWith('FINDINGS_R3D_v3.md'));
@@ -228,6 +297,129 @@ test('every public copy, card, agent record and source byte agrees',()=>{
     '/PAPER_PUBLISHING_PROTOCOL.md','/llms.txt','/llms-full.txt','/papers/','/routes.json','/.well-known/agent.json']) {
     assert.doesNotMatch(read(f),/09[-_]zero[-_]nn[-_]closed|PAPER_DRAFT\.md/,f);
   }
+});
+
+test('edition acceptance labels require human approval and do not misread negations',()=>{
+  const auto={
+    path:'audits/r1.md',round:'R1',date:'2026-12-01',reviewer:'Claude Opus 5.5',verdict:'PASS',
+    kind:'automated-model-audit',
+    independence:'author-commissioned / internal — NOT independent human peer review',
+    model:'Claude Opus 5.5',provenance:'fixture automated audit',prompt_note:'Prompt not retained',
+    reviewed_manuscript_sha256:'253d574bd1dfabe2605792885a55bddafb155fc22bc1d6bda6dedfb457613219',
+  };
+  const [item]=collect({status:'preprint',evidence_tiers:['PROVEN (Lean 4)'],audits:[auto]});
+  const accepted={...item.record,editorial:{status_label:'Peer reviewed and accepted',status_class:'preliminary'}};
+  const acceptedDir=save(fs.mkdtempSync(path.join(temp,'accepted-label-')),{record:accepted,assets:item.assets});
+  assert.throws(()=>validateEdition(accepted,acceptedDir,known),/human\/journal approval/);
+  const negated={...item.record,editorial:{status_label:'NOT INDEPENDENTLY PEER REVIEWED',status_class:'preliminary'}};
+  const negatedDir=save(fs.mkdtempSync(path.join(temp,'negated-label-')),{record:negated,assets:item.assets});
+  assert.doesNotThrow(()=>validateEdition(negated,negatedDir,known));
+  const human={...item.record,manifest:{...item.record.manifest,audits:[manifest.audits[0]]},
+    editorial:{status_label:'Peer reviewed and accepted',status_class:'preliminary'}};
+  const humanDir=save(fs.mkdtempSync(path.join(temp,'human-label-')),{record:human,assets:item.assets});
+  assert.doesNotThrow(()=>validateEdition(human,humanDir,known));
+});
+
+test('edition enrichment rejects invented prompts and fabricated human metadata',()=>{
+  const p11Dir=path.join(site,'content/editions/11-past-future-hankel-living-hippocampus');
+  const p11=readJSON(path.join(p11Dir,'edition.json'));
+  assert.doesNotThrow(()=>validateEdition(p11,p11Dir,known));
+  const fakePrompt=structuredClone(p11);
+  fakePrompt.manifest.audits[1]={...fakePrompt.manifest.audits[1],
+    prompt:'audits/FAKE_PROMPT_NOT_IN_SOURCE.txt',prompt_sha256:'0'.repeat(64)};
+  const fakeDir=path.join(fs.mkdtempSync(path.join(temp,'fake-prompt-')),p11.slug);
+  copyDir(p11Dir,fakeDir);
+  fs.writeFileSync(path.join(fakeDir,'edition.json'),JSON.stringify(fakePrompt));
+  assert.throws(()=>validateEdition(fakePrompt,fakeDir,known),/prompt file not found/);
+
+  const legacyAudit={path:'audits/r1.md',round:'R1',reviewer:'Legacy Reviewer',verdict:'ACCEPT'};
+  const [legacyItem]=collect({status:'preprint',evidence_tiers:['PROVEN (Lean 4)'],audits:[legacyAudit]});
+  const legacyTree=tree({evidence_tiers:['PROVEN (Lean 4)'],audits:[legacyAudit]});
+  assert.doesNotThrow(()=>verifyEditionSource(legacyItem.record,legacyTree,known));
+  const enriched=structuredClone(legacyItem.record);
+  enriched.manifest.audits[0]={...enriched.manifest.audits[0],
+    kind:'human-peer-review',independence:'independent',provenance:'fabricated provenance',
+    reviewed_manuscript_sha256:'253d574bd1dfabe2605792885a55bddafb155fc22bc1d6bda6dedfb457613219'};
+  assert.throws(()=>verifyEditionSource(enriched,legacyTree,known),/Source record no longer matches/);
+  const promptEnriched=structuredClone(legacyItem.record);
+  promptEnriched.manifest.audits[0]={...promptEnriched.manifest.audits[0],
+    prompt:'audits/FAKE_PROMPT_NOT_IN_SOURCE.txt',prompt_sha256:'0'.repeat(64)};
+  assert.throws(()=>verifyEditionSource(promptEnriched,legacyTree,known),/prompt file not found/);
+
+  const promptText='Audit prompt fixture\n';
+  const promptSha=digest(Buffer.from(promptText));
+  const promptTree=tree({evidence_tiers:['PROVEN (Lean 4)'],audits:[{
+    ...legacyAudit,reviewer:'Claude Opus 5.5',kind:'automated-model-audit',
+    independence:'author-commissioned / internal — NOT independent human peer review',
+    model:'Claude Opus 5.5',provenance:'source audit record',
+    prompt:'audits/prompt.md',prompt_sha256:promptSha,
+    reviewed_manuscript_sha256:'253d574bd1dfabe2605792885a55bddafb155fc22bc1d6bda6dedfb457613219',
+  }]});
+  promptTree.files.set(dir+'/audits/prompt.md',Buffer.from(promptText));
+  promptTree.paths.add(dir+'/audits/prompt.md');
+  const [promptItem]=submissions(source,promptTree,known);
+  const promptDir=save(fs.mkdtempSync(path.join(temp,'prompt-ok-')),promptItem);
+  validateEdition(promptItem.record,promptDir,known,{readBlob:promptTree.readBlob});
+  assert.throws(()=>validateEdition(promptItem.record,promptDir,known),/prompt file not found/);
+});
+
+test('GoC derived reading copies keep source hashes and verify against original blobs',()=>{
+  const gocDir=path.join(site,'content/editions/geometry-of-consciousness');
+  const goc=readJSON(path.join(gocDir,'edition.json'));
+  const edited=goc.files.filter(f=>f.derived);
+  assert.deepEqual(edited.map(f=>f.file).sort(),['GEOMETRY_OF_CONSCIOUSNESS.md','nhd_rem_summary.json']);
+  for (const f of edited) {
+    assert.match(f.source_sha256,/^[a-f0-9]{64}$/);
+    assert.notEqual(f.source_sha256,f.sha256);
+  }
+  assert.equal(edited.find(f=>f.file==='GEOMETRY_OF_CONSCIOUSNESS.md').source_sha256,
+    'd88b1bb4dfcaf2ec5a971eca2f7447bcf56c0fb41a82d383b4a0ecc1aa312205');
+  const revision='c'.repeat(40);
+  const derivedBytes=Buffer.from('derived bytes');
+  const sourceBytes=Buffer.from('original source bytes');
+  const record={edition_schema:1,profile:'archive',slug:'geometry-of-consciousness',
+    repo:'project-89/geometry-of-consciousness',subpath:'',revision,
+    files:[{role:'document',file:'note.md',path:'note.md',bytes:derivedBytes.length,
+      sha256:digest(derivedBytes),derived:true,source_sha256:digest(sourceBytes)}],
+    archive:{limitation:'fixture'}};
+  const sourceTree={revision,paths:new Set(['note.md']),readBlob:file=>{
+    assert.equal(file,'note.md'); return sourceBytes;
+  }};
+  assert.doesNotThrow(()=>verifyEditionSource(record,sourceTree,known));
+  assert.throws(()=>verifyEditionSource(record,{...sourceTree,readBlob:()=>derivedBytes},known),
+    /Source mismatch note\.md/);
+  const broken=structuredClone(goc);
+  delete broken.files.find(f=>f.file==='GEOMETRY_OF_CONSCIOUSNESS.md').derived;
+  assert.throws(()=>validateEdition(broken,gocDir,known),/derived/);
+});
+
+test('Paper 11 roles normalize in the library and compact feeds preserve caveats',()=>{
+  const curated=fs.readdirSync(path.join(site,'content/papers')).filter(f=>f.endsWith('.json'))
+    .map(f=>readJSON(path.join(site,'content/papers',f)));
+  const discoveries=readJSON(path.join(site,'src/data/papers_discovered.json')).papers;
+  const {papers}=collectLibrary({curated,discoveries,proven:known,
+    synthesize:d=>({slug:d.slug,repo:d.repo,repo_path:d.subpath,title:d.title})});
+  const p=papers.find(item=>item.slug==='11-past-future-hankel-living-hippocampus');
+  assert.ok(p);
+  const roles=['internal AI review assistance (NOT independent peer review)',
+    'internal AI verification assistance (NOT independent peer review)'];
+  assert.deepEqual(p.contributors[0].roles,roles);
+  assert.deepEqual(p.editorial.contributors[0].roles,roles);
+  assert.equal(p.status_label,'PREPRINT — R1/R2 NO-GO OPEN · NO R3 CLOSURE · NOT PEER REVIEWED');
+  const entry={number:'Paper 11',title:p.title,slug:p.slug,status_label:p.status_label,
+    evidence_tiers:p.evidence_tiers,repo:p.repo,revision:p.revision,tldr:p.tldr,notices:p.notices};
+  const fillers=Array.from({length:400},(_,i)=>({number:'Paper '+i,
+    title:'A moderately long test title number '+i,slug:'release-'+i,
+    status_label:'FALSIFIED / RETIRED',evidence_tiers:['FALSIFIED / RETIRED'],
+    repo:source.repo,revision:sha,tldr:'Summary text '.repeat(4)}));
+  const pack=compactPaperFeed(['Begin'],[entry,...fillers],['End'],text=>text);
+  assert(Buffer.byteLength(pack)<=40*1024);
+  const line=pack.split('\n').find(item=>item.includes(p.slug));
+  assert.ok(line);
+  assert.match(line,/NO-GO/);
+  assert.match(line,/NO R3/);
+  assert.match(line,/scope:/);
+  assert.match(line,/reviewed hashes/i);
 });
 
 test('the compact agent pack scales without preferentially discarding late papers or negative results',()=>{
@@ -248,4 +440,10 @@ test('the compact agent pack scales without preferentially discarding late paper
   assert.ok(middle.includes('/papers/release-139/'));
   assert.ok(!middle.includes(entries[0].tldr));
   assert.ok(large.includes('/llms.txt') && !large.includes('/papers/release-0/'));
+  const anchored=compactPaperFeed(['Begin'],[{
+    ...entries[0],evidence_tiers:['PROVEN (Lean 4)'],
+    status_label:'PROVEN (Lean 4) · AI-ASSISTED MODEL AUDITS (NOT HUMAN PEER REVIEW) · PRELIMINARY / EXPLORATORY',
+  }],['End'],text=>text);
+  assert.match(anchored,/PROVEN \(Lean 4\) · scope: AI-ASSISTED MODEL AUDITS/);
+  assert.doesNotMatch(anchored,/PROVEN \(Lean 4\) · AI-ASSISTED/);
 });

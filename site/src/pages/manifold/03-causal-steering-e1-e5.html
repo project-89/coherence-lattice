@@ -150,7 +150,13 @@
           <td><strong>H1: $C^*$ vs. Mean Single Donor</strong></td>
           <td><span class="status-pill proven">PASS</span></td>
           <td>$48.44\%$ vs. $36.83\%$ ($+11.61\text{ pp}$, $p_{\text{holm}}=0.0018$)</td>
-          <td>Also beats $B$-space ensemble ($46.37\%$, $+2.07\text{ pp}$); <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.centroid_strictly_beats_single_donor"><code>centroid_strictly_beats_single_donor</code> &rarr;</a></td>
+          <td>Also beats $B$-space ensemble ($46.37\%$, $+2.07\text{ pp}$); does <em>not</em> beat the validation-best single donor (H1b below). <a href="{{ROOT}}/lean/?node=Foundation.Rung0.PlatonicProcrustes.centroid_strictly_beats_single_donor"><code>centroid_strictly_beats_single_donor</code> &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>H1b: $C^*$ vs. Validation-Best Single Donor</strong></td>
+          <td><span class="status-pill falsified">NOT BEATEN · CAVEAT</span></td>
+          <td>$48.44\%$ vs. $52.51\%$ ($-4.08\text{ pp}$, 95% CI $[-5.64, -2.57]$, one-sided $p=1.0$)</td>
+          <td><strong>Validation-selection caveat:</strong> the strongest donor is selected on the validation split, so this is a validation-selected comparison rather than a pre-registered single-donor test. The centroid beats the mean donor (H1) but not the validation-best donor; treat the H1 advantage as conditional on that baseline choice.</td>
         </tr>
         <tr>
           <td><strong>H2: Donor-Mismatch (DM)</strong></td>

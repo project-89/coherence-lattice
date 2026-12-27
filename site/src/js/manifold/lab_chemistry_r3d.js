@@ -484,7 +484,7 @@ function computeDebyeBlocksJS(mol, distMat) {
   }
 
   // -------------------------------------------------------------------------
-  // Lab 5B: E7c Cross-Modal Chemistry (34.68% vs 2.03%) & R3D T1-T7 Gates
+  // Lab 5B: E7c Cross-Modal Chemistry (34.68% vs 2.03%; 79 pairs) & R3D T1-T7 Gates
   // -------------------------------------------------------------------------
   const c2 = document.getElementById('canvas-e7c-gates');
   if (c2) {
@@ -528,7 +528,7 @@ function computeDebyeBlocksJS(mol, distMat) {
           yMax: rows.length,
           xLabel: 'Held-out Drug-Class Steering Accuracy (n = 79)',
           yLabel: '',
-          title: 'E7c 2D SMILES → 5 Frozen LLMs (34.68% vs 2.03%)',
+          title: 'E7c 2D SMILES → 5 Frozen LLMs (34.68% vs 2.03%; 79 pairs)',
           xFmt: (v) => `${Math.round(v * 100)}%`,
         });
 
@@ -555,7 +555,7 @@ function computeDebyeBlocksJS(mol, distMat) {
         });
 
         if (readout2) {
-          readout2.textContent = `E7c H-E7c.1 PASS: 34.68% vs 2.03% (+32.66 pp, 4/5 LLMs p<0.0006) · H-E7c.2 INCONCLUSIVE (classcent 41.01% is label-informed)`;
+          readout2.textContent = `E7c H-E7c.1 PASS: 34.68% vs 2.03% (+32.66 pp, 4/5 LLMs p<0.0006; 79 live pairs) · H-E7c.2 INCONCLUSIVE (classcent 41.01% is label-informed) · zero-LLM 2D-physics kNN-10 baseline 62.24% on the 143-molecule no-twin test set; no matched 79-pair zero-LLM comparison`;
         }
       } else {
         const gates = r3d.gates || [];

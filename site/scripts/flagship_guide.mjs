@@ -120,7 +120,7 @@ export function emitFlagshipGuide(distDir, papers) {
       lean: 'Foundation.Rung0.ZeroNNFrontier.infonce_second_order_eq_mean_plus_nematic',
     },
     insertion: {
-      ...insertion, tier: 'MEASURED (Audited)', source: 'PDF p. 17, regime_a_inductive_cc',
+      ...insertion, tier: 'PRELIMINARY / EXPLORATORY', source: 'PDF p. 17, regime_a_inductive_cc',
       experiment: source + '/experiments/zero_nn_platonic_rotation_7embedders.py',
       batch_mean_ms: timing.regime_a_inductive_cc.settle_ms_per_sentence,
       anchor_drift: timing.regime_a_inductive_cc.anchor_drift,

@@ -2,11 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Coherence Cosmos — 1M Live Oscillators · Atoms & Molecules</title>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   html, body {
     width: 100%;
@@ -208,6 +220,10 @@
     outline: none;
     cursor: pointer;
   }
+  input[type="range"]:focus-visible {
+    outline: 2px solid #3beeff;
+    outline-offset: 4px;
+  }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 11px;
@@ -301,8 +317,13 @@
 </style>
 </head>
 <body>
+<main id="main">
+<h1 class="sr-only">Coherence Cosmos — live one-million-oscillator WebGPU simulation</h1>
+<p id="canvas-desc" class="sr-only">Live visualization of one million oscillators in a continuous field: protons, antiprotons, electrons, and photons form atoms, molecules, and annihilation shockrings. Use the control dock to switch presets, pause, and adjust simulation settings.</p>
 
-<canvas id="cosmos-canvas"></canvas>
+<canvas id="cosmos-canvas" role="img" aria-label="Live one-million-oscillator simulation of protons, antiprotons, electrons, and photons forming atoms and molecules" aria-describedby="canvas-desc">
+  Live simulation of one million oscillators forming protons, antiprotons, electrons, and molecules. Use the control dock to switch presets, pause, and adjust simulation settings.
+</canvas>
 
 <!-- Single-line minimal telemetry floating cleanly over pitch-black space -->
 <div id="hud-line">initializing 1,048,576 oscillators...</div>
@@ -321,35 +342,35 @@
 
   <div class="settings-drawer" id="settings-drawer">
     <div class="s-row">
-      <div class="s-head"><span>Substeps / Frame</span><span id="val-substeps">5</span></div>
+      <div class="s-head"><label for="slider-substeps">Substeps / Frame</label><span id="val-substeps">5</span></div>
       <input type="range" id="slider-substeps" min="1" max="12" step="1" value="5" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>Nuclear Damping γ</span><span id="val-gamma">0.000</span></div>
+      <div class="s-head"><label for="slider-gamma">Nuclear Damping γ</label><span id="val-gamma">0.000</span></div>
       <input type="range" id="slider-gamma" min="0" max="0.8" step="0.004" value="0.000" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>Coulomb Coupling q_p</span><span id="val-coulomb">7.0</span></div>
+      <div class="s-head"><label for="slider-coulomb">Coulomb Coupling q_p</label><span id="val-coulomb">7.0</span></div>
       <input type="range" id="slider-coulomb" min="0" max="16" step="0.5" value="7.0" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>Electron Binding q_e</span><span id="val-electron">1.05</span></div>
+      <div class="s-head"><label for="slider-electron">Electron Binding q_e</label><span id="val-electron">1.05</span></div>
       <input type="range" id="slider-electron" min="0.4" max="2.0" step="0.05" value="1.05" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>Magnetic Field B₀</span><span id="val-mag">0.14</span></div>
+      <div class="s-head"><label for="slider-mag">Magnetic Field B₀</label><span id="val-mag">0.14</span></div>
       <input type="range" id="slider-mag" min="-0.40" max="0.40" step="0.02" value="0.14" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>Exposure</span><span id="val-exposure">1.18</span></div>
+      <div class="s-head"><label for="slider-exposure">Exposure</label><span id="val-exposure">1.18</span></div>
       <input type="range" id="slider-exposure" min="0.5" max="2.2" step="0.02" value="1.18" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>Orbital Shell Crispness</span><span id="val-rings">1.05</span></div>
+      <div class="s-head"><label for="slider-rings">Orbital Shell Crispness</label><span id="val-rings">1.05</span></div>
       <input type="range" id="slider-rings" min="0.2" max="2.2" step="0.05" value="1.05" />
     </div>
     <div class="s-row">
-      <div class="s-head"><span>EM Photon Shockrings</span><span id="val-ripples">0.95</span></div>
+      <div class="s-head"><label for="slider-ripples">EM Photon Shockrings</label><span id="val-ripples">0.95</span></div>
       <input type="range" id="slider-ripples" min="0" max="2.0" step="0.05" value="0.95" />
     </div>
     <div class="s-foot">
@@ -366,16 +387,16 @@
     <div class="sep"></div>
     <button class="btn snow" id="btn-snow" title="Fresh random Big Bang snow seed (S)">❄ Snow</button>
     <button class="btn" id="btn-brush" title="Toggle tap-to-drop mode (Shift+Click always drops)">+ Proton</button>
-    <button class="btn" id="btn-brush-next" title="Cycle drop type (+Proton / -Anti / e- Electron / 2p Atom / Photon) [B]" style="padding:5px 7px;">↻</button>
+    <button class="btn" id="btn-brush-next" aria-label="Cycle particle type to drop" title="Cycle drop type (+Proton / -Anti / e- Electron / 2p Atom / Photon) [B]" style="padding:5px 7px;">↻</button>
     <div class="sep"></div>
     <button class="btn size" data-size="256" title="65,536 oscillators (ultra-light mobile)">65k</button>
     <button class="btn size" data-size="512" title="262,144 oscillators (60 FPS mobile sweet spot)">262k</button>
     <button class="btn size active" data-size="1024" title="1,048,576 live oscillators">1.05M</button>
     <button class="btn size" data-size="1536" title="2,359,296 live oscillators">2.36M</button>
     <div class="sep"></div>
-    <button class="btn" id="btn-pause" title="Pause / Resume (Space)">⏸</button>
-    <button class="btn" id="btn-help" title="Color & physics field guide">?</button>
-    <button class="btn" id="btn-gear" title="Physics & visual tuning">⚙</button>
+    <button class="btn" id="btn-pause" aria-label="Pause or resume simulation" title="Pause / Resume (Space)">⏸</button>
+    <button class="btn" id="btn-help" aria-label="Open color and physics field guide" title="Color & physics field guide">?</button>
+    <button class="btn" id="btn-gear" aria-label="Open physics and visual tuning" title="Physics & visual tuning">⚙</button>
   </div>
 </div>
 
@@ -385,6 +406,7 @@
     <pre id="error-detail"></pre>
   </div>
 </div>
+</main>
 
 <script type="module" src="./main.js?v=3"></script>
 </body>

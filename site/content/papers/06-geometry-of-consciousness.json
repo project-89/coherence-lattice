@@ -1,15 +1,15 @@
 {
   "order": 6,
   "slug": "geometry-of-consciousness",
-  "number": "Preprint v4.0",
-  "version": "v4.0",
-  "date": "2026-12-04",
+  "number": "Preprint v4.5",
+  "version": "v4.5",
+  "date": "2026-12-05",
   "track": "Living Mind & GoC",
   "repo": "project-89/geometry-of-consciousness",
   "repo_path": "geometry-of-consciousness/",
-  "github_url": "https://github.com/project-89/geometry-of-consciousness",
+  "github_url": "/papers/geometry-of-consciousness/",
   "status_class": "hypothesis",
-  "status_label": "HYPOTHESIS · FALSIFIED / RETIRED passive test",
+  "status_label": "HYPOTHESIS · PASSIVE F3 UNRESOLVED · protocols-v0.9 SYNTHETIC CALIBRATION",
   "title": "The Geometry of Consciousness",
   "subtitle": "Can we learn something about experience by changing one thing and watching what follows?",
   "plain_hook": "Turn one clock. Where does the change travel? Cut two links and find out.",
@@ -20,7 +20,7 @@
     },
     {
       "heading": "What fooled us",
-      "body": "A measure of curvature seemed to distinguish deep sleep from waking and REM sleep. Random signals that preserved the way recording channels varied together reproduced nearly all of that difference. We withdrew the interpretation."
+      "body": "A measure of curvature seemed to distinguish deep sleep from waking and REM sleep. Random signals that preserved the way recording channels varied together reproduced nearly all of that difference. We withdrew the curvature interpretation. The broader passive approach remains unresolved, not formally fired."
     },
     {
       "heading": "What changed because of us?",
@@ -29,27 +29,32 @@
   ],
   "visual_caption": "Teaching model · Each clock has a twin that nobody touched. Colour shows the difference. On the right, two missing links contain the change.",
   "pdf_url": "",
-  "tldr": "The preprint proposes that conscious experience might depend on the geometry of possible activity. The later research ledger, through v4.5, records where our measurements fell short. Controls explained the apparent sleep effect. A new protocol asks how activity responds to a disturbance. Its results so far concern simulated systems with known designs. They cannot establish who or what has an inner life.",
+  "tldr": "The preprint proposes that conscious experience might depend on the geometry of possible activity. The later research ledger, through v4.5, records where measurements fell short: the ANPHY-Sleep curvature interpretation was rescinded, while the passive F3 test remains unresolved rather than formally fired. GPT-2 C1′ reads 3/5 against a marginal 4/5 twin, its 2D-tangent curvature null is horizon-limited, and Pythia Arm B fits are underdetermined. A new protocol asks how activity responds to a disturbance; its out-of-sample calibration is synthetic, shares seeds across designs, and cannot establish who or what has an inner life.",
   "metrics": [
     {
       "label": "Sleep comparison",
       "value": "93–100%",
-      "note": "A control with matching covariance reproduced this much of the apparent separation in ANPHY-Sleep."
+      "note": "A matched-covariance Gaussian reproduced this much of the apparent separation in ANPHY-Sleep; the v0.5 curvature interpretation was rescinded (the one clean passive ruling, B-06)."
     },
     {
       "label": "Sleep reanalysis",
       "value": "0 of 16",
-      "note": "Candidate measures that survived all checks in the same 12 people."
+      "note": "NHD-REM survivors — but on cached discovery data, without separate preregistration, and with a single-seed power arm; this does not formally fire F3."
     },
     {
       "label": "Synthetic targets",
       "value": "98 of 100",
-      "note": "Runs designed to pass all four checks that passed. Both misses were in the weak, noisy setting."
+      "note": "full4 runs designed to pass across 20 shared seeds and 16 designs; both misses were in WeakGain_HighNoise. Synthetic only."
     },
     {
       "label": "Synthetic controls",
       "value": "0 of 220",
-      "note": "Imitation runs that passed all four checks. These runs share designs and seeds."
+      "note": "0 of 11 decoy designs with wide design-level uncertainty; shares the same 20 seeds. Synthetic only, not a guarantee on new systems."
+    },
+    {
+      "label": "Path-axis targets",
+      "value": "137 of 160",
+      "note": "Orthogonal I_path sensitivity hides weak regimes: SlowHighGain 8/20, 64 Hz 17/20, 256 Hz 18/20."
     }
   ],
   "core_equation_id": "eq-paper-goc",
@@ -58,12 +63,13 @@
   "core_equation_tex": "\\begin{aligned} \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol state}{\\Delta_{AB}}} &\\htmlData{symbol=readEquals}{\\htmlClass{eq-symbol op}{=}} \\htmlData{symbol=mindBoth}{\\htmlClass{eq-symbol struct}{X_{AB}}} \\htmlData{symbol=readMinus}{\\htmlClass{eq-symbol op}{-}} \\htmlData{symbol=mindEarly}{\\htmlClass{eq-symbol param}{X_{A0}}} \\\\[1.05em] &\\quad \\htmlData{symbol=readMinus}{\\htmlClass{eq-symbol op}{-}} \\htmlData{symbol=mindLate}{\\htmlClass{eq-symbol param}{X_{B1}}} \\htmlData{symbol=readPlus}{\\htmlClass{eq-symbol op}{+}} \\htmlData{symbol=mindQuiet}{\\htmlClass{eq-symbol struct}{X_{\\emptyset}}} \\\\[1.1em] \\htmlData{symbol=order_gap}{\\htmlClass{eq-symbol state}{C_{AB}}} &\\htmlData{symbol=readEquals}{\\htmlClass{eq-symbol op}{=}} \\htmlData{symbol=paired_extra}{\\htmlClass{eq-symbol state}{\\Delta_{AB}}} \\htmlData{symbol=readMinus}{\\htmlClass{eq-symbol op}{-}} \\htmlData{symbol=paired_reverse}{\\htmlClass{eq-symbol state}{\\Delta_{BA}}} \\end{aligned}",
   "core_equation_note": "Start with A then B. Subtract A alone at the early time and B alone at the late time. Add the untouched reading back once because we subtracted it twice. Now repeat in reverse order. The second line compares what’s left at the same time. The later protocol checks whether that difference persists across repeated trials.",
   "key_findings": [
-    "PROVEN (Lean 4) · For a linear response to added inputs, accounting for each input separately leaves zero interaction. The two raw responses can still differ in time.",
-    "PROVEN (Lean 4) · Under the stated assumptions, opposite circulations can obey the same stationary covariance equation. A snapshot of covariance alone can miss the direction of motion.",
-    "FALSIFIED / RETIRED · The tested passive approach failed its controls. In NHD-REM, none of 16 candidate measures survived a reanalysis of the sleep discovery data. The paired PRIOS cortical comparison remained inconclusive because a prerequisite check failed.",
-    "PRELIMINARY / EXPLORATORY · After we replaced a curvature test that failed calibration, GPT-2 small failed the revised check in the tested layers. No Pythia comparison with its own shuffled twin survived correction across the seven tests.",
-    "PRELIMINARY / EXPLORATORY · The response protocol passed its synthetic calibration. Removing the order check lets linear feedback loops through. Removing the variety check changes no classifications on this set.",
-    "HYPOTHESIS · The proposed link between geometry and experience remains open. Neither the mathematical proofs nor the simulation results establish a test for consciousness."
+    "PROVEN (Lean 4) · N2-L: for a linear response to added inputs, accounting for each input separately leaves zero interaction; the two raw responses can still differ in time.",
+    "PROVEN (Lean 4) · N6-L: under the stated assumptions, opposite circulations can obey the same stationary covariance equation; a snapshot of covariance alone can miss the direction of motion. N1-L proves discrete finite-step strictly lower-triangular nilpotence (A^d=0) only — NOT continuous-time e^{At}=0 or zero transformer residual maps; N3-L is algebraic congruence only.",
+    "UNRESOLVED · The passive static-shape approach is NOT formally fired. The one clean ruling is the ANPHY-Sleep v0.5 curvature rescission (B-06; 93–100% covariance anisotropy). ds005620 is a port-null (20 healthy volunteers, RASS −4 deep propofol, 1-min rest epochs median 55 s; archive N=10 selected 120 s subset with selection/epoch limitations; source reports LZC lower in sedation, not a clean biological refutation), PRIOS paired comparison is inconclusive (manipulation check unmet; 0/14 single-state curvature only), and NHD-REM reused cached discovery data (no separate prereg, single-seed power arm, 0/16 survivors). Passive test remains unresolved pending an instrument-valid preregistered independent test.",
+    "PRELIMINARY / EXPLORATORY · GPT-2 small: C1′ reads 3/5 subsamples (ratio 1.09; twin 4/5, ratio 1.11 marginal; 0/5 was the Gaussian ruler gate), while 2D-tangent C3″ read K=-0.011, rho=-0.021 but is an instrument-horizon hypothesis (layer-11 participation dimension 3.5 > 2; v0.5 engine not rerun), not a confirmed negative. S3 is twin-relative only and non-discriminating vs torus (47.8 vs 34.5); S4 C5a fails (ΔR² 0.0032 vs scrambled 0.0049).",
+    "PRELIMINARY / EXPLORATORY · Pythia-410M Arm B: own-twin 0/7 Holm (winding 1/7 uncorrected); pre-data live_only normalization is underdetermined — only loop_area selects plateau (M3 tau=1.098; onset x0=2.107/step128 with 0 left/8 right), winding is a ramp, index is undetermined, and raw per-checkpoint values are absent.",
+    "PRELIMINARY / EXPLORATORY · protocols-v0.9 OOS continuous-time synthetic calibration completed (320 runs; 20 shared seeds across 16 designs): 98/100 full4 sensitivity, 0/220 FPR = 0/11 decoy designs with wide design-level CIs; I_path 137/160 hides SlowHighGain 8/20, 64 Hz 17/20, 256 Hz 18/20. Synthetic only: sleep-like consolidation and simulated gating are not biological sleep/mouth; the human calibration-before-harder-grading sequence was not met.",
+    "HYPOTHESIS · The proposed link between geometry and experience remains open. Neither the mathematical proofs nor the simulation results establish a test for consciousness. Human waking/anesthesia calibration before grading harder cases is incomplete."
   ],
   "lean_decls": [
     "Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes",
@@ -77,6 +83,6 @@
     "label": "Touch the rings in What Shape Is a Mind? →",
     "href": "/labs/what-shape-is-a-mind.html"
   },
-  "reproduce_cmd": "cd experiments && python -m pytest -q tests/test_protocols_v09_rulers.py",
-  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title = {The Geometry of Consciousness},\n  year = {2026},\n  version = {4.0},\n  note = {Working preprint with Claude and Antigravity},\n  url = {https://github.com/project-89/geometry-of-consciousness/blob/2bd1c7da7a4ada4a4de0e72a5289216a41d9df34/GEOMETRY_OF_CONSCIOUSNESS.md}\n}"
+  "reproduce_cmd": "# Code unavailable: the source repository project-89/geometry-of-consciousness is private. Use the local archived edition at /papers/geometry-of-consciousness/.",
+  "bibtex": "@misc{sharpe2026geometry_of_consciousness,\n  author = {Sharpe, Michael},\n  title = {The Geometry of Consciousness},\n  year = {2026},\n  version = {4.5},\n  note = {Working preprint with Claude and Antigravity. Local archive: /papers/geometry-of-consciousness/},\n  url = {https://coherence.greenloom.org/papers/geometry-of-consciousness/}\n}"
 }

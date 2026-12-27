@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use the Coherence Lattice ecosystem, please cite this program record and the specific leaf repository you used."
+message: "If you use the Coherence Lattice ecosystem, please cite this program record and the specific leaf repository you used. Licensing is path-scoped: see LICENSING.md (Apache-2.0 for code/config/Lean; CC-BY-4.0 for repo-owned papers/docs/audits; third-party archived editions keep their upstream terms, including the PolyForm Noncommercial 1.0.0 platonic-rotation edition)."
 title: "Coherence Lattice: Formal Geometric Foundations, Dynamical Transformer Compression, and Native Coupled-Oscillator Architectures"
 type: software
 authors:

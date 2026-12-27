@@ -9,6 +9,7 @@ const root = new URL('../dist/',import.meta.url);
 const data = file => JSON.parse(readFileSync(new URL('data/'+file+'.json',root),'utf8'));
 const {program_map, open_problems} = data('ecosystem_sync');
 const {lean_modules} = data('search_index');
+const {terms} = data('glossary');
 const server = await startServer(fileURLToPath(root));
 let browser;
 try {
@@ -39,6 +40,34 @@ try {
     }
     console.log(items.length,route,'links opened the requested entry despite filters');
   }
+  const glossaryTerm = terms.find(term => term.formal_tex) ?? terms[0];
+  await page.goto(server.baseUrl+'/glossary.html#'+encodeURIComponent(glossaryTerm.key));
+  await page.waitForFunction((id,total) => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const details = el.querySelector('details[data-glossary-eq]');
+    const box = el.getBoundingClientRect();
+    return (!details || details.open) && box.bottom > 0 && box.top < innerHeight &&
+      document.getElementById('glossary-count')?.textContent === `${total} / ${total} terms`;
+  },{},glossaryTerm.key,terms.length);
+  const missingTerms = await page.evaluate(ids => ids.filter(id => !document.getElementById(id)),
+    terms.map(term => term.key));
+  assert.deepEqual(missingTerms,[]);
+  await page.evaluate(() => { location.hash = '%'; });
+  await page.waitForFunction(total => document.getElementById('glossary-count')?.textContent === `${total} / ${total} terms`,
+    {},terms.length);
+  await page.goto(server.baseUrl+'/glossary.html#%');
+  await page.waitForFunction(total => document.getElementById('glossary-count')?.textContent === `${total} / ${total} terms`,
+    {},terms.length);
+  assert.equal(await page.$eval('#glossary-list', el => el.innerText.includes('Could not load')),false);
+  await page.evaluate(id => { location.hash = id; },glossaryTerm.key);
+  await page.waitForFunction(id => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const box = el.getBoundingClientRect();
+    return box.bottom > 0 && box.top < innerHeight;
+  },{},glossaryTerm.key);
+  console.log(terms.length,'glossary terms rendered; deep links and malformed fragments stayed safe');
   for (const item of [lean_modules.find(i=>!i.n),lean_modules.find(i=>i.n),lean_modules.at(-1)].filter(Boolean)) {
     await page.goto(server.baseUrl+item.u);
     await page.waitForFunction(id=>document.querySelector('#dag-inspector code')?.textContent===id,{},item.id);

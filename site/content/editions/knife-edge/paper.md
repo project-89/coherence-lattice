@@ -448,5 +448,19 @@ Convergent external evidence (URLs and attributions from `clr_optimize/README.md
 *Sources assembled from: `THE_GEOMETRY_OF_INTELLIGENCE_2026-07-07.md`,
 `GEOMETRIC_STANDING_2026-07-08.md`, `docs/SUSCEPTIBILITY_PROBE_PREREG_2026-07-07.md`,
 `docs/HARD_SET_AUDIT_2026-07-06.md`, `THE_FULL_STACK_2026-07-08.md` §4, and the cited run artifacts.*
-</content>
-</invoke>
+
+---
+
+## Errata and editorial qualification (added 2026-12-25)
+
+This archived report is preserved for provenance, but it is now an **unresolved limited negative**, not a verified falsification. The following corrections supersede the claims above.
+
+1. **Internal review rates the pipeline NOT USEFUL / probably defective.** The internal 2026-09-22 compression review (`foundation/docs/reviews/external_review_2026-09-22/compression/VALUE_INVENTORY.md:451-453`; `COMPRESSION_REVIEW.md:78`, claim C18) rates the knife-edge pipeline **NOT USEFUL** and "probably defective," notes that no `g = 1` identity control exists, and recommends shelving the knife-edge paper. `COMPRESSION_REVIEW.md` also records that the dose was the entire 16K context of one of 10 global KV heads (not a "7.5% of rows" framing) and that margin figures disagree between runs. It adjudicates the public generalization as `MEASURED-SINGLE-SETTING` with unsupported generalization. The review recommends running a `g = 1` identity arm before any citation.
+
+2. **Statistical power and validation scope were overstated.** Validation is `n = 26` (20 positive / 6 negative). The differential probe reached AUC 0.6167 with a bootstrap CI of about `[0.32, 0.89]`; the design declares REFUTED with probability about 27% even if the true AUC is 0.80. Free max-softmax confidence scores AUC 0.742 and beats the probe. G3 is mathematically degenerate (uniform shift); R4/R5 are classifier-contingent. Repairs were scored on six resistant samples, of which only four are clean after the label audit. The abstract's "zero cross-model replication" conflicts with §5.1's Qwen3-8B attempt, which has an unmatched-dose confound and is not a clean replication. "11 Refuted" and "Detection ≡ shadow decode" are withdrawn as overreach; the defensible statement is a scoped, heterogeneous, single-model negative.
+
+3. **Provenance and reproducibility are not public.** The public archive exposes only this `paper.md`; all `out/cloud_runs/` per-sample artifacts, pre-registration files, and the source repository are private and unavailable. Claims that every headline number reproduces from ground truth and that all walls were pre-registered cannot be independently checked from the public archive.
+
+4. **Numerical and labeling corrections.** (a) The claimed `frac@k` local doubling exponent 0.64 is not derivable from the quoted four points (`0.038 / 0.325 / 0.487 / 0.579` at `k = 1/64/256/512`); recomputed successive slopes are about 0.516 / 0.292 / 0.250 with overall ≈ 0.437, so use the overall ≈ 0.44 and "no knee" formulation only. (b) The internal audit flags an `s9` versus `s14` mislabel in the G4 / Figure 2 most-damaged-sample annotation; verify against the private artifact before use. (c) The 77% damage rate is the full 26-sample probe-position flip rate (20/26), not the hard-six repair set (6/6) or the four clean knife-edge samples; §5.1's Qwen3 comparison mixes these denominators. (d) Citation flags in the References remain unresolved: Deja Vu arXiv ID, SpectralQuant and TriAttention repository attributions, and Turney author/year/venue.
+
+5. **Extraction residue removed.** Trailing closing wrapper tags from the archive extraction (`content` / `invoke`) were removed. This and the appended Errata update `files[0].bytes` and `files[0].sha256` in `edition.json`.

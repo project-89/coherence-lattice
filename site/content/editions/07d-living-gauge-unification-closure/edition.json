@@ -4,7 +4,8 @@
   "slug": "07d-living-gauge-unification-closure",
   "repo": "project-89/Foundation",
   "subpath": "papers/07d_living_coupling_5d_hmc_anisotropy_unification",
-  "revision": "b107e4a45491b6edac783beb133bed789a19843d",
+  "revision": "ed27b49b32482ef6e32e59a56f8c2878c891894c",
+  "archive_revision": "b107e4a45491b6edac783beb133bed789a19843d",
   "files": [
     {
       "role": "document",
@@ -14,9 +15,29 @@
       "path": "papers/07d_living_coupling_5d_hmc_anisotropy_unification/main.pdf"
     }
   ],
+  "editorial": {
+    "notices": [
+      {
+        "heading": "Snapshot counts and commit pin",
+        "body": "This edition's 44-page PDF is verified at the current Foundation revision ed27b49b32482ef6e32e59a56f8c2878c891894c; the historical pin b107e4a45 is retained as archive_revision and is not reachable in the shallow Foundation checkout. The manuscript PDF carries no separate version string; archive.version is the December 2026 manuscript label, while b107e4a45 is the historical repository pin and ed27b49b32482ef6e32e59a56f8c2878c891894c is the verified edition revision. Paper 07D cites Module 84 and EXP-LP-083/084 at 6593cd1e3, the 121-run audit at a952c2ec4, Module 85/EXP-LP-085 at 69b7e4e90, Module 87/EXP-LP-087 at 756f7bf69, Modules 88–89 at 82b637056, and later Modules 90–91 receipts; these modules and receipts postdate b107e4a45 and are present in the current ed27b49b tree. Programme Lean counts conflict across documents (3,203 at b107e4a45; 3,292 after 07A–07D; current verified 3,919 nodes / 626 files / 367 Rung-2 nodes / 40 EFT bridges, 3,918 proven + 1 legacy assumed K_BKT, 0 sorry). The paper's exact N_f = 6 5D HMC is performed while full multi-epoch coupled HMC remains open; Witness-B is retired to baseline S0; the initial zero-Witness-B flat N5 = 9 S3b range is 125.37–143.38 with 10.83% uniform-CODATA UV-inclusive systematics at ξ = 17.66 (10.54% local; up to 12.33% TI / 12.38% 1L at ξ = 13.39, worst tested 12.38%); later EXP-LP-087–091 closes S3b at zero tuned scales with two-component fixed point M_PQ^cont = 1.112e12 GeV (continuum FP α_EM^-1 = 136.47, α_s = 0.1231, τ_p = 7.62e36 yr), S3c/S3d spreads 0.164%/0.151% hitting α_EM^-1(0) = 137.036 top-down (S3c sin²θ_W = 0.23110, α_s = 0.1176; S3d 0.23062, 0.1171), and S3c τ_p^live = 1.29e35 yr in Hyper-K reach; Pure4D hits a QCD Landau pole at ξ = 13.39 and drifts through ξ = 17.66; 5.80 is a benchmark ρ4 input, not a derived Voronoi ratio. The PDF is preserved verbatim."
+      },
+      {
+        "heading": "Module 90 declaration-count convention",
+        "body": "Paper 07D states that Module 90 reports 4 exported theorem declarations; the same Lean source contains 28 public theorem/lemma declarations (4 theorem + 24 lemma) and 3 registered Rung-2 registry nodes. Counts follow the module convention (exported theorems vs. all public theorem/lemma declarations) and do not alter registry node counts."
+      },
+      {
+        "heading": "Post-EXP-LP-090 systematics scope and receipt provenance",
+        "body": "The paper's 10.83% figure is the uniform-CODATA UV-inclusive quadrature at ξ = 17.66 (10.23% slab-level; 10.54% local UV-inclusive / 9.93% local slab-level). At ξ = 13.39 the same construction gives 11.82% slab-level / 12.33% UV-inclusive (TI) and 11.86% / 12.38% (1L), so the worst tested point is 12.38%, not 10.83%. The systematics table's caption and column header state the budget is stored verbatim (100% native) in supplemental_audit_07d.json Part D, but that file stops at the pre-EXP-LP-090 budget; exp_lp090_results.json stores the raw shifts (interior alignment 9.65785%/7.14210% at ξ = 13.39/17.66, finite-volume 0.34535% α_EM^-1, tadpole 0.0906%) rather than named 7.56/10.83/10.54/12.33 fields. Recombining those raw shifts by quadrature reproduces 10.825%/10.536%, so this is a provenance and labeling gap, not an arithmetic error. The exact N_f = 6 5D HMC is performed; full multi-epoch coupled HMC remains open."
+      },
+      {
+        "heading": "Current Paper 07D closure: flat-S3b baseline, EXP-LP-087–091 S3c/S3d closure, and EWPO/scope corrections",
+        "body": "The initial zero-Witness-B flat N5 = 9 S3b HMC/slab-MC result spans α_EM^-1(0) = 125.37–143.38 (−8.51% to +4.63%, ξ ∈ [11.50, 17.66]) with an irreducible 1.74% unification triangle / ~2% sin²θ_W offset and 10.83% uniform-CODATA UV-inclusive systematics at ξ = 17.66 (10.23% slab-level; 10.54% local UV-inclusive / 9.93% local slab-level; at ξ = 13.39 up to 12.33% TI / 12.38% 1L, worst tested point 12.38%, not 10.83%). Pure4D hits a QCD Landau pole at ξ = 13.39 and drifts through ξ = 17.66. Later EXP-LP-087–091 retires the tuned Witness-B desert and closes S3b at zero tuned scales: two-component UV-slab + Dirichlet-sequestered warped throat (μ ≥ 4 gives w_th < 0.06) fixes M_PQ^cont = 1.112e12 GeV and continuum FP α_EM^-1 = 136.47 (−0.41%), α_s = 0.1231, τ_p = 7.62e36 yr (1.44e17× boost); S3c (zero-A5, LiveHN spread 0.164%, τ_p^live = 1.29e35 yr in Hyper-K reach) and S3d (NoOrb 0.151%) hit the top-down crossing α_EM^-1(0) = 137.036 (S3c ξ* = 13.78: sin²θ_W = 0.23110 [−0.08%], α_s = 0.1176 [−0.33%]; S3d ξ* = 13.21: 0.23062 [−0.29%], 0.1171 [−0.72%]); bare EW Sp(4) preons are Super-K killed and a4 μU = πξ/9 > π remains open. EWPO correction: the alt-S4 aligned benchmark is f_H = 9.5277 TeV with |δg_bL| = 0.0518% and T ≈ 0.0061; the T = 0.0073, |δg_bL| = 0.062% pair belongs to misaligned holo C2 8.72–9.25 TeV."
+      }
+    ]
+  },
   "archive": {
     "kind": "Manuscript",
-    "version": "b107e4a45",
+    "version": "December 2026 manuscript",
     "date": "2026-12",
     "credit": "Michael Sharpe",
     "license": "CC-BY-4.0",

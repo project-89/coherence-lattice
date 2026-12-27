@@ -34,7 +34,9 @@ In **Controls**, drag for a rough change or type the value beside the slider and
 | **PROVEN (Lean 4)** under stated assumptions | [Exact fibre relations](../public/data/genesis/Fold.lean), [local dependence](../public/data/genesis/Cone.lean), [reading a link after a quiet interval](../public/data/genesis/Wake.lean), [probe response](../public/data/genesis/Response.lean), [a repeating exterior](../public/data/genesis/Frontier.lean), [two windings during pooling](../public/data/genesis/Homotopy.lean), [valve choice](../public/data/genesis/Valve.lean), [molecular force](../public/data/genesis/Molecule.lean), [a two-level electronic hand](../public/data/genesis/Bond.lean), [force release](../public/data/genesis/Compass.lean) and [earlier instruments](../public/data/genesis/Genesis.lean). |
 | **ALGEBRAIC IDENTITY** | [The spin loop](GENESIS_SPIN.md) and [hydrogen projection](GENESIS_ORBITALS.md) specify the exact representation, coordinates and symmetry assumptions. |
 | **PRELIMINARY / EXPLORATORY** | [The wave microscope](GENESIS_MICROSCOPE.md), [spacetime](GENESIS_SPACETIME.md), [threads from noise](GENESIS_SOUP.md), [matter](GENESIS_MATTER.md), [collision](GENESIS_COLLISION.md), [three electrons](GENESIS_MOLECULE.md), [the electronic compass](GENESIS_COMPASS.md), [life](GENESIS_LIFE.md) and [memory](GENESIS_MIND.md). Reference models, hybrids, recorded runs and live models carry different labels. |
-| **FALSIFIED / RETIRED** | Open `?scene=passive` for the failed passive recording test. The failed helium control and full-window return failure remain in their respective records. No response score establishes subjective experience. |
+| **FALSIFIED / RETIRED** | The failed helium control and full-window return failure remain in their respective records. No response score establishes subjective experience. |
+
+**Not formally fired:** the passive recording test (`?scene=passive`) remains **unresolved**; its earlier curvature interpretation was rescinded, so it is neither a closed negative nor a positive detection.
 
 ## A test for each handoff
 

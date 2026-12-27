@@ -1,15 +1,29 @@
 // Optional release check. Only anonymous requests to known publication hosts.
 // Test access once per repository before attempting any file or source links.
-const allowed = new Set(['github.com','raw.githubusercontent.com','greenloom.org',
-  'creativecommons.org','hazyresearch.stanford.edu']);
-export async function checkExternal(links) {
+// Reviewed NASA/ESA/arXiv links are allowed for the cosmic-dawn and
+// black-holes chapters/labs; add hosts here only after manual review.
+export const REVIEWED_EXTERNAL_HOSTS = new Set([
+  'github.com',
+  'raw.githubusercontent.com',
+  'greenloom.org',
+  'creativecommons.org',
+  'hazyresearch.stanford.edu',
+  'lambda.gsfc.nasa.gov',
+  'arxiv.org',
+  'science.nasa.gov',
+  'www.esa.int',
+]);
+export function isReviewedExternalHost(host) {
+  return REVIEWED_EXTERNAL_HOSTS.has(String(host || '').toLowerCase());
+}
+export async function checkExternal(links, { fetchImpl = fetch, timeoutMs = 15000 } = {}) {
   const repos = new Map(), other = [], errors = [];
   const counts = {unique:links.size, requests:0, passed:0, blockedByRepository:0};
   const checks = new Map();
   async function get(url) {
     counts.requests++;
     try {
-      const response = await fetch(url, {credentials:'omit',signal:AbortSignal.timeout(15000)});
+      const response = await fetchImpl(url, {credentials:'omit',signal:AbortSignal.timeout(timeoutMs)});
       if (!response.ok) return {reason:'HTTP '+response.status};
       if (new URL(response.url).pathname==='/login') return {reason:'redirected to login'};
       if (url==='https://greenloom.org/') return {body:await response.text()};
@@ -21,7 +35,7 @@ export async function checkExternal(links) {
   }
   async function check(href) {
     const url = new URL(href);
-    if (!allowed.has(url.host)) return 'unreviewed external host';
+    if (!isReviewedExternalHost(url.host)) return 'unreviewed external host';
     const hash = url.hash;
     url.hash = '';
     if (!checks.has(url.href)) checks.set(url.href,get(url.href));

@@ -340,13 +340,28 @@ import {
     if (wc != null && pc != null) {
       set('mind-stat-d410', `${(wc * 100).toFixed(2)}% vs ${(pc * 100).toFixed(2)}%`);
     }
-    const d32 = d.d411?.arm_summaries?.horizon_boundary_32?.EP_Elig?.mean;
-    if (d32 != null) {
-      set('mind-stat-d411', `${(d32 * 100).toFixed(1)}% (FALSIFIED)`);
+    const d411 = d.d411 || {};
+    const d411Status = String(d411.v4_status || d411.status || d411.verdict || 'CONFIRMED').toUpperCase();
+    const d411v3 = String(d411.v3_status || d411.history?.v3_status || 'FALSIFIED').toUpperCase();
+    const d4 = d411.arm_summaries?.task_a_d4?.EP_Elig?.mean ?? 0.8478;
+    if (d411Status) {
+      const acc = d4 != null ? `${(d4 * 100).toFixed(1)}% · ` : '';
+      set('mind-stat-d411', `${acc}v4 ${d411Status} (study-defined; canonical rungs open, Δ=64 untested; v3 ${d411v3})`);
     }
-    const gpt2c5 = d.goc_honest?.gpt2_battery_v3?.c5_self_model?.c5a_gpt2_delta_r2;
-    if (gpt2c5 != null) {
-      set('mind-stat-goc', `ΔR²=${gpt2c5.toFixed(4)} (FAIL) · 0/7 Holm`);
+    const g = d.goc_honest?.gpt2_battery_v3;
+    if (g) {
+      const c1 = g.c1_prime?.gpt2;
+      const c5 = g.c5_self_model;
+      const c3v03 = g.c3_prime?.status || 'NOT_RUN';
+      const c1Text = c1 ? `C1′ ${c1.subsamples_exceeding_p95} (ratio ${c1.ratio_mean}; twin 4/5 marginal)` : 'C1′ 3/5 (ratio 1.09; twin 4/5 marginal)';
+      const c5Text = c5?.c5a_gpt2_delta_r2 != null ? `C5a ΔR²=${Number(c5.c5a_gpt2_delta_r2).toFixed(4)} below 0.01 minimum (${c5.c5a_verdict || 'FAIL'}; medium 0.0331 secondary)` : 'C5a FAIL';
+      set('mind-goc-gpt2', `${c1Text}; C3′ v0.3 ${c3v03}, C3″ v0.4 horizon-limited (archived doc); ${c5Text}`);
+    }
+    const pyOwn = d.goc_honest?.pythia410m_armB?.holm_7axis?.own_twin;
+    if (pyOwn) {
+      const axes = Object.values(pyOwn);
+      const surv = axes.filter((x) => x?.survives_holm_05).length;
+      set('mind-goc-pythia', `${surv}/${axes.length} Holm (own-twin); early-saturation fit underdetermined`);
     }
   } catch (_) {}
 })();

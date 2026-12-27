@@ -291,7 +291,7 @@ wireEquation('eq-gate18-procrustes');
       const d128 = sweep['128'];
       const hits128 = Math.round(d128.procrustes.top1 * 200);
       if (readout) {
-        readout.textContent = `D=128 (${rep}, ${normKind}): Procrustes Top-1 = ${hits128}/200 (${(d128.procrustes.top1 * 100).toFixed(1)}%), Top-4 = ${(d128.procrustes.top4 * 100).toFixed(0)}%, MRR@10 = ${d128.procrustes.mrr10.toFixed(4)} vs unaligned ${(d128.identity_unaligned.top1 * 100).toFixed(1)}%`;
+        readout.textContent = `Test 1 only · D=128 (${rep}, ${normKind}): Procrustes Top-1 = ${hits128}/200 (${(d128.procrustes.top1 * 100).toFixed(1)}%), Top-4 = ${(d128.procrustes.top4 * 100).toFixed(0)}%, MRR@10 = ${d128.procrustes.mrr10.toFixed(4)} vs unaligned ${(d128.identity_unaligned.top1 * 100).toFixed(1)}% · Gate 18 also has a confirmed negative Test 2 (0–5/30)`;
       }
     } else if (view === 'part_b_base_chat') {
       const pb = g18.part_b_mla_base_to_chat;
@@ -367,7 +367,7 @@ wireEquation('eq-gate18-procrustes');
       });
 
       if (readout) {
-        readout.textContent = 'Test 2 Confirmed Negative: Exact full 16K = 30/30, while ALL 7 retrieval arms (including Model B native radar 0/30) score 0–5/30 — isolating the bottleneck to mean-pooled Q→Chunk scoring.';
+        readout.textContent = 'Test 2 Confirmed Negative: Exact full 16K = 30/30, while ALL 7 retrieval arms (including Model B native radar 0/30) score 0–5/30 — consistent with a bottleneck in mean-pooled Q→Chunk scoring; this comparison alone cannot identify a unique cause.';
       }
     }
   }

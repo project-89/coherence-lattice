@@ -95,7 +95,7 @@ test('each language control uses its own recorded comparison and claim boundary'
   const language = study('language');
   assert.equal(language.tier, 'PRELIMINARY / EXPLORATORY');
   assert.equal(paper.geometry.tier, language.tier);
-  assert.equal(paper.insertion.tier, 'MEASURED (Audited)');
+  assert.equal(paper.insertion.tier, 'PRELIMINARY / EXPLORATORY');
   assert.equal(language.related.tier, paper.mathematics.tier);
   const keys = ['intact','within_doc_scramble','global_scramble'];
   assert.deepEqual(language.views.map(v => v.key), keys);
@@ -143,4 +143,30 @@ test('every hidden table is recovered by three distinct squares, even with absen
       assert.ok(compatible(tables, { [ask[0]]:undefined, [ask[1]]:undefined }).length > 1);
     }
   }
+});
+
+test('compact agent feeds preserve Paper 11 NO-GO and reviewed-hash caveats', () => {
+  for (const url of ['/llms.txt', '/llms-full.txt', '/agents.txt', '/.well-known/agent.json']) {
+    const text = read(url);
+    assert.ok(text.includes('11-past-future-hankel-living-hippocampus'), url);
+    assert.match(text, /NO-GO/, url);
+    assert.match(text, /no R3|R3 closure|closure audit/i, url);
+    assert.match(text, /reviewed-manuscript hash/i, url);
+  }
+});
+
+test('public glossary and ecosystem metadata carry no stale MEASURED badges', () => {
+  const glossary = json('/data/glossary.json');
+  const terms = Array.isArray(glossary) ? glossary : (glossary.terms || glossary.entries || []);
+  for (const term of terms) {
+    assert.notEqual(term.status_class, 'measured', term.key);
+    assert.doesNotMatch(String(term.status_label || ''), /\bMEASURED\b|AI-AUDITED/i, term.key);
+  }
+  const eco = json('/data/ecosystem_sync.json');
+  for (const id of ['pm-2', 'pm-24', 'pm-25', 'pm-29', 'pm-30']) {
+    const row = (eco.program_map || []).find(r => r.id === id);
+    if (row) assert.ok(!(row.tier_tags || []).includes('MEASURED'), id);
+  }
+  const lohe = (eco.repos || []).find(r => r.id === 'lohecore');
+  if (lohe) assert.notEqual(lohe.status, 'on-hold');
 });

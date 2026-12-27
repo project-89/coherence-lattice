@@ -4,6 +4,16 @@ import { decodePng, pixelDiffRatio } from '../png.mjs';
 const READOUT_SEL = '.readout, [id*="readout"], [id*="counter"], .val, output, [aria-live]';
 const CONTAINER_SEL = 'figure, .figure, .fig, .interactive-panel, .demo, .sim, .lab, .interactive, .panel-wrap, .viz';
 
+async function openAllDetails(page) {
+  await page.evaluate(async () => {
+    const all = [...document.querySelectorAll('details')];
+    for (const d of all) d.open = true;
+    if (all.length) {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+  });
+}
+
 function isSkipButton(meta) {
   const txt = (meta.text || '').toLowerCase();
   const cls = (meta.className || '').toLowerCase();
@@ -50,6 +60,7 @@ export async function runTier3({ site, server, page, options = {} }) {
       waitUntil: 'networkidle0',
       timeout: 30000,
     });
+    await openAllDetails(page);
     const glossaryAudit = await page.evaluate((origin) => {
       const links = [...document.querySelectorAll('main a[href], article a[href], .glossary a[href], body a[href]')];
       const internal = [];
@@ -114,6 +125,7 @@ export async function runTier3({ site, server, page, options = {} }) {
       continue;
     }
 
+    await openAllDetails(page);
     await scrollToBoot(page, { step: 600, delayMs: 60, settleMs: 220 });
 
     // Prerequisite links check
@@ -539,6 +551,7 @@ export async function runTier3({ site, server, page, options = {} }) {
       collectors.reset();
       // Reload Lean page cleanly so earlier container interaction doesn't pollute initial filter/tab state
       await page.goto(`${server.baseUrl}${r.urlPath}`, { waitUntil: 'networkidle0', timeout: 30000 });
+      await openAllDetails(page);
       const regTab = await page.$('[data-lean-view="registry"], button[data-view="registry"]');
       if (regTab) {
         await page.evaluate((el) => el.scrollIntoView({ block: 'center' }), regTab);
@@ -702,6 +715,7 @@ export async function runTier3({ site, server, page, options = {} }) {
     // WebAudio NotAllowedError graceful handling
     collectors.reset();
     await page.goto(`${server.baseUrl}/`, { waitUntil: 'networkidle0', timeout: 30000 });
+    await openAllDetails(page);
     await page.evaluate(() => {
       window.AudioContext = function () {
         throw new DOMException('Audio blocked', 'NotAllowedError');
@@ -728,6 +742,7 @@ export async function runTier3({ site, server, page, options = {} }) {
     for (const rt of rafCheckRoutes) {
       if (!site.routes.some((r) => r.urlPath === rt)) continue;
       await page.goto(`${server.baseUrl}${rt}`, { waitUntil: 'networkidle0', timeout: 30000 });
+      await openAllDetails(page);
       await scrollToBoot(page, { step: 600, delayMs: 40, settleMs: 150 });
       const widthSetCount = await page.evaluate(() => {
         return new Promise((resolve) => {

@@ -233,7 +233,7 @@ const experience={
       'Try the decoys',15,(a,b)=>'A admits '+a.wrong+' decoys and misses '+a.missed+' designed targets. B admits '+b.wrong+' decoys. These targets are constructions whose mechanisms we know.',{pair:true,rate:3}),
     step('passive','What happens on human recordings?',
       'Leave the synthetic examples. These are previously computed checks on sleep recordings. Follow the raw separation and then the matched controls.',
-      'Open the results',15,a=>n(a.survivors)+' of 16 candidate measures passed the full passive test. This route failed. A passive recording also cannot answer a question that requires an intervention.',{rate:3})
+      'Open the results',15,a=>n(a.survivors)+' of 16 candidate measures passed the full passive test. This does not formally fire F3-passive-static: the passive approach remains unresolved, and only the ANPHY-Sleep curvature interpretation is cleanly rescinded. A passive recording also cannot answer a question that requires an intervention.',{rate:3})
   ]
 };
 

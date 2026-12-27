@@ -48,6 +48,8 @@ test('the adaptive parameter histories converge more closely than their shape sc
   assert.equal(comparison(data.runs,'score'),2);
   assert.equal(comparison(data.runs,'fixedScore'),1);
 });
-test('both archived sources are represented verbatim in the selected fields',{skip:!data.sources.every(s=>existsSync(new URL('../../'+s.path,import.meta.url)))},()=>{
+test('both archived sources are represented verbatim in the selected fields',()=>{
+  const missing=data.sources.map(s=>s.path).filter(path=>!existsSync(new URL('../../'+path,import.meta.url)));
+  assert.ok(missing.length===0,'Missing pinned Foundation source files: '+missing.join(', ')+'. Run "make init-all" (or "make init-platonic") from the repository root to initialize the foundation submodule, then rerun this test.');
   assert.deepEqual(extract(),data);
 });

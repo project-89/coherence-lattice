@@ -458,7 +458,7 @@ wireEquation('eq-lohecore-manifold');
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19E: E1 PASS (p_holm=0.0080), E4 Z_math PASS (113.86 vs 123.30, p_holm=0.0013), E5 12L PASS (45.62 vs 46.29, p_holm=0.0349) · E2 & E3 (R_s dropped) FAIL · historical hold · still on hold';
+        readout.textContent = 'Gate 19E (historical record through 19E): E1 PASS (p_holm=0.0080), E4 Z_math PASS (113.86 vs 123.30, p_holm=0.0013), E5 12L PASS (45.62 vs 46.29, p_holm=0.0349; parameter-matched only, step-time ratio not committed) · E2 & E3 (R_s dropped) FAIL · Gates 19F/20B/23A/23B receipts not public; status unresolved, not a verified hold';
       }
     } else if (gateKey === 'gate19d') {
       const fam = g19.gate19d.prereg_family;
@@ -482,7 +482,7 @@ wireEquation('eq-lohecore-manifold');
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19D: D5′ PASS (8/8 = 100% A₅ OOD128, p_holm=0 / exact 0.0039, 7/8 faithful SO(3) copies) · D1–D4 & D6′ FAIL · historical hold · still on hold';
+        readout.textContent = 'Gate 19D (historical record through 19E): D5′ PASS (8/8 = 100% A₅ OOD128, p_holm=0 / exact 0.0039, 7/8 seeds with a faithful A₅→SO(3) copy defect<0.05; one seed 0 copies) · D1–D4 & D6′ FAIL · Gates 19F/20B/23A/23B receipts not public; status unresolved, not a verified hold';
       }
     } else {
       // Gate 19C Opus Pass 4 Fail Breakdown
@@ -490,7 +490,7 @@ wireEquation('eq-lohecore-manifold');
       ctx.fillStyle = palette.textSoft;
       ctx.font = '600 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Gate 19C (Opus Pass 4 FAIL): 3/11 Narrow Passes, 8 Fails, 1 Untestable, sep/dth Retired', padL, 26);
+      ctx.fillText('Gate 19C (Opus Pass 4 FAIL): 3/11 Confounded Narrow Passes, 8 Fails, 1 Untestable, sep/dth Retired', padL, 26);
 
       const cols = 2;
       const cellW = (pw - 24) / cols;
@@ -503,14 +503,14 @@ wireEquation('eq-lohecore-manifold');
         ctx.fillStyle = pass ? palette.green : palette.burgundy;
         ctx.font = '700 11px "SF Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`${item.id}: ${pass ? 'NARROW PASS' : item.status === 'untestable' ? 'UNTESTABLE' : 'FAIL'}`, x, y + 12);
+        ctx.fillText(`${item.id}: ${pass ? (item.confound ? 'NARROW PASS (confounded)' : 'NARROW PASS') : item.status === 'untestable' ? 'UNTESTABLE' : 'FAIL'}`, x, y + 12);
         ctx.fillStyle = palette.textFaint;
         ctx.font = '10px "SF Mono", monospace';
         ctx.fillText(item.desc.slice(0, 36), x, y + 26);
       });
 
       if (readout) {
-        readout.textContent = 'Gate 19C (Opus Pass 4 FAIL): 3/11 narrow passes (E4a/E5a/E5c), 8 fails (t2 beat su2 on A₅ 8.06 vs 6.95), sep/dth halting RETIRED (35/36 Pareto-dominated).';
+        readout.textContent = 'Gate 19C (Opus Pass 4 FAIL): 3/11 narrow passes (E4a/E5a dof-confounded 96 vs 32; E5c S3-LR confound/fin chance), 8 fails (t2 beat su2 on A₅ 8.06 vs 6.95), sep/dth halting RETIRED (35/36 Pareto-dominated).';
       }
     }
   }

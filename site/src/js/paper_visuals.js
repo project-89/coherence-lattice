@@ -1139,7 +1139,7 @@ function makePhysicsCosmology(isHero, pointer) {
     ctx.globalAlpha = 1;
 
     if (isHero) {
-      drawHeroTag(ctx, w, h, '4D LIQUID-CRYSTAL SIMPLEX · WITNESS B (3,7,5,1)', 't = 0 \u2192 13.8 Gyr');
+      drawHeroTag(ctx, w, h, '4D LIQUID-CRYSTAL SIMPLEX · 5D A4 GAUGE SLAB', 't = 0 \u2192 13.8 Gyr');
     }
   };
 }

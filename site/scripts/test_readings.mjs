@@ -7,14 +7,35 @@ const built = file => new URL('../dist/' + file, import.meta.url);
 const source = file => new URL('../../docs/' + file, import.meta.url);
 const anchors = JSON.parse(fs.readFileSync(new URL('../content/reading-anchors.json', import.meta.url), 'utf8'));
 
+// The docs mirror rewrites repository links to their public GitHub sources
+// (or portal routes) while keeping mirrored local documents relative. Keep the
+// Conjecture content equal to the root source after that documented rewrite.
+function expectedMirrorMarkdown(markdown) {
+  return markdown.replace(/(!?\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (whole, prefix, target, tail) => {
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) return whole;
+    if (target === 'foundation/') return prefix + 'https://github.com/project-89/Foundation/tree/main' + tail;
+    if (target.startsWith('foundation/')) {
+      return prefix + 'https://github.com/project-89/Foundation/blob/main/' + target.slice('foundation/'.length) + tail;
+    }
+    return whole;
+  });
+}
+
 test('The Intelligence Conjecture has one statement across the program and agent feeds', () => {
   const read = file => fs.readFileSync(built(file), 'utf8');
   const root = file => fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
   const guide = 'INTELLIGENCE_CONJECTURE.md';
   const quote = root(guide).match(/^> (.+)$/m)?.[1];
   assert.ok(quote && root('README.md').includes(quote));
-  assert.equal(read(guide), root(guide));
+  const expectedGuide = expectedMirrorMarkdown(root(guide));
+  assert.equal(read(guide), expectedGuide);
+  assert.ok(read(guide).includes('https://github.com/project-89/Foundation/tree/main'));
+  assert.ok(read(guide).includes('https://github.com/project-89/Foundation/blob/main/Foundation/Rung0_Substrate/CLR.lean'));
+  assert.doesNotMatch(read(guide), /\]\(foundation\//);
   assert.equal(read('docs/CoherenceAscent.lean'), root('docs/CoherenceAscent.lean'));
+  for (const doc of ['MANIFESTO.md', 'VISION.md']) {
+    assert.equal(read('docs/' + doc), root('docs/' + doc), doc + ' mirror must remain byte-identical');
+  }
   assert.match(read('index.html'), /mission\/#intelligence-conjecture/);
   assert.ok(read('mission/index.html').includes('id="intelligence-conjecture"'));
   for (const file of ['mission/index.html', 'agents/index.html', 'llms.txt', 'llms-full.txt',

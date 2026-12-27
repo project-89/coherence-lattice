@@ -770,11 +770,12 @@ export async function mountLeanExplorer(rootEl) {
           <div class="control" style="flex:1 1 310px;max-width:360px;">
             <label for="dag-group-filter"><span>Which files?</span></label>
             <select id="dag-group-filter">
-              <option value="all">Full Mathematical Spine (Spine → Rung 2)</option>
+              <option value="all">Full Mathematical Spine (Spine → Rung 3)</option>
               <option value="SpinePrimitives" selected>First principles</option>
               <option value="Rung0_Substrate">Rung 0 · Substrate, Manifold, Acoustic &amp; GoC Modules</option>
               <option value="Rung1_EM_2D">Rung 1 · 2D EM / K_BKT Wall</option>
               <option value="Rung2_Matter_3D">Rung 2 · 3D/4D Matter &amp; Emergent Gravity</option>
+              <option value="Rung3_Biology">Rung 3 · Biology</option>
               <option value="Frontier">Frontier Overlay Modules</option>
             </select>
           </div>
@@ -841,10 +842,11 @@ export async function mountLeanExplorer(rootEl) {
           <div class="control">
             <label for="lean-filter-rung"><span>Rung</span></label>
             <select id="lean-filter-rung" data-lean-filter="rung">
-              <option value="all">All Rungs (0, 1, 2)</option>
+              <option value="all">All Rungs (0, 1, 2, 3)</option>
               <option value="0">Rung 0 · Substrate</option>
               <option value="1">Rung 1 · EM / BKT</option>
               <option value="2">Rung 2 · Matter / 3D</option>
+              <option value="3">Rung 3 · Biology</option>
             </select>
           </div>
           <div class="control">
@@ -969,9 +971,13 @@ export async function mountLeanExplorer(rootEl) {
   const bannerSub = rootEl.querySelector('#lean-banner-sub');
   if (bannerSub) {
     const branchBadge = `<code>project-89/Foundation</code> <code>${escapeHtml(meta.branch || 'main')}${shaShort ? ' @ ' + escapeHtml(shaShort) : ''}</code>`;
+    const nodeBearingCount = modules.filter((m) => Number(m.node_count || 0) > 0).length;
+    const rungCounts = new Map();
+    for (const n of nodes) rungCounts.set(Number(n.rung), (rungCounts.get(Number(n.rung)) || 0) + 1);
+    const rung3NodeCount = rungCounts.get(3) || 0;
     bannerSub.innerHTML = frontierCount > 0
-      ? `100% standard Lean 4 / Mathlib axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) &middot; <strong>${(meta.node_count ?? nodes.length).toLocaleString()}</strong> canonical nodes (<code>${fileCount}</code> files, <code>${edgeCount.toLocaleString()}</code> import edges) + <strong>${frontierCount}</strong> frontier overlay nodes.`
-      : `100% standard Lean 4 / Mathlib axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) &middot; <strong>${totalNodes.toLocaleString()}</strong> unified nodes across <code>${fileCount}</code> <code>.lean</code> files &amp; <code>${edgeCount.toLocaleString()}</code> import edges synced from ${branchBadge}.`;
+      ? `100% standard Lean 4 / Mathlib axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) &middot; <strong>${(meta.node_count ?? nodes.length).toLocaleString()}</strong> canonical nodes (<code>${fileCount}</code> files, ${nodeBearingCount} node-bearing, ${rung3NodeCount} Rung-3 nodes; <code>${edgeCount.toLocaleString()}</code> import edges) + <strong>${frontierCount}</strong> frontier overlay nodes.`
+      : `100% standard Lean 4 / Mathlib axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) &middot; <strong>${totalNodes.toLocaleString()}</strong> unified registry nodes across <code>${fileCount}</code> <code>.lean</code> files (${nodeBearingCount} node-bearing, ${rung3NodeCount} Rung-3 nodes) &amp; <code>${edgeCount.toLocaleString()}</code> import edges synced from ${branchBadge}. Registry-node count, not total public theorem/lemma declarations; rung counts: 0=${rungCounts.get(0) || 0}, 1=${rungCounts.get(1) || 0}, 2=${rungCounts.get(2) || 0}, 3=${rung3NodeCount}.`;
   }
 
   const assumptions = rootEl.querySelector('#lean-assumptions');
@@ -986,11 +992,14 @@ export async function mountLeanExplorer(rootEl) {
 
   const rung0ModCount = allModules.filter((m) => m.rung_group === 'Rung0_Substrate' && !m.is_infra && !m.is_zero_node).length;
   const rung2ModCount = allModules.filter((m) => m.rung_group === 'Rung2_Matter_3D' && !m.is_infra && !m.is_zero_node).length;
+  const rung3ModCount = allModules.filter((m) => m.rung_group === 'Rung3_Biology').length;
   const infraTotalCount = allModules.filter((m) => m.is_infra || m.is_zero_node).length;
   const dagRung0Opt = rootEl.querySelector('#dag-group-filter option[value="Rung0_Substrate"]');
   if (dagRung0Opt) dagRung0Opt.textContent = `Rung 0 · Substrate, Manifold, Acoustic & GoC (${rung0ModCount} active modules)`;
   const dagRung2Opt = rootEl.querySelector('#dag-group-filter option[value="Rung2_Matter_3D"]');
   if (dagRung2Opt) dagRung2Opt.textContent = `Rung 2 · 3D/4D Matter & Emergent Gravity (${rung2ModCount} active modules)`;
+  const dagRung3Opt = rootEl.querySelector('#dag-group-filter option[value="Rung3_Biology"]');
+  if (dagRung3Opt) dagRung3Opt.textContent = `Rung 3 · Biology (${rung3ModCount} module${rung3ModCount === 1 ? '' : 's'}, ${rung3NodeCount} nodes)`;
 
   const kindProvenOpt = rootEl.querySelector('#lean-filter-kind option[value="proven"]');
   if (kindProvenOpt) kindProvenOpt.textContent = `proven (${totalProven.toLocaleString()})`;
@@ -1008,7 +1017,7 @@ export async function mountLeanExplorer(rootEl) {
   // Sync Story Spine stat badges with live lean_foundation.json totals
   const stageStats = {
     spine: `${(rootCounts.get('spine') || 0).toLocaleString()} spine nodes`,
-    oscillators: `${(rootCounts.get('rooted') || 0).toLocaleString()} rooted theorems`,
+    oscillators: `${(rootCounts.get('rooted') || 0).toLocaleString()} rooted declarations`,
     manifold: `${rung0ModCount} Rung-0 modules`,
     living_mind: `${totalNodes.toLocaleString()} unified nodes`,
     bkt_wall: `${totalAssumed} assumed premise`,
@@ -1312,12 +1321,14 @@ export async function mountLeanExplorer(rootEl) {
         .slice(0, 8);
       const rung1Mods = filteredMods.filter((m) => m.rung_group === 'Rung1_EM_2D').slice(0, 4);
       const rung2Mods = filteredMods.filter((m) => m.rung_group === 'Rung2_Matter_3D').slice(0, 8);
+      const rung3Mods = filteredMods.filter((m) => m.rung_group === 'Rung3_Biology').slice(0, 8);
 
       tiers.push(
         { key: 'Spine', label: 'Tier 1 · Mother Spine Primitives (MotherPrimitive, Spine, Kuramoto, Bessel, CLR)', color: obs.gold, mods: spineMods },
         { key: 'Rung0', label: 'Tier 2 · Rung 0 · Manifold, Lohe & Living Mind Hubs', color: obs.cyan, mods: rung0Mods },
         { key: 'Rung1', label: 'Tier 3 · Rung 1 · 2D EM / K_BKT Wall', color: obs.amber, mods: rung1Mods },
-        { key: 'Rung2', label: 'Tier 4 · Rung 2 · 3D Diamond & Matter (z = 4)', color: obs.emerald, mods: rung2Mods }
+        { key: 'Rung2', label: 'Tier 4 · Rung 2 · 3D Diamond & Matter (z = 4)', color: obs.emerald, mods: rung2Mods },
+        ...(rung3Mods.length ? [{ key: 'Rung3', label: 'Tier 5 · Rung 3 · Biology (5 nodes)', color: obs.violet, mods: rung3Mods }] : [])
       );
     } else {
       const tierCol =
@@ -1325,11 +1336,13 @@ export async function mountLeanExplorer(rootEl) {
           ? obs.amber
           : groupFilter === 'Rung2_Matter_3D'
             ? obs.emerald
-            : groupFilter === 'Frontier'
+            : groupFilter === 'Rung3_Biology'
               ? obs.violet
-              : groupFilter === 'SpinePrimitives'
-                ? obs.gold
-                : obs.cyan;
+              : groupFilter === 'Frontier'
+                ? obs.violet
+                : groupFilter === 'SpinePrimitives'
+                  ? obs.gold
+                  : obs.cyan;
       tiers.push({
         key: groupFilter,
         label: `Filtered Constellation · ${groupFilter} (${filteredMods.length} modules)`,

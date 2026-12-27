@@ -4,7 +4,7 @@
   "track": "lohecore",
   "trackLabel": "Transformer & LoheCore",
   "subtitle": "Can a reader keep words distinct without seeing the future?",
-  "description": "Change a future token, test whether rotation order matters and inspect why the architecture stayed on hold after Gate 19C failed.",
+  "description": "Change a future token, test whether rotation order matters, and inspect why the spin-out is unresolved after Gate 19C failed: only Gates 19C–19E have public records; receipts for Gates 19F/20B/23A/23B are pending.",
   "wide": false,
   "prev": { "label": "Ch 04: Gate 18 Portable Memory", "href": "/lohecore/04-gate18-portable-memory.html" },
   "next": { "label": "Track 4: Living Mind", "href": "/mind/" },
@@ -102,20 +102,20 @@
     The demonstrations above test two properties in isolation. The Gate 19 experiments compared systems on actual tasks. Start with Gate 19C, then inspect what changed in 19D and 19E.
   </p>
   <figure class="interactive-panel" id="fig-gate19-ledger">
-    <canvas id="canvas-gate19-ledger" width="720" height="330" aria-label="Audited Gate 19C, Gate 19D, and Gate 19E results from lohecore_compression.json"></canvas>
+    <canvas id="canvas-gate19-ledger" width="720" height="330" aria-label="Historical Gate 19C, Gate 19D, and Gate 19E results from lohecore_compression.json (later gate receipts pending)"></canvas>
     <div class="controls">
       <div class="control">
         <label for="g19-gate-select">Audited Gate</label>
         <select id="g19-gate-select">
           <option value="gate19e">Gate 19E (Opus Pass 6: 3/5 Holm PASS)</option>
           <option value="gate19d">Gate 19D (Opus Pass 5: D5′ 8/8 PASS)</option>
-          <option value="gate19c">Gate 19C (Opus Pass 4: FAIL 3/11)</option>
+          <option value="gate19c">Gate 19C (Opus Pass 4: FAIL 3/11, narrow passes confounded)</option>
         </select>
       </div>
     </div>
     <figcaption>
-      These records stop at Gate 19E. Gate 19C failed its registered program. Later comparisons include narrow successes, while the overall project remains on hold.
-      <span class="readout" id="g19-readout">Historical Gate 19E results. Three of five tests passed after Holm correction.</span>
+      These public records stop at Gate 19E. Gate 19C failed its registered program (its narrow passes are confounded); 19D/19E include narrow historical successes with caveats listed below. Gates 19F, 20B, 23A and 23B have no public receipts in this checkout, so the spin-out status is <strong>unresolved / pending evidence</strong>, not a verified negative closure or verified hold.
+      <span class="readout" id="g19-readout">Historical Gate 19E results (through Gate 19E only). Three of five tests passed after Holm correction (parameter-matched only; step-time ratio not committed); later gate receipts are pending.</span>
     </figcaption>
   </figure>
 </section>
@@ -125,7 +125,7 @@
   <div class="equation-block" id="eq-lohecore-manifold">
     <div class="eq-status-row">
       <span class="status-pill proven">SU(2) Flow: PROVEN (Lean 4)</span>
-      <span class="status-pill preliminary">Composite &amp; C<sub>&le;t</sub>: Gate 19F Hold</span>
+      <span class="status-pill preliminary">Composite &amp; C<sub>&le;t</sub>: receipts pending (19F/20B/23A/23B)</span>
     </div>
     <div style="margin-bottom:6px;">
       $$
@@ -152,11 +152,11 @@
 </section>
 
 <section aria-labelledby="ch5-evidence">
-  <h2 id="ch5-evidence">4. Why the project remains on hold</h2>
+  <h2 id="ch5-evidence">4. Why the spin-out remains unresolved (pending public receipts)</h2>
 
   <div class="flag-callout">
-    <span class="flag-label">Mandatory Opus Pass 4 Disclosure · Gate 19C FAIL &amp; Spin-Out Hold</span>
-    <strong><code>Gate 19C</code> (Opus Pass 4) FAILED its pre-registered program</strong>: only <code>3/11</code> narrow passes (<code>E4a</code>, <code>E5a</code>, <code>E5c</code>), <code>8/11</code> fails (<code>E2, E3a, E3b, E4b, E4c, E5b, E6, E7</code>), and <code>E8</code> untestable. Specifically: <strong><code>sep</code> and <code>dth</code> adaptive halting triggers are permanently RETIRED</strong> (Pareto-dominated on <code>35/36</code> runs), and <strong>non-Abelian <code>SU(2)</code> attribution on general tasks was UNSUPPORTED</strong> (Abelian <code>t2</code> beat <code>su2</code> on $A_5$: $8.06$ vs $6.95$). The spin-out remains <strong><code>HELD_PENDING_GATE19F</code></strong>.
+    <span class="flag-label">Mandatory Opus Pass 4 Disclosure · Gate 19C FAIL &amp; Spin-Out Unresolved</span>
+    <strong><code>Gate 19C</code> (Opus Pass 4) FAILED its pre-registered program</strong>: only <code>3/11</code> narrow passes (<code>E4a</code>, <code>E5a</code>, <code>E5c</code>), all three confounded (<code>E4a</code>/<code>E5a</code> compare dof $96$ vs $32$; <code>E5c</code> has an S3-LR confound and fin chance), <code>8/11</code> fails (<code>E2, E3a, E3b, E4b, E4c, E5b, E6, E7</code>), and <code>E8</code> untestable. Specifically: <strong><code>sep</code> and <code>dth</code> adaptive halting triggers are permanently RETIRED</strong> (Pareto-dominated on <code>35/36</code> runs), and <strong>non-Abelian <code>SU(2)</code> attribution on general tasks was UNSUPPORTED</strong> (Abelian <code>t2</code> beat <code>su2</code> on $A_5$: $8.06$ vs $6.95$). The internal record labels the spin-out <strong><code>HELD_PENDING_GATE19F</code></strong>, but only Gates 19C–19E have public records here: no public Gate 19F, 20B, 23A or 23B receipt is present, so the status is <strong>unresolved / pending public receipts</strong>, not a verified negative closure or verified hold.
   </div>
 
   <div class="table-scroll">
@@ -174,14 +174,14 @@
           <td><strong>Gate 19C (Opus Pass 4)</strong></td>
           <td><span class="status-pill falsified">FAIL (3/11)</span></td>
           <td><code>split_fiber_llama_4L</code> achieved $100\%$ MQAR ($1\times/4\times$) at $6.4\times$ faster throughput than <code>SU(2)</code> &mdash; <em>exploratory (post-hoc)</em></td>
-          <td>Overall verdict <code>FAIL</code>; <code>sep/dth</code> retired ($35/36$ dominated); <code>SU(2)</code> beat by <code>t2</code> ($6.95$ vs $8.06$).</td>
+          <td>Overall verdict <code>FAIL</code>; <code>sep/dth</code> retired ($35/36$ dominated); <code>SU(2)</code> beat by <code>t2</code> ($6.95$ vs $8.06$). The three narrow passes are confounded: <code>E4a</code>/<code>E5a</code> compare dof $96$ vs $32$; <code>E5c</code> carries an S3-LR confound (fin chance).</td>
         </tr>
         <tr>
           <td><strong>Gate 19D (Opus Pass 5)</strong></td>
           <td><span class="status-pill measured">D5′ PASS (1/6)</span></td>
           <td>
             <strong><code>D5'</code> PASS:</strong> $8/8$ ($100\%$) on homomorphic $A_5$ <code>OOD128</code>
-            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">$p_{\text{holm}} = 0$ (exact $0.0039$); $7/8$ seeds faithful $A_5 \hookrightarrow SO(3)$ copy defect $&lt; 0.05$.</div>
+            <div style="font-size:0.86em;color:var(--text-soft);margin-top:4px;">$p_{\text{holm}} = 0$ (exact $0.0039$); $7/8$ <strong>seeds</strong> contain a faithful $A_5 \hookrightarrow SO(3)$ copy defect $&lt; 0.05$ (one seed has $0$ copies).</div>
           </td>
           <td><code>D1–D4</code> &amp; <code>D6'</code> FAIL (<code>D1</code> &amp; <code>D4</code> spin-out gate false; $SU(2)$ trails 12L Split-Fiber on language).</td>
         </tr>
@@ -199,9 +199,9 @@
         </tr>
         <tr>
           <td><strong>Spin-Out Status (<code>EXP-NEXT-07</code>)</strong></td>
-          <td><span class="status-pill preliminary">HELD_PENDING_GATE19F</span></td>
-          <td>The label at left records the decision through Gate 19E. Subsequent Gates 19F, 20B and 23A left the project on hold.</td>
-          <td>The E5 implementation took 1.29–1.34 times as long per step. Matching parameter count alone does not match elapsed time.</td>
+          <td><span class="status-pill preliminary">UNRESOLVED · RECEIPTS PENDING</span></td>
+          <td>Public records stop at Gate 19E (internal label <code>HELD_PENDING_GATE19F</code>). Gates 19F, 20B, 23A and 23B have no public v2 receipts in this checkout; treat pending labels as unresolved evidence, not verified holds or closures.</td>
+          <td>Step-time overhead is <strong>not committed</strong> in the public record (the archival 1.29–1.34&times; ratio has no receipt here). Matching parameter count alone does not match elapsed time, so treat E5 as parameter-matched only.</td>
         </tr>
       </tbody>
     </table>

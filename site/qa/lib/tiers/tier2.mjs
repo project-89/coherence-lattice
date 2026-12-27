@@ -14,6 +14,16 @@ function routeToSlug(urlPath) {
   return s.replace(/[^a-zA-Z0-9._-]+/g, '__');
 }
 
+async function openAllDetails(page) {
+  await page.evaluate(async () => {
+    const all = [...document.querySelectorAll('details')];
+    for (const d of all) d.open = true;
+    if (all.length) {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+  });
+}
+
 export async function runTier2({ site, server, page, options = {} }) {
   const checks = [];
   const addCheck = (route, name, passed, detail = '') => {
@@ -45,6 +55,7 @@ export async function runTier2({ site, server, page, options = {} }) {
         continue;
       }
 
+      await openAllDetails(page);
       await scrollToBoot(page, { step: 600, delayMs: 60, settleMs: 200 });
 
       if (screenshotsDir) {
@@ -360,6 +371,7 @@ export async function runTier2({ site, server, page, options = {} }) {
       addCheck(r.urlPath, 'tier2-theme-bva-load', false, err.message);
       continue;
     }
+    await openAllDetails(page);
     await scrollToBoot(page, { step: 600, delayMs: 50, settleMs: 180 });
 
     // Theme toggle check
@@ -719,6 +731,7 @@ export async function runTier2({ site, server, page, options = {} }) {
       const glCol = attachCollectors(glPage, server.baseUrl);
       await glPage.setViewport({ width: 1280, height: 800 });
       await glPage.goto(`${server.baseUrl}/`, { waitUntil: 'networkidle0', timeout: 30000 });
+      await openAllDetails(glPage);
       await sleep(300);
       const glInfo = await glPage.evaluate(() => {
         const c = document.getElementById('canvas-home-lattice');
@@ -763,6 +776,7 @@ export async function runTier2({ site, server, page, options = {} }) {
       if (!site.routes.some((r) => r.urlPath === rt)) continue;
       collectors.reset();
       await page.goto(`${server.baseUrl}${rt}`, { waitUntil: 'networkidle0', timeout: 30000 });
+      await openAllDetails(page);
       await scrollToBoot(page, { step: 600, delayMs: 50, settleMs: 180 });
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await sleep(200);
@@ -819,27 +833,118 @@ export async function runTier2({ site, server, page, options = {} }) {
       );
     }
 
-    // 4c. Desktop Gate 19E canvas text clip invariant
+    // 4c. Desktop Gate 19E canvas text clip invariant (live draw geometry)
     if (site.routes.some((r) => r.urlPath === '/lohecore/05-lohecore-architecture.html')) {
       await page.goto(`${server.baseUrl}/lohecore/05-lohecore-architecture.html`, { waitUntil: 'networkidle0', timeout: 30000 });
-      const g19Check = await page.evaluate(() => {
-        const c = document.getElementById('canvas-gate19-ledger');
-        const ctx = c?.getContext('2d');
-        if (!ctx) return { ok: false, detail: 'missing canvas' };
-        ctx.font = '11px "SF Mono", monospace';
-        const padL = 56, padR = 24, W = 720;
-        const pw = W - padL - padR;
-        const bx = padL + 200, bw = pw - 376;
-        const textX = bx + bw + 8;
-        const tw = ctx.measureText('ppl 45.62 (step1k=45.5)').width;
-        const rightEdge = textX + tw;
-        return { ok: rightEdge <= W - 12, rightEdge: Number(rightEdge.toFixed(1)), W };
+      await openAllDetails(page);
+      const g19Check = await page.evaluate(async () => {
+        const canvas = document.getElementById('canvas-gate19-ledger');
+        const ctx = canvas?.getContext('2d');
+        if (!canvas || !ctx) return { ok: false, detail: 'missing canvas' };
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        if (!(canvasWidth > 0 && canvasHeight > 0)) {
+          return { ok: false, detail: `invalid canvas size ${canvasWidth}x${canvasHeight}` };
+        }
+        const select = document.getElementById('g19-gate-select');
+        const views = select ? [...select.options].map((o) => o.value) : ['default'];
+        const originalValue = select ? select.value : null;
+        const drawn = [];
+        let currentView = views[0];
+        const originalFillText = ctx.fillText;
+        const toDevice = (x, y, m) => ({
+          x: m.a * x + m.c * y + m.e,
+          y: m.b * x + m.d * y + m.f,
+        });
+        ctx.fillText = function (text, x, y, maxWidth) {
+          const str = String(text ?? '');
+          if (str.length > 0) {
+            const metrics = this.measureText(str);
+            const scaleX =
+              maxWidth !== undefined && maxWidth > 0 && metrics.width > maxWidth ? maxWidth / metrics.width : 1;
+            const left = x - metrics.actualBoundingBoxLeft * scaleX;
+            const right = x + metrics.actualBoundingBoxRight * scaleX;
+            const top = y - metrics.actualBoundingBoxAscent;
+            const bottom = y + metrics.actualBoundingBoxDescent;
+            const m = this.getTransform();
+            const corners = [
+              toDevice(left, top, m),
+              toDevice(right, top, m),
+              toDevice(left, bottom, m),
+              toDevice(right, bottom, m),
+            ];
+            const xs = corners.map((p) => p.x);
+            const ys = corners.map((p) => p.y);
+            drawn.push({
+              view: currentView,
+              text: str,
+              font: this.font,
+              align: this.textAlign,
+              left: Math.min(...xs),
+              right: Math.max(...xs),
+              top: Math.min(...ys),
+              bottom: Math.max(...ys),
+              canvasWidth: this.canvas.width,
+              canvasHeight: this.canvas.height,
+            });
+          }
+          return originalFillText.apply(this, arguments);
+        };
+        try {
+          for (const view of views) {
+            currentView = view;
+            if (select) {
+              select.value = view;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+            } else {
+              document.dispatchEvent(new CustomEvent('themechange'));
+            }
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          }
+        } finally {
+          ctx.fillText = originalFillText;
+          if (select && originalValue !== null) select.value = originalValue;
+        }
+        if (drawn.length === 0) {
+          return { ok: false, detail: `no labels drawn on ${canvasWidth}x${canvasHeight} canvas` };
+        }
+        const clipped = [];
+        for (const d of drawn) {
+          const finite = [d.left, d.right, d.top, d.bottom].every((n) => typeof n === 'number' && Number.isFinite(n));
+          if (!finite) {
+            clipped.push(`${d.view}:"${d.text.slice(0, 40)}" non-finite text bounds`);
+            continue;
+          }
+          if (
+            d.left < -0.5 ||
+            d.top < -0.5 ||
+            d.right > d.canvasWidth + 0.5 ||
+            d.bottom > d.canvasHeight + 0.5
+          ) {
+            clipped.push(
+              `${d.view}:"${d.text.slice(0, 48)}" [${d.left.toFixed(1)}..${d.right.toFixed(1)} x ${d.top.toFixed(1)}..${d.bottom.toFixed(1)}] outside ${d.canvasWidth}x${d.canvasHeight}`
+            );
+          }
+        }
+        const missingViews = views.filter((view) => !drawn.some((d) => d.view === view));
+        const ok = clipped.length === 0 && missingViews.length === 0;
+        return {
+          ok,
+          detail: ok
+            ? `${drawn.length} label(s) across ${views.length} view(s) within ${canvasWidth}x${canvasHeight} live canvas`
+            : [
+                clipped.slice(0, 3).join(' | '),
+                missingViews.length ? `no labels drawn for view(s): ${missingViews.join(', ')}` : '',
+              ]
+                .filter(Boolean)
+                .join(' | '),
+        };
       });
       addCheck(
         '/lohecore/05-lohecore-architecture.html',
         'gate19-canvas-label-unclipped',
         g19Check.ok,
-        `rightEdge=${g19Check.rightEdge} <= ${g19Check.W - 12}`
+        g19Check.detail
       );
     }
   }

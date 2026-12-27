@@ -1,0 +1,72 @@
+<!-- @meta
+{
+  "title": "Privacy and analytics",
+  "track": "ecosystem",
+  "trackLabel": "Privacy",
+  "subtitle": "What this portal stores, when optional analytics runs, and how to change your choice.",
+  "description": "Privacy and analytics notice for Coherence Lattice: consent is required before PostHog initializes, analytics uses memory-only persistence, and you can accept, decline or revoke at any time.",
+  "noSidebar": true,
+  "layerTags": ["boundary"],
+  "scripts": []
+}
+@endmeta -->
+
+<nav class="breadcrumb">
+  <a href="{{ROOT}}/index.html">&larr; Home</a>
+  <span class="sep">&middot;</span>
+  <span class="section-num">Privacy &amp; analytics</span>
+</nav>
+
+<article class="privacy-notice">
+  <header class="track-entry">
+    <div class="chapter-label">Privacy &amp; analytics</div>
+    <h1>Your visit, <em>your choice.</em></h1>
+    <p class="lead">Coherence Lattice is a static research portal. Optional analytics stays off until you explicitly accept it. Declining does not limit access to any page, paper, proof or tool.</p>
+  </header>
+
+  <section aria-labelledby="before-consent">
+    <h2 id="before-consent">Before you choose</h2>
+    <p>Every page loads only this site&rsquo;s own scripts, styles and fonts. The analytics module is gated by consent: it does not call <code>posthog.init</code>, create analytics cookies or persistent identifiers, or send analytics network requests until you select <strong>Accept analytics</strong>.</p>
+    <p>The banner appears when analytics is configured for the deployed site. If the build has no analytics token and host, no banner appears and no analytics code runs at all. The only value this site stores in your browser for analytics is your first-party preference, <code>coh-analytics-consent</code> in <code>localStorage</code>, after you choose. It is not sent to an analytics service.</p>
+  </section>
+
+  <section id="if-you-accept" aria-labelledby="accept-heading">
+    <h2 id="accept-heading">If you accept</h2>
+    <p>PostHog analytics is loaded from a self-hosted copy of <code>posthog-js</code> bundled with the site&mdash;not from a public CDN&mdash;and initialized with privacy-preserving settings:</p>
+    <ul>
+      <li><strong>Memory-only persistence.</strong> The SDK uses <code>persistence: 'memory'</code>. It does not write analytics cookies or <code>localStorage</code> identifiers; its in-memory identifier resets on each page load.</li>
+      <li><strong>No behavioral or exception capture.</strong> Autocapture is disabled, session recording is disabled, and exception capture is disabled.</li>
+      <li><strong>Limited person profiles.</strong> <code>person_profiles</code> is set to <code>'identified_only'</code>; anonymous visitors are not turned into person profiles.</li>
+      <li><strong>Do Not Track respected.</strong> <code>respect_dnt: true</code> is set.</li>
+      <li><strong>Explicit events only.</strong> The portal sends pageviews and named product events for actions you choose, such as copying an agent brief, selecting a search result, or completing a study step. <code>window.posthog</code> is exposed only after initialization.</li>
+    </ul>
+    <p>Analytics requests go to the endpoint configured by the site operator at build time. As with any web request, the receiving endpoint can see standard request metadata such as IP address, user agent, the page URL and request time. This repository does not configure or promise server-side retention itself.</p>
+  </section>
+
+  <section id="if-you-decline" aria-labelledby="decline-heading">
+    <h2 id="decline-heading">If you decline or revoke</h2>
+    <p>Declining does not initialize the SDK, does not send analytics requests, and leaves <code>window.posthog</code> undefined. Your choice is saved in <code>localStorage</code>, so the banner stays closed on later pages and reloads.</p>
+    <p>If you previously accepted and later choose <strong>Decline</strong>, the site opts the active SDK out of further capture and removes <code>window.posthog</code>. Events already sent before you revoked cannot be recalled. If you accept again later, the SDK is re-enabled with the same privacy-preserving settings.</p>
+  </section>
+
+  <section id="analytics-settings" aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Analytics settings</h2>
+    <p data-consent-unavailable>This deployment does not expose analytics settings because no analytics token and host were configured at build time. If the operator enables analytics, your saved choice and controls appear here. You can still read the <a href="#before-consent">consent details</a> above.</p>
+    <div class="consent-settings" data-consent-controls hidden>
+      <p class="consent-status" data-consent-status role="status" aria-live="polite" tabindex="-1">No analytics preference has been saved yet.</p>
+      <div class="consent-actions">
+        <button type="button" class="btn primary" data-consent-accept>Accept analytics</button>
+        <button type="button" class="btn" data-consent-decline>Decline analytics</button>
+        <button type="button" class="btn" data-consent-reopen>Reopen banner</button>
+      </div>
+      <p class="consent-note">Your choice is stored only in this browser as <code>coh-analytics-consent</code>. Clearing site data removes it, and the banner will ask again.</p>
+    </div>
+  </section>
+
+  <section id="retention-contact" aria-labelledby="retention-heading">
+    <h2 id="retention-heading">Retention, contact and limitations</h2>
+    <p>Coherence Lattice is a public research repository and static portal. This page describes what the portal&rsquo;s code does; it is not a deployment-specific legal contract. The repository does not publish a separate legal entity, data-protection officer, or fixed retention schedule for every deployment, and this notice does not invent those details.</p>
+    <p>Whoever builds and operates a deployed copy controls the analytics token, endpoint and project settings. Exact retention periods, hosting locations, subprocessors and data-processing terms therefore depend on that operator and the PostHog service or self-hosted instance it chooses. With memory-only persistence there are no analytics cookies or persistent identifiers to delete, but the receiving endpoint may still hold server-side request logs under its configured policy.</p>
+    <p>For a privacy question, correction or deletion request about a particular deployment, contact the maintainers through the <a href="https://github.com/project-89/coherence-lattice/issues">public repository issues</a> or the channels on the <a href="{{ROOT}}/contribute/">Contribute page</a>. Include the full URL you visited and the approximate date; without persistent identifiers we may not be able to locate a specific visitor&rsquo;s data.</p>
+  </section>
+</article>
